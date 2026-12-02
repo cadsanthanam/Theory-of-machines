@@ -1,0 +1,115 @@
+{
+  "scope": "Authored fixed-case arithmetic and triangle-feasibility spot checks; static SVG attribute/reference checks, not browser rendering.",
+  "results": [
+    {
+      "id": "P002",
+      "Cmm": 45,
+      "Gmm": 5,
+      "dmm": 60.207972893961475,
+      "regular": true,
+      "uninterrupted": false
+    },
+    {
+      "id": "A006-input1",
+      "Cmm": 55,
+      "Gmm": 5,
+      "dmm": 51.478150704935004,
+      "regular": true,
+      "uninterrupted": true
+    },
+    {
+      "id": "A006-input3",
+      "Cmm": 55,
+      "Gmm": 5,
+      "dmm": 60.41522986797286,
+      "regular": true,
+      "uninterrupted": true
+    },
+    {
+      "id": "A006-alt-input1",
+      "Cmm": 60,
+      "Gmm": 20,
+      "dmm": 63.245553203367585,
+      "regular": true,
+      "uninterrupted": true
+    },
+    {
+      "id": "A006-alt-input3",
+      "Cmm": 60,
+      "Gmm": 20,
+      "dmm": 58.52349955359813,
+      "regular": true,
+      "uninterrupted": true
+    },
+    {
+      "id": "A007-ordinary",
+      "Cmm": 50,
+      "Gmm": -30,
+      "dmm": 69.28203230275508,
+      "regular": true,
+      "uninterrupted": false
+    },
+    {
+      "id": "A007-unreachable",
+      "Cmm": 50,
+      "Gmm": -30,
+      "dmm": 105.83005244258362,
+      "regular": false,
+      "uninterrupted": false
+    },
+    {
+      "id": "A007-alt-ordinary",
+      "Cmm": 50,
+      "Gmm": -30,
+      "dmm": 78.10249675906654,
+      "regular": true,
+      "uninterrupted": false
+    },
+    {
+      "id": "A007-alt-unreachable",
+      "Cmm": 50,
+      "Gmm": -30,
+      "dmm": 126.23542651430286,
+      "regular": false,
+      "uninterrupted": false
+    },
+    {
+      "id": "A008",
+      "Cmm": 60,
+      "Gmm": 20,
+      "dmm": 40,
+      "regular": true,
+      "uninterrupted": true
+    },
+    {
+      "id": "A008-alt",
+      "Cmm": 50,
+      "Gmm": -10,
+      "dmm": 76.15773105863909,
+      "regular": true,
+      "uninterrupted": false
+    },
+    {
+      "id": "R08-regular",
+      "Cmm": 80,
+      "Gmm": 0,
+      "dmm": 45.92201188381077,
+      "regular": true,
+      "uninterrupted": false
+    }
+  ],
+  "svgChecks": [
+    {
+      "file": "anatomy.svg",
+      "sha": "c0d3c243bf32164f13712d47e2d2e70ed441ac2f"
+    },
+    {
+      "file": "branches.svg",
+      "sha": "4eb8d56cc366c6747a44b0dd53a90cc1c02cec94"
+    },
+    {
+      "file": "reachable-range.svg",
+      "sha": "2ab4c2b4277bb249ba85b5fd0e34c0f9b6254ce0"
+    }
+  ]
+}
