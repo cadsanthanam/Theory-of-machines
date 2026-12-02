@@ -1,12 +1,12 @@
 # M03 — Four-bar chain and inversions
 
-Revision: 0.2 | Status: draft (content increment 2) | Master: v0.2, approval pending | Reviewer: pending
+Revision: 0.3 | Status: draft (content increment 3) | Master: v0.2, approval pending | Reviewer: pending
 
-This increment completes a proposed geometry contract and adds executed reference benchmarks; it is not a completed or approved topic specification. The master and template are the GitHub versions imported in December 2026. Subsequent increments extend this file in place. No code or release is authorized by this draft.
+This increment adds the complete proposed learning content and interaction contract, original figures and executed edge-case reference evidence. It remains a review candidate, not an approved topic specification. The master and template are the GitHub versions imported in December 2026. Subsequent increments extend this file in place. No code or release is authorized by this draft.
 
 ## 1. Learning scope and sources
 
-Family: Mechanisms. Prerequisites: M01 (links and joints), M02 (mobility). Learners should be able to identify a pin joint and distinguish a fixed link from moving links; until M01/M02 are available, provide a concise refresher here. Proposed core topic, subject to official syllabus confirmation. Estimated learning effort: 35–45 minutes (planning estimate).
+Family: Mechanisms. Prerequisites: M01 (links and joints), M02 (mobility). Learners should be able to identify a pin joint and distinguish a fixed link from moving links; until M01/M02 are available, provide a concise refresher here. Proposed core topic, subject to official syllabus confirmation. Estimated learning effort: 48–54 minutes (planning estimate, including optional numerical content; core path may be shorter).
 
 Driving question: How can the same set of four rigid links produce continuous rotation or oscillating motion merely by changing which link is held fixed?
 
@@ -110,7 +110,7 @@ Two independent flags per selected grounded input: fullAngularCoverage iff α=0 
 
 ### 2.5 Position solution and assembly branch
 
-Subtract the equations |B−A|²=b² and |B−D|²=c². Along the unit direction u=(D−A)/d, the projection of B−A is x=(b²−c²+d²)/(2d). Its perpendicular component has magnitude h=√(b²−x²). For numerical implementation use the equivalent factored expression
+Subtract the equations |B−A|²=b² and |B−D|²=c². Along the unit direction u=(D−A)/d, the projection of B−A is x=(b²−c²+d²)/(2d). Its perpendicular component has magnitude h=√(b²−x²). For numerical implementation use the equivalent factored expression, evaluated using stable squared-distance factors below
 
 ```text
 h² = ((b+c−d)(b+c+d)(d−|b−c|)(d+|b−c|))/(4d²)
@@ -118,7 +118,7 @@ J(x,y)=(-y,x)
 B=A+x u + branch h J(u)
 ```
 
-This is derived by factoring 4b²d²−(b²−c²+d²)². Prefer stable d=hypot(g−a,2√(ga) sin(θ/2)) and dx=(g−a)+2a sin²(θ/2), dy=−a sinθ; evaluate with θ normalized from exact 2π to 0 for trigonometry, retaining the requested cursor in output. At θ=0 or π set A=(a,0) or (−a,0) exactly. For ordinary configurations branch + is B on the positive cross-product side of directed A→D, branch − the other side. These are geometric branch signs, not permanent open/crossed labels. The two solutions coincide at tangency; coincident centres with equal radii instead yield infinitely many solutions.
+This is derived by factoring 4b²d²−(b²−c²+d²)². **Increment 3 numerical repair:** the ordinary product of rounded distance differences can collapse a distinct near-event branch to h=0. Let r=min(θ,2π−θ) after exact seam normalization, min=|g−a|, max=g+a, lo=|b−c|, hi=b+c. Evaluate L=d²−lo² as min²−lo²+4ga sin²(r/2) if lo≤min, otherwise 4ga sin((r+α)/2)sin((r−α)/2). Evaluate H=hi²−d² as hi²−max²+4ga sin²((π−r)/2) if hi≥max, otherwise 4ga sin((β+r)/2)sin((β−r)/2). Use h=√(L H)/(2d), x=((b−c)(b+c)+d²)/(2d), without subtracting nearly equal rounded squared distances. Integer lattice differences may be computed in mm² then converted to SI; all factors must use consistent units. At reflected boundaries calculate the small angular difference from the stored reflected event directly to avoid losing precision; exact events are handled separately. Use r for half-angle distance and dx, with sign of sinθ determined by original θ; endpoints exact. The identities follow sin²x−sin²y=sin(x+y)sin(x−y). Edge checks in §5.3 demonstrate why this repair is necessary. Prefer stable d=hypot(g−a,2√(ga) sin(θ/2)) and dx=(g−a)+2a sin²(θ/2), dy=−a sinθ; evaluate with θ normalized from exact 2π to 0 for trigonometry, retaining the requested cursor in output. At θ=0 or π set A=(a,0) or (−a,0) exactly. For ordinary configurations branch + is B on the positive cross-product side of directed A→D, branch − the other side. These are geometric branch signs, not permanent open/crossed labels. The two solutions coincide at tangency; coincident centres with equal radii instead yield infinitely many solutions.
 
 For d>0, φ=atan2(B_y−A_y,B_x−A_x) is coupler orientation; ψ=atan2(B_y,B_x−g) is output orientation; both relative to +x and CCW positive, wrap to [−π,π). No unwrapping across branch events or infeasible intervals. The selected point fixed to the coupler is P=A+couplerU(B−A)+couplerV J(B−A). u=0,v=0 selects A; u=1,v=0 selects B. Values outside the segment are ideal rigid extensions, not additional joints. The curve is the sequence of P positions over a specified branch and feasible angular segment, not an arbitrary ellipse.
 
@@ -143,7 +143,7 @@ All endpoint decisions use the analytic domain and integer lattice distance comp
 | Ordinary interior | valid query with all finite position quantities |
 | Invariant/residual violation or unexpected nonfinite result | nonconverged; "The geometry calculation failed its numerical check. Reset or choose another configuration." |
 
-After coordinate validation, detect exact θ=0 or 2π with g=a and b≠c first; return M03_COINCIDENT_UNEQUAL (an infeasible query outside the candidate set). For all other angles reject outside-domain queries before proximity treatment; then check exact stored event identity. No epsilon widening of a physically unreachable angle. Event jumps set the exact stored event angle; a typed decimal near an event is not silently substituted. Near-event policy is a conservative numerical guard and not a physical angular exclusion. For a regular interior use factored h²; any negative factor or h² after analytic checks is a numerical failure, not a fabricated positive root. Exact tangencies use their separate formula. Clamp an independent cosine-law reference to [−1,1] only when excess is bounded by 64 Number.EPSILON; production atan2 needs no cosine clamp. No implicit branch crossing or arbitrary solution at coincidence.
+After coordinate validation, detect exact θ=0 or 2π with g=a and b≠c first; return M03_COINCIDENT_UNEQUAL (an infeasible query outside the candidate set). For all other angles reject outside-domain queries before proximity treatment; then check exact stored event identity. No epsilon widening of a physically unreachable angle. Event jumps set the exact stored event angle; a typed decimal near an event is not silently substituted. Near-event policy is a conservative numerical guard and not a physical angular exclusion. For a regular interior use the stable L,H factors of §2.5; any nonpositive factor after analytic domain/guard checks is a numerical failure, not a fabricated positive root. Exact tangencies use their separate formula. Clamp an independent cosine-law reference to [−1,1] only when excess is bounded by 64 Number.EPSILON; production atan2 needs no cosine clamp. No implicit branch crossing or arbitrary solution at coincidence.
 
 Use master S2 Outcome. Valid/event-limited run contains roles, classification and domain, not an implied valid current pose; cursor is a separate query. Invalid/infeasible runs may expose labelled classification diagnostics only, never current geometry. Failure query may show requested cursor/diagnostic and fixed ground as context, not prior B as current. When near singularity, keep previous pose only as explicitly historical if desired under master U4.
 
@@ -174,7 +174,7 @@ For a plot or coupler trace build the union of the regular 1° grid over [0,2π]
 
 Default playback paused at 60°; display speed 30°/s, selectable 0.25×, 0.5×, 1×, 2×; these are visualization rates, no physical motor rpm. Direction + or −; move using elapsed monotonic display time, no per-frame fixed angle increment. Step 1° in selected direction, land at exact next event if crossed. Stop at first encountered event before applying remainder, or wrap through 0/360 seam only when seam regular. At tangent display unique event pose; at coincidence display diagnostic without a fabricated pose. Do not automatically bounce, cross singularity, swap branches or skip infeasible intervals. At a tangent user explicitly chooses Reverse into the previously valid segment, or selects another feasible angle/branch while paused. At an internal change point, crossing requires explicit re-selection of a regular angle on desired branch; no claim of physically resolved continuation. At a coincidence use regular angle selection; no automatic continuation. Moving away from an event in permitted direction may begin at exact event; if the next frame falls inside near-event guard, retain event and wait for a regular coordinate, never render a fictitious sample. Manual scrubbing/entry can inspect infeasible angles with diagnostics and pauses. No drag-only operation.
 
-On valid parameter commit retain previous numeric cursor if its query is valid or unique tangent; otherwise choose a feasible replacement using the following deterministic policy: consider exact unique tangent endpoints and the nearest points of regular intervals trimmed 1e−6 rad from any singular endpoint (or segment midpoint if narrower), plus regular seam. Choose smallest circular angular distance from prior cursor, tie smaller canonical θ, preserve branch parameter. For a near-event failure apply this rule too. Announce if cursor was moved. A changed ground keeps link IDs; default input selection if old input is no longer adjacent: select shortest adjacent link when unique, else cyclic-next. For strict Grashof guided inversion preset always explicitly selects desired crank, even if previous input remains adjacent. Never silently change branch. Reset restores all default physical parameters and 60° paused.
+On valid parameter commit retain previous numeric cursor if its query is valid or unique tangent; otherwise choose a feasible replacement using the following deterministic policy: consider exact unique tangent endpoints and the nearest points of regular intervals trimmed 1e−6 rad from any singular endpoint (or segment midpoint if narrower), plus regular seam. Choose smallest circular angular distance from prior cursor, tie smaller canonical θ, preserve branch parameter. For a near-event failure apply this rule too. Announce if cursor was moved. A changed ground keeps link IDs; default input selection if old input is no longer adjacent: select shortest adjacent link when unique, else cyclic-next. For strict Grashof guided inversion preset always explicitly selects desired crank, even if previous input remains adjacent. Never silently change branch. Reset preset restores the current preset's physical parameters and its specified paused cursor; Default example restores R01 and 60° paused.
 
 Maximum normal solve work: two domains (active and opposite input), each at most two candidate intervals and four unique event angles, no nonlinear iteration. Exact query constant work. Normal sampling bounded by 361 regular angles plus at most 4 events and ≤8 segment midpoints/boundaries (cap 400); refinement at 0.25° cap 1500, separate display tessellation cap above. No worker needed initially; verify performance under master Q2 before release.
 
@@ -196,58 +196,245 @@ All indices one-based, branch +, u=0.5,v=0 unless stated. All presets pause. The
 
 Source example of locomotive coupling is a special equal-length case; no promise of unrestricted movement through its collinear pose under this model's conservative event policy.
 
-## 3. Teaching content — initial authored material
+## 3. Teaching content and experiment design
 
-### Introduction
+All text under the learner headings below is authored for direct use in the lesson, not for display as a specification or review report. Tables of task rules, fixture references and GUI behaviour are authoring contracts; expose only the corresponding student prompts and feedback. The six sections are independently navigable. English-first, no timed gate or prerequisite lock. Required refresher is embedded below; institutional approval of this substitution for M01/M02 is pending.
 
-A windscreen wiper must sweep through a limited angle even while its motor rotates continuously. One way to obtain that motion is to connect four rigid links with pin joints and hold one link fixed. By changing the lengths or the fixed link, the same basic chain can behave in very different ways.
+### 3.1 Introduction — from rotation to oscillation (4 minutes)
 
-Before exploring the mechanism, remember that the frame is the link that does not move. Each pin allows two connected links to rotate relative to each other. In an ordinary four-bar mechanism, one input angle determines the remaining configuration once the assembly branch is chosen.
+A motor in a windscreen-wiper system can turn continuously while the wiper arm moves back and forth. A four-bar linkage is one way to convert that rotation into oscillation. The same basic chain can also connect two rotating shafts, as in a coupling-rod arrangement. The lengths of its links and the link that is held fixed determine the motion.
 
-### Concepts
+**Think before you start:** If you keep all four link lengths unchanged but fix a different link, will the motion remain the same?
 
-**Step 1 — Identify the mechanism.** Trace the four links in a closed loop, starting from the frame. The two links pinned to the frame are the input and output; the link joining their moving ends is the coupler. Input and output describe chosen roles, not permanent link identities.
+By the end of this lesson you will be able to identify the links and joints, decide whether a chain can close, predict its inversion, and interpret the motion and transmission angle using an interactive model.
 
-**Step 2 — Can the chain close?** Imagine four rods on a table. If the longest rod exceeds the combined lengths of the other three, their free ends cannot meet. At equality the rods can only line up. Check closure before applying the rotation criterion.
+**Before you begin.** A link is a body treated as rigid for the purpose of analysing motion. A pin (revolute) joint permits relative rotation between two links. An assemblage of connected links forms a chain; holding a link fixed creates a mechanism. For a typical planar four-bar with four pin joints, the mobility is 3(4−1)−2×4=1. The frame is included in the link count. One independent input determines the other positions once the assembly configuration is chosen, except at special singular positions. You do not need calculus for this lesson. You will use lengths, angles, simple arithmetic, Pythagoras and, in the advanced numerical section, the cosine rule.
 
-**Step 3 — Does the chain permit full rotation?** Compare the shortest plus longest lengths against the remaining two. A strict Grashof chain permits relative full rotation; the choice of fixed link determines the grounded mechanism. Do not infer that any arbitrarily selected input can rotate continuously.
+Action: "Explore the concepts" opens Concepts. Optional "Try a mechanism" opens R01 paused. The first introductory graphic is the original anatomy drawing F01 below; do not auto-play animation.
 
-**Step 4 — Invert without changing lengths.** Keep the links in the same connected order, but ground a different one. Predict the new motion before running the simulation. The link-length inequality stays the same; the grounded motion changes.
+### 3.2 Concepts — six short ideas (10 minutes)
 
-| Frame in a strict Grashof chain | Motion |
+#### 1. Identify the four links
+
+![Four-bar linkage, labelled O, A, B and D, with the point P on the coupler.](assets/anatomy.svg)
+
+O and D are the fixed pivots. OA is the input, AB the coupler, BD the output and DO the frame. A and B move; O and D do not. A crank can complete a revolution relative to the frame, while a rocker moves through a restricted range. The coupler connects the two moving pivots. A label such as Link 2 is a permanent identity; its role may change when we ground a different link.
+
+**Check yourself:** Which link connects two moving pivots? AB, the coupler. Which two joints stay still? O and D. (Reveal only when requested.)
+
+#### 2. Check that the chain can close
+
+Imagine placing four rods end to end. The longest rod must be shorter than the sum of the other three to form a non-flat closed quadrilateral. If it is longer, their ends cannot meet. If it is exactly equal, they can only form a straight line.
+
+Write the four lengths in increasing order: shortest s, longest l, and remaining p and q. First check C=s+p+q−l. A positive C allows a nondegenerate chain. For example, 20, 30, 40 and 100 mm cannot form a four-bar because 20+30+40=90 mm, less than 100 mm. Changing which link is fixed cannot solve this problem.
+
+**Remember:** Check closure before trying to name an inversion.
+
+#### 3. Apply the Grashof condition
+
+For a chain that can close, compare s+l and p+q. If s+l<p+q, the chain is strict Grashof; it allows full relative rotation, depending on the choice of frame and input. If s+l>p+q, the chain is non-Grashof; the grounded input cannot turn continuously through a full revolution. Equality is a change-point case. At aligned positions the geometry may not tell us uniquely how motion should continue.
+
+Try 30, 50, 70, 80 mm: 30+80=110 mm and 50+70=120 mm. It is strict Grashof. We have not yet said which link is fixed, so we cannot name the grounded inversion.
+
+The Grashof margin G=p+q−s−l is a useful way to display the result: positive, zero or negative. Do not sort the actual link arrangement when you name an inversion: the order around the loop matters.
+
+#### 4. Change the frame — inversion
+
+For an ordinary strict-Grashof chain, the shortest link has a special role. Fix the shortest and both frame-adjacent links can turn fully; this is a double-crank (drag-link). Fix a link next to the shortest and the shortest becomes a crank; the other frame-adjacent link rocks. Fix the link opposite the shortest and both frame-adjacent links rock, while the shortest is the rotating coupler. This is a double-rocker.
+
+| Frame relative to shortest | Name | Frame-adjacent motion | Example of use |
+|---|---|---|---|
+| Shortest | Double-crank | Both can turn fully | Rotary-motion transfer |
+| Adjacent | Crank-rocker | Shortest can turn fully; other rocks | Wiper-type linkage |
+| Opposite | Double-rocker | Both rock | Oscillating linkages |
+
+A locomotive coupling rod is often illustrated by a parallelogram of equal opposite lengths. It is a special equality case, not a strict-Grashof example with a unique shortest link. Our ideal position model stops at aligned events; it does not simulate the inertia or constraints that carry a real mechanism through such a configuration. Beam-engine and Watt-type linkages illustrate motion conversion and approximate straight-line tracing; they are applications, not additional simulated machine models in this topic.
+
+**Predict:** If the crank-rocker output is chosen as the driven link, can it now turn continuously? No. Giving a link the role of input does not change its geometric motion limits. (Reveal after attempt.)
+
+#### 5. One angle, two possible shapes
+
+![Two valid branches of the same right-triangle four-bar.](assets/branches.svg)
+
+At one input angle the point A is known. B must be at distance b from A and distance c from D. Imagine drawing two circles with those radii. Their intersections give the possible positions of B. There may be two points, one tangent point, no point, or, when both circles coincide, infinitely many points. We call the two ordinary solutions Branch + and Branch −. Both obey the same length constraints. Neither is intrinsically the correct one: the assembly must be specified. At a tangent the two points merge. Do not assume the mechanism can automatically pass through a change point.
+
+![Reachable angular ranges of a non-Grashof four-bar.](assets/reachable-range.svg)
+
+The input angle is measured counterclockwise from OD. With the non-Grashof example, some angles in the middle of the 0°–360° scale cannot be assembled. The two green parts join across 0°/360°; these are two displayed pieces of one periodic arc. A limitation of the chosen angle is not a change in the length of a link.
+
+#### 6. Read the transmission angle and coupler path
+
+The transmission angle μ is the included angle between BA and BD at B, from 0° to 180°. If a force acts along the coupler, a right angle gives the largest moment arm about D for that force; a nearly aligned configuration gives a small moment arm. This is a geometric observation, not a calculation of actual torque, efficiency or load capacity. Some preliminary design procedures use 40°–140° as a guideline, not a universal requirement.
+
+Mark a point P on the coupler and move the mechanism. Its path is called a coupler curve. P may be a joint, a midpoint, or a point fixed to an extension of the coupler. Moving the marked point changes the curve without changing the mechanism's motion or transmission angle. This idea is useful when a machine must move a tool or tracing point along a particular path.
+
+**Optional mathematics:** Draw triangle ADB. From the cosine rule, d²=g²+a²−2ga cosθ and cosμ=(b²+c²−d²)/(2bc). The triangle inequality |b−c|≤d≤b+c gives the reachable angle range. The exact model in §2 follows these same conditions for both assembly branches. The student is not required to derive the numerical solver.
+
+**Figures:** F01 anatomy.svg (R01, V001); F02 branches.svg (R09 geometry, V006/V007, figure midpoint u=.5,v=0); F03 reachable-range.svg (R05, V005/V018/V021). All three are original vector diagrams constructed from the reference geometry, not copied textbook images. Render each with its authored alt text, caption, and equal aspect ratio. Their source and factual values are specified here; final visual and rights review pending. No additional external imagery necessary.
+
+### 3.3 Experiment — predict, observe, explain (12–15 minutes)
+
+Guided activities are short and individually selectable; defaults always paused. Each loads the exact preset and task state (after asking before replacing an unsaved observation). A student records a prediction before revealing the expected result; the model can be explored without a forced prediction. Completion requires a valid observation plus a submitted explanation choice, not merely playing an animation. An explanation is a selectable reason with optional private notes, not AI-graded prose. If using keyboard only, every action is possible via buttons, select inputs and typed values. A prediction may be incorrect without losing credit; feedback helps revise it.
+
+| Activity / LO | Starting state and student prompt | Action and observed evidence | Completion rule / feedback and transfer |
+|---|---|---|---|
+| M03-A001 / LO1,2,3 | R01; "Can the same lengths make three different inversions? Predict the motion for each fixed link." | Identify O,D,A,B; load R01→R02→R03→R04 without changing lengths; record frame ID, type and active input uninterruptedRotation flag; R04 jump to its upper event and inspect. | Four observations matching exact preset identities and valid/event-limited geometry. Type sequence crank-rocker, double-crank, crank-rocker, double-rocker; selected inputs full/full/full/limited. Explanation: frame relative to shortest changes roles, not G. Hint: find Link 2 and its neighbours. Transfer: which grounded link would you select for rotary transfer? Link 2. |
+| M03-A002 / LO2 | No run at start; "Can these rods make a mechanism? Check closure before rotation." | For [100,20,30,40], [90,20,30,40], [50,20,40,30] predict and then apply exact length sets, ground 1/input 2, branch +, u=.5,v=0; last set cursor 90°. Record classification and C. | Respectively C=−10,0,+40 mm; infeasible, degenerate, change-point. Last G=0. Failed closures are explicit diagnostic observations, not graded successful scientific runs; the classification task grades the committed diagnostic category, not nonexistent numeric pose. Feedback: a flat chain is not normal motion. Transfer: increasing a long link can first change rotation class, then prevent assembly entirely. |
+| M03-A003 / LO3 | R05 at 90°; "Will this input turn all the way? Predict what happens beyond the green arc." | Inspect θ=90° (valid), type 180° (unreachable), jump to exact upper event 123.20° (tangent); reverse into valid arc. Load R06 and inspect exact 180° change-point event; R08 at 0° optional enrichment. | Record exact R05 event via event button, and 180° infeasible diagnostic; explain that d exceeds b+c at 180° (100>90 mm), not that lengths changed. In R06 a unique aligned pose need not give unique continuation. Transfer: choose a different input or geometry rather than forcing impossible motion. |
+| M03-A004 / LO4 | R01, angle 0°, u=.5,v=0; "At which of two positions is the moment arm of a force along the coupler larger?" | Record μ at 0° and 180° (26.3843° and 104.4775°). Compare acute equivalent (26.3843° versus 75.5225°). Set u=0,v=0 and see P coincide with A throughout; restore u=.5; compare curves at identical geometry/branch. | Correct choice 180° for larger geometric moment arm under same force and output length; correctly identify that P=A traces crank circle, whereas midpoint curve generally differs. Evidence from current model, not from pixel measurement. Feedback: changing P changes the path only; μ remains unchanged. Transfer: choose a tracing point for a tool path without confusing it with force analysis. |
+
+A001 includes a role-identification subtask with four choices; A004 has two independent recorded runs for coupler point comparison. A002 may observe invalid run diagnostics; no invalid-run grading/export of fictitious computed values. A003 captures invalid query reason attached to the otherwise valid run. Store diagnostic observations as notes separate from valid numeric result records. No manual "mark complete" control that bypasses the checks.
+
+**Explore:** Start R01 or select any of R01–R09. Adjust one link length at a time, frame, input, branch, or coupler point. Compare G and motion range. Use the plot to find a limiting angle, then inspect the mechanism. Suggested question: "What changes if you choose the rocker as input without changing any of the four lengths?" Compare R01 with V011 role choice; use a regular cursor after selecting Link 4. For a more direct test of G, change L3 from 60 to 70 to 75 mm while holding [55,25,_,40], frame 1, input 2; G=10,0,−5 mm respectively, closure remains positive. Label the corresponding strict, equality and non-Grashof states. Do not generalize that shortening any link always reduces output swing.
+
+### 3.4 Solve — worked examples and independent practice (12–15 minutes)
+
+All lengths in mm in the written examples. The lab performs SI calculations. Reveal "Next step" and "Show solution" only on explicit request; checking an incorrect answer initially returns targeted feedback, not the full answer. The advanced numerical cases are optional but present in Solve. No random generator initially: use this small fixed, independently derived bank to prevent infeasible or repetitive random questions. There is no graphical construction grading in M03; the diagram teaches the geometry and K01/K05 will own actual velocity/acceleration polygon construction. The following examples use no imported textbook figures.
+
+#### M03-P001 — classify each inversion (worked; basic)
+
+Adapted from S2 lines 111–115 and its connected lengths 55,25,60,40 mm; the strict/equality distinction and closure check are added here. Given L1=55, L2=25, L3=60, L4=40 mm in cyclic order. Find the classification when each link is fixed. Figure F01 (frame 1).
+
+1. Closure: 60<55+25+40=120 mm. C=60 mm. The chain can close.
+2. Sort only for the test: s=25,l=60,p=40,q=55. s+l=85, p+q=95 mm. G=10 mm, strict Grashof.
+3. Link 2 is shortest. Ground 1 → crank-rocker; ground 2 → double-crank; ground 3 → crank-rocker; ground 4 → double-rocker.
+4. In the crank-rocker cases, select Link 2 as the crank. For frame 4, the shortest is the coupler; neither adjacent grounded link can turn fully.
+
+Answer: strict Grashof, with inversions listed above. Open in lab R01–R04 via separate labelled buttons; V001/V008/V009/V010. Hints: find longest and add remaining lengths; then find shortest in the original order.
+
+#### M03-P002 — unseen classification (practice; basic)
+
+Connected lengths 40,20,60,45 mm; Link 4 fixed. Find C, G and type. No figure needed beyond labelled cyclic lengths. Correct: C=45 mm, G=5 mm, double-rocker because Link 4 is opposite shortest Link 2. Hints: sort for arithmetic only; trace neighbours in the cyclic order. Tolerance: exact integer mm and category. Feedback on incorrect G: compare shortest plus longest with the other two. Feedback on wrong type after correct G: find the two neighbours of the shortest. Lab case after attempt: ground 4, input 1, branch +, u=.5,v=0, cursor 90° (ordinary pose; see supplemental geometry check below). This is a new case, not a claim of source problem verification.
+
+#### M03-P003 — determine both assemblies and transmission angle (worked; intermediate)
+
+Given g=50,a=20,b=50,c=40 mm, θ=0°, O=(0,0), D=(50,0). Find B on both branches and μ. F02 is the exact geometry; use V006/V007 and R09 for lab verification.
+
+1. The crank lies along +x, so A=(20,0). AD=30 mm.
+2. B is 50 mm from A and 40 mm from D. Check 30²+40²=50². Triangle ADB is right-angled at D.
+3. Thus B=(50,40) mm or (50,−40) mm. These are distinct assembly configurations with the same input.
+4. μ is angle ABD, not the angle at A or D. cosμ=(50²+40²−30²)/(2×50×40)=0.8. μ=36.87° in both branches.
+5. If P is the midpoint, P=(35,20) mm or (35,−20) mm. An offset point changes P but not μ. R09 uses u=.5,v=.25 for its offset demonstration, so set v=0 for this midpoint problem. With the original R09 offset, branch + P=(25,27.5) mm and branch − P=(45,−12.5) mm.
+
+Answer: B as above; μ=36.87°. Open in lab with R09 modified to v=0 and each branch selected explicitly. Learner hint: check the 30–40–50 triangle first.
+
+#### M03-P004 — unseen position calculation (practice; intermediate)
+
+Given g=60,a=20,b=c=50 mm, θ=0°, Branch +. Find B, included μ, and midpoint P. Draw O and D on a horizontal line, and A 20 mm to the right of O.
+
+Solution after attempt: d=40 mm. Equal circles place B above the midpoint of AD. Bx=40 mm; By=√(50²−20²)=√2100=45.82575695 mm. Thus B=(40,45.83) mm. μ=acos((2500+2500−1600)/5000)=acos(0.68)=47.16°. P=(30,22.91) mm. Independent bearing reference recorded in edge-results.json. Enter coordinates within ±0.1 mm and μ within ±0.2°; the tolerance is for student rounding, not the solver. Hint 1: equal radii imply B lies on the perpendicular bisector of AD. Hint 2: use Pythagoras and the cosine rule. Incorrect negative y: branch + is above A→D. Wrong μ: use the angle at B. Lab case ground 1,input 2, lengths [60,20,50,50], branch +, u=.5,v=0, cursor 0°.
+
+#### M03-P005 — find the input motion limit (worked; advanced)
+
+Given g=70,a=30,b=50,c=40 mm, ground 1,input 2. Can the input rotate fully? Find its limiting angle in 0°–180°. Figure F03.
+
+1. The distance AD changes from |70−30|=40 to 70+30=100 mm as θ increases from 0° to 180°.
+2. B can exist only if 10≤AD≤90 mm. The lower bound is never violated, but the upper bound is exceeded near 180°.
+3. At the positive limit AD=b+c=90 mm. Set 90²=70²+30²−2×70×30 cosθ. Hence cosθ=−23/42 and θ=123.20382253°.
+4. By symmetry the reachable ranges are [0°,123.2038°] and [236.7962°,360°]. At each limiting pose the circles touch and μ=180°. The input cannot pass through the central unavailable arc.
+
+Answer: upper limit 123.20°; no continuous full revolution. Open R05; jump to the exact event, not the rounded input. V005/V018/V021.
+
+#### M03-P006 — unseen motion-limit calculation (practice; advanced)
+
+Given g=80,a=40,b=50,c=40 mm. Find whether all angles are reachable and the positive limiting angle. Given/assumed: ideal planar geometry, ground 1/input 2, branch +. The distance ranges from 40 to 120 mm; allowed distance 10 to 90 mm. Set cosθ=(80²+40²−90²)/(2×80×40)=−1/64. θ=90.89528299°; second bound 269.10471701°. No full input revolution. Accept ±0.2° for the angle and exact no/full choice. Hints: maximum AD; tangent means AD=b+c; solve the cosine rule. Feedback: do not substitute crank length for centre distance. Open in lab at 60° after attempt. Reference in edge-results.json.
+
+### 3.5 Assessment — check understanding, not memorization (8 minutes)
+
+Fresh tasks use distinct givens and no preselected answers. Each task has its own Check, Hint and Try again; showing a solution does not count as an independent success until a later unrevealed attempt with the alternate case. No secure exam claim. Keep attempt status (unanswered, attempted, correct, solution viewed), hints used and optional private notes locally. A learner may retry without penalty. Report objective coverage separately rather than one opaque percentage. Numerical entry rejects missing/nonfinite values. All components required by a task must be correct for objective completion. No success on stale runs.
+
+| ID / objective | Learner question | Answer rule and feedback |
+|---|---|---|
+| M03-A005 / LO1 | On a labelled four-bar diagram, select fixed pivots, coupler and link that rotates about D; enter ordinary mobility. | O,D; AB; DB; 1. Use F01 orientation but role names not displayed before selection; accessible select list equivalent. Hint: identify two stationary points. Feedback: frame counts among four links and four pin joints. Alternate after reveal: use R02 geometry with same joint-role questions and rearranged option order; ask for input OA instead of DB. |
+| M03-A006 / LO2 | Connected 45,25,55,40 mm. Build a strict-Grashof double-crank by selecting the correct fixed link and either legal input; report C and G. | C=55 mm, G=5 mm, ground 2, input 1 or 3; require committed lengths exactly and active valid query, correct classification and both input uninterrupted flags. Angle 90° by default, branch either, u=.5,v=0. Feedback distinguishes wrong ground from wrong G. Hint: the shortest must be the fixed link. Alternate [60,20,55,45] mm: C=60, G=20, ground 2, adjacent input. |
+| M03-A007 / LO3 | New geometry [80,40,50,40], frame 1/input 2: predict whether 120° is reachable, then show both branches at 60°. | 120° infeasible; two distinct valid branch positions at 60°, same dimensions and angle, equal μ. Require diagnostic observation plus two explicit valid immutable run records (branch difference only). Hint: compare AD to 90 mm; two circle intersections. Feedback: selection of branch changes position, not lengths. Alternate [90,40,60,40], frame 1/input 2: test 150° infeasible; branches at 60° valid. |
+| M03-A008 / LO4 | [60,20,50,50], frame 1/input 2, branch +. At θ=0° set P=A, then midpoint; predict whether μ changes. At fixed output length, compare μ=30° with μ=90° for an assumed equal force along coupler. | Correct run evidence P=A at u=0,v=0 and midpoint at u=.5,v=0 with unchanged μ; 90° has larger moment arm. Hint: P is a marked point, not a joint; compare sin μ. Feedback: this is a geometric comparison, not actual torque. Alternate [70,30,50,40] at 90°; compare 150° versus 90°. |
+
+Fresh alternate cases are fixed and deterministic; after both revealed, subsequent practice is labelled practice with solution previously seen, never claimed independently unseen. "Check my understanding" displays LO1–LO4 individually. Correct conceptual diagnostic answers are assessed as reasoning about invalid states, not as valid-run numerical results. The model-based build and comparison tasks only accept current or explicitly captured valid immutable runs with exact expected input identity. If a required observation becomes stale following an edit, retain it as historical evidence with its ID; require a new capture for a changed task. A005 may be completed without running the experiment.
+
+### 3.6 Summary — carry these ideas forward (2 minutes)
+
+A four-bar linkage uses four links and four pin joints. For ordinary configurations it has one degree of freedom. A chain must be able to close before its rotational behaviour is classified. Grashof classification uses lengths, but the inversion depends on which link is fixed. The actual motion range also depends on which adjacent link is driven. Two different assemblies can exist at one angle. At aligned or coincident configurations the model may stop or report that the pose is not uniquely determined. A coupler curve describes a marked point; transmission angle describes the alignment of the coupler and output link.
+
+| Remember | Expression or condition |
 |---|---|
-| Shortest | Both frame-adjacent links can rotate fully (double-crank) |
-| Adjacent to shortest | Shortest is a crank; other frame-adjacent link rocks (crank-rocker) |
-| Opposite shortest | Both frame-adjacent links rock; shortest is rotating coupler (double-rocker) |
+| Closure | longest < sum of other three |
+| Strict Grashof | s+l<p+q |
+| Change point | s+l=p+q, after closure |
+| Non-Grashof | s+l>p+q, after closure |
+| Nominal mobility | 3(4−1)−2×4=1 |
+| Reachability | |b−c|≤d≤b+c |
+| Transmission angle | cosμ=(b²+c²−d²)/(2bc) |
 
-**Step 5 — Interpret the output.** A coupler curve records the locus of a selected point fixed on the coupler; it is not necessarily circular. Transmission angle measures the alignment of the coupler and output link. Near 90°, the geometry is generally favourable for transmitting a force directed along the coupler into output torque; near 0° or 180°, the moment arm tends toward zero. Actual force transmission depends on loading and other assumptions.
+This model assumes ideal planar rigid links and pin joints. It does not compute forces, material deformation, collisions or actual motor speed. Next: relative velocity of a four-bar, K01. If not yet published, show "Velocity analysis is not yet available" as text, not a dead link. Offer a print-friendly summary and a printable experiment record; do not show model review language to the learner.
 
-### Guided experiment M03-A001 (draft)
+### 3.7 Objective coverage and content disposition
 
-LO1–LO3. Use connected lengths 55, 25, 60, 40 mm. First fix link 1. Ask the learner to identify the shortest link and predict the inversion. Then ground link 2, link 3 and link 4 in sequence without altering the lengths. Record predicted and observed mechanism type. In strict-Grashof crank-rocker cases select the shortest frame-adjacent link as the driven input for a full-rotation demonstration. In double-rocker cases do not demand full rotation of a grounded rocker. Compare the classification with the observed range of each link. Explain why changing the frame changes the motion without changing the inequality. Presets R01–R04 in §2.9 set each role and a valid starting cursor; exact observation and grading criteria await increment 3.
+| Objective | Learning concepts | Guided activity | Independent assessment | Reference cases |
+|---|---|---|---|---|
+| LO1 | Intro, concept 1 | A001 role identification | A005 | V001, V008 |
+| LO2 | Concepts 2–4; P001/P002 | A001/A002 | A006 | V001–V005,V008–V010,V017 |
+| LO3 | Concepts 4–5; P005/P006 | A001/A003 | A007 | V004,V010–V016,V018–V023; edge results |
+| LO4 | Concept 6; P003/P004 | A004 | A008 | V006/V007/V024; edge results |
 
-### Solve — M03-P001 (original worked example)
-
-Given: cyclic lengths 55, 25, 60, 40 mm. Find whether the chain can close and the inversion when each link is fixed.
-
-1. Closure: longest 60 mm, remaining sum 120 mm. Since 60 < 120, nondegenerate closure is possible.
-2. Identify s=25 mm, l=60 mm, p=55 mm and q=40 mm. Then s+l=85 mm, p+q=95 mm. The strict Grashof condition is satisfied.
-3. Ground link 1 (55 mm): adjacent to shortest, crank-rocker. Ground link 2 (25 mm): shortest, double-crank. Ground link 3 (60 mm): adjacent to shortest, crank-rocker. Ground link 4 (40 mm): opposite shortest, double-rocker.
-4. In a crank-rocker, distinguish the crank from the rocker before selecting the driven link.
-
-The numerical comparisons above follow directly by arithmetic; no independent production model or browser test has been run.
-
-### Unseen practice — M03-P002 (draft)
-
-Connected lengths are 40, 20, 60, 45 mm. Is the chain a strict Grashof chain? What happens if the 45 mm link is fixed? Reveal after an attempt: longest 60 < 105 mm, s+l=80 mm and p+q=85 mm. The chain is strict Grashof; 45 mm is opposite the 20 mm link, so it is a double-rocker inversion. Feedback distinguishes cyclic position from sorted length.
-
-### Assessment and summary — initial scope
-
-M03-A002 (LO2): distinguish an impossible chain (100,20,30,40 mm), a degenerate chain (90,20,30,40 mm), and an admissible change-point chain (50,20,40,30 mm). Ask for the closure and Grashof comparisons before revealing the category. M03-A003 (LO3) and M03-A004 (LO4) will use the final model states and independently reviewed assessment rules. An LO1 identification task, diagram assets, full hints, retry rules and summary remain pending.
+S1 notes support the core terminology and classical mechanisms; S2 supports the six-section route and P001 original givens. The new derivations, teaching text, numeric practices, diagnostics and alternate cases are authored additions, not material asserted to occur in the teaching notes. P001 retains its source arithmetic and repairs the boundary treatment; P002–P006 are original worked/practice cases (P003/P005 based on independently checked fixtures). No source numerical problem outside the M03 scope has been silently converted to a fixture. Keep all permission-restricted original material outside public Git; final original-content license and faculty review pending.
 
 ## 4. Topic-specific GUI and interaction contract
 
-Scientific controls, preset defaults, event messages, valid angles, branch selection, sampling, playback and recovery are specified in §2 and shall not be duplicated here. Increment 3 will complete SVG presentation, labelled geometry and plot/table layout, progressive disclosure, keyboard and nonvisual equivalents, exact comparison and assessment interactions, and evidence/export field selection. Follow master U1–U6 and E1–E2. No unsupported control is to be presented as working.
+Use master U1–U6, E1–E2. The following is the exact topic-specific arrangement; no separate GUI SSOT. Scientific controls and motion semantics are owned by §2, not this view. The diagram and controls implement that contract; static figures are original teaching illustrations only.
+
+### 4.1 Six section layouts
+
+| Route | Visible content in order | Primary action |
+|---|---|---|
+| intro | Title, application, F01, driving question, three-minute prerequisite refresher, four objectives, time | Explore concepts |
+| concepts | Six numbered concept sections, diagrams F01–F03 beside text where width allows, prediction reveals, optional mathematics | Try in lab |
+| experiment | Guided/Explore selector, selected activity and prediction, parameter/diagram workspace, metrics, plots, observations, details | Play or record observation, depending on activity |
+| solve | Basic worked/practice pair P001–P002, intermediate P003–P004, advanced P005–P006; progress within a problem; lab case buttons | Next step / Check answer |
+| assessment | Four independent cards A005–A008, objective status summary, context-specific build or observation panel linked to lab | Check / Try again |
+| summary | Six takeaways, formula table, limits, next topic, print | Print summary |
+
+At wide workspace use 304 px parameter column and flexible right side (master U2), 16 px gap; diagram first within right side, playback immediately below it, then metrics and plots. On mobile use task, diagram/playback, essential parameter group, results, observation, expandable advanced parameters and details. No nested full-screen canvas or mandatory sideways scrolling. Topic figures and SVG live view scale down proportionally; all controls remain native focusable. The scene retains minimum 280 CSS px height desktop, 240 mobile; labels must not be clipped. Diagram drawing space may be enlarged by a labelled "Expand diagram" toggle (same model/cursor, no new run).
+
+### 4.2 Workspace controls and states
+
+Default R01 paused, Guided A001 step 1. Guided activity step shows only task-critical controls: A001 frame/preset and input selection, A002 four lengths, A003 preset/cursor, A004 angle and point selection. Other effective inputs displayed in compact read-only case summary, with "Explore all parameters" opening Explore and preserving current case. Returning to a guided activity reloads its exact preset after confirmation if unsaved observations would be lost. Never hide the branch state. Explore controls: preset select (R01–R09), four paired length sliders/number fields, fixed link select, legal adjacent input select, branch +/− segmented buttons (also text-labelled), coupler u/v paired fields. Bounds/steps/default per §2.2; field labels "Link 1 length (mm)" etc., roles shown beside IDs. Frame selection commits one transaction including legal input replacement, never a transient invalid role. If changing lengths is physically infeasible, show diagnostic; do not silently revert.
+
+Playback strip: Play/Pause, direction Reverse, Step backward and forward 1°, exact angle field and slider, rate select, event buttons for the current interval, Reset preset. Play disabled while editing or invalid run/query, except exact tangent with allowed reverse direction chosen per §2.8. At event show reason and "Reverse into reachable range" when available; at internal change point use "Choose another angle"; coincidence uses "Choose a reachable angle". Scrub stops playback. Reset restores current selected preset (not global defaults unless R01); separate "Default example" loads R01. Resolve §2.8 wording: reset default refers to R01; other preset reset restores that preset exactly. Direction/rate reset to CCW/1×. Every status uses explicit text, not color alone.
+
+In Guided, "Record observation" captures requested task step only; show saved value and exact case summary. A002 invalid-run capture records diagnostic category and supplied lengths only; A003 invalid-angle capture records run ID and requested angle/reason. Such observations are not scientific numeric exports. In Explore, "Save run" and export available only for valid or event-limited run with valid or unique tangent current query; disabled for active incomplete edit, invalid input, unreachable or underdetermined cursor. A full-run export can contain invalid rows from its defined sample domain once a valid current query is restored, with reason per E2.
+
+### 4.3 Diagram and accessible interpretation
+
+Use SVG equal-aspect mapping of mathematical SI x,y into screen x,−y. Compute scene extents from O,D and all valid sampled A,B,P positions for current run/branch, including optional curve point; pad physical bounds by 10% plus label margins (minimum 24 px). Preserve scale throughout playback and during cursor-only changes; recompute fit on run change, resize or explicit Fit. Zoom is display-only, never changes dimensions; Fit and Reset zoom available. If geometry invalid, show labelled fixed pivots only when valid roles/length exist, and the diagnostic; no previous moving geometry as current. If query fails within valid run, show fixed ground and diagnostic, optionally input A as a labelled known position only if model supplies valid partial data. Do not draw an invented B.
+
+Ground OD gray with fixed-pivot support hatching; input OA blue solid, coupler AB teal solid, output DB violet solid; joint circles, permanent Link IDs and role labels. Crossing in the drawing is not a joint unless the defined endpoint coincides. At coincident known joints use offset label callouts rather than displacing physical coordinates. P orange dot, dashed orange curve with gap/event segmentation as §2.8. Dimensions and input angle arc toggles (default on for lengths/θ; optional for others). Transmission angle arc centred at B between BA and BD, smaller included arc in [0,π]; label μ. If μ=0 or π use aligned annotation, not a misleading tiny arc. An optional "Show circles" overlay draws actual circles A radius b and D radius c for regular/tangent poses and known A at unreachable cursor; show both possible intersections as faint markers only when explicitly requested. Alternate branch markers must be computed via owner query and labelled "other branch", not treated as current evidence. Do not show marker at coincidence. Legend with role names, line styles and units; no color-only interpretation.
+
+Nonvisual equivalent: live textual snapshot on demand, e.g. "Frame Link 1, input Link 2, coupler Link 3, output Link 4; angle 60 degrees, Branch plus; A and B coordinates ...; transmission angle ...; reachable range ...". A "Read current position" action updates this snapshot without speaking every frame. Tabular exact positions accessible below diagram. Keyboard navigation reaches every control, including event jumps and branch selection. Reduced-motion preference keeps paused and disables decorative transitions; learner can explicitly choose Play. No mandatory drag.
+
+### 4.4 Results, plots and comparison
+
+Three primary metrics: chain/inversion classification, selected input reachability ("Full revolution", "Full angular coverage with events", or "Limited arc"), included transmission angle μ (with units). Closure and G margins, role identities and both input flags are shown in "Why this result?" expandable explanation, using the exact arithmetic. Acute equivalent appears in details explicitly labelled. The angle-domain strip spans 0°–360° (green plus text/pattern for reachable, neutral hatched unreachable, marked tangency/coincidence events with accessible jump buttons). Candidate coverage differs from unique query validity; near-event guards described on event inspection, not exaggerated as a visible physical gap.
+
+Two synchronized views: (1) plot μ (degrees) vs θ (degrees), axes fixed 0–180 and 0–360 respectively; optional acute equivalent dashed, optional 40–140 guideline only with "design guideline" label. (2) spatial coupler path in diagram (x,y mm, equal aspect), no second duplicate plot necessary. Exact cursor marker from owner query; if invalid, show vertical cursor and reason with no y-value. Hover is supplemental; keyboard range/angle field and table give identical query. Use §2.8 grid and split at events; never bridge infeasible or underdetermined portions. A tangent is a valid isolated point with distinct marker; do not join across event. Optional detailed table of sample angle, status, A/B/P coordinates, φ,ψ,μ,μa and residual; table pagination 50 rows, labelled local scroll, exact values in CSV. Orientation is principal wrapped angle, not an unwrapped revolution count. No output swing extrema or torque inferred from a coarse curve. If student needs a rocker range, display input domain from analytic result and other-input flags rather than approximate output extremes.
+
+Compare: "Pin as A" saves immutable valid run plus cursor/coordinate convention. Change one parameter/branch or coupler point; "Compare with A" displays A and current B with explicit parameter difference, same units and θ-axis, no automatic rescaling mismatch. Scientific comparison requires same model/version/convention; for different frame/input roles show two independent diagrams with their own O/D origins and explicitly labelled "different reference frames", no overlaid spatial paths or point-coordinate subtraction. For same roles, same spatial scale and origin on both diagrams, union of extents. Curves keep gaps separately; cursor query applied to each run, invalid reason shown separately. A004/A008 compare u=0 vs u=.5; classification/μ equal but P curve differs. No pin of stale or failed run.
+
+### 4.5 Evidence and export
+
+Student observations keyed by activity/step, expected case, prediction, response, exact run ID (if any), cursor, diagnostic or valid outputs, own note, timestamp. A/B references immutable runs. Export under master E2: JSON full run, input, output roles, domain/events and validity, cursor, sampling step, convention/version and provenance; CSV sampled θ_rad, θ_deg, branch, status, reason, A_x_m,A_y_m,B_x_m,B_y_m,P_x_m,P_y_m,phi_rad,psi_rad,mu_rad,acuteMu_rad,closureResidual_m; valid/event-limited tangent rows finite, missing quantities empty with reason. Include exact event and 0/360 rows. Metadata companion records grid and model identity. Never export pixels, rounded display values or inferred speed. Invalid-run diagnostic-only task record remains an observation in notebook/print, not a successful run result. Export/print not graded. Printable lab record: objective, given dimensions/roles, prediction, diagram at selected valid query, comparison or observation table, explanation and model limitations. Accessible state announcements on capture, failed input and recovery; no excessive live-region updates.
+
+### 4.6 Required browser acceptance scenarios (planned, not executed)
+
+1. Direct intro route and all six navigation links, back/forward, reload, mobile drawer, prerequisite refresher and no draft routes public.
+2. Guided A001: R01–R04 exact case switch, role labels, fixed frame, both input flags, event jump; record observed type and explanation, then assess alternate case.
+3. Invalid geometry A002: C<0 then C=0 then valid equality; no fake pose, diagnostic-only observation; correct input restores one valid run, previous result not current.
+4. R05: 90° valid→180° invalid→exact upper event→Reverse; step and play at both directions, seam wrap with no event, stop at first event even on long display frame.
+5. R06/R07/R08: exact change point, both branches, coincident-centre diagnostic, no auto crossing; typed near event versus exact event jump, numerical guard and recovery. Test reset for every preset.
+6. R09 both branches; point P at A, midpoint and offset; exact diagram/table/plot consistency against fixtures, labels when joints align and viewport resizes. Confirm traces do not bridge holes or events.
+7. P001–P006 reveal order, numeric/unit tolerance, wrong-answer feedback, open exact lab case; alternate assessment cases A005–A008 and build-run identity; incomplete/invalid edits cannot pass.
+8. Compare same frame u changes and different frames; check units, union fit, invalid query labels; save/reload/import re-solve/CSV reparse, event rows and no stale export; notebook quota and unavailable storage.
+9. Keyboard-only run and task, visible focus, native labels, 200% zoom/320 px reflow, reduced motion, actual screenshots across master browser/viewports, screen reader and axe; physical-device and performance tests per master Q1/Q2.
 
 ## 5. Verification cases and source approval
 
@@ -287,19 +474,33 @@ Regeneration/check command after Node is available: `node topics/M03-four-bar/te
 
 Before topic approval/production qualification, independently verify near-boundary cases on both sides of each event, exact 0/π/2π, coincident limit, almost tangent factorized solver, rejected lattice/adjacency/branch inputs, malformed JSON, near-event guard and invalid versus singular status, all margins, both role domains, orientation signs and coupler point identities. Test every preset, exact event jump, cyclic relabelling, reversed input orientation, reflection, uniform scaling of lengths where both sets lie on grid, residuals for all links, candidate intervals and event list. Compare run identity for equivalent canonical inputs, distinct changed branch/settings and cursor independence. Execute grid refinement 1°/0.5°/0.25° as §2.8 and verify endpoint inclusion, no line through holes/events, bounded tessellation, no stale query. Oracle's small roundoff tolerance for reference tangencies is not production domain logic; test exact and near-event semantics directly against §2.6. Test deterministic seeded generation only if introduced in increment 3.
 
-Browser, student, source rights, learning, accessibility and export gates remain blocked. Increment 3 will complete the objective→activity→assessment→fixture mapping, approved student-facing problem solutions and precise browser scenarios under master Q1. Source notes and prototype remain reference-only; no permission-restricted originals in Git.
+Browser, student, source rights, learning, accessibility and export gates remain blocked. The proposed objective mapping, authored solutions and browser scenarios are in §3–4; approvals and execution remain pending. Source notes and prototype remain reference-only; no permission-restricted originals in Git.
+
+### 5.3 Increment 3: executed edge and content reference checks
+
+Files [tests/edge-reference.mjs](tests/edge-reference.mjs) and [tests/edge-results.json](tests/edge-results.json) contain the exact executed test-only function and numerical outputs. Verified Git blobs `8ed1496ff9ea4e46fe5e72e84a84eec6c9547819` and `3baad9f9eb7acaf3a9288f3333dc1df111855e7b`. Executed in a JavaScript tool runtime on 2 December 2026, not in pinned production CI. Both branches checked at regular near-event poses, exact inner/outer tangencies and reflected events, infeasible exterior, near-event guard, seam, coincident equal/unequal circles, parallelogram and change-point. The edge formulation uses stable L,H factors as in §2.5; it is a candidate algorithm check and residual test, not independent high-precision expected coordinates for every near-singular pose.
+
+| Check | Measured result |
+|---|---:|
+| Explicit edge queries | 60/60 expected status and finite-pose closure checks passed |
+| Maximum closure residual among these edge queries | 2.1316282072803006e−17 m |
+| Geometries used for 1°/0.5°/0.25° common-grid checks | 5 |
+| Common-coordinate exact query comparisons | 5,426; identical within same executed runtime |
+| Cancellation counterexample | θ=π−1e−9 rad; g,a,b,c=50,20,50,20 mm; naive d rounds to 70 mm, stable h=1.4285715467719585e−11 m |
+
+The common-grid check included exact events and regular angles, not the full production midpoint/tessellation/plot contract. It checks shared coordinate values, not global curve convergence; endpoint markers, invalid gaps, view-scale midpoint/chord error and rendering remain production tests. Test-only oracle uses small reference tolerance; runtime event identity and all schemas still require production tests. The reference-derived P004, P006, A004 angle comparisons and R04/R05 limits are in edge-results.json. Run `node topics/M03-four-bar/tests/edge-reference.mjs --check` after toolchain lock. The Node wrapper has not yet run in CI. Independent reviewer must check boundary algorithm and source/rights before approval.
 
 ## 6. Implementation and readiness
 
-Existing test-only files: tests/reference.mjs and tests/fixtures.json. Proposed production files only after approval: topic.ts, lesson.ts, model.ts, Lab.tsx and cleared assets/. No other normative topic specification is needed. M03 owns the four-bar position geometry; K01/K05 may consume the proposed public model API in §2.7 after review and approval.
+Existing test-only files: tests/reference.mjs, tests/fixtures.json, tests/edge-reference.mjs and tests/edge-results.json. Original candidate figures: assets/anatomy.svg, assets/branches.svg and assets/reachable-range.svg. Proposed production files only after approval: topic.ts, lesson.ts, model.ts, Lab.tsx; reuse approved figures. Do not build draft topic into production registry. No other normative topic specification is needed. M03 owns the four-bar position geometry; K01/K05 may consume the proposed public model API in §2.7 after review and approval.
 
 | Gate | Status | Evidence / blocker |
 |---|---|---|
-| Topic SSOT and independent science review | BLOCKED | Increment 2 geometry contract and executed reference comparisons; independent faculty review and adversarial tests pending |
-| Source/rights and faculty content review | BLOCKED | Source provenance recorded; rights and review pending |
-| Scientific and content tests | BLOCKED | Reference checks executed; production scientific/content tests not implemented/executed |
+| Topic SSOT and independent science review | BLOCKED | Increment 3 consolidated draft; initial and edge reference checks executed; independent faculty review and remaining adversarial tests pending |
+| Source/rights and faculty content review | BLOCKED | Source provenance, authored learning content and original figure candidates recorded; rights/licensing and faculty review pending |
+| Scientific and content tests | BLOCKED | Reference and initial edge checks executed; production scientific/content tests not implemented/executed |
 | Integrated browser/UX/accessibility | BLOCKED | No application |
 | Performance/security/export | BLOCKED | Not tested |
 | Candidate approval and release smoke | BLOCKED | Not deployed |
 
-Next increment 3: finish student-facing learning content, original diagrams, guided and exploratory activities, worked and unseen problems, objective-aligned assessment, exact GUI and evidence contract within this same SSOT. Resolve remaining numerical edge checks and review gates before approving production implementation.
+Next task: focused M03 specification closure review (math, authored solutions, source rights, figure legibility, learning/GUI completeness and master consistency), resolve remaining findings, seek owner approval of master and topic, and lock the toolchain before the first common-platform/M03 production vertical slice. No additional normative document.
