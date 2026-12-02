@@ -1,0 +1,23 @@
+{
+  "scope": "Interior and near-boundary comparison of proposed floating-point factors against independent 80-decimal mpmath bearing/cosine-law reference; not production implementation.",
+  "seed": 20261202,
+  "randomChainsAttempted": 120,
+  "geometrySets": 114,
+  "poseComparisons": 4104,
+  "maxCoordinateErrorM": 3.94177467393486e-12,
+  "maxTransmissionAngleErrorRad": 4.888834365033435e-11,
+  "maxClosureResidualM": 3.979039320256561e-16,
+  "worstCoordinateCase": {
+    "rolesMm": [
+      135,
+      146,
+      130,
+      144
+    ],
+    "thetaRad": 6.2214894208735245,
+    "branch": 1,
+    "positionErrorM": 3.94177467393486e-12
+  },
+  "python": "3.13.5",
+  "mpmath": "1.3.0"
+}
