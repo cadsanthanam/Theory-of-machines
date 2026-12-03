@@ -35,7 +35,7 @@ export function ScaffoldShell({build,children}:{build:BuildInfo;children:ReactNo
     <header className="app-header">
       <button ref={menu} className="icon-button" type="button" aria-label={desktop?(collapsed?'Expand course sidebar':'Collapse course sidebar'):'Open course navigation'} aria-expanded={desktop?!collapsed:drawerOpen} aria-controls={desktop?'desktop-course':'course-drawer'} onClick={openMenu} title="Course navigation"><MenuIcon/></button>
       <Link className="brand" to="/"><strong>Theory of Machines</strong><small>Virtual laboratory</small></Link>
-      <span className="header-preview" aria-label="Development preview, not a qualified release"><span>Development </span>Preview</span>
+      <span className="header-preview"><span aria-hidden="true" className="wide-preview">Development </span><span aria-hidden="true">Preview</span><span className="sr-only">Development preview, not a qualified release</span></span>
       <button className="icon-button" aria-label={theme==='light'?'Switch to dark theme':'Switch to light theme'} aria-pressed={theme==='dark'} title="Toggle colour theme" onClick={changeTheme}><ThemeIcon theme={theme}/></button>
       <Link className="icon-button" to="/help" aria-label="Help" title="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 3m0 2v.2"/></svg></Link>
     </header>
