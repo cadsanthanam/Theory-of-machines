@@ -14,7 +14,8 @@ test('first topic lesson is isolated from production and functional in preview',
  await page.getByRole('button',{name:'Undo'}).click();await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
  await page.screenshot({path:info.outputPath('joint-experiment.png'),fullPage:true});
  await page.getByRole('link',{name:'Assessment',exact:true}).click();
- const card=page.locator('article.exercise-card').nth(6);
+ await page.getByRole('button',{name:'Question 7',exact:true}).click();
+ const card=page.locator('article.exercise-card');
  await card.getByLabel('Signed travel (mm)').fill('8');await card.getByLabel('Independent freedoms').fill('1');await card.getByLabel('Restraints').fill('5');await card.getByRole('button',{name:'Check response'}).click();await expect(card.getByRole('status')).toContainText('Correct.');
  await expect(page.getByText('Response saved in your notebook.')).toBeVisible();
  await page.getByRole('link',{name:'Review saved responses'}).click();await expect(page.getByText('Question 7: Correct')).toBeVisible();
