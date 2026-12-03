@@ -1,7 +1,7 @@
 name: Production platform CI (no deployment)
 on:
   push:
-    branches: [main, w1-production-bootstrap, w2-course-scaffold, learner-interface-v2]
+    branches: [main, w1-production-bootstrap, w2-course-scaffold, learner-interface-v2, first-topic-react]
     paths:
       - 'src/**'
       - 'scripts/**'
@@ -89,11 +89,11 @@ jobs:
           const unit=JSON.parse(readFileSync('w1-evidence/unit-results.json'));
           const browser=JSON.parse(readFileSync('w1-evidence/browser-results.json'));
           assert.equal(unit.success,true);
-          assert.equal(unit.numTotalTests,16);
-          assert.equal(unit.numPassedTests,16);
+          assert.equal(unit.numTotalTests,19);
+          assert.equal(unit.numPassedTests,19);
           assert.equal(unit.numPendingTests,0);
           assert.equal(unit.numTodoTests,0);
-          assert.equal(browser.stats.expected,24);
+          assert.equal(browser.stats.expected,27);
           assert.equal(browser.stats.unexpected,0);
           assert.equal(browser.stats.skipped,0);
           assert.equal(browser.stats.flaky,0);
@@ -104,7 +104,8 @@ jobs:
           assert.equal(count('all 312 canonical section routes'),6);
           assert.equal(count('responsive shell'),3);
           assert.equal(count('preview-only exact M03 bytes'),3);
-          console.log('Required suite coverage verified: 16 unit tests, 24 browser tests, 1872 canonical route checks and 180 reflow checks in '+process.env.TOMM_BUILD_MODE+' build.');
+          assert.equal(count('first topic lesson is isolated'),3);
+          console.log('Required suite coverage verified: 19 unit tests, 27 browser tests, 1872 canonical route checks and 180 reflow checks in '+process.env.TOMM_BUILD_MODE+' build.');
           NODE
       - name: Retain test reports and exact built bytes
         if: always()
