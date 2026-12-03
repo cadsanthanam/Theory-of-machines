@@ -1,6 +1,6 @@
 # M03 — Four-bar chain and inversions
 
-Revision: 0.4 | Status: draft (closure review candidate) | Master: v0.2, approval pending | Reviewer: pending
+Revision: 0.5 | Status: draft (layout alignment only; scientific/content review pending) | Master: v0.3 | Reviewer: pending
 
 This revision consolidates the scientific and teaching contract after a focused closure review and adds independent high-precision reference evidence. It remains a review candidate, not an approved topic specification. The master and template are the GitHub versions imported in December 2026. Subsequent increments extend this file in place. No code or release is authorized by this draft.
 
@@ -394,7 +394,7 @@ Use master U1–U6, E1–E2. The following is the exact topic-specific arrangeme
 | assessment | Four independent cards A005–A008, objective status summary, context-specific build or observation panel linked to lab | Check / Try again |
 | summary | Six takeaways, formula table, limits, next topic, print | Print summary |
 
-At wide workspace use 304 px parameter column and flexible right side (master U2), 16 px gap; diagram first within right side, playback immediately below it, then metrics and plots. On mobile use task, diagram/playback, essential parameter group, results, observation, expandable advanced parameters and details. No nested full-screen canvas or mandatory sideways scrolling. Topic figures and SVG live view scale down proportionally; all controls remain native focusable. The scene retains minimum 280 CSS px height desktop, 240 mobile; labels must not be clipped. Diagram drawing space may be enlarged by a labelled "Expand diagram" toggle (same model/cursor, no new run).
+Use the master U2 simulation-first workspace: key metrics above the flexible scene, a 290–320 px parameter column on the right and secondary plots below; playback adjacent to the scene, above it on compact laptops and after it on narrow mobile. On mobile use task, key metrics, diagram/playback, essential parameter group, secondary results, observation, expandable advanced parameters and details. No nested full-screen canvas or mandatory sideways scrolling. Topic figures and SVG live view scale down proportionally; all controls remain native focusable. The scene retains minimum 280 CSS px height desktop, 240 mobile; labels must not be clipped. Diagram drawing space may be enlarged by a labelled "Expand diagram" toggle (same model/cursor, no new run).
 
 ### 4.2 Workspace controls and states
 
