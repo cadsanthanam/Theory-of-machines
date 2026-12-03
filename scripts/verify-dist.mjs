@@ -11,7 +11,8 @@ const lockSha256=sha(readFileSync('package-lock.json')),catalogueSha256=sha(read
 const registry=readFileSync('src/topic-registry.ts','utf8'),registrySha256=sha(registry);
 const mode=process.env.TOMM_BUILD_MODE??'production';
 if(!['production','preview'].includes(mode)||info.mode!==mode||info.commit!==commit||info.lockSha256!==lockSha256||info.catalogueSha256!==catalogueSha256||info.buildId!==sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha256,mode})))throw new Error('Invalid build identity');
-if(registry.includes('load: () => import('))throw new Error('W2 scaffold cannot include eligible topics until their approved renderer is implemented');
+if(mode==='production'&&registry.includes('load: () => import('))throw new Error('Production must exclude the draft lesson');
+if(mode==='preview'&&!registry.includes('M01-links-joints/topic'))throw new Error('Missing authorized first-topic review');
 writeThirdPartyNotices(resolve(root,'third-party-notices.txt'));
 writeFileSync(resolve(root,'robots.txt'),'User-agent: *\nDisallow: /\n');
 const legacy={'index.html':'fbc65bfb84c42061442aae4863b4b85ed31910f4','style.css':'d82192e5dab4f6fc1549a4c42aeac1f225e81c89','app.js':'a1cb4a76d46499ca4d487d258ef6a71c038772f9'};
@@ -50,5 +51,5 @@ if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'W2 course scaffold; no production lessons or release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
 console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,reviewCount}));
