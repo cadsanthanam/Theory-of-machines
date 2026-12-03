@@ -2,14 +2,16 @@
 import {canonicalJson,createRun,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,plain} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
-import {activities,questions} from './lesson';
+import {activities,questions,activityIds,questionIds} from './lesson';
 import type {Exercise} from './lesson';
 import {metadata} from './topic';
 import {angular,coordLabel,joints,pose,validate} from './model';
 import type {JointCase,Pose} from './model';
 import {evidenceFromJointQuery,jointModel,validateJointSnapshot} from './run';
-export type JointEvidence=ReturnType<typeof evidenceFromJointQuery>;
+export type JointEvidence=Omit<ReturnType<typeof evidenceFromJointQuery>,'contentVersion'>&{contentVersion:'0.1.0'|'0.2.0'};
 const base=['schemaVersion','topicId','modelVersion','contentVersion','appCommit'];
+const previousContent='0.1.0';
+const supportedContent=(value:unknown)=>value===previousContent||value===metadata.contentVersion;
 const commit=/^[a-f0-9]{40}$/;
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const same=(a:unknown,b:unknown)=>canonicalJson(a)===canonicalJson(b);
@@ -36,10 +38,25 @@ function samePose(expected:Pose,actual:unknown):boolean{
     expected.f===actual.f&&expected.c===actual.c&&same(expected.effective,actual.effective)&&
     nearArray(expected.pM,actual.pM)&&nearArray(expected.R,actual.R)&&nearArray(expected.anchorsM,actual.anchorsM);
 }
+// The comparison task requires motion, not simply visiting the home poses.
+export function matchesComparison(joint:string,p:Pose):boolean{
+  const rotation=Math.abs((p.effective.gRad??0)*180/Math.PI-45)<=.1;
+  const travel=Math.abs((p.effective.sM??0)-.01)<=.0001;
+  return joint==='R'?rotation:joint==='P'?travel:joint==='C'&&rotation&&travel;
+}
+export function checkModelAnswer(index:number,values:readonly string[],p?:Pose):boolean{
+  const exercise=questions[index];
+  if(!exercise)return false;
+  if(index<6)return checkAnswer(exercise,values);
+  if(!p)return false;
+  // The run owns numerical truth; authored tolerances and the qualitative answer remain in lesson.ts.
+  const expected=index===6?[p.pM[2]*1000,p.f,p.c]:[p.f,p.c,'No'];
+  return checkAnswer({...exercise,fields:exercise.fields.map((f,i)=>({...f,value:expected[i]!}))},values);
+}
 export async function revalidateJointEvidence(raw:unknown):Promise<JointEvidence>{
   if(!exact(raw,['schemaVersion','topicId','modelVersion','contentVersion','run','cursorSI','query','assumptionsId'])||
     raw.schemaVersion!==1||raw.topicId!==metadata.id||raw.modelVersion!==metadata.modelApiVersion||
-    raw.contentVersion!==metadata.contentVersion||raw.assumptionsId!=='ideal-rigid-bilateral-joints-v1'||
+    !supportedContent(raw.contentVersion)||raw.assumptionsId!=='ideal-rigid-bilateral-joints-v1'||
     typeof raw.cursorSI!=='number'||!Number.isFinite(raw.cursorSI)||!exact(raw.run,['runId','input','result']))
     throw Error('Unsupported scientific evidence.');
   const input=validateJointSnapshot(raw.run.input);
@@ -47,7 +64,7 @@ export async function revalidateJointEvidence(raw:unknown):Promise<JointEvidence
   const query=jointModel.query(run,raw.cursorSI);
   if(run.result.status!=='valid'||query.status!=='valid'||!same(run,raw.run)||!exact(raw.query,['status','data','diagnostics'])||raw.query.status!=='valid'||!same(query.diagnostics,raw.query.diagnostics)||!samePose(query.data,raw.query.data))
     throw Error('Saved scientific results do not match the re-solved joint pose.');
-  return evidenceFromJointQuery(run,raw.cursorSI,query);
+  return immutableJson({...evidenceFromJointQuery(run,raw.cursorSI,query),contentVersion:raw.contentVersion as '0.1.0'|'0.2.0'});
 }
 function responses(exercise:Exercise,raw:unknown):string[]{
   if(!Array.isArray(raw)||raw.length!==exercise.fields.length||raw.some((v,i)=>typeof v!=='string'||v.length>200||!v.trim()||
@@ -71,7 +88,7 @@ function legacyPose(data:Record<string,unknown>):void{
   requireThat(samePose(pose(s),data.result),'Historical pose does not match the supported model.');
 }
 function validCommon(d:Record<string,unknown>):void{
-  requireThat(d.topicId===metadata.id&&d.modelVersion===metadata.modelApiVersion&&d.contentVersion===metadata.contentVersion&&
+  requireThat(d.topicId===metadata.id&&d.modelVersion===metadata.modelApiVersion&&supportedContent(d.contentVersion)&&
     typeof d.appCommit==='string'&&commit.test(d.appCommit),'Unsupported topic, model, content or application version.');
 }
 function present(summary:string,objective:string,rows:[string,string][],captures:JointEvidence[],correctQuestion?:number):NotebookPresentation{
@@ -103,10 +120,10 @@ async function historical(record:ReviewRecord,d:Record<string,unknown>):Promise<
   const common=v===1?base:['modelVersion','contentVersion'];
   if(v===1)validCommon(d);
   if(record.kind==='note'){
-    requireThat(v===undefined&&exact(d,['section','contentVersion'])&&d.contentVersion===metadata.contentVersion&&
+    requireThat(v===undefined&&exact(d,['section','contentVersion'])&&d.contentVersion===previousContent&&
       typeof d.section==='string'&&sections.includes(d.section),'Unsupported historical note.');
   }else{
-    requireThat(d.modelVersion===metadata.modelApiVersion&&d.contentVersion===metadata.contentVersion,'Unsupported historical model/content.');
+    requireThat(d.modelVersion===metadata.modelApiVersion&&d.contentVersion===previousContent,'Unsupported historical model/content.');
     if(record.kind==='attempt'){
       const i=questionIndex(d.question);responses(questions[i]!,d.response);
       requireThat(typeof d.correct==='boolean','Invalid historical attempt.');
@@ -127,37 +144,45 @@ async function historical(record:ReviewRecord,d:Record<string,unknown>):Promise<
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
   if(record.topic!==metadata.title||!plain(record.data))throw Error('Unknown topic record.');
   const d=record.data;
-  if(d.schemaVersion!==2)return historical(record,d);
+  if(d.schemaVersion!==2&&d.schemaVersion!==3)return historical(record,d);
   validCommon(d);
+  const current=d.schemaVersion===3;
+  requireThat(current?d.contentVersion===metadata.contentVersion:d.contentVersion===previousContent,'Unsupported record/content pairing.');
+  const historicalResult:NotebookPresentation={historical:true,summary:'Earlier preview record — retained without assessment credit.',rows:[]};
   if(record.kind==='note'){
     requireThat(exact(d,[...base,'section'])&&typeof d.section==='string'&&sections.includes(d.section),'Invalid saved note.');
-    return {historical:false,summary:'Personal note',rows:[['Section',String(d.section)]]};
+    return current?{historical:false,summary:'Personal note',rows:[['Section',String(d.section)]]}:historicalResult;
   }
   if(record.kind==='attempt'){
     const i=questionIndex(d.question),exercise=questions[i]!;
-    requireThat(exact(d,[...base,'question','correct','response',...(i>=6?['scientific']:[])]),'Invalid assessment record shape.');
+    requireThat(exact(d,[...base,'question','correct','response',...(current?['problemId']:[]),...(i>=6?['scientific']:[])]),'Invalid assessment record shape.');
+    requireThat(!current||d.problemId===questionIds[i],'Unknown assessment identifier.');
     const values=responses(exercise,d.response),captures:JointEvidence[]=[];
     if(i>=6){const c=await revalidateJointEvidence(d.scientific);
-      requireThat(matchesQuestion(i,c.run.input.parametersSI.joint,c.query.data),'Saved pose does not meet the assessment case.');
+      requireThat((!current||c.contentVersion===metadata.contentVersion)&&matchesQuestion(i,c.run.input.parametersSI.joint,c.query.data),'Saved pose does not meet the assessment case.');
       captures.push(c);}
-    const correct=checkAnswer(exercise,values);
+    const correct=current?checkModelAnswer(i,values,captures[0]?.query.data):checkAnswer(exercise,values);
     requireThat(d.correct===correct&&record.note==='Question '+(i+1)+': '+(correct?'Correct':'Try again'),'Saved assessment score does not match regrading.');
+    if(!current)return historicalResult;
     return present(correct?'Correct response':'Response needs another try',metadata.objectives[Math.floor(i/2)]!.title,
       [['Question',exercise.prompt],...exercise.fields.map((f,k):[string,string]=>[f.label,values[k]!])],captures,correct?i+1:undefined);
   }
   const i=activityIndex(d.activity),activity=activities[i]!;
-  requireThat(exact(d,[...base,'activity','prediction',...(i===1?['comparisons']:i===3?['scientific']:[])]),'Invalid observation record shape.');
+  requireThat(exact(d,[...base,'activity','prediction',...(current?['activityId']:[]),...(i===1?['comparisons']:i===3?['scientific']:[])]),'Invalid observation record shape.');
   requireThat(typeof d.prediction==='string'&&(activity.options as readonly string[]).includes(d.prediction),'Invalid saved prediction.');
+  requireThat(!current||d.activityId===activityIds[i],'Unknown activity identifier.');
   const captures:JointEvidence[]=[];
   if(i===1){
     if(!Array.isArray(d.comparisons)||d.comparisons.length!==3)throw Error('Three comparison poses are required.');
     for(const raw of d.comparisons)captures.push(await revalidateJointEvidence(raw));
     requireThat(same(captures.map(c=>c.run.input.parametersSI.joint).sort(),['C','P','R']),'Comparison must contain one pose for each required joint.');
+    requireThat(!current||captures.every(c=>c.contentVersion===metadata.contentVersion&&matchesComparison(c.run.input.parametersSI.joint,c.query.data)),'Capture the specified motion for each joint.');
   }else if(i===3){
     const c=await revalidateJointEvidence(d.scientific);
-    requireThat(c.run.input.parametersSI.joint==='H'&&Math.abs((c.query.data.effective.gRad??0)*180/Math.PI-135)<=.1,'Saved screw pose does not meet the observation case.');
+    requireThat((!current||c.contentVersion===metadata.contentVersion)&&c.run.input.parametersSI.joint==='H'&&Math.abs((c.query.data.effective.gRad??0)*180/Math.PI-135)<=.1,'Saved screw pose does not meet the observation case.');
     captures.push(c);
   }
+  if(!current)return historicalResult;
   return present(activity.title,metadata.objectives[[0,1,2,3][i]!]!.title,
     [['Task',activity.task],['Prediction',String(d.prediction)],['Observation',record.note],['Conclusion',activity.explanation]],captures);
 }

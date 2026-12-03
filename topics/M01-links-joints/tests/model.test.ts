@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest';
-import {home,pose,makeCase,jointKeys,bound,switchDrive} from '../model';
+import {home,pose,makeCase,jointKeys,bound,switchDrive,joints,transform} from '../model';
 import type {Joint,Coordinate,JointCase} from '../model';
 const near=(a:number,b:number)=>expect(Math.abs(a-b)).toBeLessThanOrEqual(1e-12+1e-8*Math.abs(b));
 it('matches signed screw, cylindrical, planar and local freedom benchmarks',()=>{
@@ -29,4 +29,25 @@ it('compares 600 boundary and seeded poses against quaternion sandwich oracle',(
  for(let k=0;k<3;k++){const v:Q=[0,0,0,0];v[k+1]=1;const col=mul(mul(q,v),qi).slice(1);out.R.forEach((r,i)=>near(r[k]!,col[i]!));near(Math.hypot(...out.anchorsM[k]!.map((x,i)=>x-out.pM[i]!)),.025);}
  const p=[c.xM??0,c.yM??0,j==='H'?.012*(c.gRad??0)/(2*Math.PI):c.sM??0];out.pM.forEach((v,i)=>near(v,p[i]!));expect(out.f+out.c).toBe(6);count++;
  }expect(count).toBe(600);
+});
+
+it('preserves orthogonality, handedness and rigid distance across joint limits',()=>{
+  for(const j of jointKeys){
+    const keys=joints[j].coords;
+    for(const sign of [-1,0,1]){
+      const coordinates=Object.fromEntries(keys.map(k=>[k,sign*bound(j,k)]));
+      const p=pose(makeCase(j,coordinates));
+      const R=p.R;
+      for(let i=0;i<3;i++)for(let k=0;k<3;k++){
+        const dot=R[i]!.reduce((sum,v,n)=>sum+v*R[k]![n]!,0);
+        expect(Math.abs(dot-(i===k?1:0))).toBeLessThanOrEqual(1e-9);
+      }
+      const [a,b,c]=R;
+      const det=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+      expect(Math.abs(det-1)).toBeLessThanOrEqual(1e-9);
+      const u:[number,number,number]=[.011,-.007,.014],v:[number,number,number]=[-.008,.004,.003];
+      const x=transform(p,u),y=transform(p,v);
+      expect(Math.abs(Math.hypot(...x.map((n,i)=>n-y[i]!))-Math.hypot(...u.map((n,i)=>n-v[i]!)))).toBeLessThanOrEqual(1e-12);
+    }
+  }
 });
