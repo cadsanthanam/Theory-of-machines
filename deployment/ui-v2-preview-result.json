@@ -1,0 +1,30 @@
+{
+  "scope": "Design system v2.0 native React public review; UI-06 freeze and production release not authorized",
+  "approvedDesignCandidate": "6ac304f37a3ba0ab966e7900644102b771b6cfff",
+  "approvedMasterCommit": "6e01827a0263736015ac21b90c7dddd8d5f79b48",
+  "sourceCommit": "937267dc3765abff2743c5b18696c397561b1156",
+  "promotionCommit": "5e68805c2c089a3a88a3f1cf7a715bb351f56364",
+  "dependencyResolutionRun": 47110811671,
+  "lockImportRun": 47110972038,
+  "qualificationRun": 47112590048,
+  "promotionRun": 47113667729,
+  "smokeJob": 144279249763,
+  "verifiedAtUtc": "2026-12-03T13:15:46.7200425Z",
+  "url": "https://cadsanthanam.github.io/Theory-of-machines/",
+  "buildId": "5c2b365711739eb39ae4dd0042158468c2f450ceaaf9e952d7d7c88babf0e89e",
+  "archiveSha256": "bfaaf0a7436b28ee084eb7db23e3f3825b5ce1a12b22ea4d66bd1734a8b53034",
+  "publicFilesVerified": 13,
+  "rollback": "not required",
+  "unitTests": 38,
+  "browserTests": 66,
+  "routeChecks": 3744,
+  "responsiveChecks": 360,
+  "dependencyAuditFindings": 0,
+  "protected": "M01 model and lesson, TOPICS, notebook storage, M03 SSOT and frozen preview files unchanged",
+  "open": [
+    "UI-06 owner browser review; 1280x720 playback bottom exceeds viewport by about 24 px; refine geometry occupancy",
+    "First-topic 3D policy and separate approval; current SVG projection is not WebGL",
+    "Full shared layout fixture coverage, Q2 performance and device measurements, manual accessibility/200% zoom, complete E1/E2/S2/S3 and learning qualification",
+    "Independent faculty/science, rights, production host/headers and formal release"
+  ]
+}
