@@ -1,0 +1,37 @@
+/* Design system v2.0. Shared semantic source; theme changes are display-only. */
+@import "tailwindcss" source(none);
+@source "../";
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--soft);
+  --color-selected: var(--accent-soft);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-divider: var(--border);
+  --color-control: var(--control-border);
+  --color-primary: var(--accent);
+  --color-on-primary: var(--on-accent);
+  --color-stage: var(--stage);
+  --color-ground: var(--ground);
+  --color-moving: var(--moving);
+  --color-coupler: var(--coupler);
+  --color-output: var(--output);
+  --color-marker: var(--marker);
+  --font-sans: "Inter Variable", system-ui, "Segoe UI", sans-serif;
+}
+:root {
+ color-scheme: light; --bg:#F5F7FA; --surface:#FFFFFF; --soft:#EEF2F7; --accent-soft:#EAF0FF;
+ --text:#162333; --muted:#475569; --border:#DFE5ED; --control-border:#7D8BA0;
+ --accent:#2559DB; --on-accent:#FFFFFF; --focus:#2559DB; --success:#0F766E; --warning:#92400E; --error:#B3321F;
+ --stage:#F7F9FC; --grid:#E6EAF0; --ground:#64748B; --moving:#2559DB; --coupler:#0F766E; --output:#7C3AED; --marker:#B45309;
+ --header-height:56px; --sidebar-width:248px; --rail-width:64px;
+ --shadow:0 1px 2px rgba(15,23,42,.08);
+}
+:root[data-theme=dark] {
+ color-scheme:dark; --bg:#0E1724; --surface:#121D2B; --soft:#1B293B; --accent-soft:#22365C;
+ --text:#DCE6F2; --muted:#A5B3C5; --border:#34465D; --control-border:#70829B;
+ --accent:#A8C0FF; --on-accent:#0E1724; --focus:#A8C0FF; --success:#5EEAD4; --warning:#F0A35A; --error:#FF8A75;
+ --stage:#101B29; --grid:#25364B; --ground:#A5B3C5; --moving:#83AAFF; --coupler:#5EEAD4; --output:#C4B5FD; --marker:#FBBF24;
+ --shadow:none;
+}
