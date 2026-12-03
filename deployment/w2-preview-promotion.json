@@ -1,20 +1,20 @@
 {
-  "scope": "unqualified W2 scaffold preview only; no production release",
-  "candidateCommit": "cef5acdcdf87cfd6747f7c2ba8b0892ef269a5c5",
+  "scope": "Learner-interface wording update; preview only; no topic release",
+  "candidateCommit": "a606893c6d8c6be11d380f92120885a8ef1d8580",
   "approvedMasterCommit": "fca6a5efada49ba40109f90cbdc31f039fd65383",
-  "qualificationRun": 47075980790,
-  "previewArtifact": 15702719651,
-  "previewArchiveSha256": "1df7a9035fe1aa22913ab75ec331c06e7d8f2da881a5d6a448bb27424729474d",
-  "previewManifestSha256": "0a487382d6c56bcb8de790ec697373455aaaf89557f45791ed563b515c64c9e4",
-  "previewBuildId": "e6fb8df9a339a3f9f975ffce56c278c4a52c7b30536eb98d18fdc61d387546ca",
-  "productionArtifact": 15704522242,
-  "productionArchiveSha256": "de8d8e42bede028d927a05557021269410976a741c092e55549448b19c8d0fe5",
-  "productionManifestSha256": "34ec354726c017d0977a68cd2956468ec293b73604eca5fc7556dbd12cdb9a03",
-  "productionBuildId": "6e02076c18cc948506cff56114c9109f0d42f9a2ae8dbf9e279c6e51ca88a6e0",
-  "rollbackRun": 47062624366,
-  "rollbackArtifact": 15697945711,
-  "rollbackCommit": "d679af0c150e949b258222bce786e18ac6d77aa8",
-  "rollbackArchiveSha256": "a98a25872e3820a44012cc7095e5eedb67a82090b43d00440dd5d0e169c269c1",
+  "qualificationRun": 47088622370,
+  "previewArtifact": 15709553421,
+  "previewArchiveSha256": "b098b919c489d004edcc46554c79311f149c478d4fdd7b968b3390fdb8bff815",
+  "previewManifestSha256": "6836eec87a6113c09ce937646f1e22e6a049fac2a24c06ba2e8f657b720e32aa",
+  "previewBuildId": "7a34e9fd197af13b45a89025db97b4fbe4fa6f558ba182343cc3725a169babb4",
+  "productionArtifact": 15709967367,
+  "productionArchiveSha256": "a4eaf8de091366fd9218835c4d0d14cc6a5cecd48ba89d99978c88973843ec99",
+  "rollbackRun": 47075980790,
+  "rollbackArtifact": 15702719651,
+  "rollbackCommit": "cef5acdcdf87cfd6747f7c2ba8b0892ef269a5c5",
+  "rollbackArchiveSha256": "1df7a9035fe1aa22913ab75ec331c06e7d8f2da881a5d6a448bb27424729474d",
+  "rollbackManifestSha256": "0a487382d6c56bcb8de790ec697373455aaaf89557f45791ed563b515c64c9e4",
+  "rollbackBuildId": "e6fb8df9a339a3f9f975ffce56c278c4a52c7b30536eb98d18fdc61d387546ca",
   "url": "https://cadsanthanam.github.io/Theory-of-machines/",
   "qualification": {
     "unitTests": 32,
@@ -24,8 +24,7 @@
     "failed": 0,
     "skipped": 0,
     "flaky": 0,
-    "previewGzipJsCss": 108553,
-    "productionGzipJsCss": 108554
+    "previewGzipJsCss": 108124
   },
-  "note": "Artifact qualification and approval to develop do not establish actual HTTPS publication; consult promotion run smoke evidence. Production release gates remain open."
+  "note": "Both qualification matrices passed. Public HTTPS publication requires promotion smoke evidence. Topic draft remains private."
 }
