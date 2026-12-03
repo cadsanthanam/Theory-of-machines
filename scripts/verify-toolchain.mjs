@@ -1,4 +1,6 @@
-import { readFileSync,writeFileSync,mkdirSync } from 'node:fs';
+import { readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -10,9 +12,30 @@ for(const [name,version] of Object.entries({...p.dependencies,...p.devDependenci
   if(!/^\d+\.\d+\.\d+$/.test(version)||l.packages['node_modules/'+name]?.version!==version)throw new Error('Unpinned direct dependency '+name);
 }
 const licences=[];
+const parentPath='node_modules/@tailwindcss/oxide-wasm32-wasi';
+const parent=l.packages[parentPath];
+const prefix=parentPath+'/node_modules/';
+const bundled=Object.entries(l.packages).filter(([path,entry])=>path.startsWith(prefix)&&entry.inBundle===true);
+if(bundled.length){
+  if(!parent?.resolved?.startsWith('https://registry.npmjs.org/')||!parent.integrity?.startsWith('sha512-')||!parent.dev||!parent.optional)throw Error('Unverified optional Tailwind WASM parent');
+  const tmp=mkdtempSync(join(tmpdir(),'tomm-bundled-'));
+  try{
+    const [packed]=JSON.parse(execFileSync('npm',['pack',parent.resolved,'--ignore-scripts','--json','--pack-destination',tmp],{encoding:'utf8'}));
+    const archive=join(tmp,packed.filename);
+    if('sha512-'+createHash('sha512').update(readFileSync(archive)).digest('base64')!==parent.integrity)throw Error('Bundled parent archive checksum mismatch');
+    for(const [path,entry] of bundled){
+      const name=path.slice(prefix.length);
+      if(!parent.bundleDependencies?.includes(name)||!entry.dev||!entry.optional||entry.resolved||entry.integrity)throw Error('Unexpected bundled dependency '+path);
+      const metadata=JSON.parse(execFileSync('tar',['-xOf',archive,'package/node_modules/'+name+'/package.json'],{encoding:'utf8'}));
+      if(metadata.name!==name||metadata.version!==entry.version||metadata.license!==entry.license)throw Error('Bundled metadata mismatch '+path);
+    }
+    console.log('Verified optional Tailwind WASM tarball and '+bundled.length+' bundled package identities');
+  }finally{rmSync(tmp,{recursive:true,force:true});}
+}
+const bundledPaths=new Set(bundled.map(([path])=>path));
 for(const [path,entry] of Object.entries(l.packages)){
   if(!path)continue;
-  if(!entry.resolved?.startsWith('https://registry.npmjs.org/')||!entry.integrity?.startsWith('sha512-'))throw new Error('Unverified registry origin/integrity '+path);
+  if(!bundledPaths.has(path)&&(!entry.resolved?.startsWith('https://registry.npmjs.org/')||!entry.integrity?.startsWith('sha512-')))throw new Error('Unverified registry origin/integrity '+path);
   licences.push({path,version:entry.version,license:entry.license??null,dev:!!entry.dev,optional:!!entry.optional});
 }
 mkdirSync('w1-evidence',{recursive:true});
