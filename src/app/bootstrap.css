@@ -50,3 +50,5 @@ main{min-width:0;padding:16px 20px 24px;scroll-margin-top:calc(var(--header-heig
 @media(pointer:coarse){.course-family li a{min-height:44px}.course-heading .icon-button{min-height:44px;height:44px;width:44px}}
 @media(max-width:899px){.global-search-trigger{width:44px;padding:0;justify-content:center;flex:none}.global-search-trigger span,.global-search-trigger kbd{display:none}.topic-heading{gap:4px}.topic-heading .eyebrow{width:100%}.topic-heading h1{font-size:24px;line-height:30px}.focus-mode main{padding:12px}}
 @media(max-width:600px){.header-notebook{display:flex;width:44px;justify-content:center;padding:0;flex:none}.header-notebook span{display:none}.search-dialog,.reference-drawer{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:12px}.topic-heading h1{font-size:24px;line-height:30px}.search-result{font-size:13px}.section-controls button{width:44px}.focus-mode .section-picker{min-width:70px}}
+
+.topic-progress{display:inline-flex;flex:none;margin-right:6px;align-self:flex-start;margin-top:3px}
