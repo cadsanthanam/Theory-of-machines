@@ -1,3 +1,6 @@
+import { lazy,Suspense } from 'react';
+import type { ComponentType } from 'react';
+import { ReviewNotebook } from './ReviewNotebook';
 import { HashRouter,Link,Navigate,Route,Routes,useNavigate,useParams } from 'react-router-dom';
 import { courseCatalogue } from '../course-catalogue';
 import { topicRegistry } from '../topic-registry';
@@ -8,6 +11,7 @@ import { CourseNav } from './CourseNav';
 import { findTopic,groupTopics,isSection,reviewHref,sectionLabels,topicPath,topicStatus } from './course-view';
 import type { BuildInfo } from './build-info';
 
+const lessons = new Map(topicRegistry.map(entry=>[entry.metadata.id,lazy(async()=>{const manifest=await entry.load() as {load:()=>Promise<{default:ComponentType<{section:SectionId}>}>};return manifest.load();})]));
 function Recovery(){
   return <><h1>Page not found</h1><p>The requested topic or section is not part of the current course catalogue.</p><Link className="primary-link" to="/topics">Browse course topics</Link> <Link to="/">Return to platform home</Link></>;
 }
@@ -36,17 +40,18 @@ function TopicPage({build}:{build:BuildInfo}){
   const {id,section}=useParams(),topic=findTopic(id);
   if(!topic||!isSection(section))return <Recovery/>;
   const preview=topicStatus(topic,build.mode)==='Preview';
+  const Lesson=build.mode==='preview'?lessons.get(topic.id):undefined;
   return <article className="topic-page">
     <div className="topic-head"><div><p className="eyebrow"><Link to="/topics">Course catalogue</Link> / {topic.family}</p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Development preview':'Coming soon'}</span></div>
     <TopicSections topic={topic} section={section}/>
-    <section className="panel placeholder" data-testid="topic-placeholder">
+    {Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
       <h2>{preview?'Four-bar development preview':'Coming soon'}</h2>
       {preview?<><p>Try the interactive four-bar demonstration while the full lesson is being prepared.</p><a className="primary-link" data-testid="legacy-review-link" href={reviewHref(section)}>Open {sectionLabels[section].toLowerCase()} preview</a></>:<p>This section is coming soon. In the meantime, explore other topics in the course.</p>}
       
       <Link to="/topics">Browse course topics</Link>
-    </section>
+    </section>}
   </article>;
 }
 function LegacyRoute(){
@@ -61,12 +66,12 @@ function Information({page}:{page:'notebook'|'help'|'about'|'privacy'|'licenses'
   return <><h1>Licenses</h1><section className="panel prose"><p>Learning materials and software are subject to their respective copyright and license terms.</p><p>The following notices describe the licenses of software used in the laboratory.</p><a className="primary-link" href="./third-party-notices.txt">Read third-party software notices</a></section></>;
 }
 export function App({build}:{build:BuildInfo}){
-  if(topicRegistry.length!==0)throw new Error('W2 scaffold has no qualified topic renderer; eligible modules require the next reviewed implementation.');
+  
   return <HashRouter><ScaffoldShell build={build}><Routes>
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
-    <Route path="/notebook" element={<Information page="notebook"/>}/>
+    <Route path="/notebook" element={build.mode==='preview'?<ReviewNotebook/>:<Information page="notebook"/>}/>
     <Route path="/help" element={<Information page="help"/>}/>
     <Route path="/about" element={<Information page="about"/>}/>
     <Route path="/privacy" element={<Information page="privacy"/>}/>
