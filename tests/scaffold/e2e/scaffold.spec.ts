@@ -1,0 +1,140 @@
+import { test,expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import type { BuildInfo } from '../../../src/app/build-info';
+const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as BuildInfo;
+const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
+const sectionList=[['intro','Introduction'],['concepts','Concepts'],['experiment','Experiment'],['solve','Solve'],['assessment','Assessment'],['summary','Summary']] as const;
+for(const base of ['/','/Theory-of-machines/']){
+  test('all 312 canonical section routes at '+base,async({page},testInfo)=>{
+    test.setTimeout(180000);
+    expect(topics.length).toBe(52);
+    const errors:string[]=[],failed:string[]=[],external:string[]=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('requestfailed',r=>failed.push(r.url()));
+    page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
+    let checked=0;
+    for(const topic of topics){
+      for(const [section,label] of sectionList){
+        await page.goto(base+'#/lab/'+topic.id+'/'+section);
+        await expect(page.getByRole('heading',{level:1,name:topic.title,exact:true})).toBeVisible();
+        await expect(page.getByTestId('current-section')).toHaveText(label);
+        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&topic.id==='M03'?'Development preview':'Coming soon');
+        await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
+        await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);
+        checked++;
+      }
+    }
+    await page.reload();
+    await expect(page.getByTestId('current-section')).toHaveText('Summary');
+    expect(checked).toBe(312);
+    expect(errors).toEqual([]);expect(failed).toEqual([]);expect(external).toEqual([]);
+    expect(await page.evaluate(()=>localStorage.length)).toBe(0);
+    await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,checked,errors,failed,external}),contentType:'application/json'});
+    console.log('Canonical routes checked',JSON.stringify({project:testInfo.project.name,mode:build.mode,base,checked}));
+  });
+}
+test('catalogue search, history, legacy links, recovery and information pages',async({page})=>{
+  await page.goto('/Theory-of-machines/#/topics');
+  const main=page.getByRole('main');
+  await expect(main.locator('[data-topic-id]')).toHaveCount(52);
+  await main.getByLabel('Search topics').fill('G06');
+  await expect(main.locator('[data-topic-id]')).toHaveCount(1);
+  await main.locator('[data-topic-id=G06]').click();
+  await expect(page.getByRole('heading',{level:1,name:'Epicyclic trains'})).toBeVisible();
+  await expect(page).toHaveURL(/#\/lab\/G06\/intro$/);
+  await page.getByRole('navigation',{name:'Learning sections'}).getByRole('link',{name:'Experiment',exact:true}).click();
+  await expect(page.getByTestId('current-section')).toHaveText('Experiment');
+  await page.getByRole('button',{name:'Next section'}).click();
+  await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await page.goBack();await expect(page.getByTestId('current-section')).toHaveText('Experiment');
+  await page.goForward();await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await page.goto('/Theory-of-machines/#assessment');
+  await expect(page).toHaveURL(/#\/lab\/M03\/assessment$/);
+  await page.goto('/Theory-of-machines/#/lab/M99/intro');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
+  await page.goto('/Theory-of-machines/#/lab/M01/invalid');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
+  for(const [route,title] of [['notebook','Notebook'],['help','Help'],['about','About the laboratory'],['privacy','Privacy'],['licenses','Licenses']]){
+    await page.goto('/Theory-of-machines/#/'+route);
+    await expect(page.getByRole('heading',{level:1,name:title,exact:true})).toBeVisible();
+  }
+  const notice=await page.request.get('/Theory-of-machines/third-party-notices.txt');
+  expect(notice.status()).toBe(200);expect(await notice.text()).toContain('react 19.1.10 (MIT)');
+  await expect(page.getByRole('link',{name:'Read third-party software notices'})).toHaveAttribute('href','./third-party-notices.txt');
+});
+test('responsive shell, accessible drawer and theme preference',async({page},testInfo)=>{
+  test.setTimeout(120000);
+  const sizes=[[320,640],[360,800],[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900],[1536,864],[1920,1080]];
+  let reflowChecks=0;
+  for(const [width,height] of sizes){
+    await page.setViewportSize({width:width!,height:height!});
+    for(const [section,label] of sectionList){
+      await page.goto('/Theory-of-machines/#/lab/M01/'+section);
+      await expect(page.getByTestId('current-section')).toHaveText(label);
+      const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+      expect(dims.scroll).toBeLessThanOrEqual(dims.width);expect(dims.body).toBeLessThanOrEqual(dims.width);
+      reflowChecks++;
+    }
+    if(width===390||width===1366)await page.screenshot({path:testInfo.outputPath('scaffold-'+width+'.png'),fullPage:true});
+  }
+  expect(reflowChecks).toBe(60);
+  await page.setViewportSize({width:1366,height:768});
+  await page.getByRole('button',{name:'Collapse course sidebar'}).click();
+  await expect(page.getByRole('navigation',{name:'Compact course navigation'})).toBeVisible();
+  await page.getByRole('button',{name:'Expand course sidebar'}).click();
+  await expect(page.getByRole('complementary',{name:'Course sidebar'})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  const menu=page.getByRole('button',{name:'Open course navigation'});
+  await menu.click();
+  const drawer=page.getByRole('dialog',{name:'Course navigation'});
+  await expect(drawer).toBeVisible();
+  await drawer.getByLabel('Search topics').fill('C02');
+  await expect(drawer.locator('[data-topic-id]')).toHaveCount(1);
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  await page.keyboard.press('Escape');await expect(drawer).not.toBeVisible();await expect(menu).toBeFocused();
+  await menu.click();await drawer.getByLabel('Search topics').fill('M02');await drawer.locator('[data-topic-id=M02]').click();
+  await expect(drawer).not.toBeVisible();await expect(page.getByRole('heading',{level:1,name:'Mobility and mechanisms'})).toBeVisible();
+  await page.getByRole('combobox',{name:'Learning section'}).selectOption('solve');
+  await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await page.getByRole('button',{name:'Switch to dark theme'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  await page.screenshot({path:testInfo.outputPath('mobile-dark.png'),fullPage:true});
+  await page.getByRole('button',{name:'Switch to light theme'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  await testInfo.attach('reflow-coverage',{body:JSON.stringify({mode:build.mode,checked:reflowChecks,sizes}),contentType:'application/json'});
+  console.log('Reflow checks',JSON.stringify({project:testInfo.project.name,mode:build.mode,checked:reflowChecks}));
+});
+test('preview-only exact M03 bytes and real legacy section navigation',async({page},testInfo)=>{
+  const base='/Theory-of-machines/';
+  await page.goto(base+'#/lab/M03/experiment');
+  const expected={'index.html':'fbc65bfb84c42061442aae4863b4b85ed31910f4','style.css':'d82192e5dab4f6fc1549a4c42aeac1f225e81c89','app.js':'a1cb4a76d46499ca4d487d258ef6a71c038772f9'};
+  if(build.mode==='production'){
+    await expect(page.getByTestId('legacy-review-link')).toHaveCount(0);
+    for(const name of Object.keys(expected))expect((await page.request.get(base+'review/m03/'+name)).status()).toBe(404);
+    return;
+  }
+  for(const [name,blob] of Object.entries(expected)){
+    const response=await page.request.get(base+'review/m03/'+name);
+    expect(response.status()).toBe(200);
+    const bytes=await response.body();
+    expect(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')).toBe(blob);
+  }
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.getByTestId('legacy-review-link').click();
+  await expect(page).toHaveURL(/\/review\/m03\/#experiment$/);
+  await expect(page.locator('section[data-section=experiment]:not([hidden])')).toBeVisible();
+  await expect(page.locator('#class')).toHaveText('Crank-rocker');
+  const old=await page.locator('#coords').innerText();
+  await page.locator('#branch').selectOption('-1');await expect(page.locator('#coords')).not.toHaveText(old);
+  await page.locator('#branch').selectOption('1');await expect(page.locator('#coords')).toHaveText(old);
+  for(const [section] of sectionList){
+    await page.goto(base+'review/m03/#'+section);
+    await expect(page.locator('section[data-section="'+section+'"]:not([hidden])')).toBeVisible();
+  }
+  await page.goto(base+'review/m03/#experiment');
+  await page.screenshot({path:testInfo.outputPath('m03-preserved.png'),fullPage:true});
+  expect(errors).toEqual([]);
+});
