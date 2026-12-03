@@ -76,7 +76,16 @@ test('modern design preserves assessment draft and guided task validity',async({
 test('refined global navigation, focus and notebook preserve state',async({page})=>{
  await page.setViewportSize({width:1366,height:768});
  await page.goto(base+'intro');
- await page.getByRole('button',{name:'Search topics'}).click();
+ const trigger=page.getByRole('button',{name:'Search topics',exact:true});
+ await expect(trigger).toHaveAccessibleName('Search topics');
+ await expect(trigger.locator('kbd')).toHaveCount(0);
+ await expect(page.locator('.global-search-control > kbd')).toHaveText('Ctrl K');
+ await expect(trigger).toHaveAttribute('aria-keyshortcuts','Control+K Meta+K');
+ await page.setViewportSize({width:390,height:844});
+ await expect(trigger).toHaveAccessibleName('Search topics');
+ await expect(page.locator('.global-search-control > kbd')).toBeHidden();
+ await page.setViewportSize({width:1366,height:768});
+ await trigger.click();
  const search=page.getByRole('dialog',{name:'Search course topics'});
  await expect(search.getByRole('option')).toHaveCount(52);
  await search.getByRole('combobox').fill('G06');await expect(search.getByRole('option')).toHaveCount(1);
