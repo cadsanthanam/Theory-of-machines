@@ -15,7 +15,9 @@
     "check": "npm run generate && eslint . && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "build": "npm run generate && vite build && node scripts/verify-dist.mjs"
+    "build": "npm run generate && vite build && node scripts/verify-dist.mjs",
+    "predev": "npm run generate",
+    "pretest": "npm run generate"
   },
   "dependencies": {
     "react": "19.1.10",
