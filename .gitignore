@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+w1-evidence/
+src/course-catalogue.ts
+src/topic-registry.ts
+*.local
+.env
+.env.*
+!.env.example
+private-reference/
