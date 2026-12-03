@@ -68,7 +68,7 @@ export function JointDrawing({joint,p}:{joint:Joint;p:Pose}){
  const {w,h}=size;
  // Conservative sphere bounds cover the entire approved travel range and all camera orientations.
  const extent=joint==='C'||joint==='P'?.10:joint==='E'?.085:joint==='H'?.067:joint==='S'?.047:.058;
- const scale=Math.max(100,Math.min(w-48,h-64)/(2*extent))*zoom;
+ const scale=Math.max(100,Math.min(w-48,h-44)/(2*extent))*zoom;
  const project=(q:Vec):[number,number]=>{const [x,y]=basis(q);return [w/2+x*scale,h/2-y*scale];};
  const path=(q:Vec[])=>q.map((point,i)=>{const [x,y]=project(point);return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);}).join(' ');
  const faces=geometry(joint).map((face,i)=>{const points=face.role==='moving'?face.points.map(q=>transform(p,q)):face.points;return {...face,points,key:i,depth:points.reduce((sum,q)=>sum+basis(q)[2],0)/points.length};}).sort((x,y)=>x.depth-y.depth);
@@ -77,7 +77,7 @@ export function JointDrawing({joint,p}:{joint:Joint;p:Pose}){
  const thread=joint==='H'?Array.from({length:321},(_,i)=>{const t=i*2*Math.PI/40;return transform(p,v(.0115*Math.cos(t),.0115*Math.sin(t),-.048+i*.0003));}):[];
  return <div className={'joint-drawing'+(expanded?' joint-expanded':'')}><div className="stage-toolbar"><label>View <select value={view} onChange={e=>setView(e.target.value as View)}>{['Front','Top','Side','Spatial'].map(x=><option key={x}>{x}</option>)}</select></label><div className="stage-actions"><button type="button" onClick={reset}>Fit</button><button type="button" aria-label="Zoom out" disabled={zoom<=.75} onClick={()=>setZoom(z=>Math.max(.75,z-.15))}>−</button><button type="button" aria-label="Zoom in" disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.15))}>+</button><button ref={expandRef} type="button" aria-pressed={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Exit expanded view':'Expand'}</button></div></div>
  <svg ref={stage} className="joint-stage" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label[joint]+'. Fixed body grey, moving body blue. Illustrative projected geometry.'}>
- <defs><pattern id="joint-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="var(--grid)" strokeWidth=".8" fill="none"/></pattern></defs>
+ <defs><pattern id="joint-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--grid)"/></pattern></defs>
  <rect width={w} height={h} fill="url(#joint-grid)"/>
  <g>{faces.map(face=><path key={face.key} d={path(face.points)+'Z'} fill={`color-mix(in srgb, var(--${face.role==='fixed'?'ground':'moving'}) ${Math.round(face.shade*100)}%, var(--surface))`} stroke={face.role==='fixed'?'var(--ground)':'var(--moving)'} strokeWidth=".55" strokeLinejoin="round"/>)}</g>
  {joint==='H'&&<path d={path(thread)} stroke="var(--on-accent)" strokeWidth="1.3" opacity=".75" fill="none"/>}
