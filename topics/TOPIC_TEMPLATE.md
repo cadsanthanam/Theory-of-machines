@@ -1,6 +1,6 @@
 # <ID> — <Topic title>
 
-Revision: 0.1 | Status: draft | Master: revision 0.2 | Reviewer: pending
+Revision: 0.1 | Status: draft | Master: revision 0.6 | Reviewer: pending
 
 Complete all sections before approval. This template is not a specification; replace every placeholder and justify non-applicable items. Keep topic-specific details here; refer to master rules by ID, do not copy them. Include complete student-facing explanations and problem solutions here or reference exact versioned local content blocks implementing this contract. Do not create additional normative SSOTs within a topic.
 
@@ -47,11 +47,12 @@ For each task use ID, objective, prerequisites, learner-facing wording, exact ac
 
 ## 4. Topic-specific GUI and interaction contract
 
-Use common shell and design tokens (U1–U6). Specify only differences and content-specific details.
+Use common shell and design tokens (U1–U7). Specify only differences and content-specific details.
 
 - Layout and priority per section: labelled sketch/wireframe or precise component sequence; desktop and mobile order; primary task; essential vs advanced controls.
 - Parameter schema: control type, units, range/step/default, preset values, conditional visibility and effect, validation message, whether a change triggers recomputation. Hidden effective values remain visible in metadata/export.
 - Diagram: geometry, anchors, labels, colours/line patterns, axes, dimensions, physical/vector scales, optional layers, branch selection, keyboard/text equivalent; specify relationship to actual model query.
+- Visualization policy (U7): choose 2d-only, 2d-primary or 3d-primary and justify against objectives; for 3D define model anchors/transforms, coordinate mapping, fidelity, display-only features, controls, asset rights, fallback, budget and synchronization/context-loss tests. No second solver.
 - Plot/table: each series, independent variable, units, range policy, sample grid, invalid gaps, exact cursor synchronization, output validity, displayed quantities and accessible numeric alternative.
 - Playback: physical vs display time, initial pose, feasible intervals, event handling, scrub/step and reset, pause behaviour, nearest-feasible cursor tie/branch rule.
 - Construction if relevant: allowed tools, sequence, constraints, tolerances, snap/undo, keyboard path, reveal policy and scoring.
