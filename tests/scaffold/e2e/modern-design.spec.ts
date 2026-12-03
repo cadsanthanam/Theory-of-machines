@@ -76,16 +76,16 @@ test('modern design preserves assessment draft and guided task validity',async({
 test('refined global navigation, focus and notebook preserve state',async({page})=>{
  await page.setViewportSize({width:1366,height:768});
  await page.goto(base+'intro');
- await page.getByRole('button',{name:'Find a topic'}).click();
+ await page.getByRole('button',{name:'Search topics'}).click();
  const search=page.getByRole('dialog',{name:'Search course topics'});
  await expect(search.getByRole('option')).toHaveCount(52);
  await search.getByRole('combobox').fill('G06');await expect(search.getByRole('option')).toHaveCount(1);
  await search.getByRole('combobox').press('Enter');await expect(page).toHaveURL(/#\/lab\/G06\/intro$/);
- await page.getByRole('button',{name:'Find a topic'}).focus();
+ await page.getByRole('button',{name:'Search topics'}).focus();
  await page.keyboard.press('Control+k');await expect(search).toBeVisible();
  await search.getByRole('combobox').fill('M01');await search.getByRole('combobox').press('Enter');
  await expect(page).toHaveURL(/#\/lab\/M01\/intro$/);
- await page.getByRole('button',{name:'Find a topic'}).click();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Find a topic'})).toBeFocused();
+ await page.getByRole('button',{name:'Search topics'}).click();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Search topics'})).toBeFocused();
  await expect(page.locator('#desktop-course .topic-link-text small')).toHaveCount(0);
  if(mode!=='preview'){await expect(page.getByTestId('topic-placeholder')).toBeVisible();return;}
  await expect(page.getByRole('heading',{name:'What you will learn'})).toBeVisible();
