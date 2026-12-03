@@ -13,7 +13,7 @@ for(const base of ['/','/Theory-of-machines/']){
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeVisible();
     await expect(page.getByTestId('catalogue-count')).toHaveText('52');
-    await expect(page.getByTestId('registry-count')).toHaveText('0');
+    await expect(page.getByTestId('registry-count')).toHaveText(build.mode==='preview'?'1':'0');
     await expect(page.getByTestId('build-id')).toHaveText(build.buildId);
     const info=await page.request.get(base+'build-info.json');
     expect(await info.json()).toEqual(build);
