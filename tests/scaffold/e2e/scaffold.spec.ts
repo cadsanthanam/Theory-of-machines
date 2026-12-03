@@ -20,6 +20,8 @@ for(const base of ['/','/Theory-of-machines/']){
         await page.goto(base+'#/lab/'+topic.id+'/'+section);
         await expect(page.getByRole('heading',{level:1,name:topic.title,exact:true})).toBeVisible();
         await expect(page.getByTestId('current-section')).toHaveText(label);
+        await expect(page.locator('.topic-head')).not.toContainText(new RegExp('\\b'+topic.id+'\\b'));
+        await expect(page.locator('.topic-id')).toHaveCount(0);
         await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&topic.id==='M03'?'Development preview':'Coming soon');
         await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);

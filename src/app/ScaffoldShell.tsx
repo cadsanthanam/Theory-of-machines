@@ -35,7 +35,7 @@ export function ScaffoldShell({build,children}:{build:BuildInfo;children:ReactNo
     <header className="app-header">
       <button ref={menu} className="icon-button" type="button" aria-label={desktop?(collapsed?'Expand course sidebar':'Collapse course sidebar'):'Open course navigation'} aria-expanded={desktop?!collapsed:drawerOpen} aria-controls={desktop?'desktop-course':'course-drawer'} onClick={openMenu} title="Course navigation"><MenuIcon/></button>
       <Link className="brand" to="/"><strong>Theory of Machines</strong><small>Virtual laboratory</small></Link>
-      <span className="header-preview"><span aria-hidden="true" className="wide-preview">Development </span><span aria-hidden="true">Preview</span><span className="sr-only">Development preview, not a qualified release</span></span>
+      <span className="header-preview"><span aria-hidden="true" className="wide-preview">Development </span><span aria-hidden="true">Preview</span><span className="sr-only">Course preview</span></span>
       <button className="icon-button" aria-label={theme==='light'?'Switch to dark theme':'Switch to light theme'} aria-pressed={theme==='dark'} title="Toggle colour theme" onClick={changeTheme}><ThemeIcon theme={theme}/></button>
       <Link className="icon-button" to="/help" aria-label="Help" title="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 3m0 2v.2"/></svg></Link>
     </header>
@@ -43,7 +43,7 @@ export function ScaffoldShell({build,children}:{build:BuildInfo;children:ReactNo
       {desktop&&<aside id="desktop-course" className="desktop-course" aria-label="Course sidebar">
         {collapsed?<nav className="rail" aria-label="Compact course navigation"><Link to="/" aria-label="Home" title="Home">⌂</Link><Link to="/topics" aria-label="Browse course topics" title="Browse topics">▤</Link></nav>:<><nav className="side-links" aria-label="Platform"><Link to="/">Home</Link><Link to="/topics">Browse topics</Link><Link to="/notebook">Notebook</Link></nav><h2 className="side-title">Course topics</h2><CourseNav mode={build.mode} activeId={activeId}/></>}
       </aside>}
-      <main id="main" tabIndex={-1} ref={main}>{children}<footer className="app-footer"><span>Development build · No production lessons released</span><nav aria-label="Project information"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/licenses">Licenses</Link></nav></footer></main>
+      <main id="main" tabIndex={-1} ref={main}>{children}<footer className="app-footer"><span>Theory of Machines · Virtual Laboratory</span><nav aria-label="Project information"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/licenses">Licenses</Link></nav></footer></main>
     </div>
     <dialog id="course-drawer" className="course-drawer" ref={drawer} aria-labelledby="drawer-heading" onClose={onDrawerClose} onCancel={e=>{e.preventDefault();closeDrawer();}} onKeyDownCapture={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDrawer();}}}>
       <div className="drawer-heading"><h2 id="drawer-heading">Course navigation</h2><button className="close-button" type="button" onClick={closeDrawer} aria-label="Close course navigation">×</button></div>

@@ -1,9 +1,0 @@
-{
-  "scope": "Development preview only. Executed pure model checks in JS tool runtime; no DOM or deployment tests.",
-  "fixtureStatusChecks": 24,
-  "fixtureCoordinatesCompared": 16,
-  "maxCoordinateErrorM": 1.3877787807814457e-17,
-  "presetChecks": 9,
-  "playbackChecks": 2,
-  "baselineTopicBlob": "358ff49e9bea46be03f956cd891735afab7a2496"
-}
