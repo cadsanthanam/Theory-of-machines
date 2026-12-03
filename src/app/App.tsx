@@ -1,3 +1,5 @@
+import { ChevronLeft,ChevronRight,BookOpen,Compass } from 'lucide-react';
+import { Panel } from '../shared/ui/Panel';
 import { lazy,Suspense } from 'react';
 import type { ComponentType } from 'react';
 import { ReviewNotebook } from './ReviewNotebook';
@@ -16,12 +18,12 @@ function Recovery(){
   return <><h1>Page not found</h1><p>The requested topic or section is not part of the current course catalogue.</p><Link className="primary-link" to="/topics">Browse course topics</Link> <Link to="/">Return to platform home</Link></>;
 }
 function Home({build}:{build:BuildInfo}){
-  return <><p className="eyebrow">Learn by exploring</p><h1>Theory of Machines Virtual Laboratory</h1>
+  return <><p className="eyebrow">Engineering mechanics · Kinematics and dynamics</p><h1>Theory of Machines Virtual Laboratory</h1>
     <div className="intro-grid">
       <div><p>Explore the principles of mechanisms, motion, gears, cams, friction, dynamics and vibrations through engineering diagrams, experiments and problem-solving.</p><p>Start with the basics, then explore mechanisms and machine elements. New lessons will be added as the course grows.</p><div className="actions"><Link className="primary-link" to="/topics">Browse course topics</Link><Link to={topicPath('M01')}>Start learning</Link>{build.mode==='preview'&&<Link to={topicPath('M03')}>Explore four-bar mechanisms</Link>}</div></div>
-      <dl className="course-stats panel"><div><dt>Topics</dt><dd data-testid="catalogue-count">{courseCatalogue.length}</dd></div><div><dt>Learning sections</dt><dd>{courseCatalogue.length*sections.length}</dd></div><div><dt>Available lessons</dt><dd data-testid="registry-count">{topicRegistry.length}</dd></div></dl>
+      <Panel title="Start with motion" className="home-start"><Compass className="mb-3 text-primary" size={28} aria-hidden="true"/><p>Learn how links and joints determine the motion of a mechanism.</p><Link className="primary-link" to={topicPath('M01')}>Links, joints and constrained motion</Link><output hidden data-testid="catalogue-count">{courseCatalogue.length}</output><output hidden data-testid="registry-count">{topicRegistry.length}</output></Panel>
     </div>
-    <h2>Course families</h2><div className="family-grid">{groupTopics(courseCatalogue).map(g=><section className="panel family-card" key={g.family}><h3>{g.family}</h3><p>{g.topics.length} topics</p><Link to={topicPath(g.topics[0]!.id)}>View first topic</Link></section>)}</div>
+    <h2>Course families</h2><div className="family-grid">{groupTopics(courseCatalogue).map(g=><section className="panel family-card" key={g.family}><h3 className="flex items-center gap-2"><BookOpen size={18} aria-hidden="true"/>{g.family}</h3><p>{g.topics.length} topics</p><Link to={topicPath(g.topics[0]!.id)}>View first topic</Link></section>)}</div>
     <output hidden data-testid="build-id">{build.buildId}</output>
   </>;
 }
@@ -33,7 +35,7 @@ function TopicSections({topic,section}:{topic:CatalogueEntry;section:SectionId})
   return <div className="sectionbar">
     <nav className="section-links" aria-label="Learning sections">{sections.map(s=><Link key={s} to={topicPath(topic.id,s)} aria-current={s===section?'page':undefined}>{sectionLabels[s]}</Link>)}</nav>
     <label className="section-picker"><span className="sr-only">Learning section</span><select aria-label="Learning section" value={section} onChange={e=>{if(isSection(e.target.value))navigate(topicPath(topic.id,e.target.value));}}>{sections.map(s=><option key={s} value={s}>{sectionLabels[s]}</option>)}</select></label>
-    <div className="section-controls"><button aria-label="Previous section" disabled={!previous} onClick={()=>{if(previous)navigate(topicPath(topic.id,previous));}}>‹</button><span data-testid="section-position" aria-label={`Section ${index+1} of ${sections.length}`}>{index+1}/{sections.length}</span><button aria-label="Next section" disabled={!next} onClick={()=>{if(next)navigate(topicPath(topic.id,next));}}>›</button></div>
+    <div className="section-controls"><button aria-label="Previous section" disabled={!previous} onClick={()=>{if(previous)navigate(topicPath(topic.id,previous));}}><ChevronLeft size={18} aria-hidden="true"/></button><span data-testid="section-position" aria-label={`Section ${index+1} of ${sections.length}`}>{index+1}/{sections.length}</span><button aria-label="Next section" disabled={!next} onClick={()=>{if(next)navigate(topicPath(topic.id,next));}}><ChevronRight size={18} aria-hidden="true"/></button></div>
   </div>;
 }
 function TopicPage({build}:{build:BuildInfo}){
@@ -42,12 +44,12 @@ function TopicPage({build}:{build:BuildInfo}){
   const preview=topicStatus(topic,build.mode)==='Preview';
   const Lesson=build.mode==='preview'?lessons.get(topic.id):undefined;
   return <article className="topic-page">
-    <div className="topic-head"><div><p className="eyebrow"><Link to="/topics">Course catalogue</Link> / {topic.family}</p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Development preview':'Coming soon'}</span></div>
+    <div className="topic-head"><div><p className="eyebrow"><Link to="/topics">Course catalogue</Link> / {topic.family}</p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Preview':'Coming soon'}</span></div>
     <TopicSections topic={topic} section={section}/>
     {Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
-      <h2>{preview?'Four-bar development preview':'Coming soon'}</h2>
+      <h2>{preview?'Four-bar demonstration':'Coming soon'}</h2>
       {preview?<><p>Try the interactive four-bar demonstration while the full lesson is being prepared.</p><a className="primary-link" data-testid="legacy-review-link" href={reviewHref(section)}>Open {sectionLabels[section].toLowerCase()} preview</a></>:<p>This section is coming soon. In the meantime, explore other topics in the course.</p>}
       
       <Link to="/topics">Browse course topics</Link>
