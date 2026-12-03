@@ -1,20 +1,24 @@
 # Theory of Machines Virtual Lab
 
-A proposed free, browser-based learning platform for undergraduate engineering students and faculty. The project is currently in specification and content development; there is no deployed application yet.
+A free, browser-based learning platform under development for undergraduate engineering students and faculty. An isolated M03 development preview exists; the production application is not qualified or released.
 
 ## Start here
 
-- [Master SSOT v0.4](SSOT.md) — common platform, pedagogy, architecture and qualification requirements (draft, approval pending).
+- [Master SSOT v0.5](SSOT.md) — stable visual baseline v1.0; remaining platform and qualification approvals pending.
 - [Topic backlog](TOPICS.md) — proposed curriculum and priorities, not an approved syllabus or runtime registry.
 - [Topic template](topics/TOPIC_TEMPLATE.md) — structure for each topic.
 - [M03: Four-bar chain and inversions](topics/M03-four-bar/SSOT.md) — layout-refined v0.6 draft; learning content, scientific and interface contracts, original figures and additional high-precision verification.
 - [Migration review](AUDIT_AND_MIGRATION.md) and [archived v0.1](archive/SSOT-v0.1-reference-only.md) — non-normative historical references.
 
+## Stable visual baseline v1.0
+
+The owner has approved the refined shared visual design for reuse across topics, anchored at commit `d679af0c150e949b258222bce786e18ac6d77aa8`. Master U2–U3 and the relevant common visual interaction requirements govern future implementations. Use simulation-first, construction-first, plot-first or calculation-first as appropriate; do not redesign the shell per topic. Only justified defect, accessibility or cross-topic pedagogical improvements may change the baseline, with regression tests. This decision is not scientific or production approval. The M03 v0.6 topic remains unchanged and references the v0.4 visual specification incorporated into master v0.5.
+
 ## Working method
 
 Read the current master and relevant topic SSOT at the exact Git commit before changing content. Accumulate reviewed explanations, scientific derivations, experiments, problems, assessment and topic-specific interface requirements in the same topic directory. Use Git commits to track revisions; do not create another normative specification for the same scope. Preserve original source locators and independently check numerical answers. Keep permission-restricted notes, figures and prototypes outside public Git. No production implementation or publication before applicable approval and qualification gates in the master.
 
-Current next task: owner approval of remaining master v0.4 and M03 v0.6, including source use/licensing and prerequisite refresher; independent faculty science/content review; pin exact compatible dependencies and CI/browser versions with a real npm lockfile. Node 24 LTS is a proposed toolchain line (24.23.0 release dated 2026-11-30: https://nodejs.org/en/blog/release/v24.23.0); local Node 22.16.0/npm 10.9.2 available for reference work only. Registry DNS unavailable in the local runtime; no dependency lock or production application claimed. After approval and locking, implement common platform plus M03 vertical slice. Reference evidence includes 24 initial cases, 2,120 domain comparisons, 12,720 interior pose comparisons, 60 edge queries, 5,426 common-grid comparisons, 12 prior content checks, 4,104 high-precision comparisons, 11 closure case checks and static SVG previews at 1280/320 px. Not production qualification. Official syllabus, rights and actual browser/CI/physical-device qualification remain pending.
+Current next task — complete the M03 vertical slice rather than further general design work. Before production implementation, retain the following prerequisites: owner approval of remaining master v0.5 and M03 v0.6, including source use/licensing and prerequisite refresher; independent faculty science/content review; pin exact compatible dependencies and CI/browser versions with a real npm lockfile. Node 24 LTS is a proposed toolchain line (24.23.0 release dated 2026-11-30: https://nodejs.org/en/blog/release/v24.23.0); local Node 22.16.0/npm 10.9.2 available for reference work only. Registry DNS unavailable in the local runtime; no dependency lock or production application claimed. After approval and locking, implement the common platform and complete M03: all reviewed learning content and figures, guided activities A001–A004, model-based assessments A005–A008, fixed problems P001–P006, scientific result comparison, observation/notebook and JSON/CSV/print evidence, then cumulative scientific and browser qualification. Subsequent topic cycles follow master Q3 (K01 and D01 before broader expansion). Reference evidence includes 24 initial cases, 2,120 domain comparisons, 12,720 interior pose comparisons, 60 edge queries, 5,426 common-grid comparisons, 12 prior content checks, 4,104 high-precision comparisons, 11 closure case checks and static SVG previews at 1280/320 px. Not production qualification. Official syllabus, rights and actual browser/CI/physical-device qualification remain pending.
 
 
 ## Isolated development preview (not the production application)
