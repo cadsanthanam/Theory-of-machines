@@ -2,12 +2,13 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 const root=resolve('dist');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url??'/','http://127.0.0.1').pathname);
     const prefix='/Theory-of-machines/';
-    const name=(path.startsWith(prefix)?path.slice(prefix.length):path.slice(1))||'index.html';
+    const relativePath=path.startsWith(prefix)?path.slice(prefix.length):path.slice(1);
+    const name=!relativePath||relativePath.endsWith('/')?relativePath+'index.html':relativePath;
     const file=resolve(root,name);
     if(!file.startsWith(root+sep)||!Object.hasOwn(mime,extname(file)))throw new Error('Not found');
     const bytes=await readFile(file);
