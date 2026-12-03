@@ -1,6 +1,6 @@
 # M03 — Four-bar chain and inversions
 
-Revision: 0.5 | Status: draft (layout alignment only; scientific/content review pending) | Master: v0.3 | Reviewer: pending
+Revision: 0.6 | Status: draft (shared template refinement; scientific/content review pending) | Master: v0.4 | Reviewer: pending
 
 This revision consolidates the scientific and teaching contract after a focused closure review and adds independent high-precision reference evidence. It remains a review candidate, not an approved topic specification. The master and template are the GitHub versions imported in December 2026. Subsequent increments extend this file in place. No code or release is authorized by this draft.
 
@@ -394,7 +394,7 @@ Use master U1–U6, E1–E2. The following is the exact topic-specific arrangeme
 | assessment | Four independent cards A005–A008, objective status summary, context-specific build or observation panel linked to lab | Check / Try again |
 | summary | Six takeaways, formula table, limits, next topic, print | Print summary |
 
-Use the master U2 simulation-first workspace: key metrics above the flexible scene, a 290–320 px parameter column on the right and secondary plots below; playback adjacent to the scene, above it on compact laptops and after it on narrow mobile. On mobile use task, key metrics, diagram/playback, essential parameter group, secondary results, observation, expandable advanced parameters and details. No nested full-screen canvas or mandatory sideways scrolling. Topic figures and SVG live view scale down proportionally; all controls remain native focusable. The scene retains minimum 280 CSS px height desktop, 240 mobile; labels must not be clipped. Diagram drawing space may be enlarged by a labelled "Expand diagram" toggle (same model/cursor, no new run).
+Use the master U2 simulation-first workspace: key metrics above, flexible mechanism scene and synchronized primary transmission-angle plot adjacent at ≥1024 CSS px, essential parameter column on the right (270–320 px). Motion range, events and numerical details use the plot-side secondary slot; guided observations use the task slot. At narrow widths stack task, metrics, diagram, playback, parameters and plot/results. Playback follows the scene at every size. Use equal-aspect CSS-pixel mapping, stable full sampled motion-envelope fit, configurable display margin, Fit and Expand controls. Target scene height ≥245 CSS px on compact desktops and ≥240 CSS px on phones; test principal visualization, plot, key metrics, controls and playback against viewport at 1366×768 and 1920×1080. Labels shall not clip; rendered scene/plot engineering labels ≥12 CSS px, preferred 13–14. No nested full-screen canvas or mandatory page-level horizontal scroll. Undo and interactive role legend use master U4/U3 without changing evidence. The isolated preview's single prediction activity and concept-check objective summaries do not replace the complete §3 activities/assessment or production E1–E2.
 
 ### 4.2 Workspace controls and states
 
