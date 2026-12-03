@@ -1,0 +1,19 @@
+{
+  "scope": "First-topic React public review; not release-enabled production content",
+  "sourceCommit": "f1e22a10a22a398351abe4dbf2683fcc272af412",
+  "promotionCommit": "3411b214f43e36897c9650bb798f91c82018f4fe",
+  "qualificationRun": 47097252725,
+  "promotionRun": 47097984146,
+  "smokeJob": 144224316460,
+  "verifiedAtUtc": "2026-12-03T11:40:05.5361493Z",
+  "url": "https://cadsanthanam.github.io/Theory-of-machines/#/lab/M01/intro",
+  "previewBuildId": "4ec39aa5a043a7d2dfaf0e3c4a89b1896b6e8adb5191907c0a5ded979b0068ba",
+  "previewArchiveSha256": "9f339bc55364bd53ee0fe969d76c7f94643151860322174c4c1a8aac621a6549",
+  "publicFilesVerified": 12,
+  "rollback": "not required",
+  "unitTests": 38,
+  "browserTests": 54,
+  "routeChecks": 3744,
+  "responsiveChecks": 360,
+  "limitations": "Native React lesson in all six sections; optional spatial SVG projection only, not WebGL. Local review notebook/assessment records do not constitute full production evidence service. Independent faculty/science, rights disposition, production host/security, real-device and complete U7/E1/E2 qualification remain open. Production build excludes draft lesson."
+}
