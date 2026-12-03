@@ -1,12 +1,12 @@
 # <ID> — <Topic title>
 
-Revision: 0.1 | Status: draft | Master: revision 0.6 | Reviewer: pending
+Revision: 0.1 | Status: draft | Master: exact approved revision/commit (v0.7 candidate pending approval) | Reviewer: pending
 
 Complete all sections before approval. This template is not a specification; replace every placeholder and justify non-applicable items. Keep topic-specific details here; refer to master rules by ID, do not copy them. Include complete student-facing explanations and problem solutions here or reference exact versioned local content blocks implementing this contract. Do not create additional normative SSOTs within a topic.
 
 ## 1. Learning scope and sources
 
-- Topic ID, title, family, prerequisites (IDs), required prior skills, duration, core/enrichment status (subject to syllabus).
+- Topic ID, title, family, prerequisites and scientific model-owner dependencies (IDs/API versions, acyclic), required prior skills, duration, core/enrichment status (subject to syllabus). Stable local subsection IDs for authored subtopics; preserve six canonical sections. Identify prior released prerequisites or approved equivalent refresher.
 - Two to four measurable objectives: `LO1...` with activity and assessment IDs; state excluded content and why.
 - One authentic application, driving question, likely misconceptions, weak-learner scaffolds and transfer goal.
 - Source map: source ID + original file hash + page/figure/problem/paragraph locator; rights and review status; each numerical answer classified as retained, corrected, replaced or blocked. Keep permission-restricted material outside public Git. Reference approved local `reference/` items by path. Inspect all relevant diagrams and handwritten calculations, not just extracted text.
@@ -77,4 +77,4 @@ List only files needed in this topic's directory: `topic.ts`, `lesson.ts`, `mode
 | Performance/security/export | BLOCKED | Not executed |
 | Candidate approval and release smoke | BLOCKED | Not deployed |
 
-Record review commit, reviewer, date, CI run/artifact and actual URL when available. Do not claim qualification from planned tests or mockups. Mark NA only with reason; all blocking defects resolved before release. Future changes to model, source answers, scope or user interaction update this same SSOT and affected tests.
+Record exact approved master/topic commits, reviewer, date, lock/content/model versions, CI run, artifact checksum, evaluation and public smoke results, rollback target and actual URL when available. Keep manifest draft/ready/release-enabled distinct from verified deployed release. Do not claim qualification from planned tests or mockups. Mark NA only with reason; all blocking defects resolved before release. Future changes to model, source answers, scope or user interaction update this same SSOT and affected tests.
