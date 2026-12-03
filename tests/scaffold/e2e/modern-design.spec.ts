@@ -24,7 +24,7 @@ test('modern design measured shell, stage and learner screens',async({page},info
    const result=await page.evaluate(()=>{const bounds=(selector:string)=>{const r=document.querySelector(selector)!.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom};};
      return {viewport:[innerWidth,innerHeight],header:bounds('.app-header'),stage:bounds('.joint-stage'),playback:bounds('[aria-label="Playback controls"]'),settings:bounds('.joint-coordinate'),overflow:document.documentElement.scrollWidth>innerWidth};});
    expect(result.header.y).toBe(0);expect(result.overflow).toBe(false);expect(result.stage.w).toBeGreaterThan(300);expect(result.stage.h).toBeGreaterThan(220);
-   if(width!==1280){expect(result.stage.bottom).toBeLessThanOrEqual(height);expect(result.playback.bottom).toBeLessThanOrEqual(height);expect(result.settings.bottom).toBeLessThanOrEqual(height);}
+   {expect(result.stage.bottom).toBeLessThanOrEqual(height);expect(result.playback.bottom).toBeLessThanOrEqual(height);expect(result.settings.bottom).toBeLessThanOrEqual(height);}
    measurements.push(result);
    await page.screenshot({path:info.outputPath('experiment-'+width+'.png')});
  }
@@ -71,4 +71,42 @@ test('modern design preserves assessment draft and guided task validity',async({
  await expect(page.getByTestId('axial-travel')).toHaveText('4.50 mm');
  await page.getByRole('button',{name:'Save observation'}).click();
  await expect(page.getByText('Observation saved in your notebook.')).toBeVisible();
+});
+
+test('refined global navigation, focus and notebook preserve state',async({page})=>{
+ await page.setViewportSize({width:1366,height:768});
+ await page.goto(base+'intro');
+ await page.getByRole('button',{name:'Find a topic'}).click();
+ const search=page.getByRole('dialog',{name:'Search course topics'});
+ await expect(search.getByRole('option')).toHaveCount(52);
+ await search.getByRole('combobox').fill('G06');await expect(search.getByRole('option')).toHaveCount(1);
+ await search.getByRole('combobox').press('Enter');await expect(page).toHaveURL(/#\/lab\/G06\/intro$/);
+ await page.getByRole('button',{name:'Find a topic'}).focus();
+ await page.keyboard.press('Control+k');await expect(search).toBeVisible();
+ await search.getByRole('combobox').fill('M01');await search.getByRole('combobox').press('Enter');
+ await expect(page).toHaveURL(/#\/lab\/M01\/intro$/);
+ await page.getByRole('button',{name:'Find a topic'}).click();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Find a topic'})).toBeFocused();
+ await expect(page.locator('#desktop-course .topic-link-text small')).toHaveCount(0);
+ if(mode!=='preview'){await expect(page.getByTestId('topic-placeholder')).toBeVisible();return;}
+ await expect(page.getByRole('heading',{name:'What you will learn'})).toBeVisible();
+ expect(await page.locator('.intro-objectives').evaluate(e=>e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(768);
+ await page.getByRole('link',{name:'Start experiment'}).click();
+ await page.getByLabel('Joint type').selectOption('H');await page.getByLabel('Exact rotation about z').fill('240');await page.getByLabel('Exact rotation about z').press('Enter');
+ await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
+ await page.getByRole('button',{name:'Enter focus mode'}).click();
+ await expect(page.locator('.app-header')).toBeHidden();await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
+ await page.getByRole('button',{name:'Reference & notes'}).click();
+ const rail=page.getByRole('dialog',{name:'Lesson reference'});
+ await expect(rail.getByRole('button',{name:'Formulas',exact:true})).toBeDisabled();
+ await rail.getByLabel('Your note').fill('Independent review note');
+ await rail.getByRole('button',{name:'Save note'}).click();await expect(rail.getByRole('status')).toHaveText('Saved to notebook.');
+ await page.keyboard.press('Escape');await expect(rail).toBeHidden();await expect(page.locator('.app-header')).toBeHidden();
+ await page.getByRole('button',{name:'Exit focus mode'}).click();await expect(page.locator('.app-header')).toBeVisible();
+ await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
+ await page.getByRole('button',{name:'Explore',exact:true}).click();await page.getByRole('button',{name:'Reference & notes'}).click();
+ await rail.getByRole('button',{name:'Formulas',exact:true}).click();await expect(rail.getByText('s = Lθ / (2π)',{exact:true})).toBeVisible();
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'Notebook',exact:true}).click();const notebook=page.getByRole('dialog',{name:'Notebook',exact:true});
+ await expect(notebook.getByText('Independent review note',{exact:true})).toBeVisible();
+ await page.keyboard.press('Escape');await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
 });
