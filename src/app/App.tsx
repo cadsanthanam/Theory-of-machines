@@ -53,7 +53,7 @@ function LegacyRoute(){
   const {legacy}=useParams();
   return isSection(legacy)?<Navigate replace to={topicPath('M03',legacy)}/>:<Recovery/>;
 }
-function Information({page,build}:{page:'notebook'|'help'|'about'|'privacy'|'licenses';build:BuildInfo}){
+function Information({page}:{page:'notebook'|'help'|'about'|'privacy'|'licenses'}){
   if(page==='notebook')return <><h1>Notebook</h1><section className="panel prose"><h2>Your notebook is empty</h2><p>Use your notebook to revisit observations and saved experiments when lessons become available.</p><Link to="/topics">Browse course topics</Link></section></>;
   if(page==='help')return <><h1>Help</h1><div className="reading-grid"><section className="panel"><h2>Finding topics</h2><p>Use the sidebar or course catalogue. Search by topic name. Select any topic to open Introduction, then use the six section links or section selector on a small screen.</p><p>Coming soon marks lessons that are not yet available. Preview links let you try an early version.</p></section><section className="panel"><h2>Controls and accessibility</h2><p>Use Tab and Shift+Tab to move between controls; Enter or Space activates buttons as appropriate. Escape closes the mobile navigation dialog. Browser Back and Forward preserve routes. The header theme button changes light and dark appearance.</p><p>Topic-specific controls and guidance will appear with their completed lessons.</p></section></div></>;
   if(page==='about')return <><h1>About the laboratory</h1><section className="panel prose"><p>A free virtual laboratory for students and teachers of mechanical engineering. Learn how machines move, construct diagrams and solve engineering problems.</p><p>Experiments use simplified engineering models to explain physical behaviour. They do not replace measurements or engineering design checks.</p><p>The course is being developed. Some lessons are not yet available.</p></section></>;
@@ -66,11 +66,11 @@ export function App({build}:{build:BuildInfo}){
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
-    <Route path="/notebook" element={<Information page="notebook" build={build}/>}/>
-    <Route path="/help" element={<Information page="help" build={build}/>}/>
-    <Route path="/about" element={<Information page="about" build={build}/>}/>
-    <Route path="/privacy" element={<Information page="privacy" build={build}/>}/>
-    <Route path="/licenses" element={<Information page="licenses" build={build}/>}/>
+    <Route path="/notebook" element={<Information page="notebook"/>}/>
+    <Route path="/help" element={<Information page="help"/>}/>
+    <Route path="/about" element={<Information page="about"/>}/>
+    <Route path="/privacy" element={<Information page="privacy"/>}/>
+    <Route path="/licenses" element={<Information page="licenses"/>}/>
     <Route path="/:legacy" element={<LegacyRoute/>}/>
     <Route path="*" element={<Recovery/>}/>
   </Routes></ScaffoldShell></HashRouter>;
