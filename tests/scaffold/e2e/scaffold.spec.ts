@@ -22,8 +22,8 @@ for(const base of ['/','/Theory-of-machines/']){
         await expect(page.getByTestId('current-section')).toHaveText(label);
         await expect(page.locator('.topic-head')).not.toContainText(new RegExp('\\b'+topic.id+'\\b'));
         await expect(page.locator('.topic-id')).toHaveCount(0);
-        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&topic.id==='M03'?'Development preview':'Coming soon');
-        await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
+        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M03'].includes(topic.id)?'Development preview':'Coming soon');
+        if(build.mode==='preview'&&topic.id==='M01'){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);
         checked++;
       }
@@ -73,6 +73,7 @@ test('responsive shell, accessible drawer and theme preference',async({page},tes
     for(const [section,label] of sectionList){
       await page.goto('/Theory-of-machines/#/lab/M01/'+section);
       await expect(page.getByTestId('current-section')).toHaveText(label);
+      if(build.mode==='preview')await expect(page.getByTestId('lesson-content')).toBeVisible();
       const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
       expect(dims.scroll).toBeLessThanOrEqual(dims.width);expect(dims.body).toBeLessThanOrEqual(dims.width);
       reflowChecks++;
