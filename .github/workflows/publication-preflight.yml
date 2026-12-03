@@ -1,0 +1,54 @@
+name: Public repository publication preflight
+on:
+  push:
+    branches: [m01-publication-preflight]
+    paths:
+      - '.github/workflows/publication-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspect reachable Git history without exposing secret values
+        shell: bash
+        run: |
+          python - <<'PY'
+          import subprocess, re, json, hashlib
+          from pathlib import PurePosixPath
+          def git(*args): return subprocess.check_output(['git',*args])
+          commits=git('rev-list','--all').splitlines()
+          entries=git('rev-list','--objects','--all').decode('utf8',errors='replace').splitlines()
+          seen=set(); candidates=[]; binary=[]; restricted=[]; inspected=0
+          patterns={
+            'private-key':rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----',
+            'github-token':rb'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b',
+            'aws-key-id':rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+            'api-token-literal':rb'(?i)(?:api[_-]?key|api[_-]?token|client[_-]?secret|access[_-]?token)\s*[:=]\s*["\x27][A-Za-z0-9_./+\-=]{24,}["\x27]'
+          }
+          for row in entries:
+            oid,_,path=row.partition(' ')
+            if oid in seen: continue
+            seen.add(oid)
+            if git('cat-file','-t',oid).strip()!=b'blob':continue
+            size=int(git('cat-file','-s',oid))
+            suffix=PurePosixPath(path).suffix.lower()
+            if suffix in {'.doc','.docx','.pdf','.ppt','.pptx','.xls','.xlsx','.zip','.7z','.rar','.tar','.gz','.key','.pem','.pfx'} or re.search(r'(^|/)(?:\.env(?:\..*)?|private-reference)(?:/|$)',path,re.I):
+              restricted.append({'blob':oid,'suffix':suffix,'bytes':size})
+            if size>5*1024*1024:
+              binary.append({'blob':oid,'bytes':size,'reason':'size limit'});continue
+            data=git('cat-file','blob',oid)
+            if b'\x00' in data:
+              binary.append({'blob':oid,'bytes':size,'suffix':suffix});continue
+            inspected+=1
+            for name,pattern in patterns.items():
+              if re.search(pattern,data):candidates.append({'blob':oid,'rule':name})
+          report={'scope':'all reachable refs present in full checkout; heuristic scan only, not rights approval','commitCount':len(commits),'textBlobsInspected':inspected,'binaryOrLargeBlobs':binary,'restrictedPathCandidates':restricted,'credentialPatternCandidates':candidates,'limits':['Unreachable objects, forks, Actions logs/artifacts and external caches not covered','Binary content and arbitrary token formats not inspected','Manual ownership and licensing review still required']}
+          print(json.dumps(report,indent=2))
+          if restricted or candidates:raise SystemExit('Manual review required; no automatic remediation or publication')
+          PY
