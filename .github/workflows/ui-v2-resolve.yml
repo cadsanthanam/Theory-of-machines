@@ -1,0 +1,46 @@
+name: Resolve modernization dependencies (no deployment)
+on:
+  push:
+    branches: [ui-v2-modernization]
+    paths: ['.github/workflows/ui-v2-resolve.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install exact Node
+        run: |
+          set -euo pipefail
+          v="$(cat .node-version)"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://nodejs.org/dist/v${v}/node-v${v}-linux-x64.tar.xz"
+          curl -fsSLO "https://nodejs.org/dist/v${v}/SHASUMS256.txt"
+          grep "  node-v${v}-linux-x64.tar.xz$" SHASUMS256.txt | sha256sum -c -
+          tar -xJf "node-v${v}-linux-x64.tar.xz"
+          echo "$RUNNER_TEMP/node-v${v}-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Resolve exact compatible dependencies from npm
+        run: |
+          set -euo pipefail
+          npm install --save-dev --save-exact --ignore-scripts --no-audit --no-fund tailwindcss@4 @tailwindcss/vite@4
+          npm install --save-exact --ignore-scripts --no-audit --no-fund lucide-react @fontsource-variable/inter katex
+          npm ci --no-audit --no-fund
+          node scripts/verify-toolchain.mjs
+          npm audit --audit-level=high --json > w1-evidence/audit.json
+          sha256sum package.json package-lock.json
+          npm ls --depth=0
+          ls node_modules/@fontsource-variable/inter
+          cat node_modules/@fontsource-variable/inter/package.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ui-v2-resolved-lock
+          path: |
+            package.json
+            package-lock.json
+            w1-evidence/
+          if-no-files-found: error
+          retention-days: 30
