@@ -37,5 +37,5 @@ it('exposes the frozen M03 review link only in preview mode',()=>{
   expect(screen.queryByTestId('legacy-review-link')).toBeNull();first.unmount();
   render(<App build={{...build,mode:'preview'}}/>);
   expect(screen.getByTestId('legacy-review-link').getAttribute('href')).toBe('./review/m03/#experiment');
-  expect(screen.getByTestId('topic-status').textContent).toBe('Development preview');
+  expect(screen.getByTestId('topic-status').textContent).toBe('Preview');
 });
