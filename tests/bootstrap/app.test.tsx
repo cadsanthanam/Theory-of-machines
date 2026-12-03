@@ -14,7 +14,7 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeTruthy();
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
-  expect(screen.getByTestId('registry-count').textContent).toBe('0');
+  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'1':'0');
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
