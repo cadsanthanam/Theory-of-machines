@@ -1,0 +1,19 @@
+{
+  "scope": "W2 unqualified development preview; no production release",
+  "sourceCommit": "cef5acdcdf87cfd6747f7c2ba8b0892ef269a5c5",
+  "promotionCommit": "79a38b08ac6f449fd83854ed16674e01e80865c5",
+  "qualificationRun": 47075980790,
+  "promotionRun": 47077291637,
+  "prepareJob": 144151739802,
+  "deployJob": 144151976720,
+  "httpsSmokeJob": 144152119198,
+  "verifiedAtUtc": "2026-12-03T09:34:48.3837533Z",
+  "url": "https://cadsanthanam.github.io/Theory-of-machines/",
+  "buildId": "e6fb8df9a339a3f9f975ffce56c278c4a52c7b30536eb98d18fdc61d387546ca",
+  "previewArchiveSha256": "1df7a9035fe1aa22913ab75ec331c06e7d8f2da881a5d6a448bb27424729474d",
+  "result": "PASS",
+  "publicFilesVerified": 9,
+  "httpsEvidence": "HTTPS exact-byte smoke PASSED: 9 public files; host https://cadsanthanam.github.io/Theory-of-machines/",
+  "rollback": "Not required; rollback and rollback-smoke jobs skipped",
+  "limitations": "Static exact-byte HTTPS smoke; local-server cross-browser evidence is separate. No production host/header, physical-device, full accessibility, scientific/content or rights qualification."
+}
