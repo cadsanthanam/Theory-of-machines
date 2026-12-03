@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const unit=JSON.parse(readFileSync('w1-evidence/unit-results.json'));
 const browser=JSON.parse(readFileSync('w1-evidence/browser-results.json'));
 assert.equal(unit.success,true);
-assert.ok(unit.numTotalTests>=19);
+assert.ok(unit.numTotalTests>=24);
 assert.equal(unit.numPassedTests,unit.numTotalTests);
 assert.equal(unit.numPendingTests,0);
 assert.equal(unit.numTodoTests,0);

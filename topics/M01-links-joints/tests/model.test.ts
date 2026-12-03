@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
-import {home,pose,makeCase,jointKeys,bound,switchDrive} from '../../topics/M01-links-joints/model';
-import type {Joint,Coordinate,JointCase} from '../../topics/M01-links-joints/model';
+import {home,pose,makeCase,jointKeys,bound,switchDrive} from '../model';
+import type {Joint,Coordinate,JointCase} from '../model';
 const near=(a:number,b:number)=>expect(Math.abs(a-b)).toBeLessThanOrEqual(1e-12+1e-8*Math.abs(b));
 it('matches signed screw, cylindrical, planar and local freedom benchmarks',()=>{
  const cases:[Joint,Partial<Record<Coordinate,number>>,number[],number][]=[

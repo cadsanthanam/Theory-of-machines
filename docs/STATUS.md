@@ -27,6 +27,10 @@ Operational record, not a normative SSOT. Update on substantive gates; verify cu
 
 ## Next permissible work
 
-Owner browser review and freeze; reconcile M01 topic SSOT with master v0.9 and approved science/rights, complete applicable shared requirements and execute Q4. No M02 implementation before the preceding gate. Local-first operational setup does not imply completed platform or academic qualification.
+Owner reports successful Windows local setup and browser launch on 3 December 2026. This verifies the interactive local setup only, not full dual-mode qualification or an explicit visual freeze. Reconcile M01 topic SSOT with master v0.9 and approved science/rights, complete applicable shared requirements and execute Q4. No M02 implementation before the preceding gate. Local-first operational setup does not imply completed platform or academic qualification.
 
-Local-first infrastructure changes (scripts, documentation, manual CI trigger) require actual local execution before being called qualified. No new public build is required for operational-only changes.
+Local-first setup and browser operation are owner-confirmed; full Linux/WSL dual-mode qualification remains unexecuted. No new public build is required for operational-only changes.
+
+## M01 foundation slice — development candidate
+
+Introduces the S2 model-neutral canonical JSON / SHA-256 identity and immutable run types, M01 swept-run capture adapter using the existing pose solver, versioned provenance for new pose-dependent notebook records, and topic-local scientific regression tests (including the relocated 600-pose oracle), an actual IndexedDB browser-record assertion and a strengthened minimum unit test gate (24 per build mode). Existing records are preserved. The on-screen live session still uses the previous preview state; this is not full S3 session admission, E1 import/migration or E2 qualification. No change to master, physical equations, lesson content, visual freeze or M01 approval status. Local candidate tests and full qualification are pending; no Actions run authorized. Next: run local checks, reconcile M01 SSOT/science/rights/3D policy, then integrate validated run/cursor session and remaining evidence contracts under approved scope.
