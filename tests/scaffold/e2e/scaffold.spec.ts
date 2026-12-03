@@ -127,7 +127,8 @@ test('preview-only exact M03 bytes and real legacy section navigation',async({pa
   await expect(page).toHaveURL(/\/review\/m03\/#experiment$/);
   await expect(page.locator('section[data-section=experiment]:not([hidden])')).toBeVisible();
   await expect(page.locator('#class')).toHaveText('Crank-rocker');
-  const old=await page.locator('#coords').innerText();
+  await expect(page.locator('#coords')).toContainText('A = (');
+  const old=(await page.locator('#coords').textContent())!;
   await page.locator('#branch').selectOption('-1');await expect(page.locator('#coords')).not.toHaveText(old);
   await page.locator('#branch').selectOption('1');await expect(page.locator('#coords')).toHaveText(old);
   for(const [section] of sectionList){
