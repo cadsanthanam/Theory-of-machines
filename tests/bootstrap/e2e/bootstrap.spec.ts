@@ -11,7 +11,7 @@ for(const base of ['/','/Theory-of-machines/']){
     page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
     const response=await page.goto(base+'#/');
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading',{name:'Platform bootstrap'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeVisible();
     await expect(page.getByTestId('catalogue-count')).toHaveText('52');
     await expect(page.getByTestId('registry-count')).toHaveText('0');
     await expect(page.getByTestId('build-id')).toHaveText(build.buildId);
@@ -28,5 +28,5 @@ test('unknown route recovers and reload retains route',async({page})=>{
   await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
   await page.reload();await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
   await page.getByRole('link',{name:'Return to platform home'}).click();
-  await expect(page.getByRole('heading',{name:'Platform bootstrap'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeVisible();
 });
