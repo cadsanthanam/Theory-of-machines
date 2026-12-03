@@ -91,11 +91,11 @@ test('responsive shell, accessible drawer and theme preference',async({page},tes
   await menu.click();
   const drawer=page.getByRole('dialog',{name:'Course navigation'});
   await expect(drawer).toBeVisible();
-  await drawer.getByLabel('Search topics').fill('C02');
-  await expect(drawer.locator('[data-topic-id]')).toHaveCount(1);
+  await expect(drawer.getByLabel('Search topics')).toHaveCount(0);
+  await expect(drawer.getByText('Coming soon',{exact:true})).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await page.keyboard.press('Escape');await expect(drawer).not.toBeVisible();await expect(menu).toBeFocused();
-  await menu.click();await drawer.getByLabel('Search topics').fill('M02');await drawer.locator('[data-topic-id=M02]').click();
+  await menu.click();await drawer.locator('[data-topic-id=M02]').click();
   await expect(drawer).not.toBeVisible();await expect(page.getByRole('heading',{level:1,name:'Mobility and mechanisms'})).toBeVisible();
   await page.getByRole('combobox',{name:'Learning section'}).selectOption('solve');
   await expect(page.getByTestId('current-section')).toHaveText('Solve');
