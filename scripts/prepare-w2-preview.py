@@ -43,7 +43,7 @@ assert manifest["info"]["buildId"] == record["previewBuildId"]
 assert manifest["reviewCount"] == 3
 files = manifest["files"]
 expected = {f["path"] for f in files}
-assert len(expected) == len(files) == 10
+assert len(expected) == len(files) == record['previewFileCount']
 assert set(z.namelist()) >= {"dist/" + x for x in expected}
 assert {n[5:] for n in z.namelist() if n.startswith("dist/")} == expected
 for f in files:
@@ -70,7 +70,7 @@ assert old_manifest["info"]["mode"] == "preview"
 assert old_manifest["info"]["buildId"] == record["rollbackBuildId"]
 old_files = old_manifest["files"]
 old_expected = {f["path"] for f in old_files}
-assert len(old_expected) == len(old_files) == 10
+assert len(old_expected) == len(old_files) == record['rollbackFileCount']
 assert {n[5:] for n in rollback.namelist() if n.startswith("dist/")} == old_expected
 for f in old_files:
     name = f["path"]
@@ -85,4 +85,4 @@ for name in ("index.html", "style.css", "app.js"):
     assert pathlib.Path("rollback-site/review/m03", name).read_bytes() == pathlib.Path("preview", name).read_bytes()
 pathlib.Path("preview-manifest.json").write_bytes(manifest_bytes)
 pathlib.Path("rollback-manifest.json").write_bytes(rollback_bytes)
-print("Verified immutable learner-interface preview and previous W2 scaffold rollback archive.")
+print("Verified immutable first-topic preview and previous learner-interface rollback archive.")
