@@ -20,7 +20,7 @@ const diagnostic=(code:string,message:string,fields:string[]):Diagnostic=>({code
 function checkedParameters(raw:unknown):JointParameters{
   const copy=immutableJson(raw);
   if(!exact(copy,['joint','drive','fixedSI'])) throw Error('Invalid joint parameters.');
-  const candidate={...copy,q:0} as JointCase;
+  const candidate={...copy,q:0} as unknown as JointCase;
   validate(candidate);
   return {joint:candidate.joint,drive:candidate.drive,fixedSI:candidate.fixedSI};
 }
@@ -39,7 +39,7 @@ export function jointSnapshot(settings:JointCase):Snapshot<JointParameters>{
   return validateJointSnapshot({topicId:metadata.id,modelId,modelVersion:metadata.modelApiVersion,
     schemaVersion,conventionId,parametersSI:{joint:s.joint,drive:s.drive,fixedSI:s.fixedSI},solverConfig:{}});
 }
-export const jointModel:Model<JointParameters,JointDomain,Pose>={
+export const jointModel:Extract<Model<JointParameters,JointDomain,Pose>,{kind:'swept'}>={
   kind:'swept',
   validate(raw){
     try{return {ok:true,value:checkedParameters(raw)};}
@@ -60,14 +60,19 @@ export const jointModel:Model<JointParameters,JointDomain,Pose>={
     }catch{return {status:'invalid-input',diagnostics:[diagnostic('joint-coordinate','Coordinate or joint settings outside the supported range.',['coordinateSI'])]};}
   }
 };
+export type JointRun=Run<JointParameters,JointDomain>;
+export type JointQuery=Extract<Outcome<Pose>,{status:'valid'|'event-limited'}>;
+export function evidenceFromJointQuery(run:JointRun,cursorSI:number,query:JointQuery){
+  return immutableJson({schemaVersion,topicId:metadata.id,modelVersion:metadata.modelApiVersion,
+    contentVersion:metadata.contentVersion,run,cursorSI,query,assumptionsId:'ideal-rigid-bilateral-joints-v1'});
+}
 export async function captureJointEvidence(settings:JointCase){
   // Capture the clicked state synchronously before hashing; later edits cannot alter this capture.
   const input=jointSnapshot(settings),cursorSI=settings.q;
   const run=await createRun(input,validateJointSnapshot,jointModel.solve);
   const query=jointModel.query(run,cursorSI);
   if(run.result.status!=='valid'||query.status!=='valid') throw Error('A valid joint pose is required.');
-  return immutableJson({schemaVersion,topicId:metadata.id,modelVersion:metadata.modelApiVersion,
-    contentVersion:metadata.contentVersion,run,cursorSI,query,assumptionsId:'ideal-rigid-bilateral-joints-v1'});
+  return evidenceFromJointQuery(run,cursorSI,query);
 }
 // Keep public coordinate and joint types model-owned; no duplicate enumeration.
 export type {Coordinate,Joint};

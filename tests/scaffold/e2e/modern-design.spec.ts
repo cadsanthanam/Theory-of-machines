@@ -16,6 +16,7 @@ test('modern design measured shell, stage and learner screens',async({page},info
  expect(await page.locator('.app-header').evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBe(0);
  if(mode!=='preview'){await expect(page.getByTestId('topic-placeholder')).toBeVisible();return;}
  await expect(page.getByTestId('lesson-content')).toBeVisible();
+ await expect(page.getByTestId('axial-travel')).toHaveText('0.00 mm');
  const sizes=[[1280,720],[1366,768],[1920,1080]] as const;
  const measurements=[];
  for(const [width,height] of sizes){
