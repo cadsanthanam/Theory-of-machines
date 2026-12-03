@@ -1,6 +1,6 @@
 # TOMM — Topic backlog (planning only)
 
-Revision 0.2 | All 52 entries carried forward from v0.1 §3. No topic is approved or implemented by this list. R1/R2/R3 are priority groups, not batch release gates. N=notes coverage identified, P=prototype, E=extension or missing content; this is a provisional source classification, not a complete source audit. Formal syllabus approval pending. Topics may be added or reprioritized without duplicating the runtime registry.
+Revision 0.3 | All 52 entries carried forward from v0.1 §3; seed for metadata-only navigation scaffold under A3/Q4. No topic is approved or implemented by this list. R1/R2/R3 are priority groups, not batch release gates. N=notes coverage identified, P=prototype, E=extension or missing content; this is a provisional source classification, not a complete source audit. Formal syllabus approval pending. Topics may be added or reprioritized without duplicating the runtime registry.
 
 | ID / title | Source / priority | Interaction and outputs (candidate) | Learner task (candidate) |
 |---|---|---|---|
@@ -57,4 +57,4 @@ Revision 0.2 | All 52 entries carried forward from v0.1 §3. No topic is approve
 | V04 Vibration isolation | E/R3 | Force/base excitation, transmissibility and isolation | Select stiffness/damping for a specified frequency band |
 | V05 Two-DOF vibration | E/R3 | Coupled masses, modal frequencies and shapes, absorber | Identify modes and antiresonance |
 
-**Counts:** 52 (12 first-priority, 29 core-completion candidates, 11 enrichment candidates). Start with M03; K01 and D01 validate graphical and advanced numerical workflows. Build prerequisites M01/M02 early; no public topic may have unavailable required prerequisites unless equivalent refresher is included and approved. D/V share the Dynamics & vibrations family. Exact dependencies and required/core status are set in individual topic SSOTs.
+**Counts:** 52 (12 first-priority, 29 core-completion candidates, 11 enrichment candidates). Scaffold every entry, then complete M01, M02, M03 in order (retain M03 as existing pilot); K01 and D01 validate graphical and advanced numerical workflows; no public topic may have unavailable required prerequisites unless equivalent refresher is included and approved. D/V share the Dynamics & vibrations family. Exact dependencies and required/core status are set in individual topic SSOTs.
