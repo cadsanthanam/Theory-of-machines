@@ -86,10 +86,12 @@ export function parseManifest(source,path='topic.ts'){
   if((parsed.refresherPrerequisites??[]).some(x=>!parsed.prerequisites.includes(x)))fail('Refresher must correspond to a prerequisite');
   return parsed;
 }
-export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[]}={}){
+export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[],reviewIds=[]}={}){
   if(!['production','preview'].includes(mode))fail('Unknown build mode');
-  if(mode==='production'&&previewIds.length)fail('Preview allowlist in production');
+  if(mode==='production'&&(previewIds.length||reviewIds.length))fail('Preview allowlist in production');
   unique(previewIds,'preview allowlist ID');
+  unique(reviewIds,'review allowlist ID');
+  for(const id of reviewIds)if(id!=='M01')fail('No owner-authorized draft review for '+id);
   const cat=new Map(catalogue.map(x=>[x.id,x]));
   const byId=new Map();
   for(const m of manifests){
@@ -100,7 +102,8 @@ export function selectRegistry(catalogue,manifests,{mode='production',previewIds
     for(const d of x.modelDependencies)if(!cat.has(d.topicId)||d.topicId===x.id)fail('Unknown/self model dependency '+d.topicId);
   }
   for(const id of previewIds)if(byId.get(id)?.metadata.status!=='ready')fail('Preview allowlist requires ready manifest '+id);
-  const eligible=manifests.filter(m=>m.metadata.status==='release-enabled'||(mode==='preview'&&previewIds.includes(m.metadata.id)));
+  for(const id of reviewIds)if(byId.get(id)?.metadata.status!=='draft')fail('Draft review requires an existing draft '+id);
+  const eligible=manifests.filter(m=>m.metadata.status==='release-enabled'||(mode==='preview'&&(previewIds.includes(m.metadata.id)||reviewIds.includes(m.metadata.id))));
   const eligibleIds=new Set(eligible.map(m=>m.metadata.id));
   for(const m of manifests){
     for(const d of m.metadata.modelDependencies){
@@ -154,7 +157,7 @@ export function checkSharedBoundaries(root){
     inspect(tree);
   }
 }
-export function generate(root,{mode='production',previewIds=[]}={}){
+export function generate(root,{mode='production',previewIds=[],reviewIds=[]}={}){
   const catalogue=parseCatalogue(readFileSync(resolve(root,'TOPICS.md'),'utf8'));
   const topics=resolve(root,'topics');
   const manifests=[];
@@ -166,7 +169,7 @@ export function generate(root,{mode='production',previewIds=[]}={}){
     if(!lstatSync(p).isFile()||lstatSync(p).isSymbolicLink())fail('Unsafe manifest '+p);
     manifests.push({directory:e.name,metadata:parseManifest(readFileSync(p,'utf8'),p)});
   }
-  const eligible=selectRegistry(catalogue,manifests,{mode,previewIds});
+  const eligible=selectRegistry(catalogue,manifests,{mode,previewIds,reviewIds});
   checkSharedBoundaries(root);
   mkdirSync(resolve(root,'src'),{recursive:true});
   writeFileSync(resolve(root,'src/course-catalogue.ts'),'// Generated from TOPICS.md; do not edit.\nimport type { CatalogueEntry } from "./shared/catalogue";\nexport const courseCatalogue = '+JSON.stringify(catalogue,null,2)+' as const satisfies readonly CatalogueEntry[];\n');
@@ -178,5 +181,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const root=fileURLToPath(new URL('../',import.meta.url));
   const mode=process.env.TOMM_BUILD_MODE??'production';
   const previewIds=(process.env.TOMM_PREVIEW_IDS??'').split(',').filter(Boolean);
-  console.log('Generated catalogue/registry',JSON.stringify(generate(root,{mode,previewIds})));
+  console.log('Generated catalogue/registry',JSON.stringify(generate(root,{mode,previewIds,reviewIds:mode==='preview'?['M01']:[]})));
 }
