@@ -1,0 +1,46 @@
+{
+  "scope": "W1 production platform bootstrap; no topic implementation or deployment qualification",
+  "commit": "54f2e54998f888545748d43bb0c740e18b7bb2b0",
+  "approvedMasterCommit": "cc5f4104a46017b97e8e519dcb8cff83ef25c456",
+  "resolution": {
+    "failedRun": 47071311617,
+    "repair": "ESLint 9 metadata rejected; replaced with supported ESLint 10 line",
+    "passedRun": 47071506471,
+    "artifact": 15702300599,
+    "artifactDigest": "sha256:f817da67243f729cd189dec6bec2c178f268ba823e0b50b163a9f90ff01bf636"
+  },
+  "qualification": {
+    "run": 47073016471,
+    "job": 144136981462,
+    "artifact": 15702154130,
+    "artifactDigest": "sha256:4fa0ddda77b52fc1868f782cba08a6189494de41eb54938b7be04ad974fd3291",
+    "node": "24.23.0",
+    "npm": "11.21.3",
+    "directCount": 23,
+    "lockEntries": 309,
+    "lockSha256": "f35179620eff646da790b5e9319ffe934035adcd41abdea180ace4c1dd386d7b",
+    "packageSha256": "a1fbadd1b60d826a1092c7396ce9c2b4cea3c69add9595c5cccee48beb769ec0",
+    "audit": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "unitPassed": 10,
+    "browserPassed": 9,
+    "catalogueCount": 52,
+    "eligibleCount": 0,
+    "buildId": "3f63f448b583880c03512cc0ef7674187bbed3bd1e9556db16b04c8ff91d3d58",
+    "gzipJsCss": 74396,
+    "referenceAndEdgeChecks": "passed",
+    "release": false
+  },
+  "limitations": [
+    "One low audit finding retained for release disposition",
+    "No new scientific model, 3D or learning implementation",
+    "No physical-device, manual screen-reader, live HTTPS or production release qualification",
+    "W1 artifact retention is 30 days; this compact record preserves observed identifiers/results"
+  ]
+}
