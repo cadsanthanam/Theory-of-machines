@@ -45,7 +45,7 @@ export function ScaffoldShell({build,children}:{build:BuildInfo;children:ReactNo
       </aside>}
       <main id="main" tabIndex={-1} ref={main}>{children}<footer className="app-footer"><span>Development build · No production lessons released</span><nav aria-label="Project information"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/licenses">Licenses</Link></nav></footer></main>
     </div>
-    <dialog id="course-drawer" className="course-drawer" ref={drawer} aria-labelledby="drawer-heading" onClose={onDrawerClose}>
+    <dialog id="course-drawer" className="course-drawer" ref={drawer} aria-labelledby="drawer-heading" onClose={onDrawerClose} onCancel={e=>{e.preventDefault();closeDrawer();}} onKeyDownCapture={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDrawer();}}}>
       <div className="drawer-heading"><h2 id="drawer-heading">Course navigation</h2><button className="close-button" type="button" onClick={closeDrawer} aria-label="Close course navigation">×</button></div>
       <nav className="side-links" aria-label="Platform"><Link to="/" onClick={closeOnNavigate}>Home</Link><Link to="/topics" onClick={closeOnNavigate}>Browse topics</Link><Link to="/notebook" onClick={closeOnNavigate}>Notebook</Link></nav>
       <CourseNav mode={build.mode} activeId={activeId} onNavigate={closeOnNavigate}/>
