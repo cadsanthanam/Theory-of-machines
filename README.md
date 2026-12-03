@@ -4,7 +4,7 @@ A free, browser-based learning platform under development for undergraduate engi
 
 ## Start here
 
-- [Master SSOT v0.7 review candidate](SSOT.md) — proposed audited overall build plan; owner approval pending. Visual v1.0 remains frozen. Main v0.6 is unchanged until candidate acceptance.
+- [Master SSOT v0.7](SSOT.md) — approved for scoped W1/W2 development; visual v1.0 frozen; remaining qualification gates open.
 - [Topic backlog](TOPICS.md) — provisional catalogue source and priorities, not an approved syllabus or release registry.
 - [Topic template](topics/TOPIC_TEMPLATE.md) — structure for each topic.
 - [M03: Four-bar chain and inversions](topics/M03-four-bar/SSOT.md) — layout-refined v0.6 draft; learning content, scientific and interface contracts, original figures and additional high-precision verification.
@@ -18,7 +18,7 @@ The owner has approved the refined shared visual design for reuse across topics,
 
 Read the current master and relevant topic SSOT at the exact Git commit before changing content. Accumulate reviewed explanations, scientific derivations, experiments, problems, assessment and topic-specific interface requirements in the same topic directory. Use Git commits to track revisions; do not create another normative specification for the same scope. Preserve original source locators and independently check numerical answers. Keep permission-restricted notes, figures and prototypes outside public Git. No production implementation or publication before applicable approval and qualification gates in the master.
 
-Current next task on approval — W0 scope closure and W1 production toolchain bootstrap, then W2 implement all 52 metadata-only catalogue entries and six-section navigation scaffold under A3/Q4, retaining existing M03 preview. Planned routes say Coming soon, with no fabricated lessons or grades. Then author/approve M01 (Links, joints and constrained motion), implement and qualify its full content, then M02 and M03, reusing prior work. Complete each topic before next implementation, in dependency order. Optional 3D under U7 is topic-selected, with shared scientific owner and accessible fallback. Toolchain lock, syllabus/rights/faculty approval, actual browser/device/HTTPS evidence and other master gates remain open. This review branch contains specification clarifications only, not scaffold, production or 3D implementation. Proposed separate production host and build sequence are pending owner approval.
+Current next task — W1 production toolchain bootstrap, then W2 implement all 52 metadata-only catalogue entries and six-section navigation scaffold under A3/Q4, retaining existing M03 preview. Planned routes say Coming soon, with no fabricated lessons or grades. Then author/approve M01 (Links, joints and constrained motion), implement and qualify its full content, then M02 and M03, reusing prior work. Complete each topic before next implementation, in dependency order. Optional 3D under U7 is topic-selected, with shared scientific owner and accessible fallback. Toolchain lock, syllabus/rights/faculty approval, actual browser/device/HTTPS evidence and other master gates remain open. The approved baseline contains specification clarifications only, not scaffold, production or 3D implementation. Proposed separate production host and build sequence are pending owner approval.
 
 
 ## Isolated development preview (not the production application)
