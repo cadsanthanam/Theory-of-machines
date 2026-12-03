@@ -54,7 +54,7 @@ test('catalogue search, history, legacy links, recovery and information pages',a
   await expect(page).toHaveURL(/#\/lab\/M03\/assessment$/);
   await page.goto('/Theory-of-machines/#/lab/M99/intro');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
   await page.goto('/Theory-of-machines/#/lab/M01/invalid');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
-  for(const [route,title] of [['notebook','Notebook'],['help','Help'],['about','About the laboratory'],['privacy','Privacy'],['licenses','Licenses']]){
+  for(const [route,title] of [['notebook','Notebook'],['help','Help'],['about','About the laboratory'],['privacy','Privacy'],['licenses','Licenses']] as const){
     await page.goto('/Theory-of-machines/#/'+route);
     await expect(page.getByRole('heading',{level:1,name:title,exact:true})).toBeVisible();
   }
