@@ -12,3 +12,4 @@ src/topic-registry.ts
 .env.*
 !.env.example
 private-reference/
+local-evidence/

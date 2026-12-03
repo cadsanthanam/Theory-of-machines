@@ -1,6 +1,6 @@
 # <ID> — <Topic title>
 
-Revision: 0.1 | Status: draft | Master: exact approved revision/commit (v0.7 candidate pending approval) | Reviewer: pending
+Revision: 0.1 | Status: draft | Master: exact approved revision/commit and scope (check current root SSOT.md) | Reviewer: pending
 
 Complete all sections before approval. This template is not a specification; replace every placeholder and justify non-applicable items. Keep topic-specific details here; refer to master rules by ID, do not copy them. Include complete student-facing explanations and problem solutions here or reference exact versioned local content blocks implementing this contract. Do not create additional normative SSOTs within a topic.
 
