@@ -1,70 +1,13 @@
-name: Publish development preview
+name: Retired legacy preview publisher
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'preview/**'
-      - '.github/workflows/pages-preview.yml'
-      - 'topics/M03-four-bar/tests/fixtures.json'
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: pages-preview
-  cancel-in-progress: true
 jobs:
-  check:
+  retired:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
-      - name: Validate preview and reference fixtures
+      - name: Prevent legacy overwrite
         run: |
-          node --check preview/app.js
-          node <<'NODE'
-          const fs = require('node:fs');
-          const vm = require('node:vm');
-          const assert = require('node:assert/strict');
-          for (const f of ['index.html','style.css','app.js']) assert(fs.statSync('preview/'+f).size > 0);
-          const src = fs.readFileSync('preview/app.js','utf8');
-          assert(/\bapp\(\);\s*$/.test(src));
-          const ctx = vm.createContext({});
-          vm.runInContext(src.replace(/\bapp\(\);\s*$/, ''), ctx);
-          const cases = JSON.parse(fs.readFileSync('topics/M03-four-bar/tests/fixtures.json','utf8')).fixtures;
-          assert.equal(cases.length, 24);
-          for (const k of cases) {
-            const i = k.input;
-            const d = ctx.geometry(i.lengthsSI.map(x=>Math.round(x*1000)),i.groundIndex,i.inputIndex);
-            const want = k.expected.query?.status ?? k.expected.runStatus;
-            let t=k.thetaRad;
-            if(want==='event-limited') {
-              const e=d.events?.find(e=>Math.abs(e.t-t)<1e-12);
-              if(e) t=e.t;
-            }
-            const p=ctx.position(d,t,i.branch,i.couplerU,i.couplerV);
-            assert.equal(p.status,want,k.id);
-            if(k.expected.query?.B) for(let j=0;j<2;j++) assert(Math.abs(p.B[j]/1000-k.expected.query.B[j])<=1e-9,k.id);
-          }
-          console.log('24 preview fixture status checks passed; available B coordinates compared.');
-          NODE
-      - name: Prepare isolated static site
-        run: |
-          mkdir -p site
-          cp preview/index.html preview/style.css preview/app.js site/
-          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
-          touch site/.nojekyll
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-  deploy:
-    needs: check
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy preview
-        id: deployment
-        uses: actions/deploy-pages@v4
+          echo 'Retired. Use the verified W2 scaffold artifact publisher.'
+          exit 1
