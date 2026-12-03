@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -16,7 +17,7 @@ const buildId=sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha2
 const info:BuildInfo={commit,buildId,lockSha256,catalogueSha256,mode};
 export default defineConfig({
   base:'./',
-  plugins:[react(),{name:'tomm-build-identity',generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});}}],
+  plugins:[react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});}}],
   define:{__TOMM_BUILD_INFO__:JSON.stringify(info)},
   build:{sourcemap:false,emptyOutDir:true}
 });
