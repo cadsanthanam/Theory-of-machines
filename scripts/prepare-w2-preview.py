@@ -4,7 +4,6 @@ import io
 import json
 import pathlib
 import subprocess
-import tarfile
 import zipfile
 
 record = json.loads(pathlib.Path("deployment/w2-preview-promotion.json").read_text())
@@ -63,25 +62,27 @@ old = api(f"repos/{repo}/actions/runs/{record['rollbackRun']}")
 assert old["conclusion"] == "success" and old["head_sha"] == record["rollbackCommit"]
 rollback = archive(record["rollbackArtifact"], record["rollbackArchiveSha256"],
                    record["rollbackRun"], record["rollbackCommit"])
-assert rollback.namelist() == ["artifact.tar"]
-old_files = {}
-with tarfile.open(fileobj=io.BytesIO(rollback.read("artifact.tar")), mode="r:*") as tar:
-    for member in tar:
-        if member.isdir():
-            continue
-        assert member.isfile()
-        name = member.name.removeprefix("./")
-        assert name in {"index.html", "style.css", "app.js", "robots.txt", ".nojekyll"}
-        assert name not in old_files
-        old_files[name] = tar.extractfile(member).read()
-assert {"index.html", "style.css", "app.js", "robots.txt"} <= old_files.keys()
+rollback_bytes = rollback.read("w1-evidence/dist-manifest.json")
+assert sha(rollback_bytes) == record["rollbackManifestSha256"]
+old_manifest = json.loads(rollback_bytes)
+assert old_manifest["info"]["commit"] == record["rollbackCommit"]
+assert old_manifest["info"]["mode"] == "preview"
+assert old_manifest["info"]["buildId"] == record["rollbackBuildId"]
+old_files = old_manifest["files"]
+old_expected = {f["path"] for f in old_files}
+assert len(old_expected) == len(old_files) == 10
+assert {n[5:] for n in rollback.namelist() if n.startswith("dist/")} == old_expected
+for f in old_files:
+    name = f["path"]
+    path = pathlib.PurePosixPath(name)
+    assert not path.is_absolute() and ".." not in path.parts
+    b = rollback.read("dist/" + name)
+    assert len(b) == f["bytes"] and sha(b) == f["sha256"]
+    out = pathlib.Path("rollback-site") / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(b)
 for name in ("index.html", "style.css", "app.js"):
-    assert old_files[name] == pathlib.Path("preview", name).read_bytes()
-pathlib.Path("rollback-site").mkdir()
-for name, b in old_files.items():
-    pathlib.Path("rollback-site", name).write_bytes(b)
+    assert pathlib.Path("rollback-site/review/m03", name).read_bytes() == pathlib.Path("preview", name).read_bytes()
 pathlib.Path("preview-manifest.json").write_bytes(manifest_bytes)
-pathlib.Path("rollback-manifest.json").write_text(json.dumps({"files": [
-    {"path": name, "sha256": sha(b), "bytes": len(b)} for name, b in old_files.items()
-]}))
-print("Verified immutable W2 preview and previous preview rollback archive.")
+pathlib.Path("rollback-manifest.json").write_bytes(rollback_bytes)
+print("Verified immutable learner-interface preview and previous W2 scaffold rollback archive.")
