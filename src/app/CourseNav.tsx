@@ -1,3 +1,4 @@
+import { ChevronDown,ChevronRight } from 'lucide-react';
 import { useId,useState } from 'react';
 import { Link } from 'react-router-dom';
 import { catalogue,filterTopics,groupTopics,topicPath,topicStatus } from './course-view';
@@ -28,7 +29,7 @@ export function CourseNav({mode,activeId,showAll=false,onNavigate}:NavProps){
       const groupId=id+'-family-'+i;
       return <section className="course-family" key={key}>
         <h2><button type="button" aria-expanded={expanded} aria-controls={groupId} onClick={()=>setOverrides(old=>({...old,[key]:!expanded}))} disabled={Boolean(query.trim())}>
-          <span className="chevron" aria-hidden="true">{expanded?'⌄':'›'}</span><span>{key}</span><small>{g.topics.length}</small>
+          <span className="chevron" aria-hidden="true">{expanded?<ChevronDown size={16}/>:<ChevronRight size={16}/>}</span><span>{key}</span><small>{g.topics.length}</small>
         </button></h2>
         <div id={groupId} hidden={!expanded}>
           {key==='Dynamics and vibrations'?(['D','V'] as const).map(prefix=>{
