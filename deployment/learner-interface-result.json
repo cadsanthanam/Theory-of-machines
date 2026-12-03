@@ -1,0 +1,19 @@
+{
+  "scope": "Learner-facing platform polish, preview only; first topic not released",
+  "candidateCommit": "a606893c6d8c6be11d380f92120885a8ef1d8580",
+  "promotionCommit": "be54b5704996a73385731acccd53de44c08b5f6d",
+  "qualificationRun": 47088622370,
+  "promotionRun": 47089478129,
+  "httpsSmokeJob": 144194555236,
+  "verifiedAtUtc": "2026-12-03T10:47:42.8148047Z",
+  "previewBuildId": "7a34e9fd197af13b45a89025db97b4fbe4fa6f558ba182343cc3725a169babb4",
+  "previewArchiveSha256": "b098b919c489d004edcc46554c79311f149c478d4fdd7b968b3390fdb8bff815",
+  "publicFilesVerified": 9,
+  "rollback": "not required",
+  "unitTests": 32,
+  "browserTests": 48,
+  "routeChecks": 3744,
+  "responsiveChecks": 360,
+  "preserved": "Catalogue, internal route IDs, pinned lock, legacy M03 bytes and scientific evidence",
+  "limitations": "Only scaffold copy and navigation labels changed. Legacy M03 review remains frozen and may still show its historical labels. M01 review content, independent approval, rights clearance and production integration remain outside this deployed build."
+}
