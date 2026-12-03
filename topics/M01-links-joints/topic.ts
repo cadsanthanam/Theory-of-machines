@@ -5,3 +5,5 @@ export const metadata = {
   sections:["intro","concepts","experiment","solve","assessment","summary"],workspaceLayout:"simulation-first",visualizationPolicy:"2d-only"
 } as const;
 export const load = () => import("./Lab");
+
+export const loadNotebookEvidence = () => import('./evidence');

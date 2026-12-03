@@ -55,3 +55,5 @@ main{min-width:0;padding:16px 20px 24px;scroll-margin-top:calc(var(--header-heig
 
 .global-search-control{position:relative;flex:none;min-width:0}.global-search-control kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
 @media(min-width:900px){.global-search-trigger{padding-right:68px}}
+
+.notebook-details>div{padding:4px 0;border-bottom:1px solid var(--border)}.notebook-details dt{font-weight:600}.notebook-details dd{margin:2px 0;overflow-wrap:anywhere}.notebook-diagram{max-width:260px;margin:12px 0}.notebook-diagram svg{display:block;width:100%;border:1px solid var(--border)}.notebook-diagram figcaption{font-size:12px}.notebook-print-view{max-width:900px;margin:auto}@media print{.notebook-no-print{display:none!important}.notebook-print-view{color:black;background:white}.notebook-print-view .notebook-diagram{break-inside:avoid}.notebook-print-view dd{white-space:normal}}
