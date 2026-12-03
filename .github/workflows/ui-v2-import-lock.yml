@@ -1,0 +1,32 @@
+name: Import verified modernization lock (branch only)
+on:
+  push:
+    branches: [ui-v2-modernization]
+    paths: ['.github/workflows/ui-v2-import-lock.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify exact source artifact and commit only manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/ui-v2-modernization
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47110811671" --jq '.conclusion' | grep -x success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15721777440/zip" > "$RUNNER_TEMP/lock.zip"
+          echo "fd73fcb6c6c476ab2dffc13811f515345af88bd405fcd64fc73b2e2f257dc256  $RUNNER_TEMP/lock.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/lock.zip" package.json > package.json
+          unzip -p "$RUNNER_TEMP/lock.zip" package-lock.json > package-lock.json
+          echo "c091ed77f5ba1696f743aa3ed123c5bbe976abe56a9eefad9919622d0054e915  package.json" | sha256sum -c -
+          echo "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3  package-lock.json" | sha256sum -c -
+          git add -- package.json package-lock.json
+          test "$(git diff --cached --name-only | sort | paste -sd,)" = package-lock.json,package.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "UI-01 import exact verified npm lock from run 47110811671"
+          git push origin HEAD:refs/heads/ui-v2-modernization
+          git rev-parse HEAD
