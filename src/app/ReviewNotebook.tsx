@@ -1,0 +1,8 @@
+import {useEffect,useState} from 'react';
+import { Link } from 'react-router-dom';
+import {listRecords,removeRecord,downloadRecords} from '../shared/review-notebook';
+import type {ReviewRecord} from '../shared/review-notebook';
+export function ReviewNotebook(){const [records,setRecords]=useState<ReviewRecord[]>([]),[message,setMessage]=useState('Loading notebook…');
+const reload=()=>listRecords().then(r=>{setRecords(r);setMessage('');}).catch(()=>setMessage('Local storage is unavailable. You can still use the experiments.'));
+useEffect(()=>{let active=true;listRecords().then(r=>{if(active){setRecords(r);setMessage('');}}).catch(()=>{if(active)setMessage('Local storage is unavailable. You can still use the experiments.');});return()=>{active=false;};},[]);
+return <><h1>Notebook</h1><p>Revisit observations and responses saved in this browser.</p><p role="status">{message}</p>{!message&&!records.length&&<section className="panel"><h2>Your notebook is empty</h2><p>Save an observation in the experiment or try an assessment.</p><Link to="/lab/M01/experiment">Explore joint motion</Link></section>}{records.length>0&&<><div className="actions"><button onClick={()=>downloadRecords(records)}>Download notebook</button><button onClick={()=>{void reload();}}>Refresh</button></div>{records.map(r=><article className="panel" key={r.id}><h2>{r.topic}</h2><p>{r.kind==='observation'?'Observation':'Practice response'} · {new Date(r.created).toLocaleString()}</p><p>{r.note}</p><button onClick={()=>{if(window.confirm('Delete this saved record?'))void removeRecord(r.id).then(reload).catch(()=>setMessage('Could not delete the record.'));}}>Delete record</button></article>)}</>}</>;}
