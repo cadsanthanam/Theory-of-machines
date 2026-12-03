@@ -37,3 +37,11 @@
 }
 
 @font-face{font-family:'Inter Variable';font-style:normal;font-weight:100 900;font-display:swap;src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');}
+
+.topic-page{container-type:inline-size;container-name:lesson}
+.engineering-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.engineering-primary,.engineering-inspector,.engineering-secondary{min-width:0}
+.engineering-secondary{grid-column:1/-1}
+@container lesson (min-width:900px){.engineering-workspace{grid-template-columns:minmax(0,1fr) minmax(280px,300px)}.engineering-workspace[data-layout=calculation-first]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ui-button svg{flex:none}.ui-icon-button svg{flex:none}
+.ui-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
