@@ -133,3 +133,43 @@ Fresh numerical execution in isolated authoring tools using canonical fixture in
 ## 6. Remaining decisions and recommendation
 
 Recommend provisional editorial review of static LO1–LO2 by owner and named independent faculty/science reviewer. All D1–D6 gates remain outstanding, including T0 complete image-only/table intake and rights/syllabus, 2D policy, learner graphical calibration, timing with weak learners, independent approval of all answers and assessment keys. Full guide remains conditional until qualified continuous M03 owner contract with exact predicates, certified connected regular intervals and seam policy, exact target reconstruction and no rounding is approved. Future implementation/browser/accessibility, export, physical-device and performance qualification, applicable sequential Q3/Q4 gates including M01 F05, and production approval are not performed. No release, merge or execution authorization implied. Retain baseline historical evidence and review branches intact.
+
+
+## 7. Final academic re-audit of the Phase B package (4 December 2026)
+
+Baseline `6b0879754cb7482aeccd92033b6f1f1974453694`, verified on authoring/m08. H05 remains the authoritative draft specification baseline, not a formally accepted syllabus or scope. Current editorial manuscript `0.4-b04-revised-draft`, blob `23d6f3852c86b31f1f3655de9b62c0cf1a6f42dc`. The previous review above is historical, not superseded evidence. Full manuscript and SSOT read; problem and activity texts, assessment variants, fixture data and historical reference JSON inspected against the current requirements. All 44 SVGs inspected. No independent human faculty signoff is implied.
+
+### Pedagogy and surgical disposition
+
+| Finding | Correction |
+|---|---|
+| Prerequisite knowledge assumed too early | Explain pivot/link/rigid distance, midpoint, perpendicular construction, Pythagoras, units, positive/negative sense and axes before algebra. |
+| Compass construction and algebra disconnected | Explain equal-radius arcs, their intersections, the perpendicular bisector, vector norm, dot product, unit normal and determinant elimination. |
+| Rank and numerical conditioning conflated by a novice | Explain independent equations, inconsistent parallel bisectors, repeated locations and near-collinear sensitivity; retain exact classification and supported-domain distinction. |
+| Guided construction too dependent on prompts | Provide explicit learner operations, keyboard-equivalent coordinate entry, prediction and recording table, scoring accuracy, independent chord choice and free static exploration. |
+| Guide poses risk being mistaken for continuous motion | Retain conditional paper-based studies, explain assembly-side sign, common direction, angle wrap, triangle limits, mounting margins and minimum-angle checks; explicitly distinguish nominal geometry and certified intervals. |
+| Worked solutions omit intermediate interval checks | Supply actual endpoint/critical-angle calculations for P005–P008 and P011–P012 primary/reserve; show zero-offset failure and separate interval-transfer reasoning. |
+| Internal identifiers visible in headings | Retain exact IDs in editorial metadata while using natural learner-facing headings; keep reserve prompts and variant feedback separately collapsible. |
+| Crowded diagram labels and ambiguous normals | Clarify leaders, arrowheads, scale, branch arrows, midpoint labels, enlarged B-dyad detail and angle graph caption; separate S2/S3 A2 label from input length. |
+
+The static sequence now provides an explanatory pathway from intuition to construction, calculation, diagnosis, practice and independent questions. This is an editorial judgement about suitability for weaker learners, not a measured learning outcome; time-on-task and usability require a real student pilot. Four-bar material is conditional only.
+
+### Coverage readback
+
+Six canonical sections, LO1–LO4 retained (LO1–LO2 provisional static, LO3–LO4 conditional). P001–P012 and A001–A008 preserved. P001–P008 have eight solution blocks; P009–P012 retain four primary and four reserve questions/feedback paths. There are 26 hint blocks, 14 answer/feedback blocks (including concepts and guided activities), four reserve blocks and 52 matched details open/close tags. 52 figure references resolve to all 44 distinct SVGs; none missing or unused. Static assessment case bank unchanged; active V048, V049 and V050 variants retained. Collapsed editorial details are not runtime answer masking or evidence of assessment security.
+
+### Fresh numerical verification
+
+Read the committed fixture JSON (89 records, 21 grid-study entries, 53 fixture families including supplementary evidence) and parsed the historical reference JSON. Fresh reference calculations from fixture inputs in isolated JavaScript, with BigInt dyadic arithmetic for static predicates and rational comparison; independently used linear elimination for centres, norm distances, bearing/cosine rule for nominal guide reconstruction, world-frame A reconstruction, branch signs, wrapped angles, closure, direction/order, distance extrema and acute transmission-angle checks. Compared source provenance IDs for all 89 records. The fresh check covered 51 static dyad records (25 valid), 35 guide records (22 regular references, 12 diagnostic cases, one V027 nominal-only), and remaining analytical records. Reconstructed 57 regular target poses; calculated 24 interval-minimum reference angles (22 guide and two analytical transfer cases). These counts overlap; they are not additional fixture families.
+
+The first harness attempt encountered a BigInt/Number accumulator error before completion; corrected harness executed 1,149 comparisons, with 1,148 matches and one discrepancy (V046 zero-ground). Floating-point elimination introduced tiny nonzero ground length and incorrectly labelled it unsupported. Exact midpoint retest for A positions ±0.03 m and B positions ±0.05 m, both zero offsets, gave O=D=(0,0), g=0 and confirmed expected infeasible classification. Original fixture retained; discrepancy belongs to the temporary checker, not a changed acceptance key. Maximum observed coordinate/length comparison error 6.698818381194e-16 m; maximum wrapped-angle comparison error 2.9976021664879227e-15 rad. These are observed reference comparison errors, not guaranteed production accuracy or owner qualification. V027 remains unresolved for the finite-input owner contract. Historical evidence and fixture data were not edited.
+
+Selected teaching checks: R2 acute endpoints 58.75156° and 72.91740°; R3 terminal included angle 98.98930° gives acute 81.01070°; S2 acute endpoints 61.23110° and 78.09151°; S3 terminal included angle 93.93240° gives acute 86.06760°. T3 d range 86.09534–128.89564 mm lies within 20–170 mm; V049 CW range 85–108.67869 mm lies within 18.125–174.375 mm. V031 20°→80° gives d 73.09760–104.75536 mm and acute endpoints 56.451255° and 87.529480°; V032 35°→95° gives d 75.88826–100.31944 mm and acute endpoints 59.001201° and 82.794366°. Direction comparison CW d 40–60.8276 mm, acute minimum 51.31781°, endpoints 84.26083°; V050 primary/reserve minima 53.13010° and 54.31467°. Static numerical keys and full-precision SI fixture values preserved. No rerun of every historical grid, exact owner boundary, schema, or full production test; parsed reference evidence is not equivalent to manually rereading every historical calculation.
+
+### Asset verification
+
+All 44 original SVGs locally rendered and inspected, and all 44 final SVGs rendered at 720×460 using CairoSVG; inspected contact sheets and corrected affected diagrams, including final S-case label adjustment. 26 SVGs modified and 18 byte-identical to baseline. Final local SVG Git blob SHA-1 values compared against the repository tree at `b110e24ac8f14cb88fb82524a7092cd252a1e8cc`: 44/44 identical. XML parsing, viewBox, title/description, and initial safety inspection passed; no external artwork added. Rendering and visual review concern these static assets at this size only; mobile readability, browser integration, keyboard operations and screen-reader accessibility still require actual evaluation.
+
+### Remaining gates
+
+No new private source intake, student evaluation, named independent faculty acceptance, rights or syllabus clearance, continuous M03 owner qualification, T1 scope approval, runtime implementation, production/browser/device testing, deployment or merge in this wave. H05 D1–D6 and applicable sequential gates remain outstanding. Recommend static LO1–LO2 for formal academic review, retain LO3–LO4 as conditional design-study material; do not treat this package as a scientific freeze or executable authorization.
