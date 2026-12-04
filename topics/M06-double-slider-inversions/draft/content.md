@@ -177,7 +177,7 @@ The centre speed magnitude also equals e|ω|; this agreement does not mean that 
 As the input slot rotates, its direction u changes even if s were constant. Let J(x,y)=(−y,x), a quarter-turn counterclockwise. Differentiate C=A+s u using constant ω:
 $$\dot C=\dot s\,u+s\omega Ju,\qquad
 \ddot C=(\ddot s-s\omega^2)u+2\dot s\omega Ju.$$
-The moving-direction terms explain why differentiating only s does not yield the disc's Cartesian acceleration. In this coupling, the extra terms arise because the slot direction itself rotates; the relative and absolute accelerations describe different motions.
+Differentiating only s gives the acceleration along the moving slot coordinate. The additional terms arise because the slot direction rotates; together they give the absolute Cartesian acceleration of C.
 
 <!-- block concepts-limits -->
 ### 5. Stationary and limiting cases
@@ -314,7 +314,7 @@ Stroke increases from 60 to 120 mm and maximum speed from 0.12 to 0.24 m/s. Choi
 <!-- block M06-A004-question; LO4 -->
 ## Investigation 4 — Follow the centre and the mark separately
 
-Use e=20 mm, ω=+5 rad/s. Predict whether output shaft rotation will be faster, slower or equal to input rotation. Predict the path of the intermediate centre and its position after half a turn. Capture 0°, 45°, 90°, 180° and 360°. At each pose record the centre C and the direction of the disc's marked arrow. At 45° record signed slot displacements s,t and signed sliding velocities. Compare the centre and the directed mark at 0°,180° and 360°. Record the orbit diameter and all three body rates.
+Use e=20 mm, ω=+5 rad/s. Predict whether output shaft rotation will be faster, slower or equal to input rotation. Predict the path of the intermediate centre and its position after half a turn. Capture 0°, 45°, 90°, 180° and 360°. At each pose record the centre C and the direction of the disc's marked arrow. Record the accumulated angle at 360° separately from 0°, even though the arrow points in the same direction. At 45° record signed slot displacements s,t and signed sliding velocities. Compare the centre and the directed mark at 0°,180° and 360°. Record the orbit diameter and all three body rates.
 
 | Angle | C_x, C_y (mm) | Disc mark angle | Compare centre / mark with home |
 |---|---|---|---|
@@ -337,7 +337,7 @@ Draw the rotating line through A and the perpendicular line through B. Their int
 <!-- block M06-A004-hint-2 -->
 Use the two projections for s and t. The body mark follows θ; the centre vector from M follows 2θ.
 <!-- block M06-A004-feedback -->
-The nominal centres in order are (20,0),(10,10),(0,0),(20,0),(20,0) mm. The body marks point at 0°,45°,90°,180°,360° respectively, and all three rates are +5 rad/s. At 45°, s=t=14.1421356 mm, ṡ=−0.0707106781 m/s, ṫ=+0.0707106781 m/s. The orbit diameter is 20 mm; its radius is 10 mm. Choice B is correct. At 180° the centre has repeated but the arrow is opposite; at 360° both have repeated. With e=0 at 45°, C=(0,0), s=t=0, ṡ=ṫ=0 and all three body rates remain +5 rad/s; orbital phase and rate are not applicable. The two bearings have coincident projections, not a finite-radius orbit. Increasing e at the same rate increases maximum sliding speed but not the shaft ratio.
+The centre positions in order are (20,0),(10,10),(0,0),(20,0),(20,0) mm. The accumulated body angles are 0°,45°,90°,180°,360° respectively, and all three rates are +5 rad/s. At 45°, s=t=14.1421356 mm, ṡ=−0.0707106781 m/s, ṫ=+0.0707106781 m/s. The orbit diameter is 20 mm; its radius is 10 mm. Choice B is correct. At 180° the centre has repeated but the arrow is opposite; at 360° both have repeated. With e=0 at 45°, C=(0,0), s=t=0, ṡ=ṫ=0 and all three body rates remain +5 rad/s; orbital phase and rate are not applicable. The two bearings have coincident projections, not a finite-radius orbit. Increasing e at the same rate increases maximum sliding speed but not the shaft ratio.
 ![Comparison of the body mark and centre at three successive geometric landmarks](../assets/oldham-seam.svg)
 <!-- block M06-A004-check; editorial only -->
 <!-- Correct reasoning selection: B; other required fields and acceptance rules unchanged. -->
@@ -346,7 +346,7 @@ The nominal centres in order are (20,0),(10,10),(0,0),(20,0),(20,0) mm. The body
 <!-- block experiment-free -->
 ## Explore on your own
 
-Change one parameter at a time. Try a reversed rate at the same pose: compare velocities and accelerations without changing the geometry. At zero rate compare the possible locus with actual stationary motion. Try a trammel with a+b less than 5 mm, or a yoke radius outside 5–120 mm. A trammel shorter than the minimum or a yoke radius outside the stated range is not an admitted case. Restore an allowed value rather than interpreting the previous drawing as the new mechanism. The two straight-segment paths and the coincident-axis coupling, in contrast, are valid limiting geometries.
+Change one parameter at a time. Try a reversed rate at the same pose: compare velocities and accelerations without changing the geometry. At zero rate compare the possible locus with actual stationary motion. Try a trammel with a+b less than 5 mm, or a yoke radius outside 5–120 mm. Such dimensions are outside the permitted range. Restore an allowed value rather than interpreting the previous drawing as the new mechanism. The two straight-segment paths and the coincident-axis coupling, in contrast, are valid limiting geometries.
 
 # Solve
 <!-- block solve-trammel -->
@@ -454,7 +454,7 @@ Answer each question before asking for a hint or opening its experiment. You can
 
 ![Unclassified four-member closed-chain incidence sketch](../assets/p007-chain.svg)
 
-A chain has a crossed guide, two sliding blocks and a rigid pin-to-pin member. Using link numbers 1–4 as in the sketch, select the displayed ground for each required motion. Classify each pair as turning (R) or sliding (P) for all three arrangements.
+A chain has a crossed guide, two sliding blocks and a rigid pin-to-pin member. Using link numbers 1–4 as in the sketch, identify the ground for each required motion. For the yoke, use the link-number convention introduced in Concepts and give the other equivalent choice separately. Classify each pair as turning (R) or sliding (P) for all three arrangements.
 
 | Required motion | Fixed link | 12 | 23 | 34 | 41 |
 |---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 Revision 0.4-final-review | Status: draft; re-forensic review candidate; T1 approval pending | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e (scoped platform approval only) | Authoring baseline 553a49a2f4c7564d15c1b1cfc318a47d62aead02 | 4 December 2026 | Independent reviewer: pending | Hardening baseline 3c67de91bd9eb09f6242739a9092494cd6e3c6d4; AI technical audit, not faculty signoff
 
-Sole normative topic candidate. All versions, parameter domains, activity and answer rules below are proposed, not approved runtime contracts. Master P2/P3, L1–L4, U1–U10, S1–S5, E1/E2 and Q3/Q4 govern. Phase A only; no implementation or release.
+Sole normative topic candidate. All versions, parameter domains, activity and answer rules below are proposed, not approved runtime contracts. Master P2/P3, L1–L4, U1–U10, S1–S5, E1/E2 and Q3/Q4 govern. Scientific candidate originated in Phase A; provisional Phase B editorial extraction and final review appended below. No implementation or release.
 
 ## 1. Learning scope and sources
 

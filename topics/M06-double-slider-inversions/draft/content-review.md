@@ -141,3 +141,7 @@ Rendered all 22 exact original files at 980 px using CairoSVG, visually inspecte
 ### Remaining blockers and limitations
 
 H05 D1–D6 unchanged: formal syllabus/core scope and prerequisite acceptance, unresolved original source completeness and publication rights/source-gap disposition, independent faculty/science review of the exact candidate and all assets, 2D policy and numerical/metadata version approval, learner pilot and coordinator acceptance. No fresh full source-conversion claim: source coverage remains partial; no restricted notes copied. No production implementation, tests, deployment, CI dispatch or merge. Existing H02–H05 reference files and historical ledger remain untouched. No runtime eligibility or formal academic acceptance inferred from this final editorial audit.
+
+### Final proofreading refinement
+
+Clarified the permitted-range wording, canonical versus equivalent yoke ground in P007, and accumulated angle versus repeated orientation in A004. Consolidated the explanation of rotating-slot acceleration. Updated the SSOT scope header to reflect the appended provisional editorial work. No case, key, numerical criterion, or scientific scope changed.
