@@ -1,0 +1,5091 @@
+{
+  "schema": "M02-editorial-fixtures-v1",
+  "status": "provisional editorial; not runtime or approved API",
+  "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
+  "modelVersion": "0.2.0-draft",
+  "contentVersion": "0.5.0-editorial-draft",
+  "historicalEvidence": {
+    "file": "reference-verification.json",
+    "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+    "retainedUnchanged": true,
+    "earlierModelProposal": "0.1.0-draft",
+    "note": "Current extraction from finalReaudit; earlier records remain historical in original file. No runtime results."
+  },
+  "units": {
+    "count": "1",
+    "length": "m",
+    "angle": "rad",
+    "squaredLength": "m^2"
+  },
+  "fixtures": [
+    {
+      "id": "M02-F01",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F01"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              0
+            ],
+            "token": "R30"
+          }
+        ],
+        "assumptions": "Grounded closed chain, generic nominal case"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 4,
+          "pinLocations": 4,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J4",
+              "type": "R",
+              "members": [
+                0,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 4,
+          "j2": 0,
+          "Cnom": 8,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[0]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f01.svg"
+    },
+    {
+      "id": "M02-F02",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F02"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              4,
+              0
+            ],
+            "token": "R40"
+          }
+        ],
+        "assumptions": "Compare an added binary link and pin with F01"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 5,
+          "movingBodies": 4,
+          "physicalJoints": 5,
+          "pinLocations": 5,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J4",
+              "type": "R",
+              "members": [
+                3,
+                4
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J5",
+              "type": "R",
+              "members": [
+                0,
+                4
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 5,
+          "j2": 0,
+          "Cnom": 10,
+          "freeCoordinates": 12,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 2,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[1]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f02.svg"
+    },
+    {
+      "id": "M02-F03",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F03"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "token": "R02"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              1,
+              2,
+              3
+            ],
+            "token": "R123"
+          }
+        ],
+        "assumptions": "Two arms joined to ground at distinct locations; third body pivots at common pin"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 3,
+          "pinLocations": 3,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                1,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 4,
+          "j2": 0,
+          "Cnom": 8,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[2]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f03.svg"
+    },
+    {
+      "id": "M02-F04",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F04"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "P",
+            "members": [
+              0,
+              3
+            ],
+            "token": "P03"
+          }
+        ],
+        "assumptions": "3 pins plus guide; ground includes pivot and rail"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 4,
+          "pinLocations": 3,
+          "prismaticLocations": 1,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J4",
+              "type": "P",
+              "members": [
+                0,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 4,
+          "j2": 0,
+          "Cnom": 8,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[3]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f04.svg"
+    },
+    {
+      "id": "M02-F05",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F05"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ],
+        "assumptions": "Geometric demonstration with pivots A=(0,0), B=(2,0), C=(1,1) m; moving side lengths sqrt(2) m; fixed base 2 m",
+        "geometrySI": {
+          "A_m": [
+            0,
+            0
+          ],
+          "B_m": [
+            2,
+            0
+          ],
+          "C_m": [
+            1,
+            1
+          ],
+          "squaredLengths_m2": [
+            2,
+            2
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 3,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "regular-triangle",
+          "actualMobilityApplicability": "specific-exact-geometry",
+          "Mnom": 0,
+          "nominalClass": "nominal-zero",
+          "rank": 6,
+          "instantaneousDOF": 0,
+          "finiteDOF": 0
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        },
+        "squaredClosure": {
+          "unitSI": "m^2",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[4]",
+        "geometryReference": "finalReaudit.rankEvidence"
+      },
+      "figure": "../assets/m02-f05.svg"
+    },
+    {
+      "id": "M02-F06",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F06"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "H",
+            "members": [
+              0,
+              1
+            ],
+            "token": "H01"
+          }
+        ],
+        "assumptions": "Maintained smooth contact; spin and tangential slide independent; no rolling-only assumption"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 2,
+          "movingBodies": 1,
+          "physicalJoints": 1,
+          "pinLocations": 0,
+          "prismaticLocations": 0,
+          "contactLocations": 1,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "H",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 1
+            }
+          ],
+          "j1": 0,
+          "j2": 1,
+          "Cnom": 1,
+          "freeCoordinates": 3,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1
+          ],
+          "components": [
+            [
+              0,
+              1
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 2,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[5]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f06.svg"
+    },
+    {
+      "id": "M02-F07",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F07"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01a"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01b"
+          }
+        ],
+        "assumptions": "Two parallel compatible prismatic guides constrain same moving body; see §2.4",
+        "geometrySI": {
+          "guideNormalOffsets_m": [
+            0,
+            0
+          ],
+          "orientation_rad": 0,
+          "guideAxis": [
+            1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 2,
+          "movingBodies": 1,
+          "physicalJoints": 2,
+          "pinLocations": 0,
+          "prismaticLocations": 2,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "P",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "P",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 2,
+          "j2": 0,
+          "Cnom": 4,
+          "freeCoordinates": 3,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1
+          ],
+          "components": [
+            [
+              0,
+              1
+            ]
+          ],
+          "geometryClass": "redundant-compatible",
+          "actualMobilityApplicability": "specific-exact-geometry",
+          "Mnom": -1,
+          "nominalClass": "nominal-excess",
+          "rank": 2,
+          "instantaneousDOF": 1,
+          "finiteDOF": 1
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[6]",
+        "geometryReference": "finalReaudit.rankEvidence"
+      },
+      "figure": "../assets/m02-f07.svg"
+    },
+    {
+      "id": "M02-F08",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F08"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          }
+        ],
+        "assumptions": "Grounded serial chain; no loop required"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 2,
+          "pinLocations": 2,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 2,
+          "j2": 0,
+          "Cnom": 4,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 2,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[7]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f08.svg"
+    },
+    {
+      "id": "M02-F09",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F09"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 6,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2,
+              3
+            ],
+            "token": "R123"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              4
+            ],
+            "token": "R24"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              5
+            ],
+            "token": "R35"
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              4,
+              5
+            ],
+            "token": "R45"
+          },
+          {
+            "id": "J6",
+            "type": "R",
+            "members": [
+              5,
+              0
+            ],
+            "token": "R50"
+          }
+        ],
+        "assumptions": "One shared pin and five binary pins; unfamiliar incidence problem"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 6,
+          "movingBodies": 5,
+          "physicalJoints": 6,
+          "pinLocations": 6,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                4
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J4",
+              "type": "R",
+              "members": [
+                3,
+                5
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J5",
+              "type": "R",
+              "members": [
+                4,
+                5
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J6",
+              "type": "R",
+              "members": [
+                0,
+                5
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 7,
+          "j2": 0,
+          "Cnom": 14,
+          "freeCoordinates": 15,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[8]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f09.svg"
+    },
+    {
+      "id": "M02-F10",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F10"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "token": "R0123"
+          }
+        ],
+        "assumptions": "Ground and three freely pivoting arms at one center"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 1,
+          "pinLocations": 1,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 3,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[9]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f10.svg"
+    },
+    {
+      "id": "M02-F11",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F11"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 1,
+        "joints": [],
+        "assumptions": "Zero moving-body freedoms, not a mechanism"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 1,
+          "movingBodies": 0,
+          "physicalJoints": 0,
+          "pinLocations": 0,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [],
+          "j1": 0,
+          "j2": 0,
+          "Cnom": 0,
+          "freeCoordinates": 0,
+          "connected": true,
+          "reachableBodies": [
+            0
+          ],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "frame-only",
+          "Mnom": 0,
+          "nominalClass": "frame-only"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[10]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f11.svg"
+    },
+    {
+      "id": "M02-F12",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F12"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          }
+        ],
+        "assumptions": "Body 2 has no path to ground; unsupported assembly for this topic"
+      },
+      "expected": {
+        "status": "unsupported",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 1,
+          "pinLocations": 1,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 1,
+          "j2": 0,
+          "Cnom": 2,
+          "freeCoordinates": 6,
+          "connected": false,
+          "reachableBodies": [
+            0,
+            1
+          ],
+          "components": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "geometryClass": "disconnected",
+          "actualMobilityApplicability": "unsupported-assembly"
+        },
+        "fieldApplicability": "diagnostic-only",
+        "diagnostics": [
+          "DISCONNECTED_GRAPH"
+        ]
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[11]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f12.svg"
+    },
+    {
+      "id": "M02-F13",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F13"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "token": "P02"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "token": "H12"
+          }
+        ],
+        "assumptions": "Maintained smooth contact only, no cam profile/force solution"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 1,
+          "prismaticLocations": 1,
+          "contactLocations": 1,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "P",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "H",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 1
+            }
+          ],
+          "j1": 2,
+          "j2": 1,
+          "Cnom": 5,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[12]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f13.svg"
+    },
+    {
+      "id": "M02-F14",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F14"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ],
+        "assumptions": "A=(0,0), B=(2,0), C=(1,0) m; both moving lengths 1 m; singular example",
+        "geometrySI": {
+          "A_m": [
+            0,
+            0
+          ],
+          "B_m": [
+            2,
+            0
+          ],
+          "C_m": [
+            1,
+            0
+          ],
+          "squaredLengths_m2": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 3,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "singular-locked",
+          "actualMobilityApplicability": "specific-exact-geometry",
+          "Mnom": 0,
+          "nominalClass": "nominal-zero",
+          "rank": 5,
+          "instantaneousDOF": 1,
+          "finiteDOF": 0
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        },
+        "squaredClosure": {
+          "unitSI": "m^2",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[13]",
+        "geometryReference": "finalReaudit.rankEvidence"
+      },
+      "figure": "../assets/m02-f14.svg"
+    },
+    {
+      "id": "M02-F15",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F15"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01a"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01b"
+          }
+        ],
+        "assumptions": "Illustrative incompatible constraints y=0 and y=0.01 m for same moving reference, theta=0; no assembly",
+        "geometrySI": {
+          "guideNormalOffsets_m": [
+            0,
+            0.01
+          ],
+          "orientation_rad": 0,
+          "guideAxis": [
+            1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "infeasible",
+        "data": {
+          "n": 2,
+          "movingBodies": 1,
+          "physicalJoints": 2,
+          "pinLocations": 0,
+          "prismaticLocations": 2,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "P",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "P",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 2,
+          "j2": 0,
+          "Cnom": 4,
+          "freeCoordinates": 3,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1
+          ],
+          "components": [
+            [
+              0,
+              1
+            ]
+          ],
+          "geometryClass": "incompatible",
+          "actualMobilityApplicability": "no-assembly",
+          "Mnom": -1,
+          "nominalClass": "nominal-excess"
+        },
+        "fieldApplicability": "diagnostic-only",
+        "diagnostics": [
+          "INCOMPATIBLE_GUIDES"
+        ]
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[14]",
+        "geometryReference": "finalReaudit.guideIncompatibility"
+      },
+      "figure": "../assets/m02-f15.svg"
+    },
+    {
+      "id": "M02-F16",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F16"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              0,
+              2
+            ],
+            "token": "H02"
+          }
+        ],
+        "assumptions": "Disk pinned at arm tip and maintained smooth contact with ground guide; generic topology, not no-slip"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 2,
+          "prismaticLocations": 0,
+          "contactLocations": 1,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "H",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 1
+            }
+          ],
+          "j1": 2,
+          "j2": 1,
+          "Cnom": 5,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[15]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f16.svg"
+    },
+    {
+      "id": "M02-F17",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F17"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ],
+        "assumptions": "Reserve assessment: open chain"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 3,
+          "pinLocations": 3,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 3,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[16]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f17.svg"
+    },
+    {
+      "id": "M02-F18",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F18"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2
+            ],
+            "token": "R012"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ],
+        "assumptions": "Reserve assessment: two physical pins, one ternary"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 2,
+          "pinLocations": 2,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 9,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 3,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[17]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f18.svg"
+    },
+    {
+      "id": "M02-F19",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F19"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "token": "P02"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "token": "H12"
+          }
+        ],
+        "assumptions": "Reserve assessment: maintained normal constraint, both guide directions along +x; contact normal along +x at the opposed vertical faces (at least one guide must project nontrivially onto the normal); no friction",
+        "geometrySI": {
+          "guideDirections": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "contactNormal": [
+            1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 0,
+          "prismaticLocations": 2,
+          "contactLocations": 1,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "P",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "P",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "H",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 1
+            }
+          ],
+          "j1": 2,
+          "j2": 1,
+          "Cnom": 5,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 1,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[18]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f19.svg"
+    },
+    {
+      "id": "M02-F20",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F20"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ],
+        "assumptions": "Reserve assessment: two components, unsupported as a single grounded mechanism"
+      },
+      "expected": {
+        "status": "unsupported",
+        "data": {
+          "n": 4,
+          "movingBodies": 3,
+          "physicalJoints": 2,
+          "pinLocations": 2,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 2,
+          "j2": 0,
+          "Cnom": 4,
+          "freeCoordinates": 9,
+          "connected": false,
+          "reachableBodies": [
+            0,
+            1
+          ],
+          "components": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "geometryClass": "disconnected",
+          "actualMobilityApplicability": "unsupported-assembly"
+        },
+        "fieldApplicability": "diagnostic-only",
+        "diagnostics": [
+          "DISCONNECTED_GRAPH"
+        ]
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[19]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f20.svg"
+    },
+    {
+      "id": "M02-F21",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F21"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              1,
+              2
+            ],
+            "token": "P12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          }
+        ],
+        "assumptions": "Unseen practice: one P and three R locations"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 5,
+          "movingBodies": 4,
+          "physicalJoints": 4,
+          "pinLocations": 3,
+          "prismaticLocations": 1,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "P",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                2,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J4",
+              "type": "R",
+              "members": [
+                3,
+                4
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 4,
+          "j2": 0,
+          "Cnom": 8,
+          "freeCoordinates": 12,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 4,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[20]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f21.svg"
+    },
+    {
+      "id": "M02-F22",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F22"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "token": "R0123"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          }
+        ],
+        "assumptions": "Unseen practice: quaternary pin plus binary pin"
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 5,
+          "movingBodies": 4,
+          "physicalJoints": 2,
+          "pinLocations": 2,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                3
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                3,
+                4
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 4,
+          "j2": 0,
+          "Cnom": 8,
+          "freeCoordinates": 12,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "geometryClass": "not-assessed",
+          "actualMobilityApplicability": "not-established",
+          "Mnom": 4,
+          "nominalClass": "nominal-positive"
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[21]",
+        "geometryReference": null
+      },
+      "figure": "../assets/m02-f22.svg"
+    },
+    {
+      "id": "M02-F23",
+      "snapshot": {
+        "topicId": "M02",
+        "modelId": "planar-mobility-count",
+        "modelVersion": "0.2.0-draft",
+        "schemaVersion": 1,
+        "conventionId": "planar-fixed-frame-v1",
+        "parametersSI": {
+          "caseId": "M02-F23"
+        },
+        "solverConfig": {}
+      },
+      "catalogue": {
+        "ground": 0,
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ],
+        "assumptions": "A=(0,0), B=(3,0), C=(1,0) m; moving lengths 1 and 2 m; unseen practice, singular",
+        "geometrySI": {
+          "A_m": [
+            0,
+            0
+          ],
+          "B_m": [
+            3,
+            0
+          ],
+          "C_m": [
+            1,
+            0
+          ],
+          "squaredLengths_m2": [
+            1,
+            4
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "data": {
+          "n": 3,
+          "movingBodies": 2,
+          "physicalJoints": 3,
+          "pinLocations": 3,
+          "prismaticLocations": 0,
+          "contactLocations": 0,
+          "equivalentPairs": [
+            {
+              "joint": "J1",
+              "type": "R",
+              "members": [
+                0,
+                1
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J2",
+              "type": "R",
+              "members": [
+                1,
+                2
+              ],
+              "constraints": 2
+            },
+            {
+              "joint": "J3",
+              "type": "R",
+              "members": [
+                0,
+                2
+              ],
+              "constraints": 2
+            }
+          ],
+          "j1": 3,
+          "j2": 0,
+          "Cnom": 6,
+          "freeCoordinates": 6,
+          "connected": true,
+          "reachableBodies": [
+            0,
+            1,
+            2
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "geometryClass": "singular-locked",
+          "actualMobilityApplicability": "specific-exact-geometry",
+          "Mnom": 0,
+          "nominalClass": "nominal-zero",
+          "rank": 5,
+          "instantaneousDOF": 1,
+          "finiteDOF": 0
+        },
+        "fieldApplicability": "formal count valid; actual applicability as stated",
+        "diagnostics": []
+      },
+      "tolerances": {
+        "counts": {
+          "unitSI": "1",
+          "atol": 0,
+          "rtol": 0
+        },
+        "squaredClosure": {
+          "unitSI": "m^2",
+          "atol": 0,
+          "rtol": 0
+        }
+      },
+      "provenance": {
+        "file": "reference-verification.json",
+        "blob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+        "record": "finalReaudit.fixtureInputsAndOutputs[22]",
+        "geometryReference": "finalReaudit.rankEvidence"
+      },
+      "figure": "../assets/m02-f23.svg"
+    }
+  ],
+  "problemKeys": [
+    {
+      "id": "M02-P001",
+      "case": "M02-F01",
+      "kind": "worked-not-scored",
+      "expected": {
+        "n": 4,
+        "j1": 4,
+        "j2": 0,
+        "Mnom": 1
+      },
+      "scored": false,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P002",
+      "case": "M02-F03",
+      "kind": "worked-not-scored",
+      "expected": {
+        "n": 4,
+        "physicalJoints": 3,
+        "j1": 4,
+        "j2": 0,
+        "Mnom": 1,
+        "commonEquivalent": 2
+      },
+      "scored": false,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P003",
+      "case": "M02-F06",
+      "kind": "worked-not-scored",
+      "expected": {
+        "n": 2,
+        "j1": 0,
+        "j2": 1,
+        "Mnom": 2
+      },
+      "scored": false,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P004",
+      "case": "M02-F07",
+      "kind": "worked-not-scored",
+      "expected": {
+        "n": 2,
+        "j1": 2,
+        "j2": 0,
+        "Mnom": -1,
+        "finiteDOF": 1
+      },
+      "scored": false,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P005",
+      "case": "M02-F21",
+      "kind": "practice",
+      "expected": {
+        "n": 5,
+        "physicalJoints": 4,
+        "j1": 4,
+        "j2": 0,
+        "Mnom": 4,
+        "reason": "feasible-regular-independent"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P006",
+      "case": "M02-F22",
+      "kind": "practice",
+      "expected": {
+        "physicalJoints": 2,
+        "commonEquivalent": 3,
+        "j1": 4,
+        "Mnom": 4,
+        "reason": "common-pin-star"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P007",
+      "case": "M02-F16",
+      "kind": "practice",
+      "expected": {
+        "n": 3,
+        "j1": 2,
+        "j2": 1,
+        "Mnom": 1,
+        "contactReason": "maintained-normal-only",
+        "interpretation": "feasible-regular-independent"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P008",
+      "case": "M02-F23",
+      "kind": "practice",
+      "expected": {
+        "Mnom": 0,
+        "finiteDOF": 0,
+        "reason": "singular-tangent-not-finite"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P009",
+      "case": "M02-F08",
+      "kind": "assessment",
+      "expected": {
+        "ground": 0,
+        "physicalJointSelection": [
+          "J1",
+          "J2"
+        ],
+        "n": 3,
+        "physicalJoints": 2,
+        "reason": "open-chain-valid"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P010",
+      "case": "M02-F09",
+      "kind": "assessment",
+      "expected": {
+        "commonJoint": "J2",
+        "commonEquivalent": 2,
+        "n": 6,
+        "physicalJoints": 6,
+        "j1": 7,
+        "Mnom": 1,
+        "reason": "common-pin-star"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P011",
+      "case": "M02-F13",
+      "kind": "assessment",
+      "expected": {
+        "n": 3,
+        "j1": 2,
+        "j2": 1,
+        "Mnom": 1,
+        "contactReason": "maintained-normal-only",
+        "interpretation": "feasible-regular-independent"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P012",
+      "case": "M02-F12",
+      "kind": "assessment",
+      "expected": {
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "groundReason": "disconnected-from-ground",
+        "redundancyReason": "repeated-constraints",
+        "feasibilityReason": "incompatible-offsets",
+        "singularityReason": "singular-tangent-not-finite"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P013",
+      "case": "M02-F17",
+      "kind": "assessment",
+      "expected": {
+        "ground": 0,
+        "physicalJointSelection": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "n": 4,
+        "physicalJoints": 3,
+        "reason": "open-chain-valid"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P014",
+      "case": "M02-F18",
+      "kind": "assessment",
+      "expected": {
+        "commonJoint": "J1",
+        "commonEquivalent": 2,
+        "physicalJoints": 2,
+        "j1": 3,
+        "Mnom": 3,
+        "reason": "common-pin-star"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P015",
+      "case": "M02-F19",
+      "kind": "assessment",
+      "expected": {
+        "n": 3,
+        "j1": 2,
+        "j2": 1,
+        "Mnom": 1,
+        "contactReason": "maintained-normal-only",
+        "interpretation": "feasible-regular-independent"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    },
+    {
+      "id": "M02-P016",
+      "case": "M02-F20",
+      "kind": "assessment",
+      "expected": {
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "groundReason": "disconnected-from-ground",
+        "redundancyReason": "repeated-constraints",
+        "feasibilityReason": "incompatible-offsets",
+        "singularityReason": "singular-tangent-not-finite"
+      },
+      "scored": true,
+      "tolerance": {
+        "unitSI": "1",
+        "atol": 0,
+        "rtol": 0
+      },
+      "provenance": "finalReaudit.finalAnswers"
+    }
+  ],
+  "activityCases": [
+    {
+      "id": "M02-A001",
+      "case": "M02-F01",
+      "expected": {
+        "ground": 0,
+        "movingSelection": [
+          1,
+          2,
+          3
+        ],
+        "physicalJointSelection": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "n": 4,
+        "physicalJoints": 4
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A001",
+      "case": "M02-F02",
+      "expected": {
+        "ground": 0,
+        "movingSelection": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "physicalJointSelection": [
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "J5"
+        ],
+        "n": 5,
+        "physicalJoints": 5
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A002",
+      "case": "M02-F03",
+      "expected": {
+        "commonJoint": "J3",
+        "commonEquivalent": 2,
+        "j1": 4
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A002",
+      "case": "M02-F10",
+      "expected": {
+        "commonJoint": "J1",
+        "commonEquivalent": 3,
+        "j1": 3
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A003",
+      "case": "M02-F04",
+      "expected": {
+        "n": 4,
+        "j1": 4,
+        "j2": 0,
+        "Mnom": 1
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A003",
+      "case": "M02-F06",
+      "expected": {
+        "n": 2,
+        "j1": 0,
+        "j2": 1,
+        "Mnom": 2
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A004",
+      "case": "M02-F07",
+      "expected": {
+        "Mnom": -1,
+        "instantaneousDOF": 1,
+        "finiteDOF": 1
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A004",
+      "case": "M02-F05",
+      "expected": {
+        "Mnom": 0,
+        "instantaneousDOF": 0,
+        "finiteDOF": 0
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A004",
+      "case": "M02-F14",
+      "expected": {
+        "Mnom": 0,
+        "instantaneousDOF": 1,
+        "finiteDOF": 0
+      },
+      "provenance": "finalReaudit.finalActivities"
+    },
+    {
+      "id": "M02-A004",
+      "case": "M02-F15",
+      "expected": {
+        "status": "infeasible",
+        "diagnosticOnly": true
+      },
+      "provenance": "finalReaudit.finalActivities"
+    }
+  ],
+  "activityReasons": [
+    {
+      "activity": "M02-A001",
+      "cases": [
+        "M02-F01",
+        "M02-F02"
+      ],
+      "reason": "comparison: ground remains one body; one moving body and one pin added"
+    },
+    {
+      "activity": "M02-A002",
+      "cases": [
+        "M02-F03",
+        "M02-F10"
+      ],
+      "reason": "common-pin-star",
+      "selection": "reference member plus unique star; original selection separate from corrected response"
+    },
+    {
+      "activity": "M02-A003",
+      "cases": [
+        "M02-F04",
+        "M02-F06"
+      ],
+      "perCase": {
+        "M02-F04": [
+          "feasible-regular-independent"
+        ],
+        "M02-F06": [
+          "feasible-regular-independent",
+          "maintained-normal-only"
+        ]
+      }
+    },
+    {
+      "activity": "M02-A004",
+      "cases": [
+        "M02-F07",
+        "M02-F05",
+        "M02-F14",
+        "M02-F15"
+      ],
+      "perCase": {
+        "M02-F07": [
+          "repeated-constraints"
+        ],
+        "M02-F05": [],
+        "M02-F14": [
+          "singular-tangent-not-finite"
+        ],
+        "M02-F15": [
+          "incompatible-offsets"
+        ]
+      },
+      "neutralGuidedNames": {
+        "M02-F07": "Guide arrangement A",
+        "M02-F05": "Triangle A",
+        "M02-F14": "Triangle B",
+        "M02-F15": "Guide arrangement B"
+      }
+    }
+  ],
+  "exactGeometry": [
+    {
+      "id": "M02-F05",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          2,
+          0
+        ],
+        "C_m": [
+          1,
+          1
+        ],
+        "squaredLengths_m2": [
+          2,
+          2
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rankWitness": {
+        "rank": 6,
+        "rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "determinant": "-2"
+      },
+      "instantaneousDOF": 0,
+      "finiteDOF": 0,
+      "nullVector": null,
+      "residual": null,
+      "solutions": [
+        {
+          "point_m": [
+            1,
+            1
+          ],
+          "squaredLengthResidual_m2": [
+            0,
+            0
+          ]
+        },
+        {
+          "point_m": [
+            1,
+            -1
+          ],
+          "squaredLengthResidual_m2": [
+            0,
+            0
+          ]
+        }
+      ],
+      "secondOrder": null
+    },
+    {
+      "id": "M02-F14",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          2,
+          0
+        ],
+        "C_m": [
+          1,
+          0
+        ],
+        "squaredLengths_m2": [
+          1,
+          1
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rankWitness": {
+        "rank": 5,
+        "rows": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "determinant": "1"
+      },
+      "instantaneousDOF": 1,
+      "finiteDOF": 0,
+      "nullVector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1
+      ],
+      "residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": [
+        {
+          "point_m": [
+            1,
+            0
+          ],
+          "squaredLengthResidual_m2": [
+            0,
+            0
+          ]
+        }
+      ],
+      "secondOrder": {
+        "vy_m_per_s": 1,
+        "requiredAxFromA_m_per_s2": -1,
+        "requiredAxFromB_m_per_s2": 1,
+        "contradiction_m_per_s2": 2
+      }
+    },
+    {
+      "id": "M02-F23",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          3,
+          0
+        ],
+        "C_m": [
+          1,
+          0
+        ],
+        "squaredLengths_m2": [
+          1,
+          4
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          2
+        ]
+      ],
+      "rankWitness": {
+        "rank": 5,
+        "rows": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "determinant": "1"
+      },
+      "instantaneousDOF": 1,
+      "finiteDOF": 0,
+      "nullVector": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        -1
+      ],
+      "residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": [
+        {
+          "point_m": [
+            1,
+            0
+          ],
+          "squaredLengthResidual_m2": [
+            0,
+            0
+          ]
+        }
+      ],
+      "secondOrder": {
+        "vy_m_per_s": 2,
+        "requiredAxFromA_m_per_s2": -4,
+        "requiredAxFromB_m_per_s2": 2,
+        "contradiction_m_per_s2": 6
+      }
+    },
+    {
+      "id": "M02-F07",
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rankWitness": {
+        "rank": 2,
+        "rows": [
+          0,
+          1
+        ],
+        "columns": [
+          1,
+          2
+        ],
+        "determinant": "1"
+      },
+      "instantaneousDOF": 1,
+      "finiteDOF": 1,
+      "samples": [
+        {
+          "q": [
+            -1,
+            0,
+            0
+          ],
+          "res": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "q": [
+            0,
+            0,
+            0
+          ],
+          "res": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "q": [
+            1,
+            0,
+            0
+          ],
+          "res": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "guideIncompatibility": {
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "augmentedScaledRhs": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "coefficientRank": 2,
+    "augmentedRank": 3,
+    "contradiction_m": 0.01
+  },
+  "extractionChecks": [
+    {
+      "id": "M02-F01 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F01 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F01 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F02 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F02 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F02 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F03 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F03 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F03 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F04 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F04 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F04 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F05 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F05 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F05 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F06 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F06 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F06 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F07 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F07 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F07 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F08 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F08 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F08 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F09 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F09 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F09 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F10 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F10 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F10 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F11 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F11 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F11 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F12 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F12 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F12 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F13 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F13 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F13 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F14 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F14 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F14 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F15 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F15 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F15 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F16 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F16 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F16 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F17 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F17 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F17 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F18 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F18 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F18 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F19 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F19 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F19 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F20 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F20 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F20 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F21 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F21 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F21 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F22 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F22 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F22 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F23 incidence",
+      "pass": true
+    },
+    {
+      "id": "M02-F23 count",
+      "pass": true
+    },
+    {
+      "id": "M02-F23 components",
+      "pass": true
+    },
+    {
+      "id": "M02-F01 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F01 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F02 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F02 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F03 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F03 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F04 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F04 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F05 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F05 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F06 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F06 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F07 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F07 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F08 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F08 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F09 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F09 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F10 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F10 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F11 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F11 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F12 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F12 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F13 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F13 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F14 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F14 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F15 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F15 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F16 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F16 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F17 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F17 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F18 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F18 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F19 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F19 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F20 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F20 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F21 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F21 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F22 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F22 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F23 mechanical figure",
+      "pass": true
+    },
+    {
+      "id": "M02-F23 incidence figure",
+      "pass": true
+    },
+    {
+      "id": "m02-f01.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f02.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f03.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f04.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f05.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f06.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f07.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f08.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f09.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f10.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f11.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f12.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f13.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f14.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f15.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f16.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f17.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f18.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f19.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f20.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f21.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f22.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f23.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d00.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d02-binary.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d02-ternary-solution.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d02-quaternary-solution.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d03-pairs.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d04-tangent-solution.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-d04-circle-solution.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f01-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f02-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f03-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f04-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f05-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f06-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f07-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f08-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f09-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f10-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f11-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f12-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f13-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f14-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f15-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f16-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f17-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f18-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f19-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f20-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f21-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f22-incidence.svg safe structure",
+      "pass": true
+    },
+    {
+      "id": "m02-f23-incidence.svg safe structure",
+      "pass": true
+    }
+  ],
+  "assetIndex": [
+    {
+      "case": "M02-F01",
+      "primary": "../assets/m02-f01.svg",
+      "incidence": "../assets/m02-f01-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3",
+        "M": "J4"
+      },
+      "accessibleDescription": "Hatched member K joins supports A and M. R connects A and C, V connects C and F, D connects F and M. Circles mark pins.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, D. M (pin) connects D, K.",
+      "metric": false
+    },
+    {
+      "case": "M02-F02",
+      "primary": "../assets/m02-f02.svg",
+      "incidence": "../assets/m02-f02-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3,
+        "T": 4
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3",
+        "M": "J4",
+        "P": "J5"
+      },
+      "accessibleDescription": "Hatched K connects A and P. R joins A and C, V joins C and F, D joins F and M, T joins M and P.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, D. M (pin) connects D, T. P (pin) connects T, K.",
+      "metric": false
+    },
+    {
+      "case": "M02-F03",
+      "primary": "../assets/m02-f03.svg",
+      "incidence": "../assets/m02-f03-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Hatched K connects A and C. R joins A and F, V joins C and F, D extends from F to its unpinned end.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects K, V. F (pin) connects R, V, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F04",
+      "primary": "../assets/m02-f04.svg",
+      "incidence": "../assets/m02-f04-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3",
+        "M": "J4"
+      },
+      "accessibleDescription": "K is hatched beneath fixed pivot A and beneath the rail. R joins A and C, V joins C and F, D is the block at F sliding at M on the rail.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, D. M (slide) connects K, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F05",
+      "primary": "../assets/m02-f05.svg",
+      "incidence": "../assets/m02-f05-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Fixed pivots A=(0,0) and B=(2,0), C=(1,1) metres. R and V join the base to C. Pin labels A, C, F correspond to physical positions A, C, B.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "metric": true
+    },
+    {
+      "case": "M02-F06",
+      "primary": "../assets/m02-f06.svg",
+      "incidence": "../assets/m02-f06-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1
+      },
+      "jointLabels": {
+        "A": "J1"
+      },
+      "accessibleDescription": "Disk R touches hatched guide K at contact A. Arrows show tangential slide and spin in the maintained-contact idealization.",
+      "incidenceDescription": "Hatched K is the fixed support. A (contact) connects K, R.",
+      "metric": false
+    },
+    {
+      "case": "M02-F07",
+      "primary": "../assets/m02-f07.svg",
+      "incidence": "../assets/m02-f07-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "A rigid block R has two distinct prismatic guide stations A and C attached to hatched frame K. Both require the same reference offset and orientation.",
+      "incidenceDescription": "Hatched K is the fixed support. A (slide) connects K, R. C (slide) connects K, R.",
+      "metric": false
+    },
+    {
+      "case": "M02-F08",
+      "primary": "../assets/m02-f08.svg",
+      "incidence": "../assets/m02-f08-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "Hatched K meets R at A; R meets V at C; V has an unpinned end.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V.",
+      "metric": false
+    },
+    {
+      "case": "M02-F09",
+      "primary": "../assets/m02-f09.svg",
+      "incidence": "../assets/m02-f09-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3,
+        "T": 4,
+        "H": 5
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3",
+        "M": "J4",
+        "P": "J5",
+        "S": "J6"
+      },
+      "accessibleDescription": "Hatched K joins A and S; R joins A and C; V joins C and F; D joins C and M; T joins F and P; rigid plate H joins M, P and S.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V, D. F (pin) connects V, T. M (pin) connects D, H. P (pin) connects T, H. S (pin) connects H, K.",
+      "metric": false
+    },
+    {
+      "case": "M02-F10",
+      "primary": "../assets/m02-f10.svg",
+      "incidence": "../assets/m02-f10-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1"
+      },
+      "accessibleDescription": "Hatched K and labelled arms R, V and D meet at pin A. Their outer ends are unpinned.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R, V, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F11",
+      "primary": "../assets/m02-f11.svg",
+      "incidence": "../assets/m02-f11-incidence.svg",
+      "bodyLabels": {
+        "K": 0
+      },
+      "jointLabels": {},
+      "accessibleDescription": "Hatched fixed member K.",
+      "incidenceDescription": "Hatched K is the fixed support. No connections are marked.",
+      "metric": false
+    },
+    {
+      "case": "M02-F12",
+      "primary": "../assets/m02-f12.svg",
+      "incidence": "../assets/m02-f12-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1"
+      },
+      "accessibleDescription": "Hatched K and R meet at A. V is drawn elsewhere without a marked joint.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R.",
+      "metric": false
+    },
+    {
+      "case": "M02-F13",
+      "primary": "../assets/m02-f13.svg",
+      "incidence": "../assets/m02-f13-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Hatched K supports cam R at pin A and follower V in horizontal guide C. Cam and follower meet at contact F; smooth contact is maintained.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (slide) connects K, V. F (contact) connects R, V.",
+      "metric": false
+    },
+    {
+      "case": "M02-F14",
+      "primary": "../assets/m02-f14.svg",
+      "incidence": "../assets/m02-f14-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Fixed pivots A=(0,0), B=(2,0), C=(1,0) metres. Two moving bars and the hatched base meet at the marked pin locations.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "metric": true
+    },
+    {
+      "case": "M02-F15",
+      "primary": "../assets/m02-f15.svg",
+      "incidence": "../assets/m02-f15-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "Two required positions of the same reference are shown with a common ordinate; first y=0, second y=0.01 m, each with theta zero. No assembled block is drawn.",
+      "incidenceDescription": "Hatched K is the fixed support. A (slide) connects K, R. C (slide) connects K, R.",
+      "metric": false
+    },
+    {
+      "case": "M02-F16",
+      "primary": "../assets/m02-f16.svg",
+      "incidence": "../assets/m02-f16-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Hatched K supports arm R at pin A. R reaches the centre of disk V at pin C; disk V meets the guide at contact F.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (contact) connects K, V.",
+      "metric": false
+    },
+    {
+      "case": "M02-F17",
+      "primary": "../assets/m02-f17.svg",
+      "incidence": "../assets/m02-f17-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Hatched K meets R at A; R meets V at C; V meets D at F; D has an unpinned end.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F18",
+      "primary": "../assets/m02-f18.svg",
+      "incidence": "../assets/m02-f18-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "Hatched K, R and V meet at A. V meets D at C.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R, V. C (pin) connects V, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F19",
+      "primary": "../assets/m02-f19.svg",
+      "incidence": "../assets/m02-f19-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "R and V slide on horizontal guides A and C on hatched K. Their opposed vertical faces meet at contact F. The contact normal is horizontal.",
+      "incidenceDescription": "Hatched K is the fixed support. A (slide) connects K, R. C (slide) connects K, V. F (contact) connects R, V.",
+      "metric": false
+    },
+    {
+      "case": "M02-F20",
+      "primary": "../assets/m02-f20.svg",
+      "incidence": "../assets/m02-f20-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "Hatched K and R share pin A. V meets D at pin C elsewhere in the drawing.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects V, D.",
+      "metric": false
+    },
+    {
+      "case": "M02-F21",
+      "primary": "../assets/m02-f21.svg",
+      "incidence": "../assets/m02-f21-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3,
+        "T": 4
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3",
+        "M": "J4"
+      },
+      "accessibleDescription": "Hatched K meets R at pin A. R houses a sliding member V at guide C; V meets D at F; D meets T at M.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (slide) connects R, V. F (pin) connects V, D. M (pin) connects D, T.",
+      "metric": false
+    },
+    {
+      "case": "M02-F22",
+      "primary": "../assets/m02-f22.svg",
+      "incidence": "../assets/m02-f22-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2,
+        "D": 3,
+        "T": 4
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2"
+      },
+      "accessibleDescription": "Hatched K, R, V and D meet at A. D meets T at C.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R, V, D. C (pin) connects D, T.",
+      "metric": false
+    },
+    {
+      "case": "M02-F23",
+      "primary": "../assets/m02-f23.svg",
+      "incidence": "../assets/m02-f23-incidence.svg",
+      "bodyLabels": {
+        "K": 0,
+        "R": 1,
+        "V": 2
+      },
+      "jointLabels": {
+        "A": "J1",
+        "C": "J2",
+        "F": "J3"
+      },
+      "accessibleDescription": "Fixed pivots A=(0,0), B=(3,0), meeting pin C=(1,0) metres. Moving bars have lengths 1 and 2 metres.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "metric": true
+    }
+  ]
+}
