@@ -629,7 +629,7 @@
       ]
     ],
     [
-      "F26",
+      "F26a",
       "frame",
       0.05,
       0.15,
@@ -650,7 +650,7 @@
       ]
     ],
     [
-      "F27",
+      "F26b",
       "frame",
       0.05,
       0.15,
@@ -667,6 +667,48 @@
         0.03,
         0,
         0.10234327919115732,
+        "valid"
+      ]
+    ],
+    [
+      "F27a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0,
+        0.05,
+        0.1414213562373095,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F27b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      270,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0,
+        -0.05,
+        0.1414213562373095,
+        0,
+        0,
+        0.1,
         "valid"
       ]
     ]
@@ -1095,7 +1137,7 @@
       "P020": "F18b",
       "P021": "F14"
     },
-    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests",
+    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests; F25 exact binary64 counterexample, F26/F27 fresh offset/centered contrast, additional continuous-domain edge probes and direct chart sweep.",
     "invalidPolicy": {
       "F20": [
         "rod nonzero e",
@@ -1116,6 +1158,143 @@
       "Full directed orientation and per-query interval admission runtime verification remains blocked.",
       "Only relevant source scope inspected; publication rights and independent faculty review blocked.",
       "No numerical derivative solver, dynamics, graphical or browser tests."
+    ]
+  },
+  "directChartSweep": {
+    "method": "Independent binary64 circle/line projection in crank/slider ground frames and direct distance/atan2 in rod ground frame compared with rotated/translated canonical poses. Same input lattice and discriminant cutoff as sweep. Compare all three anchor positions, s, directed axis, crank and connecting-rod angles modulo 2π, and normalized lengths.",
+    "counts": {
+      "crank": 2324,
+      "slider": 2324,
+      "rod": 1163
+    },
+    "max": {
+      "crank": {
+        "position_m": 2.9504581591051765e-16,
+        "travel_m": 1.3877787807814457e-16,
+        "angle_rad": 3.9968028886505635e-15,
+        "closure": 3.7007434154171886e-16
+      },
+      "slider": {
+        "position_m": 0,
+        "travel_m": 0,
+        "angle_rad": 4.440892098500626e-16,
+        "closure": 3.7007434154171886e-16
+      },
+      "rod": {
+        "position_m": 2.194270917860438e-16,
+        "travel_m": 2.220446049250313e-16,
+        "angle_rad": 2.220446049250313e-15,
+        "closure": 1.1564823173178715e-16
+      }
+    },
+    "scope": "Reference arithmetic only, excluding near-tangencies as stated; not production solver or arbitrary-domain certification."
+  },
+  "revisedActivities": {
+    "A001": "sameShapeTransform in special data; four exact mapped chart cursors",
+    "A002": {
+      "centered": [
+        "F01a",
+        "F01b",
+        "F27a",
+        "F27b"
+      ],
+      "offset": [
+        "F26a",
+        "F26b"
+      ],
+      "analyticExtrema": {
+        "x_min_m": "0.0953939201416945649152621586023226540254623425250545753908151852910362552305650721827782176",
+        "x_max_m": "0.197737199332851885115480022995246555300507822875441323015193122624881675608658397131171667",
+        "q_min_deg": "197.457603123722092290246045792444941821663644014652047206194279240339587018069269379005152",
+        "q_max_deg": "8.6269265586786377690081747853221310000523363779556726200783509258534416102319789877274162",
+        "stroke_m": "0.102343279191157320200217864392923901275045480350386747624377937333845420378093324948393449"
+      }
+    },
+    "A003": {
+      "q90": [
+        "F18a",
+        "F09",
+        "F18b"
+      ],
+      "q180": {
+        "columns": [
+          "mode",
+          "O",
+          "A",
+          "B",
+          "s_m",
+          "axis_rad",
+          "crank_rad",
+          "rod_rad"
+        ],
+        "actualBinary64": [
+          [
+            "crank",
+            [
+              0,
+              0
+            ],
+            [
+              0.05,
+              0
+            ],
+            [
+              -0.09999999999999999,
+              1.2246467991473531e-17
+            ],
+            0.09999999999999999,
+            3.141592653589793,
+            0,
+            3.141592653589793
+          ],
+          [
+            "rod",
+            [
+              -0.05,
+              6.123233995736766e-18
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0.15,
+              0
+            ],
+            0.2,
+            -3.061616997868383e-17,
+            -1.2246467991473532e-16,
+            0
+          ],
+          [
+            "slider",
+            [
+              -0.09999999999999999,
+              0
+            ],
+            [
+              -0.15,
+              6.123233995736766e-18
+            ],
+            [
+              0,
+              0
+            ],
+            0.09999999999999999,
+            0,
+            3.141592653589793,
+            -4.0821559971578444e-17
+          ]
+        ],
+        "note": "ordinary binary64 trig roundoff; exact cardinal convention specified in SSOT"
+      }
+    },
+    "A004": [
+      "F05",
+      "F06",
+      "A004plus",
+      "A004minus",
+      "F10"
     ]
   }
 }
