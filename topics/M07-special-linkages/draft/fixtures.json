@@ -16042,5 +16042,642 @@
       "unsupported versions",
       "malformed cursor"
     ]
+  },
+  "editorialIndependentChecks": {
+    "method": "Executed B04 isolated radical-axis intersection and dot-product sweep, inverse cell second-intersection reflection, slider length and virtual work, independent turning triangles. Rechecked all 12 problem bindings and all six added activity cases. This does not exercise a production solver, runtime or owner integration.",
+    "comparisons": [
+      {
+        "id": "M07-P001",
+        "field": "s",
+        "independent": 0.015730637089216078,
+        "recorded": 0.015730637089216057,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P001",
+        "field": "e",
+        "independent": -0.00026034445668256505,
+        "recorded": -0.00026034445668256245,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P002",
+        "field": "s",
+        "independent": 0.023834787400759533,
+        "recorded": 0.02383478740075951,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P002",
+        "field": "e",
+        "independent": -0.000502523792265723,
+        "recorded": -0.0005025237922657334,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P002",
+        "field": "E",
+        "independent": 0.0008844122036316231,
+        "recorded": 0.0008844122036316231,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P002",
+        "field": "S",
+        "independent": 0.052653828935796385,
+        "recorded": 0.0526538289357964,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P003",
+        "field": "Q[0]",
+        "independent": 0.07200000000000001,
+        "recorded": 0.07200000000000001,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P003",
+        "field": "Q[1]",
+        "independent": 0.041569219381653005,
+        "recorded": 0.04156921938165306,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P004",
+        "field": "Q[0]",
+        "independent": 0.08000000000000002,
+        "recorded": 0.07999999999999999,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P004",
+        "field": "Q[1]",
+        "independent": 0.033137084989847604,
+        "recorded": 0.03313708498984762,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P005",
+        "field": "x",
+        "independent": 0.19696155060244164,
+        "recorded": 0.19696155060244164,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P005",
+        "field": "y",
+        "independent": 0.017364817766693033,
+        "recorded": 0.017364817766693033,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P005",
+        "field": "signedRatio",
+        "independent": -2.835640909808855,
+        "recorded": -2.8356409098088555,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P005",
+        "field": "MA",
+        "independent": 2.835640909808855,
+        "recorded": 2.8356409098088555,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P006",
+        "field": "x",
+        "independent": 0.22552622898861802,
+        "recorded": 0.22552622898861802,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P006",
+        "field": "y",
+        "independent": 0.04104241719908024,
+        "recorded": 0.04104241719908024,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P006",
+        "field": "signedRatio",
+        "independent": -1.3737387097273113,
+        "recorded": -1.3737387097273113,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P006",
+        "field": "MA",
+        "independent": 1.3737387097273113,
+        "recorded": 1.3737387097273113,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "outerRad",
+        "independent": 0.5880026035475675,
+        "recorded": 0.5880026035475675,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "R",
+        "independent": 3.7500000000000004,
+        "recorded": 3.7500000000000004,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "leftRad",
+        "independent": 0.7853981633974483,
+        "recorded": 0.7853981633974483,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "rightRad",
+        "independent": 0.5880026035475675,
+        "recorded": 0.5880026035475675,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "I[0]",
+        "independent": -3.7500000000000004,
+        "recorded": -3.7500000000000004,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P007",
+        "field": "I[1]",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "outerRad",
+        "independent": 0.4212048673662902,
+        "recorded": 0.4212048673662902,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "R",
+        "independent": 4.756921938165306,
+        "recorded": 4.756921938165306,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "leftRad",
+        "independent": -0.4212048673662902,
+        "recorded": -0.4212048673662902,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "rightRad",
+        "independent": -0.5235987755982988,
+        "recorded": -0.5235987755982988,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "I[0]",
+        "independent": 4.756921938165306,
+        "recorded": 4.756921938165306,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P008",
+        "field": "I[1]",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P009",
+        "field": "s",
+        "independent": 0.013102089624484219,
+        "recorded": 0.013102089624484222,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P009",
+        "field": "e",
+        "independent": -0.00013112170234745677,
+        "recorded": -0.00013112170234745504,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P009",
+        "field": "E",
+        "independent": 0.00019291045556131276,
+        "recorded": 0.00019291045556130322,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P010",
+        "field": "Q[0]",
+        "independent": 0.06545454545454552,
+        "recorded": 0.06545454545454543,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P010",
+        "field": "Q[1]",
+        "independent": -0.017538492595491673,
+        "recorded": -0.017538492595491673,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P011",
+        "field": "x",
+        "independent": 0.15454813220625094,
+        "recorded": 0.15454813220625094,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P011",
+        "field": "y",
+        "independent": -0.02070552360820166,
+        "recorded": -0.02070552360820166,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P011",
+        "field": "signedRatio",
+        "independent": 1.866025403784439,
+        "recorded": 1.866025403784439,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P011",
+        "field": "MA",
+        "independent": 1.866025403784439,
+        "recorded": 1.866025403784439,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P012",
+        "field": "outerRad",
+        "independent": 0.5159196067597525,
+        "recorded": 0.5159196067597525,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P012",
+        "field": "R",
+        "independent": 4.136910059263788,
+        "recorded": 4.136910059263788,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P012",
+        "field": "I[0]",
+        "independent": -4.136910059263788,
+        "recorded": -4.136910059263788,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P012",
+        "field": "I[1]",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H10-negative",
+        "field": "s",
+        "independent": -0.0199887448788912,
+        "recorded": -0.019988744878891237,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H10-negative",
+        "field": "e",
+        "independent": 0.0005354929648003371,
+        "recorded": 0.0005354929648003354,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H10-negative",
+        "field": "E",
+        "independent": 0.0005354929648003371,
+        "recorded": 0.0005354929648003354,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H10-negative",
+        "field": "S",
+        "independent": 0.035719381968107276,
+        "recorded": 0.0357193819681073,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H10-negative",
+        "field": "relativeError",
+        "independent": 0.014991663777342568,
+        "recorded": 0.01499166377734251,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H20-centre",
+        "field": "s",
+        "independent": 1.6653345369377347e-17,
+        "recorded": -1.665334536937735e-17,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H20-centre",
+        "field": "e",
+        "independent": -1.249000902703301e-17,
+        "recorded": 1.249000902703301e-17,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H20-centre",
+        "field": "E",
+        "independent": 0.008623923829422779,
+        "recorded": 0.008623923829422751,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H20-centre",
+        "field": "S",
+        "independent": 0.07799670121184554,
+        "recorded": 0.07799670121184557,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A001@H20-centre",
+        "field": "relativeError",
+        "independent": 0.11056780216895946,
+        "recorded": 0.11056780216895908,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A003@negative15",
+        "field": "x",
+        "independent": 0.19318516525781368,
+        "recorded": 0.19318516525781368,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A003@negative15",
+        "field": "y",
+        "independent": -0.025881904510252074,
+        "recorded": -0.025881904510252074,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A003@negative15",
+        "field": "signedRatio",
+        "independent": 1.866025403784439,
+        "recorded": 1.866025403784439,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A003@negative15",
+        "field": "MA",
+        "independent": 1.866025403784439,
+        "recorded": 1.866025403784439,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "outerRad",
+        "independent": 0.6202494859828215,
+        "recorded": 0.6202494859828214,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "leftRad",
+        "independent": 0.7853981633974483,
+        "recorded": 0.7853981633974483,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "rightRad",
+        "independent": 0.6202494859828215,
+        "recorded": 0.6202494859828214,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "R",
+        "independent": 3.6000000000000005,
+        "recorded": 3.6000000000000005,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "I[0]",
+        "independent": -3.6000000000000005,
+        "recorded": -3.6000000000000005,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "I[1]",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@left-45",
+        "field": "gap",
+        "independent": 1.2,
+        "recorded": 1.2,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "outerRad",
+        "independent": 0.6202494859828215,
+        "recorded": 0.6202494859828214,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "leftRad",
+        "independent": -0.6202494859828215,
+        "recorded": -0.6202494859828214,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "rightRad",
+        "independent": -0.7853981633974483,
+        "recorded": -0.7853981633974483,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "R",
+        "independent": 3.6000000000000005,
+        "recorded": 3.6000000000000005,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "I[0]",
+        "independent": 3.6000000000000005,
+        "recorded": 3.6000000000000005,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "I[1]",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-45",
+        "field": "gap",
+        "independent": 1.2,
+        "recorded": 1.2,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "outerRad",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "leftRad",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "rightRad",
+        "independent": 0,
+        "recorded": 0,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "R",
+        "independent": null,
+        "recorded": null,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "I",
+        "independent": null,
+        "recorded": null,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "A004@right-0",
+        "field": "gap",
+        "independent": null,
+        "recorded": null,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "M07-P009",
+        "field": "sampledToleranceDecision",
+        "independent": true,
+        "recorded": true,
+        "pass": true
+      }
+    ],
+    "count": 78,
+    "passed": 78,
+    "failed": 0,
+    "plotReference": {
+      "method": "separate Python mpmath 80-digit radical-axis computation of 41 samples per plot and actual SVG coordinate readback",
+      "F05maxErrorMm": 0.0000022732949108705824,
+      "F14maxCoordinateDifferenceMm": 0.00021482434880867285,
+      "note": "Static drawing quantization only, not relaxation of scientific tolerance. F14 samples are rounded to 0.001 viewBox units (3 units/mm)."
+    }
   }
 }
