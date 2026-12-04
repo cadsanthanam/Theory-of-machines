@@ -16,3 +16,7 @@ Reopened supplied notes and inspected seven embedded quick-return illustrations 
 
 ## Gates
 Provisional editorial work only under current instruction; H05 D1–D6 remain outstanding, including independent faculty/science review, rights, source disposition, syllabus/2D policy, numerical/API acceptance and learner pilot. M05 owns both loops; M02/M04 conceptual only. Q3/Q4, M01 F05 and sequential predecessors unchanged. No code integration, runtime qualification, CI dispatch, deployment or merge. Recommend provisional review, not formal Phase B acceptance or release.
+
+## Final reconciliation readback
+
+Manuscript corrections were committed in `6149d42d547df8f85de7fd1cc08087f89c8a1922`; SSOT links in `2a7205ba742c7c829fa57f05d65beda3644bc18d`. The 12 remaining committed SVGs were individually inspected for title, description, viewBox, dimension labels and the same unsafe-feature patterns: all 12 passed those checks. Thus all 25 committed SVGs have completed this static source check; exact committed raster rendering and full visual layout/accessibility review remain outstanding. The historical verification and ledger blobs are unchanged from H05. No unrelated topic or runtime file changes found in the baseline comparison. All decisions remain provisional.
