@@ -6403,6 +6403,986 @@
         "class": "none",
         "oldClass": "none"
       }
+    ],
+    "intervalReference": {
+      "method": "Executed Python mpmath 420 decimal digits, exact Fraction.from_float for canonical lengths and ordinary binary64 radian coordinates. Independent analytical sine cells from exact rational crossing ratios, midpoint classification, explicit endpoints and cyclic adjacency; compare direct high-precision gap sign for all 361 canonical grid angles plus alias and adjacent representable probes at every event. Use exact quadrantal semantics. This is a reference geometry interval/point comparison, NOT a certified outward-bounded production implementation. Root count/status independent of requested branch; negative and positive roots share these intervals. True-angle strings below rounded for record, NOT outward enclosures. A symbolic event alias is classified separately from its literal ordinary binary64 angle.",
+      "columns": [
+        "case",
+        "r_l_e_m",
+        "probeCount",
+        "geometricCounts_valid_tangent_infeasible",
+        "positiveDUnderflowCount",
+        "closedLinearIntervals_rad_trueEndpoints",
+        "events_trueAngleRad_aliasRad_hSign_kind"
+      ],
+      "rows": [
+        [
+          "regular",
+          [
+            0.05,
+            0.15,
+            0.03
+          ],
+          361,
+          [
+            361,
+            0,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          []
+        ],
+        [
+          "partial",
+          [
+            0.1,
+            0.06,
+            0
+          ],
+          373,
+          [
+            151,
+            4,
+            218
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.64350110879328431741387"
+            ],
+            [
+              "2.49809154479650892104877",
+              "3.78509376238307755587651"
+            ],
+            [
+              "5.63968419838630215951142",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.64350110879328431741387",
+              0.6435011087932844,
+              -1,
+              "crossing"
+            ],
+            [
+              "2.49809154479650892104877",
+              2.498091544796509,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.78509376238307755587651",
+              3.7850937623830774,
+              1,
+              "crossing"
+            ],
+            [
+              "5.63968419838630215951142",
+              5.639684198386302,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "equal",
+          [
+            0.0625,
+            0.0625,
+            0
+          ],
+          365,
+          [
+            363,
+            2,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              -1,
+              "touch"
+            ],
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ]
+          ]
+        ],
+        [
+          "isolated",
+          [
+            0.03125,
+            0.046875,
+            0.078125
+          ],
+          363,
+          [
+            0,
+            1,
+            362
+          ],
+          0,
+          [
+            [
+              "1.57079632679489661923132",
+              "1.57079632679489661923132"
+            ]
+          ],
+          [
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              1,
+              "isolated"
+            ]
+          ]
+        ],
+        [
+          "isolated-negative",
+          [
+            0.03125,
+            0.046875,
+            -0.078125
+          ],
+          363,
+          [
+            0,
+            1,
+            362
+          ],
+          0,
+          [
+            [
+              "4.71238898038468985769397",
+              "4.71238898038468985769397"
+            ]
+          ],
+          [
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              -1,
+              "isolated"
+            ]
+          ]
+        ],
+        [
+          "near-isolated-below",
+          [
+            0.03125,
+            0.046875,
+            0.07812499999999999
+          ],
+          367,
+          [
+            3,
+            2,
+            362
+          ],
+          0,
+          [
+            [
+              "1.57079629699257423153601",
+              "1.57079635659721900692664"
+            ]
+          ],
+          [
+            [
+              "1.57079629699257423153601",
+              1.5707962969925742,
+              1,
+              "crossing"
+            ],
+            [
+              "1.57079635659721900692664",
+              1.570796356597219,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "near-isolated-above",
+          [
+            0.03125,
+            0.046875,
+            0.07812500000000001
+          ],
+          361,
+          [
+            0,
+            0,
+            361
+          ],
+          0,
+          [],
+          []
+        ],
+        [
+          "internal-touch",
+          [
+            0.03125,
+            0.0625,
+            0.03125
+          ],
+          363,
+          [
+            362,
+            1,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ]
+          ]
+        ],
+        [
+          "near-regular-below",
+          [
+            0.03125,
+            0.0625,
+            0.031249999999999997
+          ],
+          361,
+          [
+            361,
+            0,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          []
+        ],
+        [
+          "near-regular-above",
+          [
+            0.03125,
+            0.0625,
+            0.03125000000000001
+          ],
+          367,
+          [
+            362,
+            2,
+            3
+          ],
+          0,
+          [
+            [
+              "0",
+              "4.71238895931126560224695"
+            ],
+            [
+              "4.71238900145811411314098",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "4.71238895931126560224695",
+              4.712388959311266,
+              1,
+              "crossing"
+            ],
+            [
+              "4.71238900145811411314098",
+              4.7123890014581145,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "seam-plus",
+          [
+            0.09375,
+            0.046875,
+            0.046875
+          ],
+          367,
+          [
+            182,
+            4,
+            181
+          ],
+          1,
+          [
+            [
+              "0",
+              "3.14159265358979323846264"
+            ],
+            [
+              "6.28318530717958647692529",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0",
+              0,
+              1,
+              "crossing"
+            ],
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              -1,
+              "touch"
+            ],
+            [
+              "3.14159265358979323846264",
+              3.141592653589793,
+              1,
+              "crossing"
+            ],
+            [
+              "6.28318530717958647692529",
+              6.283185307179586,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "seam-minus",
+          [
+            0.09375,
+            0.046875,
+            -0.046875
+          ],
+          367,
+          [
+            182,
+            4,
+            181
+          ],
+          0,
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "3.14159265358979323846264",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0",
+              0,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.14159265358979323846264",
+              3.141592653589793,
+              -1,
+              "crossing"
+            ],
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ],
+            [
+              "6.28318530717958647692529",
+              6.283185307179586,
+              -1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "historic-decimal",
+          [
+            0.02,
+            0.06,
+            0.08
+          ],
+          361,
+          [
+            0,
+            0,
+            361
+          ],
+          0,
+          [],
+          []
+        ],
+        [
+          "offset-negative",
+          [
+            0.12,
+            0.04,
+            -0.03
+          ],
+          373,
+          [
+            85,
+            4,
+            284
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.0834300866106150242145817"
+            ],
+            [
+              "3.05816256697917821424806",
+              "3.76441923900179619588717"
+            ],
+            [
+              "5.66035872176758351950076",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.0834300866106150242145817",
+              0.08343008661061502,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.05816256697917821424806",
+              3.058162566979178,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.76441923900179619588717",
+              3.7644192390017963,
+              1,
+              "crossing"
+            ],
+            [
+              "5.66035872176758351950076",
+              5.660358721767584,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "offset-positive",
+          [
+            0.12,
+            0.04,
+            0.03
+          ],
+          373,
+          [
+            85,
+            4,
+            284
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.622826585412002957424526"
+            ],
+            [
+              "2.51876606817779028103812",
+              "3.22502274020040826267723"
+            ],
+            [
+              "6.19975522056897145271071",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.622826585412002957424526",
+              0.622826585412003,
+              -1,
+              "crossing"
+            ],
+            [
+              "2.51876606817779028103812",
+              2.5187660681777904,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.22502274020040826267723",
+              3.225022740200408,
+              1,
+              "crossing"
+            ],
+            [
+              "6.19975522056897145271071",
+              6.199755220568972,
+              1,
+              "crossing"
+            ]
+          ]
+        ]
+      ],
+      "totalProbes": 5485,
+      "membershipMismatches": 0,
+      "positiveDUnderflowCount": 1,
+      "negativeUnderflowPolicy": "Certified infeasible negative D sign remains infeasible; if numeric D cannot be represented with sign, mark D nonconverged/unavailable. Positive D underflow makes complete query nonconverged under selected required discriminant contract. Reference membership is geometric, not numeric admission."
+    },
+    "highPrecision": {
+      "method": "Executed separate Python mpmath 100–110 digit calculations using Fraction exact binary64 values for stored parameters, true angle in radians or symbolic roots; 420 digits for smallest-angle signed gap. Record significant digits, not rigorous interval enclosures.",
+      "F06": {
+        "inputs": {
+          "r": 0.1,
+          "l": 0.06,
+          "e": 0
+        },
+        "events": [
+          {
+            "angle_rad": "0.6435011087932843174138701896450445189837",
+            "angle_deg": "36.8698976458440173211622607297",
+            "alias": 0.6435011087932844,
+            "x_m": "0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                0.6435011087932843,
+                "5.516942253589215815051824645537845e-19"
+              ],
+              [
+                0.6435011087932844,
+                "-5.1411987828122877127309506224782629e-19"
+              ],
+              [
+                0.6435011087932845,
+                "-1.5799339819213791930767017958879852e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "2.498091544796508921048773193634458365213",
+            "angle_deg": "143.13010235415598267883773927",
+            "alias": 2.498091544796509,
+            "x_m": "-0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                2.4980915447965084,
+                "-4.8872231163831396839732729392536171e-18"
+              ],
+              [
+                2.498091544796509,
+                "-6.239667018225375541508271389127992e-19"
+              ],
+              [
+                2.4980915447965093,
+                "3.6392897127380634712663513520113352e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "3.785093762383077555876513572924547403181",
+            "angle_deg": "216.86989764584401732116226073",
+            "alias": 3.7850937623830774,
+            "x_m": "-0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                3.785093762383077,
+                "5.9906115671009810494771018256716921e-18"
+              ],
+              [
+                3.7850937623830774,
+                "1.7273551525403806331746442389562605e-18"
+              ],
+              [
+                3.785093762383078,
+                "-2.5359012620202208875330806571777094e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "5.639684198386302159511416576913961249411",
+            "angle_deg": "323.13010235415598267883773927",
+            "alias": 5.639684198386302,
+            "x_m": "0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                5.639684198386301,
+                "-1.032614045812520274695826438574353e-17"
+              ],
+              [
+                5.639684198386302,
+                "-1.7996276290039967737933845714434201e-18"
+              ],
+              [
+                5.639684198386303,
+                "6.7268852001172047817504260051936653e-18"
+              ]
+            ]
+          }
+        ],
+        "symbolicEventD_m2": 0,
+        "queryStatus": "valid",
+        "runStatus": "event-limited",
+        "note": "OrdinaryNeighborRows middle alias evaluated as ordinary real angle for comparison only; actual symbolic event query returns D=0, both roots at x as recorded."
+      },
+      "extrema": {
+        "columns": [
+          "r_l_e_m",
+          "positiveMin_m",
+          "positiveMax_m",
+          "stroke_m",
+          "positiveOuter_deg",
+          "positiveInner_deg",
+          "negativeOuter_deg",
+          "negativeInner_deg"
+        ],
+        "rows": [
+          [
+            [
+              0.04,
+              0.12,
+              0.03
+            ],
+            "0.07416198487095662424752850087",
+            "0.1571623364550171063407356989",
+            "0.08300035158406048209320719806",
+            "10.80692287486034134248824116",
+            "202.024312837042163231399753",
+            "169.1930771251396586575117588",
+            "337.975687162957836768600247"
+          ],
+          [
+            [
+              0.05,
+              0.15,
+              0.03
+            ],
+            "0.09539392014169455653568643152",
+            "0.1977371993328518824765996134",
+            "0.1023432791911573259409131818",
+            "8.62692655867863756794871985",
+            "197.457603123722093123777857",
+            "171.3730734413213624320512801",
+            "342.542396876277906876222143"
+          ],
+          [
+            [
+              0.03,
+              0.1,
+              0.02
+            ],
+            "0.06708203932499369771924413149",
+            "0.1284523257866512946307446786",
+            "0.06137028646165759691150054711",
+            "8.849883098429036154693934748",
+            "196.6015495990202327095477977",
+            "171.1501169015709638453060653",
+            "343.3984504009797672904522023"
+          ]
+        ],
+        "negativeMin": "−positiveMax",
+        "negativeMax": "−positiveMin",
+        "fixtureRefs": [
+          "F24",
+          "F30",
+          "F26",
+          "F12"
+        ]
+      },
+      "F23": {
+        "q_deg": "70.52877936550930675659418132881062173063",
+        "alpha_deg": "-19.47122063449069324340581867118937826937",
+        "swing_deg": "38.94244126898138648681163734237875653873",
+        "inputs": [
+          0.05,
+          0.15
+        ]
+      },
+      "F31": {
+        "inputs": [
+          0.04,
+          0.12,
+          0,
+          1,
+          150
+        ],
+        "s_m": "0.0836805795106147696854267809296",
+        "B_m": [
+          "-0.0724695076595959792462847012555",
+          "0.0418402897553073848427133904648"
+        ]
+      },
+      "A001": {
+        "inputs": [
+          0.05,
+          0.15,
+          0,
+          1,
+          60
+        ],
+        "s_m": "0.1686140661634507113613495846126804406136",
+        "beta_deg": "-16.77865488096035924472926376308783472548",
+        "rod_q_deg": "256.7786548809603592447292637630878347255",
+        "rod_O_m": [
+          "-0.01143567769390845202638513341193928871904",
+          "-0.04867468824431282319129183797063050930318"
+        ]
+      },
+      "exactGaps": {
+        "F25": "-1/288230376151711744",
+        "F28GapAboveRod": "63050394783187/72057594037927936",
+        "F08": "0",
+        "regularAdjacentGmax": [
+          "1/288230376151711744",
+          "0",
+          "-1/144115188075855872"
+        ],
+        "isolatedAdjacentGmin": [
+          "1/72057594037927936",
+          "0",
+          "-1/72057594037927936"
+        ]
+      },
+      "F35": {
+        "q_min_rad": 5e-324,
+        "frame": {
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "D_m2": "4.34237384040158095467687415607e-326",
+          "p_abs_m": "2.08383632764226014072754382588e-163",
+          "referenceGeometry": "distinct roots",
+          "requiredQuery": "nonconverged"
+        },
+        "frameMirror": {
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "D_m2": "-4.34237384040158095467687415607e-326",
+          "referenceGeometry": "infeasible",
+          "requiredQuery": "infeasible, numeric D unavailable"
+        },
+        "rod": {
+          "r": 0.0625,
+          "l": 0.0625,
+          "q_min_s_m": "3.0879102865077909e-325",
+          "q_min_expected": "nonconverged, true nonzero norm rounds to zero",
+          "q_upper_rad": 6.283185307179585,
+          "s_m": "7.0819236220599741736507407558e-17",
+          "alpha_rad": "1.57079632679489605267743192684",
+          "q_upper_expected": "distinct pose; valid only if certified within stated tolerance"
+        }
+      },
+      "grid": {
+        "case": "F03",
+        "steps_deg": [
+          2,
+          1,
+          0.5,
+          0.25
+        ],
+        "sampledStroke_m": [
+          "0.0829949596398293860875833",
+          "0.08300004077292550243508819",
+          "0.08300004077292550243508819",
+          "0.08300032219675841975771851"
+        ],
+        "exactStroke_m": "0.08300035158406048209320719806",
+        "method": "Independent quadratic x polynomial solved at exact degree samples using 100-digit trig. No monotonic strict improvement claimed; repeated value at two steps."
+      }
+    },
+    "problemCoverage": {
+      "P001": [
+        "F01a",
+        "topology"
+      ],
+      "P002": [
+        "P002"
+      ],
+      "P003": [
+        "F01a",
+        "F01b"
+      ],
+      "P004": [
+        "F15"
+      ],
+      "P005": [
+        "F03a",
+        "F24"
+      ],
+      "P006": [
+        "F12"
+      ],
+      "P007": [
+        "F18a"
+      ],
+      "P008": [
+        "F13"
+      ],
+      "P009": [
+        "F09"
+      ],
+      "P010": [
+        "F16"
+      ],
+      "P011": [
+        "topology",
+        "A001",
+        "P011",
+        "stationary B at rod/slider"
+      ],
+      "P012": [
+        "F17",
+        "P012-extra"
+      ],
+      "P013": [
+        "F04",
+        "F30"
+      ],
+      "P014": [
+        "P014"
+      ],
+      "P015": [
+        "F22"
+      ],
+      "P016": [
+        "F11",
+        "F31"
+      ],
+      "P017": [
+        "F05",
+        "F06"
+      ],
+      "P018": [
+        "F10"
+      ],
+      "P019": [
+        "F08-replacement",
+        "F28",
+        "F29",
+        "F33"
+      ],
+      "P020": [
+        "F18b"
+      ],
+      "P021": [
+        "F14"
+      ]
+    },
+    "fixtureCoverage": {
+      "F01": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F02": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F03": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F04": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F05": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F06": "high-precision special/interval reference and hand derivation",
+      "F07": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F08": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F09": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F10": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F11": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F12": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F13": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F14": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F15": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F16": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F17": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F18": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F19": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F20": "validation-policy only; runtime unexecuted",
+      "F21": "validation-policy only; runtime unexecuted",
+      "F22": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F23": "high-precision special/interval reference and hand derivation",
+      "F24": "high-precision special/interval reference and hand derivation",
+      "F25": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F26": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F27": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F28": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F29": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F30": "high-precision special/interval reference and hand derivation",
+      "F31": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F32": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F33": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F34": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F35": "high-precision special/interval reference and hand derivation"
+    },
+    "activityCoverage": {
+      "A001": "4 mapped chart poses in A001; independent rigid-transform sweep",
+      "A002": "F01a/b,F27a/b,F26a/b and highPrecision.extrema row 2",
+      "A003": "F18a,F09,F18b and freshNominalAndCardinalRows A003-*-180",
+      "A004": "F05,F06,A004plus,A004minus,F10"
+    },
+    "invalidPolicy": {
+      "F20": [
+        "zero/negative/nonfinite lengths",
+        "out of bound r/l/e",
+        "nonzero e outside frame",
+        "negative rod branch",
+        "branch not ±1",
+        "unknown mode",
+        "missing/extra parameter keys"
+      ],
+      "F21": [
+        "nonfinite/out-of-domain cursor",
+        "missing/unknown snapshot fields",
+        "non-JSON or nonfinite nested values",
+        "nonempty solverConfig",
+        "mismatched topic/model/convention/version/schema",
+        "forbidden branch/offset combination",
+        "unadmitted run query"
+      ],
+      "status": "analytically reviewed, not runtime tested; exact recognized but unimplemented version unsupported; malformed/unknown fields invalid-input; no current scientific grade"
+    },
+    "tolerances": {
+      "lengthAtol_m": 1e-10,
+      "rtol": 1e-8,
+      "angleAtol_rad": 1e-10,
+      "discriminantAtol_m2": 1e-12,
+      "normalizedClosureMax": 1e-9,
+      "eventIdentity": "exact event ID/representative and certified adjacency, not angle tolerance",
+      "numericNearBoundary": "same tolerance and exact sign/status; no certificate => nonconverged; a geometric sign may be certified even if its numeric D is not representable",
+      "studentLength_m": 0.0001,
+      "studentAngle_deg": 0.1
+    },
+    "limitations": [
+      "No runtime solver/schema, executable production tests, certified trig enclosure, UI/browser/physical-device or export tests executed.",
+      "Reference 420-digit numerical comparisons are targeted, not formal interval-arithmetic proof or exhaustive all binary64 inputs.",
+      "Source inspection repeated for relevant M04 diagrams/adjacent problems; not complete source-rights or downstream answer verification.",
+      "Historical records preserved; fresh stored-binary64 and exact cardinal references take precedence for current draft.",
+      "Independent faculty/science signoff, owner event/domain/pedagogy policy acceptance, source rights, downstream domain and Q4 remain blocked."
     ]
   }
 }
