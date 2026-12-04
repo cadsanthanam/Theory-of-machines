@@ -50,3 +50,8 @@ Reconciled the initial M01 source range and four embedded illustrations privatel
 ## Parallel academic authoring bootstrap — 4 December 2026
 
 50 new nonempty topic-specific draft SSOT starters and 51 standalone prompts (M03 reconciliation included) prepared. M01 and M03 existing SSOTs preserved. No new manifest, runtime, registry, dependency, qualification or publication. Master Q3/Q4 sequential production integration remains binding. T0/T1 completion, independent calculations and approval needed for every new draft; candidate dependency edges not approved. See [protocol](PARALLEL_AUTHORING.md) and [prompt index](TOPIC_PROMPTS.md). Coordinator reviews topic-local drafts before merge. M01 F05 pending. Earlier catalogue counts describe historical baseline.
+
+
+## B06 — Mechanisms academic acceptance preparation (review-only branch)
+
+B05-R1 `3aa5521ff8c7cb70c0b3bd24a04e56a14bea087a` consolidated seven provisional packages. B06 prepares [acceptance packet](MECHANISMS_B06.md), [decision register](MECHANISMS_B06_DECISIONS.md) and machine-readable review indexes: 90 stable problems, 31 activities, seven six-section manuscripts, 188 SVGs, 208 resolved image references, 14 parsed reference JSON documents. This is structural/contract review only; no independent faculty approval, official syllabus/rights clearance, scientific qualification or runtime change. All D1–D6 remain OPEN, T1/T2 blocked. Next: named owner/faculty decisions and M01 F05-A local cumulative qualification on development; no M02 before Q4. No CI or deployment authorized. Review branch only; earlier STATUS sections remain historical.

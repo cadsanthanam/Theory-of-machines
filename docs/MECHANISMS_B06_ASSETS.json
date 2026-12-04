@@ -1,0 +1,1041 @@
+{
+  "baseline": "3aa5521ff8c7cb70c0b3bd24a04e56a14bea087a",
+  "scope": "Tree and Markdown image reference resolution only, not fresh rendering or visual/a11y certification. Catalogue-driven or retained unlinked figures require explicit use/disposition before release.",
+  "topics": [
+    {
+      "topic": "M02",
+      "assets": [
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d00.svg",
+          "sha": "439d88e4f261b2bdf3d7401e3e1c2a75b8659975",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-binary.svg",
+          "sha": "71061aa5414e3701a66ca1c6208ded4e12865d86",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-quaternary-solution.svg",
+          "sha": "bb535b15828277459409cdbe21fb0d1cf6ee548c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-ternary-solution.svg",
+          "sha": "f1a1292654ba8ff70a798991c942a2a520224e3e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d03-pairs.svg",
+          "sha": "8f1a7da9df7968166c60ddbb18151f209b675dec",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d04-circle-solution.svg",
+          "sha": "a57ba40850b927bcfd5b49186a46a10df6d7601d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d04-tangent-solution.svg",
+          "sha": "a92615d906c61876db1ba6cfcd24583baa02bd85",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f01-incidence.svg",
+          "sha": "42371b89d47089c6a04ef8006aed745c4a60a28e",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f01.svg",
+          "sha": "1c3e275d70fe15c889aaa01c3a9a0eb1e2de44f6",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f02-incidence.svg",
+          "sha": "0efac7f9187ac97a14fa2802ade3be57202a6014",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f02.svg",
+          "sha": "2690d1c5fd83b736f7f0bbb093e5a3407a8c0ac7",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f03-incidence.svg",
+          "sha": "54f7805b837c8816a816f9f5c318ac70e849671b",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f03.svg",
+          "sha": "38d79c7a149eb1285629d56257cf3f47ceb07db0",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f04-incidence.svg",
+          "sha": "a7b9df98bc784259392e85fc61226e334f9e2353",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f04.svg",
+          "sha": "ea9a9ccf46b0f0036940722d780847d74a80b8cc",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f05-incidence.svg",
+          "sha": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f05.svg",
+          "sha": "51f9cb70464fd86684b5e5ebcd14108d22c0ac11",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f06-incidence.svg",
+          "sha": "f405d66828ee385d2c042b61b509778fc37b7896",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f06.svg",
+          "sha": "105a8f1e43cac184f55d8eaa4e794d66d4d08edf",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f07-incidence.svg",
+          "sha": "8651c321c00c339f67f8099c762a0de8c1a8d706",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f07.svg",
+          "sha": "4f31a5a69e83275d34760d8719ed88db0b037511",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f08-incidence.svg",
+          "sha": "25cc9a41b19fd454c320875fdabf78f24ad783fc",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f08.svg",
+          "sha": "661a4456fd9d95ae0ee2db26e72d41102f21e280",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f09-incidence.svg",
+          "sha": "a847842d78a39743f87918dc0f0535d5c1a392f8",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f09.svg",
+          "sha": "b2ccb055ed0229df95afb4cbad9ca7acdc488cc7",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f10-incidence.svg",
+          "sha": "e95c4d1c82f3fa325b2f6c9fb79a3043fcba8081",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f10.svg",
+          "sha": "b10b710b6938b646faf26364416acecc6a9bf057",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f11-incidence.svg",
+          "sha": "bbaf5e8dd2bb140c8a21fb90abe9cd6cbeb880c3",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f11.svg",
+          "sha": "d5498edb0c1bd1c18190da118079e950424ba4fd",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f12-incidence.svg",
+          "sha": "2405bc76410b720b505a5d2ce32d0f7b5b2085d2",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f12.svg",
+          "sha": "b6f0967e4db27ed7df9c586654bfc736cd5b66a3",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f13-incidence.svg",
+          "sha": "fcd43f87f619991c2fb342d102ea5a2d9d77771d",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f13.svg",
+          "sha": "b1deb649468d020725a5b991c0bff69d5a8042f6",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f14-incidence.svg",
+          "sha": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f14.svg",
+          "sha": "0b7ff74da7a10380c7e516cde0c224bcdd251c00",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f15-incidence.svg",
+          "sha": "8651c321c00c339f67f8099c762a0de8c1a8d706",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f15.svg",
+          "sha": "e344b6f4fa4f872a88053f91f3ef1cc55c7d6d84",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f16-incidence.svg",
+          "sha": "6fde50ce85e725437d2629bfce860e60895cf4fd",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f16.svg",
+          "sha": "652e12a5dff577d07581bec9d301e4225b5416e6",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f17-incidence.svg",
+          "sha": "69c77c7000c06b26bba9eb6f3b8a3b39c38dcc8d",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f17.svg",
+          "sha": "46c8b1b4c4f127e00d6ddf1499ddf7e500cc4494",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f18-incidence.svg",
+          "sha": "4a2ea26f935d54d9f2d6bf88c41467b3c3184ed4",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f18.svg",
+          "sha": "c14930510654bd55ce560974273922d2bde52316",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f19-incidence.svg",
+          "sha": "167d0492393f6417e4dd43ad75187069725694aa",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f19.svg",
+          "sha": "0484fbfe67a3299986491efafe06fa9a7940646d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f20-incidence.svg",
+          "sha": "43ff208617b418b3db33cf59cb6ec01b1abf746e",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f20.svg",
+          "sha": "736d7b02692669a1629f7597518ee7a188dd65da",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f21-incidence.svg",
+          "sha": "70b92c5d36a9b4b383ba45196fda309713439e98",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f21.svg",
+          "sha": "71bbb9fc746a859193a18bfc4f374726e536717f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f22-incidence.svg",
+          "sha": "217e24e85ecdd631ba222c415450de42b18c10cc",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f22.svg",
+          "sha": "44e01db0389c5178da140337a1e8f69b339c671a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f23-incidence.svg",
+          "sha": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+          "directReference": false
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f23.svg",
+          "sha": "2d8d9eaf17c78ddbc0db1b9a729cdefc15d2a816",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 39,
+      "uniqueReferences": 29,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": [
+        "topics/M02-mobility-mechanisms/assets/m02-f01-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f02-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f03-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f04-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f05-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f06-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f07-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f08-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f09-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f10-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f11-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f11.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f12-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f13-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f14-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f15-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f16-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f17-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f18-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f19-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f20-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f21-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f22-incidence.svg",
+        "topics/M02-mobility-mechanisms/assets/m02-f23-incidence.svg"
+      ]
+    },
+    {
+      "topic": "M03",
+      "assets": [
+        {
+          "path": "topics/M03-four-bar/assets/anatomy.svg",
+          "sha": "c0d3c243bf32164f13712d47e2d2e70ed441ac2f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/assessment-roles-alternate.svg",
+          "sha": "948bdf91c65a28547f3ba2bd2249c99948464c8a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/assessment-roles-primary.svg",
+          "sha": "787f54f1f7b425f420486bd3af8a9d5ec29dcba2",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/branches.svg",
+          "sha": "4eb8d56cc366c6747a44b0dd53a90cc1c02cec94",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/circle-construction.svg",
+          "sha": "a39c30610f73f8ec2512bfbf3a8d07ed761aa191",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/closure.svg",
+          "sha": "b83d291e70cf5226d243e9edf8839a270b018056",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/events.svg",
+          "sha": "ff662aaaff40f586bc559306643ec34219687368",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/inversions.svg",
+          "sha": "34f93362478177ab6ca0b13e9a9848c5bf408f43",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/loci.svg",
+          "sha": "5261bdcdb7c36ed5281f8309c20d8e065f381400",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/practice-centres.svg",
+          "sha": "2f42a716a30827322be3e9001e6a07e9c884efb9",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/reachable-range.svg",
+          "sha": "2ab4c2b4277bb249ba85b5fd0e34c0f9b6254ce0",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/special-cases.svg",
+          "sha": "e5a00eafb29ecd8389b5fd7d5e1bd75cd1d8246e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/transmission.svg",
+          "sha": "3c8458877fd04ef05524ec6d640ad937444d49fe",
+          "directReference": true
+        },
+        {
+          "path": "topics/M03-four-bar/assets/vector-loop.svg",
+          "sha": "e0c0835a35d1a124290c08759897d858fa4a285d",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 14,
+      "uniqueReferences": 14,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    },
+    {
+      "topic": "M04",
+      "assets": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-chain.svg",
+          "sha": "57fe12ff082f763c3fb4a5910b67752524d71d1f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-crank.svg",
+          "sha": "832665f0052fb6b93fccc5888c9120500adde7e5",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-frame.svg",
+          "sha": "1c002a2c76a9ed2e089034257c5c50f4b5b364b9",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-rod.svg",
+          "sha": "15a8c74c886e0f758b6316b7378436cc34e38066",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-slider.svg",
+          "sha": "15ce890e7472fb8fb6d220aee82a329ebf45f177",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f02-centered.svg",
+          "sha": "3c5add465f3e8764b631676bf3d810bd573ba6ad",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f02-offset-roots.svg",
+          "sha": "bd336f894c2dc0eab83d1a53e4a0e4132911c59a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-crank-projection.svg",
+          "sha": "b50ee6dc9ca060129b2e9a894f38efc974603367",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-rod-projection.svg",
+          "sha": "ebe4bf2e521f2ac585f08a220172dadb69a00ff2",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-slider-projection.svg",
+          "sha": "4430609ff1a327df59e8642eb1b1bdcf8d8d56ae",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-centered-stroke.svg",
+          "sha": "8ef5bde5b708b0cce44ccb6265a9fdbc6b489066",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-coincidence.svg",
+          "sha": "eeea88c091825ff4ce2434e684c6216df2b34cda",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-feasibility.svg",
+          "sha": "94f290c6d17a9bd71e428e68464c920c6bfdd3f9",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-offset-stroke.svg",
+          "sha": "a72868e5ac81ea31fc1bbda6d4129d25e00f08c3",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/p005-offset.svg",
+          "sha": "5673829e55ab5eb7d0acd28dcf2f0f94f3807311",
+          "directReference": true
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/p011-neutral.svg",
+          "sha": "ff60e3ba37987338ceb675d6d62314c3b1abd552",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 22,
+      "uniqueReferences": 16,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    },
+    {
+      "topic": "M05",
+      "assets": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-first.svg",
+          "sha": "daa4e5cafbe27568efa5ad2d59ee36ea4f1a4af5",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-second.svg",
+          "sha": "b531d4b8f7d774bd59d6e2ff48e4eabc7cd48d65",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-csl.svg",
+          "sha": "d9b8c59bba511061a79744c3ef573f89b061314d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-whitworth.svg",
+          "sha": "22fb7eb91d03d4cc29a7209ef37dd66694752190",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c1.svg",
+          "sha": "cad36849e4066059bd70d8b5476c8c2c7b76f346",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c2.svg",
+          "sha": "714063943df268fe2df35c6ac68e83033483cf2b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c3.svg",
+          "sha": "7ae56332be37c8307964b1337b9814210bda962e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c4.svg",
+          "sha": "60f36967e06355010ab233b03bcef8a79a3f7e9b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c5.svg",
+          "sha": "775ef848bfe4417ebe375436039b4ed17ec336c6",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-design-start.svg",
+          "sha": "98b6b4c4ef60d2cf6514ea3737f661f9531e9180",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-extrema.svg",
+          "sha": "1c5a6c2f3523136462a32538ed1d8814d215dd12",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-radius-change.svg",
+          "sha": "b6b31a4d0031ceb9d0bf0950c3ca93a83123acb9",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-speed-change.svg",
+          "sha": "5e32fc4a4cffb700bca04c3ff6b145f64d0c666a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-timing.svg",
+          "sha": "f4099051806c594c3d99c23d07142573acbe8a61",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-zero.svg",
+          "sha": "26308e6a10918a9ccca635b1556ff10befd1ba6a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/shaper-cycle.svg",
+          "sha": "adf830d656859778c9025b90bd9137278ac247b8",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-coaxial.svg",
+          "sha": "fed55cfda0fdee0cb1fe37d541d6f5e8cfbd2226",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-design-start.svg",
+          "sha": "834bed16dbb91abd1d5514e7bb41e07065e27f03",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-extrema.svg",
+          "sha": "512f24fa96b59f9a81fef3c54e7bbd50daac8e2b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-timing.svg",
+          "sha": "b79b224c7d4bdbfeea02294c4d161413f6b2e07e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w1.svg",
+          "sha": "274fabb66fbc5c7c86bad888a930805fcb5a2633",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w2.svg",
+          "sha": "1f517fd1fd10d60a9946c7ceb3939e2dfff516af",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w3.svg",
+          "sha": "4d753f8c642e3f5d3285c2291f03c13f13f50a9f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w4.svg",
+          "sha": "c2d7e73bef873f15bf4d4261d72fd26a1d37f4d1",
+          "directReference": true
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w5.svg",
+          "sha": "bbe83114e5c97752dfdadc5a7b7e030d34d4c108",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 27,
+      "uniqueReferences": 25,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    },
+    {
+      "topic": "M06",
+      "assets": [
+        {
+          "path": "topics/M06-double-slider-inversions/assets/chain.svg",
+          "sha": "e51132adefd0de7cae1af1c5a397492d70fd91e4",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-faces.svg",
+          "sha": "644573cd69055c9853c23b51f0916c9c59da752a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-orbit.svg",
+          "sha": "26101d6927256600e765f0938a8ec13915e8d3d0",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-seam.svg",
+          "sha": "5eb99226f2afb4e76ead6295a36a86b4207b941f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-zero.svg",
+          "sha": "e1c8a4c2b7d7710c80f999ef03a5f998e3321b73",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham.svg",
+          "sha": "46ffeb364674107658445cf16ecf710bb6a0820c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p001-trammel.svg",
+          "sha": "d4d3756328a13802b03944eedc2989cfe4491ed6",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p002-trammel.svg",
+          "sha": "12ec5e7829392fef1b30afe7585d5a232048aa4c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p003-yoke.svg",
+          "sha": "d7de8580f5efd0562b57777c96bb22d7d028777d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p004-yoke.svg",
+          "sha": "681add9c750774a0438ea9b19487964efd0d7b4e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p005-oldham.svg",
+          "sha": "c7443eb0c011a2b1122b8d95720f9efa1a094b45",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p006-oldham.svg",
+          "sha": "7fecf941a864a2c39673468d1f150581be2be86b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p007-chain.svg",
+          "sha": "fa050b16958551cc954213035181d5dd268877a8",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p008-trammel.svg",
+          "sha": "8a797f7eb912f51eed164bab30d5014e0843597b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p009-yoke.svg",
+          "sha": "6b94186b3be3d8bcd9686d24e96f69107ad0f156",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p010-oldham.svg",
+          "sha": "2d152d566b97a11efbc08c4e9082ca4e98b8f374",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/topology.svg",
+          "sha": "8882e7541d152db2a5b0bfdc69a025c62999856a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/trammel-limits.svg",
+          "sha": "51cae47ddf485d5615ef04c83fec29731dae83dd",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/trammel.svg",
+          "sha": "b605df4f29284f8d40b554ff6c570bfac04480bb",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke-curves.svg",
+          "sha": "940c4c03b4afc119076040f570a7120bf5b2cf7d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke-radius.svg",
+          "sha": "2e50ef00e8bd276aa3d45a1cfd8026091d50d53a",
+          "directReference": true
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke.svg",
+          "sha": "13fbf8c2f7915606e4a4bb877ff178fe04331276",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 27,
+      "uniqueReferences": 22,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    },
+    {
+      "topic": "M07",
+      "assets": [
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F01-watt-centre.svg",
+          "sha": "3a86461cce6bf07213f6e1f49f3dbf7c9425c563",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F02-peaucellier.svg",
+          "sha": "d084a988e3b70283c7e03d1d53111f2f9a07c57d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F03-toggle.svg",
+          "sha": "bbd4ee752fb59ce2c21532e2ddc1775563766fe8",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F04-steering.svg",
+          "sha": "b0dcb7e6fa88a7ec7c0b0c2ce99e39d5b2c8512d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F05-watt-error.svg",
+          "sha": "eafde0a84a809d48913057dd3fe310dcf9d564ef",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F06-watt-construction.svg",
+          "sha": "97db1475b4d6549f93659b6ddfeed1464f1e2147",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F07-peaucellier-limits.svg",
+          "sha": "980f5ace401e9fbef457f7d368b6f0703c186921",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F08-toggle-limits.svg",
+          "sha": "e6c33bb34873382e6792e38b5f06e9616f69e7a9",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F09-steering-comparison.svg",
+          "sha": "73616a4907e35dabdebd90f11d5c8df63a147b75",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F10-watt-question.svg",
+          "sha": "d0d1a93841e7d171d9b3fdd19cb8dc2c8ccc5b79",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F11-peaucellier-question.svg",
+          "sha": "1f1ed91e71440a902541a9e70f1f2c5f50d60974",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F12-toggle-question.svg",
+          "sha": "3702fadb765a0c542d9d54c1735e6a4f49666a61",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F13-steering-question.svg",
+          "sha": "b198b6c03aa52e6c205b3f96342f478efe3a4ea7",
+          "directReference": true
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F14-path-comparison.svg",
+          "sha": "05feb2d40f376b7696c2b59ead4a156fabbf3968",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 27,
+      "uniqueReferences": 14,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    },
+    {
+      "topic": "M08",
+      "assets": [
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/BDEF-givens.svg",
+          "sha": "cdeaaf7427a63ae77ad562e1447422c73b398c52",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F00-application.svg",
+          "sha": "a56c131a422cb69859675f02300083754b71431d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F01-four-bar.svg",
+          "sha": "31f4fd66e45093fd04afd192f5d95f84b4c6e89c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02a-chord.svg",
+          "sha": "1d8c3f3a26a65537cf727c520d5a69436c5367d4",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02b-bisector.svg",
+          "sha": "1a0eee1b4bd8022bd375728d4394f3e779476e73",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02c-result.svg",
+          "sha": "c912b3671073bc36ac8531ffafd3e903d130228e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F03a-chords.svg",
+          "sha": "c9d429b003aac09dc37bf9659db2ffa72918b1c7",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F03b-result.svg",
+          "sha": "d0208e11b5efe7e574617fa99c5ec472e2c191e5",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04-R3-result.svg",
+          "sha": "5bf37b684049d60180c09b29e84e3a5b47e52fdf",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04a-A-construction.svg",
+          "sha": "9b390e61aa34ccbacaf1199022a70fa07de72c55",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04b-B-construction.svg",
+          "sha": "5479e41dd3cd182d4a2605515729d9241fbbc85c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F05-generation.svg",
+          "sha": "20ea313c9e97286b6fb6c2c5db4041cb5e40b4b3",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F06-family.svg",
+          "sha": "0e782f6a148dfab46d92aef01b31a05b2bc5f41d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F07-rank.svg",
+          "sha": "dc23bd6f84a7bdbac8e244fcd430c0b5aa29a86d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F08-branch.svg",
+          "sha": "7325d5f6ec5a18b03d954a72e1d57c309d8b27c8",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F09-transmission.svg",
+          "sha": "c48da4d16afef135effc131b7516d9be81d7e37b",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F10-interval.svg",
+          "sha": "c35d6906e4f3f1be0702d73ab71b8b44cff2f069",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P002-answer.svg",
+          "sha": "c6629d7b3d9e96178100bc0e5ff9460a437a9bde",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P002-givens.svg",
+          "sha": "e68520ba9c8cf7d1f08c4d3fb258e5e50e6e91ba",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P004-answer.svg",
+          "sha": "b55731750e1f9e5b4dd24cdf36d75992ca3742af",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P004-givens.svg",
+          "sha": "fa2222b41ec3286ed632282526505a12c649d40e",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-three-answer.svg",
+          "sha": "63c5eb96673c8c65585a40bb35a7c4ee3ec5fe18",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-three-givens.svg",
+          "sha": "a980b72d9c9b602e0ebac57e89beb9424102cdc0",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-two-answer.svg",
+          "sha": "65e0dd380abcdf4ed8f129c7c1e8617e22eaafce",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-two-givens.svg",
+          "sha": "421e7364f8c9af3f8b51787a04a2e5a9d327b0cc",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-three-answer.svg",
+          "sha": "05cb04aeedb56069ff9dd2f6a4384da43fc8b437",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-three-givens.svg",
+          "sha": "a6de4e364d2b63ba2bf5ad670fbb211b327a79c5",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-two-answer.svg",
+          "sha": "5d4cc857b596682a85b87a5692f21d999174aad8",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-two-givens.svg",
+          "sha": "3983da586c5f7111a5c1dd68036038562cb7337f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R2-answer.svg",
+          "sha": "22d2692656fbc4a969ee58596d42379af27c893c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R2-givens.svg",
+          "sha": "6e5da76172e12272d6128f2c56493a5484e12683",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R3-givens.svg",
+          "sha": "c664156e06f69e90175bef18781f431b00c90e72",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S2-answer.svg",
+          "sha": "04098cd222849587ec00210f7b5e464cfbf2678f",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S2-givens.svg",
+          "sha": "6776d8d0c44f8b0e286a2784db76645fb673e4db",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S3-answer.svg",
+          "sha": "0b38b21cf8d12e56f331fadb90ac66a72e99e33c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S3-givens.svg",
+          "sha": "bdea2b0fcfcbd96cf8c2cc8fdc90c8a19d911f8d",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/T3-answer.svg",
+          "sha": "0fdbca39899ea623cbc94292279c57dba1e328ad",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/T3-givens.svg",
+          "sha": "5212551fc5a57058098bda408b8de5d44b0a20fa",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V031-answer.svg",
+          "sha": "d6e11977af3af445d91eb86d2d38ae2265adefcf",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V031-givens.svg",
+          "sha": "ef3c7ee0bbfe760ba6ff432082966fb118a9d286",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V032-answer.svg",
+          "sha": "4a47ae54a2069324d55673fd94e0a29fd59c946c",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V032-givens.svg",
+          "sha": "77d16765b74cba635d280a0e86dec301195526f4",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V049-answer.svg",
+          "sha": "d7fd7283dacd3f7d3f760339633d78097ec64240",
+          "directReference": true
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V049-givens.svg",
+          "sha": "59eabd11c4163686d57e9e1955ab8315014ef557",
+          "directReference": true
+        }
+      ],
+      "imageOccurrences": 52,
+      "uniqueReferences": 44,
+      "missing": [],
+      "emptyAlt": 0,
+      "unlinkedAssets": []
+    }
+  ]
+}

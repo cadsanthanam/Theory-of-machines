@@ -1,0 +1,417 @@
+{
+  "baseline": "3aa5521ff8c7cb70c0b3bd24a04e56a14bea087a",
+  "scope": "Objective and source scope locators extracted from each sole SSOT section 1; not automatic certification of content or objective mapping. Faculty must review each referenced problem and activity.",
+  "topics": [
+    {
+      "topic": "M02",
+      "ssotBlob": "3c546450f24e88b9cfc09c0e21035929def18e29",
+      "objectiveLocators": [
+        {
+          "line": 13,
+          "text": "| LO1 Identify rigid links including one frame, and distinguish physical joint locations from links in a planar diagram | M02-A001 | P001 / P005 | P009 / P013 |"
+        },
+        {
+          "line": 14,
+          "text": "| LO2 Convert a common pin of k bodies into k−1 binary revolute equivalents and count j1 correctly | M02-A002 | P002 / P006 | P010 / P014 |"
+        },
+        {
+          "line": 15,
+          "text": "| LO3 Calculate signed nominal planar mobility using one- and two-freedom pairs and explain the generic interpretation | M02-A003 | P003 / P007 | P011 / P015 |"
+        },
+        {
+          "line": 16,
+          "text": "| LO4 Identify why a nominal count can fail, distinguishing disconnected, redundant, incompatible and singular arrangements | M02-A004 | P004 / P008 | P012 / P016 |"
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 3,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 5,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 7,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 9,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 20,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 22,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M03",
+      "ssotBlob": "fb01a8dbaa1ad427b377e02f3f9f25982b11f976",
+      "objectiveLocators": [
+        {
+          "line": 16,
+          "text": "- LO1: identify the four links, four revolute joints, input, output and frame; explain why the ordinary assembled mechanism requires one independent input."
+        },
+        {
+          "line": 17,
+          "text": "- LO2: test whether the four lengths can form a nondegenerate closed chain, distinguish strict Grashof, non-Grashof and change-point cases, and classify ordinary strict-Grashof inversions."
+        },
+        {
+          "line": 18,
+          "text": "- LO3: interpret the effect of changing the frame and input on full rotation, rocking, and assembly configuration; explain why a specific input angle can be unreachable."
+        },
+        {
+          "line": 19,
+          "text": "- LO4: interpret transmission angle and coupler-point trajectory and use them to compare mechanism configurations."
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 9,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 11,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 23,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 25,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 27,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 28,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 30,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 32,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 34,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 36,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 38,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 40,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 42,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 44,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 46,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 50,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 54,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M04",
+      "ssotBlob": "59d1d0be96f8fe5e6839cedc65d0ad6f5dde46fd",
+      "objectiveLocators": [
+        {
+          "line": 11,
+          "text": "- LO1: identify the fixed member, three revolute pairs and one prismatic pair in each inversion and distinguish relative from absolute motion (A001, P001/P002, P011)."
+        },
+        {
+          "line": 12,
+          "text": "- LO2: calculate a signed slider position and identify the assembly root and dead centres for a centered or offset guide (A002, P003–P006, P012/P013)."
+        },
+        {
+          "line": 13,
+          "text": "- LO3: predict piston travel, rotating versus oscillating guide behaviour and calculate positions in crank-, rod- and slider-fixed frames (A003, P007–P010, P014–P016)."
+        },
+        {
+          "line": 14,
+          "text": "- LO4: identify an infeasible pose, a branch meeting or an orientation degeneracy and explain why a full regular stroke may be undefined (A004, P017/P018, P019)."
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 6,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 18,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 19,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 20,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 21,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M05",
+      "ssotBlob": "0cef2ec241e2c5f671f1a38bf907dc08e6f68fb3",
+      "objectiveLocators": [
+        {
+          "line": 15,
+          "text": "| LO1 | Identify the crank, block, slot, fixed pivot and ram in each mechanism; distinguish rocking from full rotation and explain their geometric condition | M05-A001 | M05-P007 |"
+        },
+        {
+          "line": 16,
+          "text": "| LO2 | Determine true ram stroke, cutting/return driver angles, elapsed times and cutting-to-return time ratio using explicit dimensions and uniform speed | M05-A002 | M05-P008 |"
+        },
+        {
+          "line": 17,
+          "text": "| LO3 | Select feasible dimensions to achieve a target ratio, compare both mechanisms at equal input speed and justify different stroke behaviour | M05-A003 | M05-P009 |"
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 7,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 9,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 21,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 23,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 25,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 27,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 28,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 31,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M06",
+      "ssotBlob": "075cff5a6b618a9605474c8dae3c6733a2e1c327",
+      "objectiveLocators": [
+        {
+          "line": 12,
+          "text": "- LO1: Identify the fixed member and the two R/two P pairs for each of the three inversions and explain why fixing either slider gives equivalent yokes. A001; P007."
+        },
+        {
+          "line": 13,
+          "text": "- LO2: Predict the path and signed coordinates of a marked point on an elliptical trammel, including the circle and both straight-line limiting paths; distinguish its phase rate from the physical bar rate. A002; P008."
+        },
+        {
+          "line": 14,
+          "text": "- LO3: Determine the signed position, velocity, acceleration and stroke of a Scotch yoke and explain why constant crank speed does not give constant yoke speed. A003; P009."
+        },
+        {
+          "line": 15,
+          "text": "- LO4: Determine the output rotation and intermediate-disc displacement/sliding in an ideal Oldham coupling and distinguish shaft rotation from disc-centre orbit. A004; P010."
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 7,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 19,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 20,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 22,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 23,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 24,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 25,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 26,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M07",
+      "ssotBlob": "1f6f09b35d789b1d5c35123ba7c0009fea9142e1",
+      "objectiveLocators": [
+        {
+          "line": 15,
+          "text": "| LO1 | Compute signed deviation and sampled maximum path error of a selected Watt linkage; explain the stroke/accuracy trade-off | M07-A001 / M07-P009 |"
+        },
+        {
+          "line": 16,
+          "text": "| LO2 | Derive the inverse-point relation and distinguish ideal exact straight-line motion from approximate motion within its valid stroke | M07-A002 / M07-P010 |"
+        },
+        {
+          "line": 17,
+          "text": "| LO3 | Compute the ideal signed force ratio of a symmetric knee toggle and explain alignment as a singular limit, not unlimited usable force | M07-A003 / M07-P011 |"
+        },
+        {
+          "line": 18,
+          "text": "| LO4 | Compute the outer wheel angle and common turning centre for a specified inner angle and explain why equal angles are generally incorrect | M07-A004 / M07-P012 |"
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 7,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 9,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 22,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 24,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 26,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 30,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 31,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 33,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    },
+    {
+      "topic": "M08",
+      "ssotBlob": "e67a1b4d33e95e2308b08bc6b658a4d602f59733",
+      "objectiveLocators": [
+        {
+          "line": 9,
+          "text": "Mechanisms family; proposed enrichment E/R3, not confirmed syllabus coverage. Suggested effort 55 minutes for main path (5 intro, 12 concepts, 15 experiment, 13 solve, 8 assessment, 2 summary); detailed construction, proofs and adversarial cases may require a second session. Faculty/student timing not measured. Static LO1–LO2 prerequisites: basic Cartesian coordinates, midpoint, perpendicular lines, circle radius and ideal revolute joints; the proposed self-contained refresher covers these, subject to approval. Full LO3–LO4 additionally require M03 four-bar geometry/branch/transmission angle and M01/M02 concepts via M03. M07 is optional transfer/background, not a mandatory static prerequisite. No M07 solver required. Historical Phase A inspected M03 0.6 and M07 0.1-authoring. H02 reviewed relevant M03 0.7 geometry and central continuous-input proposal (blob db2630b0fe8a18d7efba0edbded184c3171fe633), M07 0.2.1 scope, M02 mobility, K01/K05 ownership. None supplies an approved compatible production model. M07 is useful background, not a mandatory numerical dependency for static dyads; proposed learning edges/refresher require approval. An equivalent short refresher is provided below, subject to faculty approval; does not waive required upstream model approval."
+        },
+        {
+          "line": 15,
+          "text": "| LO1 | Distinguish path, function and rigid-body motion generation; explain fixed-distance constraint and why two positions alone do not fix a pivot | A001 / A005 (P009) |"
+        },
+        {
+          "line": 16,
+          "text": "| LO2 | Construct and calculate the fixed pivot for two distinct positions with a selected signed offset, and for three noncollinear positions; diagnose rank loss | A001, A002, A003 / A006 (P010) |"
+        },
+        {
+          "line": 17,
+          "text": "| LO3 | Synthesize two fixed pivots for a four-bar with prescribed coupler endpoints; determine link lengths and distinguish positional fit from branch/order/interval feasibility | A003 / A007 (P011) |"
+        },
+        {
+          "line": 18,
+          "text": "| LO4 | Select a candidate satisfying a prescribed ordered motion, mounting window and minimum acute transmission angle over the entire requested interval | A004 / A008 (P012) |"
+        }
+      ],
+      "sourceScopeLocators": [
+        {
+          "line": 7,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 9,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 22,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 24,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 26,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 28,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        },
+        {
+          "line": 30,
+          "description": "Consult exact SSOT line; private originals and rights require owner review"
+        }
+      ],
+      "facultyAcceptance": "PENDING"
+    }
+  ]
+}
