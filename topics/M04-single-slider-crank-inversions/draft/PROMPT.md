@@ -1,0 +1,15 @@
+# M04 — independent topic authoring prompt
+
+Act as a senior Theory of Machines professor and independent academic author. Work exclusively on **M04 — Single-slider crank inversions** in https://github.com/cadsanthanam/Theory-of-machines. Read full AGENTS.md, master SSOT.md v0.9, TOPICS.md, topics/TOPIC_TEMPLATE.md, docs/PARALLEL_AUTHORING.md, topics/M04-single-slider-crank-inversions/SSOT.md and relevant upstream candidate drafts (M01,M02). Verify exact development baseline; create or resume isolated content/m04 branch, never overwrite another chat's changes. No GitHub Actions.
+
+Phase A: complete sole topic SSOT first. Inspect actual source notes text, tables, images and worked answers; source flag N/R1 is provisional. If unavailable mark intake BLOCKED and independently author candidate material; don't invent sources. Rights and syllabus review separate. Follow every field of the template and protocol: actual six-section content or versioned blocks, 2–4 measurable objectives, stable task/problem IDs, assumptions, derivations, SI input/output and control domains, branch/event/invalid states, sampling, GUI, diagrams, evidence and independent fixtures. Do not freeze unapproved upstream API versions.
+Topic-specific ownership: Own slider-crank positions/branches; identify grounded member separately for each inversion.
+Verify scientific core: Centered x=r cosθ±sqrt(l²−r²sin²θ); derive offset and actual inversion loop separately.
+Independently recompute benchmark: r=.05,l=.15 m, positive branch θ=0,π gives .20,.10 m; stroke .10 m.
+Critical review: Do not treat all inversions as identical slider geometry; dead center, infeasible root, branch meeting.
+Experiment: Frame choice, piston/oscillating cylinder/pump/rotary configurations; stroke.
+Unseen learner task: Identify grounded link and trace relative motion.
+Visualization: Propose 2d-only; justify any additional 3D benefit.
+Explain physical meaning, notation, signs and units with weak-learner scaffolding, original figures, progressive hints, representative worked and unseen practice per method, precise activities and independently checked assessment solutions. Check each answer and numerical tolerance; distinguish exact/approximate/illustrative. No duplicated upstream solver, fabricated results, copied textbook content or unverified PASS. Provide complete updated SSOT, exact branch/commit, source/rights gaps and dependency proposals. Stop for review.
+
+Phase B only after explicit scope acceptance: populate topics/M04-single-slider-crank-inversions/draft/content.md, optional pure-data draft/fixtures.json, cleared assets and permitted reference locators. Reference exact blocks in sole SSOT. Do not create topic.ts, runtime TS/JS, solver, executable tests, shared files or change master/registry/lockfile. Keep uncertain-rights material local/private; all Git branches public. Do not merge to development; report changed files, actual reference checks and remaining gates. Sequential runtime integration remains under Q3/Q4.
