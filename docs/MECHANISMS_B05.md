@@ -53,3 +53,39 @@ All H05 D1–D6 remain open. Owner plus named independent faculty review, offici
 6. Local-first cumulative tests per pinned contract; manual CI only at authorized qualification/release checkpoint. No Actions dispatched or deployment in B05.
 
 Candidate branch remains review-only; not merged to development, main or release-candidate. Master and prior H05 evidence unchanged.
+
+
+## B05-R1 — Seven-topic provisional academic inventory closure (4 December 2026)
+
+Superseding current inventory and decision status only; B05 narrative above remains historical. B05 `da009d26969a481dfca3410b88026ff6e0e1c2bf`; M06 exact source `741bdc8fee9a36ee6f835950e6426b915413d584`; common H05 ancestor `990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe`. Selective 26-file M06 import; no other topic or historical evidence changed. The sole SSOT header clarification and appended editorial extraction/review are the only SSOT delta. All seven packages present; this is inventory closure, not formal academic or production acceptance.
+
+| Topic | Stable problems | SVG assets | Provisional manuscript / fixtures / review / SSOT |
+|---|---:|---:|---|
+| M02 | 16 | 53 | Present |
+| M03 | 10 | 14 | Present |
+| M04 | 21 | 16 | Present |
+| M05 | 9 | 25 | Present |
+| M06 | 10 | 22 | Present |
+| M07 | 12 | 14 | Present |
+| M08 | 12 | 44 | Present |
+| Total | 90 | 188 | Seven packages |
+
+M06: six canonical sections, four objectives, four activities, ten stable problems (3 worked, 3 practice, 4 unseen), 22 groups, 35 configurations, 21 captures (6/5/4/6), six zero states, 46 domain predicates, 219 frame records, 18 refinement records. Editorial version 0.3.1-editorial-draft. Original historical ledger and verification JSON retained byte-for-byte. All 22 asset source texts and title/description/labels inspected; no obvious prohibited constructs found; exact authoring-ledger hashes matched in prior central review. Question figures use reference poses, P007 neutral topology, feedback figures separate; runtime concealment still required. No central full raster replay or complete source-image or rights review. The earlier B05 1287 comparisons are historical and not rerun.
+
+Fresh M06 central comparisons: 4180 scientific/policy comparisons plus 750 exact historical scalar readbacks; 4930 total, zero final failures. See [B05-R1 reference evidence](MECHANISMS_B05_R1_REFERENCE.json) for scope and counts. First central refinement calculation used midpoint instead of conservative interpolation remainder; corrected checker to exact specified M Δθ²/8 and all 18 match. No scientific key, fixture, tolerance or SVG change justified. The authoring report's 9842 comparisons remain authoring evidence, not new central checks. No independent faculty or runtime qualification claim.
+
+### Current decision register (supersedes B05 M06 missing-package entry)
+
+| Decision | Status |
+|---|---|
+| M06 Phase B provisional package | Present; central consolidation complete; formal review pending |
+| D1 official syllabus/core/enrichment | Open |
+| D2 source dispositions, original notes and asset publication rights | Open |
+| D3 topic 2D policy, accessibility and learner pilot | Open |
+| D4 approved model owner APIs, dependency edges and scientific numerical qualification | Open |
+| D5 owner and named independent faculty/science review | Open |
+| D6 formal scope/Phase B acceptance and integration authorization | Open |
+| M01 F05 and Q3/Q4 predecessor gate | Blocked pending cumulative local qualification and required approvals |
+| T2/T3/T4, release and promotion | Not authorized |
+
+Next permissible work: B06 academic acceptance preparation (non-normative reviewer packet) in parallel with M01 F05-A local cumulative qualification at verified development head; repair actual defects and obtain Q4 acceptance before M02 T2. No blanket Mechanisms runtime authorization. No Actions dispatch, runtime, dependency, master or deployment changes. Workflow triggers inspected and review/mechanisms-b05 does not match any push trigger. Existing B05 reference JSON preserved; this increment has separate evidence.

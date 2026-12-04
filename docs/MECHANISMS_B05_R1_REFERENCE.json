@@ -1,0 +1,253 @@
+{
+  "schema": "mechanisms-b05-r1-central-reference-v1",
+  "date": "2026-12-04",
+  "baseline": "da009d26969a481dfca3410b88026ff6e0e1c2bf",
+  "source": "741bdc8fee9a36ee6f835950e6426b915413d584",
+  "ancestor": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
+  "scope": "Provisional academic consolidation; not T1 approval, runtime or production qualification",
+  "inventory": [
+    {
+      "topic": "M02",
+      "problems": 16,
+      "svg": 53,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M03",
+      "problems": 10,
+      "svg": 14,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M04",
+      "problems": 21,
+      "svg": 16,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M05",
+      "problems": 9,
+      "svg": 25,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M06",
+      "problems": 10,
+      "svg": 22,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M07",
+      "problems": 12,
+      "svg": 14,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    },
+    {
+      "topic": "M08",
+      "problems": 12,
+      "svg": 44,
+      "manuscript": true,
+      "fixtures": true,
+      "editorialReview": true,
+      "ssot": true
+    }
+  ],
+  "importedBlobs": [
+    {
+      "path": "topics/M06-double-slider-inversions/SSOT.md",
+      "sha": "075cff5a6b618a9605474c8dae3c6733a2e1c327"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/chain.svg",
+      "sha": "e51132adefd0de7cae1af1c5a397492d70fd91e4"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/oldham-faces.svg",
+      "sha": "644573cd69055c9853c23b51f0916c9c59da752a"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/oldham-orbit.svg",
+      "sha": "26101d6927256600e765f0938a8ec13915e8d3d0"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/oldham-seam.svg",
+      "sha": "5eb99226f2afb4e76ead6295a36a86b4207b941f"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/oldham-zero.svg",
+      "sha": "e1c8a4c2b7d7710c80f999ef03a5f998e3321b73"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/oldham.svg",
+      "sha": "46ffeb364674107658445cf16ecf710bb6a0820c"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p001-trammel.svg",
+      "sha": "d4d3756328a13802b03944eedc2989cfe4491ed6"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p002-trammel.svg",
+      "sha": "12ec5e7829392fef1b30afe7585d5a232048aa4c"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p003-yoke.svg",
+      "sha": "d7de8580f5efd0562b57777c96bb22d7d028777d"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p004-yoke.svg",
+      "sha": "681add9c750774a0438ea9b19487964efd0d7b4e"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p005-oldham.svg",
+      "sha": "c7443eb0c011a2b1122b8d95720f9efa1a094b45"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p006-oldham.svg",
+      "sha": "7fecf941a864a2c39673468d1f150581be2be86b"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p007-chain.svg",
+      "sha": "fa050b16958551cc954213035181d5dd268877a8"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p008-trammel.svg",
+      "sha": "8a797f7eb912f51eed164bab30d5014e0843597b"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p009-yoke.svg",
+      "sha": "6b94186b3be3d8bcd9686d24e96f69107ad0f156"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/p010-oldham.svg",
+      "sha": "2d152d566b97a11efbc08c4e9082ca4e98b8f374"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/topology.svg",
+      "sha": "8882e7541d152db2a5b0bfdc69a025c62999856a"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/trammel-limits.svg",
+      "sha": "51cae47ddf485d5615ef04c83fec29731dae83dd"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/trammel.svg",
+      "sha": "b605df4f29284f8d40b554ff6c570bfac04480bb"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/yoke-curves.svg",
+      "sha": "940c4c03b4afc119076040f570a7120bf5b2cf7d"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/yoke-radius.svg",
+      "sha": "2e50ef00e8bd276aa3d45a1cfd8026091d50d53a"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/assets/yoke.svg",
+      "sha": "13fbf8c2f7915606e4a4bb877ff178fe04331276"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/draft/content-review.md",
+      "sha": "57fc98700e3fb0d0d62b19f39bc9cfd006b729dc"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/draft/content.md",
+      "sha": "573ad887c09d3bc9503ae27cf8193c2c636eda4b"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/draft/fixtures.json",
+      "sha": "26a39fb41f6e20c579c4fd408f3e2c5ad17b5508"
+    }
+  ],
+  "historicalBlobs": [
+    {
+      "path": "topics/M06-double-slider-inversions/draft/reference-verification.json",
+      "sha": "038232664c123b47a3858f824072e439ab015ebd"
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/draft/review-ledger.md",
+      "sha": "09afc5bd5140cada449e7341e3232b91ffb923d3"
+    }
+  ],
+  "checks": {
+    "counts": {
+      "configurationComponents": 420,
+      "captureComponents": 258,
+      "zeroComponents": 72,
+      "runMetadata": 428,
+      "bodyRate": 62,
+      "bodyOrientation": 62,
+      "problemPrinted": 64,
+      "problemFull": 64,
+      "supplementary": 22,
+      "domain": 46,
+      "frame": 1314,
+      "frameExpected": 1314,
+      "refinement": 54,
+      "historicalRowsExact": 750
+    },
+    "total": 4930,
+    "scientificAndPolicyComparisons": 4180,
+    "exactHistoricalScalarReadback": 750,
+    "finalFailures": 0,
+    "firstAttempt": {
+      "category": "refinement",
+      "mismatches": 18,
+      "cause": "Central checker initially compared exact midpoint trigonometric bound to stored conservative all-parameter interpolation bound. Corrected checker to use M*dtheta^2/8 as specified; all 18 matched, maximum absolute difference 4.235164736271502e-22 m. No source values or tolerances changed."
+    },
+    "maxComponentAbsoluteErrorSI": [
+      2.7755575615628914e-17,
+      7.979727989493313e-17,
+      1.7763568394002505e-15
+    ],
+    "maxFrameErrorM": 2.0816681711721685e-17,
+    "printedAnswerTolerance": 5.1e-10,
+    "printedAnswerMaxError": 4.5413262039772917e-10,
+    "fullAnswerMaxError": 1.0408340855860843e-17,
+    "methods": {
+      "trammel": "L=a+b; A=(L cos theta,0), B=(0,L sin theta), P=(a cos theta,b sin theta); signed differentiation, bar rate -omega",
+      "yoke": "X=r cos theta, h=r sin theta; differentiate at constant omega",
+      "oldham": "C=(e cos^2 theta,e cos theta sin theta), s=e cos theta,t=e sin theta; differentiate doubled phase and slot components",
+      "domain": "Re-evaluated 46 reduced predicate records with strict ranges, keys, types, metadata and grid; not production schema",
+      "frame": "Compared closed forms for three transformed frames at all 219 poses to both stored arrays",
+      "refinement": "Exact midpoint sweep (18 cases) and conservative linear interpolation remainder; bound predicate",
+      "historical": "Resolved exact fixture provenance pointers to finalReaudit actual/full rows; compared all 750 components with exact equality; preliminary self-fallback scan excluded"
+    }
+  },
+  "assets": {
+    "count": 22,
+    "allSourceTextRetrieved": true,
+    "allTitleAndDescription": true,
+    "obviousUnsafeConstructs": 0,
+    "screen": "Source regex checks for SVG root, script, foreignObject, image, iframe, animate, set, event attributes and non-fragment href/src; not full sanitizer or visual qualification",
+    "authoringLedgerMatches": 22,
+    "independentRasterRender": false
+  },
+  "limitations": [
+    "Selected analytic/reference arithmetic and reduced policy checks only; no full independent high precision replay, runtime test or device testing.",
+    "Frame checks compare analytically derived target values, not a fresh independent physical transformation solver.",
+    "No new source rights clearance or exhaustive private original-image review; authoring source gaps preserved.",
+    "All 22 SVG source labels and descriptions inspected; authoring rendering evidence retained, no fresh central raster render or all coordinate verification.",
+    "No complete independent reproduction of stored maxSampledChordM curve sweep, finite-difference history or all metadata applicability reasons; midpoint and conservative bound checks only.",
+    "Question/reveal marker separation reviewed; real learner-facing concealment and accessibility untested.",
+    "90 problem count uses existing B05 six-topic stable counts plus M06 ten; no fresh full re-audit of other six topics."
+  ],
+  "workflowTriggers": "Three workflow_dispatch-only; pages-scaffold push main and specific paths; ui-v2 workflows push ui-v2-modernization; w1-resolve push w1-production-bootstrap. No matching target branch push trigger."
+}
