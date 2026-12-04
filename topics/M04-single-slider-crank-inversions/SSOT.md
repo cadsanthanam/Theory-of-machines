@@ -160,7 +160,7 @@ Separate unseen reasoning/answers, fixed deterministic cases; no initial answer 
 | M04-P014 / LO3 | rod .05,.15,0,+,180°; s, fixed joint and motion class | .20 m, A and B fixed on L3, guide oscillates. Hint vector B−O. |
 | M04-P015 / LO3 | slider .04,.11,0,+,60°; which is stationary and where is O? | B stationary, s=.02+sqrt(.0121−.0012)=.12440306509 m, O=(−.12440306509,0) m; L1 translates while L4 is stationary. Hint use B as origin. |
 | M04-P016 / LO3 | rod .10,.06,0,+,90°; predict guide type and s | rotates (r>l), s=.11661903790 m; alpha not required. Hint is B inside or outside O's circle? |
-| M04-P019 / LO4 | frame .03125,.046875,.078125,+,90°; classify; can it run through a full turn? (exact SI preset 31.25/46.875/78.125 mm) | isolated tangent, s=0; no continuous full cycle. Hint compare guide separation to l at 90° and nearby. |
+| M04-P019 / LO4 | Classify three unseen configurations and decide if a regular full cycle exists: (a) frame .03125,.046875,.078125,+,90° (exact SI preset 31.25/46.875/78.125 mm); (b) same r,l, e=.079 at 90°; (c) rod .0625,.0625,0,+,0°. | (a) isolated tangent, s=0; no continuous full cycle. (b) no feasible assembly at any angle; minimum separation .04775 m exceeds l=.046875 m. (c) coincident O=B at (.0625,0), s=0 but guide direction undefined; no regular full cycle. All three classifications and explanations required. Hint compare minimum separation and rod length in frame mode, then compare the two rod-fixed anchors. No numeric scoring for undefined orientation or infeasible position. |
 
 P015 uses different geometry and angle from P020/P021; no practice result is reused as its answer. Require independent P014–P016 reasoning and answers before LO3 credit. Assessment feedback identifies sign, frame or assembly error; never mark an invalid pose as successful numeric run. P019 checks classification rather than generating an invalid-grade capture.
 
@@ -214,6 +214,8 @@ Historical Phase A record (preserved, not a new execution claim): Python mpmath 
 | F24 | frame,.04,.12,.03,+,symbolic outer/inner extrema (≈10.80692287486034/202.02431283704215°) | outer .15716233645502, inner .07416198487096 m; valid; independent collinear distances/angles |
 | F26 | frame,.05,.15,.03,+,90/270 | .14866068747319/.12688577540450 m; stroke .10234327919116 m; regular; one-variable A002 comparison |
 | F27 | frame,.05,.15,0,+,90/270 | both .14142135623731 m; stroke .10 m; regular; centered symmetry |
+| F28 | frame,.03125,.046875,.079,+,90 | infeasible entire run; min separation .04775 m > .046875 m |
+| F29 | rod,.0625,.0625,0,+,0 | underdetermined guide orientation, O=B=(.0625,0), s=0 valid; event-limited run |
 | F25 | frame,.02,.06,.08,+,90 | infeasible entire run; exact stored r+l−e=−3.469446951953614e−18 m; historical F08 discrepancy retained |
 | F21 | valid default frame, q=NaN or >2π; unknown schema/key; crank with nonzero e | invalid-input; policy only; runtime rejection unexecuted |
 
@@ -228,7 +230,7 @@ Source answer discrepancies: inconsistent inversion-number/ground-member naming 
 | LO1 | A001 / P001–P002 / P011 | F01,F18; ground, joints and rigid-body constraints |
 | LO2 | A002 / P003–P006 / P012–P013 | F01–F04,F12,F15,F17,F24,F26,F27; sign, offset, exact extrema |
 | LO3 | A003 / P007–P010,P020–P021 / P014–P016 | F09,F11,F13,F14,F16,F18,F22,F23; frame transform, relative travel |
-| LO4 | A004 / P017–P018 / P019 | F05–F08,F10,F19–F21,F25 and adjacent binary64 probes; status, event-limited playback, invalid recovery |
+| LO4 | A004 / P017–P018 / P019 | F05–F08,F10,F19–F21,F25,F28,F29 and adjacent binary64 probes; status, event-limited playback, invalid recovery |
 
 Future browser acceptance (not executed): first entry paused default, A001 ground selection and hidden answer; A001 all four mapped captures; A002 eight required captures and one-variable comparison; offset edit, invalid draft and recovery, undo/reset; A003 six captures, exact plot/table/model identity, mode and ground labels; A004 event jump, tangent pause, infeasible gap, isolated tangent and rod underdetermined recovery; separate assessment/practice reveals and no stale grades, keyboard-only task/controls, reduced-motion pause, mobile scene/table order, both themes and U2 viewport/label bounds, save/reload distinct captures, invalid observation labeling, JSON reparse/re-solve and CSV validity/units, unsupported version and storage failures. Reference shared Q1/Q2 and U10 cumulative tests, real device and manual screen-reader evidence. No construction or 3D tests applicable to proposed scope, final NA requires approval.
 
