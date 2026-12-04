@@ -1,0 +1,6569 @@
+{
+  "schema": "M08-review-reference-1",
+  "baseline": "3c67de91bd9eb09f6242739a9092494cd6e3c6d4",
+  "topic": "M08",
+  "date": "2026-12-04",
+  "scope": "independent academic reference, not runtime/owner qualification",
+  "method": "binary64 independent global equal-distance linear equations; bearing plus cosine rule, reconstruction of A from radius and local angle, B from same fixed branch; direct extrema of distance on ordered interval; exact-target union samples. Independent 70-digit Python mpmath LU/bearing reference on nominal decimal targets also executed separately; not a production solver.",
+  "units": "All explicit Mm fields millimetres, Mm2 square millimetres, Rad radians, Deg degrees; convert to SI before runtime use.",
+  "referenceComparisons": {
+    "coordinateAndLengthAbsMm": 0.000001,
+    "angleAbsDeg": 1e-7,
+    "orientationAbsRad": 1e-8,
+    "dyadCoordinateAndRadiusAbsMm": 1e-7,
+    "referenceClassificationExact": true,
+    "note": "Reference comparator is not a runtime acceptance guard. Tangency V027 uses nominal reference status; continuous finite-input owner predicate/guard remains blocked. Nonrigid, unsupported and order cases retain exploratory numeric values as diagnostic only, not accepted motion."
+  },
+  "modelConfigProposal": {
+    "sampleStepRad": 0.017453292519943295,
+    "rankGuard": 0.001,
+    "relativeResidualLimit": 1e-9,
+    "branchGuardRad": 1e-8
+  },
+  "summary": {
+    "cases": 51,
+    "pass": 51,
+    "fail": 0,
+    "maxAErrorMm": 2.7747580858440755e-14,
+    "maxBErrorMm": 6.94007863278033e-13,
+    "maxGridRefinementMm": 0.00014258778278986028
+  },
+  "records": [
+    {
+      "id": "V001",
+      "coverage": "P003 benchmark",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            2000,
+            0
+          ],
+          [
+            0,
+            2000
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          1000,
+          1000
+        ],
+        "radius": 1414.213562373095
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 1,
+        "ratio": 0.7071067811865475,
+        "centerMm": [
+          1000,
+          1000
+        ],
+        "radiusMm": 1414.213562373095,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V002",
+      "coverage": "P001 A001",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "offsetMm": 40
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          40
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          30,
+          40
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V003-zero",
+      "coverage": "A001",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "offsetMm": 0
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          0
+        ],
+        "radius": 30
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          30,
+          0
+        ],
+        "radiusMm": 30,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V003-negative",
+      "coverage": "A001",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "offsetMm": -40
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          -40
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          30,
+          -40
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V004",
+      "coverage": "P003 A002",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            0,
+            80
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          40
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 1,
+        "ratio": 0.6,
+        "centerMm": [
+          30,
+          40
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V005",
+      "coverage": "P002",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            80
+          ]
+        ],
+        "offsetMm": -30
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          40
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          30,
+          40
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V006",
+      "coverage": "A002",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            120,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "infeasible"
+      },
+      "actual": {
+        "rank": 1,
+        "augmentedRank": 2,
+        "status": "infeasible",
+        "reason": "collinear",
+        "determinantMm2": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V007",
+      "coverage": "A002",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "underdetermined"
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "status": "underdetermined"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V008",
+      "coverage": "A002",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            120,
+            0.001
+          ]
+        ]
+      },
+      "expected": {
+        "status": "singular"
+      },
+      "actual": {
+        "rank": 2,
+        "augmentedRank": 2,
+        "q": 0.00000833333333304398,
+        "ratio": 0.4999999999826389,
+        "unadmittedCenterMm": [
+          30.000000000000004,
+          3600000.0005
+        ],
+        "status": "singular"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V009-three",
+      "coverage": "P004",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            20
+          ],
+          [
+            70,
+            20
+          ],
+          [
+            10,
+            100
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          40,
+          60
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 1,
+        "ratio": 0.6,
+        "centerMm": [
+          40,
+          60
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V009-two",
+      "coverage": "historical A006",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            20
+          ],
+          [
+            70,
+            20
+          ]
+        ],
+        "offsetMm": 40
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          40,
+          60
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          40,
+          60
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V021-two",
+      "coverage": "rank0",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "offsetMm": 40
+      },
+      "expected": {
+        "status": "underdetermined"
+      },
+      "actual": {
+        "rank": 0,
+        "distinctCount": 1,
+        "status": "underdetermined"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V021-three",
+      "coverage": "rank0",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "underdetermined"
+      },
+      "actual": {
+        "rank": 0,
+        "distinctCount": 1,
+        "status": "underdetermined"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V022",
+      "coverage": "short chord",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ]
+        ],
+        "offsetMm": 40
+      },
+      "expected": {
+        "status": "singular"
+      },
+      "actual": {
+        "rank": 1,
+        "augmentedRank": 1,
+        "chordMm": 0.5,
+        "status": "singular"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V023-below",
+      "coverage": "near rank",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            120,
+            0.12
+          ]
+        ]
+      },
+      "expected": {
+        "status": "singular"
+      },
+      "actual": {
+        "rank": 2,
+        "augmentedRank": 2,
+        "q": 0.0009999995000003748,
+        "ratio": 0.4999997500001874,
+        "unadmittedCenterMm": [
+          30.000000000000004,
+          30000.06000000001
+        ],
+        "status": "singular"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V023-above",
+      "coverage": "large pivot",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            120,
+            0.121
+          ]
+        ]
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 0.001008332820729268,
+        "ratio": 0.49999974581616596,
+        "centerMm": [
+          30,
+          29752.126615702484
+        ],
+        "radiusMm": 29752.14174066789,
+        "residualMm": 3.637978807091713e-12,
+        "status": "unsupported"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V033-two",
+      "coverage": "P010/A006 revised primary",
+      "input": {
+        "pointsMm": [
+          [
+            20,
+            10
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "offsetMm": -30
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          60,
+          -20
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          60,
+          -20
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V033-three",
+      "coverage": "P010/A006 revised primary",
+      "input": {
+        "pointsMm": [
+          [
+            20,
+            10
+          ],
+          [
+            100,
+            10
+          ],
+          [
+            20,
+            -50
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          60,
+          -20
+        ],
+        "radius": 50
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 1,
+        "ratio": 0.6,
+        "centerMm": [
+          60,
+          -20
+        ],
+        "radiusMm": 50,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V033-collinear",
+      "coverage": "P010",
+      "input": {
+        "pointsMm": [
+          [
+            20,
+            10
+          ],
+          [
+            100,
+            10
+          ],
+          [
+            180,
+            10
+          ]
+        ]
+      },
+      "expected": {
+        "status": "infeasible"
+      },
+      "actual": {
+        "rank": 1,
+        "augmentedRank": 2,
+        "status": "infeasible",
+        "reason": "collinear",
+        "determinantMm2": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V034-two",
+      "coverage": "P010 alternate",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            5
+          ],
+          [
+            50,
+            5
+          ]
+        ],
+        "offsetMm": -15
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          -10
+        ],
+        "radius": 25
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          30,
+          -10
+        ],
+        "radiusMm": 25,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V034-three",
+      "coverage": "P010 alternate",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            5
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            10,
+            -25
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          -10
+        ],
+        "radius": 25
+      },
+      "actual": {
+        "rank": 2,
+        "distinctCount": 3,
+        "augmentedRank": 2,
+        "q": 1,
+        "ratio": 0.6,
+        "centerMm": [
+          30,
+          -10
+        ],
+        "radiusMm": 25,
+        "residualMm": 0,
+        "status": "valid"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V034-collinear",
+      "coverage": "P010 alternate",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            5
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            90,
+            5
+          ]
+        ]
+      },
+      "expected": {
+        "status": "infeasible"
+      },
+      "actual": {
+        "rank": 1,
+        "augmentedRank": 2,
+        "status": "infeasible",
+        "reason": "collinear",
+        "determinantMm2": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V035-radius",
+      "coverage": "min radius distinct from chord",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "offsetMm": 0
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "augmentedRank": 1,
+        "q": null,
+        "ratio": null,
+        "centerMm": [
+          0.5,
+          0
+        ],
+        "radiusMm": 0.5,
+        "residualMm": 0,
+        "status": "unsupported"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V036-repeat-first",
+      "coverage": "rank1 consistent duplicate order",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "underdetermined"
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "status": "underdetermined"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V036-repeat-last",
+      "coverage": "rank1 consistent duplicate order",
+      "input": {
+        "pointsMm": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "underdetermined"
+      },
+      "actual": {
+        "rank": 1,
+        "distinctCount": 2,
+        "status": "underdetermined"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V011",
+      "coverage": "P005 A003",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          25.980762113533,
+          -79.946234182599
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 60,
+        "angle": 58.75155873779396,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            1.7069192278836908e-13,
+            -6.11679799102453e-14
+          ],
+          "radiusMm": 29.99999999999983,
+          "residualMm": 3.552713678800501e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            120.00000000000826,
+            2.718585052077688e-12
+          ],
+          "radiusMm": 79.99999999999969,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          1.7069192278836908e-13,
+          -6.11679799102453e-14
+        ],
+        "Dmm": [
+          120.00000000000826,
+          2.718585052077688e-12
+        ],
+        "lengthsMm": [
+          120.00000000000809,
+          29.99999999999983,
+          99.99999999999974,
+          79.99999999999969
+        ],
+        "thetaRad": [
+          6.283185307179565,
+          1.0471975511965779
+        ],
+        "travelDeg": [
+          0,
+          60.000000000000085
+        ],
+        "crossMm2": [
+          6839.407869107221,
+          7647.058257918752
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13
+        ],
+        "dMinMm": 90.00000000000826,
+        "dMaxMm": 108.16653826392701,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779396,
+        "marginMountMm": 29.999999999991743,
+        "marginAngleDeg": 8.751558737793957,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              29.999999999999996,
+              -1.3066064892283362e-14
+            ],
+            "Bmm": [
+              94.99999999999999,
+              75.99342076785297
+            ],
+            "Pmm": [
+              62.49999999999999,
+              37.99671038392648
+            ],
+            "dMm": 90.00000000000826,
+            "acuteDeg": 58.751558737793964,
+            "muDeg": 58.751558737793964,
+            "orientationRad": 0.8632118900695389,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 6.283185307179565,
+            "travelRad": 0,
+            "AErrorMm": 1.3540451478916645e-14,
+            "BErrorMm": 3.1776437161565096e-14,
+            "orientationErrorRad": 0
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999996,
+              25.980762113532997
+            ],
+            "Bmm": [
+              100.6347351681457,
+              77.62078663600491
+            ],
+            "Pmm": [
+              57.81736758407285,
+              51.80077437476895
+            ],
+            "dMm": 108.16653826392701,
+            "acuteDeg": 72.91740296628929,
+            "muDeg": 72.91740296628929,
+            "orientationRad": 0.5426419816049198,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511965779,
+            "travelRad": 1.0471975511965992,
+            "AErrorMm": 5.0242958677880805e-15,
+            "BErrorMm": 3.1036975184181237e-13,
+            "orientationErrorRad": 8.881784197001252e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V010",
+      "coverage": "P007 A003 A004 V020",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779396,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          1.0471975511970406,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7647.058257924382,
+          7901.740314645422
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 137.47727084870922,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": 29.999999999975557,
+        "marginAngleDeg": 8.751558737792429,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.63236262061274
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V013",
+      "coverage": "P006",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              17.320508075689,
+              10
+            ],
+            [
+              85.695104454681,
+              68.522769671384
+            ]
+          ],
+          [
+            [
+              0,
+              20
+            ],
+            [
+              77.239257698017,
+              66.196288490086
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          17.320508075689,
+          69.862518815422
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          100,
+          20,
+          90,
+          70
+        ],
+        "travel": 60,
+        "angle": 61.23110262809821,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            8.33402400508986e-14,
+            -2.4502788911339e-13
+          ],
+          "radiusMm": 20.000000000000245,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            100.00000000000307,
+            1.0629717869735669e-12
+          ],
+          "radiusMm": 69.9999999999998,
+          "residualMm": 2.842170943040401e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          8.33402400508986e-14,
+          -2.4502788911339e-13
+        ],
+        "Dmm": [
+          100.00000000000307,
+          1.0629717869735669e-12
+        ],
+        "lengthsMm": [
+          100.00000000000298,
+          20.000000000000245,
+          89.99999999999962,
+          69.9999999999998
+        ],
+        "thetaRad": [
+          0.5235987755982929,
+          1.5707963267948877
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999983
+        ],
+        "crossMm2": [
+          5522.378826223533,
+          6164.414002969001
+        ],
+        "rigidityResidualsMm": [
+          0,
+          0
+        ],
+        "dMinMm": 83.28204119053936,
+        "dMaxMm": 101.9803902718585,
+        "regularInterval": true,
+        "minAcuteDeg": 61.231102628098085,
+        "marginMountMm": 49.99999999999693,
+        "marginAngleDeg": 11.231102628098085,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              17.320508075688995,
+              10.000000000000002
+            ],
+            "Bmm": [
+              85.69510445468102,
+              68.522769671384
+            ],
+            "Pmm": [
+              51.507806265185,
+              39.261384835692
+            ],
+            "dMm": 83.28204119053937,
+            "acuteDeg": 61.23110262809808,
+            "muDeg": 61.23110262809808,
+            "orientationRad": 0.7079174028985267,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              17.320508075689,
+              10
+            ],
+            "requiredBmm": [
+              85.695104454681,
+              68.522769671384
+            ],
+            "thetaRad": 0.5235987755982929,
+            "travelRad": 0,
+            "AErrorMm": 3.972054645195637e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.006355726864211e-16,
+              20
+            ],
+            "Bmm": [
+              77.239257698017,
+              66.196288490086
+            ],
+            "Pmm": [
+              38.6196288490085,
+              43.098144245043
+            ],
+            "dMm": 101.9803902718585,
+            "acuteDeg": 78.09150828614146,
+            "muDeg": 78.09150828614146,
+            "orientationRad": 0.5390163924371087,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              0,
+              20
+            ],
+            "requiredBmm": [
+              77.239257698017,
+              66.196288490086
+            ],
+            "thetaRad": 1.5707963267948877,
+            "travelRad": 1.0471975511965947,
+            "AErrorMm": 6.006355726864211e-16,
+            "BErrorMm": 0,
+            "orientationErrorRad": 0
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V012",
+      "coverage": "P008 V020",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              17.320508075689,
+              10
+            ],
+            [
+              85.695104454681,
+              68.522769671384
+            ]
+          ],
+          [
+            [
+              0,
+              20
+            ],
+            [
+              77.239257698017,
+              66.196288490086
+            ]
+          ],
+          [
+            [
+              -17.320508075689,
+              10
+            ],
+            [
+              59.412643589916,
+              57.032153208877
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          100,
+          20,
+          90,
+          70
+        ],
+        "travel": 120,
+        "angle": 61.23110262809821,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.49999999999999506,
+          "ratio": 0.5773502691896238,
+          "centerMm": [
+            0,
+            -3.8937741919653493e-13
+          ],
+          "radiusMm": 20.00000000000039,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1431727845124972,
+          "ratio": 0.3057416658638981,
+          "centerMm": [
+            100.0000000000083,
+            -1.7878166810743537e-11
+          ],
+          "radiusMm": 70.00000000001941,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -3.8937741919653493e-13
+        ],
+        "Dmm": [
+          100.0000000000083,
+          -1.7878166810743537e-11
+        ],
+        "lengthsMm": [
+          100.0000000000083,
+          20.00000000000039,
+          89.99999999999962,
+          70.00000000001941
+        ],
+        "thetaRad": [
+          0.5235987755984848,
+          1.5707963267950715,
+          2.6179938779916583
+        ],
+        "travelDeg": [
+          0,
+          59.999999999999375,
+          119.99999999999875
+        ],
+        "crossMm2": [
+          5522.378826225135,
+          6164.414002970705,
+          6285.167627016908
+        ],
+        "rigidityResidualsMm": [
+          0,
+          0,
+          4.831690603168681e-13
+        ],
+        "dMinMm": 83.28204119054682,
+        "dMaxMm": 117.74591973881775,
+        "regularInterval": true,
+        "minAcuteDeg": 61.231102628099094,
+        "marginMountMm": 49.9999999999917,
+        "marginAngleDeg": 11.231102628099094,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              17.320508075689,
+              9.999999999999995
+            ],
+            "Bmm": [
+              85.695104454681,
+              68.522769671384
+            ],
+            "Pmm": [
+              51.507806265184996,
+              39.261384835692
+            ],
+            "dMm": 83.28204119054683,
+            "acuteDeg": 61.23110262809911,
+            "muDeg": 61.23110262809911,
+            "orientationRad": 0.7079174028985268,
+            "closureResidualMm": 3.552713678800501e-15,
+            "requiredAmm": [
+              17.320508075689,
+              10
+            ],
+            "requiredBmm": [
+              85.695104454681,
+              68.522769671384
+            ],
+            "thetaRad": 0.5235987755984848,
+            "travelRad": 0,
+            "AErrorMm": 5.329070518200751e-15,
+            "BErrorMm": 0,
+            "orientationErrorRad": 0
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -4.4044851023571293e-16,
+              19.999999999999996
+            ],
+            "Bmm": [
+              77.239257698017,
+              66.196288490086
+            ],
+            "Pmm": [
+              38.6196288490085,
+              43.098144245043
+            ],
+            "dMm": 101.98039027186734,
+            "acuteDeg": 78.09150828614047,
+            "muDeg": 78.09150828614047,
+            "orientationRad": 0.5390163924371087,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              0,
+              20
+            ],
+            "requiredBmm": [
+              77.239257698017,
+              66.196288490086
+            ],
+            "thetaRad": 1.5707963267950715,
+            "travelRad": 1.0471975511965868,
+            "AErrorMm": 3.579911922618355e-15,
+            "BErrorMm": 0,
+            "orientationErrorRad": 0
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -17.320508075689,
+              9.999999999999995
+            ],
+            "Bmm": [
+              59.4126435899156,
+              57.03215320887672
+            ],
+            "Pmm": [
+              21.0460677571133,
+              33.51607660443836
+            ],
+            "dMm": 117.74591973881775,
+            "acuteDeg": 86.06759791317016,
+            "muDeg": 93.93240208682984,
+            "orientationRad": 0.5498736169398438,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              -17.320508075689,
+              10
+            ],
+            "requiredBmm": [
+              59.412643589916,
+              57.032153208877
+            ],
+            "thetaRad": 2.6179938779916583,
+            "travelRad": 2.0943951023931735,
+            "AErrorMm": 5.329070518200751e-15,
+            "BErrorMm": 4.907376663206835e-13,
+            "orientationErrorRad": 2.220446049250313e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              21.0460677571133,
+              33.51607660443836,
+              51.507806265184996,
+              43.39591798861187
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              21.0460677571133,
+              33.51607660443836,
+              51.507806265184996,
+              43.39591798861187
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              21.0460677571133,
+              33.51607660443836,
+              51.507806265184996,
+              43.39591798861187
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V017-two",
+      "coverage": "historical P012",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              24.148145657227,
+              6.470476127563
+            ],
+            [
+              92.121432044351,
+              72.837880308636
+            ]
+          ],
+          [
+            [
+              6.470476127563,
+              24.148145657227
+            ],
+            [
+              88.606271721413,
+              71.883992587655
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          21.650635094611,
+          74.977886316766
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          110,
+          25,
+          95,
+          75
+        ],
+        "travel": 60,
+        "angle": 59.47586967951186,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            1.1053450909133777e-13,
+            1.1053450909133777e-13
+          ],
+          "radiusMm": 25.000000000000146,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            109.99999999998568,
+            -3.4412373858222553e-12
+          ],
+          "radiusMm": 74.99999999999956,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "Omm": [
+          1.1053450909133777e-13,
+          1.1053450909133777e-13
+        ],
+        "Dmm": [
+          109.99999999998568,
+          -3.4412373858222553e-12
+        ],
+        "lengthsMm": [
+          109.99999999998556,
+          25.000000000000146,
+          94.99999999999937,
+          74.99999999999956
+        ],
+        "thetaRad": [
+          0.2617993877991749,
+          1.3089969389957865
+        ],
+        "travelDeg": [
+          0,
+          60.0000000000008
+        ],
+        "crossMm2": [
+          6137.5842437405945,
+          6925.496660026856
+        ],
+        "rigidityResidualsMm": [
+          0,
+          4.263256414560601e-13
+        ],
+        "dMinMm": 86.09534223991248,
+        "dMaxMm": 106.30849096818822,
+        "regularInterval": true,
+        "minAcuteDeg": 59.47586967951203,
+        "marginMountMm": 40.000000000014325,
+        "marginAngleDeg": 9.47586967951203,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              24.148145657227,
+              6.470476127563002
+            ],
+            "Bmm": [
+              92.121432044351,
+              72.83788030863602
+            ],
+            "Pmm": [
+              58.134788850789,
+              39.65417821809951
+            ],
+            "dMm": 86.09534223991248,
+            "acuteDeg": 59.475869679512016,
+            "muDeg": 59.475869679512016,
+            "orientationRad": 0.7734449293042012,
+            "closureResidualMm": 0,
+            "requiredAmm": [
+              24.148145657227,
+              6.470476127563
+            ],
+            "requiredBmm": [
+              92.121432044351,
+              72.837880308636
+            ],
+            "thetaRad": 0.2617993877991749,
+            "travelRad": 0,
+            "AErrorMm": 1.7763568394002505e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.470476127562997,
+              24.148145657227005
+            ],
+            "Bmm": [
+              88.6062717214126,
+              71.88399258765486
+            ],
+            "Pmm": [
+              47.5383739244878,
+              48.01606912244093
+            ],
+            "dMm": 106.30849096818821,
+            "acuteDeg": 76.40939173313176,
+            "muDeg": 76.40939173313176,
+            "orientationRad": 0.5264678144394939,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              6.470476127563,
+              24.148145657227
+            ],
+            "requiredBmm": [
+              88.606271721413,
+              71.883992587655
+            ],
+            "thetaRad": 1.3089969389957865,
+            "travelRad": 1.0471975511966116,
+            "AErrorMm": 4.440892098500626e-15,
+            "BErrorMm": 4.2251908630869667e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V017-three",
+      "coverage": "P011/A007 V020",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              24.148145657227,
+              6.470476127563
+            ],
+            [
+              92.121432044351,
+              72.837880308636
+            ]
+          ],
+          [
+            [
+              6.470476127563,
+              24.148145657227
+            ],
+            [
+              88.606271721413,
+              71.883992587655
+            ]
+          ],
+          [
+            [
+              -17.677669529664,
+              17.677669529664
+            ],
+            [
+              66.734267069045,
+              61.262356744964
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          110,
+          25,
+          95,
+          75
+        ],
+        "travel": 120,
+        "angle": 59.47586967951186,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.4999999999999967,
+          "ratio": 0.5773502691896232,
+          "centerMm": [
+            -1.3552437487242843e-13,
+            -1.3552437487242843e-13
+          ],
+          "radiusMm": 25.00000000000044,
+          "residualMm": 3.552713678800501e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1620978765354575,
+          "ratio": 0.13054029658843513,
+          "centerMm": [
+            109.9999999999628,
+            8.093811931859678e-11
+          ],
+          "radiusMm": 74.99999999991215,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          -1.3552437487242843e-13,
+          -1.3552437487242843e-13
+        ],
+        "Dmm": [
+          109.9999999999628,
+          8.093811931859678e-11
+        ],
+        "lengthsMm": [
+          109.99999999996294,
+          25.00000000000044,
+          94.99999999999937,
+          74.99999999991215
+        ],
+        "thetaRad": [
+          0.26179938779841283,
+          1.3089969389950102,
+          2.3561944901916014
+        ],
+        "travelDeg": [
+          0,
+          59.999999999999986,
+          119.99999999999962
+        ],
+        "crossMm2": [
+          6137.584243733341,
+          6925.496660018833,
+          7056.99761037132
+        ],
+        "rigidityResidualsMm": [
+          0,
+          4.263256414560601e-13,
+          6.536993168992922e-13
+        ],
+        "dMinMm": 86.09534223988335,
+        "dMaxMm": 128.89564498660823,
+        "regularInterval": true,
+        "minAcuteDeg": 59.47586967951043,
+        "marginMountMm": 40.000000000037204,
+        "marginAngleDeg": 9.475869679510431,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              24.148145657226994,
+              6.470476127563008
+            ],
+            "Bmm": [
+              92.121432044351,
+              72.83788030863599
+            ],
+            "Pmm": [
+              58.13478885078899,
+              39.654178218099496
+            ],
+            "dMm": 86.09534223988334,
+            "acuteDeg": 59.475869679510424,
+            "muDeg": 59.475869679510424,
+            "orientationRad": 0.7734449293042008,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              24.148145657227,
+              6.470476127563
+            ],
+            "requiredBmm": [
+              92.121432044351,
+              72.837880308636
+            ],
+            "thetaRad": 0.26179938779841283,
+            "travelRad": 0,
+            "AErrorMm": 1.0695084443661336e-14,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 2.220446049250313e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.470476127562995,
+              24.148145657226998
+            ],
+            "Bmm": [
+              88.60627172141258,
+              71.88399258765487
+            ],
+            "Pmm": [
+              47.538373924487786,
+              48.01606912244094
+            ],
+            "dMm": 106.30849096814677,
+            "acuteDeg": 76.40939173313338,
+            "muDeg": 76.40939173313338,
+            "orientationRad": 0.5264678144394941,
+            "closureResidualMm": 3.552713678800501e-15,
+            "requiredAmm": [
+              6.470476127563,
+              24.148145657227
+            ],
+            "requiredBmm": [
+              88.606271721413,
+              71.883992587655
+            ],
+            "thetaRad": 1.3089969389950102,
+            "travelRad": 1.0471975511965974,
+            "AErrorMm": 5.687116766346677e-15,
+            "BErrorMm": 4.3150482868807603e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -17.67766952966402,
+              17.67766952966398
+            ],
+            "Bmm": [
+              66.73426706904444,
+              61.262356744963625
+            ],
+            "Pmm": [
+              24.52829876969021,
+              39.4700131373138
+            ],
+            "dMm": 128.89564498660823,
+            "acuteDeg": 82.07766313745967,
+            "muDeg": 97.92233686254033,
+            "orientationRad": 0.47662864395542864,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -17.677669529664,
+              17.677669529664
+            ],
+            "requiredBmm": [
+              66.734267069045,
+              61.262356744964
+            ],
+            "thetaRad": 2.3561944901916014,
+            "travelRad": 2.0943951023931886,
+            "AErrorMm": 2.7747580858440755e-14,
+            "BErrorMm": 6.818619250812726e-13,
+            "orientationErrorRad": 6.661338147750939e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              24.52829876969021,
+              39.4700131373138,
+              58.36913892860996,
+              48.02837715390272
+            ],
+            "maxClosureResidualMm": 5.684341886080802e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              24.52829876969021,
+              39.4700131373138,
+              58.36940567925856,
+              48.02837715390272
+            ],
+            "maxClosureResidualMm": 5.684341886080802e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              24.52829876969021,
+              39.4700131373138,
+              58.36954826704135,
+              48.02845575115483
+            ],
+            "maxClosureResidualMm": 5.684341886080802e-14
+          },
+          "refinementDeltaMm": 0.00014258778278986028
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V018-two",
+      "coverage": "historical P012",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            [
+              73.6971456354808,
+              58.27030424690881
+            ]
+          ],
+          [
+            [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            [
+              70.8850173771304,
+              57.507194070124
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          17.320508075688803,
+          59.982309053412806
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          88,
+          20,
+          76,
+          60
+        ],
+        "travel": 60,
+        "angle": 59.47586967951186,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            9.043732562018545e-14,
+            9.043732562018545e-14
+          ],
+          "radiusMm": 20.000000000000117,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            87.99999999998857,
+            -2.745771893732894e-12
+          ],
+          "radiusMm": 59.99999999999964,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          9.043732562018545e-14,
+          9.043732562018545e-14
+        ],
+        "Dmm": [
+          87.99999999998857,
+          -2.745771893732894e-12
+        ],
+        "lengthsMm": [
+          87.99999999998849,
+          20.000000000000117,
+          75.9999999999995,
+          59.99999999999964
+        ],
+        "thetaRad": [
+          0.2617993877991749,
+          1.3089969389957865
+        ],
+        "travelDeg": [
+          0,
+          60.0000000000008
+        ],
+        "crossMm2": [
+          3928.053915993983,
+          4432.317862417189
+        ],
+        "rigidityResidualsMm": [
+          0,
+          3.268496584496461e-13
+        ],
+        "dMinMm": 68.87627379193002,
+        "dMaxMm": 85.04679277455061,
+        "regularInterval": true,
+        "minAcuteDeg": 59.475869679512066,
+        "marginMountMm": 62.000000000011426,
+        "marginAngleDeg": 9.475869679512066,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              19.3185165257816,
+              5.176380902050405
+            ],
+            "Bmm": [
+              73.69714563548081,
+              58.27030424690879
+            ],
+            "Pmm": [
+              46.507831080631206,
+              31.7233425744796
+            ],
+            "dMm": 68.87627379193002,
+            "acuteDeg": 59.475869679512066,
+            "muDeg": 59.475869679512066,
+            "orientationRad": 0.7734449293042008,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            "requiredBmm": [
+              73.6971456354808,
+              58.27030424690881
+            ],
+            "thetaRad": 0.2617993877991749,
+            "travelRad": 0,
+            "AErrorMm": 5.687116766346677e-15,
+            "BErrorMm": 2.0097183471152322e-14,
+            "orientationErrorRad": 3.3306690738754696e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              5.176380902050399,
+              19.318516525781604
+            ],
+            "Bmm": [
+              70.88501737713007,
+              57.507194070123894
+            ],
+            "Pmm": [
+              38.03069913959023,
+              38.412855297952746
+            ],
+            "dMm": 85.0467927745506,
+            "acuteDeg": 76.40939173313177,
+            "muDeg": 76.40939173313177,
+            "orientationRad": 0.526467814439494,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            "requiredBmm": [
+              70.8850173771304,
+              57.507194070124
+            ],
+            "thetaRad": 1.3089969389957865,
+            "travelRad": 1.0471975511966116,
+            "AErrorMm": 1.7763568394002505e-15,
+            "BErrorMm": 3.4378815608428523e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V018-three",
+      "coverage": "P011/A007 V020",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            [
+              73.6971456354808,
+              58.27030424690881
+            ]
+          ],
+          [
+            [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            [
+              70.8850173771304,
+              57.507194070124
+            ]
+          ],
+          [
+            [
+              -14.142135623731201,
+              14.142135623731201
+            ],
+            [
+              53.387413655236,
+              49.0098853959712
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          88,
+          20,
+          76,
+          60
+        ],
+        "travel": 120,
+        "angle": 59.47586967951186,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.4999999999999968,
+          "ratio": 0.5773502691896234,
+          "centerMm": [
+            -1.0558834001190914e-13,
+            -1.0558834001190914e-13
+          ],
+          "radiusMm": 20.000000000000355,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.16209787653545565,
+          "ratio": 0.1305402965884351,
+          "centerMm": [
+            87.99999999997027,
+            6.461316013986797e-11
+          ],
+          "radiusMm": 59.99999999992988,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          -1.0558834001190914e-13,
+          -1.0558834001190914e-13
+        ],
+        "Dmm": [
+          87.99999999997027,
+          6.461316013986797e-11
+        ],
+        "lengthsMm": [
+          87.99999999997037,
+          20.000000000000355,
+          75.9999999999995,
+          59.99999999992988
+        ],
+        "thetaRad": [
+          0.2617993877984137,
+          1.308996938995012,
+          2.3561944901916014
+        ],
+        "travelDeg": [
+          0,
+          60.00000000000003,
+          119.99999999999956
+        ],
+        "crossMm2": [
+          3928.0539159893483,
+          4432.317862412064,
+          4516.478470637655
+        ],
+        "rigidityResidualsMm": [
+          0,
+          3.268496584496461e-13,
+          5.258016244624741e-13
+        ],
+        "dMinMm": 68.8762737919067,
+        "dMaxMm": 103.1165159892866,
+        "regularInterval": true,
+        "minAcuteDeg": 59.47586967951041,
+        "marginMountMm": 62.00000000002973,
+        "marginAngleDeg": 9.47586967951041,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              19.318516525781604,
+              5.176380902050394
+            ],
+            "Bmm": [
+              73.69714563548078,
+              58.270304246908815
+            ],
+            "Pmm": [
+              46.50783108063119,
+              31.723342574479606
+            ],
+            "dMm": 68.87627379190671,
+            "acuteDeg": 59.47586967951041,
+            "muDeg": 59.47586967951041,
+            "orientationRad": 0.7734449293042014,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            "requiredBmm": [
+              73.6971456354808,
+              58.27030424690881
+            ],
+            "thetaRad": 0.2617993877984137,
+            "travelRad": 0,
+            "AErrorMm": 6.217248937900877e-15,
+            "BErrorMm": 1.5888218580782548e-14,
+            "orientationErrorRad": 2.220446049250313e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              5.176380902050395,
+              19.3185165257816
+            ],
+            "Bmm": [
+              70.88501737713005,
+              57.50719407012393
+            ],
+            "Pmm": [
+              38.030699139590226,
+              38.41285529795277
+            ],
+            "dMm": 85.04679277451747,
+            "acuteDeg": 76.40939173313335,
+            "muDeg": 76.40939173313335,
+            "orientationRad": 0.5264678144394944,
+            "closureResidualMm": 3.552713678800501e-14,
+            "requiredAmm": [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            "requiredBmm": [
+              70.8850173771304,
+              57.507194070124
+            ],
+            "thetaRad": 1.308996938995012,
+            "travelRad": 1.0471975511965983,
+            "AErrorMm": 6.404745667978754e-15,
+            "BErrorMm": 3.4838338570271113e-13,
+            "orientationErrorRad": 1.4432899320127035e-15
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.142135623731189,
+              14.142135623731209
+            ],
+            "Bmm": [
+              53.38741365523558,
+              49.00988539597093
+            ],
+            "Pmm": [
+              19.622639015752192,
+              31.57601050985107
+            ],
+            "dMm": 103.11651598928661,
+            "acuteDeg": 82.07766313745977,
+            "muDeg": 97.92233686254025,
+            "orientationRad": 0.4766286439554287,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              -14.142135623731201,
+              14.142135623731201
+            ],
+            "requiredBmm": [
+              53.387413655236,
+              49.0098853959712
+            ],
+            "thetaRad": 2.3561944901916014,
+            "travelRad": 2.0943951023931877,
+            "AErrorMm": 1.432144669219779e-14,
+            "BErrorMm": 5.046354347247389e-13,
+            "orientationErrorRad": 6.106226635438361e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              19.622639015752192,
+              31.57601050985107,
+              46.695311142887974,
+              38.422701723122174
+            ],
+            "maxClosureResidualMm": 3.552713678800501e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              19.622639015752192,
+              31.57601050985107,
+              46.69552454340685,
+              38.422701723122174
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              19.622639015752192,
+              31.57601050985107,
+              46.695638613633086,
+              38.42276460092387
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0.00011407022623899365
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V014",
+      "coverage": "A003",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              80
+            ]
+          ],
+          [
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              80
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          -40,
+          40
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "infeasible-branch",
+        "lengths": [
+          160,
+          50,
+          80,
+          50
+        ]
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            30,
+            -40
+          ],
+          "radiusMm": 50,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            30,
+            120
+          ],
+          "radiusMm": 50,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "Omm": [
+          30,
+          -40
+        ],
+        "Dmm": [
+          30,
+          120
+        ],
+        "lengthsMm": [
+          160,
+          50,
+          80,
+          50
+        ],
+        "thetaRad": [
+          0.6435011087932843,
+          5.639684198386302
+        ],
+        "travelDeg": [
+          0,
+          286.26020470831196
+        ],
+        "crossMm2": [
+          2400,
+          -2400
+        ],
+        "rigidityResidualsMm": [
+          0,
+          0
+        ],
+        "dMinMm": 123.69316876852982,
+        "dMaxMm": 210,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 30,
+        "marginAngleDeg": null,
+        "status": "infeasible-branch",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              7.105427357601002e-15,
+              0
+            ],
+            "Bmm": [
+              -5.7595538398120906e-15,
+              80
+            ],
+            "Pmm": [
+              6.729367588944557e-16,
+              40
+            ],
+            "dMm": 123.69316876852982,
+            "acuteDeg": 36.86989764584404,
+            "muDeg": 143.13010235415598,
+            "orientationRad": 1.5707963267948968,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              0,
+              0
+            ],
+            "requiredBmm": [
+              0,
+              80
+            ],
+            "thetaRad": 0.6435011087932843,
+            "travelRad": 0,
+            "AErrorMm": 7.105427357601002e-15,
+            "BErrorMm": 5.7595538398120906e-15,
+            "orientationErrorRad": 2.220446049250313e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              60,
+              0
+            ],
+            "Bmm": [
+              22.352941176470587,
+              70.58823529411765
+            ],
+            "Pmm": [
+              41.17647058823529,
+              35.294117647058826
+            ],
+            "dMm": 123.69316876852982,
+            "acuteDeg": 36.86989764584401,
+            "muDeg": 143.13010235415598,
+            "orientationRad": 2.060753653048625,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              60,
+              0
+            ],
+            "requiredBmm": [
+              60,
+              80
+            ],
+            "thetaRad": 5.639684198386302,
+            "travelRad": 4.996183089593018,
+            "AErrorMm": 0,
+            "BErrorMm": 38.80570000581328,
+            "orientationErrorRad": 0.4899573262537284
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V015",
+      "coverage": "A004 mount",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 100,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779,
+        "verdict": "not-met"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          1.0471975511970406,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7647.058257924382,
+          7901.740314645422
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 137.47727084870922,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": -20.000000000024443,
+        "marginAngleDeg": 8.751558737792429,
+        "status": "valid",
+        "verdict": "not-met",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.63236262061274
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V016",
+      "coverage": "A004 angle",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 60
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779,
+        "verdict": "not-met"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          1.0471975511970406,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7647.058257924382,
+          7901.740314645422
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 137.47727084870922,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": 29.999999999975557,
+        "marginAngleDeg": -1.248441262207571,
+        "status": "valid",
+        "verdict": "not-met",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.63236262061274
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V019-T",
+      "coverage": "historical P012 zero",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              24.148145657227,
+              6.470476127563
+            ],
+            [
+              92.121432044351,
+              72.837880308636
+            ]
+          ],
+          [
+            [
+              6.470476127563,
+              24.148145657227
+            ],
+            [
+              88.606271721413,
+              71.883992587655
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          0
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            15.309310892395,
+            15.309310892395
+          ],
+          "radiusMm": 12.500000000000222,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            90.3638518828822,
+            72.36093644814557
+          ],
+          "radiusMm": 1.8211434512547866,
+          "residualMm": 4.3143266736933583e-13,
+          "status": "valid"
+        },
+        "Omm": [
+          15.309310892395,
+          15.309310892395
+        ],
+        "Dmm": [
+          90.3638518828822,
+          72.36093644814557
+        ],
+        "lengthsMm": [
+          94.27657239126958,
+          12.500000000000222,
+          94.99999999999937,
+          1.8211434512547866
+        ],
+        "thetaRad": [
+          4.847830771910292,
+          1.706238118320499
+        ],
+        "travelDeg": [
+          0,
+          180
+        ],
+        "crossMm2": [
+          -84.22659133713842,
+          44.72541412085593
+        ],
+        "rigidityResidualsMm": [
+          0,
+          4.263256414560601e-13
+        ],
+        "dMinMm": 81.77657239126935,
+        "dMaxMm": 96.76038286133463,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 59.6361481171178,
+        "marginAngleDeg": null,
+        "status": "unsupported",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              24.148145657227005,
+              6.470476127563
+            ],
+            "Bmm": [
+              92.12143204435145,
+              72.83788030863553
+            ],
+            "Pmm": [
+              58.13478885078923,
+              39.65417821809927
+            ],
+            "dMm": 93.41344931122359,
+            "acuteDeg": 29.13274245272901,
+            "muDeg": 29.13274245272901,
+            "orientationRad": 0.7734449293041942,
+            "closureResidualMm": 3.1596947280831955e-13,
+            "requiredAmm": [
+              24.148145657227,
+              6.470476127563
+            ],
+            "requiredBmm": [
+              92.121432044351,
+              72.837880308636
+            ],
+            "thetaRad": 4.847830771910292,
+            "travelRad": 0,
+            "AErrorMm": 3.552713678800501e-15,
+            "BErrorMm": 6.532357550987174e-13,
+            "orientationErrorRad": 6.8833827526759706e-15
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.470476127562998,
+              24.148145657226998
+            ],
+            "Bmm": [
+              89.06690093848887,
+              71.0824679432998
+            ],
+            "Pmm": [
+              47.76868853302594,
+              47.6153068002634
+            ],
+            "dMm": 96.76038286133463,
+            "acuteDeg": 14.981996134446794,
+            "muDeg": 165.0180038655532,
+            "orientationRad": 0.5167366480980911,
+            "closureResidualMm": 7.922551503725117e-13,
+            "requiredAmm": [
+              6.470476127563,
+              24.148145657227
+            ],
+            "requiredBmm": [
+              88.606271721413,
+              71.883992587655
+            ],
+            "thetaRad": 1.706238118320499,
+            "travelRad": 3.141592653589793,
+            "AErrorMm": 3.972054645195637e-15,
+            "BErrorMm": 0.9244571548388061,
+            "orientationErrorRad": 0.00973116634140203
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V019-U",
+      "coverage": "historical P012 alt zero",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            [
+              73.6971456354808,
+              58.27030424690881
+            ]
+          ],
+          [
+            [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            [
+              70.8850173771304,
+              57.507194070124
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          0
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            12.247448713916004,
+            12.247448713916004
+          ],
+          "radiusMm": 10.00000000000018,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            72.29108150630566,
+            57.88874915851642
+          ],
+          "radiusMm": 1.4569147610039355,
+          "residualMm": 1.3145040611561853e-13,
+          "status": "valid"
+        },
+        "Omm": [
+          12.247448713916004,
+          12.247448713916004
+        ],
+        "Dmm": [
+          72.29108150630566,
+          57.88874915851642
+        ],
+        "lengthsMm": [
+          75.42125791301557,
+          10.00000000000018,
+          75.9999999999995,
+          1.4569147610039355
+        ],
+        "thetaRad": [
+          4.847830771910291,
+          1.706238118320499
+        ],
+        "travelDeg": [
+          0,
+          180.00000000000003
+        ],
+        "crossMm2": [
+          -53.90501845577137,
+          28.62426503734605
+        ],
+        "rigidityResidualsMm": [
+          0,
+          3.268496584496461e-13
+        ],
+        "dMinMm": 65.42125791301538,
+        "dMaxMm": 77.40830628906761,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 77.70891849369434,
+        "marginAngleDeg": null,
+        "status": "unsupported",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              19.318516525781604,
+              5.176380902050399
+            ],
+            "Bmm": [
+              73.69714563548051,
+              58.27030424690909
+            ],
+            "Pmm": [
+              46.50783108063106,
+              31.723342574479744
+            ],
+            "dMm": 74.73075944897877,
+            "acuteDeg": 29.132742452697524,
+            "muDeg": 29.132742452697524,
+            "orientationRad": 0.7734449293042065,
+            "closureResidualMm": 1.9939605522267811e-13,
+            "requiredAmm": [
+              19.318516525781604,
+              5.176380902050401
+            ],
+            "requiredBmm": [
+              73.6971456354808,
+              58.27030424690881
+            ],
+            "thetaRad": 4.847830771910291,
+            "travelRad": 0,
+            "AErrorMm": 1.7763568394002505e-15,
+            "BErrorMm": 4.0194366942304643e-13,
+            "orientationErrorRad": 5.329070518200751e-15
+          },
+          {
+            "valid": true,
+            "Amm": [
+              5.176380902050398,
+              19.318516525781604
+            ],
+            "Bmm": [
+              71.2535207507928,
+              56.86597435463685
+            ],
+            "Pmm": [
+              38.2149508264216,
+              38.092245440209226
+            ],
+            "dMm": 77.40830628906761,
+            "acuteDeg": 14.98199613458226,
+            "muDeg": 165.01800386541777,
+            "orientationRad": 0.5167366480980456,
+            "closureResidualMm": 5.1736392947532295e-14,
+            "requiredAmm": [
+              5.176380902050401,
+              19.318516525781604
+            ],
+            "requiredBmm": [
+              70.8850173771304,
+              57.507194070124
+            ],
+            "thetaRad": 1.706238118320499,
+            "travelRad": 3.141592653589794,
+            "AErrorMm": 2.6645352591003757e-15,
+            "BErrorMm": 0.7395657238744918,
+            "orientationErrorRad": 0.009731166341447326
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V024",
+      "coverage": "rotation translation",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              12,
+              15
+            ],
+            [
+              -63.993420767852996,
+              80
+            ]
+          ],
+          [
+            [
+              -13.980762113533,
+              0
+            ],
+            [
+              -65.620786636005,
+              85.634735168146
+            ]
+          ],
+          [
+            [
+              -13.980762113533,
+              -30
+            ],
+            [
+              -54.957025007664996,
+              61.219218804104
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            12.000000000000158,
+            -14.999999999999996
+          ],
+          "radiusMm": 29.999999999999996,
+          "residualMm": 7.105427357601002e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            12.000000000053042,
+            105.00000000002434
+          ],
+          "radiusMm": 80.00000000005768,
+          "residualMm": 2.842170943040401e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          12.000000000000158,
+          -14.999999999999996
+        ],
+        "Dmm": [
+          12.000000000053042,
+          105.00000000002434
+        ],
+        "lengthsMm": [
+          120.00000000002434,
+          29.999999999999996,
+          99.99999999999974,
+          80.00000000005768
+        ],
+        "thetaRad": [
+          4.4586556668946287e-13,
+          1.0471975511970388,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999976
+        ],
+        "crossMm2": [
+          6839.407869112068,
+          7647.058257924357,
+          7901.740314645396
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002434,
+        "dMaxMm": 137.47727084870914,
+        "regularInterval": true,
+        "minAcuteDeg": 58.751558737792415,
+        "marginMountMm": 44.99999999997566,
+        "marginAngleDeg": 8.751558737792415,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              12.000000000000004,
+              15
+            ],
+            "Bmm": [
+              -63.993420767852996,
+              79.99999999999999
+            ],
+            "Pmm": [
+              -25.996710383926498,
+              47.49999999999999
+            ],
+            "dMm": 90.00000000002434,
+            "acuteDeg": 58.751558737792415,
+            "muDeg": 58.751558737792415,
+            "orientationRad": 2.4340082168644357,
+            "closureResidualMm": 0,
+            "requiredAmm": [
+              12,
+              15
+            ],
+            "requiredBmm": [
+              -63.993420767852996,
+              80
+            ],
+            "thetaRad": 4.4586556668946287e-13,
+            "travelRad": 0,
+            "AErrorMm": 3.552713678800501e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 0
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -13.980762113533002,
+              -8.881784197001252e-15
+            ],
+            "Bmm": [
+              -65.6207866360049,
+              85.63473516814568
+            ],
+            "Pmm": [
+              -39.80077437476895,
+              42.817367584072834
+            ],
+            "dMm": 108.16653826395603,
+            "acuteDeg": 72.91740296629082,
+            "muDeg": 72.91740296629082,
+            "orientationRad": 2.1134383083998163,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              -13.980762113533,
+              0
+            ],
+            "requiredBmm": [
+              -65.620786636005,
+              85.634735168146
+            ],
+            "thetaRad": 1.0471975511970388,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.057678187205883e-15,
+            "BErrorMm": 3.280830577698224e-13,
+            "orientationErrorRad": 8.881784197001252e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -13.980762113532984,
+              -30.000000000000018
+            ],
+            "Bmm": [
+              -54.957025007664754,
+              61.219218804103704
+            ],
+            "Pmm": [
+              -34.46889356059887,
+              15.609609402051843
+            ],
+            "dMm": 137.47727084870914,
+            "acuteDeg": 81.01070065484315,
+            "muDeg": 98.98929934515685,
+            "orientationRad": 1.9929901533212644,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -13.980762113533,
+              -30
+            ],
+            "requiredBmm": [
+              -54.957025007664996,
+              61.219218804104
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931913,
+            "AErrorMm": 2.3898437090739065e-14,
+            "BErrorMm": 3.839561511002301e-13,
+            "orientationErrorRad": 8.881784197001252e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              -40.63236262061274,
+              15.609609402051843,
+              -25.996710383926498,
+              50.03712831491693
+            ],
+            "maxClosureResidualMm": 7.105427357601002e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              -40.6329888552129,
+              15.609609402051843,
+              -25.996710383926498,
+              50.03712831491693
+            ],
+            "maxClosureResidualMm": 7.105427357601002e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              -40.6329888552129,
+              15.609609402051843,
+              -25.996710383926498,
+              50.03712831491693
+            ],
+            "maxClosureResidualMm": 7.105427357601002e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V025",
+      "coverage": "nonrigid",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              101.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "invalid-input"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.20642913914173774,
+          "ratio": 0.24785568346064002,
+          "centerMm": [
+            114.19976746051117,
+            12.054905639410283
+          ],
+          "radiusMm": 66.75900529043105,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          114.19976746051117,
+          12.054905639410283
+        ],
+        "lengthsMm": [
+          114.83426160345141,
+          30,
+          99.99999999999974,
+          66.75900529043105
+        ],
+        "thetaRad": [
+          6.1780149773982425,
+          0.9420272214152492,
+          1.9892247726118466
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999972
+        ],
+        "crossMm2": [
+          5615.059490620334,
+          6329.141311909549,
+          6564.429386070175
+        ],
+        "rigidityResidualsMm": [
+          0,
+          0.8576693679580956,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 84.83426160345141,
+        "dMaxMm": 129.94810268098576,
+        "regularInterval": true,
+        "minAcuteDeg": 57.061375163839664,
+        "marginMountMm": 35.80023253948883,
+        "marginAngleDeg": 7.061375163839664,
+        "status": "invalid-input",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30.000000000000007,
+              -1.5249236401257113e-14
+            ],
+            "Bmm": [
+              95,
+              75.99342076785297
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392648
+            ],
+            "dMm": 85.05834227387248,
+            "acuteDeg": 57.25581808474569,
+            "muDeg": 57.25581808474569,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 6.1780149773982425,
+            "travelRad": 0,
+            "AErrorMm": 1.6823385769682918e-14,
+            "BErrorMm": 2.842170943040401e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999996,
+              25.980762113533007
+            ],
+            "Bmm": [
+              100.74152167716119,
+              77.44328692999385
+            ],
+            "Pmm": [
+              57.870760838580594,
+              51.712024521763425
+            ],
+            "dMm": 100.1724679877528,
+            "acuteDeg": 70.65780501685326,
+            "muDeg": 70.65780501685326,
+            "orientationRad": 0.5405705202974055,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              101.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 0.9420272214152492,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 7.944109290391274e-15,
+            "BErrorMm": 0.9106791345536076,
+            "orientationErrorRad": 0.003048650080673676
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -15,
+              25.980762113533
+            ],
+            "Bmm": [
+              76.21921880410372,
+              66.95702500766475
+            ],
+            "Pmm": [
+              30.60960940205186,
+              46.46889356059888
+            ],
+            "dMm": 129.9481026809858,
+            "acuteDeg": 79.51496000179638,
+            "muDeg": 100.48503999820362,
+            "orientationRad": 0.42219382652636755,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 1.9892247726118466,
+            "travelRad": 2.0943951023931904,
+            "AErrorMm": 0,
+            "BErrorMm": 3.7301801820622945e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V026",
+      "coverage": "order",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "infeasible-order",
+        "travel": 420
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          2.094395102393637,
+          1.0471975511970406
+        ],
+        "travelDeg": [
+          0,
+          119.99999999999966,
+          419.9999999999997
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7901.740314645422,
+          7647.058257924382
+        ],
+        "rigidityResidualsMm": [
+          0,
+          3.552713678800501e-13,
+          2.8421709430404007e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 150.00000000002444,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": 29.999999999975557,
+        "marginAngleDeg": 8.751558737792429,
+        "status": "infeasible-order",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 7.330382858376179,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V027",
+      "coverage": "nominal tangent; exact finite owner event classification unresolved",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              60,
+              40
+            ]
+          ],
+          [
+            [
+              -30,
+              0
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          28.284271247461902
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "singular",
+        "lengths": [
+          60,
+          30,
+          50,
+          40
+        ]
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            0,
+            0
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            60.00000000000001,
+            -4.019436694230465e-15
+          ],
+          "radiusMm": 40.00000000000001,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          60.00000000000001,
+          -4.019436694230465e-15
+        ],
+        "lengthsMm": [
+          60.00000000000001,
+          30,
+          50,
+          40.00000000000001
+        ],
+        "thetaRad": [
+          0,
+          3.141592653589793
+        ],
+        "travelDeg": [
+          0,
+          180
+        ],
+        "crossMm2": [
+          1200.0000000000005,
+          2.0097183471152324e-13
+        ],
+        "rigidityResidualsMm": [
+          0,
+          0
+        ],
+        "dMinMm": 30.000000000000007,
+        "dMaxMm": 90,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 90,
+        "marginAngleDeg": null,
+        "status": "singular",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              29.999999999999996,
+              -2.009718347115232e-15
+            ],
+            "Bmm": [
+              60,
+              40
+            ],
+            "Pmm": [
+              45,
+              20
+            ],
+            "dMm": 30.00000000000001,
+            "acuteDeg": 36.86989764584404,
+            "muDeg": 36.86989764584404,
+            "orientationRad": 0.9272952180016122,
+            "closureResidualMm": 3.552713678800501e-15,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              60,
+              40
+            ],
+            "thetaRad": 0,
+            "travelRad": 0,
+            "AErrorMm": 4.081757258616412e-15,
+            "BErrorMm": 0,
+            "orientationErrorRad": 0
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -29.999999999999996,
+              5.683658744557291e-15
+            ],
+            "Bmm": [
+              20.000000000000004,
+              2.930501674529822e-16
+            ],
+            "Pmm": [
+              -4.9999999999999964,
+              2.9883544560051367e-15
+            ],
+            "dMm": 90,
+            "acuteDeg": 0,
+            "muDeg": 180,
+            "orientationRad": -1.0781217154208618e-16,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              -30,
+              0
+            ],
+            "requiredBmm": [
+              20,
+              0
+            ],
+            "thetaRad": 3.141592653589793,
+            "travelRad": 3.141592653589793,
+            "AErrorMm": 6.7026674696063176e-15,
+            "BErrorMm": 3.5647795000785686e-15,
+            "orientationErrorRad": 1.0781217154208618e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V028",
+      "coverage": "forbidden arc",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              63.162449680768,
+              39.411266227209
+            ]
+          ],
+          [
+            [
+              15,
+              -25.980762113533
+            ],
+            [
+              35.21592869761,
+              19.750148952103
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          -15,
+          36.1677772071786
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "singular-interval",
+        "travel": 240
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            0,
+            0
+          ],
+          "radiusMm": 29.99999999999986,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            69.99999999999969,
+            -3.5932954754751226e-13
+          ],
+          "radiusMm": 39.99999999999998,
+          "residualMm": 7.105427357601002e-15,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          69.99999999999969,
+          -3.5932954754751226e-13
+        ],
+        "lengthsMm": [
+          69.99999999999969,
+          29.99999999999986,
+          49.99999999999977,
+          39.99999999999998
+        ],
+        "thetaRad": [
+          1.0471975511966,
+          5.235987755982997
+        ],
+        "travelDeg": [
+          0,
+          240.00000000000034
+        ],
+        "crossMm2": [
+          1989.9748742132297,
+          1989.9748742132224
+        ],
+        "rigidityResidualsMm": [
+          0,
+          -1.6342482922482304e-13
+        ],
+        "dMinMm": 60.82762530298168,
+        "dMaxMm": 99.99999999999956,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 80.00000000000031,
+        "marginAngleDeg": null,
+        "status": "singular-interval",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              15.000000000000004,
+              25.980762113532997
+            ],
+            "Bmm": [
+              63.162449680768006,
+              39.411266227209005
+            ],
+            "Pmm": [
+              39.081224840384,
+              32.696014170371
+            ],
+            "dMm": 60.827625302982,
+            "acuteDeg": 84.26082952273318,
+            "muDeg": 84.26082952273318,
+            "orientationRad": 0.27194979304498923,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              63.162449680768,
+              39.411266227209
+            ],
+            "thetaRad": 1.0471975511966,
+            "travelRad": 0,
+            "AErrorMm": 5.0242958677880805e-15,
+            "BErrorMm": 1.0048591735576161e-14,
+            "orientationErrorRad": 1.6653345369377348e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              15.000000000000007,
+              -25.980762113532993
+            ],
+            "Bmm": [
+              35.215928697610096,
+              19.75014895210315
+            ],
+            "Pmm": [
+              25.10796434880505,
+              -3.115306580714922
+            ],
+            "dMm": 60.82762530298167,
+            "acuteDeg": 84.26082952273265,
+            "muDeg": 84.26082952273265,
+            "orientationRad": 1.1545626577596952,
+            "closureResidualMm": 3.552713678800501e-15,
+            "requiredAmm": [
+              15,
+              -25.980762113533
+            ],
+            "requiredBmm": [
+              35.21592869761,
+              19.750148952103
+            ],
+            "thetaRad": 5.235987755982997,
+            "travelRad": 4.188790204786397,
+            "AErrorMm": 1.0048591735576161e-14,
+            "BErrorMm": 1.7549111014472584e-13,
+            "orientationErrorRad": 4.440892098500626e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V029",
+      "coverage": "CW regular seam",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              63.162449680768,
+              39.411266227209
+            ]
+          ],
+          [
+            [
+              15,
+              -25.980762113533
+            ],
+            [
+              35.21592869761,
+              19.750148952103
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          -15,
+          36.1677772071786
+        ],
+        "direction": -1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          70,
+          30,
+          50,
+          40
+        ],
+        "travel": 120,
+        "angle": 51.31781254651,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            0,
+            0
+          ],
+          "radiusMm": 29.99999999999986,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            69.99999999999969,
+            -3.5932954754751226e-13
+          ],
+          "radiusMm": 39.99999999999998,
+          "residualMm": 7.105427357601002e-15,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          69.99999999999969,
+          -3.5932954754751226e-13
+        ],
+        "lengthsMm": [
+          69.99999999999969,
+          29.99999999999986,
+          49.99999999999977,
+          39.99999999999998
+        ],
+        "thetaRad": [
+          1.0471975511966,
+          5.235987755982997
+        ],
+        "travelDeg": [
+          0,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          1989.9748742132297,
+          1989.9748742132224
+        ],
+        "rigidityResidualsMm": [
+          0,
+          -1.6342482922482304e-13
+        ],
+        "dMinMm": 39.99999999999983,
+        "dMaxMm": 60.82762530298199,
+        "regularInterval": true,
+        "minAcuteDeg": 51.31781254651053,
+        "marginMountMm": 80.00000000000031,
+        "marginAngleDeg": 1.317812546510531,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              15.000000000000004,
+              25.980762113532997
+            ],
+            "Bmm": [
+              63.162449680768006,
+              39.411266227209005
+            ],
+            "Pmm": [
+              39.081224840384,
+              32.696014170371
+            ],
+            "dMm": 60.827625302982,
+            "acuteDeg": 84.26082952273318,
+            "muDeg": 84.26082952273318,
+            "orientationRad": 0.27194979304498923,
+            "closureResidualMm": 7.105427357601002e-15,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              63.162449680768,
+              39.411266227209
+            ],
+            "thetaRad": 1.0471975511966,
+            "travelRad": 0,
+            "AErrorMm": 5.0242958677880805e-15,
+            "BErrorMm": 1.0048591735576161e-14,
+            "orientationErrorRad": 1.6653345369377348e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              15.000000000000007,
+              -25.980762113532993
+            ],
+            "Bmm": [
+              35.215928697610096,
+              19.75014895210315
+            ],
+            "Pmm": [
+              25.10796434880505,
+              -3.115306580714922
+            ],
+            "dMm": 60.82762530298167,
+            "acuteDeg": 84.26082952273265,
+            "muDeg": 84.26082952273265,
+            "orientationRad": 1.1545626577596952,
+            "closureResidualMm": 3.552713678800501e-15,
+            "requiredAmm": [
+              15,
+              -25.980762113533
+            ],
+            "requiredBmm": [
+              35.21592869761,
+              19.750148952103
+            ],
+            "thetaRad": 5.235987755982997,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 1.0048591735576161e-14,
+            "BErrorMm": 1.7549111014472584e-13,
+            "orientationErrorRad": 4.440892098500626e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V030",
+      "coverage": "CCW seam",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              15,
+              -25.980762113533
+            ],
+            [
+              66.672957139546,
+              59.634105172789
+            ]
+          ],
+          [
+            [
+              25.980762113533,
+              15
+            ],
+            [
+              103.42524024105,
+              78.264151045885
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          21.213203435596427,
+          -77.30166731318485
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 90,
+        "angle": 58.75155873779,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            -9.2654763185624e-14,
+            2.4826768970484603e-14
+          ],
+          "radiusMm": 29.99999999999993,
+          "residualMm": 3.552713678800501e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            120.00000000000063,
+            1.9313626153352257e-13
+          ],
+          "radiusMm": 80.00000000000001,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          -9.2654763185624e-14,
+          2.4826768970484603e-14
+        ],
+        "Dmm": [
+          120.00000000000063,
+          1.9313626153352257e-13
+        ],
+        "lengthsMm": [
+          120.00000000000072,
+          29.99999999999993,
+          99.99999999999945,
+          80.00000000000001
+        ],
+        "thetaRad": [
+          5.2359877559829915,
+          0.5235987755982983
+        ],
+        "travelDeg": [
+          0,
+          89.9999999999998
+        ],
+        "crossMm2": [
+          7647.058257918521,
+          7109.714438781221
+        ],
+        "rigidityResidualsMm": [
+          0,
+          6.252776074688882e-13
+        ],
+        "dMinMm": 90.0000000000008,
+        "dMaxMm": 108.16653826392032,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873778841,
+        "marginMountMm": 29.999999999999375,
+        "marginAngleDeg": 8.751558737788407,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999982,
+              -25.98076211353301
+            ],
+            "Bmm": [
+              66.67295713954597,
+              59.63410517278901
+            ],
+            "Pmm": [
+              40.83647856977298,
+              16.826671529628
+            ],
+            "dMm": 108.1665382639203,
+            "acuteDeg": 72.91740296628392,
+            "muDeg": 72.91740296628392,
+            "orientationRad": 1.0277697297958825,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              -25.980762113533
+            ],
+            "requiredBmm": [
+              66.672957139546,
+              59.634105172789
+            ],
+            "thetaRad": 5.2359877559829915,
+            "travelRad": 0,
+            "AErrorMm": 2.0715702557244597e-14,
+            "BErrorMm": 3.1776437161565096e-14,
+            "orientationErrorRad": 2.220446049250313e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              25.980762113532993,
+              15.000000000000009
+            ],
+            "Bmm": [
+              103.42524024104932,
+              78.26415104588487
+            ],
+            "Pmm": [
+              64.70300117729116,
+              46.63207552294244
+            ],
+            "dMm": 95.20828268985943,
+            "acuteDeg": 62.71212901603649,
+            "muDeg": 62.71212901603649,
+            "orientationRad": 0.6849593236578284,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              25.980762113533,
+              15
+            ],
+            "requiredBmm": [
+              103.42524024105,
+              78.264151045885
+            ],
+            "thetaRad": 0.5235987755982983,
+            "travelRad": 1.570796326794893,
+            "AErrorMm": 1.1374233532693354e-14,
+            "BErrorMm": 6.94007863278033e-13,
+            "orientationErrorRad": 3.1086244689504383e-15
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V031",
+      "coverage": "P012/A008 revised unseen",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              32.88924172750679,
+              11.970705016398405
+            ],
+            [
+              99.50400710132428,
+              64.76722984702762
+            ]
+          ],
+          [
+            [
+              6.077686218342563,
+              34.468271355427284
+            ],
+            [
+              86.39845290560727,
+              62.28147754906823
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          30.31088913245535,
+          64.6569127872966
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          105,
+          35,
+          85,
+          65
+        ],
+        "travel": 60,
+        "angle": 56.45125499510476,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            0,
+            0
+          ],
+          "radiusMm": 34.99999999999999,
+          "residualMm": 7.105427357601002e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            104.99999999999993,
+            -1.70455132393242e-14
+          ],
+          "radiusMm": 65.00000000000001,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          104.99999999999993,
+          -1.70455132393242e-14
+        ],
+        "lengthsMm": [
+          104.99999999999993,
+          34.99999999999999,
+          84.99999999999999,
+          65.00000000000001
+        ],
+        "thetaRad": [
+          0.3490658503988664,
+          1.3962634015954638
+        ],
+        "travelDeg": [
+          0,
+          59.999999999999986
+        ],
+        "crossMm2": [
+          4604.623145715746,
+          5519.864692013891
+        ],
+        "rigidityResidualsMm": [
+          0,
+          1.4210854715202004e-14
+        ],
+        "dMinMm": 73.09760076242974,
+        "dMaxMm": 104.75536212599357,
+        "regularInterval": true,
+        "minAcuteDeg": 56.451254995104776,
+        "marginMountMm": 45.00000000000007,
+        "marginAngleDeg": 6.451254995104776,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              32.889241727506786,
+              11.970705016398412
+            ],
+            "Bmm": [
+              99.50400710132425,
+              64.76722984702764
+            ],
+            "Pmm": [
+              66.19662441441551,
+              38.368967431713024
+            ],
+            "dMm": 73.09760076242972,
+            "acuteDeg": 56.451254995104755,
+            "muDeg": 56.451254995104755,
+            "orientationRad": 0.6701908731610948,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              32.88924172750679,
+              11.970705016398405
+            ],
+            "requiredBmm": [
+              99.50400710132428,
+              64.76722984702762
+            ],
+            "thetaRad": 0.3490658503988664,
+            "travelRad": 0,
+            "AErrorMm": 1.0048591735576161e-14,
+            "BErrorMm": 3.1776437161565096e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.077686218342563,
+              34.46827135542728
+            ],
+            "Bmm": [
+              86.39845290560724,
+              62.281477549068256
+            ],
+            "Pmm": [
+              46.2380695619749,
+              48.37487445224777
+            ],
+            "dMm": 104.75536212599356,
+            "acuteDeg": 87.52947996082088,
+            "muDeg": 87.52947996082088,
+            "orientationRad": 0.33335396261911215,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              6.077686218342563,
+              34.468271355427284
+            ],
+            "requiredBmm": [
+              86.39845290560727,
+              62.28147754906823
+            ],
+            "thetaRad": 1.3962634015954638,
+            "travelRad": 1.0471975511965974,
+            "AErrorMm": 7.105427357601002e-15,
+            "BErrorMm": 4.0194366942304644e-14,
+            "orientationErrorRad": 4.996003610813204e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V031-zero",
+      "coverage": "P012 reject zero pair",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              32.88924172750679,
+              11.970705016398405
+            ],
+            [
+              99.50400710132428,
+              64.76722984702762
+            ]
+          ],
+          [
+            [
+              6.077686218342563,
+              34.468271355427284
+            ],
+            [
+              86.39845290560727,
+              62.28147754906823
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          0
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            19.483463972924678,
+            23.21948818591284
+          ],
+          "radiusMm": 17.499999999999996,
+          "residualMm": 3.552713678800501e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            92.95123000346574,
+            63.5243536980479
+          ],
+          "radiusMm": 6.669604847059683,
+          "residualMm": 7.815970093361102e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          19.483463972924678,
+          23.21948818591284
+        ],
+        "Dmm": [
+          92.95123000346574,
+          63.5243536980479
+        ],
+        "lengthsMm": [
+          83.79734380915434,
+          17.499999999999996,
+          84.99999999999999,
+          6.669604847059683
+        ],
+        "thetaRad": [
+          5.0832811884917515,
+          1.9416885349019584
+        ],
+        "travelDeg": [
+          0,
+          180
+        ],
+        "crossMm2": [
+          -263.1699557036686,
+          82.42497538034286
+        ],
+        "rigidityResidualsMm": [
+          0,
+          1.4210854715202004e-14
+        ],
+        "dMinMm": 66.29734380915434,
+        "dMaxMm": 91.60386744503128,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 57.04876999653426,
+        "marginAngleDeg": null,
+        "status": "unsupported",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              32.88924172750679,
+              11.970705016398405
+            ],
+            "Bmm": [
+              99.50400710132433,
+              64.76722984702752
+            ],
+            "Pmm": [
+              66.19662441441557,
+              38.36896743171296
+            ],
+            "dMm": 79.15314983026495,
+            "acuteDeg": 27.65929920117852,
+            "muDeg": 27.65929920117852,
+            "orientationRad": 0.6701908731610934,
+            "closureResidualMm": 3.730349362740526e-14,
+            "requiredAmm": [
+              32.88924172750679,
+              11.970705016398405
+            ],
+            "requiredBmm": [
+              99.50400710132428,
+              64.76722984702762
+            ],
+            "thetaRad": 5.0832811884917515,
+            "travelRad": 0,
+            "AErrorMm": 0,
+            "BErrorMm": 1.1457157353758233e-13,
+            "orientationErrorRad": 1.3322676295501878e-15
+          },
+          {
+            "valid": true,
+            "Amm": [
+              6.0776862183425635,
+              34.46827135542728
+            ],
+            "Bmm": [
+              86.96927169490576,
+              60.5748107486113
+            ],
+            "Pmm": [
+              46.52347895662416,
+              47.52154105201929
+            ],
+            "dMm": 91.60386744503128,
+            "acuteDeg": 8.35996584289628,
+            "muDeg": 171.6400341571037,
+            "orientationRad": 0.3121818498775081,
+            "closureResidualMm": 7.815970093361102e-14,
+            "requiredAmm": [
+              6.077686218342563,
+              34.468271355427284
+            ],
+            "requiredBmm": [
+              86.39845290560727,
+              62.28147754906823
+            ],
+            "thetaRad": 1.9416885349019584,
+            "travelRad": 3.141592653589793,
+            "AErrorMm": 7.160723346098895e-15,
+            "BErrorMm": 1.7995959707662386,
+            "orientationErrorRad": 0.021172112741603577
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V032",
+      "coverage": "P012/A008 revised unseen",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              20.478801107224793,
+              14.339410908776152
+            ],
+            [
+              88.9411849052236,
+              64.7170051813842
+            ]
+          ],
+          [
+            [
+              -2.1788935686914543,
+              24.904867452293637
+            ],
+            [
+              74.45917314423298,
+              61.6690719249236
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          21.650635094610966,
+          64.5774369230823
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          95,
+          25,
+          85,
+          65
+        ],
+        "travel": 60,
+        "angle": 59.001200854989435,
+        "verdict": "meets"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            0,
+            0
+          ],
+          "radiusMm": 24.999999999999996,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            94.99999999999994,
+            -2.3045757080325813e-14
+          ],
+          "radiusMm": 65.00000000000003,
+          "residualMm": 2.842170943040401e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          94.99999999999994,
+          -2.3045757080325813e-14
+        ],
+        "lengthsMm": [
+          94.99999999999994,
+          24.999999999999996,
+          85,
+          65.00000000000003
+        ],
+        "thetaRad": [
+          0.6108652381980155,
+          1.658062789394613
+        ],
+        "travelDeg": [
+          0,
+          59.999999999999986
+        ],
+        "crossMm2": [
+          4735.908975602399,
+          5481.365606868737
+        ],
+        "rigidityResidualsMm": [
+          0,
+          -1.4210854715202004e-14
+        ],
+        "dMinMm": 75.88825857553513,
+        "dMaxMm": 100.31943868488979,
+        "regularInterval": true,
+        "minAcuteDeg": 59.00120085498939,
+        "marginMountMm": 55.00000000000006,
+        "marginAngleDeg": 9.001200854989392,
+        "status": "valid",
+        "verdict": "meets",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              20.478801107224793,
+              14.339410908776149
+            ],
+            "Bmm": [
+              88.94118490522358,
+              64.71700518138424
+            ],
+            "Pmm": [
+              54.70999300622419,
+              39.52820804508019
+            ],
+            "dMm": 75.88825857553512,
+            "acuteDeg": 59.00120085498937,
+            "muDeg": 59.00120085498937,
+            "orientationRad": 0.6343791603969383,
+            "closureResidualMm": 4.263256414560601e-14,
+            "requiredAmm": [
+              20.478801107224793,
+              14.339410908776152
+            ],
+            "requiredBmm": [
+              88.9411849052236,
+              64.7170051813842
+            ],
+            "thetaRad": 0.6108652381980155,
+            "travelRad": 0,
+            "AErrorMm": 3.552713678800501e-15,
+            "BErrorMm": 4.4938668397781776e-14,
+            "orientationErrorRad": 5.551115123125783e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -2.178893568691444,
+              24.904867452293637
+            ],
+            "Bmm": [
+              74.45917314423296,
+              61.66907192492362
+            ],
+            "Pmm": [
+              36.14013978777076,
+              43.28696968860863
+            ],
+            "dMm": 100.31943868488982,
+            "acuteDeg": 82.7943660066787,
+            "muDeg": 82.7943660066787,
+            "orientationRad": 0.4472859233342972,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              -2.1788935686914543,
+              24.904867452293637
+            ],
+            "requiredBmm": [
+              74.45917314423298,
+              61.6690719249236
+            ],
+            "thetaRad": 1.658062789394613,
+            "travelRad": 1.0471975511965974,
+            "AErrorMm": 1.021405182655144e-14,
+            "BErrorMm": 2.5618982671915017e-14,
+            "orientationErrorRad": 3.3306690738754696e-16
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V032-zero",
+      "coverage": "P012 reject zero pair",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              20.478801107224793,
+              14.339410908776152
+            ],
+            [
+              88.9411849052236,
+              64.7170051813842
+            ]
+          ],
+          [
+            [
+              -2.1788935686914543,
+              24.904867452293637
+            ],
+            [
+              74.45917314423298,
+              61.6690719249236
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          0
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            9.149953769266668,
+            19.622139180534894
+          ],
+          "radiusMm": 12.5,
+          "residualMm": 1.7763568394002505e-15,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 1,
+          "distinctCount": 2,
+          "augmentedRank": 1,
+          "q": null,
+          "ratio": null,
+          "centerMm": [
+            81.70017902472824,
+            63.1930385531539
+          ],
+          "radiusMm": 7.399637859066339,
+          "residualMm": 8.348877145181177e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          9.149953769266668,
+          19.622139180534894
+        ],
+        "Dmm": [
+          81.70017902472824,
+          63.1930385531539
+        ],
+        "lengthsMm": [
+          84.62835492172292,
+          12.5,
+          85,
+          7.399637859066339
+        ],
+        "thetaRad": [
+          5.306020452315386,
+          2.164427798725594
+        ],
+        "travelDeg": [
+          0,
+          180.00000000000003
+        ],
+        "crossMm2": [
+          -260.4500681759191,
+          149.4159646554599
+        ],
+        "rigidityResidualsMm": [
+          0,
+          -1.4210854715202004e-14
+        ],
+        "dMinMm": 72.12835492172292,
+        "dMaxMm": 92.20457074018034,
+        "regularInterval": false,
+        "minAcuteDeg": null,
+        "marginMountMm": 68.29982097527176,
+        "marginAngleDeg": null,
+        "status": "unsupported",
+        "verdict": null,
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              20.47880110722479,
+              14.339410908776149
+            ],
+            "Bmm": [
+              88.94118490522357,
+              64.71700518138421
+            ],
+            "Pmm": [
+              54.70999300622418,
+              39.52820804508018
+            ],
+            "dMm": 78.32454307644117,
+            "acuteDeg": 24.462042998730812,
+            "muDeg": 24.462042998730812,
+            "orientationRad": 0.6343791603969381,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              20.478801107224793,
+              14.339410908776152
+            ],
+            "requiredBmm": [
+              88.9411849052236,
+              64.7170051813842
+            ],
+            "thetaRad": 5.306020452315386,
+            "travelRad": 0,
+            "AErrorMm": 5.0242958677880805e-15,
+            "BErrorMm": 3.1776437161565096e-14,
+            "orientationErrorRad": 3.3306690738754696e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -2.1788935686914623,
+              24.90486745229363
+            ],
+            "Bmm": [
+              75.80499234509354,
+              58.72074445978475
+            ],
+            "Pmm": [
+              36.81304938820104,
+              41.812805956039185
+            ],
+            "dMm": 92.20457074018036,
+            "acuteDeg": 13.742390139601536,
+            "muDeg": 166.25760986039847,
+            "orientationRad": 0.4091545950483278,
+            "closureResidualMm": 5.684341886080802e-14,
+            "requiredAmm": [
+              -2.1788935686914543,
+              24.904867452293637
+            ],
+            "requiredBmm": [
+              74.45917314423298,
+              61.6690719249236
+            ],
+            "thetaRad": 2.164427798725594,
+            "travelRad": 3.141592653589794,
+            "AErrorMm": 1.0695084443661336e-14,
+            "BErrorMm": 3.240966547667077,
+            "orientationErrorRad": 0.038131328285969046
+          }
+        ],
+        "grid": null
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V037-mixed",
+      "coverage": "decisive failure overrides boundary",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 100,
+        "minAcuteDeg": 58.75155873779243
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779,
+        "verdict": "not-met"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          1.0471975511970406,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7647.058257924382,
+          7901.740314645422
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 137.47727084870922,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": -20.000000000024443,
+        "marginAngleDeg": 0,
+        "status": "valid",
+        "verdict": "not-met",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.63236262061274
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V037-angle",
+      "coverage": "angle boundary",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              95,
+              75.993420767853
+            ]
+          ],
+          [
+            [
+              15,
+              25.980762113533
+            ],
+            [
+              100.634735168146,
+              77.620786636005
+            ]
+          ],
+          [
+            [
+              -15,
+              25.980762113533
+            ],
+            [
+              76.219218804104,
+              66.957025007665
+            ]
+          ]
+        ],
+        "offsetsMm": null,
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 58.75155873779243
+      },
+      "expected": {
+        "status": "valid",
+        "lengths": [
+          120,
+          30,
+          100,
+          80
+        ],
+        "travel": 120,
+        "angle": 58.75155873779,
+        "verdict": "boundary-review"
+      },
+      "actual": {
+        "inverseA": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.5000000000000001,
+          "ratio": 0.5773502691896241,
+          "centerMm": [
+            0,
+            -1.597170074806056e-13
+          ],
+          "radiusMm": 30,
+          "residualMm": 0,
+          "status": "valid"
+        },
+        "inverseB": {
+          "rank": 2,
+          "distinctCount": 3,
+          "augmentedRank": 2,
+          "q": 0.1665168501453746,
+          "ratio": 0.2201364517019582,
+          "centerMm": [
+            120.00000000002444,
+            -5.326183239340944e-11
+          ],
+          "radiusMm": 80.00000000005792,
+          "residualMm": 1.4210854715202004e-14,
+          "status": "valid"
+        },
+        "Omm": [
+          0,
+          -1.597170074806056e-13
+        ],
+        "Dmm": [
+          120.00000000002444,
+          -5.326183239340944e-11
+        ],
+        "lengthsMm": [
+          120.00000000002444,
+          30,
+          99.99999999999974,
+          80.00000000005792
+        ],
+        "thetaRad": [
+          4.476419235288631e-13,
+          1.0471975511970406,
+          2.094395102393637
+        ],
+        "travelDeg": [
+          0,
+          59.99999999999972,
+          119.99999999999966
+        ],
+        "crossMm2": [
+          6839.407869112089,
+          7647.058257924382,
+          7901.740314645422
+        ],
+        "rigidityResidualsMm": [
+          0,
+          2.8421709430404007e-13,
+          3.552713678800501e-13
+        ],
+        "dMinMm": 90.00000000002444,
+        "dMaxMm": 137.47727084870922,
+        "regularInterval": true,
+        "minAcuteDeg": 58.75155873779243,
+        "marginMountMm": 29.999999999975557,
+        "marginAngleDeg": 0,
+        "status": "valid",
+        "verdict": "boundary-review",
+        "targetQueries": [
+          {
+            "valid": true,
+            "Amm": [
+              30,
+              -5.988148094217596e-15
+            ],
+            "Bmm": [
+              95,
+              75.99342076785298
+            ],
+            "Pmm": [
+              62.5,
+              37.99671038392649
+            ],
+            "dMm": 90.00000000002444,
+            "acuteDeg": 58.75155873779244,
+            "muDeg": 58.75155873779244,
+            "orientationRad": 0.8632118900695388,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              30,
+              0
+            ],
+            "requiredBmm": [
+              95,
+              75.993420767853
+            ],
+            "thetaRad": 4.476419235288631e-13,
+            "travelRad": 0,
+            "AErrorMm": 5.988148094217596e-15,
+            "BErrorMm": 1.4210854715202004e-14,
+            "orientationErrorRad": 1.1102230246251565e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              14.999999999999991,
+              25.980762113533004
+            ],
+            "Bmm": [
+              100.63473516814567,
+              77.62078663600492
+            ],
+            "Pmm": [
+              57.81736758407283,
+              51.80077437476896
+            ],
+            "dMm": 108.16653826395617,
+            "acuteDeg": 72.91740296629085,
+            "muDeg": 72.91740296629085,
+            "orientationRad": 0.5426419816049199,
+            "closureResidualMm": 1.4210854715202004e-14,
+            "requiredAmm": [
+              15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              100.634735168146,
+              77.620786636005
+            ],
+            "thetaRad": 1.0471975511970406,
+            "travelRad": 1.047197551196593,
+            "AErrorMm": 9.565974336450908e-15,
+            "BErrorMm": 3.3448379485718703e-13,
+            "orientationErrorRad": 9.992007221626409e-16
+          },
+          {
+            "valid": true,
+            "Amm": [
+              -14.999999999999977,
+              25.98076211353301
+            ],
+            "Bmm": [
+              76.21921880410373,
+              66.95702500766478
+            ],
+            "Pmm": [
+              30.609609402051877,
+              46.4688935605989
+            ],
+            "dMm": 137.47727084870922,
+            "acuteDeg": 81.0107006548432,
+            "muDeg": 98.98929934515678,
+            "orientationRad": 0.4221938265263678,
+            "closureResidualMm": 2.842170943040401e-14,
+            "requiredAmm": [
+              -15,
+              25.980762113533
+            ],
+            "requiredBmm": [
+              76.219218804104,
+              66.957025007665
+            ],
+            "thetaRad": 2.094395102393637,
+            "travelRad": 2.0943951023931895,
+            "AErrorMm": 2.5433559371059913e-14,
+            "BErrorMm": 3.4400836844128567e-13,
+            "orientationErrorRad": 7.771561172376096e-16
+          }
+        ],
+        "grid": {
+          "1": {
+            "sampleCount": 121,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.63236262061274
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.5": {
+            "sampleCount": 241,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "0.25": {
+            "sampleCount": 481,
+            "envelopeMm": [
+              30.609609402051877,
+              37.99671038392649,
+              65.03712831491693,
+              52.632988855212886
+            ],
+            "maxClosureResidualMm": 4.263256414560601e-14
+          },
+          "refinementDeltaMm": 0
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "conceptualCoverage": [
+    {
+      "id": "P009/A005",
+      "primary": "motion generation; two distinct positions give perpendicular bisector locus, not unique pivot",
+      "alternate": "function generation for angle-displacement; path generation for marker without orientation; two distinct points still leave a bisector family",
+      "method": "deductive review, not numerical calculation"
+    },
+    {
+      "id": "P010/A006",
+      "primary": [
+        "V033-two",
+        "V033-three",
+        "V033-collinear"
+      ],
+      "alternate": [
+        "V034-two",
+        "V034-three",
+        "V034-collinear"
+      ]
+    },
+    {
+      "id": "P011/A007",
+      "primary": "V017-three",
+      "alternate": "V018-three"
+    },
+    {
+      "id": "P012/A008",
+      "primary": [
+        "V031",
+        "V031-zero"
+      ],
+      "alternate": [
+        "V032",
+        "V032-zero"
+      ]
+    }
+  ],
+  "historicalEvidence": "V001–V030 retained, V020 grid results represented by each R/S/T/U 3-position case. V009-two and V019 historical assessment expectations preserved; P010/P012 revised to avoid reuse/leakage.",
+  "sourceReview": {
+    "documentIdentity": "SHA-256 matched retained provenance; no private locator or hash republished",
+    "paragraphs": 3163,
+    "tables": 16,
+    "mediaEntries": 342,
+    "visuallyInspectedEmbeddedOccurrences": 15,
+    "coverage": "Mechanisms range and four-bar applications, Watt approximate path and quick-return worked diagrams inspected; no dedicated textual synthesis hit. All image-only material not exhaustively reviewed, rights and syllabus blocked."
+  },
+  "highPrecisionPython70Digits": {
+    "decimalInputs": "same R/S/T/U, BDEF,V027,V028,V029,V030, rotated R3, reordered R3, zero T/U; V031/V032 new distinct data",
+    "R3": {
+      "Omm": [
+        0,
+        -1.5940291169512307e-13
+      ],
+      "Dmm": [
+        120.00000000002447,
+        -5.337430368973582e-11
+      ],
+      "lengthsMm": [
+        120.00000000002447,
+        30,
+        99.99999999999976,
+        80.00000000005805
+      ],
+      "maxTargetLengthResidualMm": 3.4066224523315525e-13,
+      "minAcuteDeg": 58.75155873779243
+    },
+    "S3": {
+      "lengthsMm": [
+        100.00000000000873,
+        20.000000000000394,
+        89.9999999999996,
+        70.0000000000205
+      ],
+      "maxTargetLengthResidualMm": 4.978904678090786e-13,
+      "minAcuteDeg": 61.23110262809927
+    },
+    "T3": {
+      "lengthsMm": [
+        109.99999999996238,
+        25.00000000000044,
+        94.99999999999939,
+        74.99999999991091
+      ],
+      "maxTargetLengthResidualMm": 6.336720533367178e-13,
+      "minAcuteDeg": 59.47586967951021
+    },
+    "V027": {
+      "nominalDmm": [
+        60,
+        0
+      ],
+      "nominalDMaxMm": 90,
+      "nominalAcuteDeg": 0,
+      "finiteOwnerEvent": "blocked"
+    },
+    "V028": {
+      "dMaxMm": 99.99999999999953,
+      "travelDeg": 240.0000000000003
+    },
+    "V029": {
+      "dMinMm": 39.999999999999815,
+      "minAcuteDeg": 51.317812546510496
+    },
+    "V030": {
+      "dMinMm": 90.00000000000078,
+      "minAcuteDeg": 58.7515587377884
+    },
+    "V031": {
+      "zeroOutputRadiusMm": 6.669604847059646,
+      "minimumAcuteDeg": 56.45125499510476
+    },
+    "V032": {
+      "zeroOutputRadiusMm": 7.399637859066299,
+      "minimumAcuteDeg": 59.001200854989435
+    }
+  },
+  "unexecuted": [
+    "production runtime schemas, exact dyadic predicates and owner event/guard endpoint tests",
+    "exact boundary comparisons on adjacent binary64 and cross-adapter parity",
+    "physical GUI, construction scoring, storage/reparse, browser/device, faculty and rights approval"
+  ]
+}
