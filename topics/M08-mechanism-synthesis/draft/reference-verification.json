@@ -20344,6 +20344,87 @@
         "alternativeExactOuterMarginM": 0,
         "alternativeAcuteAtPiRad": 0,
         "meaning": "different legitimate finite arithmetic produces different represented length tuples around nominal tangent. Exact owner predicates apply to its effective values, not nominal integers. If owner admits near-tangent query, reconstruction may fail or design threshold fails; no automatic singularity status. Owner remains blocked."
+      },
+      "innerAndCoincidence": {
+        "method": "Fresh Python mpmath 90 dps exact dyadic lengths, alpha+delta compute d-lo and squared height; swapping b,c changes tangent projection sign. Near-coincident d from half-angle form.",
+        "offsetsRad": [
+          -1e-9,
+          -1e-11,
+          0,
+          1e-11,
+          1e-9
+        ],
+        "cases": [
+          {
+            "lengthsSI": [
+              0.09375,
+              0.0625,
+              0.125,
+              0.03125
+            ],
+            "alphaRad": "1.2309594173407746821349291782479874",
+            "dMinusLoM": [
+              -5.892556510698081e-11,
+              -5.892556509895998e-13,
+              0,
+              5.892556509879795e-13,
+              5.89255650907771e-11
+            ],
+            "heightSquaredM2": [
+              -4.91046376701692e-12,
+              -4.9104637583276835e-14,
+              0,
+              4.910463758152143e-14,
+              4.910463749462907e-12
+            ],
+            "tangentProjectionM": 0.125
+          },
+          {
+            "lengthsSI": [
+              0.09375,
+              0.0625,
+              0.03125,
+              0.125
+            ],
+            "alphaRad": "1.2309594173407746821349291782479874",
+            "dMinusLoM": [
+              -5.892556510698081e-11,
+              -5.892556509895998e-13,
+              0,
+              5.892556509879795e-13,
+              5.89255650907771e-11
+            ],
+            "heightSquaredM2": [
+              -4.91046376701692e-12,
+              -4.9104637583276835e-14,
+              0,
+              4.910463758152143e-14,
+              4.910463749462907e-12
+            ],
+            "tangentProjectionM": -0.03125
+          }
+        ],
+        "nearCoincident": {
+          "lengthsSI": [
+            0.12,
+            0.11999999999999998,
+            0.08,
+            0.08
+          ],
+          "thetaRad": [
+            0,
+            1e-13,
+            1e-11,
+            1e-9
+          ],
+          "dM": [
+            1.3877787807814457e-17,
+            1.2000008024705418e-14,
+            1.200000000080247e-12,
+            1.200000000000008e-10
+          ],
+          "meaning": "Positive d at seam, not exact coincident event; numerical d exclusion can be required without an event."
+        }
       }
     },
     "sourceRecheck": {
@@ -20357,6 +20438,598 @@
       "initialRangeParagraphsExaminedForEmbeddedMedia": 260,
       "embeddedOccurrencesVisuallyReviewedAsContactSheets": 22,
       "observations": "Initial mechanism diagrams, hand-drawn link topologies and printed quick-return calculations; no dedicated M08 synthesis figure located in this range. Not exhaustive high-resolution reading of all images, every handwritten solution or table; rights and syllabus blocked. MotionGen complete accessible page text rechecked; University of Almeria URLs remain inaccessible; no copied expressive content."
+    },
+    "additionalAssessmentAndBounds": {
+      "cases": [
+        {
+          "id": "V048-two",
+          "input": {
+            "pointsMm": [
+              [
+                -15,
+                5
+              ],
+              [
+                -15,
+                65
+              ]
+            ],
+            "offsetMm": 40
+          },
+          "expected": {
+            "centerMm": [
+              -55,
+              35
+            ],
+            "radiusMm": 50,
+            "rank": 1
+          },
+          "actual": {
+            "centerMm": [
+              -55,
+              35
+            ],
+            "radiusMm": 50,
+            "rank": 1,
+            "residualMm": 0
+          },
+          "match": true
+        },
+        {
+          "id": "V048-three",
+          "input": {
+            "pointsMm": [
+              [
+                -15,
+                5
+              ],
+              [
+                -15,
+                65
+              ],
+              [
+                45,
+                5
+              ]
+            ]
+          },
+          "expected": {
+            "status": "valid"
+          },
+          "actual": {
+            "status": "valid",
+            "rank": 2,
+            "augmentedRank": 2,
+            "q": 1,
+            "centerMm": [
+              15,
+              35
+            ],
+            "radiusMm": 42.42640687119285,
+            "distanceResidualMm": 0
+          },
+          "match": true
+        },
+        {
+          "id": "V048-collinear",
+          "input": {
+            "pointsMm": [
+              [
+                -15,
+                5
+              ],
+              [
+                -15,
+                65
+              ],
+              [
+                -15,
+                125
+              ]
+            ]
+          },
+          "expected": {
+            "status": "infeasible"
+          },
+          "actual": {
+            "status": "infeasible",
+            "rank": 1,
+            "augmentedRank": 2,
+            "q": null,
+            "centerMm": null,
+            "radiusMm": null,
+            "distanceResidualMm": null
+          },
+          "match": true
+        },
+        {
+          "id": "V048-duplicate",
+          "input": {
+            "pointsMm": [
+              [
+                -15,
+                5
+              ],
+              [
+                -15,
+                65
+              ],
+              [
+                -15,
+                5
+              ]
+            ]
+          },
+          "expected": {
+            "status": "underdetermined"
+          },
+          "actual": {
+            "status": "underdetermined",
+            "rank": 1,
+            "augmentedRank": 1,
+            "q": null,
+            "centerMm": null,
+            "radiusMm": null,
+            "distanceResidualMm": null
+          },
+          "match": true
+        },
+        {
+          "id": "V048-near",
+          "input": {
+            "pointsMm": [
+              [
+                -15,
+                5
+              ],
+              [
+                -15,
+                65
+              ],
+              [
+                -14.999,
+                125
+              ]
+            ]
+          },
+          "expected": {
+            "status": "singular"
+          },
+          "actual": {
+            "status": "singular",
+            "rank": 2,
+            "augmentedRank": 2,
+            "q": 0.000008333333333039362,
+            "centerMm": null,
+            "radiusMm": null,
+            "distanceResidualMm": null
+          },
+          "match": true
+        },
+        {
+          "id": "V049",
+          "input": {
+            "targetsMm": [
+              [
+                [
+                  -2.882476259680679,
+                  41.56296022294938
+                ],
+                [
+                  47.476859776351596,
+                  -40.46142501711189
+                ]
+              ],
+              [
+                [
+                  16.56296022294938,
+                  22.11752374031932
+                ],
+                [
+                  71.67974126109783,
+                  -56.788768454871295
+                ]
+              ],
+              [
+                [
+                  9.445436482630058,
+                  -4.445436482630057
+                ],
+                [
+                  86.92095012963189,
+                  -61.55591962831211
+                ]
+              ]
+            ],
+            "offsetsMm": null,
+            "direction": -1,
+            "mountingHalfWidthMm": 150,
+            "minAcuteDeg": 50
+          },
+          "method": "Fresh Python mpmath 90 dps: generated targets by independent bearing, lifted represented SI values, global LU equal-distance solve and bearing reconstruction.",
+          "expected": {
+            "Omm": [
+              -10,
+              15
+            ],
+            "Dmm": [
+              102.5,
+              15
+            ],
+            "lengthsMm": [
+              112.5,
+              27.5,
+              96.25,
+              78.125
+            ],
+            "branch": -1,
+            "travelDeg": 120,
+            "minAcuteDeg": 57.219059059901845,
+            "verdict": "meets"
+          },
+          "actual": {
+            "Omm": [
+              -9.999999999999998,
+              15
+            ],
+            "Dmm": [
+              102.50000000000003,
+              15.000000000000027
+            ],
+            "lengthsMm": [
+              112.50000000000003,
+              27.5,
+              96.25,
+              78.12500000000003
+            ],
+            "thetaDeg": [
+              74.99999999999999,
+              14.999999999999984,
+              315
+            ],
+            "AandBErrorM": [
+              [
+                1.4382109761614433e-93,
+                3.430333342595538e-92
+              ],
+              [
+                3.835229269763849e-93,
+                2.0550803929761194e-18
+              ],
+              [
+                2.1439583391222113e-93,
+                4.115076620092111e-18
+              ]
+            ],
+            "crossM2": [
+              -0.007306239790296396,
+              -0.006388678173508675,
+              -0.006820936260969472
+            ],
+            "orientationErrorRad": [
+              2.4545467326488633e-91,
+              1.12609754514804e-17,
+              1.79961998423919e-17
+            ],
+            "minAcuteDeg": 57.21905905990185,
+            "travelDeg": [
+              0,
+              60,
+              120
+            ],
+            "branch": -1,
+            "dMinMm": 85.00000000000003,
+            "dMaxMm": 108.67868769187527,
+            "innerClearanceMm": 66.87500000000006,
+            "outerClearanceMm": 65.69631230812476,
+            "mountMarginMm": 47.49999999999997,
+            "angleMarginDeg": 7.219059059901852,
+            "fitLimitM": 2.1250000000000004e-10,
+            "verdict": "meets",
+            "referenceOnly": true
+          },
+          "match": true
+        },
+        {
+          "id": "V049-reordered",
+          "input": {
+            "thetaDeg": [
+              75,
+              315,
+              15
+            ],
+            "direction": -1
+          },
+          "expected": {
+            "spanDeg": 420,
+            "status": "infeasible-order"
+          },
+          "actual": {
+            "spanDeg": 420,
+            "status": "infeasible-order"
+          },
+          "match": true
+        },
+        {
+          "id": "V050-primary",
+          "input": {
+            "lengthsMm": [
+              80,
+              30,
+              60,
+              50
+            ],
+            "startThetaDeg": 60,
+            "endThetaDeg": 300,
+            "direction": -1,
+            "thresholdDeg": 55
+          },
+          "expected": {
+            "status": "valid-reference",
+            "verdict": "not-met",
+            "minTravelDeg": 60
+          },
+          "actual": {
+            "targetAcuteDeg": 78.46304096718453,
+            "minAcuteDeg": 53.13010235415598,
+            "dAtTargetMm": 70,
+            "dMinMm": 50,
+            "minTravelDeg": 60,
+            "verdict": "not-met",
+            "geometryStrictlyRegular": true
+          },
+          "match": true
+        },
+        {
+          "id": "V050-alternate",
+          "input": {
+            "lengthsMm": [
+              90,
+              30,
+              70,
+              60
+            ],
+            "startThetaDeg": 60,
+            "endThetaDeg": 300,
+            "direction": -1,
+            "thresholdDeg": 55
+          },
+          "expected": {
+            "status": "valid-reference",
+            "verdict": "not-met",
+            "minTravelDeg": 60
+          },
+          "actual": {
+            "targetAcuteDeg": 74.81688595638681,
+            "minAcuteDeg": 54.31466528734794,
+            "dAtTargetMm": 79.37253933193772,
+            "dMinMm": 60,
+            "minTravelDeg": 60,
+            "verdict": "not-met",
+            "geometryStrictlyRegular": true
+          },
+          "match": true
+        },
+        {
+          "id": "V051-center-bound-below",
+          "input": {
+            "pointsSI": [
+              [
+                1.5,
+                0
+              ],
+              [
+                2,
+                1.4999999999999998
+              ],
+              [
+                2,
+                -1.4999999999999998
+              ]
+            ]
+          },
+          "expected": {
+            "exactCenterComparisonTo4": -1,
+            "status": "valid"
+          },
+          "actual": {
+            "centerM": [
+              3.9999999999999996,
+              0
+            ],
+            "radiusM": 2.4999999999999996,
+            "exactCenterSign": -1,
+            "status": "valid"
+          },
+          "match": true,
+          "proof": "Symmetric chords give Cx=1.75+y². Since y positive, exact Cx−4 sign equals sign(y−1.5), even when rounded C hides difference."
+        },
+        {
+          "id": "V051-center-bound-equal",
+          "input": {
+            "pointsSI": [
+              [
+                1.5,
+                0
+              ],
+              [
+                2,
+                1.5
+              ],
+              [
+                2,
+                -1.5
+              ]
+            ]
+          },
+          "expected": {
+            "exactCenterComparisonTo4": 0,
+            "status": "valid"
+          },
+          "actual": {
+            "centerM": [
+              4,
+              0
+            ],
+            "radiusM": 2.5,
+            "exactCenterSign": 0,
+            "status": "valid"
+          },
+          "match": true,
+          "proof": "Symmetric chords give Cx=1.75+y². Since y positive, exact Cx−4 sign equals sign(y−1.5), even when rounded C hides difference."
+        },
+        {
+          "id": "V051-center-bound-above",
+          "input": {
+            "pointsSI": [
+              [
+                1.5,
+                0
+              ],
+              [
+                2,
+                1.5000000000000002
+              ],
+              [
+                2,
+                -1.5000000000000002
+              ]
+            ]
+          },
+          "expected": {
+            "exactCenterComparisonTo4": 1,
+            "status": "unsupported"
+          },
+          "actual": {
+            "centerM": [
+              4.000000000000001,
+              0
+            ],
+            "radiusM": 2.500000000000001,
+            "exactCenterSign": 1,
+            "status": "unsupported"
+          },
+          "match": true,
+          "proof": "Symmetric chords give Cx=1.75+y². Since y positive, exact Cx−4 sign equals sign(y−1.5), even when rounded C hides difference."
+        },
+        {
+          "id": "V051-dyad2-center-equality",
+          "input": {
+            "pointsSI": [
+              [
+                2,
+                -0.06
+              ],
+              [
+                2,
+                0.06
+              ]
+            ],
+            "offsetSI": -2
+          },
+          "expected": {
+            "centerM": [
+              4,
+              0
+            ],
+            "status": "valid"
+          },
+          "actual": {
+            "centerM": [
+              4,
+              0
+            ],
+            "radiusM": 2.0008997975910736,
+            "status": "valid"
+          },
+          "match": true
+        }
+      ],
+      "count": 13,
+      "matches": 13,
+      "notes": "V048 replaces similar P010 alternate, V049 replaces similar P011 alternate; V034/V038 alternate and U3 remain historical, not active unseen answer keys. V050 transfer is nominal mathematical check, not a new forward solver. V051 exact boundary algebraic sign, not production predicate."
+    },
+    "inventory": {
+      "retainedProblemIds": [
+        "M08-P001",
+        "M08-P002",
+        "M08-P003",
+        "M08-P004",
+        "M08-P005",
+        "M08-P006",
+        "M08-P007",
+        "M08-P008",
+        "M08-P009",
+        "M08-P010",
+        "M08-P011",
+        "M08-P012"
+      ],
+      "retainedActivityIds": [
+        "M08-A001",
+        "M08-A002",
+        "M08-A003",
+        "M08-A004",
+        "M08-A005",
+        "M08-A006",
+        "M08-A007",
+        "M08-A008"
+      ],
+      "retainedFixtureIds": [
+        "V001",
+        "V002",
+        "V003",
+        "V004",
+        "V005",
+        "V006",
+        "V007",
+        "V008",
+        "V009",
+        "V010",
+        "V011",
+        "V012",
+        "V013",
+        "V014",
+        "V015",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V021",
+        "V022",
+        "V023",
+        "V024",
+        "V025",
+        "V026",
+        "V027",
+        "V028",
+        "V029",
+        "V030",
+        "V031",
+        "V032",
+        "V033",
+        "V034",
+        "V035",
+        "V036",
+        "V037",
+        "V038"
+      ],
+      "newFixtureFamilies": [
+        "V039",
+        "V040",
+        "V041",
+        "V042",
+        "V043",
+        "V044",
+        "V045",
+        "V046",
+        "V047",
+        "V048",
+        "V049",
+        "V050",
+        "V051"
+      ],
+      "coverageNote": "V020 represented by grid results. V027 finite owner outcome unresolved. Actual malformed runtime schema, owner interval, guard and UI checks pending."
     }
   }
 }
