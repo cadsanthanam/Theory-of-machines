@@ -55,7 +55,8 @@
       "period": "s",
       "halfTime": "s",
       "orbitPeriod": "s",
-      "orbitTurns": "1"
+      "orbitTurns": "1",
+      "offset": "m"
     },
     "vector": "dimensionless"
   },
@@ -970,7 +971,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -1069,7 +1071,8 @@
         "ratio": 1,
         "period": 1.5707963267948966,
         "orbitPeriod": 0.7853981633974483,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.03
       },
       "query": {
         "thetaRad": 1.5707963267948966,
@@ -1168,7 +1171,8 @@
         "ratio": 1,
         "period": 0.7853981633974483,
         "orbitPeriod": 0.39269908169872414,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.012
       },
       "query": {
         "thetaRad": 0.5235987755982988,
@@ -1267,7 +1271,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": null,
-        "orbitTurns": null
+        "orbitTurns": null,
+        "offset": 0
       },
       "query": {
         "thetaRad": 2.0943951023931953,
@@ -1385,7 +1390,8 @@
         "ratio": null,
         "period": null,
         "orbitPeriod": null,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -1497,7 +1503,8 @@
         "ratio": 1,
         "period": 0.6283185307179586,
         "orbitPeriod": 0.3141592653589793,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.04
       },
       "query": {
         "thetaRad": 2.3911010752322315,
@@ -2291,7 +2298,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0,
@@ -2390,7 +2398,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -2489,7 +2498,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 1.5707963267948966,
@@ -2588,7 +2598,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 3.141592653589793,
@@ -2687,7 +2698,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 6.283185307179586,
@@ -3179,7 +3191,8 @@
         "ratio": 1,
         "period": 3.141592653589793,
         "orbitPeriod": 1.5707963267948966,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.03
       },
       "query": {
         "thetaRad": 0,
@@ -3269,7 +3282,8 @@
         "ratio": 1,
         "period": 3.141592653589793,
         "orbitPeriod": 1.5707963267948966,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.03
       },
       "query": {
         "thetaRad": 1.5707963267948966,
@@ -3925,7 +3939,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0,
@@ -4015,7 +4030,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4105,7 +4121,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 1.5707963267948966,
@@ -4195,7 +4212,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 3.141592653589793,
@@ -4285,7 +4303,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 6.283185307179586,
@@ -4375,7 +4394,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": null,
-        "orbitTurns": null
+        "orbitTurns": null,
+        "offset": 0
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4482,7 +4502,8 @@
         "ratio": null,
         "period": null,
         "orbitPeriod": null,
-        "orbitTurns": null
+        "orbitTurns": null,
+        "offset": 0
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4595,7 +4616,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": null,
-        "orbitTurns": null
+        "orbitTurns": null,
+        "offset": 0
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4700,7 +4722,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": null,
-        "orbitTurns": null
+        "orbitTurns": null,
+        "offset": 0
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4805,7 +4828,8 @@
         "ratio": null,
         "period": null,
         "orbitPeriod": null,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4906,7 +4930,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -4994,7 +5019,8 @@
         "ratio": 1,
         "period": 1.2566370614359172,
         "orbitPeriod": 0.6283185307179586,
-        "orbitTurns": 2
+        "orbitTurns": 2,
+        "offset": 0.02
       },
       "query": {
         "thetaRad": 0.7853981633974483,
@@ -15103,6 +15129,13 @@
       7.979727989493313e-17,
       1.7763568394002505e-15
     ],
-    "method": "Recompute complete stored case, capture and zero-case rows using coordinate and double-angle harmonic formulas; compare all retained run/angle/vector metadata. Reference arithmetic only."
-  }
+    "method": "Recompute complete stored case, capture and zero-case rows using coordinate and double-angle harmonic formulas; compare all retained run/angle/vector metadata. Reference arithmetic only.",
+    "supplementaryOffsetCheck": {
+      "count": 25,
+      "failed": 0,
+      "maxAbsError_m": 0,
+      "method": "derive shaft spacing from retained independent A and B coordinates; compare with exact snapshot input"
+    }
+  },
+  "quantityValidityConvention": "All applicable numeric quantities are valid unless explicitly listed in the row quantityValidity map; null entries always carry an underdetermined reason. Data is not an approved runtime schema."
 }

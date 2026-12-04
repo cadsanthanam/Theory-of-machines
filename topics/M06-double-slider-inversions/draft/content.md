@@ -84,7 +84,7 @@ The directed vector from A to B is L(−cosθ,sinθ). Its direction measured cou
 To obtain time rates at a pose, treat θ as a locally varying angle with constant rate ω. The derivative of cos θ is −ω sin θ; that of sin θ is ω cos θ. Differentiate again:
 $$v_P=(-a\omega\sin\theta,\ b\omega\cos\theta),$$
 $$a_P=(-a\omega^2\cos\theta,\ -b\omega^2\sin\theta).$$
-Here the bold/paired acceleration a_P is a vector, not the length a. Apply the same rule to slider A using (L,0) as coordinate amplitudes, and to B using (0,L). Both slider bodies translate without rotating. Lengths in metres give velocity in m/s and acceleration in m/s². Reversing the phase rate reverses the velocities but not the accelerations at a specified pose; at zero phase rate the selected pose is stationary.
+Here a_P denotes the acceleration vector of P, not the length a. Apply the same rule to slider A using (L,0) as coordinate amplitudes, and to B using (0,L). Both slider bodies translate without rotating. Lengths in metres give velocity in m/s and acceleration in m/s². Reversing the phase rate reverses the velocities but not the accelerations at a specified pose; at zero phase rate the selected pose is stationary.
 
 <!-- block concepts-yoke; LO3 -->
 ## 3. Scotch yoke: project the crank pin onto the guide
@@ -174,6 +174,8 @@ Begin with a paused mechanism at 0°. Make a prediction before displaying the re
 <!-- block M06-A001-question; LO1 -->
 ## Investigation 1 — Change the fixed link
 
+![Four numbered links and unclassified pair connections](../assets/p007-chain.svg)
+
 All three cases use the same ordinary pin separation, 30 mm, and local phase rate +2 rad/s. Start with the trammel: AP=10 mm, BP=20 mm. Predict which member is fixed, identify the four joint locations, and predict the motion of each moving member. Record paused positions at 0° and 90°. Next set the yoke radius to 30 mm and repeat at 0° and 90°. Finally select the coupling with shaft offset 30 mm and record those two angles.
 
 | Arrangement | Fixed link | Pair 12 | Pair 23 | Pair 34 | Pair 41 | Useful motion |
@@ -217,7 +219,7 @@ The first two points are (60,0) and (0,40) mm. The directed bar turns from 180°
 
 ![Completed path comparison](../assets/trammel-limits.svg)
 <!-- block M06-A002-check; editorial only -->
-Require all five matching exact paused captures, all coordinate components within ±0.1 mm, three classifications and correct signed bar-direction comparison. Apply the same sign/zero rule as Solve.
+Require all five matching exact paused captures, all coordinate components within ±0.1 mm, three classifications and correct signed bar-direction comparison. Apply the common sign/zero rule in Assessment.
 
 <!-- block experiment-yoke; M06-A003-question; LO3 -->
 ## Investigation 3 — Where is the yoke moving fastest?
@@ -273,7 +275,7 @@ Use the two projections for s and t. The body mark follows θ; the centre vector
 The nominal centres in order are (20,0),(10,10),(0,0),(20,0),(20,0) mm. The body marks point at 0°,45°,90°,180°,360° respectively, and all three rates are +5 rad/s. At 45°, s=t=14.1421356 mm, ṡ=−0.0707106781 m/s, ṫ=+0.0707106781 m/s. The orbit diameter is 20 mm; its radius is 10 mm. At 180° the centre has repeated but the arrow is opposite; at 360° both have repeated. With e=0 at 45°, C=(0,0), s=t=0, ṡ=ṫ=0 and all three body rates remain +5 rad/s; orbital phase and rate are not applicable. The two bearings have coincident projections, not a finite-radius orbit. Increasing e at the same rate increases maximum sliding speed but not the shaft ratio.
 ![Comparison of the body mark and centre at three successive geometric landmarks](../assets/oldham-seam.svg)
 <!-- block M06-A004-check; editorial only -->
-Require six matching exact paused captures, five nominal centres, directed mark comparisons, 45° s,t and signed slot velocities, nominal positive body rate and orbit diameter; zero-offset centre, slips/rates, body rates and undefined orbital phase/rate; correct body/orbit relation. Numeric tolerances and sign/zero rule in Solve. 0 and 360 degree captures are distinct.
+Require six matching exact paused captures, five nominal centres, directed mark comparisons, 45° s,t and signed slot velocities, nominal positive body rate and orbit diameter; zero-offset centre, slips/rates, body rates and undefined orbital phase/rate; correct body/orbit relation. Apply the common numerical tolerances and sign/zero rule in Assessment. 0 and 360 degree captures are distinct.
 
 <!-- block experiment-free -->
 ## Explore on your own
@@ -282,7 +284,7 @@ Change one parameter at a time. Try a reversed rate at the same pose: compare ve
 
 # Solve
 <!-- block solve-trammel -->
-Use metres for signed rates, radians per second for angular rate, and an appropriate calculator angle mode. Round only the final answers. A negative component indicates direction. Open an example in the experiment only after deciding its answer or when you request its solution.
+Use metres for lengths in rate calculations, m/s for linear velocity, m/s² for acceleration, and rad/s for angular rate. Choose the appropriate calculator angle mode. Round only the final answers. A negative component indicates direction. For practice and numerical observations, use the same rounding and sign rules stated in Assessment. Open an example in the experiment only after deciding its answer or when you request its solution.
 
 <!-- block M06-P001-question; LO2; T1 -->
 ## Worked example 1 — Trace an ellipse
@@ -355,7 +357,7 @@ Two parallel shaft centres are 20 mm apart. θ=45°, ω=+5 rad/s. Find C, the si
 ![Calculated coupling pose](../assets/oldham.svg)
 
 <!-- block M06-P006-question; LO4; O2 -->
-## Practice 3 — An instantaneous centre at a shaft axis
+## Practice 3 — When the disc centre coincides with a shaft axis
 
 Let e=30 mm, θ=90° and ω=−4 rad/s. Find C, signed s,t and their signed velocities, output angular velocity, orbit diameter and maximum slot speed.
 ![Given parallel shaft offset and reference slot directions](../assets/p006-oldham.svg)
