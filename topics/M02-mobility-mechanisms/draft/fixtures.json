@@ -146,7 +146,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -311,7 +331,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -448,7 +488,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -593,7 +653,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -739,7 +819,30 @@
           "finiteDOF": 0
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid",
+          "rank": "valid",
+          "instantaneousDOF": "valid",
+          "finiteDOF": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -831,7 +934,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -950,7 +1073,30 @@
           "finiteDOF": 1
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid",
+          "rank": "valid",
+          "instantaneousDOF": "valid",
+          "finiteDOF": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1057,7 +1203,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1252,7 +1418,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1363,7 +1549,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1428,7 +1634,27 @@
           "nominalClass": "frame-only"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1518,7 +1744,25 @@
         "fieldApplicability": "diagnostic-only",
         "diagnostics": [
           "DISCONNECTED_GRAPH"
-        ]
+        ],
+        "fieldStatus": {
+          "n": "diagnostic-only",
+          "movingBodies": "diagnostic-only",
+          "physicalJoints": "diagnostic-only",
+          "pinLocations": "diagnostic-only",
+          "prismaticLocations": "diagnostic-only",
+          "contactLocations": "diagnostic-only",
+          "equivalentPairs": "diagnostic-only",
+          "j1": "diagnostic-only",
+          "j2": "diagnostic-only",
+          "Cnom": "diagnostic-only",
+          "freeCoordinates": "diagnostic-only",
+          "connected": "diagnostic-only",
+          "reachableBodies": "diagnostic-only",
+          "components": "diagnostic-only",
+          "geometryClass": "diagnostic-only",
+          "actualMobilityApplicability": "diagnostic-only"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1643,7 +1887,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1789,7 +2053,30 @@
           "finiteDOF": 0
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid",
+          "rank": "valid",
+          "instantaneousDOF": "valid",
+          "finiteDOF": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -1912,7 +2199,27 @@
         "fieldApplicability": "diagnostic-only",
         "diagnostics": [
           "INCOMPATIBLE_GUIDES"
-        ]
+        ],
+        "fieldStatus": {
+          "n": "diagnostic-only",
+          "movingBodies": "diagnostic-only",
+          "physicalJoints": "diagnostic-only",
+          "pinLocations": "diagnostic-only",
+          "prismaticLocations": "diagnostic-only",
+          "contactLocations": "diagnostic-only",
+          "equivalentPairs": "diagnostic-only",
+          "j1": "diagnostic-only",
+          "j2": "diagnostic-only",
+          "Cnom": "diagnostic-only",
+          "freeCoordinates": "diagnostic-only",
+          "connected": "diagnostic-only",
+          "reachableBodies": "diagnostic-only",
+          "components": "diagnostic-only",
+          "geometryClass": "diagnostic-only",
+          "actualMobilityApplicability": "diagnostic-only",
+          "Mnom": "diagnostic-only",
+          "nominalClass": "diagnostic-only"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2037,7 +2344,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2164,7 +2491,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2283,7 +2630,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2424,7 +2791,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2533,7 +2920,25 @@
         "fieldApplicability": "diagnostic-only",
         "diagnostics": [
           "DISCONNECTED_GRAPH"
-        ]
+        ],
+        "fieldStatus": {
+          "n": "diagnostic-only",
+          "movingBodies": "diagnostic-only",
+          "physicalJoints": "diagnostic-only",
+          "pinLocations": "diagnostic-only",
+          "prismaticLocations": "diagnostic-only",
+          "contactLocations": "diagnostic-only",
+          "equivalentPairs": "diagnostic-only",
+          "j1": "diagnostic-only",
+          "j2": "diagnostic-only",
+          "Cnom": "diagnostic-only",
+          "freeCoordinates": "diagnostic-only",
+          "connected": "diagnostic-only",
+          "reachableBodies": "diagnostic-only",
+          "components": "diagnostic-only",
+          "geometryClass": "diagnostic-only",
+          "actualMobilityApplicability": "diagnostic-only"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2680,7 +3085,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2811,7 +3236,27 @@
           "nominalClass": "nominal-positive"
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -2957,7 +3402,30 @@
           "finiteDOF": 0
         },
         "fieldApplicability": "formal count valid; actual applicability as stated",
-        "diagnostics": []
+        "diagnostics": [],
+        "fieldStatus": {
+          "n": "valid",
+          "movingBodies": "valid",
+          "physicalJoints": "valid",
+          "pinLocations": "valid",
+          "prismaticLocations": "valid",
+          "contactLocations": "valid",
+          "equivalentPairs": "valid",
+          "j1": "valid",
+          "j2": "valid",
+          "Cnom": "valid",
+          "freeCoordinates": "valid",
+          "connected": "valid",
+          "reachableBodies": "valid",
+          "components": "valid",
+          "geometryClass": "valid",
+          "actualMobilityApplicability": "valid",
+          "Mnom": "valid",
+          "nominalClass": "valid",
+          "rank": "valid",
+          "instantaneousDOF": "valid",
+          "finiteDOF": "valid"
+        }
       },
       "tolerances": {
         "counts": {
@@ -4763,10 +5231,10 @@
       "jointLabels": {
         "A": "J1",
         "C": "J2",
-        "F": "J3"
+        "B": "J3"
       },
-      "accessibleDescription": "Fixed pivots A=(0,0) and B=(2,0), C=(1,1) metres. R and V join the base to C. Pin labels A, C, F correspond to physical positions A, C, B.",
-      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "accessibleDescription": "Fixed pivots A=(0,0) and B=(2,0), C=(1,1) metres. R and V join the base to C. Pin labels A, C, B mark their corresponding physical pivots.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. B (pin) connects V, K.",
       "metric": true
     },
     {
@@ -4916,10 +5384,10 @@
       "jointLabels": {
         "A": "J1",
         "C": "J2",
-        "F": "J3"
+        "B": "J3"
       },
       "accessibleDescription": "Fixed pivots A=(0,0), B=(2,0), C=(1,0) metres. Two moving bars and the hatched base meet at the marked pin locations.",
-      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. B (pin) connects V, K.",
       "metric": true
     },
     {
@@ -5081,11 +5549,20 @@
       "jointLabels": {
         "A": "J1",
         "C": "J2",
-        "F": "J3"
+        "B": "J3"
       },
       "accessibleDescription": "Fixed pivots A=(0,0), B=(3,0), meeting pin C=(1,0) metres. Moving bars have lengths 1 and 2 metres.",
-      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. F (pin) connects V, K.",
+      "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. B (pin) connects V, K.",
       "metric": true
     }
-  ]
+  ],
+  "assetVerification": {
+    "method": "CairoSVG 2.8.2 offline raster inspection at 640 × 340; local rendered bytes checked by Git blob identity",
+    "svgCount": 53,
+    "primary": 23,
+    "incidence": 23,
+    "teaching": 7,
+    "corrected": 29,
+    "browserAcceptance": "not executed"
+  }
 }
