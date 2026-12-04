@@ -205,6 +205,9 @@ Compare the two fixed distances: 120<300 and 75>50. Now decide which arrangement
 <!-- block M05-A001-feedback -->
 The rocking case has O outside the circle and two limiting tangent directions. Whitworth has O inside the circle and its slot turns once per driver revolution. B is the sliding block; P is the rod pin at fixed radius L. The frame fixes O, C and the guide, while R translates. At 360° the pose equals the 0° pose but one second has elapsed. If your labels are incorrect, follow the crank from C to B and the connecting rod from P to R again. Try identifying an unfamiliar internal-pivot mechanism by the same reasoning.
 
+<!-- block M05-A001-check; editorial only -->
+Require two exact paused CSL reversal captures and five exact paused Whitworth quarter-cycle captures (including distinct 0° and 360° elapsed-time records), all with matching run identities. Check labelled roles, topology classifications and the explanation of B versus P. A visited frame is not a capture.
+
 <!-- block M05-A002-question; LO2; F-C1 F-C1R F-C1N F-W1 -->
 ## Investigation 2 — Same distance, different time
 
@@ -252,6 +255,9 @@ Check your results against these approximate values; use your actual admitted re
 
 The cutting direction is leftwards and return rightwards. Within each case the distances are equal. Increasing the rocking crank radius increases its stroke and ratio in this range. Doubling the driver speed halves both stroke times but changes neither the stroke nor Q. The two mechanisms have different fixed output arms and geometry, so they need not have the same travel. If you obtained the reciprocal of Q, check that cutting time is the numerator. If the angle magnitudes do not add to 360°, review which path crosses zero.
 
+<!-- block M05-A002-check; editorial only -->
+Require four specified parameter snapshots, two exact paused endpoint captures per run, and explanations of equal distances, unequal angles and the speed-only effect. Check stroke ±0.1 mm, Q ±0.005, times ±0.002 s and mean speed magnitudes ±0.001 m/s against each matching admitted run.
+
 <!-- block M05-A003-question; LO3; F-A003Cstart F-A003Wstart -->
 ## Investigation 3 — Design a quicker return
 
@@ -276,7 +282,13 @@ For a ratio of 2 the half-angle is 30°. Multiply the known denominator dimensio
 <!-- block M05-A003-feedback; exact target figures shown only after explicit reveal -->
 The ideal dimensions are r=100 mm for the first arrangement and d=40 mm for Whitworth. Both give 240° of cutting and 120° of return, or 1.33333 s and 0.66667 s. Their strokes are 180 mm and 100 mm. Your admissible design may be slightly different from these exact targets; compare the stroke and times with your own selected dimensions. The check uses the actual ratio, not its rounded display. If one design fails, correct that design without discarding your other valid observation.
 
+<!-- block M05-A003-check; editorial only -->
+Require two valid matching designs at 30 rpm with specified fixed dimensions, each satisfying |Q_actual−2|≤0.01 before display rounding. Capture both exact endpoints while each mode is active and paused. Check stroke ±0.1 mm and times ±0.002 s against the submitted run and require the distinct stroke-formula explanation. Mode switch retains the other submitted capture; editing its submitted design invalidates that capture until rechecked.
+
 ## Try your own dimensions
+
+![Zero-radius rocking-slot limit: the ram is stationary](../assets/csl-zero.svg)
+![Coaxial Whitworth limit: nonzero stroke with equal times](../assets/whitworth-coaxial.svg)
 
 In free exploration, choose the mechanism and change d, r, L, ℓ or driver speed within the indicated ranges. Change one dimension at a time to see its effect. Pause at the two endpoints, then compare the exact values with the formulas. To investigate an invalid geometry, try bringing the crank radius and centre separation together. The drawing should report that the block meets the fixed pivot; no valid full-cycle pose is available. Restore a valid dimension and try again. A too-short rod cannot reach the guide; a rod tangent to the guide is a limiting assembly rather than an ordinary reversal. If the rocking crank radius is zero, examine its stationary ram and phase clock. In Whitworth set d=0 and predict the ratio and stroke before checking. Do not record invalid geometry as a valid numerical observation.
 
@@ -404,7 +416,7 @@ Require all identifications, both topology classifications and both endpoint exp
 <!-- block M05-P008-question; LO2; F-T1 F-A008C F-A008W -->
 ## Question 2 — Calculate timing and actual travel
 
-(a) A reciprocating mechanism has a specified stroke of 110 mm and the uniform driver turns at 40 rpm. The driver turns through 220° during cutting and 140° during return. Calculate Q, both stroke times and both mean velocity magnitudes and signed directions (cutting left, return right).
+(a) A reciprocating mechanism has a specified stroke of 110 mm and the uniform driver turns at 40 rpm. The driver turns through 220° during cutting and 140° during return. Check that the two driver angles total one revolution. Calculate Q, both stroke times and both mean velocity magnitudes and signed directions (cutting left, return right).
 
 (b) Consider a rocking arrangement with d=200, r=50, L=160, ℓ=240 mm, h=160 mm, and Whitworth with d=25, r=100, L=50, ℓ=100 mm, h=0. Both turn at 75 rpm. For each find the actual stroke, cutting/return driver angles, times, Q and the direction of each stroke.
 
@@ -416,11 +428,11 @@ In part (a) determine the revolution period. Use the fraction of 360° for each 
 <!-- block M05-P008-hint-2 -->
 In part (b) use the tangent triangle for the external pivot and horizontal arm for the internal pivot; then compare their geometry ratios.
 <!-- block M05-P008-answer -->
-(a) T=60/40=1.5 s. Q=220/140=11/7=1.57142857143. T_c=(220/360)(1.5)=11/12=0.916666666667 s and T_r=7/12=0.583333333333 s. Mean cutting velocity is −0.110/(11/12)=−0.120 m/s and mean return velocity is +0.110/(7/12)=+0.188571428571 m/s. The times add to 1.5 s.
+(a) T=60/40=1.5 s. Q=220/140=11/7=1.57142857143. T_c=(220/360)(1.5)=11/12=0.916666666667 s and T_r=7/12=0.583333333333 s. Mean cutting velocity is −0.110/(11/12)=−0.120 m/s and mean return velocity is +0.110/(7/12)=+0.188571428571 m/s. The angles add to 220°+140°=360°, and the times add to 1.5 s.
 
 (b) Both controlling ratios are 0.25, so a=sin⁻¹(0.25)=14.477512186°. Cutting angle=208.955024372° and return=151.044975628°. T=60/75=0.8 s. T_c=0.464344498604 s, T_r=0.335655501396 s and Q=1.38339606136. Rocking stroke=2(160)(0.25)=80 mm. Whitworth stroke=2(50)=100 mm. In both, cutting is towards negative x and return towards positive x. Equal Q does not make the two strokes equal. If your times are reversed, start at the rightmost ram position and follow the driver across zero.
 <!-- block M05-P008-check; editorial only -->
-Require both subparts: Q within ±0.005, time ±0.002 s, angle ±0.1°, stroke ±0.1 mm and part (a) velocity ±0.001 m/s, correct directions and units. Assess each demanded quantity, not a single rounded ratio.
+Require both subparts: Q within ±0.005, time ±0.002 s, angle ±0.1°, stroke ±0.1 mm and part (a) velocity ±0.001 m/s, correct directions and units. Assess each demanded quantity, including the angle-sum check in (a), not a single rounded ratio.
 
 <!-- block M05-P009-question; LO3; F-C5 F-W5 -->
 ## Question 3 — Select two working designs
