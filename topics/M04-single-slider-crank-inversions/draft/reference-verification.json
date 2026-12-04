@@ -1,0 +1,1121 @@
+{
+  "topic": "M04",
+  "baseline": "3c67de91bd9eb09f6242739a9092494cd6e3c6d4",
+  "baselineBlob": "5e5d3782fe6151d3e00265b153631298f321e4e1",
+  "date": "2026-12-04",
+  "status": "independent arithmetic review; not runtime tests or faculty signoff",
+  "method": {
+    "executed": "Python mpmath 90 decimal digits: authored nominal decimal values, perpendicular circle-line projection and coordinate transforms; exact cardinal angles; outputs converted to binary64 for recording. Python Fraction exact binary64 comparisons; 90-digit trig at adjacent angles; separate binary64 sweep of 1-degree poses with explicit cutoff. Additional 80-digit transform and isolated-angle computations.",
+    "rowColumns": [
+      "ID",
+      "mode",
+      "r_m",
+      "l_m",
+      "e_m",
+      "requestedBranch",
+      "q_deg",
+      "outputs"
+    ],
+    "outputColumns": [
+      "s_m",
+      "O_x_m",
+      "O_y_m",
+      "A_x_m",
+      "A_y_m",
+      "B_x_m",
+      "B_y_m",
+      "axis_deg",
+      "regularStroke_m",
+      "referenceStatus"
+    ],
+    "nullMeaning": "not defined or not calculated in reference row; no fabricated zero",
+    "comparisonTolerance": {
+      "lengthAtol_m": 1e-10,
+      "relative": 1e-8,
+      "angleAtol_rad": 1e-10,
+      "normalizedClosure": 1e-9,
+      "status": "exact, no epsilon snapping",
+      "learnerLength_m": 0.0001,
+      "learnerAngle_deg": 0.1
+    }
+  },
+  "rows": [
+    [
+      "F01a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      0,
+      [
+        0.2,
+        0,
+        0,
+        0.05,
+        0,
+        0.2,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F01b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      180,
+      [
+        0.1,
+        0,
+        0,
+        -0.05,
+        0,
+        0.1,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F02a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        0,
+        0,
+        0.025,
+        0.04330127018922193,
+        0.1686140661634507,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F02b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      -1,
+      60,
+      [
+        -0.11861406616345072,
+        0,
+        0,
+        0.025,
+        0.04330127018922193,
+        -0.11861406616345072,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F03a",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      1,
+      90,
+      [
+        0.11958260743101398,
+        0,
+        0,
+        0,
+        0.04,
+        0.11958260743101398,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F03b",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      1,
+      270,
+      [
+        0.09746794344808964,
+        0,
+        0,
+        0,
+        -0.04,
+        0.09746794344808964,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F04",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      -1,
+      90,
+      [
+        -0.11958260743101398,
+        0,
+        0,
+        0,
+        0.04,
+        -0.11958260743101398,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F05",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F07",
+      "frame",
+      0.06,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        0,
+        0,
+        0,
+        0,
+        0.06,
+        0,
+        0,
+        0,
+        null,
+        "tangent"
+      ]
+    ],
+    [
+      "F08-replacement",
+      "frame",
+      0.03125,
+      0.046875,
+      0.078125,
+      1,
+      90,
+      [
+        0,
+        0,
+        0,
+        0,
+        0.03125,
+        0,
+        0.078125,
+        0,
+        null,
+        "tangent"
+      ]
+    ],
+    [
+      "F09",
+      "rod",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.15811388300841897,
+        0,
+        0.05,
+        0,
+        0,
+        0.15,
+        0,
+        -18.43494882292201,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F10",
+      "rod",
+      0.06,
+      0.06,
+      0,
+      1,
+      0,
+      [
+        0,
+        0.06,
+        0,
+        0,
+        0,
+        0.06,
+        0,
+        null,
+        null,
+        "underdetermined"
+      ]
+    ],
+    [
+      "F11",
+      "rod",
+      0.1,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        0.116619037896906,
+        0,
+        0.1,
+        0,
+        0,
+        0.06,
+        0,
+        -59.036243467926475,
+        0.12,
+        "valid"
+      ]
+    ],
+    [
+      "F12",
+      "frame",
+      0.03,
+      0.1,
+      0.02,
+      1,
+      30,
+      [
+        0.12585568389072405,
+        0,
+        0,
+        0.02598076211353316,
+        0.015,
+        0.12585568389072405,
+        0.02,
+        0,
+        0.0613702864616576,
+        "valid"
+      ]
+    ],
+    [
+      "F13",
+      "crank",
+      0.04,
+      0.1,
+      0,
+      1,
+      120,
+      [
+        0.07380831519646859,
+        0,
+        0,
+        0.04,
+        0,
+        -0.036904157598234295,
+        0.06391987597067084,
+        120,
+        0.08,
+        "valid"
+      ]
+    ],
+    [
+      "F14",
+      "slider",
+      0.03,
+      0.09,
+      0,
+      1,
+      90,
+      [
+        0.08485281374238571,
+        -0.08485281374238571,
+        0,
+        -0.08485281374238571,
+        0.03,
+        0,
+        0,
+        0,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F15",
+      "frame",
+      0.03,
+      0.1,
+      0,
+      1,
+      90,
+      [
+        0.09539392014169457,
+        0,
+        0,
+        0,
+        0.03,
+        0.09539392014169457,
+        0,
+        0,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F16",
+      "rod",
+      0.03,
+      0.12,
+      0,
+      1,
+      60,
+      [
+        0.10816653826391968,
+        0.015,
+        0.02598076211353316,
+        0,
+        0,
+        0.12,
+        0,
+        -13.897886248013984,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F17",
+      "frame",
+      0.06,
+      0.18,
+      0,
+      -1,
+      0,
+      [
+        -0.12,
+        0,
+        0,
+        0.06,
+        0,
+        -0.12,
+        0,
+        0,
+        0.12,
+        "valid"
+      ]
+    ],
+    [
+      "F18a",
+      "crank",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0.05,
+        0,
+        0,
+        0.1414213562373095,
+        90,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F18b",
+      "slider",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        -0.1414213562373095,
+        0,
+        -0.1414213562373095,
+        0.05,
+        0,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F19",
+      "frame",
+      0.02,
+      0.04,
+      0.08,
+      1,
+      0,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F22",
+      "slider",
+      0.04,
+      0.11,
+      0,
+      1,
+      60,
+      [
+        0.12440306508910551,
+        -0.12440306508910551,
+        0,
+        -0.1044030650891055,
+        0.034641016151377546,
+        0,
+        0,
+        0,
+        0.08,
+        "valid"
+      ]
+    ],
+    [
+      "P002",
+      "slider",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        -0.1686140661634507,
+        0,
+        -0.1436140661634507,
+        0.04330127018922193,
+        0,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "P011",
+      "crank",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        0,
+        0,
+        0.05,
+        0,
+        0.08430703308172535,
+        0.14602406473293847,
+        60,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "P014",
+      "rod",
+      0.05,
+      0.15,
+      0,
+      1,
+      180,
+      [
+        0.2,
+        -0.05,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "A004plus",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      1,
+      180,
+      [
+        -0.04,
+        0,
+        0,
+        -0.1,
+        0,
+        -0.04,
+        0,
+        0,
+        null,
+        "valid"
+      ]
+    ],
+    [
+      "A004minus",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      -1,
+      180,
+      [
+        -0.16,
+        0,
+        0,
+        -0.1,
+        0,
+        -0.16,
+        0,
+        0,
+        null,
+        "valid"
+      ]
+    ],
+    [
+      "F26",
+      "frame",
+      0.05,
+      0.15,
+      0.03,
+      1,
+      90,
+      [
+        0.14866068747318506,
+        0,
+        0,
+        0,
+        0.05,
+        0.14866068747318506,
+        0.03,
+        0,
+        0.10234327919115732,
+        "valid"
+      ]
+    ],
+    [
+      "F27",
+      "frame",
+      0.05,
+      0.15,
+      0.03,
+      1,
+      270,
+      [
+        0.1268857754044952,
+        0,
+        0,
+        0,
+        -0.05,
+        0.1268857754044952,
+        0.03,
+        0,
+        0.10234327919115732,
+        "valid"
+      ]
+    ]
+  ],
+  "special": [
+    {
+      "id": "F06",
+      "inputs": [
+        "frame",
+        0.1,
+        0.06,
+        0,
+        1
+      ],
+      "eventDeg": "36.86989764584402129686",
+      "x_m": 0.08,
+      "method": "decimal right triangle; exact symbolic event; remaining events π−a, π+a, 2π−a; feasible intervals [0,a],[π−a,π+a],[2π−a,2π]"
+    },
+    {
+      "id": "F23",
+      "inputs": [
+        "rod",
+        0.05,
+        0.15,
+        0,
+        1
+      ],
+      "q_deg": "70.52877936550930863075",
+      "alpha_deg": "-19.47122063449069136925",
+      "swing_deg": "38.94244126898138273849"
+    },
+    {
+      "id": "F24",
+      "inputs": [
+        "frame",
+        0.04,
+        0.12,
+        0.03,
+        1
+      ],
+      "xmax_m": "0.1571623364550171098022",
+      "xmin_m": "0.07416198487095662948711",
+      "outer_deg": "10.80692287486034150059",
+      "inner_deg": "202.0243128370421625613"
+    },
+    {
+      "id": "P012-extra",
+      "inputs": [
+        "frame",
+        0.06,
+        0.18,
+        0,
+        -1,
+        180
+      ],
+      "s_m": -0.24,
+      "stroke_m": 0.12,
+      "method": "exact hand subtraction"
+    },
+    {
+      "id": "A001-mapped",
+      "inputs": [
+        "frame",
+        0.05,
+        0.15,
+        0,
+        1,
+        60
+      ],
+      "s_m": 0.1686140661634507,
+      "beta_deg": -16.778654880960357,
+      "crank_q_deg": 300,
+      "rod_q_deg": 256.77865488096035,
+      "slider_q_deg": 60,
+      "rod_O_m": [
+        -0.011435677693908453,
+        -0.04867468824431282
+      ],
+      "method": "80-digit rotation of translated anchors"
+    }
+  ],
+  "historicalF08": {
+    "r": 0.02,
+    "l": 0.06,
+    "e": 0.08,
+    "exactBinaryGapFraction": "-1/288230376151711744",
+    "gap_m": -3.469446951953614e-18,
+    "actual": "no assembly",
+    "historicalExpected": "isolated tangent",
+    "disposition": "FAIL original numerical equality under exact binary64 semantics; exact dyadic replacement"
+  },
+  "adjacentBinary64": {
+    "columns": [
+      "case",
+      "e_m",
+      "r+l-|e|_m",
+      "l-r-|e|_m",
+      "referenceClass"
+    ],
+    "r_l": {
+      "isolated": [
+        0.03125,
+        0.046875
+      ],
+      "regular": [
+        0.03125,
+        0.0625
+      ],
+      "historical": [
+        0.02,
+        0.06
+      ]
+    },
+    "rows": [
+      [
+        "isolated",
+        0.07812499999999999,
+        1.3877787807814457e-17,
+        -0.062499999999999986,
+        "event-limited"
+      ],
+      [
+        "isolated",
+        0.078125,
+        0,
+        -0.0625,
+        "isolated"
+      ],
+      [
+        "isolated",
+        0.07812500000000001,
+        -1.3877787807814457e-17,
+        -0.06250000000000001,
+        "none"
+      ],
+      [
+        "regular",
+        0.031249999999999997,
+        0.0625,
+        3.469446951953614e-18,
+        "regular"
+      ],
+      [
+        "regular",
+        0.03125,
+        0.0625,
+        0,
+        "event-limited"
+      ],
+      [
+        "regular",
+        0.03125000000000001,
+        0.06249999999999999,
+        -6.938893903907228e-18,
+        "event-limited"
+      ],
+      [
+        "historical",
+        0.07999999999999999,
+        1.0408340855860843e-17,
+        -0.039999999999999994,
+        "event-limited"
+      ],
+      [
+        "historical",
+        0.08,
+        -3.469446951953614e-18,
+        -0.04000000000000001,
+        "none"
+      ],
+      [
+        "historical",
+        0.08000000000000002,
+        -1.734723475976807e-17,
+        -0.04000000000000002,
+        "none"
+      ]
+    ],
+    "rodR_m": 0.0625,
+    "rodRows": [
+      [
+        0.06249999999999999,
+        -6.938893903907228e-18,
+        "rotating"
+      ],
+      [
+        0.0625,
+        0,
+        "underdetermined at seam"
+      ],
+      [
+        0.06250000000000001,
+        1.3877787807814457e-17,
+        "oscillating"
+      ]
+    ],
+    "eventNeighbors": {
+      "inputs": [
+        0.1,
+        0.06,
+        0
+      ],
+      "columns": [
+        "ordinary q_rad",
+        "D_m2",
+        "mathematicalClass"
+      ],
+      "rows": [
+        [
+          0.6435011087932843,
+          "5.51694225358921581505182e-19",
+          "feasible"
+        ],
+        [
+          0.6435011087932844,
+          "-5.14119878281228771273095e-19",
+          "infeasible"
+        ],
+        [
+          0.6435011087932845,
+          "-1.5799339819213791930767e-18",
+          "infeasible"
+        ]
+      ],
+      "note": "Middle value is nearest representable event coordinate. A symbolic event alias must be explicitly identified, not claimed as literal zero discriminant."
+    },
+    "nearIsolated": [
+      {
+        "e": 0.07812499999999999,
+        "ratio": "0.9999999999999995559107901",
+        "eventRadians": [
+          "1.570796296992574231536008",
+          "1.570796356597219006926635"
+        ]
+      },
+      {
+        "e": 0.078125,
+        "ratio": "1.0",
+        "eventRadians": [
+          "1.570796326794896619231322"
+        ]
+      },
+      {
+        "e": 0.07812500000000001,
+        "ratio": "1.00000000000000044408921",
+        "eventRadians": []
+      }
+    ],
+    "rodNear": {
+      "r": 0.0625,
+      "l": 0.0625,
+      "rows": [
+        [
+          1e-10,
+          "6.25000000000000023e-12",
+          "-1.57079632674489662"
+        ],
+        [
+          1e-12,
+          "6.24999999999999987e-14",
+          "-1.57079632679439662"
+        ],
+        [
+          5e-324,
+          "3.0879102865077909e-325",
+          "-1.57079632679489662"
+        ]
+      ],
+      "columns": [
+        "q_rad",
+        "true_s_m",
+        "true_alpha_rad"
+      ],
+      "note": "last nonzero distance below representable range; fail closed, not coincidence"
+    },
+    "rodWrap": {
+      "r": 0.1,
+      "l": 0.06,
+      "rows": [
+        [
+          0,
+          3.141592653589793
+        ],
+        [
+          0.000001,
+          -3.141590153589793
+        ],
+        [
+          3.141592653589793,
+          -7.654042494670958e-17
+        ],
+        [
+          6.283184307179586,
+          3.1415901535897923
+        ],
+        [
+          6.283185307179586,
+          3.141592653589793
+        ]
+      ],
+      "columns": [
+        "q_rad",
+        "axis_rad"
+      ],
+      "note": "binary64 atan2 with exact seam; π residual is trig roundoff, mathematical zero"
+    }
+  },
+  "sweep": {
+    "r_l_m": [
+      [
+        0.02,
+        0.04
+      ],
+      [
+        0.05,
+        0.15
+      ],
+      [
+        0.12,
+        0.3
+      ],
+      [
+        0.12,
+        0.04
+      ]
+    ],
+    "branches": [
+      -1,
+      1
+    ],
+    "q_deg": [
+      0,
+      360,
+      1
+    ],
+    "exclude": "D<=1e-14 m²",
+    "counts": {
+      "canonical": 2324,
+      "crank": 2324,
+      "slider": 2324,
+      "rodPositiveS": 1163,
+      "transformedTotal": 5811,
+      "centeredSymmetry": 2324
+    },
+    "maxNormalizedLengthClosure": 3.7007434154171886e-16,
+    "maxPositionOrLengthDiscrepancy_m": 2.914335439641036e-16,
+    "offsetInputs": [
+      [
+        0.04,
+        0.12,
+        0.03
+      ],
+      [
+        0.03,
+        0.1,
+        0.02
+      ],
+      [
+        0.12,
+        0.04,
+        0.03
+      ],
+      [
+        0.02,
+        0.06,
+        -0.08
+      ]
+    ],
+    "offsetCount": 1606,
+    "offsetMaxReflection_m": 1.942890293094024e-16,
+    "offsetMaxNormalizedClosure": 2.7755575615628914e-16,
+    "scope": "Counts reproduced. Maximum discrepancy is for this independent implementation, not the original execution; historical original maximum preserved in SSOT."
+  },
+  "grid": {
+    "case": "F03",
+    "exactStroke_m": 0.08300035158406048,
+    "columns": [
+      "step_deg",
+      "sampledStroke_m",
+      "absoluteError_m"
+    ],
+    "rows": [
+      [
+        2,
+        0.08299495963982939,
+        0.000005391944231089574
+      ],
+      [
+        1,
+        0.0830000407729255,
+        3.10811134981992e-7
+      ],
+      [
+        0.5,
+        0.0830000407729255,
+        3.10811134981992e-7
+      ],
+      [
+        0.25,
+        0.08300032219675843,
+        2.9387302050154496e-8
+      ]
+    ]
+  },
+  "coverage": {
+    "problems": {
+      "P001": "topology and F01",
+      "P002": "P002 row",
+      "P003": "F01",
+      "P004": "F15",
+      "P005": "F03",
+      "P006": "F12",
+      "P007": "F18a",
+      "P008": "F13",
+      "P009": "F09",
+      "P010": "F16",
+      "P011": "P011 row and topology",
+      "P012": "F17 plus hand second dead centre",
+      "P013": "F04",
+      "P014": "P014 row",
+      "P015": "F22",
+      "P016": "F11",
+      "P017": "F05/F06",
+      "P018": "F10",
+      "P019": "historical F08 fails exact equality; replacement F08",
+      "P020": "F18b",
+      "P021": "F14"
+    },
+    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests",
+    "invalidPolicy": {
+      "F20": [
+        "rod nonzero e",
+        "rod branch -1",
+        "r=0"
+      ],
+      "F21": [
+        "nonfinite q",
+        "q>2π",
+        "unknown metadata/key",
+        "crank nonzero e"
+      ],
+      "expected": "invalid-input",
+      "status": "reviewed, runtime unexecuted"
+    },
+    "limitations": [
+      "No implemented solver, interval certificate or runtime schema tested.",
+      "Full directed orientation and per-query interval admission runtime verification remains blocked.",
+      "Only relevant source scope inspected; publication rights and independent faculty review blocked.",
+      "No numerical derivative solver, dynamics, graphical or browser tests."
+    ]
+  }
+}
