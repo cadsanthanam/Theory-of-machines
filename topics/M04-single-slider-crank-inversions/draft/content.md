@@ -33,7 +33,7 @@ Allow about 90 minutes for the main lesson. Return to the remaining practice exe
 
 A **link** is a rigid body, which may consist of several rigidly attached parts. A piston and its rigidly attached piston rod form one link. A **revolute pair** permits relative turning about a pin; a **prismatic pair** permits relative translation along a guide without relative turning. Holding a pin in place is not necessarily the same as holding an entire link.
 
-Recall the right-triangle relation (a^2+b^2=c^2). For a directed line of length (r) making angle (q) counterclockwise from the positive horizontal axis, the horizontal and vertical components are (r\cos q) and (r\sin q). Use the same length unit throughout a calculation. One metre is 1000 mm, and an angle of 180° is π radians. Negative coordinates indicate direction, not negative physical lengths.
+Recall the right-triangle relation $a^2+b^2=c^2$. For a directed line of length $r$ making angle $q$ counterclockwise from the positive horizontal axis, the horizontal and vertical components are $r\cos q$ and $r\sin q$. Use the same length unit throughout a calculation. One metre is 1000 mm, and an angle of 180° is π radians. Negative coordinates indicate direction, not negative physical lengths.
 
 ## Concepts
 <!-- block: M04-C01; route: concepts -->
@@ -63,7 +63,7 @@ One independent position coordinate is normally sufficient. The count assumes th
 
 ### 2. Four choices of ground
 
-The next four drawings show the same centered relative configuration with (r=50\) mm and (l=150\) mm. The axes in each drawing belong to the stationary observer for that particular arrangement. Hatching identifies the whole held member; the joint circles are not ground symbols. The narrow rail and body outlines illustrate the prismatic connection, not the dimensions of a real cylinder.
+The next four drawings show the same centered relative configuration with $r=50$ mm and $l=150$ mm. The axes in each drawing belong to the stationary observer for that particular arrangement. Hatching identifies the whole held member; the joint circles are not ground symbols. The narrow rail and body outlines illustrate the prismatic connection, not the dimensions of a real cylinder.
 
 ![Frame fixed: O and the horizontal guide are held; A and B are joined by the connecting rod.](../assets/f01-frame.svg)
 
@@ -104,13 +104,13 @@ Use O as the origin and choose +x to the right and +y upward. Let:
 | p | signed horizontal projection of AB | same as r |
 | b | assembly-root choice, +1 or −1 | dimensionless |
 
-For the centered mechanism, the guide passes through O, so (e=0\) and F coincides with O. The crank pin is at
+For the centered mechanism, the guide passes through O, so $e=0$ and F coincides with O. The crank pin is at
 
 \[
 A=(r\cos q, r\sin q).
 \]
 
-The slider pin lies at (B=(x,0)\). The connecting rod must have length (l\), whatever its orientation. Its horizontal and vertical components are (p=x-r\cos q\) and (h=-r\sin q\). Applying Pythagoras to the projection triangle,
+The slider pin lies at $B=(x,0)$. The connecting rod must have length $l$, whatever its orientation. Its horizontal and vertical components are $p=x-r\cos q$ and $h=-r\sin q$. Applying Pythagoras to the projection triangle,
 
 \[
 p^2+h^2=l^2,
@@ -123,9 +123,9 @@ Adding the crank pin's horizontal coordinate gives
 \boxed{x=r\cos q+b\sqrt{l^2-r^2\sin^2q}}.
 \]
 
-The square root is the magnitude of the rod's projection, not the rod length. If B lies to the right of A, choose (b=+1\); if it lies to the left, choose (b=-1\). A negative root changes the sign of the projection, not the crank length. In particular, a positive root does not guarantee that B is to the right of O.
+The square root is the magnitude of the rod's projection, not the rod length. If B lies to the right of A, choose $b=+1$; if it lies to the left, choose $b=-1$. A negative root changes the sign of the projection, not the crank length. In particular, a positive root does not guarantee that B is to the right of O.
 
-For a 50 mm crank and a 150 mm rod at 90°, the crank pin is 50 mm above O. The horizontal projection magnitude is (\sqrt{150^2-50^2}=141.42\) mm. Since the crank pin has zero horizontal coordinate, the two slider coordinates are +141.42 mm and −141.42 mm.
+For a 50 mm crank and a 150 mm rod at 90°, the crank pin is 50 mm above O. The horizontal projection magnitude is $\sqrt{150^2-50^2}=141.42$ mm. Since the crank pin has zero horizontal coordinate, the two slider coordinates are +141.42 mm and −141.42 mm.
 
 The rod direction from A to B is
 
@@ -133,19 +133,19 @@ The rod direction from A to B is
 \theta_3=\operatorname{atan2}(h,p).
 \]
 
-Here atan2 uses both signed components to choose the correct quadrant. Ordinary inverse tangent of (h/p\) can lose the quadrant and cannot be used when (p=0\). A directed angle of +180° denotes the negative horizontal direction.
+Here atan2 uses both signed components to choose the correct quadrant. Ordinary inverse tangent of $h/p$ can lose the quadrant and cannot be used when $p=0$. A directed angle of +180° denotes the negative horizontal direction.
 
 ### 4. Raising the guide: offset slider-crank
 
 ![Offset construction with F above O, crank circle, rod circle, two roots B plus and B minus, and the signed projection triangle.](../assets/f02-offset-roots.svg)
 
-Suppose the guide is raised by a signed distance (e\) from O. Now (F=(0,e)\) and (B=(x,e)\). A negative offset puts the guide below O. The crank pin coordinates are unchanged, but the vertical separation is now (h=e-r\sin q\). The rod constraint becomes
+Suppose the guide is raised by a signed distance $e$ from O. Now $F=(0,e)$ and $B=(x,e)$. A negative offset puts the guide below O. The crank pin coordinates are unchanged, but the vertical separation is now $h=e-r\sin q$. The rod constraint becomes
 
 \[
 (x-r\cos q)^2+(e-r\sin q)^2=l^2.
 \]
 
-Define the discriminant (D=l^2-h^2\), with units of length squared. Then
+Define the discriminant $D=l^2-h^2$, with units of length squared. Then
 
 \[
 p=b\sqrt D,\qquad
@@ -155,25 +155,25 @@ p=b\sqrt D,\qquad
 
 The two solutions are the intersections of the rod circle centred at A with the horizontal guide. The crank circle locates A; it is not the rod circle. F is a coordinate origin, not another pin joint. You can reproduce the geometry on paper by drawing the crank circle, marking A at the chosen angle, drawing the horizontal guide through F and intersecting it with a circle of radius l centred at A. Use equal horizontal and vertical scales. This construction explains the formula; it is not a calibrated ruler measurement exercise.
 
-At 90° and 270° the crank has the same horizontal coordinate, zero, but its vertical coordinate changes sign. When (e\ne0\), the two vertical separations generally differ in magnitude. This is why the offset mechanism does not have the same quadrature symmetry as the centered one.
+At 90° and 270° the crank has the same horizontal coordinate, zero, but its vertical coordinate changes sign. When $e\ne0$, the two vertical separations generally differ in magnitude. This is why the offset mechanism does not have the same quadrature symmetry as the centered one.
 
 ### 5. Stroke and regular dead centres
 
-The position (x\) is measured from F. **Stroke** is the distance between the two extreme positions, (S=x_{\max}-x_{\min}\), not the coordinate measured from the origin.
+The position $x$ is measured from F. **Stroke** is the distance between the two extreme positions, $S=x_{\max}-x_{\min}$, not the coordinate measured from the origin.
 
 ![Centered dead centres with the outer and inner collinear arrangements shown separately.](../assets/f04-centered-stroke.svg)
 
-In the regular centered positive-root arrangement with (l>r\), at 0° the crank and rod point in the same direction, and (x=l+r\). At 180° the crank points left while the rod points right, and (x=l-r\). The piston changes its direction of travel at each regular dead centre. The crank does not need to stop.
+In the regular centered positive-root arrangement with $l>r$, at 0° the crank and rod point in the same direction, and $x=l+r$. At 180° the crank points left while the rod points right, and $x=l-r$. The piston changes its direction of travel at each regular dead centre. The crank does not need to stop.
 
 \[
 S=(l+r)-(l-r)=2r.
 \]
 
-For the negative root, the extreme positions are (-(l+r)\) and (-(l-r)\). Their difference is also (2r\).
+For the negative root, the extreme positions are $-(l+r)$ and $-(l-r)$. Their difference is also $2r$.
 
 ![Offset dead centres showing the collinear outer and inner configurations and the two horizontal distances.](../assets/f04-offset-stroke.svg)
 
-With offset, the dead-centre angles are generally not 0° and 180°. First consider a regular full cycle, (l>r+|e|\). The maximum possible perpendicular separation is (r+|e|\), smaller than the rod length, so both roots remain distinct throughout the turn. At the extreme positive-side positions the crank and connecting rod are collinear. The triangle inequality gives (l-r\le |OB|\le l+r\). The two limits are attained by collinearity, and (OB^2=x^2+e^2\). Thus
+With offset, the dead-centre angles are generally not 0° and 180°. First consider a regular full cycle, $l>r+\vert e\vert $. The maximum possible perpendicular separation is $r+\vert e\vert $, smaller than the rod length, so both roots remain distinct throughout the turn. At the extreme positive-side positions the crank and connecting rod are collinear. The triangle inequality gives $l-r\le \vert OB\vert \le l+r$. The two limits are attained by collinearity, and $OB^2=x^2+e^2$. Thus
 
 \[
 x_{\min}=\sqrt{(l-r)^2-e^2},\quad
@@ -181,9 +181,9 @@ x_{\max}=\sqrt{(l+r)^2-e^2},\quad
 S=x_{\max}-x_{\min}.
 \]
 
-For the negative branch the signed minimum is (-x_{\max}\) and the signed maximum is (-x_{\min}\), using the positive magnitudes just calculated. The stroke is unchanged. The complete regular stroke formulas are not used for an event-limited cycle.
+For the negative branch the signed minimum is $-x_{\max}$ and the signed maximum is $-x_{\min}$, using the positive magnitudes just calculated. The stroke is unchanged. The complete regular stroke formulas are not used for an event-limited cycle.
 
-**Optional: locating the offset dead-centre angles.** On the positive branch the outer crank is along OB, so (q_o=\operatorname{atan2}(e,x_{\max})\). At the inner extreme OA is opposite OB, so (q_i=\operatorname{atan2}(-e,-x_{\min})\). Express both in 0°–360°. For the negative branch reflect in the vertical axis: change each angle to (180°-q\), adding or subtracting 360° as needed. This changes x to −x without changing e. The outer position becomes the signed minimum.
+**Optional: locating the offset dead-centre angles.** On the positive branch the outer crank is along OB, so $q_o=\operatorname{atan2}(e,x_{\max})$. At the inner extreme OA is opposite OB, so $q_i=\operatorname{atan2}(-e,-x_{\min})$. Express both in 0°–360°. For the negative branch reflect in the vertical axis: change each angle to $180°-q$, adding or subtracting 360° as needed. This changes x to −x without changing e. The outer position becomes the signed minimum.
 
 <!-- block: M04-C03; route: concepts -->
 
@@ -191,34 +191,34 @@ For the negative branch the signed minimum is (-x_{\max}\) and the signed maximu
 
 Use the axes and angle definition of the selected arrangement, rather than treating all four input angles as the angle of OA.
 
-**Crank fixed.** O=(0,0), A=(r,0). The input q describes the direction of the guide, not the fixed crank. Define (u=(\cos q,\sin q)\) and the perpendicular unit vector (Ju=(-\sin q,\cos q)\). Write (B=su\).
+**Crank fixed.** O=(0,0), A=(r,0). The input q describes the direction of the guide, not the fixed crank. Define $u=(\cos q,\sin q)$ and the perpendicular unit vector $Ju=(-\sin q,\cos q)$. Write $B=su$.
 
 ![Crank-fixed projection showing the rotated guide axis and the perpendicular distance from A to that axis.](../assets/f03-crank-projection.svg)
 
-The projections of A on u and Ju are (r\cos q\) and (-r\sin q\). Thus the squared distance AB is
+The projections of A on u and Ju are $r\cos q$ and $-r\sin q$. Thus the squared distance AB is
 
 \[
 (s-r\cos q)^2+r^2\sin^2q=l^2.
 \]
 
-So (s=r\cos q+b\sqrt{l^2-r^2\sin^2q}\), but the stationary observer sees (B=(s\cos q,s\sin q)\). The common guide/slider orientation is q reduced to the principal angle; the crank orientation is zero. The rod's direction is obtained by resolving AB in the local guide basis, then adding q: (\theta_3=q+\operatorname{atan2}(r\sin q,p)\), expressed as a principal angle. For (l>r\) the relative stroke is (2r\). This is not the length of the curved path followed by B in the floor frame.
+So $s=r\cos q+b\sqrt{l^2-r^2\sin^2q}$, but the stationary observer sees $B=(s\cos q,s\sin q)$. The common guide/slider orientation is q reduced to the principal angle; the crank orientation is zero. The rod's direction is obtained by resolving AB in the local guide basis, then adding q: $\theta_3=q+\operatorname{atan2}(r\sin q,p)$, expressed as a principal angle. For $l>r$ the relative stroke is $2r$. This is not the length of the curved path followed by B in the floor frame.
 
-**Rod fixed.** Set (A=(0,0)\), (B=(l,0)\) and let q measure A→O from +x. Therefore (O=(r\cos q,r\sin q)\). Here the guide direction is from O to B; the supported coordinate s is nonnegative.
+**Rod fixed.** Set $A=(0,0)$, $B=(l,0)$ and let q measure A→O from +x. Therefore $O=(r\cos q,r\sin q)$. Here the guide direction is from O to B; the supported coordinate s is nonnegative.
 
 ![Rod-fixed geometry showing the circle of O about A and the vector from O to B.](../assets/f03-rod-projection.svg)
 
-The vector from O to B is (v=(l-r\cos q,-r\sin q)\). Its length is the relative coordinate:
+The vector from O to B is $v=(l-r\cos q,-r\sin q)$. Its length is the relative coordinate:
 
 \[
 s=\sqrt{(l-r\cos q)^2+r^2\sin^2q}
  =\sqrt{l^2+r^2-2lr\cos q}.
 \]
 
-The guide orientation is (\alpha=\operatorname{atan2}(-r\sin q,l-r\cos q)\). OA points opposite A→O, so its direction is (q+180°\), expressed in the principal interval. AB is fixed horizontally. If (r\ne l\), the distance OB varies between (|l-r|\) and (l+r\), giving relative stroke (2\min(l,r)\).
+The guide orientation is $\alpha=\operatorname{atan2}(-r\sin q,l-r\cos q)$. OA points opposite A→O, so its direction is $q+180°$, expressed in the principal interval. AB is fixed horizontally. If $r\ne l$, the distance OB varies between $\vert l-r\vert $ and $l+r$, giving relative stroke $2\min(l,r)$.
 
-When B is outside the circle of O ((r<l\)), the guide swings. Draw a tangent from B to the circle: OA is perpendicular to OB at the extreme guide direction. The right triangle gives (sin |\alpha_{\max}|=r/l\), so total swing is (2\sin^{-1}(r/l)\). When B lies inside the circle ((r>l\)), the guide turns once as O goes around A. It then has no finite back-and-forth swing angle.
+When B is outside the circle of O ($r<l$), the guide swings. Draw a tangent from B to the circle: OA is perpendicular to OB at the extreme guide direction. The right triangle gives $sin \vert \alpha_{\max}\vert =r/l$, so total swing is $2\sin^{-1}(r/l)$. When B lies inside the circle ($r>l$), the guide turns once as O goes around A. It then has no finite back-and-forth swing angle.
 
-**Slider fixed.** Set B=(0,0) and keep the guide horizontal. If the signed relative coordinate is s, the moving pivot is (O=(-s,0)\). The crank pin is (A=(-s+r\cos q,r\sin q)\).
+**Slider fixed.** Set B=(0,0) and keep the guide horizontal. If the signed relative coordinate is s, the moving pivot is $O=(-s,0)$. The crank pin is $A=(-s+r\cos q,r\sin q)$.
 
 ![Pump calculation showing the moving O, fixed B and horizontal common prismatic direction.](../assets/f03-slider-projection.svg)
 
@@ -228,9 +228,9 @@ Apply the distance constraint AB:
 (s-r\cos q)^2+r^2\sin^2q=l^2.
 \]
 
-The scalar solution is the centered expression again, with (O_x=-s\). At 90° in the 50 mm/150 mm example, s is 141.42 mm on the positive root, yet O is at −141.42 mm in the floor frame. B does not move in that frame. The rod direction is (\operatorname{atan2}(-r\sin q,p)\); the two prismatic members keep the same horizontal orientation. For (l>r\), L1 travels a distance (2r\) between extremes.
+The scalar solution is the centered expression again, with $O_x=-s$. At 90° in the 50 mm/150 mm example, s is 141.42 mm on the positive root, yet O is at −141.42 mm in the floor frame. B does not move in that frame. The rod direction is $\operatorname{atan2}(-r\sin q,p)$; the two prismatic members keep the same horizontal orientation. For $l>r$, L1 travels a distance $2r$ between extremes.
 
-**Optional: the same shape in four ground frames.** Start with a centered positive-side configuration at crank angle θ and rod direction β. To hold L2, rotate every point around O by −θ; to hold L4, translate every point by −B; to hold L3, translate by −A and rotate by −β. Distances and joint connections are unchanged. The input angles become (-\theta\), (	heta\) and (	heta+180°-\beta\), respectively, reduced to one turn. They are not equal input phases or equal input speeds.
+**Optional: the same shape in four ground frames.** Start with a centered positive-side configuration at crank angle θ and rod direction β. To hold L2, rotate every point around O by −θ; to hold L4, translate every point by −B; to hold L3, translate by −A and rotate by −β. Distances and joint connections are unchanged. The input angles become $-\theta$, $	heta$ and $	heta+180°-\beta$, respectively, reduced to one turn. They are not equal input phases or equal input speeds.
 
 ### 7. When can the links fit together?
 
@@ -240,15 +240,15 @@ The guide and rod circle give a direct test:
 
 | Condition | What it means |
 |---|---|
-| (D>0\) | Two distinct assembly roots |
-| (D=0\) | The roots meet at a tangent. Position exists; a continuation is not determined by the root meeting alone. |
-| (D<0\) | The rod cannot reach the guide at that angle. No assembled pose. |
+| $D>0$ | Two distinct assembly roots |
+| $D=0$ | The roots meet at a tangent. Position exists; a continuation is not determined by the root meeting alone. |
+| $D<0$ | The rod cannot reach the guide at that angle. No assembled pose. |
 
-A regular dead centre has a valid position with (D>0\) and a stroke reversal. It is not the same as a tangent meeting of two roots. A mechanism may assemble over only part of a turn; do not report a full regular stroke just because some positions can be drawn. If (|e|>r+l\), no angle assembles. At (|e|=r+l\) a single isolated tangent configuration is possible in ideal exact geometry.
+A regular dead centre has a valid position with $D>0$ and a stroke reversal. It is not the same as a tangent meeting of two roots. A mechanism may assemble over only part of a turn; do not report a full regular stroke just because some positions can be drawn. If $\vert e\vert >r+l$, no angle assembles. At $\vert e\vert =r+l$ a single isolated tangent configuration is possible in ideal exact geometry.
 
 ![Rod-fixed coincidence: O and B coincide; no unique line from O to B exists.](../assets/f04-coincidence.svg)
 
-In the rod-fixed arrangement, if (r=l\) and (q=0°\) (or 360°), O and B coincide. The separation is zero, but infinitely many directions pass through one point. No unique guide direction exists. This is different from a tangent of a rod circle and a prescribed guide. In a centered frame-fixed arrangement with equal lengths the guide direction remains prescribed even if the signed position is zero.
+In the rod-fixed arrangement, if $r=l$ and $q=0°$ (or 360°), O and B coincide. The separation is zero, but infinitely many directions pass through one point. No unique guide direction exists. This is different from a tangent of a rod circle and a prescribed guide. In a centered frame-fixed arrangement with equal lengths the guide direction remains prescribed even if the signed position is zero.
 
 **Check your understanding.** Is the piston coordinate always the stroke? Can B be stationary while the cylinder turns? Does zero slider position necessarily mean there is no assembly? Use the drawings to justify your answers.
 
@@ -417,12 +417,12 @@ Three revolute pairs and one prismatic pair connect the same four rigid bodies i
 
 | Ground | Position relation | Regular-cycle condition |
 |---|---|---|
-| L1, frame | (x=r\cos q+b\sqrt{l^2-(e-r\sin q)^2}\) | (l>r+|e|\) |
-| L2, crank | (s=r\cos q+b\sqrt{l^2-r^2\sin^2q}\), (B=su\) | (l>r\) |
-| L3, rod | (s=\sqrt{l^2+r^2-2lr\cos q}\), guide along OB | (r\ne l\) |
-| L4, slider | (s=r\cos q+b\sqrt{l^2-r^2\sin^2q}\), (O=(-s,0)\) | (l>r\) |
+| L1, frame | $x=r\cos q+b\sqrt{l^2-(e-r\sin q)^2}$ | $l>r+\vert e\vert $ |
+| L2, crank | $s=r\cos q+b\sqrt{l^2-r^2\sin^2q}$, $B=su$ | $l>r$ |
+| L3, rod | $s=\sqrt{l^2+r^2-2lr\cos q}$, guide along OB | $r\ne l$ |
+| L4, slider | $s=r\cos q+b\sqrt{l^2-r^2\sin^2q}$, $O=(-s,0)$ | $l>r$ |
 
-The centered regular stroke is (2r\); the regular offset stroke is the difference of the two collinear horizontal extremes. The rod-fixed regular stroke is (2\min(l,r)\); when (r<l\) its total guide swing is (2\sin^{-1}(r/l)\).
+The centered regular stroke is $2r$; the regular offset stroke is the difference of the two collinear horizontal extremes. The rod-fixed regular stroke is $2\min(l,r)$; when $r<l$ its total guide swing is $2\sin^{-1}(r/l)$.
 
 Remember: the root sign is the sign of the rod projection, not necessarily the sign of the position. A stationary pin does not make every attached body stationary. A regular dead centre reverses the piston travel; a tangent joins assembly roots; an infeasible angle has no assembled pose. Coincident O and B in the rod-fixed arrangement leave the guide direction undetermined.
 
@@ -469,13 +469,13 @@ B is fixed in the rod and slider cases, but relative travel changes. L4 turns ab
 <!-- reveal: M04-A004-observation -->
 ### Reach and root meetings — compare your observations
 
-The first branch meeting has (\sin q=60/100\), q≈36.87°, x≈80.00 mm and p=0. At 90° the 60 mm rod cannot reach the guide 100 mm away vertically. At 180° the positive root gives p=+60 mm, x=−40 mm, and the negative root gives p=−60 mm, x=−160 mm. Both are valid positions in an event-limited geometry. In the final rod-fixed case O=B, s=0 and the guide direction is not determined. Completion requires the first event, the infeasible diagnostic, both branch captures and the rod diagnostic, plus the three correct classifications. Diagnostics are observations, not valid numerical poses.
+The first branch meeting has $\sin q=60/100$, q≈36.87°, x≈80.00 mm and p=0. At 90° the 60 mm rod cannot reach the guide 100 mm away vertically. At 180° the positive root gives p=+60 mm, x=−40 mm, and the negative root gives p=−60 mm, x=−160 mm. Both are valid positions in an event-limited geometry. In the final rod-fixed case O=B, s=0 and the guide direction is not determined. Completion requires the first event, the infeasible diagnostic, both branch captures and the rod diagnostic, plus the three correct classifications. Diagnostics are observations, not valid numerical poses.
 
 <!-- reveal: M04-P001-solution -->
 ### Identify the chain — worked steps
 1. The cylinder/frame and its crank bearing belong to L1. Holding them fixes O and the guide direction.
 2. O joins L1/L2 (R12), A joins L2/L3 (R23), B joins L3/L4 (R34); the guide joins L4/L1 (P41).
-3. The ordinary count is (3(4-1)-2(4)=1\). This is a mobility count for independent constraints, not a guarantee of a full turn. Check: four links and four pairs form one closed chain.
+3. The ordinary count is $3(4-1)-2(4)=1$. This is a mobility count for independent constraints, not a guarantee of a full turn. Check: four links and four pairs form one closed chain.
 
 <!-- hint: M04-P002-h1 --> **Hint 1.** Find the entire member whose position and orientation cannot change.
 <!-- hint: M04-P002-h2 --> **Hint 2.** Put B at the origin and follow the prismatic pair.
@@ -488,69 +488,69 @@ L4 is held with B stationary. L1 translates relative to L4; its crank pivot move
 
 ![Outer and inner centered positions, dimensions and collinear links.](../assets/f04-centered-stroke.svg)
 
-Given r=50 mm, l=150 mm, e=0, positive root. Find x at the two stated angles and S. Since (h=0\) at both, (p=+150\) mm. At 0°, (x=50+150=200\) mm. At 180°, (x=-50+150=100\) mm. Therefore S=200−100=100 mm. Check: the difference equals 2r and both rod lengths are 150 mm.
+Given r=50 mm, l=150 mm, e=0, positive root. Find x at the two stated angles and S. Since $h=0$ at both, $p=+150$ mm. At 0°, $x=50+150=200$ mm. At 180°, $x=-50+150=100$ mm. Therefore S=200−100=100 mm. Check: the difference equals 2r and both rod lengths are 150 mm.
 
 <!-- hint: M04-P004-h1 --> **Hint 1.** At 90°, the crank has no horizontal projection.
 <!-- hint: M04-P004-h2 --> **Hint 2.** Use the centered right triangle and then the regular stroke.
-<!-- hint: M04-P004-h3 --> **Hint 3.** Substitute (p=+\sqrt{100^2-30^2}\) mm.
+<!-- hint: M04-P004-h3 --> **Hint 3.** Substitute $p=+\sqrt{100^2-30^2}$ mm.
 <!-- reveal: M04-P004-solution -->
-(h=-30\) mm and (x=0+\sqrt{10000-900}=95.39392014\) mm. As 100>30, the regular stroke is 60 mm. Check: the projection is less than the rod length. If you entered 100 mm, you used the hypotenuse rather than its horizontal component.
+$h=-30$ mm and $x=0+\sqrt{10000-900}=95.39392014$ mm. As 100>30, the regular stroke is 60 mm. Check: the projection is less than the rod length. If you entered 100 mm, you used the hypotenuse rather than its horizontal component.
 
 <!-- reveal: M04-P005-solution -->
 ### Offset engine — worked steps
 
 ![40 mm crank at 90 degrees, 120 mm rod and 30 mm offset, with projection triangle.](../assets/p005-offset.svg)
 
-Given r=40 mm, l=120 mm, e=+30 mm, q=90°, b=+1. The crank pin is A=(0,40) mm. The vertical difference h=30−40=−10 mm. Then (p=\sqrt{120^2-10^2}=119.58260743\) mm, so (x=119.58\) mm. Because 120>40+30, use regular extrema. (x_o=\sqrt{160^2-30^2}=157.16233646\) mm and (x_i=\sqrt{80^2-30^2}=74.16198487\) mm. Subtract unrounded values: S=83.00035158 mm, or 83.00 mm. Check: x lies between the extremes and AB has length 120 mm.
+Given r=40 mm, l=120 mm, e=+30 mm, q=90°, b=+1. The crank pin is A=(0,40) mm. The vertical difference h=30−40=−10 mm. Then $p=\sqrt{120^2-10^2}=119.58260743$ mm, so $x=119.58$ mm. Because 120>40+30, use regular extrema. $x_o=\sqrt{160^2-30^2}=157.16233646$ mm and $x_i=\sqrt{80^2-30^2}=74.16198487$ mm. Subtract unrounded values: S=83.00035158 mm, or 83.00 mm. Check: x lies between the extremes and AB has length 120 mm.
 
 <!-- hint: M04-P006-h1 --> **Hint 1.** Locate A at 30°; F is 20 mm above O.
 <!-- hint: M04-P006-h2 --> **Hint 2.** Change only the sign of the projection for the second root.
-<!-- hint: M04-P006-h3 --> **Hint 3.** Substitute (h=20-30\sin30°=5\) mm and use (|OB|=130,70\) mm at extrema.
+<!-- hint: M04-P006-h3 --> **Hint 3.** Substitute $h=20-30\sin30°=5$ mm and use $\vert OB\vert =130,70$ mm at extrema.
 <!-- reveal: M04-P006-solution -->
-A=(25.98076211,15) mm. (p=\pm\sqrt{100^2-5^2}\). Thus (x_+=125.85568389\) mm, (x_-=-73.89415966\) mm. The positive-side extremes are (sqrt{130^2-20^2}\) and (sqrt{70^2-20^2}\) mm, giving S=61.37028646 mm for either branch. Check: both roots have identical squared rod length; the difference between roots at a single angle is not the full stroke.
+A=(25.98076211,15) mm. $p=\pm\sqrt{100^2-5^2}$. Thus $x_+=125.85568389$ mm, $x_-=-73.89415966$ mm. The positive-side extremes are $sqrt{130^2-20^2}$ and $sqrt{70^2-20^2}$ mm, giving S=61.37028646 mm for either branch. Check: both roots have identical squared rod length; the difference between roots at a single angle is not the full stroke.
 
 <!-- reveal: M04-P007-solution -->
 ### Rotary arrangement — worked steps
 
-![Crank held along +x, guide vertical, right triangle from A to B.](../assets/p007-crank.svg)
+![Crank held along +x, guide vertical, right triangle from A to B.](../assets/f03-crank-projection.svg)
 
-Given r=50 mm, l=150 mm, q=90°. The guide direction is u=(0,1) and the fixed A=(50,0) mm. Its projection onto u is zero, and the perpendicular distance to the guide is 50 mm. Hence (s=\sqrt{150^2-50^2}=141.42135624\) mm. (B=su=(0,141.42135624)\) mm. Check: AB squared is (50^2+141.42135624^2\), approximately (150^2\). Do not report B as (s,0).
+Given r=50 mm, l=150 mm, q=90°. The guide direction is u=(0,1) and the fixed A=(50,0) mm. Its projection onto u is zero, and the perpendicular distance to the guide is 50 mm. Hence $s=\sqrt{150^2-50^2}=141.42135624$ mm. $B=su=(0,141.42135624)$ mm. Check: AB squared is $50^2+141.42135624^2$, approximately $150^2$. Do not report B as (s,0).
 
 <!-- hint: M04-P008-h1 --> **Hint 1.** Hold O and A fixed; q is the guide angle.
 <!-- hint: M04-P008-h2 --> **Hint 2.** Project A onto u and its perpendicular.
-<!-- hint: M04-P008-h3 --> **Hint 3.** Use (40\cos120°=-20\) mm, then (B=(s\cos120°,s\sin120°)\).
+<!-- hint: M04-P008-h3 --> **Hint 3.** Use $40\cos120°=-20$ mm, then $B=(s\cos120°,s\sin120°)$.
 <!-- reveal: M04-P008-solution -->
-(s=-20+\sqrt{100^2-40^2\sin^2120°}=73.80831520\) mm. (B=(-36.90415760,63.91987597)\) mm. Check: B lies on the ray at 120°, in quadrant II; AB is 100 mm. If B is in quadrant I, restore the sign of cosine.
+$s=-20+\sqrt{100^2-40^2\sin^2120°}=73.80831520$ mm. $B=(-36.90415760,63.91987597)$ mm. Check: B lies on the ray at 120°, in quadrant II; AB is 100 mm. If B is in quadrant I, restore the sign of cosine.
 
 <!-- reveal: M04-P009-solution -->
 ### Oscillating cylinder — worked steps
 
-![Rod AB horizontal and held, O 50 mm above A, and OB directed down to B.](../assets/p009-rod.svg)
+![Rod AB horizontal and held, O 50 mm above A, and OB directed down to B.](../assets/f03-rod-projection.svg)
 
-Given A=(0,0), B=(150,0) mm, O=(0,50) mm. Then (v=(150,-50)\) mm, (s=\sqrt{150^2+50^2}=158.11388301\) mm. (\alpha=\operatorname{atan2}(-50,150)=-18.43494882°\). Because r<l, the guide swings. The extrema are 100 and 200 mm, giving S=100 mm. Check: the guide slopes down to the right and its angle is negative.
+Given A=(0,0), B=(150,0) mm, O=(0,50) mm. Then $v=(150,-50)$ mm, $s=\sqrt{150^2+50^2}=158.11388301$ mm. $\alpha=\operatorname{atan2}(-50,150)=-18.43494882°$. Because r<l, the guide swings. The extrema are 100 and 200 mm, giving S=100 mm. Check: the guide slopes down to the right and its angle is negative.
 
 <!-- hint: M04-P010-h1 --> **Hint 1.** A, not O, is the ground origin here.
 <!-- hint: M04-P010-h2 --> **Hint 2.** Calculate O and subtract it from B.
-<!-- hint: M04-P010-h3 --> **Hint 3.** Use (v=(120-30\cos60°,-30\sin60°)\) mm.
+<!-- hint: M04-P010-h3 --> **Hint 3.** Use $v=(120-30\cos60°,-30\sin60°)$ mm.
 <!-- reveal: M04-P010-solution -->
-O=(15,25.98076211) mm; (v=(105,-25.98076211)\) mm. OB=108.16653826 mm; (\alpha=-13.89788625°\). The regular relative stroke, if checked, is 60 mm. Check: OB is between 90 and 150 mm.
+O=(15,25.98076211) mm; $v=(105,-25.98076211)$ mm. OB=108.16653826 mm; $\alpha=-13.89788625°$. The regular relative stroke, if checked, is 60 mm. Check: OB is between 90 and 150 mm.
 
 <!-- reveal: M04-P020-solution -->
 ### Pump — worked steps
 
-![Fixed slider B at origin, moving O to the left and vertical crank at 90 degrees.](../assets/p020-slider.svg)
+![Fixed slider B at origin, moving O to the left and vertical crank at 90 degrees.](../assets/f03-slider-projection.svg)
 
-Given B=(0,0), r=50 mm, l=150 mm, q=90°, positive root. The crank pin is directly above O, so (s=\sqrt{150^2-50^2}=141.42135624\) mm. Thus O=(−141.42135624,0) mm, A=(−141.42135624,50) mm and B=(0,0). The relative stroke is 100 mm, also the distance moved by O between extremes. Check: the signs of O and s are opposite.
+Given B=(0,0), r=50 mm, l=150 mm, q=90°, positive root. The crank pin is directly above O, so $s=\sqrt{150^2-50^2}=141.42135624$ mm. Thus O=(−141.42135624,0) mm, A=(−141.42135624,50) mm and B=(0,0). The relative stroke is 100 mm, also the distance moved by O between extremes. Check: the signs of O and s are opposite.
 
 <!-- hint: M04-P021-h1 --> **Hint 1.** B remains at the origin.
 <!-- hint: M04-P021-h2 --> **Hint 2.** Obtain the centered s first, then negate it for O.
-<!-- hint: M04-P021-h3 --> **Hint 3.** Substitute (\sqrt{90^2-30^2}\) mm and add the crank vector to O.
+<!-- hint: M04-P021-h3 --> **Hint 3.** Substitute $\sqrt{90^2-30^2}$ mm and add the crank vector to O.
 <!-- reveal: M04-P021-solution -->
 s=84.85281374 mm, O=(−84.85281374,0) mm, A=(−84.85281374,30) mm; stroke=60 mm. Check: OA=30 mm and AB=90 mm. A positive s does not put the moving pivot to the right of B.
 
 <!-- reveal: M04-P017-solution -->
 ### Checking assembly — worked steps
-At 90° the vertical separation is 100 mm. D=60²−100²=−6400 mm², so no real intersection exists. At the first tangent (\sin q=60/100\), q≈36.8699°. D=0 by the event geometry; (x=100\cos q=80\) mm. Both roots meet, but a full regular turn is unavailable. Check the circle and guide: the radius is perpendicular to the guide at the contact. Use the event rather than the rounded angle for an exact tangent observation.
+At 90° the vertical separation is 100 mm. D=60²−100²=−6400 mm², so no real intersection exists. At the first tangent $\sin q=60/100$, q≈36.8699°. D=0 by the event geometry; $x=100\cos q=80$ mm. Both roots meet, but a full regular turn is unavailable. Check the circle and guide: the radius is perpendicular to the guide at the contact. Use the event rather than the rounded angle for an exact tangent observation.
 
 <!-- hint: M04-P018-h1 --> **Hint 1.** Draw A at the origin, then place O and B.
 <!-- hint: M04-P018-h2 --> **Hint 2.** Find the vector B−O.
@@ -568,7 +568,7 @@ At 0° x=60−180=−120 mm. At 180° x=−60−180=−240 mm. S=120 mm. Both ar
 
 <!-- hint: M04-P013-h1 --> **Hint.** Compute the two positive horizontal magnitudes at collinearity, then reflect the coordinates and angles across the vertical axis.
 <!-- reveal: M04-P013-solution -->
-At 90°, (x=-\sqrt{120^2-10^2}=-119.58260743\) mm. Positive magnitudes at the outer and inner extremes are 157.16233646 and 74.16198487 mm. Negative-branch minimum x=−157.16233646 mm at 169.19307713°, maximum x=−74.16198487 mm at 337.97568716°. S=83.00035158 mm. Require x, both signed extrema, both corresponding angles and S. If the angles are 0° and 180°, remember the offset; if the offset is reflected, note reflection in y leaves its height unchanged.
+At 90°, $x=-\sqrt{120^2-10^2}=-119.58260743$ mm. Positive magnitudes at the outer and inner extremes are 157.16233646 and 74.16198487 mm. Negative-branch minimum x=−157.16233646 mm at 169.19307713°, maximum x=−74.16198487 mm at 337.97568716°. S=83.00035158 mm. Require x, both signed extrema, both corresponding angles and S. If the angles are 0° and 180°, remember the offset; if the offset is reflected, note reflection in y leaves its height unchanged.
 
 <!-- hint: M04-P014-h1 --> **Hint.** O lies on the negative x-axis; form B−O.
 <!-- reveal: M04-P014-solution -->
@@ -576,11 +576,11 @@ O=(−50,0) mm, B=(150,0) mm, hence OB=200 mm. A and B are fixed on L3. The guid
 
 <!-- hint: M04-P015-h1 --> **Hint.** Use B as origin and calculate the signed relative s before finding O.
 <!-- reveal: M04-P015-solution -->
-(s=40\cos60°+\sqrt{110^2-40^2\sin^260°}=124.40306509\) mm. O=(−124.40306509,0) mm. L4 is fixed; L1 translates. Require both body identifications and both O components. If O is positive, distinguish the coordinate of B relative to O from that of O relative to B.
+$s=40\cos60°+\sqrt{110^2-40^2\sin^260°}=124.40306509$ mm. O=(−124.40306509,0) mm. L4 is fixed; L1 translates. Require both body identifications and both O components. If O is positive, distinguish the coordinate of B relative to O from that of O relative to B.
 
 <!-- hint: M04-P016-h1 --> **Hint.** For (a) locate B relative to O's circle. For (b) project fixed A onto the rotating guide and resolve B in fixed x and y.
 <!-- reveal: M04-P016-solution -->
-(a) r>l, so the guide turns fully. O=(0,100) mm and B=(60,0) mm; OB=\(\sqrt{60^2+100^2}=116.61903790\) mm. (b) (s=40\cos150°+\sqrt{120^2-40^2\sin^2150°}=83.68057951\) mm. B=(−72.46950766,41.84028976) mm. Require both parts, the rotation classification, s/OB and both B coordinates. If you treated the guide angle as the crank angle, identify the held OA first.
+(a) r>l, so the guide turns fully. O=(0,100) mm and B=(60,0) mm; OB=$\sqrt{60^2+100^2}=116.61903790$ mm. (b) $s=40\cos150°+\sqrt{120^2-40^2\sin^2150°}=83.68057951$ mm. B=(−72.46950766,41.84028976) mm. Require both parts, the rotation classification, s/OB and both B coordinates. If you treated the guide angle as the crank angle, identify the held OA first.
 
 <!-- hint: M04-P019-h1 --> **Hint.** Compare l with the perpendicular separation at each specified angle, then compare l with the smallest and largest separations over a turn. In (c), compare O and B directly.
 <!-- reveal: M04-P019-solution -->
