@@ -54,7 +54,7 @@ All original numerical problems and fixture families checked independently; hist
 | Retained fixture IDs | Coverage, outcome and limitations |
 |---|---|
 | V001–V009 | All original valid and diagnostic dyad cases recomputed, including both V009 variants, V003 signed/zero. Geometry comparator passed. |
-| V010–V013 | Eight original R/S nominal runs including two/three modes recomputed in 70-digit Python and binary64 (four distinct R/S runs; eight across R/S/T/U). Target A/B checked, regular interval reference. |
+| V010–V013 | Four original R/S nominal runs including two/three modes recomputed in 70-digit Python and binary64 (eight across R/S/T/U). Target A/B checked, regular interval reference. |
 | V014–V016 | Branch defect, mount/angle design rejections reproduced. |
 | V017–V019 | T/U two/three, scale and original zero-offset rejections reproduced; historical P012 keys retained. |
 | V020 | Four 3-position families sampled with 1/.5/.25° reference grids, max .5→.25 envelope delta .00014258778278986028 mm. Exact special coordinate dedup is a separate runtime obligation. |
