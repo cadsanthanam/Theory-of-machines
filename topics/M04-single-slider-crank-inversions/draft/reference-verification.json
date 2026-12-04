@@ -1,0 +1,7548 @@
+{
+  "topic": "M04",
+  "baseline": "3c67de91bd9eb09f6242739a9092494cd6e3c6d4",
+  "baselineBlob": "5e5d3782fe6151d3e00265b153631298f321e4e1",
+  "date": "2026-12-04",
+  "status": "independent arithmetic review; not runtime tests or faculty signoff",
+  "method": {
+    "executed": "Python mpmath 90 decimal digits: authored nominal decimal values, perpendicular circle-line projection and coordinate transforms; exact cardinal angles; outputs converted to binary64 for recording. Python Fraction exact binary64 comparisons; 90-digit trig at adjacent angles; separate binary64 sweep of 1-degree poses with explicit cutoff. Additional 80-digit transform and isolated-angle computations.",
+    "rowColumns": [
+      "ID",
+      "mode",
+      "r_m",
+      "l_m",
+      "e_m",
+      "requestedBranch",
+      "q_deg",
+      "outputs"
+    ],
+    "outputColumns": [
+      "s_m",
+      "O_x_m",
+      "O_y_m",
+      "A_x_m",
+      "A_y_m",
+      "B_x_m",
+      "B_y_m",
+      "axis_deg",
+      "regularStroke_m",
+      "referenceStatus"
+    ],
+    "nullMeaning": "not defined or not calculated in reference row; no fabricated zero",
+    "comparisonTolerance": {
+      "lengthAtol_m": 1e-10,
+      "relative": 1e-8,
+      "angleAtol_rad": 1e-10,
+      "normalizedClosure": 1e-9,
+      "status": "exact, no epsilon snapping",
+      "learnerLength_m": 0.0001,
+      "learnerAngle_deg": 0.1
+    }
+  },
+  "rows": [
+    [
+      "F01a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      0,
+      [
+        0.2,
+        0,
+        0,
+        0.05,
+        0,
+        0.2,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F01b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      180,
+      [
+        0.1,
+        0,
+        0,
+        -0.05,
+        0,
+        0.1,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F02a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        0,
+        0,
+        0.025,
+        0.04330127018922193,
+        0.1686140661634507,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F02b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      -1,
+      60,
+      [
+        -0.11861406616345072,
+        0,
+        0,
+        0.025,
+        0.04330127018922193,
+        -0.11861406616345072,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F03a",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      1,
+      90,
+      [
+        0.11958260743101398,
+        0,
+        0,
+        0,
+        0.04,
+        0.11958260743101398,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F03b",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      1,
+      270,
+      [
+        0.09746794344808964,
+        0,
+        0,
+        0,
+        -0.04,
+        0.09746794344808964,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F04",
+      "frame",
+      0.04,
+      0.12,
+      0.03,
+      -1,
+      90,
+      [
+        -0.11958260743101398,
+        0,
+        0,
+        0,
+        0.04,
+        -0.11958260743101398,
+        0.03,
+        0,
+        0.08300035158406048,
+        "valid"
+      ]
+    ],
+    [
+      "F05",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F07",
+      "frame",
+      0.06,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        0,
+        0,
+        0,
+        0,
+        0.06,
+        0,
+        0,
+        0,
+        null,
+        "tangent"
+      ]
+    ],
+    [
+      "F08-replacement",
+      "frame",
+      0.03125,
+      0.046875,
+      0.078125,
+      1,
+      90,
+      [
+        0,
+        0,
+        0,
+        0,
+        0.03125,
+        0,
+        0.078125,
+        0,
+        null,
+        "tangent"
+      ]
+    ],
+    [
+      "F09",
+      "rod",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.15811388300841897,
+        0,
+        0.05,
+        0,
+        0,
+        0.15,
+        0,
+        -18.43494882292201,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F10",
+      "rod",
+      0.06,
+      0.06,
+      0,
+      1,
+      0,
+      [
+        0,
+        0.06,
+        0,
+        0,
+        0,
+        0.06,
+        0,
+        null,
+        null,
+        "underdetermined"
+      ]
+    ],
+    [
+      "F11",
+      "rod",
+      0.1,
+      0.06,
+      0,
+      1,
+      90,
+      [
+        0.116619037896906,
+        0,
+        0.1,
+        0,
+        0,
+        0.06,
+        0,
+        -59.036243467926475,
+        0.12,
+        "valid"
+      ]
+    ],
+    [
+      "F12",
+      "frame",
+      0.03,
+      0.1,
+      0.02,
+      1,
+      30,
+      [
+        0.12585568389072405,
+        0,
+        0,
+        0.02598076211353316,
+        0.015,
+        0.12585568389072405,
+        0.02,
+        0,
+        0.0613702864616576,
+        "valid"
+      ]
+    ],
+    [
+      "F13",
+      "crank",
+      0.04,
+      0.1,
+      0,
+      1,
+      120,
+      [
+        0.07380831519646859,
+        0,
+        0,
+        0.04,
+        0,
+        -0.036904157598234295,
+        0.06391987597067084,
+        120,
+        0.08,
+        "valid"
+      ]
+    ],
+    [
+      "F14",
+      "slider",
+      0.03,
+      0.09,
+      0,
+      1,
+      90,
+      [
+        0.08485281374238571,
+        -0.08485281374238571,
+        0,
+        -0.08485281374238571,
+        0.03,
+        0,
+        0,
+        0,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F15",
+      "frame",
+      0.03,
+      0.1,
+      0,
+      1,
+      90,
+      [
+        0.09539392014169457,
+        0,
+        0,
+        0,
+        0.03,
+        0.09539392014169457,
+        0,
+        0,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F16",
+      "rod",
+      0.03,
+      0.12,
+      0,
+      1,
+      60,
+      [
+        0.10816653826391968,
+        0.015,
+        0.02598076211353316,
+        0,
+        0,
+        0.12,
+        0,
+        -13.897886248013984,
+        0.06,
+        "valid"
+      ]
+    ],
+    [
+      "F17",
+      "frame",
+      0.06,
+      0.18,
+      0,
+      -1,
+      0,
+      [
+        -0.12,
+        0,
+        0,
+        0.06,
+        0,
+        -0.12,
+        0,
+        0,
+        0.12,
+        "valid"
+      ]
+    ],
+    [
+      "F18a",
+      "crank",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0.05,
+        0,
+        0,
+        0.1414213562373095,
+        90,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F18b",
+      "slider",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        -0.1414213562373095,
+        0,
+        -0.1414213562373095,
+        0.05,
+        0,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F19",
+      "frame",
+      0.02,
+      0.04,
+      0.08,
+      1,
+      0,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F22",
+      "slider",
+      0.04,
+      0.11,
+      0,
+      1,
+      60,
+      [
+        0.12440306508910551,
+        -0.12440306508910551,
+        0,
+        -0.1044030650891055,
+        0.034641016151377546,
+        0,
+        0,
+        0,
+        0.08,
+        "valid"
+      ]
+    ],
+    [
+      "P002",
+      "slider",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        -0.1686140661634507,
+        0,
+        -0.1436140661634507,
+        0.04330127018922193,
+        0,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "P011",
+      "crank",
+      0.05,
+      0.15,
+      0,
+      1,
+      60,
+      [
+        0.1686140661634507,
+        0,
+        0,
+        0.05,
+        0,
+        0.08430703308172535,
+        0.14602406473293847,
+        60,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "P014",
+      "rod",
+      0.05,
+      0.15,
+      0,
+      1,
+      180,
+      [
+        0.2,
+        -0.05,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "A004plus",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      1,
+      180,
+      [
+        -0.04,
+        0,
+        0,
+        -0.1,
+        0,
+        -0.04,
+        0,
+        0,
+        null,
+        "valid"
+      ]
+    ],
+    [
+      "A004minus",
+      "frame",
+      0.1,
+      0.06,
+      0,
+      -1,
+      180,
+      [
+        -0.16,
+        0,
+        0,
+        -0.1,
+        0,
+        -0.16,
+        0,
+        0,
+        null,
+        "valid"
+      ]
+    ],
+    [
+      "F26a",
+      "frame",
+      0.05,
+      0.15,
+      0.03,
+      1,
+      90,
+      [
+        0.14866068747318506,
+        0,
+        0,
+        0,
+        0.05,
+        0.14866068747318506,
+        0.03,
+        0,
+        0.10234327919115732,
+        "valid"
+      ]
+    ],
+    [
+      "F26b",
+      "frame",
+      0.05,
+      0.15,
+      0.03,
+      1,
+      270,
+      [
+        0.1268857754044952,
+        0,
+        0,
+        0,
+        -0.05,
+        0.1268857754044952,
+        0.03,
+        0,
+        0.10234327919115732,
+        "valid"
+      ]
+    ],
+    [
+      "F27a",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      90,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0,
+        0.05,
+        0.1414213562373095,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F27b",
+      "frame",
+      0.05,
+      0.15,
+      0,
+      1,
+      270,
+      [
+        0.1414213562373095,
+        0,
+        0,
+        0,
+        -0.05,
+        0.1414213562373095,
+        0,
+        0,
+        0.1,
+        "valid"
+      ]
+    ],
+    [
+      "F28",
+      "frame",
+      0.03125,
+      0.046875,
+      0.079,
+      1,
+      90,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F29",
+      "rod",
+      0.0625,
+      0.0625,
+      0,
+      1,
+      0,
+      [
+        0,
+        0.0625,
+        0,
+        0,
+        0,
+        0.0625,
+        0,
+        null,
+        null,
+        "underdetermined"
+      ]
+    ]
+  ],
+  "special": [
+    {
+      "id": "F06",
+      "inputs": [
+        "frame",
+        0.1,
+        0.06,
+        0,
+        1
+      ],
+      "eventDeg": "36.86989764584402129686",
+      "x_m": 0.08,
+      "method": "decimal right triangle; exact symbolic event; remaining events π−a, π+a, 2π−a; feasible intervals [0,a],[π−a,π+a],[2π−a,2π]"
+    },
+    {
+      "id": "F23",
+      "inputs": [
+        "rod",
+        0.05,
+        0.15,
+        0,
+        1
+      ],
+      "q_deg": "70.52877936550930863075",
+      "alpha_deg": "-19.47122063449069136925",
+      "swing_deg": "38.94244126898138273849"
+    },
+    {
+      "id": "F24",
+      "inputs": [
+        "frame",
+        0.04,
+        0.12,
+        0.03,
+        1
+      ],
+      "xmax_m": "0.1571623364550171098022",
+      "xmin_m": "0.07416198487095662948711",
+      "outer_deg": "10.80692287486034150059",
+      "inner_deg": "202.0243128370421625613"
+    },
+    {
+      "id": "P012-extra",
+      "inputs": [
+        "frame",
+        0.06,
+        0.18,
+        0,
+        -1,
+        180
+      ],
+      "s_m": -0.24,
+      "stroke_m": 0.12,
+      "method": "exact hand subtraction"
+    },
+    {
+      "id": "A001-mapped",
+      "inputs": [
+        "frame",
+        0.05,
+        0.15,
+        0,
+        1,
+        60
+      ],
+      "s_m": 0.1686140661634507,
+      "beta_deg": -16.778654880960357,
+      "crank_q_deg": 300,
+      "rod_q_deg": 256.77865488096035,
+      "slider_q_deg": 60,
+      "rod_O_m": [
+        -0.011435677693908453,
+        -0.04867468824431282
+      ],
+      "method": "80-digit rotation of translated anchors"
+    }
+  ],
+  "historicalF08": {
+    "r": 0.02,
+    "l": 0.06,
+    "e": 0.08,
+    "exactBinaryGapFraction": "-1/288230376151711744",
+    "gap_m": -3.469446951953614e-18,
+    "actual": "no assembly",
+    "historicalExpected": "isolated tangent",
+    "disposition": "FAIL original numerical equality under exact binary64 semantics; exact dyadic replacement"
+  },
+  "adjacentBinary64": {
+    "columns": [
+      "case",
+      "e_m",
+      "r+l-|e|_m",
+      "l-r-|e|_m",
+      "referenceClass"
+    ],
+    "r_l": {
+      "isolated": [
+        0.03125,
+        0.046875
+      ],
+      "regular": [
+        0.03125,
+        0.0625
+      ],
+      "historical": [
+        0.02,
+        0.06
+      ]
+    },
+    "rows": [
+      [
+        "isolated",
+        0.07812499999999999,
+        1.3877787807814457e-17,
+        -0.062499999999999986,
+        "event-limited"
+      ],
+      [
+        "isolated",
+        0.078125,
+        0,
+        -0.0625,
+        "isolated"
+      ],
+      [
+        "isolated",
+        0.07812500000000001,
+        -1.3877787807814457e-17,
+        -0.06250000000000001,
+        "none"
+      ],
+      [
+        "regular",
+        0.031249999999999997,
+        0.0625,
+        3.469446951953614e-18,
+        "regular"
+      ],
+      [
+        "regular",
+        0.03125,
+        0.0625,
+        0,
+        "event-limited"
+      ],
+      [
+        "regular",
+        0.03125000000000001,
+        0.06249999999999999,
+        -6.938893903907228e-18,
+        "event-limited"
+      ],
+      [
+        "historical",
+        0.07999999999999999,
+        1.0408340855860843e-17,
+        -0.039999999999999994,
+        "event-limited"
+      ],
+      [
+        "historical",
+        0.08,
+        -3.469446951953614e-18,
+        -0.04000000000000001,
+        "none"
+      ],
+      [
+        "historical",
+        0.08000000000000002,
+        -1.734723475976807e-17,
+        -0.04000000000000002,
+        "none"
+      ]
+    ],
+    "rodR_m": 0.0625,
+    "rodRows": [
+      [
+        0.06249999999999999,
+        -6.938893903907228e-18,
+        "rotating"
+      ],
+      [
+        0.0625,
+        0,
+        "underdetermined at seam"
+      ],
+      [
+        0.06250000000000001,
+        1.3877787807814457e-17,
+        "oscillating"
+      ]
+    ],
+    "eventNeighbors": {
+      "inputs": [
+        0.1,
+        0.06,
+        0
+      ],
+      "columns": [
+        "ordinary q_rad",
+        "D_m2",
+        "mathematicalClass"
+      ],
+      "rows": [
+        [
+          0.6435011087932843,
+          "5.51694225358921581505182e-19",
+          "feasible"
+        ],
+        [
+          0.6435011087932844,
+          "-5.14119878281228771273095e-19",
+          "infeasible"
+        ],
+        [
+          0.6435011087932845,
+          "-1.5799339819213791930767e-18",
+          "infeasible"
+        ]
+      ],
+      "note": "Middle value is nearest representable event coordinate. A symbolic event alias must be explicitly identified, not claimed as literal zero discriminant."
+    },
+    "nearIsolated": [
+      {
+        "e": 0.07812499999999999,
+        "ratio": "0.9999999999999995559107901",
+        "eventRadians": [
+          "1.570796296992574231536008",
+          "1.570796356597219006926635"
+        ]
+      },
+      {
+        "e": 0.078125,
+        "ratio": "1.0",
+        "eventRadians": [
+          "1.570796326794896619231322"
+        ]
+      },
+      {
+        "e": 0.07812500000000001,
+        "ratio": "1.00000000000000044408921",
+        "eventRadians": []
+      }
+    ],
+    "rodNear": {
+      "r": 0.0625,
+      "l": 0.0625,
+      "rows": [
+        [
+          1e-10,
+          "6.25000000000000023e-12",
+          "-1.57079632674489662"
+        ],
+        [
+          1e-12,
+          "6.24999999999999987e-14",
+          "-1.57079632679439662"
+        ],
+        [
+          5e-324,
+          "3.0879102865077909e-325",
+          "-1.57079632679489662"
+        ]
+      ],
+      "columns": [
+        "q_rad",
+        "true_s_m",
+        "true_alpha_rad"
+      ],
+      "note": "last nonzero distance below representable range; fail closed, not coincidence"
+    },
+    "rodWrap": {
+      "r": 0.1,
+      "l": 0.06,
+      "rows": [
+        [
+          0,
+          3.141592653589793
+        ],
+        [
+          0.000001,
+          -3.141590153589793
+        ],
+        [
+          3.141592653589793,
+          -7.654042494670958e-17
+        ],
+        [
+          6.283184307179586,
+          3.1415901535897923
+        ],
+        [
+          6.283185307179586,
+          3.141592653589793
+        ]
+      ],
+      "columns": [
+        "q_rad",
+        "axis_rad"
+      ],
+      "note": "binary64 atan2 with exact seam; π residual is trig roundoff, mathematical zero"
+    }
+  },
+  "sweep": {
+    "r_l_m": [
+      [
+        0.02,
+        0.04
+      ],
+      [
+        0.05,
+        0.15
+      ],
+      [
+        0.12,
+        0.3
+      ],
+      [
+        0.12,
+        0.04
+      ]
+    ],
+    "branches": [
+      -1,
+      1
+    ],
+    "q_deg": [
+      0,
+      360,
+      1
+    ],
+    "exclude": "D<=1e-14 m²",
+    "counts": {
+      "canonical": 2324,
+      "crank": 2324,
+      "slider": 2324,
+      "rodPositiveS": 1163,
+      "transformedTotal": 5811,
+      "centeredSymmetry": 2324
+    },
+    "maxNormalizedLengthClosure": 3.7007434154171886e-16,
+    "maxPositionOrLengthDiscrepancy_m": 2.914335439641036e-16,
+    "offsetInputs": [
+      [
+        0.04,
+        0.12,
+        0.03
+      ],
+      [
+        0.03,
+        0.1,
+        0.02
+      ],
+      [
+        0.12,
+        0.04,
+        0.03
+      ],
+      [
+        0.02,
+        0.06,
+        -0.08
+      ]
+    ],
+    "offsetCount": 1606,
+    "offsetMaxReflection_m": 1.942890293094024e-16,
+    "offsetMaxNormalizedClosure": 2.7755575615628914e-16,
+    "scope": "Counts reproduced. Maximum discrepancy is for this independent implementation, not the original execution; historical original maximum preserved in SSOT."
+  },
+  "grid": {
+    "case": "F03",
+    "exactStroke_m": 0.08300035158406048,
+    "columns": [
+      "step_deg",
+      "sampledStroke_m",
+      "absoluteError_m"
+    ],
+    "rows": [
+      [
+        2,
+        0.08299495963982939,
+        0.000005391944231089574
+      ],
+      [
+        1,
+        0.0830000407729255,
+        3.10811134981992e-7
+      ],
+      [
+        0.5,
+        0.0830000407729255,
+        3.10811134981992e-7
+      ],
+      [
+        0.25,
+        0.08300032219675843,
+        2.9387302050154496e-8
+      ]
+    ]
+  },
+  "coverage": {
+    "problems": {
+      "P001": "topology and F01",
+      "P002": "P002 row",
+      "P003": "F01",
+      "P004": "F15",
+      "P005": "F03",
+      "P006": "F12",
+      "P007": "F18a",
+      "P008": "F13",
+      "P009": "F09",
+      "P010": "F16",
+      "P011": "P011 row and topology",
+      "P012": "F17 plus hand second dead centre",
+      "P013": "F04",
+      "P014": "P014 row",
+      "P015": "F22",
+      "P016": "F11",
+      "P017": "F05/F06",
+      "P018": "F10",
+      "P019": "historical F08 fails exact equality; replacement F08; expanded independent diagnostic classification F28/F29",
+      "P020": "F18b",
+      "P021": "F14"
+    },
+    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests; F25 exact binary64 counterexample, F26/F27 fresh offset/centered contrast, additional continuous-domain edge probes and direct chart sweep. F28/F29 expanded unseen assessment exact rational predicates.",
+    "invalidPolicy": {
+      "F20": [
+        "rod nonzero e",
+        "rod branch -1",
+        "r=0"
+      ],
+      "F21": [
+        "nonfinite q",
+        "q>2π",
+        "unknown metadata/key",
+        "crank nonzero e"
+      ],
+      "expected": "invalid-input",
+      "status": "reviewed, runtime unexecuted"
+    },
+    "limitations": [
+      "No implemented solver, interval certificate or runtime schema tested.",
+      "Full directed orientation and per-query interval admission runtime verification remains blocked.",
+      "Only relevant source scope inspected; publication rights and independent faculty review blocked.",
+      "No numerical derivative solver, dynamics, graphical or browser tests."
+    ]
+  },
+  "directChartSweep": {
+    "method": "Independent binary64 circle/line projection in crank/slider ground frames and direct distance/atan2 in rod ground frame compared with rotated/translated canonical poses. Same input lattice and discriminant cutoff as sweep. Compare all three anchor positions, s, directed axis, crank and connecting-rod angles modulo 2π, and normalized lengths.",
+    "counts": {
+      "crank": 2324,
+      "slider": 2324,
+      "rod": 1163
+    },
+    "max": {
+      "crank": {
+        "position_m": 2.9504581591051765e-16,
+        "travel_m": 1.3877787807814457e-16,
+        "angle_rad": 3.9968028886505635e-15,
+        "closure": 3.7007434154171886e-16
+      },
+      "slider": {
+        "position_m": 0,
+        "travel_m": 0,
+        "angle_rad": 4.440892098500626e-16,
+        "closure": 3.7007434154171886e-16
+      },
+      "rod": {
+        "position_m": 2.194270917860438e-16,
+        "travel_m": 2.220446049250313e-16,
+        "angle_rad": 2.220446049250313e-15,
+        "closure": 1.1564823173178715e-16
+      }
+    },
+    "scope": "Reference arithmetic only, excluding near-tangencies as stated; not production solver or arbitrary-domain certification."
+  },
+  "revisedActivities": {
+    "A001": "sameShapeTransform in special data; four exact mapped chart cursors",
+    "A002": {
+      "centered": [
+        "F01a",
+        "F01b",
+        "F27a",
+        "F27b"
+      ],
+      "offset": [
+        "F26a",
+        "F26b"
+      ],
+      "analyticExtrema": {
+        "x_min_m": "0.0953939201416945649152621586023226540254623425250545753908151852910362552305650721827782176",
+        "x_max_m": "0.197737199332851885115480022995246555300507822875441323015193122624881675608658397131171667",
+        "q_min_deg": "197.457603123722092290246045792444941821663644014652047206194279240339587018069269379005152",
+        "q_max_deg": "8.6269265586786377690081747853221310000523363779556726200783509258534416102319789877274162",
+        "stroke_m": "0.102343279191157320200217864392923901275045480350386747624377937333845420378093324948393449"
+      }
+    },
+    "A003": {
+      "q90": [
+        "F18a",
+        "F09",
+        "F18b"
+      ],
+      "q180": {
+        "columns": [
+          "mode",
+          "O",
+          "A",
+          "B",
+          "s_m",
+          "axis_rad",
+          "crank_rad",
+          "rod_rad"
+        ],
+        "actualBinary64": [
+          [
+            "crank",
+            [
+              0,
+              0
+            ],
+            [
+              0.05,
+              0
+            ],
+            [
+              -0.09999999999999999,
+              1.2246467991473531e-17
+            ],
+            0.09999999999999999,
+            3.141592653589793,
+            0,
+            3.141592653589793
+          ],
+          [
+            "rod",
+            [
+              -0.05,
+              6.123233995736766e-18
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0.15,
+              0
+            ],
+            0.2,
+            -3.061616997868383e-17,
+            -1.2246467991473532e-16,
+            0
+          ],
+          [
+            "slider",
+            [
+              -0.09999999999999999,
+              0
+            ],
+            [
+              -0.15,
+              6.123233995736766e-18
+            ],
+            [
+              0,
+              0
+            ],
+            0.09999999999999999,
+            0,
+            3.141592653589793,
+            -4.0821559971578444e-17
+          ]
+        ],
+        "note": "ordinary binary64 trig roundoff; exact cardinal convention specified in SSOT"
+      }
+    },
+    "A004": [
+      "F05",
+      "F06",
+      "A004plus",
+      "A004minus",
+      "F10"
+    ]
+  },
+  "P019Additional": {
+    "F28": {
+      "minimumSeparation_m": 0.04775,
+      "exactGapAboveRod_m": 0.0008750000000000008,
+      "exactGapFraction": "63050394783187/72057594037927936",
+      "method": "Python Fraction exact binary64 values, e-r-l"
+    },
+    "F29": {
+      "method": "Python Fraction exact difference l-r=0 at q=0; fixed anchors coincide",
+      "s_m": 0,
+      "orientation": null
+    }
+  },
+  "finalReReview": {
+    "baseline": "9e7499dbb96930f0dd53312648d7fc809a36cf3d",
+    "previousEvidenceBlob": "3f05538dd9f910a19543b825eff6109b0a99963a",
+    "status": "reference arithmetic; no runtime implementation/certification",
+    "method": "New executed JS binary64 direct world-frame circle/line intersection via projection and independent Cartesian anchors, slider solves for A on horizontal line centered on fixed B; rod uses vector norm. Exact IEEE-754 dyadic integer predicates for length comparisons and cardinal gaps (reference lattice lengths multiples of 2^-174; not arbitrary-input arithmetic). Ordinary nominal noncardinal trig uses binary64; high-precision Python probes recorded separately. Previous rows retained unchanged as history; null prior fields not treated as numerical comparison. S2 tangent is valid plus event kind, prior 'tangent' is a historical reference label. Angles theta=[theta1,theta2,theta3,theta4] in radians; D in m²; all lengths m; closure normalized by max(r,l,|e|); null means not applicable or not certified on failure, never numerical zero. Nominal angles specified in degrees; exact cardinal conventions applied. Old comparison indices refer to historical outputColumns. Prior row status mapped to S2 before comparison.",
+    "oldRows": {
+      "count": 34,
+      "comparisons": 305,
+      "mismatches": [],
+      "maximumLengthError_m": 4.163336342344337e-17,
+      "maximumCircularAngleError_rad": 2.220446049250313e-16,
+      "maxNormalizedClosure": 2.7755575615628914e-16,
+      "records": [
+        {
+          "id": "F01a",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 0
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0225,
+          "p": 0.15,
+          "h": 0,
+          "s": 0.2,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.05,
+            0
+          ],
+          "B": [
+            0.2,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 1.8503717077085943e-16,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F01b",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 180
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0225,
+          "p": 0.15,
+          "h": 0,
+          "s": 0.09999999999999999,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            -0.05,
+            0
+          ],
+          "B": [
+            0.09999999999999999,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            3.141592653589793,
+            0,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              1.3877787807814457e-17
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              1.3877787807814457e-17
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F02a",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.020624999999999998,
+          "p": 0.1436140661634507,
+          "h": -0.04330127018922193,
+          "s": 0.1686140661634507,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.02500000000000001,
+            0.04330127018922193
+          ],
+          "B": [
+            0.1686140661634507,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.0471975511965976,
+            -0.29284277172857553,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 1.8503717077085943e-16,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              6.938893903907228e-18
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F02b",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": -1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.020624999999999998,
+          "p": -0.1436140661634507,
+          "h": -0.04330127018922193,
+          "s": -0.1186140661634507,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.02500000000000001,
+            0.04330127018922193
+          ],
+          "B": [
+            -0.1186140661634507,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.0471975511965976,
+            -2.8487498818612176,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 4.625929269271486e-17,
+          "oldComparison": [
+            [
+              0,
+              1.3877787807814457e-17
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              6.938893903907228e-18
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              1.3877787807814457e-17
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F03a",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.04,
+            "l": 0.12,
+            "e": 0.03,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.014299999999999998,
+          "p": 0.11958260743101397,
+          "h": -0.010000000000000002,
+          "s": 0.11958260743101397,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.04
+          ],
+          "B": [
+            0.11958260743101397,
+            0.03
+          ],
+          "F": [
+            0,
+            0.03
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.08343008661061503,
+            0
+          ],
+          "stroke": 0.08300035158406051,
+          "closure": 1.1564823173178715e-16,
+          "oldComparison": [
+            [
+              0,
+              1.3877787807814457e-17
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              1.3877787807814457e-17
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              2.7755575615628914e-17
+            ]
+          ]
+        },
+        {
+          "id": "F03b",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.04,
+            "l": 0.12,
+            "e": 0.03,
+            "b": 1,
+            "q_deg": 270
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0095,
+          "p": 0.09746794344808964,
+          "h": 0.07,
+          "s": 0.09746794344808964,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            -0.04
+          ],
+          "B": [
+            0.09746794344808964,
+            0.03
+          ],
+          "F": [
+            0,
+            0.03
+          ],
+          "theta": [
+            0,
+            -1.5707963267948966,
+            0.622826585412003,
+            0
+          ],
+          "stroke": 0.08300035158406051,
+          "closure": 1.1564823173178715e-16,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              2.7755575615628914e-17
+            ]
+          ]
+        },
+        {
+          "id": "F04",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.04,
+            "l": 0.12,
+            "e": 0.03,
+            "b": -1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.014299999999999998,
+          "p": -0.11958260743101397,
+          "h": -0.010000000000000002,
+          "s": -0.11958260743101397,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.04
+          ],
+          "B": [
+            -0.11958260743101397,
+            0.03
+          ],
+          "F": [
+            0,
+            0.03
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -3.058162566979178,
+            0
+          ],
+          "stroke": 0.08300035158406051,
+          "closure": 1.1564823173178715e-16,
+          "oldComparison": [
+            [
+              0,
+              1.3877787807814457e-17
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              1.3877787807814457e-17
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              2.7755575615628914e-17
+            ]
+          ]
+        },
+        {
+          "id": "F05",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.1,
+            "l": 0.06,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "infeasible",
+          "runStatus": "event-limited",
+          "kind": null,
+          "D": -0.006400000000000001,
+          "p": null,
+          "h": -0.1,
+          "s": null,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.1
+          ],
+          "B": null,
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            null,
+            0
+          ],
+          "stroke": null,
+          "closure": null,
+          "oldComparison": []
+        },
+        {
+          "id": "F07",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.06,
+            "l": 0.06,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "event-limited",
+          "kind": "branch-meeting",
+          "D": 0,
+          "p": 0,
+          "h": -0.06,
+          "s": 0,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.06
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -1.5707963267948966,
+            0
+          ],
+          "stroke": null,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F08-replacement",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.03125,
+            "l": 0.046875,
+            "e": 0.078125,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "event-limited",
+          "kind": "branch-meeting",
+          "D": 0,
+          "p": 0,
+          "h": 0.046875,
+          "s": 0,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.03125
+          ],
+          "B": [
+            0,
+            0.078125
+          ],
+          "F": [
+            0,
+            0.078125
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            1.5707963267948966,
+            0
+          ],
+          "stroke": null,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F09",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0.15811388300841897,
+          "O": [
+            0,
+            0.05
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.15,
+            0
+          ],
+          "F": null,
+          "theta": [
+            -0.32175055439664224,
+            -1.5707963267948966,
+            0,
+            -0.32175055439664224
+          ],
+          "stroke": 0.1,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              5.551115123125783e-17
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F10",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.06,
+            "l": 0.06,
+            "e": 0,
+            "b": 1,
+            "q_deg": 0
+          },
+          "status": "underdetermined",
+          "runStatus": "event-limited",
+          "kind": "coincident-anchors",
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0,
+          "O": [
+            0.06,
+            0
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.06,
+            0
+          ],
+          "F": null,
+          "theta": [
+            null,
+            3.141592653589793,
+            0,
+            null
+          ],
+          "stroke": null,
+          "closure": null,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F11",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.1,
+            "l": 0.06,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0.116619037896906,
+          "O": [
+            0,
+            0.1
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.06,
+            0
+          ],
+          "F": null,
+          "theta": [
+            -1.0303768265243125,
+            -1.5707963267948966,
+            0,
+            -1.0303768265243125
+          ],
+          "stroke": 0.12,
+          "closure": 6.938893903907228e-17,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              2.220446049250313e-16
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F12",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.03,
+            "l": 0.1,
+            "e": 0.02,
+            "b": 1,
+            "q_deg": 30
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.009975000000000001,
+          "p": 0.0998749217771909,
+          "h": 0.005000000000000003,
+          "s": 0.12585568389072405,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.02598076211353316,
+            0.014999999999999998
+          ],
+          "B": [
+            0.12585568389072405,
+            0.02
+          ],
+          "F": [
+            0,
+            0.02
+          ],
+          "theta": [
+            0,
+            0.5235987755982988,
+            0.05002085680577004,
+            0
+          ],
+          "stroke": 0.06137028646165761,
+          "closure": 2.7755575615628914e-16,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              1.734723475976807e-18
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F13",
+          "inputs": {
+            "mode": "crank",
+            "r": 0.04,
+            "l": 0.1,
+            "e": 0,
+            "b": 1,
+            "q_deg": 120
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.008800000000000002,
+          "p": 0.09380831519646861,
+          "h": null,
+          "s": 0.07380831519646862,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.04,
+            0
+          ],
+          "B": [
+            -0.036904157598234295,
+            0.06391987597067086
+          ],
+          "F": null,
+          "theta": [
+            2.0943951023931953,
+            0,
+            2.448136708282867,
+            2.0943951023931953
+          ],
+          "stroke": 0.08000000000000002,
+          "closure": 1.3877787807814457e-16,
+          "oldComparison": [
+            [
+              0,
+              2.7755575615628914e-17
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              2.7755575615628914e-17
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F14",
+          "inputs": {
+            "mode": "slider",
+            "r": 0.03,
+            "l": 0.09,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0072,
+          "p": 0.08485281374238571,
+          "h": null,
+          "s": 0.08485281374238571,
+          "O": [
+            -0.08485281374238571,
+            0
+          ],
+          "A": [
+            -0.08485281374238571,
+            0.03
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "F": null,
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.3398369094541219,
+            0
+          ],
+          "stroke": 0.06,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F15",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.03,
+            "l": 0.1,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0091,
+          "p": 0.09539392014169457,
+          "h": -0.03,
+          "s": 0.09539392014169457,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.03
+          ],
+          "B": [
+            0.09539392014169457,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.30469265401539747,
+            0
+          ],
+          "stroke": 0.06,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F16",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.03,
+            "l": 0.12,
+            "e": 0,
+            "b": 1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0.10816653826391968,
+          "O": [
+            0.015000000000000003,
+            0.025980762113533156
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.12,
+            0
+          ],
+          "F": null,
+          "theta": [
+            -0.24256387409548527,
+            -2.0943951023931957,
+            0,
+            -0.24256387409548527
+          ],
+          "stroke": 0.06,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              3.469446951953614e-18
+            ],
+            [
+              2,
+              3.469446951953614e-18
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F17",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.06,
+            "l": 0.18,
+            "e": 0,
+            "b": -1,
+            "q_deg": 0
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0324,
+          "p": -0.18,
+          "h": 0,
+          "s": -0.12,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.06,
+            0
+          ],
+          "B": [
+            -0.12,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            0,
+            3.141592653589793,
+            0
+          ],
+          "stroke": 0.12,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F18a",
+          "inputs": {
+            "mode": "crank",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.02,
+          "p": 0.1414213562373095,
+          "h": null,
+          "s": 0.1414213562373095,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.05,
+            0
+          ],
+          "B": [
+            0,
+            0.1414213562373095
+          ],
+          "F": null,
+          "theta": [
+            1.5707963267948966,
+            0,
+            1.9106332362490186,
+            1.5707963267948966
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F18b",
+          "inputs": {
+            "mode": "slider",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.02,
+          "p": 0.1414213562373095,
+          "h": null,
+          "s": 0.1414213562373095,
+          "O": [
+            -0.1414213562373095,
+            0
+          ],
+          "A": [
+            -0.1414213562373095,
+            0.05
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "F": null,
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.339836909454122,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F19",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.02,
+            "l": 0.04,
+            "e": 0.08,
+            "b": 1,
+            "q_deg": 0
+          },
+          "status": "infeasible",
+          "runStatus": "infeasible",
+          "kind": null,
+          "D": -0.0048,
+          "p": null,
+          "h": 0.08,
+          "s": null,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.02,
+            0
+          ],
+          "B": null,
+          "F": [
+            0,
+            0.08
+          ],
+          "theta": [
+            0,
+            0,
+            null,
+            0
+          ],
+          "stroke": null,
+          "closure": null,
+          "oldComparison": []
+        },
+        {
+          "id": "F22",
+          "inputs": {
+            "mode": "slider",
+            "r": 0.04,
+            "l": 0.11,
+            "e": 0,
+            "b": 1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.0109,
+          "p": 0.1044030650891055,
+          "h": null,
+          "s": 0.12440306508910551,
+          "O": [
+            -0.12440306508910551,
+            0
+          ],
+          "A": [
+            -0.1044030650891055,
+            0.034641016151377546
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "F": null,
+          "theta": [
+            0,
+            1.0471975511965976,
+            -0.3203706031575095,
+            0
+          ],
+          "stroke": 0.07999999999999999,
+          "closure": 6.30808536718839e-17,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "P002",
+          "inputs": {
+            "mode": "slider",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.020624999999999998,
+          "p": 0.1436140661634507,
+          "h": null,
+          "s": 0.1686140661634507,
+          "O": [
+            -0.1686140661634507,
+            0
+          ],
+          "A": [
+            -0.1436140661634507,
+            0.04330127018922193
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "F": null,
+          "theta": [
+            0,
+            1.0471975511965979,
+            -0.2928427717285755,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 4.625929269271486e-17,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "P011",
+          "inputs": {
+            "mode": "crank",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 60
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.020624999999999998,
+          "p": 0.1436140661634507,
+          "h": null,
+          "s": 0.1686140661634507,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0.05,
+            0
+          ],
+          "B": [
+            0.08430703308172537,
+            0.14602406473293844
+          ],
+          "F": null,
+          "theta": [
+            1.0471975511965976,
+            0,
+            1.3400403229251732,
+            1.0471975511965976
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              1.3877787807814457e-17
+            ],
+            [
+              6,
+              2.7755575615628914e-17
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "P014",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 180
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0.2,
+          "O": [
+            -0.05,
+            0
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.15,
+            0
+          ],
+          "F": null,
+          "theta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": 0.1,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "A004plus",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.1,
+            "l": 0.06,
+            "e": 0,
+            "b": 1,
+            "q_deg": 180
+          },
+          "status": "valid",
+          "runStatus": "event-limited",
+          "kind": null,
+          "D": 0.0036,
+          "p": 0.06,
+          "h": 0,
+          "s": -0.04000000000000001,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            -0.1,
+            0
+          ],
+          "B": [
+            -0.04000000000000001,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            3.141592653589793,
+            0,
+            0
+          ],
+          "stroke": null,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              6.938893903907228e-18
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              6.938893903907228e-18
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "A004minus",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.1,
+            "l": 0.06,
+            "e": 0,
+            "b": -1,
+            "q_deg": 180
+          },
+          "status": "valid",
+          "runStatus": "event-limited",
+          "kind": null,
+          "D": 0.0036,
+          "p": -0.06,
+          "h": 0,
+          "s": -0.16,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            -0.1,
+            0
+          ],
+          "B": [
+            -0.16,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            3.141592653589793,
+            3.141592653589793,
+            0
+          ],
+          "stroke": null,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "F26a",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0.03,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.022099999999999998,
+          "p": 0.14866068747318506,
+          "h": -0.020000000000000004,
+          "s": 0.14866068747318506,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.05
+          ],
+          "B": [
+            0.14866068747318506,
+            0.03
+          ],
+          "F": [
+            0,
+            0.03
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.13373158940994154,
+            0
+          ],
+          "stroke": 0.10234327919115736,
+          "closure": 1.8503717077085943e-16,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              4.163336342344337e-17
+            ]
+          ]
+        },
+        {
+          "id": "F26b",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0.03,
+            "b": 1,
+            "q_deg": 270
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.016099999999999996,
+          "p": 0.1268857754044952,
+          "h": 0.08,
+          "s": 0.1268857754044952,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            -0.05
+          ],
+          "B": [
+            0.1268857754044952,
+            0.03
+          ],
+          "F": [
+            0,
+            0.03
+          ],
+          "theta": [
+            0,
+            -1.5707963267948966,
+            0.5625362445438556,
+            0
+          ],
+          "stroke": 0.10234327919115736,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              4.163336342344337e-17
+            ]
+          ]
+        },
+        {
+          "id": "F27a",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.02,
+          "p": 0.1414213562373095,
+          "h": -0.05,
+          "s": 0.1414213562373095,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.05
+          ],
+          "B": [
+            0.1414213562373095,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            -0.339836909454122,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F27b",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.05,
+            "l": 0.15,
+            "e": 0,
+            "b": 1,
+            "q_deg": 270
+          },
+          "status": "valid",
+          "runStatus": "valid",
+          "kind": null,
+          "D": 0.02,
+          "p": 0.1414213562373095,
+          "h": 0.05,
+          "s": 0.1414213562373095,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            -0.05
+          ],
+          "B": [
+            0.1414213562373095,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ],
+          "theta": [
+            0,
+            -1.5707963267948966,
+            0.339836909454122,
+            0
+          ],
+          "stroke": 0.10000000000000002,
+          "closure": 0,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1.3877787807814457e-17
+            ]
+          ]
+        },
+        {
+          "id": "F28",
+          "inputs": {
+            "mode": "frame",
+            "r": 0.03125,
+            "l": 0.046875,
+            "e": 0.079,
+            "b": 1,
+            "q_deg": 90
+          },
+          "status": "infeasible",
+          "runStatus": "infeasible",
+          "kind": null,
+          "D": -0.00008279687500000008,
+          "p": null,
+          "h": 0.04775,
+          "s": null,
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0.03125
+          ],
+          "B": null,
+          "F": [
+            0,
+            0.079
+          ],
+          "theta": [
+            0,
+            1.5707963267948966,
+            null,
+            0
+          ],
+          "stroke": null,
+          "closure": null,
+          "oldComparison": []
+        },
+        {
+          "id": "F29",
+          "inputs": {
+            "mode": "rod",
+            "r": 0.0625,
+            "l": 0.0625,
+            "e": 0,
+            "b": 1,
+            "q_deg": 0
+          },
+          "status": "underdetermined",
+          "runStatus": "event-limited",
+          "kind": "coincident-anchors",
+          "D": null,
+          "p": null,
+          "h": null,
+          "s": 0,
+          "O": [
+            0.0625,
+            0
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0.0625,
+            0
+          ],
+          "F": null,
+          "theta": [
+            null,
+            3.141592653589793,
+            0,
+            null
+          ],
+          "stroke": null,
+          "closure": null,
+          "oldComparison": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "freshNominalAndCardinalRows": [
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": 0,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.0625,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": 0,
+        "s": -0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.0625,
+          0
+        ],
+        "B": [
+          -0.125,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.0625,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": 0,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": 0,
+        "s": 0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0.125,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.0625,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": 0,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.0625,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": 0,
+        "s": 0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0.125,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          1.5707963267948966,
+          0,
+          3.141592653589793,
+          1.5707963267948966
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": -0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0.125,
+          0
+        ],
+        "F": null,
+        "theta": [
+          3.141592653589793,
+          0,
+          0,
+          3.141592653589793
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          -1.5707963267948966,
+          0,
+          3.141592653589793,
+          -1.5707963267948966
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0.125,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          1.5707963267948966,
+          0,
+          3.141592653589793,
+          1.5707963267948966
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          3.141592653589793,
+          0,
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          -1.5707963267948966,
+          0,
+          3.141592653589793,
+          -1.5707963267948966
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0.125,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0.125,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": -0.125,
+        "O": [
+          0.125,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          3.141592653589793,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": -1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": -0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          3.141592653589793,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0.125,
+        "O": [
+          -0.125,
+          0
+        ],
+        "A": [
+          -0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          3.141592653589793,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": null,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.0625
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F32",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.0625,
+          "l": 0.0625,
+          "e": 0,
+          "b": 1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": 0.00390625,
+        "p": 0.0625,
+        "h": null,
+        "s": 0.125,
+        "O": [
+          -0.125,
+          0
+        ],
+        "A": [
+          -0.0625,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": -1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": -1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.09375
+        ],
+        "B": [
+          0,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": -0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.09375,
+          0
+        ],
+        "B": [
+          -0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": -1,
+          "q_deg": 270
+        },
+        "status": "infeasible",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": -0.017578125,
+        "p": null,
+        "h": 0.140625,
+        "s": null,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.09375
+        ],
+        "B": null,
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          null,
+          0
+        ],
+        "stroke": null,
+        "closure": null
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": -1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": 1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.09375
+        ],
+        "B": [
+          0,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": -0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.09375,
+          0
+        ],
+        "B": [
+          -0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": 1,
+          "q_deg": 270
+        },
+        "status": "infeasible",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": -0.017578125,
+        "p": null,
+        "h": 0.140625,
+        "s": null,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.09375
+        ],
+        "B": null,
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          null,
+          0
+        ],
+        "stroke": null,
+        "closure": null
+      },
+      {
+        "id": "F33",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "b": 1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          0.046875
+        ],
+        "F": [
+          0,
+          0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": -1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": -1,
+          "q_deg": 90
+        },
+        "status": "infeasible",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": -0.017578125,
+        "p": null,
+        "h": -0.140625,
+        "s": null,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.09375
+        ],
+        "B": null,
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          null,
+          0
+        ],
+        "stroke": null,
+        "closure": null
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": -0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.09375,
+          0
+        ],
+        "B": [
+          -0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": -1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.09375
+        ],
+        "B": [
+          0,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": -1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": 1,
+          "q_deg": 0
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "infeasible",
+        "runStatus": "event-limited",
+        "kind": null,
+        "D": -0.017578125,
+        "p": null,
+        "h": -0.140625,
+        "s": null,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.09375
+        ],
+        "B": null,
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          null,
+          0
+        ],
+        "stroke": null,
+        "closure": null
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": -0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.09375,
+          0
+        ],
+        "B": [
+          -0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": 1,
+          "q_deg": 270
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": 0.046875,
+        "s": 0,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -0.09375
+        ],
+        "B": [
+          0,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F34",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "b": 1,
+          "q_deg": 360
+        },
+        "status": "valid",
+        "runStatus": "event-limited",
+        "kind": "branch-meeting",
+        "D": 0,
+        "p": 0,
+        "h": -0.046875,
+        "s": 0.09375,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.09375,
+          0
+        ],
+        "B": [
+          0.09375,
+          -0.046875
+        ],
+        "F": [
+          0,
+          -0.046875
+        ],
+        "theta": [
+          0,
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "stroke": null,
+        "closure": 0
+      },
+      {
+        "id": "F31",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.04,
+          "l": 0.12,
+          "e": 0,
+          "b": 1,
+          "q_deg": 150
+        },
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.014,
+        "p": 0.11832159566199232,
+        "h": null,
+        "s": 0.08368057951061478,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.04,
+          0
+        ],
+        "B": [
+          -0.07246950765959599,
+          0.04184028975530738
+        ],
+        "F": null,
+        "theta": [
+          2.6179938779914944,
+          0,
+          2.7854419572111837,
+          2.6179938779914944
+        ],
+        "stroke": 0.08000000000000002,
+        "closure": 1.1564823173178715e-16
+      },
+      {
+        "id": "F25",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.02,
+          "l": 0.06,
+          "e": 0.08,
+          "b": 1,
+          "q_deg": 90
+        },
+        "status": "infeasible",
+        "runStatus": "infeasible",
+        "kind": null,
+        "D": -4.163336342344337e-19,
+        "p": null,
+        "h": 0.06,
+        "s": null,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          0.02
+        ],
+        "B": null,
+        "F": [
+          0,
+          0.08
+        ],
+        "theta": [
+          0,
+          1.5707963267948966,
+          null,
+          0
+        ],
+        "stroke": null,
+        "closure": null
+      },
+      {
+        "id": "P012-extra",
+        "inputs": {
+          "mode": "frame",
+          "r": 0.06,
+          "l": 0.18,
+          "e": 0,
+          "b": -1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.0324,
+        "p": -0.18,
+        "h": 0,
+        "s": -0.24,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -0.06,
+          0
+        ],
+        "B": [
+          -0.24,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          3.141592653589793,
+          3.141592653589793,
+          0
+        ],
+        "stroke": 0.12,
+        "closure": 0
+      },
+      {
+        "id": "A003-crank-180",
+        "inputs": {
+          "mode": "crank",
+          "r": 0.05,
+          "l": 0.15,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.0225,
+        "p": 0.15,
+        "h": null,
+        "s": 0.09999999999999999,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.05,
+          0
+        ],
+        "B": [
+          -0.09999999999999999,
+          0
+        ],
+        "F": null,
+        "theta": [
+          3.141592653589793,
+          0,
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "stroke": 0.10000000000000002,
+        "closure": 0
+      },
+      {
+        "id": "A003-rod-180",
+        "inputs": {
+          "mode": "rod",
+          "r": 0.05,
+          "l": 0.15,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": null,
+        "p": null,
+        "h": null,
+        "s": 0.2,
+        "O": [
+          -0.05,
+          0
+        ],
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          0.15,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke": 0.1,
+        "closure": 0
+      },
+      {
+        "id": "A003-slider-180",
+        "inputs": {
+          "mode": "slider",
+          "r": 0.05,
+          "l": 0.15,
+          "e": 0,
+          "b": 1,
+          "q_deg": 180
+        },
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.0225,
+        "p": 0.15,
+        "h": null,
+        "s": 0.09999999999999999,
+        "O": [
+          -0.09999999999999999,
+          0
+        ],
+        "A": [
+          -0.15,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          3.141592653589793,
+          0,
+          0
+        ],
+        "stroke": 0.10000000000000002,
+        "closure": 0
+      }
+    ],
+    "A001": [
+      {
+        "mode": "frame",
+        "q_deg": 60,
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.020624999999999998,
+        "p": 0.1436140661634507,
+        "h": -0.04330127018922193,
+        "s": 0.1686140661634507,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.02500000000000001,
+          0.04330127018922193
+        ],
+        "B": [
+          0.1686140661634507,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "theta": [
+          0,
+          1.0471975511965976,
+          -0.29284277172857553,
+          0
+        ],
+        "stroke": 0.10000000000000002,
+        "closure": 1.8503717077085943e-16
+      },
+      {
+        "mode": "crank",
+        "q_deg": 300,
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.020624999999999998,
+        "p": 0.1436140661634507,
+        "h": null,
+        "s": 0.1686140661634507,
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0.05,
+          0
+        ],
+        "B": [
+          0.08430703308172537,
+          -0.14602406473293844
+        ],
+        "F": null,
+        "theta": [
+          -1.0471975511965976,
+          0,
+          -1.3400403229251732,
+          -1.0471975511965976
+        ],
+        "stroke": 0.10000000000000002,
+        "closure": 0
+      },
+      {
+        "mode": "rod",
+        "q_deg": 256.7786548809604,
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": null,
+        "p": null,
+        "h": null,
+        "s": 0.16861406616345068,
+        "O": [
+          -0.011435677693908429,
+          -0.04867468824431283
+        ],
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          0.15,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0.2928427717285756,
+          1.3400403229251738,
+          0,
+          0.2928427717285756
+        ],
+        "stroke": 0.1,
+        "closure": 4.625929269271486e-17
+      },
+      {
+        "mode": "slider",
+        "q_deg": 60,
+        "status": "valid",
+        "runStatus": "valid",
+        "kind": null,
+        "D": 0.020624999999999998,
+        "p": 0.1436140661634507,
+        "h": null,
+        "s": 0.1686140661634507,
+        "O": [
+          -0.1686140661634507,
+          0
+        ],
+        "A": [
+          -0.1436140661634507,
+          0.04330127018922193
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "F": null,
+        "theta": [
+          0,
+          1.0471975511965979,
+          -0.2928427717285755,
+          0
+        ],
+        "stroke": 0.10000000000000002,
+        "closure": 4.625929269271486e-17
+      }
+    ],
+    "sweep": {
+      "canonical": 2324,
+      "centeredSymmetry": 2324,
+      "crank": 2324,
+      "slider": 2324,
+      "rod": 1163,
+      "maxAnchorError_m": 5.157703690291707e-16,
+      "maxTravelError_m": 4.996003610813204e-16,
+      "maxAngleError_rad": 1.2878587085651816e-14,
+      "maxNormalizedClosure": 5.204170427930421e-16,
+      "maxSymmetry_m": 2.914335439641036e-16,
+      "offsetCount": 1606,
+      "maxOffsetReflection_m": 2.220446049250313e-16,
+      "maxOffsetClosure": 4.163336342344337e-16,
+      "failures": []
+    },
+    "exactGaps": [
+      {
+        "kind": "isolated",
+        "r": 0.03125,
+        "l": 0.046875,
+        "e": 0.07812499999999999,
+        "signGmin": 1,
+        "signGmax": -1,
+        "class": "event-limited",
+        "oldClass": "event-limited"
+      },
+      {
+        "kind": "isolated",
+        "r": 0.03125,
+        "l": 0.046875,
+        "e": 0.078125,
+        "signGmin": 0,
+        "signGmax": -1,
+        "class": "isolated",
+        "oldClass": "isolated"
+      },
+      {
+        "kind": "isolated",
+        "r": 0.03125,
+        "l": 0.046875,
+        "e": 0.07812500000000001,
+        "signGmin": -1,
+        "signGmax": -1,
+        "class": "none",
+        "oldClass": "none"
+      },
+      {
+        "kind": "regular",
+        "r": 0.03125,
+        "l": 0.0625,
+        "e": 0.031249999999999997,
+        "signGmin": 1,
+        "signGmax": 1,
+        "class": "regular",
+        "oldClass": "regular"
+      },
+      {
+        "kind": "regular",
+        "r": 0.03125,
+        "l": 0.0625,
+        "e": 0.03125,
+        "signGmin": 1,
+        "signGmax": 0,
+        "class": "event-limited",
+        "oldClass": "event-limited"
+      },
+      {
+        "kind": "regular",
+        "r": 0.03125,
+        "l": 0.0625,
+        "e": 0.03125000000000001,
+        "signGmin": 1,
+        "signGmax": -1,
+        "class": "event-limited",
+        "oldClass": "event-limited"
+      },
+      {
+        "kind": "historical",
+        "r": 0.02,
+        "l": 0.06,
+        "e": 0.07999999999999999,
+        "signGmin": 1,
+        "signGmax": -1,
+        "class": "event-limited",
+        "oldClass": "event-limited"
+      },
+      {
+        "kind": "historical",
+        "r": 0.02,
+        "l": 0.06,
+        "e": 0.08,
+        "signGmin": -1,
+        "signGmax": -1,
+        "class": "none",
+        "oldClass": "none"
+      },
+      {
+        "kind": "historical",
+        "r": 0.02,
+        "l": 0.06,
+        "e": 0.08000000000000002,
+        "signGmin": -1,
+        "signGmax": -1,
+        "class": "none",
+        "oldClass": "none"
+      }
+    ],
+    "intervalReference": {
+      "method": "Executed Python mpmath 420 decimal digits, exact Fraction.from_float for canonical lengths and ordinary binary64 radian coordinates. Independent analytical sine cells from exact rational crossing ratios, midpoint classification, explicit endpoints and cyclic adjacency; compare direct high-precision gap sign for all 361 canonical grid angles plus alias and adjacent representable probes at every event. Use exact quadrantal semantics. This is a reference geometry interval/point comparison, NOT a certified outward-bounded production implementation. Root count/status independent of requested branch; negative and positive roots share these intervals. True-angle strings below rounded for record, NOT outward enclosures. A symbolic event alias is classified separately from its literal ordinary binary64 angle.",
+      "columns": [
+        "case",
+        "r_l_e_m",
+        "probeCount",
+        "geometricCounts_valid_tangent_infeasible",
+        "positiveDUnderflowCount",
+        "closedLinearIntervals_rad_trueEndpoints",
+        "events_trueAngleRad_aliasRad_hSign_kind"
+      ],
+      "rows": [
+        [
+          "regular",
+          [
+            0.05,
+            0.15,
+            0.03
+          ],
+          361,
+          [
+            361,
+            0,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          []
+        ],
+        [
+          "partial",
+          [
+            0.1,
+            0.06,
+            0
+          ],
+          373,
+          [
+            151,
+            4,
+            218
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.64350110879328431741387"
+            ],
+            [
+              "2.49809154479650892104877",
+              "3.78509376238307755587651"
+            ],
+            [
+              "5.63968419838630215951142",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.64350110879328431741387",
+              0.6435011087932844,
+              -1,
+              "crossing"
+            ],
+            [
+              "2.49809154479650892104877",
+              2.498091544796509,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.78509376238307755587651",
+              3.7850937623830774,
+              1,
+              "crossing"
+            ],
+            [
+              "5.63968419838630215951142",
+              5.639684198386302,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "equal",
+          [
+            0.0625,
+            0.0625,
+            0
+          ],
+          365,
+          [
+            363,
+            2,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              -1,
+              "touch"
+            ],
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ]
+          ]
+        ],
+        [
+          "isolated",
+          [
+            0.03125,
+            0.046875,
+            0.078125
+          ],
+          363,
+          [
+            0,
+            1,
+            362
+          ],
+          0,
+          [
+            [
+              "1.57079632679489661923132",
+              "1.57079632679489661923132"
+            ]
+          ],
+          [
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              1,
+              "isolated"
+            ]
+          ]
+        ],
+        [
+          "isolated-negative",
+          [
+            0.03125,
+            0.046875,
+            -0.078125
+          ],
+          363,
+          [
+            0,
+            1,
+            362
+          ],
+          0,
+          [
+            [
+              "4.71238898038468985769397",
+              "4.71238898038468985769397"
+            ]
+          ],
+          [
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              -1,
+              "isolated"
+            ]
+          ]
+        ],
+        [
+          "near-isolated-below",
+          [
+            0.03125,
+            0.046875,
+            0.07812499999999999
+          ],
+          367,
+          [
+            3,
+            2,
+            362
+          ],
+          0,
+          [
+            [
+              "1.57079629699257423153601",
+              "1.57079635659721900692664"
+            ]
+          ],
+          [
+            [
+              "1.57079629699257423153601",
+              1.5707962969925742,
+              1,
+              "crossing"
+            ],
+            [
+              "1.57079635659721900692664",
+              1.570796356597219,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "near-isolated-above",
+          [
+            0.03125,
+            0.046875,
+            0.07812500000000001
+          ],
+          361,
+          [
+            0,
+            0,
+            361
+          ],
+          0,
+          [],
+          []
+        ],
+        [
+          "internal-touch",
+          [
+            0.03125,
+            0.0625,
+            0.03125
+          ],
+          363,
+          [
+            362,
+            1,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ]
+          ]
+        ],
+        [
+          "near-regular-below",
+          [
+            0.03125,
+            0.0625,
+            0.031249999999999997
+          ],
+          361,
+          [
+            361,
+            0,
+            0
+          ],
+          0,
+          [
+            [
+              "0",
+              "6.28318530717958647692529"
+            ]
+          ],
+          []
+        ],
+        [
+          "near-regular-above",
+          [
+            0.03125,
+            0.0625,
+            0.03125000000000001
+          ],
+          367,
+          [
+            362,
+            2,
+            3
+          ],
+          0,
+          [
+            [
+              "0",
+              "4.71238895931126560224695"
+            ],
+            [
+              "4.71238900145811411314098",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "4.71238895931126560224695",
+              4.712388959311266,
+              1,
+              "crossing"
+            ],
+            [
+              "4.71238900145811411314098",
+              4.7123890014581145,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "seam-plus",
+          [
+            0.09375,
+            0.046875,
+            0.046875
+          ],
+          367,
+          [
+            182,
+            4,
+            181
+          ],
+          1,
+          [
+            [
+              "0",
+              "3.14159265358979323846264"
+            ],
+            [
+              "6.28318530717958647692529",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0",
+              0,
+              1,
+              "crossing"
+            ],
+            [
+              "1.57079632679489661923132",
+              1.5707963267948966,
+              -1,
+              "touch"
+            ],
+            [
+              "3.14159265358979323846264",
+              3.141592653589793,
+              1,
+              "crossing"
+            ],
+            [
+              "6.28318530717958647692529",
+              6.283185307179586,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "seam-minus",
+          [
+            0.09375,
+            0.046875,
+            -0.046875
+          ],
+          367,
+          [
+            182,
+            4,
+            181
+          ],
+          0,
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "3.14159265358979323846264",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0",
+              0,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.14159265358979323846264",
+              3.141592653589793,
+              -1,
+              "crossing"
+            ],
+            [
+              "4.71238898038468985769397",
+              4.71238898038469,
+              1,
+              "touch"
+            ],
+            [
+              "6.28318530717958647692529",
+              6.283185307179586,
+              -1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "historic-decimal",
+          [
+            0.02,
+            0.06,
+            0.08
+          ],
+          361,
+          [
+            0,
+            0,
+            361
+          ],
+          0,
+          [],
+          []
+        ],
+        [
+          "offset-negative",
+          [
+            0.12,
+            0.04,
+            -0.03
+          ],
+          373,
+          [
+            85,
+            4,
+            284
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.0834300866106150242145817"
+            ],
+            [
+              "3.05816256697917821424806",
+              "3.76441923900179619588717"
+            ],
+            [
+              "5.66035872176758351950076",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.0834300866106150242145817",
+              0.08343008661061502,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.05816256697917821424806",
+              3.058162566979178,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.76441923900179619588717",
+              3.7644192390017963,
+              1,
+              "crossing"
+            ],
+            [
+              "5.66035872176758351950076",
+              5.660358721767584,
+              1,
+              "crossing"
+            ]
+          ]
+        ],
+        [
+          "offset-positive",
+          [
+            0.12,
+            0.04,
+            0.03
+          ],
+          373,
+          [
+            85,
+            4,
+            284
+          ],
+          0,
+          [
+            [
+              "0",
+              "0.622826585412002957424526"
+            ],
+            [
+              "2.51876606817779028103812",
+              "3.22502274020040826267723"
+            ],
+            [
+              "6.19975522056897145271071",
+              "6.28318530717958647692529"
+            ]
+          ],
+          [
+            [
+              "0.622826585412002957424526",
+              0.622826585412003,
+              -1,
+              "crossing"
+            ],
+            [
+              "2.51876606817779028103812",
+              2.5187660681777904,
+              -1,
+              "crossing"
+            ],
+            [
+              "3.22502274020040826267723",
+              3.225022740200408,
+              1,
+              "crossing"
+            ],
+            [
+              "6.19975522056897145271071",
+              6.199755220568972,
+              1,
+              "crossing"
+            ]
+          ]
+        ]
+      ],
+      "totalProbes": 5485,
+      "membershipMismatches": 0,
+      "positiveDUnderflowCount": 1,
+      "negativeUnderflowPolicy": "Certified infeasible negative D sign remains infeasible; if numeric D cannot be represented with sign, mark D nonconverged/unavailable. Positive D underflow makes complete query nonconverged under selected required discriminant contract. Reference membership is geometric, not numeric admission."
+    },
+    "highPrecision": {
+      "method": "Executed separate Python mpmath 100–110 digit calculations using Fraction exact binary64 values for stored parameters, true angle in radians or symbolic roots; 420 digits for smallest-angle signed gap. Record significant digits, not rigorous interval enclosures.",
+      "F06": {
+        "inputs": {
+          "r": 0.1,
+          "l": 0.06,
+          "e": 0
+        },
+        "events": [
+          {
+            "angle_rad": "0.6435011087932843174138701896450445189837",
+            "angle_deg": "36.8698976458440173211622607297",
+            "alias": 0.6435011087932844,
+            "x_m": "0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                0.6435011087932843,
+                "5.516942253589215815051824645537845e-19"
+              ],
+              [
+                0.6435011087932844,
+                "-5.1411987828122877127309506224782629e-19"
+              ],
+              [
+                0.6435011087932845,
+                "-1.5799339819213791930767017958879852e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "2.498091544796508921048773193634458365213",
+            "angle_deg": "143.13010235415598267883773927",
+            "alias": 2.498091544796509,
+            "x_m": "-0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                2.4980915447965084,
+                "-4.8872231163831396839732729392536171e-18"
+              ],
+              [
+                2.498091544796509,
+                "-6.239667018225375541508271389127992e-19"
+              ],
+              [
+                2.4980915447965093,
+                "3.6392897127380634712663513520113352e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "3.785093762383077555876513572924547403181",
+            "angle_deg": "216.86989764584401732116226073",
+            "alias": 3.7850937623830774,
+            "x_m": "-0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                3.785093762383077,
+                "5.9906115671009810494771018256716921e-18"
+              ],
+              [
+                3.7850937623830774,
+                "1.7273551525403806331746442389562605e-18"
+              ],
+              [
+                3.785093762383078,
+                "-2.5359012620202208875330806571777094e-18"
+              ]
+            ]
+          },
+          {
+            "angle_rad": "5.639684198386302159511416576913961249411",
+            "angle_deg": "323.13010235415598267883773927",
+            "alias": 5.639684198386302,
+            "x_m": "0.080000000000000008604228440845",
+            "ordinaryNeighborRows": [
+              [
+                5.639684198386301,
+                "-1.032614045812520274695826438574353e-17"
+              ],
+              [
+                5.639684198386302,
+                "-1.7996276290039967737933845714434201e-18"
+              ],
+              [
+                5.639684198386303,
+                "6.7268852001172047817504260051936653e-18"
+              ]
+            ]
+          }
+        ],
+        "symbolicEventD_m2": 0,
+        "queryStatus": "valid",
+        "runStatus": "event-limited",
+        "note": "OrdinaryNeighborRows middle alias evaluated as ordinary real angle for comparison only; actual symbolic event query returns D=0, both roots at x as recorded."
+      },
+      "extrema": {
+        "columns": [
+          "r_l_e_m",
+          "positiveMin_m",
+          "positiveMax_m",
+          "stroke_m",
+          "positiveOuter_deg",
+          "positiveInner_deg",
+          "negativeOuter_deg",
+          "negativeInner_deg"
+        ],
+        "rows": [
+          [
+            [
+              0.04,
+              0.12,
+              0.03
+            ],
+            "0.07416198487095662424752850087",
+            "0.1571623364550171063407356989",
+            "0.08300035158406048209320719806",
+            "10.80692287486034134248824116",
+            "202.024312837042163231399753",
+            "169.1930771251396586575117588",
+            "337.975687162957836768600247"
+          ],
+          [
+            [
+              0.05,
+              0.15,
+              0.03
+            ],
+            "0.09539392014169455653568643152",
+            "0.1977371993328518824765996134",
+            "0.1023432791911573259409131818",
+            "8.62692655867863756794871985",
+            "197.457603123722093123777857",
+            "171.3730734413213624320512801",
+            "342.542396876277906876222143"
+          ],
+          [
+            [
+              0.03,
+              0.1,
+              0.02
+            ],
+            "0.06708203932499369771924413149",
+            "0.1284523257866512946307446786",
+            "0.06137028646165759691150054711",
+            "8.849883098429036154693934748",
+            "196.6015495990202327095477977",
+            "171.1501169015709638453060653",
+            "343.3984504009797672904522023"
+          ]
+        ],
+        "negativeMin": "−positiveMax",
+        "negativeMax": "−positiveMin",
+        "fixtureRefs": [
+          "F24",
+          "F30",
+          "F26",
+          "F12"
+        ]
+      },
+      "F23": {
+        "q_deg": "70.52877936550930675659418132881062173063",
+        "alpha_deg": "-19.47122063449069324340581867118937826937",
+        "swing_deg": "38.94244126898138648681163734237875653873",
+        "inputs": [
+          0.05,
+          0.15
+        ]
+      },
+      "F31": {
+        "inputs": [
+          0.04,
+          0.12,
+          0,
+          1,
+          150
+        ],
+        "s_m": "0.0836805795106147696854267809296",
+        "B_m": [
+          "-0.0724695076595959792462847012555",
+          "0.0418402897553073848427133904648"
+        ]
+      },
+      "A001": {
+        "inputs": [
+          0.05,
+          0.15,
+          0,
+          1,
+          60
+        ],
+        "s_m": "0.1686140661634507113613495846126804406136",
+        "beta_deg": "-16.77865488096035924472926376308783472548",
+        "rod_q_deg": "256.7786548809603592447292637630878347255",
+        "rod_O_m": [
+          "-0.01143567769390845202638513341193928871904",
+          "-0.04867468824431282319129183797063050930318"
+        ]
+      },
+      "exactGaps": {
+        "F25": "-1/288230376151711744",
+        "F28GapAboveRod": "63050394783187/72057594037927936",
+        "F08": "0",
+        "regularAdjacentGmax": [
+          "1/288230376151711744",
+          "0",
+          "-1/144115188075855872"
+        ],
+        "isolatedAdjacentGmin": [
+          "1/72057594037927936",
+          "0",
+          "-1/72057594037927936"
+        ]
+      },
+      "F35": {
+        "q_min_rad": 5e-324,
+        "frame": {
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": 0.046875,
+          "D_m2": "4.34237384040158095467687415607e-326",
+          "p_abs_m": "2.08383632764226014072754382588e-163",
+          "referenceGeometry": "distinct roots",
+          "requiredQuery": "nonconverged"
+        },
+        "frameMirror": {
+          "r": 0.09375,
+          "l": 0.046875,
+          "e": -0.046875,
+          "D_m2": "-4.34237384040158095467687415607e-326",
+          "referenceGeometry": "infeasible",
+          "requiredQuery": "infeasible, numeric D unavailable"
+        },
+        "rod": {
+          "r": 0.0625,
+          "l": 0.0625,
+          "q_min_s_m": "3.0879102865077909e-325",
+          "q_min_expected": "nonconverged, true nonzero norm rounds to zero",
+          "q_upper_rad": 6.283185307179585,
+          "s_m": "7.0819236220599741736507407558e-17",
+          "alpha_rad": "1.57079632679489605267743192684",
+          "q_upper_expected": "distinct pose; valid only if certified within stated tolerance"
+        }
+      },
+      "grid": {
+        "case": "F03",
+        "steps_deg": [
+          2,
+          1,
+          0.5,
+          0.25
+        ],
+        "sampledStroke_m": [
+          "0.0829949596398293860875833",
+          "0.08300004077292550243508819",
+          "0.08300004077292550243508819",
+          "0.08300032219675841975771851"
+        ],
+        "exactStroke_m": "0.08300035158406048209320719806",
+        "method": "Independent quadratic x polynomial solved at exact degree samples using 100-digit trig. No monotonic strict improvement claimed; repeated value at two steps."
+      }
+    },
+    "problemCoverage": {
+      "P001": [
+        "F01a",
+        "topology"
+      ],
+      "P002": [
+        "P002"
+      ],
+      "P003": [
+        "F01a",
+        "F01b"
+      ],
+      "P004": [
+        "F15"
+      ],
+      "P005": [
+        "F03a",
+        "F24"
+      ],
+      "P006": [
+        "F12",
+        "supplement.P006"
+      ],
+      "P007": [
+        "F18a"
+      ],
+      "P008": [
+        "F13"
+      ],
+      "P009": [
+        "F09"
+      ],
+      "P010": [
+        "F16"
+      ],
+      "P011": [
+        "topology",
+        "A001",
+        "P011",
+        "stationary B at rod/slider",
+        "supplement.P011"
+      ],
+      "P012": [
+        "F17",
+        "P012-extra"
+      ],
+      "P013": [
+        "F04",
+        "F30"
+      ],
+      "P014": [
+        "P014"
+      ],
+      "P015": [
+        "F22"
+      ],
+      "P016": [
+        "F11",
+        "F31"
+      ],
+      "P017": [
+        "F05",
+        "F06"
+      ],
+      "P018": [
+        "F10"
+      ],
+      "P019": [
+        "F08-replacement",
+        "F28",
+        "F29",
+        "F33"
+      ],
+      "P020": [
+        "F18b"
+      ],
+      "P021": [
+        "F14"
+      ]
+    },
+    "fixtureCoverage": {
+      "F01": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F02": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F03": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F04": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F05": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F06": "high-precision special/interval reference and hand derivation",
+      "F07": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F08": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F09": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F10": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F11": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F12": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F13": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F14": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F15": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F16": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F17": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F18": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F19": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F20": "validation-policy only; runtime unexecuted",
+      "F21": "validation-policy only; runtime unexecuted",
+      "F22": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F23": "high-precision special/interval reference and hand derivation",
+      "F24": "high-precision special/interval reference and hand derivation",
+      "F25": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F26": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F27": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F28": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F29": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F30": "high-precision special/interval reference and hand derivation",
+      "F31": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F32": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F33": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F34": "fresh Cartesian row(s), exact cardinal/dyadic predicate where applicable",
+      "F35": "high-precision special/interval reference and hand derivation"
+    },
+    "activityCoverage": {
+      "A001": "4 mapped chart poses in A001; independent rigid-transform sweep",
+      "A002": "F01a/b,F27a/b,F26a/b and highPrecision.extrema row 2",
+      "A003": "F18a,F09,F18b and freshNominalAndCardinalRows A003-*-180",
+      "A004": "F05,F06,A004plus,A004minus,F10"
+    },
+    "invalidPolicy": {
+      "F20": [
+        "zero/negative/nonfinite lengths",
+        "out of bound r/l/e",
+        "nonzero e outside frame",
+        "negative rod branch",
+        "branch not ±1",
+        "unknown mode",
+        "missing/extra parameter keys"
+      ],
+      "F21": [
+        "nonfinite/out-of-domain cursor",
+        "missing/unknown snapshot fields",
+        "non-JSON or nonfinite nested values",
+        "nonempty solverConfig",
+        "mismatched topic/model/convention/version/schema",
+        "forbidden branch/offset combination",
+        "unadmitted run query"
+      ],
+      "status": "analytically reviewed, not runtime tested; exact recognized but unimplemented version unsupported; malformed/unknown fields invalid-input; no current scientific grade"
+    },
+    "tolerances": {
+      "lengthAtol_m": 1e-10,
+      "rtol": 1e-8,
+      "angleAtol_rad": 1e-10,
+      "discriminantAtol_m2": 1e-12,
+      "normalizedClosureMax": 1e-9,
+      "eventIdentity": "exact event ID/representative and certified adjacency, not angle tolerance",
+      "numericNearBoundary": "same tolerance and exact sign/status; no certificate => nonconverged; a geometric sign may be certified even if its numeric D is not representable",
+      "studentLength_m": 0.0001,
+      "studentAngle_deg": 0.1
+    },
+    "limitations": [
+      "No runtime solver/schema, executable production tests, certified trig enclosure, UI/browser/physical-device or export tests executed.",
+      "Reference 420-digit numerical comparisons are targeted, not formal interval-arithmetic proof or exhaustive all binary64 inputs.",
+      "Source inspection repeated for relevant M04 diagrams/adjacent problems; not complete source-rights or downstream answer verification.",
+      "Historical records preserved; fresh stored-binary64 and exact cardinal references take precedence for current draft.",
+      "Independent faculty/science signoff, owner event/domain/pedagogy policy acceptance, source rights, downstream domain and Q4 remain blocked."
+    ],
+    "supplement": {
+      "method": "Executed additional Python mpmath 420-digit calculation using exact Fraction.from_float stored lengths and exact nominal degree angles; vector triangle and coordinate rotation. Numeric strings are rounded high-precision outputs, not certified enclosures.",
+      "P006": {
+        "inputs": [
+          0.03,
+          0.1,
+          0.02,
+          30
+        ],
+        "positive_m": "0.12585568389072405852976623146341054",
+        "negative_m": "-0.0738941596636577416469055276017983",
+        "stroke_m": "0.06137028646165759691150054711"
+      },
+      "P011": {
+        "r_m": 0.04,
+        "l_m": 0.12,
+        "e_m": 0,
+        "branch": 1,
+        "frame_q_deg": 45,
+        "crank_q_deg": 315,
+        "slider_q_deg": 45,
+        "rod_q_deg": "238.63302222536641070587933381908049",
+        "rod_q_rad": "4.1649319418174498282722103827876249",
+        "s_m": "0.14490330914436790626985997562420667",
+        "frameRodAngle_deg": "-13.633022225366410705879333819080495",
+        "rod_O_m": [
+          "-0.020820704170784403619903877779619558",
+          "-0.034154037504117738001781178814489669"
+        ],
+        "groundOrder": [
+          "L2",
+          "L4",
+          "L3",
+          "L1"
+        ],
+        "stationaryB": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      "rodSmallestAngle": {
+        "q_rad": 5e-324,
+        "r_m": 0.0625,
+        "l_m": 0.0625,
+        "true_s_m": "3.0879102865077909011035549554263836e-325",
+        "true_alpha_rad": "-1.5707963267948966192313216916397514",
+        "requiredQuery": "nonconverged"
+      }
+    },
+    "inventoryRecheck": {
+      "problems": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006",
+        "P007",
+        "P008",
+        "P009",
+        "P010",
+        "P011",
+        "P012",
+        "P013",
+        "P014",
+        "P015",
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P020",
+        "P021"
+      ],
+      "activities": [
+        "A001",
+        "A002",
+        "A003",
+        "A004"
+      ],
+      "fixtures": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35"
+      ],
+      "objectives": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "missingProblems": [],
+      "missingActivities": [],
+      "missingFixtures": [],
+      "extraProblems": [],
+      "extraActivities": [],
+      "extraFixtures": [],
+      "sixRoutes": [
+        {
+          "section": "Introduction",
+          "present": true
+        },
+        {
+          "section": "Concepts",
+          "present": true
+        },
+        {
+          "section": "Experiment",
+          "present": true
+        },
+        {
+          "section": "Solve",
+          "present": true
+        },
+        {
+          "section": "Assessment",
+          "present": true
+        },
+        {
+          "section": "Summary",
+          "present": true
+        }
+      ],
+      "previousEvidencePreserved": true
+    }
+  }
+}

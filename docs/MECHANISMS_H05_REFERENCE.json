@@ -1,0 +1,1511 @@
+{
+  "schema": "TOMM-H05-central-review-1",
+  "date": "2026-12-04",
+  "baseline": "3c67de91bd9eb09f6242739a9092494cd6e3c6d4",
+  "sourceHeads": [
+    {
+      "id": "M02",
+      "commit": "2bf73d18e3befc9dc4746cd8ec62653d487414a3",
+      "ssotBlob": "8ab32cead0106093c7e689a759f73c301e96eeee",
+      "evidenceBlob": "d1399246f0452ee67bfa24762c6e4caab3f4672b",
+      "ledgerBlob": "2dad54d0219335fd3f3e835727f4a518040fab84",
+      "problemIds": 16,
+      "authorEvidenceSummary": "892 final assertions, 23 incidence cases; 16 problem IDs",
+      "explicitBooleanPassFields": 0,
+      "scalarToleranceFieldsRechecked": 0
+    },
+    {
+      "id": "M03",
+      "commit": "7e25a3acf351d804e0e8e259fd9a2cc8b39241e2",
+      "ssotBlob": "949c43c246889dc64cebca352ee29f1efb8fd047",
+      "evidenceBlob": "39cbf4ab70ecb51df574140ca24ebb7cc2fa741d",
+      "ledgerBlob": "f37d41013806a0f56ac3750f191ccbcfeff46fb7",
+      "problemIds": 10,
+      "authorEvidenceSummary": "3,841 final assertions including 1 retained harness failure, retest passes; 131 supplemental, 3,664 remaining evidence comparisons; 24 historical fixtures/60 edge records/50 authored records",
+      "explicitBooleanPassFields": 4205,
+      "scalarToleranceFieldsRechecked": 3554
+    },
+    {
+      "id": "M04",
+      "commit": "3529750f6e01e28435c53c6c79fcd5e5f4d9a77d",
+      "ssotBlob": "6e05112dfe4da5685e57a9a99f80a0efb4a8cf19",
+      "evidenceBlob": "5b61cc9aa423fabb1865c801c01b1825df04fbab",
+      "ledgerBlob": "90da6280307859d3453f31913afb58dd98f060d6",
+      "problemIds": 21,
+      "authorEvidenceSummary": "21 problems, 35 fixture IDs, 4 activities; separate interval/precision evidence",
+      "explicitBooleanPassFields": 0,
+      "scalarToleranceFieldsRechecked": 0
+    },
+    {
+      "id": "M05",
+      "commit": "d7878484c27f6de3dd51081c877f7f7ec5c8bfc6",
+      "ssotBlob": "9454484c38cb3fa506dfc87a482edc0520ab7a14",
+      "evidenceBlob": "0d6d8cd7d4e0bacf05a6a3c5aa97a89abc89711f",
+      "ledgerBlob": "802a5b9143e6c707defd3d9091e3a5fd7e257f39",
+      "problemIds": 9,
+      "authorEvidenceSummary": "34 runs, 168 baseline, 392 Python cross and 428 additional numerical comparisons; additional guards/schema/grid",
+      "explicitBooleanPassFields": 1207,
+      "scalarToleranceFieldsRechecked": 972
+    },
+    {
+      "id": "M06",
+      "commit": "16eed36175492c072c9f1799d6728185f999d6cd",
+      "ssotBlob": "d8c04d2cadd2a71d0b5fcea4f4828c620457b5f5",
+      "evidenceBlob": "038232664c123b47a3858f824072e439ab015ebd",
+      "ledgerBlob": "09afc5bd5140cada449e7341e3232b91ffb923d3",
+      "problemIds": 10,
+      "authorEvidenceSummary": "2,802 comparisons; 22 fixture groups/35 configurations; 10 problems",
+      "explicitBooleanPassFields": 0,
+      "scalarToleranceFieldsRechecked": 0
+    },
+    {
+      "id": "M07",
+      "commit": "64e329412cf70c7e1be4fbf8b2ed22e55c43ebe1",
+      "ssotBlob": "136caa50a25319505688e1c12d053ea74a6d4333",
+      "evidenceBlob": "de4297b2c9a5ee17d51b13fdb6d4c3d2b7751b17",
+      "ledgerBlob": "8f86208c7a4804b7d9f1f9e51f7555a251d6a553",
+      "problemIds": 12,
+      "authorEvidenceSummary": "2,777 explicit checks; 29 fixture records/28 IDs; 72 Watt windows",
+      "explicitBooleanPassFields": 2132,
+      "scalarToleranceFieldsRechecked": 1644
+    },
+    {
+      "id": "M08",
+      "commit": "37f1e6c405a24978f6298b81a4c96f824487cbb3",
+      "ssotBlob": "12359206f39a6aec281a757a8e3a53d1c4227924",
+      "evidenceBlob": "5602f82ef8d245e071f36611ef36e31f709e7303",
+      "ledgerBlob": "ccc4781e84327025db942926ea7acf815d2790ba",
+      "problemIds": 12,
+      "authorEvidenceSummary": "53 retained records: 52 matches, 1 nominal-only, 23 additional matches; 43 regular target rows",
+      "explicitBooleanPassFields": 498,
+      "scalarToleranceFieldsRechecked": 0
+    }
+  ],
+  "scope": "Independent central arithmetic and structured evidence audit, not exhaustive new oracle replay or faculty approval",
+  "checks": [
+    {
+      "id": "M02",
+      "caseId": "M02-F01 counts/connectivity",
+      "actual": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F02 counts/connectivity",
+      "actual": [
+        5,
+        0,
+        2,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        5,
+        0,
+        2,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F03 counts/connectivity",
+      "actual": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F04 counts/connectivity",
+      "actual": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        4,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F05 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F06 counts/connectivity",
+      "actual": [
+        0,
+        1,
+        2,
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        [
+          0,
+          1
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F07 counts/connectivity",
+      "actual": [
+        2,
+        0,
+        -1,
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        2,
+        0,
+        -1,
+        [
+          0,
+          1
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F08 counts/connectivity",
+      "actual": [
+        2,
+        0,
+        2,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        0,
+        2,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F09 counts/connectivity",
+      "actual": [
+        7,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        7,
+        0,
+        1,
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F10 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F11 counts/connectivity",
+      "actual": [
+        0,
+        0,
+        0,
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        [
+          0
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F12 counts/connectivity",
+      "actual": [
+        1,
+        0,
+        4,
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        4,
+        [
+          0,
+          1
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F13 counts/connectivity",
+      "actual": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F14 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F15 counts/connectivity",
+      "actual": [
+        2,
+        0,
+        -1,
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        2,
+        0,
+        -1,
+        [
+          0,
+          1
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F16 counts/connectivity",
+      "actual": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F17 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F18 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F19 counts/connectivity",
+      "actual": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F20 counts/connectivity",
+      "actual": [
+        2,
+        0,
+        5,
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        2,
+        0,
+        5,
+        [
+          0,
+          1
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F21 counts/connectivity",
+      "actual": [
+        4,
+        0,
+        4,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        4,
+        0,
+        4,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F22 counts/connectivity",
+      "actual": [
+        4,
+        0,
+        4,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        4,
+        0,
+        4,
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "caseId": "M02-F23 counts/connectivity",
+      "actual": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        3,
+        0,
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "nominal decimal equality dyadic G",
+      "actual": -3.469446951953614e-18,
+      "expected": -3.469446951953614e-18,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "nominal polygon equality dyadic C",
+      "actual": 3.469446951953614e-18,
+      "expected": 3.469446951953614e-18,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "exact binary equality G",
+      "actual": 0,
+      "expected": 0,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "R06-pi periodic angle difference rad",
+      "actual": 2.4492935982947064e-16,
+      "expected": 0,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "R06-pi canonical orientation normalization",
+      "actual": -3.141592653589793,
+      "expected": -3.141592653589793,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "R07-pi periodic angle difference rad",
+      "actual": 2.4492935982947064e-16,
+      "expected": 0,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "caseId": "R07-pi canonical orientation normalization",
+      "actual": -3.141592653589793,
+      "expected": -3.141592653589793,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03/K01",
+      "caseId": "lattice-compatible replacement lengths",
+      "actual": [
+        200,
+        100,
+        75,
+        125
+      ],
+      "expected": [
+        200,
+        100,
+        75,
+        125
+      ],
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M03/K01",
+      "caseId": "omega3 rad/s",
+      "actual": -2,
+      "expected": -2,
+      "atol": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "M03/K01",
+      "caseId": "omega4 rad/s",
+      "actual": -2,
+      "expected": -2,
+      "atol": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "M03/K01",
+      "caseId": "vB x m/s",
+      "actual": 0.15,
+      "expected": 0.15,
+      "atol": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "M03/K01",
+      "caseId": "vB y m/s",
+      "actual": 0.2,
+      "expected": 0.2,
+      "atol": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 0 branch -1",
+      "actual": -0.39866518188383065,
+      "expected": -0.39866518188383065,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 0 branch 1",
+      "actual": 0.7986651818838306,
+      "expected": 0.7986651818838306,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 0.7 branch -1",
+      "actual": -0.4404174621512813,
+      "expected": -0.4404174621512813,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 0.7 branch 1",
+      "actual": 0.7463543370650767,
+      "expected": 0.7463543370650767,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 3.141592653589793 branch -1",
+      "actual": -0.7986651818838306,
+      "expected": -0.7986651818838306,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 3.141592653589793 branch 1",
+      "actual": 0.39866518188383065,
+      "expected": 0.39866518188383065,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 4.2 branch -1",
+      "actual": -0.6584707708106501,
+      "expected": -0.6584707708106501,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "caseId": "similarity 4.2 branch 1",
+      "actual": 0.4623664422743703,
+      "expected": 0.4623664422743703,
+      "atol": 1e-14,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a80 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a80 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a80 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a80 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a80 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a80 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a80 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a80 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a85 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a85 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a85 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a85 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a85 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a85 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a85 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a85 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a90 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a90 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a90 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a90 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a90 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a90 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a90 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a90 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a95 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a95 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a95 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a95 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a95 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a95 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a95 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a95 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a100 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a100 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a100 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a100 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a100 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a100 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a100 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a100 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a105 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a105 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a105 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a105 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a105 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a105 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a105 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a105 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a110 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a110 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a110 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a110 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a110 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a110 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a110 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a110 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a115 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a115 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a115 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a115 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a115 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a115 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a115 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a115 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a120 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a120 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a120 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W1 a120 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a120 H5 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a120 H10 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a120 H15 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "caseId": "W2 a120 H20 lattice and whole-window regularity",
+      "actual": true,
+      "expected": true,
+      "atol": 0,
+      "pass": true
+    },
+    {
+      "id": "M05",
+      "caseId": "CSL zero crank: max stationary-coordinate deviation m",
+      "actual": 0,
+      "expected": 0,
+      "atol": 1e-14,
+      "pass": true,
+      "input": {
+        "mode": "CSL",
+        "d": 0.3,
+        "r": 0,
+        "L": 0.2,
+        "rodLength": 0.3,
+        "anglesRad": [
+          0,
+          1.5707963267948966,
+          3.141592653589793,
+          6.283185307179586
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "caseId": "WH coaxial stroke m",
+      "actual": 0.12,
+      "expected": 0.12,
+      "atol": 1e-14,
+      "pass": true,
+      "input": {
+        "mode": "WH",
+        "d": 0,
+        "r": 0.075,
+        "L": 0.06,
+        "rodLength": 0.15,
+        "anglesRad": [
+          0,
+          3.141592653589793
+        ]
+      }
+    },
+    {
+      "id": "M06",
+      "caseId": "Oldham center orbit radius m",
+      "actual": 0.006000000000000001,
+      "expected": 0.006,
+      "atol": 1e-14,
+      "pass": true
+    }
+  ],
+  "minimumWattEndpointClearanceMm": 4.469508151413528,
+  "structuredScan": {
+    "method": "Recursive parsed JSON scalar absolute/relative tolerance comparisons only where actual, expected and numeric tolerance appear; alternate evidence layouts not treated as zero tests; pass flags counted including historical duplicates.",
+    "totalScalarComparisons": 6170,
+    "ordinaryScalarMismatches": 2,
+    "disposition": "Both M03 psiRad wrapped:true across ±π; independent wrapped error passes, canonical production output remains untested. Three false pass fields point to same historical V017 harness failure including duplicated records; preserved retest."
+  },
+  "approval": "pending owner and independent faculty; runtime blocked",
+  "centralMethodNotes": {
+    "M02": "Read all finalReaudit.fixtureInputsAndOutputs records from the exact retained M02 JSON; sum R membership−1 and P pairs, count H, compute 3(n−1)−2j1−j2; independent adjacency traversal from 0.",
+    "M03": "Decode each positive binary64 length by sign/exponent/significand and common integer 2^-60 m unit; compute sorted closure/Grashof margins exactly. Wrapped psiRad error=abs(atan2(sin(delta),cos(delta))); canonical normalize +pi to −pi. K01 candidate velocities solve 2x2 relative velocity equations with signed J rotation.",
+    "M04": "Compare independent direct quadratic root x=r cos(q)+branch sqrt(l²−(e−r sin(q))²) for r,l,e=.05,.15,.01 m and 4× dimensions at q=0,.7,pi,4.2 and both branches. No time or force inference.",
+    "M05": "Independent coordinate projection of slot arm P=±L B/|B| with crank pin B=(r cosθ,±d+r sinθ); right rod intersection x=Px+sqrt(rodLength²−(h−Py)²), h=L (CSL) or zero (WH).",
+    "M06": "Oldham at e=.012 m, theta=30 degrees, independent center line geometry C=(e cos²θ,e cosθ sinθ), midpoint (e/2,0).",
+    "M07": "For each shape, a=80..120 step 5 mm and H=5,10,15,20 degrees, theta0=atan2(b,g); d(theta)=hypot(g−a cosθ,a sinθ) strictly increases on (0,pi); require min endpoint d−|b−a| and max endpoint b+a−d positive, lengths within M03 lattice."
+  }
+}
