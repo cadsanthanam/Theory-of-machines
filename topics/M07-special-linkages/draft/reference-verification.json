@@ -4255,7 +4255,11 @@
       "nearEventCoordinateCases": 36,
       "toggleNearCases": 9,
       "steeringNearCases": 8,
-      "problemIds": 12
+      "problemIds": 12,
+      "additionalChecks": 710,
+      "additionalFailed": 0,
+      "totalExplicitChecks": 2777,
+      "totalFailures": 0
     },
     "checks": [
       {
@@ -36213,6 +36217,5709 @@
       "90-digit stress targets use exact decimal radii and exact event plus offset; binary64 results use canonical rounded event plus offset. Absolute tolerance per SSOT, additional relative coordinate-separation preservation check 3e-5; this is a reference diagnostic, not approved new production tolerance.",
       "P refinement span is sampled and not certified continuous; no blanket convergence claim.",
       "Source visual completeness, external references, rights, owner approval and all production/browser tests remain open."
-    ]
+    ],
+    "directAnswerAndEventChecks": {
+      "columns": [
+        "id",
+        "field",
+        "actual",
+        "expected",
+        "absoluteTolerance",
+        "pass"
+      ],
+      "checks": [
+        [
+          "P001",
+          "s",
+          15.730637089216057,
+          15.730637,
+          5.001e-7,
+          true
+        ],
+        [
+          "P001",
+          "e",
+          -0.26034445668256245,
+          -0.260344,
+          5.001e-7,
+          true
+        ],
+        [
+          "P001",
+          "P0",
+          47.25928365461762,
+          47.259284,
+          5.001e-7,
+          true
+        ],
+        [
+          "P001",
+          "P1",
+          9.230106688183582,
+          9.230107,
+          5.001e-7,
+          true
+        ],
+        [
+          "P001",
+          "theta0 deg",
+          53.13010235415598,
+          53.130102,
+          5.1e-7,
+          true
+        ],
+        [
+          "P002",
+          "s",
+          23.83478740075951,
+          23.834787,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "e",
+          -0.5025237922657334,
+          -0.502524,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "P0",
+          65.29710852573173,
+          65.297109,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "P1",
+          18.766315645248167,
+          18.766316,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "E",
+          0.8844122036316231,
+          0.884412,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "S",
+          52.6538289357964,
+          52.653829,
+          5.001e-7,
+          true
+        ],
+        [
+          "P002",
+          "theta0 deg",
+          36.86989764584402,
+          36.869898,
+          5.1e-7,
+          true
+        ],
+        [
+          "P003",
+          "P0",
+          150.00000000000003,
+          150,
+          5.001e-7,
+          true
+        ],
+        [
+          "P003",
+          "P1",
+          86.60254037844386,
+          86.60254,
+          5.001e-7,
+          true
+        ],
+        [
+          "P003",
+          "Q0",
+          72.00000000000001,
+          72,
+          5.001e-7,
+          true
+        ],
+        [
+          "P003",
+          "Q1",
+          41.56921938165306,
+          41.569219,
+          5.001e-7,
+          true
+        ],
+        [
+          "P003",
+          "rho",
+          173.20508075688775,
+          173.205,
+          0.0005000001,
+          true
+        ],
+        [
+          "P003",
+          "rho² mm²",
+          30000.00000000001,
+          30000,
+          1e-8,
+          true
+        ],
+        [
+          "P003",
+          "k mm²",
+          14400,
+          14400,
+          0,
+          true
+        ],
+        [
+          "P004",
+          "Q0",
+          79.99999999999999,
+          80,
+          5.001e-7,
+          true
+        ],
+        [
+          "P004",
+          "Q1",
+          33.137084989847615,
+          33.137085,
+          5.001e-7,
+          true
+        ],
+        [
+          "P004",
+          "rho",
+          166.2983158520316,
+          166.3,
+          0.0050000001,
+          true
+        ],
+        [
+          "P005",
+          "x",
+          196.96155060244163,
+          196.961551,
+          5.001e-7,
+          true
+        ],
+        [
+          "P005",
+          "y",
+          17.364817766693033,
+          17.364818,
+          5.001e-7,
+          true
+        ],
+        [
+          "P005",
+          "ratio",
+          -2.8356409098088555,
+          -2.835641,
+          5.1e-7,
+          true
+        ],
+        [
+          "P005",
+          "MA",
+          2.8356409098088555,
+          2.835641,
+          5.1e-7,
+          true
+        ],
+        [
+          "P006",
+          "x",
+          225.52622898861802,
+          225.526229,
+          5.001e-7,
+          true
+        ],
+        [
+          "P006",
+          "y",
+          41.04241719908024,
+          41.042417,
+          5.001e-7,
+          true
+        ],
+        [
+          "P006",
+          "ratio",
+          -1.3737387097273113,
+          -1.373739,
+          5.1e-7,
+          true
+        ],
+        [
+          "P006",
+          "MA",
+          1.3737387097273113,
+          1.373739,
+          5.1e-7,
+          true
+        ],
+        [
+          "P011",
+          "x",
+          154.54813220625093,
+          154.548132,
+          5.001e-7,
+          true
+        ],
+        [
+          "P011",
+          "y",
+          -20.70552360820166,
+          -20.705524,
+          5.001e-7,
+          true
+        ],
+        [
+          "P011",
+          "ratio",
+          1.866025403784439,
+          1.866025,
+          5.1e-7,
+          true
+        ],
+        [
+          "P011",
+          "MA",
+          1.866025403784439,
+          1.866025,
+          5.1e-7,
+          true
+        ],
+        [
+          "P007",
+          "outer deg",
+          33.690067525979785,
+          33.690068,
+          5.1e-7,
+          true
+        ],
+        [
+          "P007",
+          "R",
+          3.7500000000000004,
+          3.75,
+          5.1e-7,
+          true
+        ],
+        [
+          "P007",
+          "I.x",
+          -3.7500000000000004,
+          -3.75,
+          5.1e-7,
+          true
+        ],
+        [
+          "P007",
+          "I.y",
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "P008",
+          "outer deg",
+          24.133261210456048,
+          24.133261,
+          5.1e-7,
+          true
+        ],
+        [
+          "P008",
+          "R",
+          4.756921938165306,
+          4.756922,
+          5.1e-7,
+          true
+        ],
+        [
+          "P008",
+          "I.x",
+          4.756921938165306,
+          4.756922,
+          5.1e-7,
+          true
+        ],
+        [
+          "P008",
+          "I.y",
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "P012",
+          "outer deg",
+          29.560016035382912,
+          29.560016,
+          5.1e-7,
+          true
+        ],
+        [
+          "P012",
+          "R",
+          4.136910059263788,
+          4.13691,
+          5.1e-7,
+          true
+        ],
+        [
+          "P012",
+          "I.x",
+          -4.136910059263788,
+          -4.13691,
+          5.1e-7,
+          true
+        ],
+        [
+          "P012",
+          "I.y",
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "P009",
+          "s",
+          13.102089624484222,
+          13.10209,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "e",
+          -0.13112170234745504,
+          -0.131122,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "P0",
+          56.0338488634315,
+          56.033849,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "P1",
+          10.402998678178905,
+          10.402999,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "E",
+          0.1929104555613032,
+          0.19291,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "S",
+          28.01087211785029,
+          28.010872,
+          5.001e-7,
+          true
+        ],
+        [
+          "P009",
+          "sample criterion",
+          true,
+          true,
+          null,
+          true
+        ],
+        [
+          "P010",
+          "Q0",
+          65.45454545454544,
+          65.454545,
+          5.001e-7,
+          true
+        ],
+        [
+          "P010",
+          "Q1",
+          -17.53849259549167,
+          -17.538493,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "negative e",
+          0.5354929648003354,
+          0.535493,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "negative s",
+          -19.988744878891236,
+          -19.988745,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "E",
+          0.5354929648003354,
+          0.535493,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "S",
+          35.7193819681073,
+          35.719382,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "percent",
+          1.499166377734251,
+          1.499166,
+          5.1e-7,
+          true
+        ],
+        [
+          "A001",
+          "E",
+          8.62392382942275,
+          8.623924,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "S",
+          77.99670121184558,
+          77.996701,
+          5.001e-7,
+          true
+        ],
+        [
+          "A001",
+          "percent",
+          11.056780216895907,
+          11.05678,
+          5.1e-7,
+          true
+        ],
+        [
+          "A003",
+          "x 30",
+          173.20508075688775,
+          173.205081,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "y 30",
+          49.99999999999999,
+          50,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "ratio 30",
+          -0.8660254037844388,
+          -0.866025,
+          5.1e-7,
+          true
+        ],
+        [
+          "A003",
+          "x 10",
+          196.96155060244163,
+          196.961551,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "y 10",
+          17.364817766693033,
+          17.364818,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "ratio 10",
+          -2.8356409098088555,
+          -2.835641,
+          5.1e-7,
+          true
+        ],
+        [
+          "A003",
+          "x 5",
+          199.23893961834912,
+          199.23894,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "y 5",
+          8.715574274765816,
+          8.715574,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "ratio 5",
+          -5.715026151380672,
+          -5.715026,
+          5.1e-7,
+          true
+        ],
+        [
+          "A003",
+          "x 0",
+          200,
+          200,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "y 0",
+          0,
+          0,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "ratio 0",
+          null,
+          null,
+          5.1e-7,
+          true
+        ],
+        [
+          "A003",
+          "x -15",
+          193.18516525781368,
+          193.185165,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "y -15",
+          -25.881904510252074,
+          -25.881905,
+          5.001e-7,
+          true
+        ],
+        [
+          "A003",
+          "ratio -15",
+          1.866025403784439,
+          1.866025,
+          5.1e-7,
+          true
+        ],
+        [
+          "A004",
+          "outer narrowed",
+          35.537677791974374,
+          35.537678,
+          5.1e-7,
+          true
+        ],
+        [
+          "A004",
+          "R narrowed",
+          3.6000000000000005,
+          3.6,
+          1e-10,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954880298066",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.3626395490029807",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954890298067",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954885298066",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954875298066",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954870298065",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.3626395487019807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.36263954860298064",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 -0.3626385488029807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954880298066",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.3626395490029807",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954890298067",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954885298066",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954875298066",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954870298065",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.3626395487019807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.36263954860298064",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "61 0.3626385488029807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761085387277",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761087387277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761086387277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761085887277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761084887277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761084387277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761084377277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093761083387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 -0.5093751085387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761085387277",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761087387277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761086387277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761085887277",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761084887277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761084387277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761084377277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093761083387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "62 0.5093751085387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892794832543",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892796832543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892795832543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892795332543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892794332542",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892793832542",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892793822543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196892792832542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 -0.6196882794832542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892794832543",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892796832543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892795832543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892795332543",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892794332542",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892793832542",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892793822543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196892792832542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "63 0.6196882794832542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403380447",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403580447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403480447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403430447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403330447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403280447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403279447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710842403180447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 -0.710841403380447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403380447",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403580447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403480447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403430447",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403330447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403280447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403279447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710842403180447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "64 0.710841403380447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822393995228",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822395995228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822394995228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822394495228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822393495228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822392995228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822392985228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895822391995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 -0.7895812393995227",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822393995228",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822395995228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822394995228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822394495228",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822393495228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822392995228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822392985228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895822391995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "65 0.7895812393995227",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993323028492",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993325028492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993324028492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993323528492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993322528491",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993322028491",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993322018492",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593993321028491",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 -0.8593983323028491",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993323028492",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993325028492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993324028492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993323528492",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993322528491",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993322028491",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993322018492",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593993321028491",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "66 0.8593983323028491",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852892266017",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852894266017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852893266017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852892766017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852891766017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852891266017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852891256017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223852890266017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 -0.9223842892266017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852892266017",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852894266017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852893266017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852892766017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852891766017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852891266017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852891256017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223852890266017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "67 0.9223842892266017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146525074567",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146527074567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146526074567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146525574567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146524574567",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146524074567",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146524064567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799146523074567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 -0.9799136525074567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146525074567",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146527074567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146526074567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146525574567",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146524574567",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146524074567",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146524064567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799146523074567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "68 0.9799136525074567",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502816937517",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502818937517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502817937517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502817437517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502816437517",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502815937517",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502815927516",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329502814937517",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 -1.0329492816937518",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502816937517",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502818937517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502817937517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502817437517",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502816437517",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502815937517",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502815927516",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329502814937517",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "69 1.0329492816937518",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990519142917",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990521142917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990520142917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990519642917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990518642917",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990518142917",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990518132916",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821990517142916",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 -1.0821980519142917",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990519142917",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990521142917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990520142917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990519642917",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990518642917",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990518142917",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990518132916",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821990517142916",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "70 1.0821980519142917",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989151855658",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989153855658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989152855658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989152355658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989151355658",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989150855658",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989150845657",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.1281989149855658",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 -1.128197915185566",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989151855658",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989153855658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989152855658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989152355658",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989151355658",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989150855658",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989150845657",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.1281989149855658",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "71 1.128197915185566",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710869143017",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710871143017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710870143017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710869643017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710868643017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710868143017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710868133016",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713710867143017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 -1.1713700869143018",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710869143017",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710871143017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710870143017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710869643017",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710868643017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710868143017",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710868133016",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713710867143017",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "72 1.1713700869143018",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530769245148",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530771245148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530770245148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530769745148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530768745148",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530768245148",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530768235147",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120530767245148",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 -1.2120520769245149",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530769245148",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530771245148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530770245148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530769745148",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530768745148",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530768245148",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530768235147",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120530767245148",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "73 1.2120520769245149",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205330340496",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205332340497",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205331340496",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205330840496",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205329840496",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205329340496",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205329330495",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505205328340496",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 -1.2505195330340497",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205330340496",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205332340497",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205331340496",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205330840496",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205329840496",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205329340496",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205329330495",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505205328340496",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "74 1.2505195330340497",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022175865685",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022177865685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022176865685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022176365685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022175365685",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022174865685",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022174855684",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870022173865685",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 -1.2870012175865686",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022175865685",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022177865685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022176865685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022176365685",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022175365685",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022174865685",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022174855684",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870022173865685",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "75 1.2870012175865686",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905916459336",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905918459336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905917459336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905916959336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905915959336",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905915459336",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905915449335",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216905914459336",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 -1.3216895916459337",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905916459336",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905918459336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905917459336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905916959336",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905915959336",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905915459336",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905915449335",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216905914459336",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "76 1.3216895916459337",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490524276",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490724276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490624276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490574276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490474276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490424276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490423276",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.354749490324276",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 -1.3547484905242761",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490524276",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490724276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490624276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490574276",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490474276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490424276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490423276",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.354749490324276",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "77 1.3547484905242761",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198151535074",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198153535075",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198152535074",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198152035074",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198151035074",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198150535074",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198150525073",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863198149535074",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 -1.3863188151535075",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198151535074",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198153535075",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198152535074",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198152035074",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198151035074",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198150535074",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198150525073",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863198149535074",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "78 1.3863188151535075",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834770194",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834970194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834870194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834820194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834720194",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834670194",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834669194",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.416523834570194",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 -1.4165228347701941",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834770194",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834970194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834870194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834820194",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834720194",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834670194",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834669194",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.416523834570194",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "79 1.4165228347701941",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684956268313",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684958268313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684957268313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684956768313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684955768313",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684955268313",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684955258312",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454684954268313",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 -1.4454674956268314",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684956268313",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684958268313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684957268313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684956768313",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684955768313",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684955268313",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684955258312",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454684954268313",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "80 1.4454674956268314",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480040382572",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480042382572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480041382572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480040882572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480039882572",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480039382572",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.473248003937257",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732480038382572",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 -1.4732470040382573",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480040382572",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480042382572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480041382572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480040882572",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480039882572",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480039382572",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.473248003937257",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732480038382572",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "81 1.4732470040382573",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458702514652",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458704514652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458703514652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458703014652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458702014652",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458701514652",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.499945870150465",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999458700514652",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 -1.4999448702514653",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458702514652",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458704514652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458703514652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458703014652",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458702014652",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458701514652",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.499945870150465",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999458700514652",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "82 1.4999448702514653",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365453519274",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365455519274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365454519274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365454019274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365453019274",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365452519274",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365452509273",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256365451519274",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 -1.5256355453519275",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365453519274",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365455519274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365454519274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365454019274",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365453019274",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365452519274",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365452509273",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256365451519274",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "83 1.5256355453519275",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867466207226",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867468207226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867467207226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867466707226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867465707226",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867465207226",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867465197225",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503867464207226",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 -1.5503857466207227",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867466207226",
+          "event-limited",
+          "event-limited",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867468207226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867467207226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867466707226",
+          "unsupported",
+          "unsupported",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867465707226",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867465207226",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867465197225",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503867464207226",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "84 1.5503857466207227",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 0",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 2e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 1e-10",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 5e-11",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -5e-11",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -1e-10",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -1.01e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -2e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -0.000001",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 0",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -2e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -1e-10",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 -5e-11",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 5e-11",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 1e-10",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 1.01e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 2e-10",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "120 0.000001",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573071553156239",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573071551156239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573071552156239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573071552656239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.25730715536562393",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.25730715541562393",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573071554166239",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.25730715551562394",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 -0.2573081553156239",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573071553156239",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573071551156239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573071552156239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573071552656239",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.25730715536562393",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.25730715541562393",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573071554166239",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.25730715551562394",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "121 0.2573081553156239",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954880298066",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954860298064",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954870298065",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954875298066",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954885298066",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954890298067",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36263954890398065",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.3626395490029807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 -0.36264054880298063",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954880298066",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954860298064",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954870298065",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954875298066",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954885298066",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954890298067",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36263954890398065",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.3626395490029807",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "122 0.36264054880298063",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888469558276",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888449558274",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888459558275",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888464558275",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888474558276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888479558277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262888479658274",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.4426288848955828",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 -0.44262988469558273",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888469558276",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888449558274",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888459558275",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888464558275",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888474558276",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888479558277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262888479658274",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.4426288848955828",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "123 0.44262988469558273",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761085387277",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761083387277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761084387277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761084887277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761085887277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761086387277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761086397277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093761087387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 -0.5093771085387278",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761085387277",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761083387277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761084387277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761084887277",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761085887277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761086387277",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761086397277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093761087387277",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "124 0.5093771085387278",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218416656",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218216656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218316656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218366656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218466656",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218516656",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218517656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567588218616656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 -0.567589218416656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218416656",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218216656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218316656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218366656",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218466656",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218516656",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218517656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567588218616656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "125 0.567589218416656",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892794832543",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892792832542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892793832542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892794332542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892795332543",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892795832543",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892795842542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196892796832543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 -0.6196902794832543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892794832543",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892792832542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892793832542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892794332542",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892795332543",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892795832543",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892795842542",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196892796832543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "126 0.6196902794832543",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253031066693",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253029066693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253030066693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253030566693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253031566693",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253032066693",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253032076693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671253033066693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 -0.6671263031066693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253031066693",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253029066693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253030066693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253030566693",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253031566693",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253032066693",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253032076693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671253033066693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "127 0.6671263031066693",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403380447",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403180447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403280447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403330447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403430447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403480447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403481447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710842403580447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 -0.710843403380447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403380447",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403180447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403280447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403330447",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403430447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403480447",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403481447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710842403580447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "128 0.710843403380447",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005324486874",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005322486874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005323486874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005323986874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005324986874",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005325486874",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005325496874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515005326486874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 -0.7515015324486874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005324486874",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005322486874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005323486874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005323986874",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005324986874",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005325486874",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005325496874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515005326486874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "129 0.7515015324486874",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822393995228",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822391995228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822392995228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822393495228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822394495228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822394995228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822395005228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895822395995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 -0.7895832393995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822393995228",
+          "underdetermined",
+          "underdetermined",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822391995228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822392995228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822393495228",
+          "infeasible",
+          "infeasible",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822394495228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822394995228",
+          "singular",
+          "singular",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822395005228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895822395995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ],
+        [
+          "P-edge",
+          "130 0.7895832393995228",
+          "valid",
+          "valid",
+          null,
+          true
+        ]
+      ],
+      "failed": 0,
+      "explanation": "Teacher numerical comparisons use half the last printed digit (plus negligible arithmetic allowance), not production tolerance. Boundary classifications are expected contract semantics, not production dispatch."
+    },
+    "sourceRecheck": {
+      "hashMatched": true,
+      "indexedTextSearchRepeated": true,
+      "relevantRenderedPagesReinspected": true,
+      "completeImageInventory": false,
+      "allFourExternalLocatorsDirectRetrieval": "unavailable",
+      "rights": "blocked",
+      "sourceNumericDisposition": "compound velocity/acceleration examples not adopted; original numerical verification remains private"
+    }
   }
 }
