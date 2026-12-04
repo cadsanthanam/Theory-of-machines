@@ -13488,7 +13488,7 @@
           ],
           "frameBearingRad": 5.782411586589357e-17,
           "thetaRad": [
-            6.283185307179586,
+            0,
             3.141592653589793
           ],
           "travelRad": [
@@ -13515,29 +13515,29 @@
               "status": "regular-reference",
               "A": [
                 0.03,
-                -5.613157318907311e-18
+                1.734723475976807e-18
               ],
               "B": [
-                0.060000000000000005,
+                0.06000000000000001,
                 0.039999999999999994
               ],
               "P": [
-                0.045,
-                0.019999999999999993
+                0.045000000000000005,
+                0.019999999999999997
               ],
-              "phiWorldRad": 0.9272952180016122,
+              "phiWorldRad": 0.927295218001612,
               "psiWorldRad": 1.5707963267948963,
-              "muRad": 0.6435011087932844,
-              "signedMuRad": 0.6435011087932844,
-              "acuteMuRad": 0.6435011087932844,
+              "muRad": 0.6435011087932843,
+              "signedMuRad": 0.6435011087932843,
+              "acuteMuRad": 0.6435011087932843,
               "dM": 0.03,
               "closureResidualM": 0,
-              "thetaRad": 6.283185307179586,
+              "thetaRad": 0,
               "travelRad": 0,
               "requiredBranch": 1,
-              "AErrorM": 5.613157318907311e-18,
-              "BErrorM": 9.813077866773595e-18,
-              "orientationErrorRad": 1.1102230246251565e-16,
+              "AErrorM": 1.734723475976807e-18,
+              "BErrorM": 1.5515838457795457e-17,
+              "orientationErrorRad": 3.3306690738754696e-16,
               "oppositeBranchBErrorM": 0.07999999999999999
             },
             {
@@ -18743,6 +18743,1620 @@
         "match": true
       }
     ],
-    "limits": "No actual schema execution, renderer, owner API, near-event guard or exact production interval certificate; exact classification checks apply to represented inputs, not uncertain inverse-rounded dimensions."
+    "limits": "No actual schema execution, renderer, owner API, near-event guard or exact production interval certificate; exact classification checks apply to represented inputs, not uncertain inverse-rounded dimensions.",
+    "seamNormalizationCorrection": {
+      "inputRawAngleRad": -5.782411586589357e-17,
+      "intermediateRoundedModulo": 6.283185307179586,
+      "canonicalThetaRad": 0,
+      "reason": "negative principal angle plus 2π rounds to 2π, outside [0,2π); normalize exact endpoint alias to 0. Re-executed first tangent reference target with canonical 0; no other retained/new target angle equalled 2π. Directed increment must separately reject rounded full turn rather than map it to a short increment."
+    },
+    "exactSpecialGridRecheck": {
+      "method": "Rebuilt independent reference grid j*(pi/180)*step multiplier, dropping ordinary grid nodes within 1e-12 rad of any special but retaining all distinct exact special travels and using their exact canonical theta. Bearing queries for actual reconstructed poses. No owner API/UI execution.",
+      "cases": [
+        {
+          "id": "V011",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 6.283185307179565,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 2.1316282072803006e-14,
+              "theta": 0,
+              "kind": "extremum"
+            },
+            {
+              "s": 1.0471975511965992,
+              "theta": 1.0471975511965779,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 62,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                57.817367584072834,
+                37.99671038392648,
+                65.03712831491697,
+                51.80077437476895
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 122,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                57.817367584072834,
+                37.99671038392648,
+                65.03712831491697,
+                51.80077437476895
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 62,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 242,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                57.817367584072834,
+                37.99671038392648,
+                65.03712831491697,
+                51.80077437476895
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 122,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V010",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V013",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.5235987755982927,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.047197551196595,
+              "theta": 1.5707963267948877,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 61,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.619628849008485,
+                39.26138483569201,
+                51.50780626518499,
+                43.39591798861189
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 121,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.619628849008485,
+                39.26138483569201,
+                51.50780626518499,
+                43.39591798861189
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 61,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 241,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.619628849008485,
+                39.26138483569201,
+                51.50780626518499,
+                43.39591798861189
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V012",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.5235987755984931,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965863,
+              "theta": 1.5707963267950793,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931726,
+              "theta": 2.617993877991666,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                21.046067757113285,
+                33.51607660443837,
+                51.50780626518499,
+                43.39591798861186
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.4210854715202004e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                21.046067757113285,
+                33.51607660443837,
+                51.50780626518499,
+                43.39591798861186
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.4210854715202004e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                21.046067757113285,
+                33.51607660443837,
+                51.50780626518499,
+                43.39591798861186
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.4210854715202004e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V017-two",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.26179938779917555,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511966118,
+              "theta": 1.3089969389957874,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 61,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                47.53837392448778,
+                39.65417821809951,
+                58.369138928609964,
+                48.01606912244094
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 121,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                47.53837392448778,
+                39.65417821809951,
+                58.369405679258556,
+                48.01606912244094
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 61,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 241,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                47.53837392448778,
+                39.65417821809951,
+                58.36954826704135,
+                48.01606912244094
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0.0001425877827969657,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V017-three",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.2617993877984002,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965976,
+              "theta": 1.3089969389949978,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931877,
+              "theta": 2.3561944901915877,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                24.528298769690217,
+                39.47001313731383,
+                58.36913892860996,
+                48.028377153902724
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.842170943040401e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                24.528298769690217,
+                39.47001313731383,
+                58.36940567925856,
+                48.028377153902724
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.842170943040401e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                24.528298769690217,
+                39.47001313731383,
+                58.369548267041345,
+                48.028455751154844
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.842170943040401e-14
+            }
+          },
+          "refinementDeltaMm": 0.00014258778278275486,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V018-two",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.2617993877991751,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511966116,
+              "theta": 1.3089969389957867,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 61,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.03069913959023,
+                31.723342574479606,
+                46.69531114288797,
+                38.41285529795275
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 121,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.03069913959023,
+                31.723342574479606,
+                46.69552454340685,
+                38.41285529795275
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 61,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 241,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                38.03069913959023,
+                31.723342574479606,
+                46.69563861363308,
+                38.41285529795275
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0.00011407022623188823,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V018-three",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.2617993877984059,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965976,
+              "theta": 1.3089969389950036,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931877,
+              "theta": 2.356194490191594,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                19.62263901575219,
+                31.576010509851052,
+                46.69531114288797,
+                38.42270172312216
+              ],
+              "maxClosureM": 3.469446951953614e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.7763568394002505e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                19.62263901575219,
+                31.576010509851052,
+                46.695524543406854,
+                38.42270172312216
+              ],
+              "maxClosureM": 3.469446951953614e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.7763568394002505e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                19.62263901575219,
+                31.576010509851052,
+                46.695638613633086,
+                38.42276460092386
+              ],
+              "maxClosureM": 3.469446951953614e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 1.7763568394002505e-14
+            }
+          },
+          "refinementDeltaMm": 0.00011407022623188823,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V015",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V016",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V024",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.478766894391884e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970406,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936385,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                -40.63236262061273,
+                15.609609402051868,
+                -25.9967103839265,
+                50.03712831491693
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.4868995751603507e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                -40.63298885521288,
+                15.609609402051868,
+                -25.9967103839265,
+                50.03712831491693
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.4868995751603507e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                -40.63298885521288,
+                15.609609402051868,
+                -25.9967103839265,
+                50.03712831491693
+              ],
+              "maxClosureM": 6.938893903907228e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.4868995751603507e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V029",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 1.0471975511966003,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511966003,
+              "theta": 0,
+              "kind": "extremum"
+            },
+            {
+              "s": 2.0943951023931895,
+              "theta": 5.235987755982997,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.0816681711721685e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V030",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 5.235987755982992,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965939,
+              "theta": 0,
+              "kind": "extremum"
+            },
+            {
+              "s": 1.5707963267948912,
+              "theta": 0.5235987755982978,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 91,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                40.836478569773014,
+                16.826671529627994,
+                65.03712831491688,
+                46.63207552294243
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 181,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                40.836478569773014,
+                16.826671529627994,
+                65.03712831491688,
+                46.63207552294243
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 91,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 361,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                40.836478569773014,
+                16.826671529627994,
+                65.03712831491688,
+                46.63207552294243
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 181,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V031",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.3490658503988659,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965976,
+              "theta": 1.3962634015954636,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 61,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                46.238069561974925,
+                38.36896743171302,
+                66.20028868260364,
+                48.408475387552855
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 121,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                46.238069561974925,
+                38.36896743171302,
+                66.20028868260364,
+                48.408475387552855
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 61,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 241,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                46.238069561974925,
+                38.36896743171302,
+                66.20070932795457,
+                48.408475387552855
+              ],
+              "maxClosureM": 4.163336342344337e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0.0004206453509283392,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V032",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 0.6108652381980155,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965979,
+              "theta": 1.6580627893946134,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 61,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                36.14013978777076,
+                39.52820804508016,
+                54.7099930062242,
+                43.93976132017505
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 121,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                36.14013978777076,
+                39.52820804508016,
+                54.7099930062242,
+                43.940050586444826
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 61,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 241,
+              "exactSpecialCount": 2,
+              "envelopeMm": [
+                36.14013978777076,
+                39.52820804508016,
+                54.7099930062242,
+                43.94006909099249
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0.000018504547661279958,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V037-mixed",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V037-angle",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": 2.1316282072803006e-14
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V039-interior-minimum-fails",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 1.0471975511966003,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511966003,
+              "theta": 0,
+              "kind": "extremum"
+            },
+            {
+              "s": 2.0943951023931895,
+              "theta": 5.235987755982997,
+              "kind": "target",
+              "i": 1
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.0816681711721685e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                25.107964348805037,
+                -3.115306580714926,
+                48.299555530389426,
+                32.696014170371
+              ],
+              "maxClosureM": 2.7755575615628914e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V040-reflection",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 6.283185307179136,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.047197551196592,
+              "theta": 5.235987755982544,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 4.1887902047859455,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051824,
+                -52.632362620612746,
+                65.03712831491693,
+                -37.996710383926505
+              ],
+              "maxClosureM": 6.938893903907228e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051824,
+                -52.63298885521291,
+                65.03712831491693,
+                -37.996710383926505
+              ],
+              "maxClosureM": 6.938893903907228e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051824,
+                -52.63298885521291,
+                65.03712831491693,
+                -37.996710383926505
+              ],
+              "maxClosureM": 6.938893903907228e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V045-mount-equality",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        },
+        {
+          "id": "V045-mount-boundary-angle-fail",
+          "specials": [
+            {
+              "s": 0,
+              "theta": 4.498716214365611e-13,
+              "kind": "target",
+              "i": 0
+            },
+            {
+              "s": 1.0471975511965927,
+              "theta": 1.0471975511970426,
+              "kind": "target",
+              "i": 1
+            },
+            {
+              "s": 2.0943951023931904,
+              "theta": 2.0943951023936402,
+              "kind": "target",
+              "i": 2
+            }
+          ],
+          "grids": {
+            "1": {
+              "sampleCount": 121,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.63236262061274
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 0,
+              "maxCommonPointErrorM": null,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.5": {
+              "sampleCount": 241,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 121,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            },
+            "0.25": {
+              "sampleCount": 481,
+              "exactSpecialCount": 3,
+              "envelopeMm": [
+                30.609609402051856,
+                37.9967103839265,
+                65.03712831491694,
+                52.632988855212886
+              ],
+              "maxClosureM": 5.551115123125783e-17,
+              "commonExactQueryCount": 241,
+              "maxCommonPointErrorM": 0,
+              "allSpecialsRetained": true,
+              "oldEnvelopeDifferenceMm": null
+            }
+          },
+          "refinementDeltaMm": 0,
+          "withinDisplayThreshold": true
+        }
+      ],
+      "maxRefinementDeltaMm": 0.0004206453509283392,
+      "allSpecialsRetained": true,
+      "maxOldEnvelopeDifferenceMm": 2.842170943040401e-14,
+      "maxClosureM": 6.938893903907228e-17
+    },
+    "freshPython90Digit": {
+      "method": "Python mpmath 90 dps, exact lifted binary64 SI lengths; outer beta from cosine law, height squared product; Fraction exact represented-length margins. Executed independently of M03. Original 15 outer event offsets repeated. Numeric values agree except old third-case negative-offset height squared correction.",
+      "outerCases": [
+        {
+          "lengthsSI": [
+            0.07,
+            0.03,
+            0.05,
+            0.04
+          ],
+          "betaRad": "2.15031235419075143780539021064",
+          "dMinusHiM": [
+            -1.9523648220512716e-11,
+            -1.9523648212091266e-13,
+            0,
+            1.9523648211921135e-13,
+            1.9523648203499685e-11
+          ],
+          "heightSquaredM2": [
+            8.677176985906315e-13,
+            8.677176983141791e-15,
+            0,
+            -8.677176983085943e-15,
+            -8.677176980321419e-13
+          ]
+        },
+        {
+          "lengthsSI": [
+            0.05,
+            0.02,
+            0.04,
+            0.03
+          ],
+          "betaRad": "3.14159263155067861755497909136",
+          "dMinusHiM": [
+            -3.2198735172725235e-19,
+            -3.1491592315582376e-21,
+            0,
+            3.1477306601296663e-21,
+            3.0770163744153805e-19
+          ],
+          "heightSquaredM2": [
+            1.1039566344934366e-20,
+            1.079711736534253e-22,
+            0,
+            -1.0792219406158855e-22,
+            -1.054977042656702e-20
+          ]
+        },
+        {
+          "lengthsSI": [
+            0.12,
+            0.11999999999999998,
+            0.08,
+            0.08
+          ],
+          "innerMarginM": 1.3877787807814457e-17,
+          "outerMarginM": -0.07999999999999997,
+          "betaRad": "1.45945531245393293378743942357",
+          "dMinusHiM": [
+            -8.944271911999157e-11,
+            -8.944271910019157e-13,
+            0,
+            8.944271909979157e-13,
+            8.944271907999157e-11
+          ],
+          "heightSquaredM2": [
+            7.155417527599326e-12,
+            7.155417527995326e-14,
+            0,
+            -7.155417528003326e-14,
+            -7.155417528399326e-12
+          ]
+        }
+      ],
+      "correction": {
+        "field": "ownerReference.highPrecisionNearOuterEvents.cases[2].heightSquaredM2[1]",
+        "old": 7.155417528003326e-14,
+        "new": 7.155417527995326e-14,
+        "reason": "fresh 90-digit evaluation of negative 1e-11 rad offset; previous entry repeated positive-side magnitude"
+      },
+      "V027": {
+        "canonicalOffsetSI": 0.0282842712474619,
+        "highPrecisionCenterSI": [
+          "0.060000000000000000253028696667753",
+          "9.9597220603554806042794756074894e-19"
+        ],
+        "highPrecisionExactInverseDMinusHiM": "-6.9388939039072286391268475861881703e-19",
+        "roundedCorrectlyToNearestLengthTupleSI": [
+          0.06,
+          0.03,
+          0.05,
+          0.04
+        ],
+        "exactOuterMarginM": 6.938893903907228e-18,
+        "acuteAtPiRad": 2.499000702984396e-8,
+        "heightAtPiM": 5.55333489552088e-10,
+        "fitLimitM": 1.6e-10,
+        "alternativeBinary64ComputedTupleSI": [
+          0.06,
+          0.03,
+          0.05,
+          0.039999999999999994
+        ],
+        "alternativeExactOuterMarginM": 0,
+        "alternativeAcuteAtPiRad": 0,
+        "meaning": "different legitimate finite arithmetic produces different represented length tuples around nominal tangent. Exact owner predicates apply to its effective values, not nominal integers. If owner admits near-tangent query, reconstruction may fail or design threshold fails; no automatic singularity status. Owner remains blocked."
+      }
+    },
+    "sourceRecheck": {
+      "hashMatchedPrior": true,
+      "mainDocumentParagraphs": 3163,
+      "tables": 16,
+      "tableCellParagraphs": 574,
+      "mediaEntries": 342,
+      "searchTerms": "synthesis, precision point, perpendicular bisector, function generation, path generation, motion generation (case-insensitive)",
+      "synthesisHits": 0,
+      "initialRangeParagraphsExaminedForEmbeddedMedia": 260,
+      "embeddedOccurrencesVisuallyReviewedAsContactSheets": 22,
+      "observations": "Initial mechanism diagrams, hand-drawn link topologies and printed quick-return calculations; no dedicated M08 synthesis figure located in this range. Not exhaustive high-resolution reading of all images, every handwritten solution or table; rights and syllabus blocked. MotionGen complete accessible page text rechecked; University of Almeria URLs remain inaccessible; no copied expressive content."
+    }
   }
 }
