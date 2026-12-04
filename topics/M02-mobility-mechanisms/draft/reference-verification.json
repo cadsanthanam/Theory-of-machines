@@ -7,9 +7,11 @@
   "execution": {
     "environment": "isolated JavaScript V8 via connected tool; exact integer arithmetic and BigInt fraction-free elimination, not production code",
     "method": "transcribed independent incidence inputs; merge intersecting component sets, construct consecutive-member scalar restriction ledger, compare against separately read fixture table; canonical star emitted for comparison; exact integer elimination; algebraic circle intersection; offline structural validator; fixed answer comparisons",
-    "assertionsPassed": 232,
+    "assertionsPassed": 318,
     "assertionsFailed": 0,
-    "limitations": "No runtime schema, DOM, storage, actual browser, scientific release, human faculty signoff or general geometric feasibility tested. Source-specific original numbers and locators retained privately, not in this JSON."
+    "limitations": "No runtime schema, DOM, storage, actual browser, scientific release, human faculty signoff or general geometric feasibility tested. Source-specific original numbers and locators retained privately, not in this JSON.",
+    "initialAssertionsPassed": 232,
+    "separatePrivateSourceAssertions": 6
   },
   "tolerance": {
     "counts": {
@@ -5667,7 +5669,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "open-chain-valid"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P010",
@@ -5698,7 +5704,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "common-pin-star"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P011",
@@ -5726,7 +5736,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "maintained-normal-only"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P012",
@@ -5764,7 +5778,14 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "disconnected-from-ground",
+        "repeated-constraints",
+        "incompatible-offsets",
+        "singular-tangent-not-finite"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P013",
@@ -5799,7 +5820,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "open-chain-valid"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P014",
@@ -5830,7 +5855,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "common-pin-star"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P015",
@@ -5858,7 +5887,11 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "maintained-normal-only"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     },
     {
       "id": "M02-P016",
@@ -5898,7 +5931,14 @@
         "rtol": 0
       },
       "status": "PASS",
-      "reasoningReview": "see review-ledger.md"
+      "reasoningReview": "see review-ledger.md",
+      "reasonKeys": [
+        "disconnected-from-ground",
+        "repeated-constraints",
+        "incompatible-offsets",
+        "singular-tangent-not-finite"
+      ],
+      "reasonReview": "manual reasoning and exact field mapping; not production grading test"
     }
   ],
   "activities": [
@@ -6099,6 +6139,1023 @@
       "rights and faculty/owner approval",
       "M01 Q4",
       "approved policy and syllabus"
-    ]
+    ],
+    "snapshotReferenceCases": 44,
+    "answerGrammarReferenceCases": 26
+  },
+  "supplemental": {
+    "parentCommit": "922a53a5cd452c797e1e81b412e184912a24d7c7",
+    "assertionsPassed": 86,
+    "assertionsFailed": 0,
+    "method": "fresh isolated JS execution of explicit snapshot predicates and bounded answer grammar; actual matrix multiplication for guide residuals; exact mm contradictions; static coverage integrity; no production implementation",
+    "snapshotChecks": [
+      {
+        "id": "valid-default",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F01",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F02",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F02"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F03",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F03"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F04",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F04"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F05",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F05"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F06",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F06"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F07",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F07"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F08",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F08"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F09",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F09"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F10",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F10"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F11",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F11"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F12",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F12"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F13",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F13"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F14",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F14"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F15",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F15"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F16",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F16"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F17",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F17"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F18",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F18"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F19",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F19"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F20",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F20"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F21",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F21"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F22",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F22"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "M02-F23",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F23"
+          },
+          "solverConfig": {}
+        },
+        "expected": true,
+        "actual": true,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "unknown-case",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F24"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "short-case",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "whitespace-case",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": " M02-F01 "
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "numeric-case",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": 1
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "missing-case",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {},
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "extra-param",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01",
+            "n": 4
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "array-parameters",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": [
+            "M02-F01"
+          ],
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "null-parameters",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": null,
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "unsupported-version",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.1.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "unknown-topic",
+        "input": {
+          "topicId": "M01",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "wrong-model",
+        "input": {
+          "topicId": "M02",
+          "modelId": "other",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "wrong-schema",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 2,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "string-schema",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": "1",
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "wrong-convention",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "x",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {}
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "extra-config",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {
+            "tol": 0
+          }
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "array-config",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": []
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "missing-config",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          }
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "extra-envelope",
+        "input": {
+          "topicId": "M02",
+          "modelId": "planar-mobility-count",
+          "modelVersion": "0.2.0-draft",
+          "schemaVersion": 1,
+          "conventionId": "planar-fixed-frame-v1",
+          "parametersSI": {
+            "caseId": "M02-F01"
+          },
+          "solverConfig": {},
+          "runId": "x"
+        },
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "null-envelope",
+        "input": null,
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      },
+      {
+        "id": "array-envelope",
+        "input": [
+          {
+            "topicId": "M02",
+            "modelId": "planar-mobility-count",
+            "modelVersion": "0.2.0-draft",
+            "schemaVersion": 1,
+            "conventionId": "planar-fixed-frame-v1",
+            "parametersSI": {
+              "caseId": "M02-F01"
+            },
+            "solverConfig": {}
+          }
+        ],
+        "expected": false,
+        "actual": false,
+        "status": "PASS",
+        "scope": "reference shape only; failure statuses at solve separately checked, not actual runtime"
+      }
+    ],
+    "answerParserChecks": [
+      {
+        "input": "1",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "input": " −1 ",
+        "expected": -1,
+        "actual": -1,
+        "status": "PASS"
+      },
+      {
+        "input": "+0",
+        "expected": 0,
+        "actual": 0,
+        "status": "PASS"
+      },
+      {
+        "input": "-0",
+        "expected": 0,
+        "actual": 0,
+        "status": "PASS"
+      },
+      {
+        "input": "−0",
+        "expected": 0,
+        "actual": 0,
+        "status": "PASS"
+      },
+      {
+        "input": "120",
+        "expected": 120,
+        "actual": 120,
+        "status": "PASS"
+      },
+      {
+        "input": "-120",
+        "expected": -120,
+        "actual": -120,
+        "status": "PASS"
+      },
+      {
+        "input": "121",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "-121",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": " ",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "1.0",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "1e0",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "1,0",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "NaN",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "Infinity",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "1 m",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "1-2",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "0x10",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "99999",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "１",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "--1",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": "01",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "input": "-001",
+        "expected": -1,
+        "actual": -1,
+        "status": "PASS"
+      },
+      {
+        "input": null,
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      },
+      {
+        "input": " + 1 ",
+        "expected": null,
+        "actual": null,
+        "status": "PASS"
+      }
+    ],
+    "verbalOffsetChecks": [
+      {
+        "id": "M02-P012",
+        "offsets_mm": [
+          2,
+          5
+        ],
+        "expectedDifference_mm": 3,
+        "actualDifference_mm": 3,
+        "feasible": false,
+        "atol": 0,
+        "rtol": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "M02-P016",
+        "offsets_mm": [
+          1,
+          -1
+        ],
+        "expectedDifference_mm": 2,
+        "actualDifference_mm": 2,
+        "feasible": false,
+        "atol": 0,
+        "rtol": 0,
+        "status": "PASS"
+      }
+    ],
+    "reasonKeys": {
+      "P009": [
+        "open-chain-valid"
+      ],
+      "P010": [
+        "common-pin-star"
+      ],
+      "P011": [
+        "maintained-normal-only"
+      ],
+      "P012": [
+        "disconnected-from-ground",
+        "repeated-constraints",
+        "incompatible-offsets",
+        "singular-tangent-not-finite"
+      ],
+      "P013": [
+        "open-chain-valid"
+      ],
+      "P014": [
+        "common-pin-star"
+      ],
+      "P015": [
+        "maintained-normal-only"
+      ],
+      "P016": [
+        "disconnected-from-ground",
+        "repeated-constraints",
+        "incompatible-offsets",
+        "singular-tangent-not-finite"
+      ]
+    },
+    "sourceRecheck": {
+      "executed": "independent local Python, six source diagrams reconstructed from actual notes, source-specific incidence/locators and hash retained privately",
+      "count": 6,
+      "status": "PASS arithmetic and graph connectivity only",
+      "rights": "BLOCKED"
+    }
   }
 }
