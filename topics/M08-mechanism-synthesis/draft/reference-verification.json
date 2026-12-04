@@ -12,7 +12,7 @@
     "orientationAbsRad": 1e-8,
     "dyadCoordinateAndRadiusAbsMm": 1e-7,
     "referenceClassificationExact": true,
-    "note": "Reference comparator is not a runtime acceptance guard. Tangency V027 uses nominal reference status; continuous finite-input owner predicate/guard remains blocked. Nonrigid, unsupported and order cases retain exploratory numeric values as diagnostic only, not accepted motion."
+    "note": "Reference comparator is not a runtime acceptance guard. Tangency V027 uses nominal reference status; continuous finite-input owner predicate/guard remains blocked. Nonrigid, unsupported and order cases retain exploratory numeric values as diagnostic only, not accepted motion. The reference status check uses illustrative length/cross/clearance thresholds only; V027 nominal tangent is not an exact predicate on the rounded guide-derived finite lengths. No status or actual numbers from an exploratory invalid candidate constitute a valid scientific result."
   },
   "modelConfigProposal": {
     "sampleStepRad": 0.017453292519943295,
@@ -302,7 +302,8 @@
         "augmentedRank": 2,
         "status": "infeasible",
         "reason": "collinear",
-        "determinantMm2": 0
+        "determinantMm2": 0,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -331,7 +332,8 @@
       "actual": {
         "rank": 1,
         "distinctCount": 2,
-        "status": "underdetermined"
+        "status": "underdetermined",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -366,7 +368,8 @@
           30.000000000000004,
           3600000.0005
         ],
-        "status": "singular"
+        "status": "singular",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -475,7 +478,8 @@
       "actual": {
         "rank": 0,
         "distinctCount": 1,
-        "status": "underdetermined"
+        "status": "underdetermined",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -504,7 +508,8 @@
       "actual": {
         "rank": 0,
         "distinctCount": 1,
-        "status": "underdetermined"
+        "status": "underdetermined",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -531,7 +536,8 @@
         "rank": 1,
         "augmentedRank": 1,
         "chordMm": 0.5,
-        "status": "singular"
+        "status": "singular",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -566,7 +572,8 @@
           30.000000000000004,
           30000.06000000001
         ],
-        "status": "singular"
+        "status": "singular",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -604,7 +611,8 @@
         ],
         "radiusMm": 29752.14174066789,
         "residualMm": 3.637978807091713e-12,
-        "status": "unsupported"
+        "status": "unsupported",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -718,7 +726,8 @@
         "augmentedRank": 2,
         "status": "infeasible",
         "reason": "collinear",
-        "determinantMm2": 0
+        "determinantMm2": 0,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -832,7 +841,8 @@
         "augmentedRank": 2,
         "status": "infeasible",
         "reason": "collinear",
-        "determinantMm2": 0
+        "determinantMm2": 0,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -867,7 +877,8 @@
         ],
         "radiusMm": 0.5,
         "residualMm": 0,
-        "status": "unsupported"
+        "status": "unsupported",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -896,7 +907,8 @@
       "actual": {
         "rank": 1,
         "distinctCount": 2,
-        "status": "underdetermined"
+        "status": "underdetermined",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -925,7 +937,8 @@
       "actual": {
         "rank": 1,
         "distinctCount": 2,
-        "status": "underdetermined"
+        "status": "underdetermined",
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -2891,7 +2904,8 @@
             "orientationErrorRad": 0.4899573262537284
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -3589,7 +3603,8 @@
             "orientationErrorRad": 0.00973116634140203
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -3765,7 +3780,8 @@
             "orientationErrorRad": 0.009731166341447326
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -4246,7 +4262,8 @@
             "orientationErrorRad": 9.992007221626409e-16
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -4467,7 +4484,8 @@
             "orientationErrorRad": 9.992007221626409e-16
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -4649,7 +4667,8 @@
             "orientationErrorRad": 1.0781217154208618e-16
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -4826,7 +4845,8 @@
             "orientationErrorRad": 4.440892098500626e-16
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -5557,7 +5577,8 @@
             "orientationErrorRad": 0.021172112741603577
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -5918,7 +5939,8 @@
             "orientationErrorRad": 0.038131328285969046
           }
         ],
-        "grid": null
+        "grid": null,
+        "evidenceApplicability": "exploratory reference values only; no admitted numerical run or grade"
       },
       "result": "PASS"
     },
@@ -6565,5 +6587,625 @@
     "production runtime schemas, exact dyadic predicates and owner event/guard endpoint tests",
     "exact boundary comparisons on adjacent binary64 and cross-adapter parity",
     "physical GUI, construction scoring, storage/reparse, browser/device, faculty and rights approval"
-  ]
+  ],
+  "highPrecisionCanonicalSI80Digits": {
+    "method": "Python mpmath 80 dps; each input decimal mm converted to binary64 SI, then lifted to exact represented mpf; scaled T case converted after scaling; independent LU equations and cosine-law bearing; compute A from local input angle/radius and B from branch bearing, no reuse of target A as pose. Regular guide reference geometries only, 12 runs, 28 target poses.",
+    "maxAErrorM": 6.791655569704485e-83,
+    "maxBErrorM": 6.950272683649711e-16,
+    "maxClosureResidualM": 2.635549485807631e-82,
+    "maxOrientationErrorRad": 3.1864319652722134e-15,
+    "perCaseMaxBErrorM": {
+      "R2": 3.100510233379082e-16,
+      "R3": 3.423558030837591e-16,
+      "S2": 1.1984204017844377e-17,
+      "S3": 4.993174657329473e-16,
+      "T2": 4.276089788628709e-16,
+      "T3": 6.465710220364156e-16,
+      "U2": 3.463651589014523e-16,
+      "U3": 5.222380404174598e-16,
+      "V031": 9.431095369235941e-18,
+      "V032": 6.2613301769811166e-18,
+      "V029-targets": 1.7872616847083004e-16,
+      "V030": 6.950272683649711e-16
+    },
+    "limit": "Extreme mpmath residual is arithmetic precision, not a binary64 production error. Nominal high precision checks do not qualify M03 guards."
+  },
+  "ownerReference": {
+    "exactPredicateMethod": "Python Fraction(float) exact represented binary64 values; C=sorted s+p+q-l, G=p+q-s-l, inner=abs(g-a)-abs(b-c), outer=b+c-g-a. Values shown rounded to binary64 only after exact arithmetic.",
+    "exactPredicateChecks": [
+      {
+        "id": "O01",
+        "lengthsSI": [
+          0.05,
+          0.02,
+          0.04,
+          0.03
+        ],
+        "C": 0.039999999999999994,
+        "G": -3.469446951953614e-18,
+        "inner": 0.02,
+        "outer": -3.469446951953614e-18,
+        "lattice": "G=0 outer=0",
+        "continuous": "strict negative G and outer margin; near-pi event not exact pi"
+      },
+      {
+        "id": "O02",
+        "lengthsSI": [
+          0.07,
+          0.03,
+          0.05,
+          0.04
+        ],
+        "C": 0.049999999999999996,
+        "G": -0.010000000000000002,
+        "inner": 0.030000000000000006,
+        "outer": -0.010000000000000002
+      },
+      {
+        "id": "O03",
+        "lengthsSI": [
+          0.03,
+          0.02,
+          0.025,
+          0.075
+        ],
+        "C": 3.469446951953614e-18,
+        "G": -0.039999999999999994,
+        "inner": -0.039999999999999994,
+        "outer": 0.05,
+        "lattice": "C=0",
+        "continuous": "strict positive closure margin, extremely ill-conditioned; no regular certification implied"
+      },
+      {
+        "id": "O04",
+        "lengthsSI": [
+          0.125,
+          0.0625,
+          0.09375,
+          0.09375
+        ],
+        "C": 0.125,
+        "G": 0,
+        "inner": 0.0625,
+        "outer": 0,
+        "continuous": "exact binary equality outer tangent at pi"
+      },
+      {
+        "id": "O05",
+        "lengthsSI": [
+          0.12,
+          0.12,
+          0.08,
+          0.08
+        ],
+        "C": 0.16,
+        "G": 0,
+        "inner": 0,
+        "outer": -0.07999999999999999,
+        "continuous": "exact coincident centres at zero"
+      }
+    ],
+    "highPrecisionNearOuterEvents": {
+      "method": "80-digit mpmath with represented SI lengths. beta=acos((g²+a²-(b+c)²)/(2ga)); at beta+delta compute d-hi and factored perpendicular height squared h², negative outside. Exact event delta zero algebraically; these are real high-precision offsets, not represented owner event keys.",
+      "offsetsRad": [
+        -1e-9,
+        -1e-11,
+        0,
+        1e-11,
+        1e-9
+      ],
+      "cases": [
+        {
+          "lengthsSI": [
+            0.07,
+            0.03,
+            0.05,
+            0.04
+          ],
+          "betaRad": "2.15031235419075143780539021064",
+          "dMinusHiM": [
+            -1.9523648220512716e-11,
+            -1.9523648212091266e-13,
+            0,
+            1.9523648211921135e-13,
+            1.9523648203499685e-11
+          ],
+          "heightSquaredM2": [
+            8.677176985906315e-13,
+            8.677176983141791e-15,
+            0,
+            -8.677176983085943e-15,
+            -8.677176980321419e-13
+          ]
+        },
+        {
+          "lengthsSI": [
+            0.05,
+            0.02,
+            0.04,
+            0.03
+          ],
+          "betaRad": "3.14159263155067861755497909136",
+          "dMinusHiM": [
+            -3.2198735172725235e-19,
+            -3.1491592315582376e-21,
+            0,
+            3.1477306601296663e-21,
+            3.0770163744153805e-19
+          ],
+          "heightSquaredM2": [
+            1.1039566344934366e-20,
+            1.079711736534253e-22,
+            0,
+            -1.0792219406158855e-22,
+            -1.054977042656702e-20
+          ]
+        },
+        {
+          "lengthsSI": [
+            0.12,
+            0.11999999999999998,
+            0.08,
+            0.08
+          ],
+          "innerMarginM": 1.3877787807814457e-17,
+          "outerMarginM": -0.07999999999999997,
+          "betaRad": "1.45945531245393293378743942357",
+          "dMinusHiM": [
+            -8.944271911999157e-11,
+            -8.944271910019157e-13,
+            0,
+            8.944271909979157e-13,
+            8.944271907999157e-11
+          ],
+          "heightSquaredM2": [
+            7.155417527599326e-12,
+            7.155417528003326e-14,
+            0,
+            -7.155417528003326e-14,
+            -7.155417528399326e-12
+          ]
+        }
+      ],
+      "qualification": "BLOCKED: actual owner canonical event identity, interval guard union, near-coincidence guard and adjacent-representable boundary classification not implemented. No inferred owner PASS."
+    }
+  },
+  "s4Recheck": {
+    "targetCount": 43,
+    "failures": 0,
+    "maxClosureResidualM": 4.263256414560601e-17,
+    "checks": [
+      {
+        "case": "V011",
+        "thetaRad": 6.283185307179565,
+        "fitLimitM": 2.2000000000000808e-10,
+        "AErrorM": 1.3540451478916646e-17,
+        "BErrorM": 3.17764371615651e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.200000000000081e-10,
+        "orientationErrorRad": 0
+      },
+      {
+        "case": "V011",
+        "thetaRad": 1.0471975511965779,
+        "fitLimitM": 2.2000000000000808e-10,
+        "AErrorM": 5.024295867788081e-18,
+        "BErrorM": 3.1036975184181237e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.200000000000081e-10,
+        "orientationErrorRad": 8.881784197001252e-16
+      },
+      {
+        "case": "V010",
+        "thetaRad": 4.476419235288631e-13,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 5.988148094217596e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V010",
+        "thetaRad": 1.0471975511970406,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 9.565974336450908e-18,
+        "BErrorM": 3.34483794857187e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V010",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 2.5433559371059912e-17,
+        "BErrorM": 3.440083684412857e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      },
+      {
+        "case": "V013",
+        "thetaRad": 0.5235987755982929,
+        "fitLimitM": 2.0000000000000298e-10,
+        "AErrorM": 3.972054645195637e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.0000000000000299e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V013",
+        "thetaRad": 1.5707963267948877,
+        "fitLimitM": 2.0000000000000298e-10,
+        "AErrorM": 6.006355726864211e-19,
+        "BErrorM": 0,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.0000000000000299e-10,
+        "orientationErrorRad": 0
+      },
+      {
+        "case": "V012",
+        "thetaRad": 0.5235987755984848,
+        "fitLimitM": 2.000000000000083e-10,
+        "AErrorM": 5.3290705182007515e-18,
+        "BErrorM": 0,
+        "closureResidualM": 3.552713678800501e-18,
+        "closureLimitM": 1.000000000000083e-10,
+        "orientationErrorRad": 0
+      },
+      {
+        "case": "V012",
+        "thetaRad": 1.5707963267950715,
+        "fitLimitM": 2.000000000000083e-10,
+        "AErrorM": 3.579911922618354e-18,
+        "BErrorM": 0,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.000000000000083e-10,
+        "orientationErrorRad": 0
+      },
+      {
+        "case": "V012",
+        "thetaRad": 2.6179938779916583,
+        "fitLimitM": 2.000000000000083e-10,
+        "AErrorM": 5.3290705182007515e-18,
+        "BErrorM": 4.907376663206835e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.000000000000083e-10,
+        "orientationErrorRad": 2.220446049250313e-16
+      },
+      {
+        "case": "V017-two",
+        "thetaRad": 0.2617993877991749,
+        "fitLimitM": 2.0999999999998557e-10,
+        "AErrorM": 1.7763568394002505e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 0,
+        "closureLimitM": 1.0999999999998557e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V017-two",
+        "thetaRad": 1.3089969389957865,
+        "fitLimitM": 2.0999999999998557e-10,
+        "AErrorM": 4.440892098500626e-18,
+        "BErrorM": 4.2251908630869665e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.0999999999998557e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      },
+      {
+        "case": "V017-three",
+        "thetaRad": 0.26179938779841283,
+        "fitLimitM": 2.0999999999996296e-10,
+        "AErrorM": 1.0695084443661337e-17,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.0999999999996295e-10,
+        "orientationErrorRad": 2.220446049250313e-16
+      },
+      {
+        "case": "V017-three",
+        "thetaRad": 1.3089969389950102,
+        "fitLimitM": 2.0999999999996296e-10,
+        "AErrorM": 5.6871167663466766e-18,
+        "BErrorM": 4.3150482868807603e-16,
+        "closureResidualM": 3.552713678800501e-18,
+        "closureLimitM": 1.0999999999996295e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V017-three",
+        "thetaRad": 2.3561944901916014,
+        "fitLimitM": 2.0999999999996296e-10,
+        "AErrorM": 2.7747580858440757e-17,
+        "BErrorM": 6.818619250812726e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.0999999999996295e-10,
+        "orientationErrorRad": 6.661338147750939e-16
+      },
+      {
+        "case": "V018-two",
+        "thetaRad": 0.2617993877991749,
+        "fitLimitM": 1.879999999999885e-10,
+        "AErrorM": 5.6871167663466766e-18,
+        "BErrorM": 2.0097183471152324e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 8.799999999998849e-11,
+        "orientationErrorRad": 3.3306690738754696e-16
+      },
+      {
+        "case": "V018-two",
+        "thetaRad": 1.3089969389957865,
+        "fitLimitM": 1.879999999999885e-10,
+        "AErrorM": 1.7763568394002505e-18,
+        "BErrorM": 3.437881560842852e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 8.799999999998849e-11,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V018-three",
+        "thetaRad": 0.2617993877984137,
+        "fitLimitM": 1.8799999999997037e-10,
+        "AErrorM": 6.217248937900877e-18,
+        "BErrorM": 1.588821858078255e-17,
+        "closureResidualM": 7.105427357601002e-18,
+        "closureLimitM": 8.799999999997037e-11,
+        "orientationErrorRad": 2.220446049250313e-16
+      },
+      {
+        "case": "V018-three",
+        "thetaRad": 1.308996938995012,
+        "fitLimitM": 1.8799999999997037e-10,
+        "AErrorM": 6.404745667978754e-18,
+        "BErrorM": 3.483833857027111e-16,
+        "closureResidualM": 3.552713678800501e-17,
+        "closureLimitM": 8.799999999997037e-11,
+        "orientationErrorRad": 1.4432899320127035e-15
+      },
+      {
+        "case": "V018-three",
+        "thetaRad": 2.3561944901916014,
+        "fitLimitM": 1.8799999999997037e-10,
+        "AErrorM": 1.4321446692197792e-17,
+        "BErrorM": 5.046354347247389e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 8.799999999997037e-11,
+        "orientationErrorRad": 6.106226635438361e-16
+      },
+      {
+        "case": "V015",
+        "thetaRad": 4.476419235288631e-13,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 5.988148094217596e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V015",
+        "thetaRad": 1.0471975511970406,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 9.565974336450908e-18,
+        "BErrorM": 3.34483794857187e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V015",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 2.5433559371059912e-17,
+        "BErrorM": 3.440083684412857e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      },
+      {
+        "case": "V016",
+        "thetaRad": 4.476419235288631e-13,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 5.988148094217596e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V016",
+        "thetaRad": 1.0471975511970406,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 9.565974336450908e-18,
+        "BErrorM": 3.34483794857187e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V016",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 2.5433559371059912e-17,
+        "BErrorM": 3.440083684412857e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      },
+      {
+        "case": "V024",
+        "thetaRad": 4.4586556668946287e-13,
+        "fitLimitM": 2.2000000000002437e-10,
+        "AErrorM": 3.552713678800501e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 0,
+        "closureLimitM": 1.2000000000002435e-10,
+        "orientationErrorRad": 0
+      },
+      {
+        "case": "V024",
+        "thetaRad": 1.0471975511970388,
+        "fitLimitM": 2.2000000000002437e-10,
+        "AErrorM": 9.057678187205882e-18,
+        "BErrorM": 3.280830577698224e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002435e-10,
+        "orientationErrorRad": 8.881784197001252e-16
+      },
+      {
+        "case": "V024",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002437e-10,
+        "AErrorM": 2.3898437090739066e-17,
+        "BErrorM": 3.839561511002301e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002435e-10,
+        "orientationErrorRad": 8.881784197001252e-16
+      },
+      {
+        "case": "V029",
+        "thetaRad": 1.0471975511966,
+        "fitLimitM": 1.6999999999999967e-10,
+        "AErrorM": 5.024295867788081e-18,
+        "BErrorM": 1.0048591735576162e-17,
+        "closureResidualM": 7.105427357601002e-18,
+        "closureLimitM": 6.999999999999968e-11,
+        "orientationErrorRad": 1.6653345369377348e-16
+      },
+      {
+        "case": "V029",
+        "thetaRad": 5.235987755982997,
+        "fitLimitM": 1.6999999999999967e-10,
+        "AErrorM": 1.0048591735576162e-17,
+        "BErrorM": 1.7549111014472584e-16,
+        "closureResidualM": 3.552713678800501e-18,
+        "closureLimitM": 6.999999999999968e-11,
+        "orientationErrorRad": 4.440892098500626e-16
+      },
+      {
+        "case": "V030",
+        "thetaRad": 5.2359877559829915,
+        "fitLimitM": 2.2000000000000074e-10,
+        "AErrorM": 2.0715702557244595e-17,
+        "BErrorM": 3.17764371615651e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000000072e-10,
+        "orientationErrorRad": 2.220446049250313e-16
+      },
+      {
+        "case": "V030",
+        "thetaRad": 0.5235987755982983,
+        "fitLimitM": 2.2000000000000074e-10,
+        "AErrorM": 1.1374233532693353e-17,
+        "BErrorM": 6.94007863278033e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000000072e-10,
+        "orientationErrorRad": 3.1086244689504383e-15
+      },
+      {
+        "case": "V031",
+        "thetaRad": 0.3490658503988664,
+        "fitLimitM": 2.0499999999999994e-10,
+        "AErrorM": 1.0048591735576162e-17,
+        "BErrorM": 3.17764371615651e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.0499999999999993e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V031",
+        "thetaRad": 1.3962634015954638,
+        "fitLimitM": 2.0499999999999994e-10,
+        "AErrorM": 7.105427357601002e-18,
+        "BErrorM": 4.019436694230465e-17,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.0499999999999993e-10,
+        "orientationErrorRad": 4.996003610813204e-16
+      },
+      {
+        "case": "V032",
+        "thetaRad": 0.6108652381980155,
+        "fitLimitM": 1.9499999999999995e-10,
+        "AErrorM": 3.552713678800501e-18,
+        "BErrorM": 4.4938668397781774e-17,
+        "closureResidualM": 4.263256414560601e-17,
+        "closureLimitM": 9.499999999999996e-11,
+        "orientationErrorRad": 5.551115123125783e-16
+      },
+      {
+        "case": "V032",
+        "thetaRad": 1.658062789394613,
+        "fitLimitM": 1.9499999999999995e-10,
+        "AErrorM": 1.021405182655144e-17,
+        "BErrorM": 2.5618982671915017e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 9.499999999999996e-11,
+        "orientationErrorRad": 3.3306690738754696e-16
+      },
+      {
+        "case": "V037-mixed",
+        "thetaRad": 4.476419235288631e-13,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 5.988148094217596e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V037-mixed",
+        "thetaRad": 1.0471975511970406,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 9.565974336450908e-18,
+        "BErrorM": 3.34483794857187e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V037-mixed",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 2.5433559371059912e-17,
+        "BErrorM": 3.440083684412857e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      },
+      {
+        "case": "V037-angle",
+        "thetaRad": 4.476419235288631e-13,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 5.988148094217596e-18,
+        "BErrorM": 1.4210854715202004e-17,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 1.1102230246251565e-16
+      },
+      {
+        "case": "V037-angle",
+        "thetaRad": 1.0471975511970406,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 9.565974336450908e-18,
+        "BErrorM": 3.34483794857187e-16,
+        "closureResidualM": 1.4210854715202004e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 9.992007221626409e-16
+      },
+      {
+        "case": "V037-angle",
+        "thetaRad": 2.094395102393637,
+        "fitLimitM": 2.2000000000002447e-10,
+        "AErrorM": 2.5433559371059912e-17,
+        "BErrorM": 3.440083684412857e-16,
+        "closureResidualM": 2.842170943040401e-17,
+        "closureLimitM": 1.2000000000002445e-10,
+        "orientationErrorRad": 7.771561172376096e-16
+      }
+    ],
+    "meaning": "SSOT target-fit eps and normalized closure checks on actual reference values, not production solver."
+  }
 }
