@@ -126,3 +126,55 @@ Parent 922a53a5cd452c797e1e81b412e184912a24d7c7; all three files fetched and JSO
 | H04-07 | Major | Offline structural checks did not exercise snapshot shape and bounded answer grammar; reference-validation inputs and actual results now in JSON, independently executed, not runtime. Actual F07 guide residuals recomputed from Jq rather than only algebraically stated. | 44 snapshot checks, 26 grammar cases, 3 actual matrix-vector guide residual checks, 2 exact contradictory-offset comparisons, 8 reason-map assertions and 3 inventory assertions PASS. |
 
 Supplemental run: 86 assertions PASS, zero failures; combined public reference execution 318 assertions PASS (initial 232 + supplemental 86); six separately executed private Python source count/connectivity assertions are not included in that total. All source-specific original incidences and locators remain private. Numerical fixture answers unchanged; score contract clarified. No claims of runtime, browser, faculty or production verification. Complete all owner/faculty/rights and predecessor gates before Phase B/T2 as applicable.
+
+## Final independent re-forensic audit — revision 0.4.2
+
+Exact re-audit parent 3d32cd469319751fc7849fb19ffaf2a8fbd4d9f0; complete sole SSOT, actual numerical JSON and review ledger reopened; relevant Master v0.9, upstream/downstream and parallel authoring contracts rechecked. Previous results are historical, not the oracle. Original DOCX reopened, hash matched, ten relevant illustrations and initial mobility text/OOXML math and question key reviewed; six source cases independently recalculated; one source ground-label error corrected in separate private record. No restricted original or private locator committed.
+
+| Finding | Severity | Original defect | Surgical repair | Verification / limitation |
+|---|---|---|---|---|
+| RF01 | Major | Earlier private source ground label incorrect; source cam without spring key ambiguous. | §1 correction/disposition; separate private source record, no original data in Git. | Six independent source arithmetic/connectivity checks passed; rights blocked. |
+| RF02 | Major | Common pin 'not one' wrong for k=2; P offset, regularity and tangent meaning insufficiently precise. | §2.1 correct k=2, fixed normal offset, full-row-rank condition, differential redundancy. | Exact pair/star ranks, Jacobian minors and closure verified. |
+| RF03 | Major | F11 class and omitted actual values ambiguous; guide origin unclear. | §2.1/2.3 origin, frame-only, applicability and null evidence sentinel vs omitted runtime field. | 23 inventories/statuses verified, no runtime. |
+| RF04 | Major | Slider D01 implied extra fixed pivot, guide scale inconsistent, F13 rigid attachment ambiguous, F16 could imply tangency; diagram assets not present. | §2.2 precise topology/metric distinctions and regular illustrative poses. | Static figure review only; actual assets blocked. |
+| RF05 | Major | Prior problem keys omitted actual ground/joint selections, common pin count and reachability; reason checks only presence, LO3 independence interpretation missing. | §3 exact practice/assessment fields, LO3 reason, all selection sets and natural language reasons. | 16 field comparisons; offline missing/wrong/extra field acceptance predicates; reason propositions manual. |
+| RF06 | Major | A001 multi-selection absent, A002/A004 prior evidence lacked requested fields, irrelevant selections imposed. | §3/4 explicit controls/fields, all three A004 triples and F15 acknowledgement. | Ten activity reference cases and nine anchor variants; actual UI blocked. |
+| RF07 | Critical | Incorrect Check could expose disconnection; reserve gating conflicted with study links; Explore masking, persistence/restore/import ambiguous. | §3/4 correct/reveal only, exposure ordering, reserve direct study consumes opportunity, in-memory fallback and explicit deletion, imported history not local independent credit. | Static review; runtime/browser/storage blocked. |
+| RF08 | Major | Prior n-nonfinite input was null, not nonfinite; no actual NaN/sparse/non-JSON checks. | §5 correct scope; actual nonfinite/undefined/sparse/Date/function tests in independent predicate. | 20 structural + 44 snapshot replays, 8 new structural + 7 new snapshot, parser replay/new. |
+| RF09 | Major | Missing lower/higher-pair explanation, motor/DOF distinction, explicit progressive hints and LO3 condition. | §3 original faculty-style prose, hints and conditional interpretations. | Six sections/4 LOs manually reviewed; faculty/student pilot blocked. |
+| RF10 | Minor | Singular first-order obstruction not explicit; exact tolerance applies only curated cases. | §2.4 second-order contradiction plus exact circle proof, no acceleration solver. | Two exact acceleration incompatibilities and all circle roots checked. |
+| RF11 | Major | Diagnostic evidence, import trust, protected export and frame-only reason incomplete; browser 'after attempt' conflicted. | §4/5 separate actions, regraded history, exposure-aware export, correct check/reveal only. | Master S2/S3/E1/E2 static reconciliation, actual export blocked. |
+
+### Fresh reference execution
+
+892 fresh assertions passed, zero failed. Not additive independent coverage to historical 318. All reference inputs/outputs and comparison groups appended in JSON finalReaudit (evidence commit 75c3c0c5506d076cf3bb2a012c1452b482d81187). Exact discrete/rational tolerances zero, not a general floating-point claim. Source six separate Python checks, not in public assertion count.
+
+| Category | Assertions |
+|---|---:|
+| inventory | 5 |
+| fixture-input | 23 |
+| fixture-table | 23 |
+| fixture-field | 391 |
+| fixture-status | 23 |
+| fixture-invariance | 23 |
+| jacobian | 23 |
+| closure | 20 |
+| historical-problem | 32 |
+| historical-activity | 8 |
+| pair-rank | 3 |
+| star-subsets | 9 |
+| star-rank | 9 |
+| snapshot-replay | 44 |
+| structural-replay | 20 |
+| non-json-structural | 8 |
+| non-json-snapshot | 7 |
+| grammar-replay | 26 |
+| grammar-new | 9 |
+| final-problem-field | 16 |
+| response-contract | 158 |
+| final-activity | 10 |
+| verbal-offset | 2 |
+
+All 23 incidence rows and fixture expected values unchanged; every recorded inventory field compared. F05/F07/F14/F23 determinant-minor rank, F15 augmented inconsistency, closure and guide family evaluated. F14/F23 nonzero second-order contradictions corroborate finite isolation. Four worked examples unscored, four practice and eight assessment explicit response fields, ten activity records verified including mobility triples. All nine common-pin anchors and every possible edge subset enumerated (284 subsets). Qualitative reason propositions manually verified, reference predicates not actual grading. Actual malformed inputs separately exercised. All six learning sections, four LO mappings, diagram specifications, static 2D policy, S1–S5/E1/E2 and ownership/Q4 reviewed. No graphical assets or browser work performed. Post-edit checks: unchanged case definitions PASS; unchanged fixture table PASS; problem IDs PASS; activity IDs PASS; six section headings PASS; history retained PASS.
+
+Recommendation: conditional owner and independent faculty/science academic scope review, retain finite static 2D model. Rights/licensing, syllabus, owner/faculty approval, U7 final policy, duration/pilot, M01 Q4, shared foundations, visual freeze, actual figures, browser/accessibility, evidence/export, real devices, security/performance and full all-ref historical scan remain blocked. No Phase B, T2, deployment, merge or production certification.
