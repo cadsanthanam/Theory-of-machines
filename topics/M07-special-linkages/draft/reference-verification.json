@@ -60,7 +60,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "W-F01"
     },
     {
       "id": "W-F02",
@@ -109,7 +110,8 @@
       ],
       "aliases": [
         "P001"
-      ]
+      ],
+      "caseKey": "W-F02"
     },
     {
       "id": "W-F03",
@@ -156,7 +158,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "W-F03"
     },
     {
       "id": "W-F04",
@@ -203,7 +206,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "W-F04"
     },
     {
       "id": "W-F05",
@@ -252,7 +256,8 @@
       ],
       "aliases": [
         "P002"
-      ]
+      ],
+      "caseKey": "W-F05"
     },
     {
       "id": "W-F06",
@@ -301,7 +306,8 @@
       ],
       "aliases": [
         "P009"
-      ]
+      ],
+      "caseKey": "W-F06"
     },
     {
       "id": "W-F07",
@@ -348,7 +354,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "W-F07"
     },
     {
       "id": "P-F01",
@@ -415,7 +422,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "P-F01"
     },
     {
       "id": "P-F02",
@@ -484,7 +492,8 @@
       ],
       "aliases": [
         "P003"
-      ]
+      ],
+      "caseKey": "P-F02"
     },
     {
       "id": "P-F03",
@@ -551,7 +560,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "P-F03"
     },
     {
       "id": "P-F04",
@@ -620,7 +630,8 @@
       ],
       "aliases": [
         "P004"
-      ]
+      ],
+      "caseKey": "P-F04"
     },
     {
       "id": "P-F05",
@@ -689,7 +700,8 @@
       ],
       "aliases": [
         "P010"
-      ]
+      ],
+      "caseKey": "P-F05"
     },
     {
       "id": "P-F07",
@@ -756,7 +768,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "P-F07@q=90"
     },
     {
       "id": "P-F07",
@@ -823,7 +836,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "P-F07@q=-90"
     },
     {
       "id": "P-F06",
@@ -851,7 +865,8 @@
         ]
       },
       "expectedStatus": "underdetermined",
-      "analytic": true
+      "analytic": true,
+      "caseKey": "P-F06"
     },
     {
       "id": "P-F08",
@@ -887,7 +902,8 @@
         ]
       },
       "expectedStatus": "event-limited",
-      "analytic": true
+      "analytic": true,
+      "caseKey": "P-F08"
     },
     {
       "id": "P-F09",
@@ -912,7 +928,8 @@
         "eventDeg": 45.23972989608087
       },
       "expectedStatus": "underdetermined",
-      "analytic": true
+      "analytic": true,
+      "caseKey": "P-F09"
     },
     {
       "id": "T-F01",
@@ -956,7 +973,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "T-F01"
     },
     {
       "id": "T-F02",
@@ -1002,7 +1020,8 @@
       ],
       "aliases": [
         "P005"
-      ]
+      ],
+      "caseKey": "T-F02"
     },
     {
       "id": "T-F03",
@@ -1046,7 +1065,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "T-F03"
     },
     {
       "id": "T-F04",
@@ -1082,7 +1102,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "T-F04"
     },
     {
       "id": "T-F05",
@@ -1128,7 +1149,8 @@
       ],
       "aliases": [
         "P006"
-      ]
+      ],
+      "caseKey": "T-F05"
     },
     {
       "id": "T-F06",
@@ -1174,7 +1196,8 @@
       ],
       "aliases": [
         "P011"
-      ]
+      ],
+      "caseKey": "T-F06"
     },
     {
       "id": "T-F07",
@@ -1218,7 +1241,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "T-F07"
     },
     {
       "id": "S-F01",
@@ -1270,7 +1294,8 @@
       ],
       "aliases": [
         "P007"
-      ]
+      ],
+      "caseKey": "S-F01"
     },
     {
       "id": "S-F02",
@@ -1322,7 +1347,8 @@
       ],
       "aliases": [
         "P008"
-      ]
+      ],
+      "caseKey": "S-F02"
     },
     {
       "id": "S-F03",
@@ -1374,7 +1400,8 @@
       ],
       "aliases": [
         "P012"
-      ]
+      ],
+      "caseKey": "S-F03"
     },
     {
       "id": "S-F04",
@@ -1424,7 +1451,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "S-F04"
     },
     {
       "id": "S-F05",
@@ -1474,7 +1502,8 @@
           "pass": true
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "caseKey": "S-F05"
     }
   ],
   "windows": [
@@ -3499,8 +3528,9 @@
     {
       "c": 0.06,
       "regularIntegerDegreeCount": 0,
-      "maxClosure": 0,
-      "maxLineError": 0
+      "maxClosure": null,
+      "maxLineError": null,
+      "note": "No admitted regular sample; residuals not applicable"
     },
     {
       "c": 0.061,
@@ -4195,7 +4225,11 @@
     "twork": 4.163336342344337e-17,
     "scount": 33306,
     "sres": 2.7755575615628914e-16,
-    "sorder": true
+    "sorder": true,
+    "uniqueFixtureIds": 28,
+    "fixtureRecords": 29,
+    "totalBinary64LatticePositions": 49500,
+    "scopeNote": "Counts include repeated geometry across distinct sweeps/modes; 65 scalar comparisons against historical reference targets are separate from lattice checks; event status entries are analytical expectations, not executed runtime assertions."
   },
   "unexecuted": [
     "Production schema validator and event dispatch/guard membership",
