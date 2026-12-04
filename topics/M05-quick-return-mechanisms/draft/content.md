@@ -192,7 +192,7 @@ Each investigation begins with a stationary drawing at the rightward driver posi
 1. Before moving either mechanism, locate O, C, B, P and R. Predict whether the slot rocks or rotates fully. Record your reasoning from the position of O relative to the crank circle.
 2. In the slotted-lever case, go to each ram endpoint and record both positions. Observe the slot direction between the endpoints. You may watch a cycle or use the exact angle control.
 3. In Whitworth, record the paused positions at 0°, 90°, 180°, 270° and 360° using the angle buttons. Watch how the direction OB changes. Compare the first and last poses and their elapsed times.
-4. Identify which member is the crank, which block slides, which point remains at fixed distance L from O and which member translates. Explain why two revolutions of the slot are not needed for one driver revolution.
+4. Identify which member is the crank, which block slides, which point remains at fixed distance L from O and which member translates. Explain how the circular path of B determines the direction of the slot.
 
 Record a labelled observation for each mechanism. Include the two slotted-lever endpoint captures and the five Whitworth captures. A table of coordinates is just as useful as animation if you cannot use the drawing.
 
@@ -254,6 +254,9 @@ Check your results against these approximate values; use your actual admitted re
 | Whitworth | 120 | 263.621 / 96.379 | 0.73228 / 0.26772 | 2.735239 | 0.163872 / 0.448229 |
 
 The cutting direction is leftwards and return rightwards. Within each case the distances are equal. Increasing the rocking crank radius increases its stroke and ratio in this range. Doubling the driver speed halves both stroke times but changes neither the stroke nor Q. The two mechanisms have different fixed output arms and geometry, so they need not have the same travel. If you obtained the reciprocal of Q, check that cutting time is the numerator. If the angle magnitudes do not add to 360°, review which path crosses zero.
+
+![Larger crank case after the comparison](../assets/csl-radius-change.svg)
+![Speed-only change: identical geometry at the same driver angle](../assets/csl-speed-change.svg)
 
 <!-- block M05-A002-check; editorial only -->
 Require four specified parameter snapshots, two exact paused endpoint captures per run, and explanations of equal distances, unequal angles and the speed-only effect. Check stroke ±0.1 mm, Q ±0.005, times ±0.002 s and mean speed magnitudes ±0.001 m/s against each matching admitted run.
@@ -327,6 +330,9 @@ Here r/d=0.6. Use 2L sin α for the stroke and 60/N for the revolution period.
 <!-- block M05-P002-solution -->
 α=sin⁻¹(0.6)=36.86989765°. The limiting pin coordinates are ±120 mm and y=160 mm. The gap to the guide is 40 mm, giving H=√(300²−40²)=297.32137495 mm. Thus x_min=177.32137495 mm and x_max=417.32137495 mm; **S=240 mm**. The cutting and return angles are 253.73979529° and 106.26020471°. Their durations are 0.7048327647 s and 0.2951672353 s. **Q=2.387909905**. The times total one second and the 240 mm distance is unchanged between strokes. Compared with example 1, both the ratio and travel have increased. Open the exact case after checking your solution.
 
+<!-- block M05-P002-check; editorial only -->
+Check requested stroke within ±0.1 mm, driver angles within ±0.1°, durations within ±0.002 s and Q within ±0.005 against F-C3; require correct units and cutting/return identification. Retry after an explanatory hint.
+
 <!-- block M05-P003-question; LO2; F-W1 -->
 ## Worked example 2 — Rotating slot
 
@@ -359,6 +365,9 @@ Use sin δ=d/r and note that P is opposite B.
 <!-- block M05-P004-solution -->
 δ=36.86989765°. The two end coordinates are 160−70=90 mm and 160+70=230 mm, so **S=140 mm**. The driver angles are 253.73979529° and 106.26020471°, and the times are 0.7048327647 s and 0.2951672353 s. Q=2.387909905. These are the same angles and times as practice 1 because the geometry ratios are equal, but the travel is 140 mm rather than 240 mm. Open the exact case after checking your answer.
 
+<!-- block M05-P004-check; editorial only -->
+Check both endpoint coordinates and stroke within ±0.1 mm, driver angles within ±0.1°, and durations within ±0.002 s against F-W3; require units and correct cutting/return assignment. Retry after an explanatory hint.
+
 <!-- block M05-P005-question; LO3; F-C2 F-W2 -->
 ## Worked example 3 — Design for a time ratio of two
 
@@ -378,7 +387,7 @@ At 30 rpm design both arrangements for Q=2. The rocking slot has d=200, L=180 an
 <!-- block M05-P006-question; LO3; F-C4 F-W4 -->
 ## Practice 3 — Design for Q=1.8
 
-Both drivers turn at 60 rpm. The rocking case has d=250, L=160 and ℓ=240 mm, guide height 160 mm; determine r. Whitworth has r=100, L=80 and ℓ=150 mm, guide through O; determine d. Find both stroke durations and the actual stroke for each arrangement. Sketch and label the unknown dimension using the two geometry diagrams in Concepts.
+Both drivers turn at 60 rpm. The rocking case has d=250, L=160 and ℓ=240 mm, guide height 160 mm; determine r. Whitworth has r=100, L=80 and ℓ=150 mm, guide through O; determine d. Find both stroke durations and the actual stroke for each arrangement. Sketch and label the unknown dimension using the arrangements in Concepts. Use the dimensions given here, not the example dimensions in those diagrams.
 
 <!-- block M05-P006-hint-1 -->
 Isolate a in the ratio equation.
@@ -390,6 +399,9 @@ The angle is 180/7 degrees. Apply the appropriate geometry ratio for each case.
 a=25.714285714°, k=0.433883739118. The required dimensions are r=250k=**108.470934779 mm** and d=100k=**43.388373912 mm**. Both angles are 231.428571429° for cutting and 128.571428571° for return. The times are 0.642857142857 s and 0.357142857143 s; their sum is one second. Rocking travel is 2(160)k=138.842796518 mm; Whitworth travel is 160 mm. The exact calculated lengths are not generally decimal millimetres. If you enter 108.471 mm and 43.388 mm, the resulting ratios are approximately 1.800000723 and 1.799989643 respectively. Both are close to the target; the slightly different values are not an error in the mechanism. Keep unrounded values through the calculation.
 ![Exact-design rocking geometry; dimensions shown approximately](../assets/csl-c4.svg)
 ![Exact-design Whitworth geometry; dimensions shown approximately](../assets/whitworth-w4.svg)
+
+<!-- block M05-P006-check; editorial only -->
+Check both selected dimensions and strokes against the respective F-C4/F-W4 values within ±0.1 mm, and both durations within ±0.002 s. Preserve the ideal solution and the separately documented rounded-entry variants. Require correct geometry ratio, units and working; do not substitute one model's stroke formula for the other.
 
 # Assessment
 <!-- block M05-AS01; display one question at a time; answers and hints below are not part of the initial view. -->
@@ -403,6 +415,8 @@ Two arrangements have fixed-centre separations and driver radii of 200 and 160 m
 
 ![First unidentified arrangement, driver angle zero](../assets/assessment-p007-first.svg)
 ![Second unidentified arrangement, driver angle zero](../assets/assessment-p007-second.svg)
+
+**Text alternative to the drawings.** Coordinates (x,y) in mm at θ=0°: first, O=(0,0), C=(0,200), B=(160,200), P=(112.445,140.556), R=(306.477,180); second, O=(0,0), C=(0,−80), B=(100,−80), P=(−62.470,49.976), R=(9.963,0). In each drawing the circle is centred at C, the short segment CB joins its centre to B, the shaded strip passes through O, B and P, the segment PR joins P and R, and R is on a horizontal guide. O and C are fixed. The coordinates are rounded for reading.
 
 For each drawing identify the crank, crank centre, fixed slot pivot, sliding block, slotted member, fixed-radius rod pin, connecting rod and ram. Is the fixed slot pivot inside or outside the driver circle? Does the slot rock or rotate fully? Explain why the configurations giving the ram extrema are different.
 
@@ -437,7 +451,7 @@ Require both subparts: Q within ±0.005, time ±0.002 s, angle ±0.1°, stroke �
 <!-- block M05-P009-question; LO3; F-C5 F-W5 -->
 ## Question 3 — Select two working designs
 
-A uniform 90 rpm driver must give Q=2.5±0.01. For a rocking arrangement d=240, L=150, ℓ=250 mm and h=150 mm. Select r. For Whitworth r=120, L=80, ℓ=180 mm and h=0. Select d. Set each chosen dimension in the experiment, pause and record the actual result. Calculate the stroke of each design and explain why they differ. Use the diagrams in Concepts for the arrangement; the missing dimension is yours to determine.
+A uniform 90 rpm driver must give Q=2.5±0.01. For a rocking arrangement d=240, L=150, ℓ=250 mm and h=150 mm. Select r. For Whitworth r=120, L=80, ℓ=180 mm and h=0. Select d. Set each chosen dimension in the experiment, pause and record the actual result. Calculate the stroke of each design and explain why they differ. Use the diagrams in Concepts only to identify the arrangement; their example dimensions do not apply here. The missing dimension is yours to determine.
 
 <!-- block M05-P009-hint-1 -->
 Rearrange the ratio to find the limiting half-angle.
