@@ -67,7 +67,7 @@ Each P ID retained. Exact values/inputs in reference JSON; conceptual cases chec
 | P016 | F11 .11661903790, −59.03624347°, rotation | Correct |
 | P017 | F05, F06 symbolic tangent x=.08, not rounded q | Corrected event selection |
 | P018 | F10 coincident anchors, s=0, angle undefined | Correct |
-| P019 | F08 dyadic replacement; F25 historical decimal discrepancy | Corrected physical classification |
+| P019 | F08 dyadic replacement; F25 historical decimal discrepancy; F28 minimum gap above rod .0008750000000000008 m, F29 exact coincident anchors | Corrected and expanded to assess all three diagnostic classes |
 | P020 | F18b .14142135624, O_x negative | Correct |
 | P021 | F14 .08485281374 | Correct |
 
@@ -82,6 +82,7 @@ Each P ID retained. Exact values/inputs in reference JSON; conceptual cases chec
 | F20/F21 | Reviewed invalid schema/domain cases against draft rules; no runtime exists, so rejection tests NOT EXECUTED. |
 | F22–F24 | Slider mapping, tangent swing, exact offset extrema; high precision references. |
 | F26/F27 | Offset-only contrast; independently calculated quadratures and extrema. |
+| F28/F29 | Exact binary64 Fraction predicates: no assembly at any angle and rod coincidence. Added unseen assessment subcases. |
 | Edge probes | Exact rational binary64 nextafter at both tangency limits and r=l; high-precision near event and rod near seam; nonzero underflow counterexample. |
 | Grid/symmetry/transform | Fresh 2,324 centered symmetry, 1,606 offset reflection and 5,811 transformed poses, separately 5,811 direct-chart comparisons incl angles. Same historical lattice/exclusion, not every continuous input. Grid convergence results retained; sampled extrema never replace analytic stroke. |
 
