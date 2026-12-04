@@ -18,7 +18,8 @@
     "sampleStepRad": 0.017453292519943295,
     "rankGuard": 0.001,
     "relativeResidualLimit": 1e-9,
-    "branchGuardRad": 1e-8
+    "branchGuardRad": 1e-8,
+    "qualification": "Historical calculation parameters; branchGuardRad is the historical name for the order guard, not a qualified owner branch guard. Current SSOT uses orderGuardRad; owner guards remain unapproved."
   },
   "summary": {
     "cases": 53,
@@ -6669,7 +6670,7 @@
     "physical GUI, construction scoring, storage/reparse, browser/device, faculty and rights approval"
   ],
   "highPrecisionCanonicalSI80Digits": {
-    "method": "Python mpmath 80 dps; each input decimal mm converted to binary64 SI, then lifted to exact represented mpf; scaled T case converted after scaling; independent LU equations and cosine-law bearing; compute A from local input angle/radius and B from branch bearing, no reuse of target A as pose. Regular guide reference geometries only, 12 runs, 28 target poses.",
+    "method": "Python mpmath 80 dps; each input decimal mm converted to binary64 SI, then lifted to exact represented mpf; scaled T case uses represented SI inputs multiplied by the represented scale and rounded to binary64; independent LU equations and cosine-law bearing; compute A from local input angle/radius and B from branch bearing, no reuse of target A as pose. Regular guide reference geometries only, 12 runs, 28 target poses.",
     "maxAErrorM": 6.791655569704485e-83,
     "maxBErrorM": 6.950272683649711e-16,
     "maxClosureResidualM": 2.635549485807631e-82,
