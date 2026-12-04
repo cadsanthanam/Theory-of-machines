@@ -288,7 +288,7 @@ If you wanted a tracing tool to follow a path, why might you adjust the point ra
 <!-- block:M03-A004.hint role:hint -->
 For equal force magnitude and the same output length, compare sin μ. P is a marked point on the rigid coupler, not an extra joint.
 <!-- block:M03-A004.solution role:solution -->
-At 0° μ≈26.3843° and μa≈26.3843°. At 180° μ≈104.4775° and μa≈75.5225°. The second position has a larger moment arm because the sine is larger. At 0° P=A=(25,0) mm when u=v=0. Moving to the midpoint changes P and the path, but μ stays 26.3843°. A traces the input circle, while the midpoint traces a different locus for this geometry. Changing the marked point is a way to change a tool path without altering the linkage's motion.
+At 0° μ≈26.3843° and μa≈26.3843°. At 180° μ≈104.4775° and μa≈75.5225°. The second position has a larger moment arm because the sine is larger. At 0° P=A=(25,0) mm when u=v=0. Moving to the midpoint gives P ≈ (49.1667, 17.7756) mm and changes the path, but μ stays 26.3843°. A traces the input circle, while the midpoint traces a different locus for this geometry. Changing the marked point is a way to change a tool path without altering the linkage's motion.
 <!-- block:M03-A004.feedback role:feedback -->
 Do not compare 104° and 26° simply by their magnitudes. Compare their acute equivalents or sines. Keep all other settings, including branch and angle, identical when comparing points.
 
