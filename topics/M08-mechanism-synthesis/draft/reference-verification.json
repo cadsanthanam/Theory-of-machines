@@ -20726,7 +20726,28 @@
             "angleMarginDeg": 7.219059059901852,
             "fitLimitM": 2.1250000000000004e-10,
             "verdict": "meets",
-            "referenceOnly": true
+            "referenceOnly": true,
+            "perTargetAdditional": [
+              {
+                "rigidityResidualM": 0,
+                "closureResidualM": 3.068183415811079e-92,
+                "wrongBranchBErrorM": 0.13445579709263653,
+                "targetAcuteDeg": 76.32079295193846
+              },
+              {
+                "rigidityResidualM": 1.7460193747332535e-18,
+                "closureResidualM": 1.5340917079055395e-92,
+                "wrongBranchBErrorM": 0.14817541952041366,
+                "targetAcuteDeg": 58.16940946391086
+              },
+              {
+                "rigidityResidualM": 3.7327692912578774e-18,
+                "closureResidualM": 1.5340917079055395e-92,
+                "wrongBranchBErrorM": 0.14350108836332276,
+                "targetAcuteDeg": 65.1070670209631
+              }
+            ],
+            "extraChecks": true
           },
           "match": true
         },
@@ -21027,9 +21048,288 @@
         "V048",
         "V049",
         "V050",
-        "V051"
+        "V051",
+        "V052",
+        "V053"
       ],
       "coverageNote": "V020 represented by grid results. V027 finite owner outcome unresolved. Actual malformed runtime schema, owner interval, guard and UI checks pending."
+    },
+    "ownerBranchAmbiguity": {
+      "id": "V053",
+      "method": "Independent Python mpmath 90 dps on exact represented lengths and theta=pi; target B witness at midpoint of two circle intersections. Mathematical ambiguity witness, not a full M08 inverse fixture or owner status.",
+      "lengthsSI": [
+        0.3,
+        0.010000000000000002,
+        0.3,
+        0.010000000000000004
+      ],
+      "exactOuterMarginM": 1.734723475976807e-18,
+      "perpendicularHeightM": 1.8323562176449775e-10,
+      "branchSeparationM": 3.664712435289955e-10,
+      "targetFitLimitM": 4e-10,
+      "orientationErrorRad": 6.107854058816592e-10,
+      "midpointRadialDeficitM": 5.595882180570348e-20,
+      "acuteAtPiRad": 1.893434758233143e-8,
+      "conclusion": "Both branch solutions fit the midpoint witness within stated geometric and orientation tolerances; if owner declares both regular, reject as ambiguous, otherwise honor owner nonregular/failure status. Nominal angle threshold also fails. Exact positive outer margin alone is not adequate branch conditioning.",
+      "orderGuardChecks": [
+        {
+          "deltaRad": -1e-17,
+          "directedRemainderRad": 6.283185307179586,
+          "valid": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "deltaRad": 1e-17,
+          "directedRemainderRad": 1e-17,
+          "valid": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "deltaRad": -1e-8,
+          "directedRemainderRad": 6.283185297179586,
+          "valid": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "deltaRad": 1e-8,
+          "directedRemainderRad": 1e-8,
+          "valid": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "deltaRad": -2e-8,
+          "directedRemainderRad": 6.283185287179586,
+          "valid": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "deltaRad": 2e-8,
+          "directedRemainderRad": 2e-8,
+          "valid": true,
+          "expected": true,
+          "match": true
+        }
+      ]
+    },
+    "parameterSchemaReference": {
+      "id": "V052",
+      "method": "Fresh isolated JS raw-parameter shape and finite/range reference check, not actual production schema, snapshot/config hash, owner solve or query validator.",
+      "cases": [
+        {
+          "mode": "dyad2",
+          "case": "valid nominal",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "coordinate >2",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[2.1,0]],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "missing offset",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]]}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "extra key",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":0.04,\"x\":0}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "numeric string",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":\"0.04\"}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "NaN",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":\"NaN\"}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "Infinity",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":\"Infinity\"}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "sparse outer array",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],null],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "sparse point",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,null]],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "extra point component",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0,0]],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "wrong target count",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0],[0,0.08]],\"offsetSI\":0.04}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad2",
+          "case": "offset lower outside",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0]],\"offsetSI\":-2.01}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "dyad3",
+          "case": "valid nominal",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0],[0,0.08]]}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "mode": "dyad3",
+          "case": "unexpected offset",
+          "inputRepresentation": "{\"pointsSI\":[[0,0],[0.06,0],[0,0.08]],\"offsetSI\":0}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "valid parameter shape",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "invalid direction",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":0,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "mounting half width outside",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.049,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "minimum angle outside",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":1.064650843716541}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "extra pose key",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853],\"C\":[0,0]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "missing B",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "nonfinite target",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[\"Infinity\",0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "mode": "guide2",
+          "case": "zero same material points is shape-valid; solve rejects",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.03,0]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "mode": "guide3",
+          "case": "extra offsets",
+          "inputRepresentation": "{\"targetsSI\":[{\"A\":[0.03,0],\"B\":[0.095,0.075993420767853]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]},{\"A\":[0.015,0.025980762113533],\"B\":[0.100634735168146,0.077620786636005]}],\"offsetASI\":0.025980762113533,\"offsetBSI\":-0.079946234182599,\"direction\":1,\"mountingHalfWidthSI\":0.15,\"minAcuteRad\":0.8726646259971648}",
+          "note": "Sparse slots serialize as null in this description; actual in-memory test used a sparse array.",
+          "expected": false,
+          "actual": false,
+          "match": true
+        }
+      ],
+      "count": 23,
+      "matches": 23
     }
   }
 }
