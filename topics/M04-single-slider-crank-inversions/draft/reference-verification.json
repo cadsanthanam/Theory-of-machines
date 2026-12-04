@@ -7244,7 +7244,8 @@
         "F24"
       ],
       "P006": [
-        "F12"
+        "F12",
+        "supplement.P006"
       ],
       "P007": [
         "F18a"
@@ -7262,7 +7263,8 @@
         "topology",
         "A001",
         "P011",
-        "stationary B at rod/slider"
+        "stationary B at rod/slider",
+        "supplement.P011"
       ],
       "P012": [
         "F17",
@@ -7383,6 +7385,164 @@
       "Source inspection repeated for relevant M04 diagrams/adjacent problems; not complete source-rights or downstream answer verification.",
       "Historical records preserved; fresh stored-binary64 and exact cardinal references take precedence for current draft.",
       "Independent faculty/science signoff, owner event/domain/pedagogy policy acceptance, source rights, downstream domain and Q4 remain blocked."
-    ]
+    ],
+    "supplement": {
+      "method": "Executed additional Python mpmath 420-digit calculation using exact Fraction.from_float stored lengths and exact nominal degree angles; vector triangle and coordinate rotation. Numeric strings are rounded high-precision outputs, not certified enclosures.",
+      "P006": {
+        "inputs": [
+          0.03,
+          0.1,
+          0.02,
+          30
+        ],
+        "positive_m": "0.12585568389072405852976623146341054",
+        "negative_m": "-0.0738941596636577416469055276017983",
+        "stroke_m": "0.06137028646165759691150054711"
+      },
+      "P011": {
+        "r_m": 0.04,
+        "l_m": 0.12,
+        "e_m": 0,
+        "branch": 1,
+        "frame_q_deg": 45,
+        "crank_q_deg": 315,
+        "slider_q_deg": 45,
+        "rod_q_deg": "238.63302222536641070587933381908049",
+        "rod_q_rad": "4.1649319418174498282722103827876249",
+        "s_m": "0.14490330914436790626985997562420667",
+        "frameRodAngle_deg": "-13.633022225366410705879333819080495",
+        "rod_O_m": [
+          "-0.020820704170784403619903877779619558",
+          "-0.034154037504117738001781178814489669"
+        ],
+        "groundOrder": [
+          "L2",
+          "L4",
+          "L3",
+          "L1"
+        ],
+        "stationaryB": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      "rodSmallestAngle": {
+        "q_rad": 5e-324,
+        "r_m": 0.0625,
+        "l_m": 0.0625,
+        "true_s_m": "3.0879102865077909011035549554263836e-325",
+        "true_alpha_rad": "-1.5707963267948966192313216916397514",
+        "requiredQuery": "nonconverged"
+      }
+    },
+    "inventoryRecheck": {
+      "problems": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006",
+        "P007",
+        "P008",
+        "P009",
+        "P010",
+        "P011",
+        "P012",
+        "P013",
+        "P014",
+        "P015",
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P020",
+        "P021"
+      ],
+      "activities": [
+        "A001",
+        "A002",
+        "A003",
+        "A004"
+      ],
+      "fixtures": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35"
+      ],
+      "objectives": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "missingProblems": [],
+      "missingActivities": [],
+      "missingFixtures": [],
+      "extraProblems": [],
+      "extraActivities": [],
+      "extraFixtures": [],
+      "sixRoutes": [
+        {
+          "section": "Introduction",
+          "present": true
+        },
+        {
+          "section": "Concepts",
+          "present": true
+        },
+        {
+          "section": "Experiment",
+          "present": true
+        },
+        {
+          "section": "Solve",
+          "present": true
+        },
+        {
+          "section": "Assessment",
+          "present": true
+        },
+        {
+          "section": "Summary",
+          "present": true
+        }
+      ],
+      "previousEvidencePreserved": true
+    }
   }
 }
