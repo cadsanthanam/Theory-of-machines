@@ -616,11 +616,20 @@ What is the locus of points equidistant from two distinct locations?
 
 </details>
 <!-- end-hint -->
-<!-- answer:M08-P009 -->
+<!-- answer:M08-P009-primary -->
 <details>
-<summary>Feedback and answer</summary>
+<summary>Primary feedback and answer</summary>
 
-Primary: motion, function, path. Reserve: function, path, motion. In either case the pivot can be anywhere on the perpendicular bisector; a selected offset or additional independent position is needed. Check all three classifications and your reason. If orientation has been overlooked, compare the two labelled points on the moving body. If a unique centre was claimed, consider moving the centre along the bisector without changing the given positions.
+Motion, function, path. Two distinct positions leave a family of pivots along the perpendicular bisector. Selecting an offset or giving a third independent position is necessary for a unique choice. Check all three classifications and your reason.
+
+</details>
+<!-- end-answer -->
+
+<!-- answer:M08-P009-reserve -->
+<details>
+<summary>Reserve feedback and answer</summary>
+
+Function, path, motion. Two distinct positions leave a family of pivots along the perpendicular bisector. Selecting an offset or giving a third independent position is necessary for a unique choice. Check all three classifications and your reason.
 
 </details>
 <!-- end-answer -->
@@ -665,18 +674,27 @@ Distinguish a repeated point, three exactly aligned points and three almost alig
 
 </details>
 <!-- end-hint -->
-<!-- answer:M08-P010 -->
+<!-- answer:M08-P010-primary -->
 <details>
-<summary>Feedback and answer</summary>
+<summary>Primary feedback and answer</summary>
 
-Primary: M=(60,10), n=(0,1), C=(60,−20), r=50 mm. Three-point bisectors x=60,y=−30, C=(60,−30), r=40√2≈56.56854 mm, rank 2. The replacements give rank 1 inconsistent/infeasible, rank 1 underdetermined, rank 2 near-collinear singular reliability guard, respectively.
+M=(60,10), n=(0,1), C=(60,−20), r=50 mm. Three-point bisectors x=60 and y=−30 give C=(60,−30), r=40√2≈56.56854 mm, rank 2. Replacing the third point by (180,10) gives rank 1 and inconsistent equations (no finite circle); by (20,10) gives rank 1 and insufficient distinct points; by (180,10.001) gives rank 2 but an unreliable nearly collinear construction. Check both independent constructions and all reasons. If the offset is reversed, draw the normal from the directed chord. If the same chord is used twice, choose another distinct chord.
 
-Reserve: M=(−15,35), n=(−1,0), C=(−55,35), r=50 mm. Triple bisectors y=35,x=15; C=(15,35), r=30√2≈42.42641 mm, rank 2. Replacements have the same respective categories and reasons as primary.
-
-Check your two separate constructions: the selected chords, midpoints, perpendiculars, signed offset or bisector intersection, circle and target distances. All numerical answers, ranks and reasons must be correct. If the signed offset is reversed, draw the normal from the directed chord. If the same chord is used twice, select another distinct chord. For the rejected cases, explain why the construction cannot supply a reliable centre and radius. 
 ![Primary completed two-position answer.](../assets/P010a-two-answer.svg)
+
 ![Primary completed three-position answer.](../assets/P010a-three-answer.svg)
+
+</details>
+<!-- end-answer -->
+
+<!-- answer:M08-P010-reserve -->
+<details>
+<summary>Reserve feedback and answer</summary>
+
+M=(−15,35), n=(−1,0), C=(−55,35), r=50 mm. Triple bisectors y=35 and x=15 give C=(15,35), r=30√2≈42.42641 mm, rank 2. Replacing the third point by (−15,125) gives inconsistent collinear equations; by (−15,5) gives insufficient distinct points; by (−14.999,125) gives a nearly collinear unreliable construction. Their coefficient ranks are 1, 1 and 2 respectively. Check both separate constructions and reasons using the same accuracy criteria.
+
 ![Reserve completed two-position answer.](../assets/P010b-two-answer.svg)
+
 ![Reserve completed three-position answer.](../assets/P010b-three-answer.svg)
 
 </details>
@@ -723,12 +741,23 @@ Compute the local input angles and add the directed increments, taking care at t
 
 </details>
 <!-- end-hint -->
-<!-- answer:M08-P011; conditional -->
+<!-- answer:M08-P011-primary; conditional -->
 <details>
-<summary>Feedback and answer</summary>
+<summary>Primary feedback and answer</summary>
 
-Primary O≈(0,0), D≈(110,0), lengths [110,25,95,75] mm, branch+, nominal θ=15°,75°,135°, travel120°. Reordered travel=120°+300°=420°, so no. Reserve O≈(−10,15), D≈(102.5,15), lengths [112.5,27.5,96.25,78.125] mm, branch−, nominal θ=75°,15°,315° in the CW direction; travel120° through the seam, reordered 420°. Both have regular ideal reference intervals, but fitting individual targets does not establish a continuous regular assembly. Check both independent constructions, connect the labelled joints correctly and verify your numerical answers and reasoning. To complete the interactive task in future, verify the regular interval and every target. If you used world x instead of O→D, reconstruct the local frame. If you subtracted angles without considering direction, write the directed increments separately.
+O≈(0,0), D≈(110,0), lengths [110,25,95,75] mm, positive branch. Nominal θ=15°,75°,135°, travel 120°. Reordering requires 120°+300°=420°, outside one turn. The nominal interval is geometrically regular, but distance fit alone is insufficient: the forward calculation must confirm both material points at every target on one regular ordered branch. Check both independent constructions, labelled connections, lengths, branch, travel and reasoning. If you used the world x-axis, reconstruct the local frame along O→D.
+
 ![Primary solved reference construction.](../assets/T3-answer.svg)
+
+</details>
+<!-- end-answer -->
+
+<!-- answer:M08-P011-reserve; conditional -->
+<details>
+<summary>Reserve feedback and answer</summary>
+
+O≈(−10,15), D≈(102.5,15), lengths [112.5,27.5,96.25,78.125] mm, negative branch. Nominal θ=75°,15°,315°, clockwise travel 120° through the seam. The reordered travel is 420°. The nominal interval is geometrically regular, but distance fit alone is insufficient: the forward calculation must confirm every target and its regular ordered branch. Check both constructions, labelled connections, lengths, branch, travel and reasoning.
+
 ![Reserve solved reference construction.](../assets/V049-answer.svg)
 
 </details>
@@ -784,16 +813,27 @@ For the separate interval question, evaluate d at the interior 0° position as w
 
 </details>
 <!-- end-hint -->
-<!-- answer:M08-P012; conditional -->
+<!-- answer:M08-P012-primary; conditional -->
 <details>
-<summary>Feedback and answer</summary>
+<summary>Primary feedback and answer</summary>
 
-Primary zero offsets give output radius about 6.669605 mm, outside the supported link-length range. The second pair gives nominal lengths [105,35,85,65] mm, positive branch, travel60°, minimum acute56.451255°, mount margin≈45 mm. Reserve zero output radius≈7.399638 mm; second pair gives [95,25,85,65] mm, positive branch, travel60°, minimum acute59.001201°, mount margin≈55 mm. These are ideal reference candidates.
+Zero offsets give output radius about 6.669605 mm, outside the supported range. The second pair gives nominal lengths [105,35,85,65] mm, positive branch, travel 60°, minimum acute 56.451255°, mounting margin ≈45 mm. In the separate interval problem, d is 70 mm at each endpoint and 50 mm at θ=0°. The cosine rule gives endpoint μₐ≈78.46304° and interior μₐ≈53.13010°. The interval is geometrically regular but fails the 55° limit at travel 60°. Endpoint checks are insufficient.
 
-Independent interval question: for the primary, d at both endpoints is 70 mm and at θ=0° is 50 mm. Cosine rule gives endpoint μₐ≈78.46304° and interior μₐ≈53.13010°. Reserve d at both endpoints≈79.37254 mm and at 0°=60 mm; corresponding μₐ≈74.81689° and 54.31467°. Both intervals have strictly regular ideal geometry, but both fail 55° at travel60°. A candidate may meet both endpoint angle requirements and still fail inside the interval.
+An alternative pair must preserve the required poses, direction and limits, satisfy both design margins and pass every forward-motion and regular-interval check when that calculation is available. No interactive completion is awarded for this reference study.
 
-An alternative offset pair is acceptable only if the exact prescribed inputs are unchanged, both margins are strictly accepted, the forward-motion calculation verifies all required targets on a single certified regular ordered interval, and the checked configuration, the correct minimum and the rejection reason are recorded. A result requiring boundary review, or failing either design limit, is not a successful design. Compare the reference answer after making your prediction. The interactive design check is not yet available.
 ![Primary ideal reference candidate.](../assets/V031-answer.svg)
+
+</details>
+<!-- end-answer -->
+
+<!-- answer:M08-P012-reserve; conditional -->
+<details>
+<summary>Reserve feedback and answer</summary>
+
+Zero offsets give output radius about 7.399638 mm, outside the supported range. The second pair gives nominal lengths [95,25,85,65] mm, positive branch, travel 60°, minimum acute 59.001201°, mounting margin ≈55 mm. For the separate interval problem, d≈79.37254 mm at each endpoint and 60 mm at θ=0°. The cosine rule gives endpoint μₐ≈74.81689° and interior μₐ≈54.31467°. This geometrically regular interval fails 55° at travel 60°; endpoint checks are insufficient.
+
+An alternative pair must preserve the required poses, direction and limits, satisfy both design margins and pass every forward-motion and regular-interval check when available. No interactive completion is awarded for this reference study.
+
 ![Reserve ideal reference candidate.](../assets/V032-answer.svg)
 
 </details>
