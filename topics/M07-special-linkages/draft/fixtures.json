@@ -73,7 +73,9 @@
     "interceptsOrder": [
       "physical left",
       "physical right"
-    ]
+    ],
+    "idealAnalyticalE": "m",
+    "maxRegularNumericalErrorM": "m"
   },
   "scientificTolerances": {
     "rtol": 1e-8,
@@ -929,22 +931,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014400000000000003,
         "closureResidual": 1.3877787807814457e-17,
-        "inversionResidual": 3.469446951953614e-18,
-        "S": 0.14399999999999996,
-        "segmentSpansM": [
-          0.14399999999999996
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 3.469446951953614e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -953,6 +944,16 @@
         "jsonPath": "finalReaudit.fixtureResults[7]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.14399999999999996,
+        "segmentSpansM": [
+          0.14399999999999996
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1025,22 +1026,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014400000000000005,
         "closureResidual": 1.3877787807814457e-17,
-        "inversionResidual": 5.204170427930421e-18,
-        "S": 0.14399999999999996,
-        "segmentSpansM": [
-          0.14399999999999996
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 5.204170427930421e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1049,6 +1039,16 @@
         "jsonPath": "finalReaudit.fixtureResults[8]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.14399999999999996,
+        "segmentSpansM": [
+          0.14399999999999996
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1121,22 +1121,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014400000000000005,
         "closureResidual": 1.3877787807814457e-17,
-        "inversionResidual": 5.204170427930421e-18,
-        "S": 0.14399999999999996,
-        "segmentSpansM": [
-          0.14399999999999996
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 5.204170427930421e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1145,6 +1134,16 @@
         "jsonPath": "finalReaudit.fixtureResults[9]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.14399999999999996,
+        "segmentSpansM": [
+          0.14399999999999996
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1217,22 +1216,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014399999999999998,
         "closureResidual": 1.3877787807814457e-17,
-        "inversionResidual": 1.734723475976807e-18,
-        "S": 0.15999999999999998,
-        "segmentSpansM": [
-          0.15999999999999998
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 1.734723475976807e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1241,6 +1229,16 @@
         "jsonPath": "finalReaudit.fixtureResults[10]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.15999999999999998,
+        "segmentSpansM": [
+          0.15999999999999998
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1313,22 +1311,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014399999999999994,
         "closureResidual": 2.7755575615628914e-17,
-        "inversionResidual": 5.204170427930421e-18,
-        "S": 0.13090909090909086,
-        "segmentSpansM": [
-          0.13090909090909086
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 5.204170427930421e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1337,6 +1324,16 @@
         "jsonPath": "finalReaudit.fixtureResults[11]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.13090909090909086,
+        "segmentSpansM": [
+          0.13090909090909086
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1409,22 +1406,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014400000000000005,
         "closureResidual": 2.7755575615628914e-17,
-        "inversionResidual": 5.204170427930421e-18,
-        "S": 0.14399999999999996,
-        "segmentSpansM": [
-          0.14399999999999996
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 5.204170427930421e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1433,6 +1419,16 @@
         "jsonPath": "finalReaudit.fixtureResults[12]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.14399999999999996,
+        "segmentSpansM": [
+          0.14399999999999996
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1505,22 +1501,11 @@
         "absError": 1.3877787807814457e-17,
         "inverseProduct": 0.014400000000000005,
         "closureResidual": 2.7755575615628914e-17,
-        "inversionResidual": 5.204170427930421e-18,
-        "S": 0.14399999999999996,
-        "segmentSpansM": [
-          0.14399999999999996
-        ],
-        "regularSampleCount": 181,
-        "E": 0
+        "inversionResidual": 5.204170427930421e-18
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
-        "exceptions": {
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          }
-        }
+        "exceptions": {}
       },
       "eventAnnotation": null,
       "provenance": {
@@ -1529,6 +1514,16 @@
         "jsonPath": "finalReaudit.fixtureResults[13]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.14399999999999996,
+        "segmentSpansM": [
+          0.14399999999999996
+        ],
+        "regularSampleCount": 181,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1586,14 +1581,7 @@
         "absError": null,
         "inverseProduct": null,
         "closureResidual": null,
-        "inversionResidual": null,
-        "S": 0.11999999999999998,
-        "segmentSpansM": [
-          0.05947638793255446,
-          0.05947638793255446
-        ],
-        "regularSampleCount": 182,
-        "E": null
+        "inversionResidual": null
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -1653,14 +1641,6 @@
           "inversionResidual": {
             "status": "underdetermined",
             "reason": "Coincident side joints: no unique current cell pose."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -1689,6 +1669,17 @@
         "jsonPath": "finalReaudit.fixtureResults[14]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.11999999999999998,
+        "segmentSpansM": [
+          0.05947638793255446,
+          0.05947638793255446
+        ],
+        "regularSampleCount": 182,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1761,13 +1752,7 @@
         "absError": null,
         "inverseProduct": 0.0144,
         "closureResidual": 2.7755575615628914e-17,
-        "inversionResidual": 0,
-        "S": 0.1564716128069208,
-        "segmentSpansM": [
-          0.1564716128069208
-        ],
-        "regularSampleCount": 165,
-        "E": null
+        "inversionResidual": 0
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -1783,14 +1768,6 @@
           "absError": {
             "status": "singular",
             "reason": "Isolated collapse; no regular path-metric contribution."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -1800,7 +1777,19 @@
         "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
         "jsonPath": "finalReaudit.fixtureResults[15]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
-        "statusMeaning": "expected reference semantics, not executed runtime status"
+        "statusMeaning": "expected reference semantics, not executed runtime status",
+        "historicalReferenceAngleRad": 1.4454684956268313,
+        "canonicalEventFormula": "sign * 2*acos(60/80)"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.1564716128069208,
+        "segmentSpansM": [
+          0.1564716128069208
+        ],
+        "regularSampleCount": 165,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1873,13 +1862,7 @@
         "absError": null,
         "inverseProduct": 0.0144,
         "closureResidual": 2.7755575615628914e-17,
-        "inversionResidual": 0,
-        "S": 0.1564716128069208,
-        "segmentSpansM": [
-          0.1564716128069208
-        ],
-        "regularSampleCount": 165,
-        "E": null
+        "inversionResidual": 0
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -1895,14 +1878,6 @@
           "absError": {
             "status": "singular",
             "reason": "Isolated collapse; no regular path-metric contribution."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -1912,7 +1887,19 @@
         "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
         "jsonPath": "finalReaudit.fixtureResults[15].actual.negative",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
-        "statusMeaning": "expected reference semantics, not executed runtime status"
+        "statusMeaning": "expected reference semantics, not executed runtime status",
+        "historicalReferenceAngleRad": -1.4454684956268313,
+        "canonicalEventFormula": "sign * 2*acos(60/80)"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.1564716128069208,
+        "segmentSpansM": [
+          0.1564716128069208
+        ],
+        "regularSampleCount": 165,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -1943,7 +1930,7 @@
           1.5707963267948966
         ]
       },
-      "queryRad": 0.7895822393995233,
+      "queryRad": 0.7895822393995228,
       "expectedRunStatus": "event-limited",
       "expectedQueryStatus": "underdetermined",
       "expectedOutputsSI": {
@@ -1970,14 +1957,7 @@
         "absError": null,
         "inverseProduct": null,
         "closureResidual": null,
-        "inversionResidual": null,
-        "S": 0.11076923076923074,
-        "segmentSpansM": [
-          0.031875240948391115,
-          0.031875240948391115
-        ],
-        "regularSampleCount": 92,
-        "E": null
+        "inversionResidual": null
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -2037,14 +2017,6 @@
           "inversionResidual": {
             "status": "underdetermined",
             "reason": "Coincident side joints: no unique current cell pose."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -2069,7 +2041,20 @@
         "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
         "jsonPath": "finalReaudit.fixtureResults[16]",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
-        "statusMeaning": "expected reference semantics, not executed runtime status"
+        "statusMeaning": "expected reference semantics, not executed runtime status",
+        "historicalReferenceAngleRad": 0.7895822393995233,
+        "canonicalEventFormula": "sign * 2*acos(120/130)"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.11076923076923074,
+        "segmentSpansM": [
+          0.031875240948391115,
+          0.031875240948391115
+        ],
+        "regularSampleCount": 92,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -2100,7 +2085,7 @@
           1.5707963267948966
         ]
       },
-      "queryRad": -0.7895822393995233,
+      "queryRad": -0.7895822393995228,
       "expectedRunStatus": "event-limited",
       "expectedQueryStatus": "underdetermined",
       "expectedOutputsSI": {
@@ -2127,14 +2112,7 @@
         "absError": null,
         "inverseProduct": null,
         "closureResidual": null,
-        "inversionResidual": null,
-        "S": 0.11076923076923074,
-        "segmentSpansM": [
-          0.031875240948391115,
-          0.031875240948391115
-        ],
-        "regularSampleCount": 92,
-        "E": null
+        "inversionResidual": null
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -2194,14 +2172,6 @@
           "inversionResidual": {
             "status": "underdetermined",
             "reason": "Coincident side joints: no unique current cell pose."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -2225,7 +2195,20 @@
         "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
         "jsonPath": "finalReaudit.fixtureResults[16].actual.negative",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
-        "statusMeaning": "expected reference semantics, not executed runtime status"
+        "statusMeaning": "expected reference semantics, not executed runtime status",
+        "historicalReferenceAngleRad": -0.7895822393995233,
+        "canonicalEventFormula": "sign * 2*acos(120/130)"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.11076923076923074,
+        "segmentSpansM": [
+          0.031875240948391115,
+          0.031875240948391115
+        ],
+        "regularSampleCount": 92,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -2283,14 +2266,7 @@
         "absError": null,
         "inverseProduct": null,
         "closureResidual": null,
-        "inversionResidual": null,
-        "S": 0.11076923076923074,
-        "segmentSpansM": [
-          0.031875240948391115,
-          0.031875240948391115
-        ],
-        "regularSampleCount": 92,
-        "E": null
+        "inversionResidual": null
       },
       "quantityValidity": {
         "defaultForNonNull": "valid",
@@ -2350,14 +2326,6 @@
           "inversionResidual": {
             "status": "infeasible",
             "reason": "No admitted regular pose."
-          },
-          "S": {
-            "status": "valid",
-            "reason": "Run-level sampled span, not query pose or continuous stroke."
-          },
-          "E": {
-            "status": "unsupported",
-            "reason": "No query-level regular deviation; numerical sweep residual not asserted for this event record."
           }
         }
       },
@@ -2368,6 +2336,17 @@
         "jsonPath": "finalReaudit.fixtureResults[16].actual.q0Rho",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
         "statusMeaning": "expected reference semantics, not executed runtime status"
+      },
+      "expectedRunMetricsSI": {
+        "S": 0.11076923076923074,
+        "segmentSpansM": [
+          0.031875240948391115,
+          0.031875240948391115
+        ],
+        "regularSampleCount": 92,
+        "idealAnalyticalE": 0,
+        "maxRegularNumericalErrorM": 1e-10,
+        "interpretation": "Sampled span and regular-sample count, not a query pose. Exact line error is zero analytically; numerical error is bounded by the SSOT residual limit, not asserted bitwise zero."
       }
     },
     {
@@ -3495,9 +3474,12 @@
       "provenance": {
         "blob": "de4297b2c9a5ee17d51b13fdb6d4c3d2b7751b17",
         "baseline": "990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe",
-        "jsonPath": "finalReaudit.additional.A001.H20 (centre coordinates from finalReaudit.fixtureResults W-F01)",
+        "jsonPath": "finalReaudit.additional.A001.H20",
         "method": "independent recorded reference; extracted or derived by coordinate projection/unit conversion",
-        "statusMeaning": "expected reference semantics, not executed runtime status"
+        "statusMeaning": "expected reference semantics, not executed runtime status",
+        "additionalJsonPaths": [
+          "finalReaudit.fixtureResults[0]"
+        ]
       }
     },
     {
@@ -15087,7 +15069,7 @@
         ]
       ]
     },
-    "note": "Historical evidence re-expressed only as non-executable reference records; no runtime assertions executed."
+    "note": "Historical evidence re-expressed only as non-executable reference records; no runtime assertions executed. This historical extract retains original recorded field names, units and angles; cm/crankMm are historical millimetre crank ticks, rad fields radians, historical degree fields remain degrees as named in source. These are not the current SI snapshot/query records. Canonical event dispatch uses exact integer-mm ratio angles as in SSOT, not rounded historical cursor values."
   },
   "extractionValidation": {
     "checks": [
@@ -15934,6 +15916,131 @@
     ],
     "passed": true,
     "count": 120,
-    "method": "executed isolated coordinate, unit, closure, work, incidence sign and ID checks; no production solver"
+    "method": "executed isolated coordinate, unit, closure, work, incidence sign and ID checks; no production solver",
+    "finalReadback": {
+      "caseCount": 38,
+      "fixtureCaseCount": 32,
+      "uniqueFixtureIds": 28,
+      "uniqueCaseIds": 38,
+      "problemCount": 12,
+      "activityCount": 4,
+      "bindingsResolved": true,
+      "nullOutputsExplicitValidity": true,
+      "allFinite": true,
+      "extractionChecksPassed": 120,
+      "extractionChecksTotal": 120
+    },
+    "editorialCorrections": "Separated P run-level metrics from query outputs; canonical event angles use integer-mm ratios; explicit historical provenance and pending qualification cases. No scientific answer or tolerance modified."
+  },
+  "pendingQualificationExpectations": {
+    "status": "analytic expected behaviour only; no runtime execution",
+    "provenance": "sole SSOT §5.2; the full numerical stress arrays above are historical reference evidence",
+    "cases": [
+      {
+        "mode": "W",
+        "parametersSI": {
+          "rockerSI": 0.101,
+          "shape": "W1",
+          "halfWindowRad": 0.17453292519943295
+        },
+        "expected": "invalid-input",
+        "reason": "off 5 mm grid"
+      },
+      {
+        "mode": "W",
+        "parametersSI": {
+          "rockerSI": 0.1,
+          "shape": "W1",
+          "halfWindowRad": 0.20943951023931953
+        },
+        "expected": "invalid-input",
+        "reason": "unsupported H"
+      },
+      {
+        "mode": "W",
+        "parametersSI": {
+          "rockerSI": 0.1,
+          "shape": "unknown",
+          "halfWindowRad": 0.17453292519943295
+        },
+        "expected": "invalid-input"
+      },
+      {
+        "mode": "W",
+        "parametersSI": {
+          "rockerSI": 0.1,
+          "shape": "W1",
+          "halfWindowRad": 0.3490658503988659
+        },
+        "queryRad": 0.3665191429188092,
+        "expected": "invalid-input",
+        "reason": "outside window"
+      },
+      {
+        "mode": "P",
+        "parametersSI": {
+          "crankSI": 0.06
+        },
+        "expectedRunStatus": "infeasible",
+        "reason": "no regular interval"
+      },
+      {
+        "mode": "P",
+        "parametersSI": {
+          "crankSI": 0.059
+        },
+        "expectedRunStatus": "invalid-input"
+      },
+      {
+        "mode": "P",
+        "parametersSI": {
+          "crankSI": 0.08
+        },
+        "queryRad": 1.5707963267948966,
+        "expected": "unsupported",
+        "reason": "excluded inner branch"
+      },
+      {
+        "mode": "T",
+        "parametersSI": {
+          "linkSI": 0.049
+        },
+        "expectedRunStatus": "invalid-input"
+      },
+      {
+        "mode": "T",
+        "parametersSI": {
+          "linkSI": 0.1
+        },
+        "queryRad": 1.064650843716541,
+        "expected": "invalid-input"
+      },
+      {
+        "mode": "S",
+        "parametersSI": {
+          "trackSI": 1.5,
+          "wheelbaseSI": 3,
+          "turnSide": "left"
+        },
+        "queryRad": -0.017453292519943295,
+        "expected": "invalid-input"
+      },
+      {
+        "mode": "S",
+        "parametersSI": {
+          "trackSI": 0.7,
+          "wheelbaseSI": 0,
+          "turnSide": "left"
+        },
+        "expectedRunStatus": "invalid-input"
+      }
+    ],
+    "schemaRejections": [
+      "missing keys",
+      "unknown keys",
+      "nonfinite values (not serializable in JSON)",
+      "unsupported versions",
+      "malformed cursor"
+    ]
   }
 }
