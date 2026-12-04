@@ -1,6 +1,6 @@
 # Mechanism synthesis
 
-<!-- M08 editorial version 0.4-b01-draft; source authority SSOT.md at H05 baseline 990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe. Blocks are non-normative renderable manuscript candidates. Question, hint, and answer blocks are separate; comments and IDs are editorial metadata, not lesson prose. Do not present answer blocks or answer assets before their permitted reveal. No runtime lesson or approved experiment implied. -->
+<!-- M08 editorial version 0.4-b01-draft; source authority SSOT.md at H05 baseline 990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe. Blocks are non-normative renderable manuscript candidates. Question, hint, and answer blocks are separate; comments and IDs are editorial metadata, not lesson prose. Do not present answer blocks or answer assets before their permitted reveal. No runtime lesson or approved experiment implied. Collapsed details protect the ordinary Markdown preview from accidental answer exposure only; raw public repository contents remain inspectable. For assessment, present only the selected variant and its own feedback; do not expose the other variant when one is revealed. No secure exam claim. -->
 
 > Draft for academic review. The first part covers static pivot construction. The four-bar guidance study is supplementary; its interactive forward-motion verification is not available.
 
@@ -48,12 +48,17 @@ Allow about 55 minutes for the main lesson when all activities are available; th
 
 ![Three schematic design requirements: input/output relation, point locus and labelled body poses.](../assets/F05-generation.svg)
 
-A marker moving along a line tells us nothing about the orientation of the body carrying it. For planar motion generation, label two distinct material points A and B on the body. Their separation remains constant, and the direction of A→B determines its orientation. Interchanging A and B reverses that direction by 180°. We prescribe only a finite number of poses in this lesson; we do not prescribe the exact path or time history between them.
+Knowing only the path of a marker does not determine the orientation of the body carrying it. For planar motion generation, label two distinct material points A and B on the body. Their separation remains constant, and the direction of A→B determines its orientation. Interchanging A and B reverses that direction by 180°. We prescribe only a finite number of poses in this lesson; we do not prescribe the exact path or time history between them.
 
 **Think:** classify (i) cam angle to follower displacement, (ii) a tracing point's route alone, (iii) gripper location and orientation.
 
 <!-- answer:concepts-C1-check; reveal after attempt -->
+<details>
+<summary>Feedback and answer</summary>
+
 Function, path and motion generation respectively. Ask whether the requirement concerns an input-output relationship, a point's locus or the complete body pose.
+
+</details>
 <!-- end-answer -->
 
 <!-- block:concepts-C2 -->
@@ -84,8 +89,13 @@ At t=0 the centre is at the midpoint and the radius is the smallest possible, l/
 **Predict:** if the offset changes from +40 mm to −40 mm, will the circle still pass through both positions? What happens to its radius?
 
 <!-- answer:concepts-C2-check; reveal after prediction -->
+<details>
+<summary>Feedback and answer</summary>
+
 Yes. The new centre is (30,−40), and the radius remains 50 mm. The two centres lie on opposite sides of the chord.
 ![Three possible centres on the same perpendicular bisector, with radius circles.](../assets/F06-family.svg)
+
+</details>
 <!-- end-answer -->
 
 **Optional coordinate proof.** From ‖C−X₁‖²=‖C−X₂‖², expand the second squared distance as ‖(C−X₁)−u‖². Cancellation gives 2u·(C−X₁)=u·u. Since M=X₁+u/2, this is u·(C−M)=0. This is the equation of the perpendicular bisector. Choosing t removes the remaining freedom.
@@ -174,7 +184,7 @@ As d increases in the regular range, the included angle increases. The acute ang
 
 A square mounting region with half-width W, centred at the world origin, permits fixed pivots when each of |Oₓ|,|Oᵧ|,|Dₓ|,|Dᵧ|≤W. A candidate must satisfy both the mounting and transmission limits; a value extremely close to a limit requires review. A geometrically reachable candidate may fail the chosen design limit. A midpoint trace describes a sampled path, not collision clearance.
 
-The supplementary exercises use ideal mathematical reference geometry. The continuous-motion experiment is unavailable until the forward four-bar model can verify every target and the entire ordered interval on one regular assembly. Do not mistake a drawing, an isolated reachable pose or a sampled curve for that verification. No physical thickness, interference, loads or speed are modelled.
+The supplementary exercises use ideal mathematical reference geometry. Four-bar lengths are limited to 10–300 mm in this study; a nonzero length outside this range is unsupported, not necessarily physically impossible. Coincident fixed pivots or zero link lengths do not form the required four-bar chain. The continuous-motion experiment is unavailable until the forward four-bar model can verify every target and the entire ordered interval on one regular assembly. Do not mistake a drawing, an isolated reachable pose or a sampled curve for that verification. No physical thickness, interference, loads or speed are modelled.
 
 ## 3. Experiment
 
@@ -201,7 +211,12 @@ Start with X₁=(0,0), X₂=(60,0) mm and offset +40 mm. The answer is initially
 Can a path alone prescribe tool orientation? Explain.
 
 <!-- answer:M08-A001; guided feedback after attempt -->
-The three centres are (30,40), (30,0), (30,−40); radii 50,30,50 mm. Each circle passes through both targets. Offset selects a centre, while the two positions constrain it to the bisector. Classifications: path, function, motion. A path alone does not constrain orientation. Require the actual construction, all three matching observations and the classification/explanation. If distances differ, check the midpoint and perpendicular before changing the radius.
+<details>
+<summary>Feedback and answer</summary>
+
+The three centres are (30,40), (30,0), (30,−40); radii 50,30,50 mm. Each circle passes through both targets. Offset selects a centre, while the two positions constrain it to the bisector. Classifications: path, function, motion. A path alone does not constrain orientation. Your record should contain your construction, all three matching observations and your classification with a reason. If distances differ, check the midpoint and perpendicular before changing the radius.
+
+</details>
 <!-- end-answer -->
 
 ### Find a pivot from three positions (M08-A002, LO2)
@@ -215,14 +230,21 @@ Construct X₁X₂ and X₁X₃ independently. Find each midpoint, erect its per
 Keep the first two points fixed. Replace X₃ by (120,0), then (60,0), then (120,0.001) mm. Before each change, predict whether the centre will be unique, impossible, or too sensitive to calculate reliably. Record the diagnostic and explain why. Restore the original case. What change to the required positions could improve an unreliable construction?
 
 <!-- answer:M08-A002; guided feedback after attempt -->
-The starting centre is (30,40) mm, radius 50 mm. The replacements respectively give infeasible collinearity, underdetermined repetition, and a near-collinear singular reliability guard. Do not record a fabricated centre for any rejected case. Require a completed original construction, its valid observation, the three distinct diagnostic observations and restored case. For collinearity explain the two distinct parallel bisectors; for repetition explain that one independent constraint is missing; for near alignment explain sensitivity rather than exact nonexistence. Increase geometric spread.
+<details>
+<summary>Feedback and answer</summary>
+
+The starting centre is (30,40) mm, radius 50 mm. The replacements respectively give no finite circle, insufficient distinct points, and a nearly collinear construction too sensitive for reliable calculation. Record the reason instead of a centre or radius for a rejected case. Complete the original construction, record the three reasons and restore the starting positions. For collinearity explain the two distinct parallel bisectors; for repetition explain that one independent constraint is missing; for near alignment explain sensitivity rather than exact nonexistence. Increase geometric spread.
+
+</details>
 <!-- end-answer -->
 
 ### Construction tools and keyboard alternatives
 
+For a checked construction, locate each midpoint to within 0.1 mm, make each perpendicular accurate to 0.2°, and keep the line within 0.1 mm of its midpoint. Your centre must lie within 0.1 mm of each required bisector, its coordinates and radius must agree within 0.1 mm, and the signed offset must agree within 0.1 mm when specified. The drawn circle must be centred within 0.1 mm of your selected centre and pass through each target within 0.1 mm radially. These tolerances refer to drawing coordinates, not screen pixels; use zoom or keyboard entry for precision.
+
 For a ruler-and-compass construction, select or name the two point labels, draw a segment, construct its midpoint, then draw a perpendicular. With keyboard entry, select the same endpoint labels and enter the midpoint or line equation. A line constructed from selected objects can be intersected with another independently constructed line. For two positions enter the signed offset on the selected bisector; for three positions choose the intersection of two bisectors. Draw the circle from the selected centre and one required point. Use Undo or Redo to correct a construction. Zoom or enter precise coordinates if a small displacement is difficult to place.
 
-A correct final number is not a substitute for the geometric construction. Both independently constructed bisectors, their relation to the selected chords, the centre, the circle and its distances must be checked. A diagnostic question does not require an impossible graphical construction.
+A correct final number is not a substitute for the geometric construction. Check the bisector against its selected chord, the centre, the circle and its distances. For three positions, construct and check two independent bisectors. A diagnostic question does not require an impossible graphical construction.
 
 ### Supplementary four-bar investigation (conditional)
 
@@ -237,8 +259,13 @@ Next consider BDEF: A₁=(0,0), A₂=(60,0), B₁=(0,80), B₂=(60,80), t_A=−4
 ![Branch-defect target outlines without pivot answers.](../assets/BDEF-givens.svg)
 
 <!-- answer:M08-A003; conditional reference feedback -->
-R gives O≈(0,0), D≈(120,0), [g,a,b,c]≈[120,30,100,80] mm, positive target branches; nominal R3 and R2 travels are 120° and 60°. BDEF gives O=(30,−40), D=(30,120), [160,50,80,50] mm; the cross products are +2400 and −2400 mm². Both targets fit the lengths but belong to different branches. Alter the candidate pivots rather than force a branch jump. Full task requires both actual constructions, all three valid R3 captures, one valid R2 capture and the BDEF rejection explanation; currently reference study only.
+<details>
+<summary>Feedback and answer</summary>
+
+R gives O≈(0,0), D≈(120,0), [g,a,b,c]≈[120,30,100,80] mm, positive target branches; nominal R3 and R2 travels are 120° and 60°. BDEF gives O=(30,−40), D=(30,120), [160,50,80,50] mm; the cross products are +2400 and −2400 mm². Both targets fit the lengths but belong to different branches. Alter the candidate pivots rather than force a branch jump. When the interactive study becomes available, retain both constructions, the observations at all three R3 poses and one R2 pose, and your explanation of the BDEF rejection.
 ![Completed R3 construction with target overlays and fixed pivots.](../assets/F04-R3-result.svg)
+
+</details>
 <!-- end-answer -->
 
 #### Check the design limits throughout the motion (M08-A004, LO4)
@@ -255,8 +282,13 @@ For a direction comparison, use the V028/V029 targets and offsets:
 Offsets −15 and 36.1677772071786 mm; W=150 mm, minimum 50°. Compare CCW and CW. Keep CW and change the limit to 55°. Predict whether the two endpoint angles are sufficient to decide. Determine the minimum in the middle of the interval.
 
 <!-- answer:M08-A004; conditional reference feedback -->
-R3 minimum acute angle 58.75156°; reducing W to 100 mm fails mounting by 20 mm; increasing minimum to 60° fails by 1.24844°. Restoring the original limits gives ideal reference margins +30 mm and +8.75156°. The four original sampled R/S/T/U cases differ by at most about 0.000143 mm in their envelope coordinates from 0.5° to 0.25°; this is evidence about these sampled traces, not proof of exact extrema. CCW for V028 crosses forbidden geometry, whereas the CW V029 path has regular nominal geometry. With 55° threshold (V039), the two target acute angles are about 84.26°, but the interior value at 60° travel is 51.32°; the design fails. Require original certificate, two not-met observations, restoration and distinction between sampled and certified quantities after owner verification is available. Propose changing mounts or material-point choice, not hiding failure by changing the requirement.
+<details>
+<summary>Feedback and answer</summary>
+
+R3 minimum acute angle 58.75156°; reducing W to 100 mm fails mounting by 20 mm; increasing minimum to 60° fails by 1.24844°. Restoring the original limits gives ideal reference margins +30 mm and +8.75156°. The four original sampled R/S/T/U cases differ by at most about 0.000143 mm in their envelope coordinates from 0.5° to 0.25°; this is evidence about these sampled traces, not proof of exact extrema. CCW for V028 crosses forbidden geometry, whereas the CW V029 path has regular nominal geometry. With 55° threshold (V039), the two target acute angles are about 84.26°, but the interior value at 60° travel is 51.32°; the design fails. When the interactive study becomes available, retain the original interval check, the two failures, the restored case and your explanation of the difference between sampled and interval-wide quantities. Propose changing mounts or material-point choice, not hiding failure by changing the requirement.
 ![The nominal CW direction study, including the interior minimum witness; answer illustration.](../assets/F10-interval.svg)
+
+</details>
 <!-- end-answer -->
 
 ## 4. Solve
@@ -267,12 +299,31 @@ R3 minimum acute angle 58.75156°; reducing W to 100 mm fails mounting by 20 mm;
 Given X₁=(0,0), X₂=(60,0) mm and t=+40 mm, find the fixed centre and link radius.
 ![Given chord for the two-position example.](../assets/F02a-chord.svg)
 
-<!-- hint:M08-P001-1 --> Find the midpoint of the chord. <!-- end-hint -->
-<!-- hint:M08-P001-2 --> Rotate X₁→X₂ by 90° counterclockwise and normalize before applying t. <!-- end-hint -->
+<!-- hint:M08-P001-1 -->
+<details>
+<summary>Hint</summary>
+
+Find the midpoint of the chord.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P001-2 -->
+<details>
+<summary>Hint</summary>
+
+Rotate X₁→X₂ by 90° counterclockwise and normalize before applying t.
+
+</details>
+<!-- end-hint -->
 
 <!-- solution:M08-P001 -->
+<details>
+<summary>Worked solution</summary>
+
 M=(30,0) mm, l=60 mm, n=(0,1). Then C=M+40n=(30,40) mm. By Pythagoras, r=√(30²+40²)=50 mm. Check CX₂=√((60−30)²+(0−40)²)=50 mm as well. Since r≥l/2, the answer is reasonable. Draw the circle to confirm both required positions. 
 ![Completed worked construction.](../assets/F02c-result.svg)
+
+</details>
 <!-- end-solution -->
 
 ### M08-P002 — Two positions, practice
@@ -280,11 +331,30 @@ M=(30,0) mm, l=60 mm, n=(0,1). Then C=M+40n=(30,40) mm. By Pythagoras, r=√(30�
 Given X₁=(0,0), X₂=(0,80) mm and t=−30 mm, construct the centre and find its coordinates, radius and side of the directed chord.
 ![Vertical chord, with no solved centre.](../assets/P002-givens.svg)
 
-<!-- hint:M08-P002-1 --> Which way does the directed chord point? Identify its left-hand normal first. <!-- end-hint -->
-<!-- hint:M08-P002-2 --> Use M=(X₁+X₂)/2 and then apply the signed offset. <!-- end-hint -->
+<!-- hint:M08-P002-1 -->
+<details>
+<summary>Hint</summary>
+
+Which way does the directed chord point? Identify its left-hand normal first.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P002-2 -->
+<details>
+<summary>Hint</summary>
+
+Use M=(X₁+X₂)/2 and then apply the signed offset.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P002 -->
+<details>
+<summary>Worked solution</summary>
+
 M=(0,40), l=80, n=(−1,0). C=(0,40)−30(−1,0)=(30,40) mm. r=√(40²+30²)=50 mm. Both distances are 50 mm, and the centre is to the right of the upward chord. If your x-coordinate is negative, you have used the positive normal instead of the negative offset. 
 ![Completed vertical-chord construction.](../assets/P002-answer.svg)
+
+</details>
 <!-- end-solution -->
 
 <!-- block:solve-S2 -->
@@ -293,12 +363,31 @@ M=(0,40), l=80, n=(−1,0). C=(0,40)−30(−1,0)=(30,40) mm. r=√(40²+30²)=5
 Given X₁=(0,0), X₂=(60,0), X₃=(0,80) mm, construct the fixed pivot and find its radius.
 ![Given three-point geometry.](../assets/F03a-chords.svg)
 
-<!-- hint:M08-P003-1 --> Use two different chords from X₁. <!-- end-hint -->
-<!-- hint:M08-P003-2 --> Find the equation of each perpendicular bisector. <!-- end-hint -->
+<!-- hint:M08-P003-1 -->
+<details>
+<summary>Hint</summary>
+
+Use two different chords from X₁.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P003-2 -->
+<details>
+<summary>Hint</summary>
+
+Find the equation of each perpendicular bisector.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P003 -->
+<details>
+<summary>Worked solution</summary>
+
 First chord midpoint (30,0), bisector x=30. Second midpoint (0,40), bisector y=40. Their intersection is C=(30,40) mm; r=√(30²+40²)=50 mm. The third-point distance is √(30²+(40−80)²)=50 mm. Alternatively, with u=(60,0), v=(0,80), the equations are 60zₓ=1800 and 80zᵧ=3200, giving the same centre. The determinant is 4800 mm², nonzero, so the coefficient rank is 2.
 ![Completed construction.](../assets/F03b-result.svg)
 For an optional benchmark in metres, the points (0,0),(2,0),(0,2) have bisectors x=1 and y=1. Hence C=(1,1) m and r=√2 m≈1.4142135623730951 m.
+
+</details>
 <!-- end-solution -->
 
 ### M08-P004 — Three positions, practice
@@ -306,15 +395,34 @@ For an optional benchmark in metres, the points (0,0),(2,0),(0,2) have bisectors
 Given X₁=(10,20), X₂=(70,20), X₃=(10,100) mm, locate the fixed centre, calculate its radius and state the coefficient rank.
 ![Translated three-point givens.](../assets/P004-givens.svg)
 
-<!-- hint:M08-P004-1 --> Work in the given world coordinates; do not treat X₁ as the origin without transforming back. <!-- end-hint -->
-<!-- hint:M08-P004-2 --> The two chords are horizontal and vertical, so their perpendicular bisectors have particularly simple equations. <!-- end-hint -->
+<!-- hint:M08-P004-1 -->
+<details>
+<summary>Hint</summary>
+
+Work in the given world coordinates; do not treat X₁ as the origin without transforming back.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P004-2 -->
+<details>
+<summary>Hint</summary>
+
+The two chords are horizontal and vertical, so their perpendicular bisectors have particularly simple equations.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P004 -->
+<details>
+<summary>Worked solution</summary>
+
 The midpoints are (40,20) and (10,60). The equations x=40 and y=60 intersect at C=(40,60) mm. r=√(30²+40²)=50 mm; CX₂ and CX₃ are also 50 mm. Rank 2, unique. The relative triangle is unchanged from P003, but the centre is translated by (10,20). 
 ![Translated construction answer.](../assets/P004-answer.svg)
+
+</details>
 <!-- end-solution -->
 
 <!-- block:solve-S3; conditional -->
-### M08-P005 — Two-position plate guidance, worked design study
+### M08-P005 — Two-position plate guidance, worked design study (supplementary)
 
 All quantities are mm unless stated. Given the following two R poses, t_A=25.980762113533, t_B=−79.946234182599, W=150, minimum acute 50°, CCW:
 
@@ -326,16 +434,35 @@ All quantities are mm unless stated. Given the following two R poses, t_A=25.980
 Find O,D, four link lengths, branch signs, ordered travel and minimum acute transmission angle. Decide whether the ideal reference candidate meets the limits.
 ![Two R target poses without solved pivots.](../assets/R2-givens.svg)
 
-<!-- hint:M08-P005-1 --> Use A₁,A₂ for O and B₁,B₂ for D, not A and B from the same plate pose. <!-- end-hint -->
-<!-- hint:M08-P005-2 --> Calculate each midpoint and its own signed normal; then calculate distances and check the interval. <!-- end-hint -->
+<!-- hint:M08-P005-1 -->
+<details>
+<summary>Hint</summary>
+
+Use A₁,A₂ for O and B₁,B₂ for D, not A and B from the same plate pose.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P005-2 -->
+<details>
+<summary>Hint</summary>
+
+Calculate each midpoint and its own signed normal; then calculate distances and check the interval.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P005; conditional -->
+<details>
+<summary>Worked solution</summary>
+
 For A, midpoint (22.5,12.9903810567665); n_A≈(−0.8660254,−0.5). Substitution O=M_A+t_A n_A gives O≈(0,0). For B, midpoint (97.817367584073,76.807103701929), chord (5.634735168146,1.627365868152); n_B≈(−0.2774693848,0.9607344797). Substituting its negative offset gives D≈(120,0). Measure OA₁≈30, A₁B₁≈100, D B₁≈80, OD≈120. All target length checks agree within numerical tolerance.
 
-Nominal angles θ₁=0°,θ₂=60°, both target sides positive. The travel is 60°. The distance d increases from 90 to 108.1665383 mm, within (20,180) mm. At d=90, cos μ=(100²+80²−90²)/(2×100×80)=0.51875, μ≈58.75156°. At d=108.1665383 the angle is larger and still acute. The minimum is therefore 58.75156°, giving +8.75156° margin; mounting margin is 150−120=30 mm. Ideal reference limits are met. Exact target/branch and regular-interval verification by the forward owner is still required before a motion result can be accepted.
+Nominal angles θ₁=0°,θ₂=60°, both target sides positive. The travel is 60°. The distance d increases from 90 to 108.1665383 mm, within (20,180) mm. At d=90, cos μ=(100²+80²−90²)/(2×100×80)=0.51875, μ≈58.75156°. At d=108.1665383 the angle is larger and still acute. The minimum is therefore 58.75156°, giving +8.75156° margin; mounting margin is 150−120=30 mm. Ideal reference limits are met. The forward-motion calculation must still verify every target, assembly branch and the regular interval before this candidate can be accepted.
 ![Reference solved two-position R geometry.](../assets/R2-answer.svg)
+
+</details>
 <!-- end-solution -->
 
-### M08-P006 — Two-position plate guidance, practice
+### M08-P006 — Two-position plate guidance, practice (supplementary)
 
 Given the first two S poses:
 
@@ -347,15 +474,34 @@ Given the first two S poses:
 Offsets 17.320508075689 and 69.862518815422 mm respectively, CCW, W=150 mm, minimum 50°. Find both centres, lengths, ordered travel, minimum acute angle and verdict.
 ![Two S target poses without solved pivots.](../assets/S2-givens.svg)
 
-<!-- hint:M08-P006-1 --> Normalize each chord separately. <!-- end-hint -->
-<!-- hint:M08-P006-2 --> Determine the nominal local input angles, then compare d at the endpoints and any interior multiples of 180°. <!-- end-hint -->
+<!-- hint:M08-P006-1 -->
+<details>
+<summary>Hint</summary>
+
+Normalize each chord separately.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P006-2 -->
+<details>
+<summary>Hint</summary>
+
+Determine the nominal local input angles, then compare d at the endpoints and any interior multiples of 180°.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P006; conditional -->
-M_A≈(8.660254,15), n_A≈(−0.5,−0.8660254); substitution gives O≈(0,0). M_B≈(81.467181,67.359529), n_B≈(0.26527556,−0.96417264); the positive B offset gives D≈(100,0). The lengths [g,a,b,c]≈[100,20,90,70] mm. Target sides positive; nominal θ=30°,90°, travel 60°. d runs from 83.2820412 to 101.9803903 mm, within (20,160). At both limits apply the cosine rule with b=90,c=70; the minimum acute angle is 61.23110°. Mount margin 50 mm and angle margin 11.23110°. The ideal reference limits are met, subject to owner verification. The sign of the B normal depends on the ordered chord, not on where B lies relative to the world origin.
+<details>
+<summary>Worked solution</summary>
+
+M_A≈(8.660254,15), n_A≈(−0.5,−0.8660254); substitution gives O≈(0,0). M_B≈(81.467181,67.359529), n_B≈(0.26527556,−0.96417264); the positive B offset gives D≈(100,0). The lengths [g,a,b,c]≈[100,20,90,70] mm. Target sides positive; nominal θ=30°,90°, travel 60°. d runs from 83.2820412 to 101.9803903 mm, within (20,160). At both limits apply the cosine rule with b=90,c=70; the minimum acute angle is 61.23110°. Mount margin 50 mm and angle margin 11.23110°. The ideal reference limits are met, subject to forward-motion verification. The sign of the B normal depends on the ordered chord, not on where B lies relative to the world origin.
 ![Reference solved two-position S geometry.](../assets/S2-answer.svg)
+
+</details>
 <!-- end-solution -->
 
 <!-- block:solve-S4; conditional -->
-### M08-P007 — Three-position plate guidance, worked design study
+### M08-P007 — Three-position plate guidance, worked design study (supplementary)
 
 Given all three R poses:
 
@@ -368,19 +514,42 @@ Given all three R poses:
 Use CCW, W=150 mm, minimum 50°. Construct both fixed pivots, calculate the lengths, check target sides and ordered interval and determine the minimum acute angle.
 ![Three R target poses.](../assets/R3-givens.svg)
 
-<!-- hint:M08-P007-1 --> Write two equations for O from the A chords and two different equations for D from the B chords. <!-- end-hint -->
-<!-- hint:M08-P007-2 --> Solve in coordinates relative to the first point of each triple, then translate back. <!-- end-hint -->
+<!-- hint:M08-P007-1 -->
+<details>
+<summary>Hint</summary>
+
+Write two equations for O from the A chords and two different equations for D from the B chords.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P007-2 -->
+<details>
+<summary>Hint</summary>
+
+Solve in coordinates relative to the first point of each triple, then translate back.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P007; conditional -->
+<details>
+<summary>Worked solution</summary>
+
 For A, u≈(−15,25.9807621), v≈(−45,25.9807621) mm. Their half-squared lengths are 450 and 1350 mm². Subtract equations to obtain −30zₓ=900, so zₓ=−30 mm and zᵧ≈0. O=A₁+z≈(0,0).
 
 For B, u≈(5.6347352,1.6273659), v≈(−18.7807812,−9.0363958) mm. Solve
 5.6347352zₓ+1.6273659zᵧ≈17.19928004 and −18.7807812zₓ−9.0363958zᵧ≈217.18709533, with all quantities in consistent mm units and unrounded inputs. det≈−20.35449469 mm² is nonzero. z≈(25,−75.9934208), hence D=B₁+z≈(120,0). Distances yield [120,30,100,80] mm nominally. Strict Grashof: 30+120<80+100; with ground adjacent to shortest, the nominal inversion is a crank-rocker.
 
-All target sides are positive. Nominal angles 0°,60°,120°, travel 120°. d_min=90 mm, d_max≈137.477270849 mm, strictly inside (20,180) mm. At d_min, μ≈58.75156°; at d_max, μ exceeds 90°, so compare its acute equivalent. The minimum acute angle is 58.75156°; mounting margin 30 mm. The ideal reference candidate meets the selected geometric limits. Do not confuse this conclusion with actual qualified forward verification or manufacturing clearance.
+All target sides are positive. Nominal angles 0°,60°,120°, travel 120°. d_min=90 mm, d_max≈137.477270849 mm, strictly inside (20,180) mm. At d_min, μ≈58.75156°; at d_max, μ exceeds 90°, so compare its acute equivalent. The minimum acute angle is 58.75156°; mounting margin 30 mm. The ideal reference candidate meets the selected geometric limits. This is a nominal geometry calculation, not a completed forward-motion check or manufacturing clearance.
+![Separate construction of the input pivot from A₁, A₂ and A₃.](../assets/F04a-A-construction.svg)
+
+![Separate construction of the output pivot from B₁, B₂ and B₃.](../assets/F04b-B-construction.svg)
+
 ![Reference completed R3 construction, with fixed pivots, plate poses and centre-distance geometry.](../assets/F04-R3-result.svg)
+
+</details>
 <!-- end-solution -->
 
-### M08-P008 — Three-position plate guidance, practice
+### M08-P008 — Three-position plate guidance, practice (supplementary)
 
 Use all three S poses:
 
@@ -393,11 +562,30 @@ Use all three S poses:
 CCW, W=150 mm, minimum 50°. Construct both pivots; determine lengths, branch, travel, minimum acute angle and verdict. Explain your interval check.
 ![Three S target poses without solved pivots.](../assets/S3-givens.svg)
 
-<!-- hint:M08-P008-1 --> Form both chord equations from each first point; calculate the determinant before division. <!-- end-hint -->
-<!-- hint:M08-P008-2 --> Check the minimum and maximum d against the regular triangle range, not just the three target angles. <!-- end-hint -->
+<!-- hint:M08-P008-1 -->
+<details>
+<summary>Hint</summary>
+
+Form both chord equations from each first point; calculate the determinant before division.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P008-2 -->
+<details>
+<summary>Hint</summary>
+
+Check the minimum and maximum d against the regular triangle range, not just the three target angles.
+
+</details>
+<!-- end-hint -->
 <!-- solution:M08-P008; conditional -->
+<details>
+<summary>Worked solution</summary>
+
 A chords u≈(−17.320508,10), v≈(−34.641016,0); half-squared lengths 200 and 600 mm². The second equation gives zₓ≈−17.320508; the first gives zᵧ≈−10. O≈(0,0). For B, u≈(−8.455847,−2.326481), v≈(−26.282461,−11.490616); half-squared lengths ≈38.45692953 and 411.40100790 mm². det≈36.01724135 mm². Solve to obtain z≈(14.30489555,−68.52276967), D≈(100,0). [g,a,b,c]≈[100,20,90,70] mm. Nominal angles 30°,90°,150°, all sides positive; travel 120°. The d interval is 83.2820412–117.7459197 mm, strictly within (20,160). Apply the cosine rule at both extrema: minimum acute 61.23110°, angle margin 11.23110°, mounting margin 50 mm. The ideal reference satisfies both requirements, subject to forward verification. Strict Grashof: 20+100<70+90. Do not use rounded drawing coordinates in place of the givens.
 ![Reference completed S3 geometry.](../assets/S3-answer.svg)
+
+</details>
 <!-- end-solution -->
 
 ## 5. Assessment
@@ -412,10 +600,29 @@ Classify each requirement: a tray at specified pickup and delivery poses; brake-
 <!-- variant:M08-P009-reserve -->
 Classify steering input angle to output angle; a sensor tip following a straight line; an upright part visiting specified locations and orientations. Do two distinct positions determine a unique pivot? Explain.
 
-<!-- hint:M08-P009-1 --> What is specified: input-output relation, point locus, or the whole body's pose? <!-- end-hint -->
-<!-- hint:M08-P009-2 --> What is the locus of points equidistant from two distinct locations? <!-- end-hint -->
+<!-- hint:M08-P009-1 -->
+<details>
+<summary>Hint</summary>
+
+What is specified: input-output relation, point locus, or the whole body's pose?
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P009-2 -->
+<details>
+<summary>Hint</summary>
+
+What is the locus of points equidistant from two distinct locations?
+
+</details>
+<!-- end-hint -->
 <!-- answer:M08-P009 -->
-Primary: motion, function, path. Reserve: function, path, motion. In either case the pivot can be anywhere on the perpendicular bisector; a selected offset or additional independent position is needed. Require all three classifications and the correct reason. If orientation has been overlooked, compare the two labelled points on the moving body. If a unique centre was claimed, consider moving the centre along the bisector without changing the given positions.
+<details>
+<summary>Feedback and answer</summary>
+
+Primary: motion, function, path. Reserve: function, path, motion. In either case the pivot can be anywhere on the perpendicular bisector; a selected offset or additional independent position is needed. Check all three classifications and your reason. If orientation has been overlooked, compare the two labelled points on the moving body. If a unique centre was claimed, consider moving the centre along the bisector without changing the given positions.
+
+</details>
 <!-- end-answer -->
 
 <!-- block:assessment-Q2; question:M08-P010-primary; activity:M08-A006 -->
@@ -434,19 +641,45 @@ Two-position X₁=(−15,5), X₂=(−15,65) mm, t=+40 mm. Construct centre and 
 ![Reserve two-position givens.](../assets/P010b-two-givens.svg)
 ![Reserve three-position givens.](../assets/P010b-three-givens.svg)
 
-<!-- hint:M08-P010-1 --> Find the midpoint and identify the positive normal before applying the offset. <!-- end-hint -->
-<!-- hint:M08-P010-2 --> In the separate three-point problem, construct two independent chord bisectors. <!-- end-hint -->
-<!-- hint:M08-P010-3 --> Distinguish a repeated point, three exactly aligned points and three almost aligned points. <!-- end-hint -->
+<!-- hint:M08-P010-1 -->
+<details>
+<summary>Hint</summary>
+
+Find the midpoint and identify the positive normal before applying the offset.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P010-2 -->
+<details>
+<summary>Hint</summary>
+
+In the separate three-point problem, construct two independent chord bisectors.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P010-3 -->
+<details>
+<summary>Hint</summary>
+
+Distinguish a repeated point, three exactly aligned points and three almost aligned points.
+
+</details>
+<!-- end-hint -->
 <!-- answer:M08-P010 -->
+<details>
+<summary>Feedback and answer</summary>
+
 Primary: M=(60,10), n=(0,1), C=(60,−20), r=50 mm. Three-point bisectors x=60,y=−30, C=(60,−30), r=40√2≈56.56854 mm, rank 2. The replacements give rank 1 inconsistent/infeasible, rank 1 underdetermined, rank 2 near-collinear singular reliability guard, respectively.
 
 Reserve: M=(−15,35), n=(−1,0), C=(−55,35), r=50 mm. Triple bisectors y=35,x=15; C=(15,35), r=30√2≈42.42641 mm, rank 2. Replacements have the same respective categories and reasons as primary.
 
-Require two actual constructions with separate parent chords, the appropriate midpoint/perpendicular, signed offset for the two-point case and independent bisector intersection for the three-point case, circle and all target-distance checks. All numeric fields, rank and diagnostic reasons must be correct. If the signed offset is reversed, draw the normal from the directed chord. If the same chord is used twice, select another distinct chord. A rejected rank case has no earned centre/radius result. 
+Check your two separate constructions: the selected chords, midpoints, perpendiculars, signed offset or bisector intersection, circle and target distances. All numerical answers, ranks and reasons must be correct. If the signed offset is reversed, draw the normal from the directed chord. If the same chord is used twice, select another distinct chord. For the rejected cases, explain why the construction cannot supply a reliable centre and radius. 
 ![Primary completed two-position answer.](../assets/P010a-two-answer.svg)
 ![Primary completed three-position answer.](../assets/P010a-three-answer.svg)
 ![Reserve completed two-position answer.](../assets/P010b-two-answer.svg)
 ![Reserve completed three-position answer.](../assets/P010b-three-answer.svg)
+
+</details>
 <!-- end-answer -->
 
 <!-- block:assessment-Q3; question:M08-P011-primary; activity:M08-A007; conditional -->
@@ -474,12 +707,31 @@ Use the following independent targets, CW, W=150 mm, minimum 50°. Answer the sa
 
 ![Reserve target-only geometry.](../assets/V049-givens.svg)
 
-<!-- hint:M08-P011-1 --> Follow each material point across the three poses; do not mix A and B. <!-- end-hint -->
-<!-- hint:M08-P011-2 --> Compute the local input angles and add the directed increments, taking care at the 0° seam. <!-- end-hint -->
+<!-- hint:M08-P011-1 -->
+<details>
+<summary>Hint</summary>
+
+Follow each material point across the three poses; do not mix A and B.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P011-2 -->
+<details>
+<summary>Hint</summary>
+
+Compute the local input angles and add the directed increments, taking care at the 0° seam.
+
+</details>
+<!-- end-hint -->
 <!-- answer:M08-P011; conditional -->
-Primary O≈(0,0), D≈(110,0), lengths [110,25,95,75] mm, branch+, nominal θ=15°,75°,135°, travel120°. Reordered travel=120°+300°=420°, so no. Reserve O≈(−10,15), D≈(102.5,15), lengths [112.5,27.5,96.25,78.125] mm, branch−, nominal θ=75°,15°,315° in the CW direction; travel120° through the seam, reordered 420°. Both have regular ideal reference intervals, but fitting individual targets does not establish a continuous regular assembly. Require two independent checked dyads, connection of the correct labelled joints, correct fields and reasoning; actual regular target and interval evidence is required for completion once available. If you used world x instead of O→D, reconstruct the local frame. If you subtracted angles without considering direction, write the directed increments separately.
+<details>
+<summary>Feedback and answer</summary>
+
+Primary O≈(0,0), D≈(110,0), lengths [110,25,95,75] mm, branch+, nominal θ=15°,75°,135°, travel120°. Reordered travel=120°+300°=420°, so no. Reserve O≈(−10,15), D≈(102.5,15), lengths [112.5,27.5,96.25,78.125] mm, branch−, nominal θ=75°,15°,315° in the CW direction; travel120° through the seam, reordered 420°. Both have regular ideal reference intervals, but fitting individual targets does not establish a continuous regular assembly. Check both independent constructions, connect the labelled joints correctly and verify your numerical answers and reasoning. To complete the interactive task in future, verify the regular interval and every target. If you used world x instead of O→D, reconstruct the local frame. If you subtracted angles without considering direction, write the directed increments separately.
 ![Primary solved reference construction.](../assets/T3-answer.svg)
 ![Reserve solved reference construction.](../assets/V049-answer.svg)
+
+</details>
 <!-- end-answer -->
 
 <!-- block:assessment-Q4; question:M08-P012-primary; activity:M08-A008; conditional -->
@@ -508,17 +760,43 @@ Use these independent target poses with the same W, minimum and CCW direction:
 Compare (0,0) with (21.650635094610966,64.5774369230823) mm. For the independent interval question use g/a/b/c=90/30/70/60 mm, same CW interval and 55° limit.
 ![Reserve target-only poses.](../assets/V032-givens.svg)
 
-<!-- hint:M08-P012-1 --> At zero offset the radius is half the chord length; compare both radii with the supported 10–300 mm four-bar range. <!-- end-hint -->
-<!-- hint:M08-P012-2 --> For the second pair, check both fixed pivots, all target fits, assembly, direction and full interval, then the two margins. <!-- end-hint -->
-<!-- hint:M08-P012-3 --> For the separate interval question, evaluate d at the interior 0° position as well as at both endpoints. <!-- end-hint -->
+<!-- hint:M08-P012-1 -->
+<details>
+<summary>Hint</summary>
+
+At zero offset the radius is half the chord length; compare both radii with the supported 10–300 mm four-bar range.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P012-2 -->
+<details>
+<summary>Hint</summary>
+
+For the second pair, check both fixed pivots, all target fits, assembly, direction and full interval, then the two margins.
+
+</details>
+<!-- end-hint -->
+<!-- hint:M08-P012-3 -->
+<details>
+<summary>Hint</summary>
+
+For the separate interval question, evaluate d at the interior 0° position as well as at both endpoints.
+
+</details>
+<!-- end-hint -->
 <!-- answer:M08-P012; conditional -->
+<details>
+<summary>Feedback and answer</summary>
+
 Primary zero offsets give output radius about 6.669605 mm, outside the supported link-length range. The second pair gives nominal lengths [105,35,85,65] mm, positive branch, travel60°, minimum acute56.451255°, mount margin≈45 mm. Reserve zero output radius≈7.399638 mm; second pair gives [95,25,85,65] mm, positive branch, travel60°, minimum acute59.001201°, mount margin≈55 mm. These are ideal reference candidates.
 
 Independent interval question: for the primary, d at both endpoints is 70 mm and at θ=0° is 50 mm. Cosine rule gives endpoint μₐ≈78.46304° and interior μₐ≈53.13010°. Reserve d at both endpoints≈79.37254 mm and at 0°=60 mm; corresponding μₐ≈74.81689° and 54.31467°. Both intervals have strictly regular ideal geometry, but both fail 55° at travel60°. A candidate may meet both endpoint angle requirements and still fail inside the interval.
 
-An alternative offset pair is acceptable only if the exact prescribed inputs are unchanged, both margins are strictly accepted, the forward owner confirms all required targets on a single certified regular ordered interval, and a matching valid paused run plus the correct minimum and rejection reason is recorded. Boundary-review and not-met are not design success. This design study deliberately permits reference feedback after the prediction; it does not award interactive completion while forward verification is unavailable.
+An alternative offset pair is acceptable only if the exact prescribed inputs are unchanged, both margins are strictly accepted, the forward-motion calculation verifies all required targets on a single certified regular ordered interval, and the checked configuration, the correct minimum and the rejection reason are recorded. A result requiring boundary review, or failing either design limit, is not a successful design. Compare the reference answer after making your prediction. The interactive design check is not yet available.
 ![Primary ideal reference candidate.](../assets/V031-answer.svg)
 ![Reserve ideal reference candidate.](../assets/V032-answer.svg)
+
+</details>
 <!-- end-answer -->
 
 ## 6. Summary
