@@ -1,0 +1,115 @@
+# M02 H02–H04 independent technical review ledger (non-normative)
+
+Date: 4 December 2026. Exact review baseline 3c67de91bd9eb09f6242739a9092494cd6e3c6d4; original topic blob 0d9064354d5d8e17af7baf47869be71d1993f6ce; Master v0.9 blob d572d394dee2c0eaab2458b838c41de24042039f. Branch harden/m02, original content/m02 retained. Reviewer: AI-assisted independent calculation and editorial audit, **not** the independent faculty reviewer. Scope limited to academic hardening; no Phase B or T2.
+
+## Read set and method
+
+Read complete AGENTS.md, Master SSOT.md (319 lines in chunks), TOPICS.md, TOPIC_TEMPLATE.md, PARALLEL_AUTHORING.md, MECHANISMS_REVIEW.md, the full M02 SSOT including central appendage, M01 SSOT and the relevant M03 scope/dependency/scientific contract; operational status, repository map and local-development requirements inspected for gates. M01 owns local spatial joint freedom and pose, M02 owns nominal planar topology, M03 owns actual four-bar geometry and input feasibility. No runtime dependency or API freeze. Source original reopened from available private DOCX, not previous report. Current baseline tree and workflow triggers inspected; full repository/all-ref rights and secret scan remains blocked. Only original content and public-safe general source dispositions in this commit.
+
+## H02 equations and scientific verification
+
+| Ref | Independent derivation / verification | Result |
+|---|---|---|
+| E01 | Free body q=(x,y,theta), 3 independent planar coordinates; one fixed body removes three, leaving 3(n−1); units m,m,rad, count dimensionless. | PASS; distinguish M01 spatial six |
+| E02 | R: two center equality components; P: one orientation and one transverse displacement equality; H: regular scalar maintained gap, no tangential rolling equality; pair freedoms 1,1,2. | PASS with H scope correction |
+| E03 | k joint centers: independent differences along a tree with k−1 edges; exact equality rank k−1 for one scalar and twice that for plane; nine anchors k=2,3,4 checked; distinction from link valence. | PASS |
+| E04 | Subtract Cnom=2j1+j2 from 3(n−1); nominal signed difference; set Mnom=1,j2=0 gives 3n−2j1−4=0. Rank can be smaller; nominal negative not physical mobility. | PASS |
+| E05 | dI=3(n−1)−rank(J); constant rank in ambient neighborhood, not merely on solution set; singular tangent not necessarily realizable finite motion. | PASS corrected theorem condition |
+| E06 | Compatible guides J rows [0,1,0],[0,0,1] twice; rank2; null [1,0,0]; family q=(x,0,0), residual zero. | PASS F07 |
+| E07 | Incompatible RHS offsets differ by 1/100 m; coefficient rank2 vs augmented rank3. No solution and actual DOF undefined. | PASS F15 |
+| E08 | Triangle closure velocity rows derived independently with +x right,+y up, CCW positive; reduced determinant −dY. F05 d=2,Y=1 rank6; F14 d=2,Y=0 rank5; F23 d=3,Y=0 rank5; exact null residuals. | PASS |
+| E09 | Circle subtraction x=(d²+rA²−rB²)/(2d), y²=rA²−x²; F05 x=1,y²=1, two isolated poses; F14/F23 x=1,y²=0, one pose each. Squared-length residuals exactly zero. | PASS |
+| E10 | Graph components by independent set merging; lower/higher pair counts by consecutive-member equalities, compare star counts, reverse order and ground-preserving relabel. | PASS 23 cases |
+| E11 | Static finite catalog; no sampling, interpolation, time integration, numerical branch event, convergence, forces, energy or collision. Zero tolerance only for exact discrete/rational curated evidence; no arbitrary numerical rank solver. | NA for sweep/convergence; bounded exact domain |
+| E12 | Structural adversarial inputs independently checked, with separate exact enum/metadata admission specified. | PASS for 20 structural reference cases; runtime schema/adversarial replay BLOCKED |
+
+Executed 232 assertions including evidence consistency checks in isolated JavaScript V8 with exact integer counts and BigInt fraction-free elimination. No failed assertions in completed run. Inputs, computed outputs, comparison fields, matrices, null vectors, residuals, tolerances, component/pair inventories, invariance checks and boundary cases are in reference-verification.json. Unsupported F12/F20: arithmetic difference independently computable but deliberately omitted as supported assembly mobility. F15: formal difference diagnostic only. F11 frame-only. F05/F07/F14/F23 actual local mobility conclusions only for their exact ideal constraints.
+
+### All 23 fixture results
+| ID | n | physical | j1 | j2 | nominal result | status |
+|---|---:|---:|---:|---:|---:|---|
+| M02-F01 | 4 | 4 | 4 | 0 | 1 | valid |
+| M02-F02 | 5 | 5 | 5 | 0 | 2 | valid |
+| M02-F03 | 4 | 3 | 4 | 0 | 1 | valid |
+| M02-F04 | 4 | 4 | 4 | 0 | 1 | valid |
+| M02-F05 | 3 | 3 | 3 | 0 | 0 | valid |
+| M02-F06 | 2 | 1 | 0 | 1 | 2 | valid |
+| M02-F07 | 2 | 2 | 2 | 0 | -1 | valid |
+| M02-F08 | 3 | 2 | 2 | 0 | 2 | valid |
+| M02-F09 | 6 | 6 | 7 | 0 | 1 | valid |
+| M02-F10 | 4 | 1 | 3 | 0 | 3 | valid |
+| M02-F11 | 1 | 0 | 0 | 0 | 0 | valid |
+| M02-F12 | 3 | 1 | 1 | 0 | omitted | unsupported |
+| M02-F13 | 3 | 3 | 2 | 1 | 1 | valid |
+| M02-F14 | 3 | 3 | 3 | 0 | 0 | valid |
+| M02-F15 | 2 | 2 | 2 | 0 | -1 (diagnostic) | infeasible |
+| M02-F16 | 3 | 3 | 2 | 1 | 1 | valid |
+| M02-F17 | 4 | 3 | 3 | 0 | 3 | valid |
+| M02-F18 | 4 | 2 | 3 | 0 | 3 | valid |
+| M02-F19 | 3 | 3 | 2 | 1 | 1 | valid |
+| M02-F20 | 4 | 2 | 2 | 0 | omitted | unsupported |
+| M02-F21 | 5 | 4 | 4 | 0 | 4 | valid |
+| M02-F22 | 5 | 2 | 4 | 0 | 4 | valid |
+| M02-F23 | 3 | 3 | 3 | 0 | 0 | valid |
+
+### All 16 worked/practice/assessment answers
+| Problem | Fixture | Independently computed key and reasoning disposition |
+|---|---|---|
+| M02-P001 | M02-F01 | n=4; j1=4; j2=0; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P002 | M02-F03 | n=4; physicalJoints=3; j1=4; j2=0; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P003 | M02-F06 | n=2; j1=0; j2=1; nominalMobility=2; PASS for numerical/diagnostic answer |
+| M02-P004 | M02-F07 | n=2; j1=2; j2=0; nominalMobility=-1; finiteLocalDOF=1; PASS for numerical/diagnostic answer |
+| M02-P005 | M02-F21 | n=5; physicalJoints=4; j1=4; j2=0; nominalMobility=4; PASS for numerical/diagnostic answer |
+| M02-P006 | M02-F22 | n=5; physicalJoints=2; j1=4; j2=0; nominalMobility=4; PASS for numerical/diagnostic answer |
+| M02-P007 | M02-F16 | n=3; j1=2; j2=1; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P008 | M02-F23 | n=3; j1=3; j2=0; nominalMobility=0; instantaneousDOF=1; finiteLocalDOF=0; PASS for numerical/diagnostic answer |
+| M02-P009 | M02-F08 | n=3; physicalJoints=2; reachableBodies=[0,1,2]; PASS for numerical/diagnostic answer |
+| M02-P010 | M02-F09 | n=6; physicalJoints=6; j1=7; j2=0; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P011 | M02-F13 | n=3; j1=2; j2=1; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P012 | M02-F12 | components=[[0,1],[2]]; nominalMobility=null; PASS for numerical/diagnostic answer |
+| M02-P013 | M02-F17 | n=4; physicalJoints=3; reachableBodies=[0,1,2,3]; PASS for numerical/diagnostic answer |
+| M02-P014 | M02-F18 | n=4; physicalJoints=2; j1=3; j2=0; nominalMobility=3; PASS for numerical/diagnostic answer |
+| M02-P015 | M02-F19 | n=3; j1=2; j2=1; nominalMobility=1; PASS for numerical/diagnostic answer |
+| M02-P016 | M02-F20 | components=[[0,1],[2,3]]; nominalMobility=null; PASS for numerical/diagnostic answer |
+P001 one local coordinate only if feasible/independent, not arbitrary input; P002 one pin expands to two pairs, triangle may be fixed while arm pivots; P003 maintained contact permits slide/spin; P004 redundant guides retain translation; P005 open mixed chain valid; P006 common pin plus distal joint; P007 maintained contact not rolling constraint; P008 externally tangent unequal circles isolated. P009/P013 open chain, ground counts once; P010/P014 shared pin expansion and independent equivalent count; P011/P015 one maintained normal restriction, P/H distinct; P012/P016 disconnection plus independent reasoning on negative/repeated/incompatible and singular finite motion, no invalid-run grade. All 16 IDs preserved. Numerical comparison exact; qualitative reasoning checked by hand, not automated grading.
+
+### Activities and pedagogy
+| Objective | A / worked / practice / primary / reserve | Review result |
+|---|---|---|
+| LO1 | A001 / P001 / P005 / P009 / P013 | Select frame and all separate rigid groups; compare four/five link loops, count before reveal; transfer to serial chain. Added link-valence scaffold. |
+| LO2 | A002 / P002 / P006 / P010 / P014 | Learner constructs common-pin star with choice of anchor; equivalent count model canonical; exact membership scoring, no pixel dependence. |
+| LO3 | A003 / P003 / P007 / P011 / P015 | Predict then observe mixed R/P/H ledger; maintain normal contact; correct observation separate from ungraded prediction. |
+| LO4 | A004 / P004 / P008 / P012 / P016 | Compare redundant, regular and singular exact cases; incompatible diagnostic separate; independently assess disconnected and exceptional reasoning. |
+
+Introduction application/question and refresher checked; Concepts progression from bodies to pairs to counts to limits; Experiment static task-specific controls/captures and explanations; Solve progressive hints, exact cases and correct keys; Assessment primary/reserve independence and accessible answers; Summary compact formula/conditions and M03 progression. Original figures are specifications only; no claim of rendered assets or browser behavior. D05 secondary incidence view plus specified mechanical diagrams; schematic versus metric distinctions, labels, keyboard list, contrast, focus, zoom and responsive layout are normative future acceptance. 2d-only justified; genuine WebGL not required for counting. No L3 graphical construction objective; pair selection is topology reasoning, not geometric scoring. 50-minute estimate pending pilot; advanced rank proof optional. All routes freely navigable; answer masking is within a case, not a forced course sequence. Self-study only.
+
+## H03–H04 findings and surgical disposition
+
+Severity critical = could give an incorrect scientific/assessment conclusion or bypass gate; major = important incomplete/contradictory contract; minor = clarity/metadata issue. Closed means specification correction, not executed application test.
+| ID | Severity | Original defect | Exact correction in sole SSOT | Verification/disposition |
+|---|---|---|---|---|
+| H02-01 | Major | Constant rank only “in neighborhood of solution set” ambiguous; could infer dimension from singular singleton | §2.1 ambient open-neighborhood regularity; distinguish differential rank from finite dimension | Exact F14/F23 rank/closure PASS |
+| H02-02 | Major | H collides with M01 helical H; contact class overstated global motions | §§1,2.1,3 maintained regular gap equality and local token/full label; no no-slip | Derivation and F06/F13/F16/F19 PASS |
+| H02-03 | Major | Algorithm returned disconnected before computing documented j1/j2 inventory; undefined fields ambiguous | §2.3 inventory first, components sorted, diagnostic-only fields, Mnom omitted; F15 formal result diagnostic only | F12/F20/F15 reference PASS |
+| H02-04 | Major | Rank evidence incomplete explicit matrix, F05 finite branch proof absent in SSOT | §2.4 full rows, determinant, circle proof, exact null residuals and incompatible rank | Four matrices and three closures PASS |
+| H02-05 | Minor | “Two explicitly geometric examples” inaccurate; triangle equal sides could imply all three | §2.2 five named geometric exceptions; moving sides explicit, F19 contact normal defined | Figure/input consistency static review |
+| H02-06 | Major | Structural limits vs canonical admission, disconnected graph work cap and membership ambiguity | §2.3 strict metadata/enum, bounded bipartite traversal, sorted pairs, repeated locations retained; exact int bounds | 20 structural adversarial checks PASS; production schema BLOCKED |
+| H02-07 | Major | Source generalized locked/zero/negative and any input; link/joint valence confused | §§1–3 re-author conditional claims, one-joint bodies valid, binary/ternary/quaternary definitions; keep original examples private | Source reinspection and count arithmetic PASS; rights BLOCKED |
+| H03-01 | Critical | Primary/reserve LO4 only tested disconnected and negative, not singular/incompatible reasoning | P012/P016 extended with separate unseen verbal transfer and reason selections; no grade from invalid run | All 16 keys reviewed; conceptual content static PASS |
+| H03-02 | Critical | Practice/assessment answers could leak through direct case URLs, compare, history, export, import, aria and notebook; reserve reveal not fully tracked | §§3–4 explicit case exposure state across all paths, assisted records and no forced navigation; preserve progress; disclose self-study limitation | Specification corrected; browser/evidence tests BLOCKED |
+| H03-03 | Major | A002 required chosen anchor/pairs without learner control or scoring; canonical expansion mismatch | §§3–4 learner anchor/member pair checkboxes, exact star membership; canonical model star independent | Nine anchor matrices PASS; GUI BLOCKED |
+| H03-04 | Major | Guided prediction vs correct observation, reset/activity initial states and F15 capture unclear | §§3–4 explicit per-case sequence, separate corrected response, task preset restrictions, mode reset/undo, diagnostic acknowledgement | Four activity ledger checks PASS; runtime BLOCKED |
+| H03-05 | Major | Bipartite count-only diagram could give totals and weak transfer; F15 could show nonexistent assembly | §2.2 mechanical schematics all 23, nonsequential labels, same accessible givens; F15 separate constraint lines; no answer-bearing alt/labels | Diagram specification reviewed; actual assets/browser BLOCKED |
+| H03-06 | Major | Reason scoring underspecified, integer parser unbounded, diagnostic reason grading inconsistent with master S3 | §§3–4 finite reason meanings, safe signed integer grammar, conceptual fixed-item attempt separate from invalid model | Static contract review; runtime grading/import BLOCKED |
+| H03-07 | Minor | Internal figure IDs and draft terminology in learner prose, limited weak-learner singular explanation | §§3 learner phrasing, taut-rods intuition, link/joint distinction and summary self-check | Editorial review PASS |
+| H04-01 | Major | Historical reference claims could be mistaken for fresh H02 or faculty approval | §§5–6 label historical evidence, link fresh non-executable evidence, candidate model/content versions, explicit blockers | Verified reference ledger; no approval |
+| H04-02 | Major | CSV lacked case identity and actual applicability, invalid diagnostic imports unclear | §4 explicit case/count columns, empty unavailable actual quantities + reason, diagnostic attempt vs valid run validation | Specification corrected, export/runtime BLOCKED |
+| H04-03 | Minor | Version provenance and owner boundary unclear | header §§1,2,6 retain master/baseline, candidate version bump, no API freeze, no predecessor bypass | Source/master identity checked |
+
+## Fresh source intake (public-safe disposition)
+
+The supplied original DOCX was opened, its bytes hashed privately, the full initial definitions through mobility and the relevant review questions/key text read, and all ten relevant embedded images examined visually. Initial range has no separate Word tables; printed equations and the hand-drawn compound mechanism were inspected. Six source examples: simple four-link, five-link, fork/slot and spring mechanism, ordinary six-link, compound six-link and compound eleven-link. Recounted joint locations, ternary equivalences, sliders/contact assumptions and recomputed signed nominal arithmetic; six arithmetic results match printed counts conditional on stated idealizations. No source diagram is an authoritative runtime fixture. Source question relation involving only counts of pairs/links is not a universal mobility law; generalize only under stated planar independent constraint assumptions. One-DOF specialization corrected; arbitrary input inference, unconditional statics conclusion, one-joint link exclusion and closed-loop-only chain definition rejected; higher-pair contact/no-slip classification clarified. Full original notes, exact locators, hash, answer details and extracted images stay private. Source rights and independent reviewer disposition remain BLOCKED. No source originals, private locators or screenshot added.
+
+## Remaining gates and recommendation
+
+Recommend **conditional academic scope review**, not unconditional academic approval: exact nominal arithmetic and named analytic cases independently verified; major specification defects addressed; owner and independent faculty/science reviewer must accept revised scope, exceptional proofs, full figure/content and reserve equivalence, rights/license and official syllabus, 2d-only and duration/weak-learner pilot. M01 F05/Q4, shared S2/S3/E1/E2, visual freeze, platform contracts, reference devices, browser/manual accessibility, actual security/host and full historical rights/secret scan, runtime implementation and cumulative qualification, deployment/rollback remain BLOCKED. No approved API or Phase B/T2 authorization. No runtime files, test executables, shared/master changes, merge or Actions dispatch. Stop for review.

@@ -1,0 +1,6104 @@
+{
+  "schema": "M02-H02-reference-evidence-v1",
+  "date": "2026-12-04",
+  "baseline": "3c67de91bd9eb09f6242739a9092494cd6e3c6d4",
+  "baselineTopicBlob": "0d9064354d5d8e17af7baf47869be71d1993f6ce",
+  "masterBlob": "d572d394dee2c0eaab2458b838c41de24042039f",
+  "execution": {
+    "environment": "isolated JavaScript V8 via connected tool; exact integer arithmetic and BigInt fraction-free elimination, not production code",
+    "method": "transcribed independent incidence inputs; merge intersecting component sets, construct consecutive-member scalar restriction ledger, compare against separately read fixture table; canonical star emitted for comparison; exact integer elimination; algebraic circle intersection; offline structural validator; fixed answer comparisons",
+    "assertionsPassed": 232,
+    "assertionsFailed": 0,
+    "limitations": "No runtime schema, DOM, storage, actual browser, scientific release, human faculty signoff or general geometric feasibility tested. Source-specific original numbers and locators retained privately, not in this JSON."
+  },
+  "tolerance": {
+    "counts": {
+      "atol": 0,
+      "rtol": 0,
+      "unit": "1"
+    },
+    "rank": {
+      "atol": 0,
+      "rtol": 0,
+      "unit": "1"
+    },
+    "closureSquaredResidual": {
+      "atol": 0,
+      "rtol": 0,
+      "unit": "m^2",
+      "scope": "exact rational curated cases; not general double-precision tolerance"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "M02-F01",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              0
+            ],
+            "token": "R30"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 4,
+        "pinLocations": 4,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 8,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J4",
+            "type": "R",
+            "members": [
+              0,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              0,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              0,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 4,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 8,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 4,
+        "j1": 4,
+        "j2": 0,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F02",
+      "input": {
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              4,
+              0
+            ],
+            "token": "R40"
+          }
+        ]
+      },
+      "actual": {
+        "n": 5,
+        "movingBodies": 4,
+        "physicalJoints": 5,
+        "pinLocations": 5,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 10,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J5",
+            "type": "R",
+            "members": [
+              0,
+              4
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J5",
+            "pair": [
+              0,
+              4
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J5",
+            "pair": [
+              0,
+              4
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 5,
+        "j2": 0,
+        "freeCoordinates": 12,
+        "Cnom": 10,
+        "arithmeticDifference": 2,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 5,
+        "locations": 5,
+        "j1": 5,
+        "j2": 0,
+        "formalCount": 2,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 2,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F03",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "token": "R02"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              1,
+              2,
+              3
+            ],
+            "token": "R123"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 3,
+        "pinLocations": 3,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 7,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              1,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 4,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 8,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 3,
+        "j1": 4,
+        "j2": 0,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F04",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "P",
+            "members": [
+              0,
+              3
+            ],
+            "token": "P03"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 4,
+        "pinLocations": 3,
+        "prismaticLocations": 1,
+        "contactLocations": 0,
+        "membershipIncidences": 8,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J4",
+            "type": "P",
+            "members": [
+              0,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              0,
+              3
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              0,
+              3
+            ],
+            "coordinate": "orientation"
+          }
+        ],
+        "j1": 4,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 8,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 4,
+        "j1": 4,
+        "j2": 0,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F05",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 3,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 6,
+        "Cnom": 6,
+        "arithmeticDifference": 0,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 0,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "regular-triangle",
+      "nominalClass": "nominal-zero",
+      "nominalMobility": 0,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "specific-exact-geometry",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F06",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "H",
+            "members": [
+              0,
+              1
+            ],
+            "token": "H01"
+          }
+        ]
+      },
+      "actual": {
+        "n": 2,
+        "movingBodies": 1,
+        "physicalJoints": 1,
+        "pinLocations": 0,
+        "prismaticLocations": 0,
+        "contactLocations": 1,
+        "membershipIncidences": 2,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "H",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 1
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          }
+        ],
+        "j1": 0,
+        "j2": 1,
+        "freeCoordinates": 3,
+        "Cnom": 1,
+        "arithmeticDifference": 2,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "components": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 2,
+        "locations": 1,
+        "j1": 0,
+        "j2": 1,
+        "formalCount": 2,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 2,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F07",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01a"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01b"
+          }
+        ]
+      },
+      "actual": {
+        "n": 2,
+        "movingBodies": 1,
+        "physicalJoints": 2,
+        "pinLocations": 0,
+        "prismaticLocations": 2,
+        "contactLocations": 0,
+        "membershipIncidences": 4,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "orientation"
+          }
+        ],
+        "j1": 2,
+        "j2": 0,
+        "freeCoordinates": 3,
+        "Cnom": 4,
+        "arithmeticDifference": -1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "components": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 2,
+        "locations": 2,
+        "j1": 2,
+        "j2": 0,
+        "formalCount": -1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "redundant-compatible",
+      "nominalClass": "nominal-excess",
+      "nominalMobility": -1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "specific-exact-geometry",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F08",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 2,
+        "pinLocations": 2,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 4,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 2,
+        "j2": 0,
+        "freeCoordinates": 6,
+        "Cnom": 4,
+        "arithmeticDifference": 2,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 2,
+        "j1": 2,
+        "j2": 0,
+        "formalCount": 2,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 2,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F09",
+      "input": {
+        "n": 6,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2,
+              3
+            ],
+            "token": "R123"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              4
+            ],
+            "token": "R24"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              5
+            ],
+            "token": "R35"
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              4,
+              5
+            ],
+            "token": "R45"
+          },
+          {
+            "id": "J6",
+            "type": "R",
+            "members": [
+              5,
+              0
+            ],
+            "token": "R50"
+          }
+        ]
+      },
+      "actual": {
+        "n": 6,
+        "movingBodies": 5,
+        "physicalJoints": 6,
+        "pinLocations": 6,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 13,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              4
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J4",
+            "type": "R",
+            "members": [
+              3,
+              5
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J5",
+            "type": "R",
+            "members": [
+              4,
+              5
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J6",
+            "type": "R",
+            "members": [
+              0,
+              5
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              4
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              4
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              5
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              5
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J5",
+            "pair": [
+              4,
+              5
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J5",
+            "pair": [
+              4,
+              5
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J6",
+            "pair": [
+              0,
+              5
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J6",
+            "pair": [
+              0,
+              5
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 7,
+        "j2": 0,
+        "freeCoordinates": 15,
+        "Cnom": 14,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 6,
+        "locations": 6,
+        "j1": 7,
+        "j2": 0,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F10",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "token": "R0123"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 1,
+        "pinLocations": 1,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 4,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 6,
+        "arithmeticDifference": 3,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 1,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 3,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 3,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F11",
+      "input": {
+        "n": 1,
+        "joints": []
+      },
+      "actual": {
+        "n": 1,
+        "movingBodies": 0,
+        "physicalJoints": 0,
+        "pinLocations": 0,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 0,
+        "equivalentPairs": [],
+        "independentReferenceConstraintLedger": [],
+        "j1": 0,
+        "j2": 0,
+        "freeCoordinates": 0,
+        "Cnom": 0,
+        "arithmeticDifference": 0,
+        "connected": true,
+        "reachableBodies": [
+          0
+        ],
+        "components": [
+          [
+            0
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 1,
+        "locations": 0,
+        "j1": 0,
+        "j2": 0,
+        "formalCount": 0,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "frame-only",
+      "nominalMobility": 0,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F12",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 1,
+        "pinLocations": 1,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 2,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 1,
+        "j2": 0,
+        "freeCoordinates": 6,
+        "Cnom": 2,
+        "arithmeticDifference": 4,
+        "connected": false,
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "components": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 1,
+        "j1": 1,
+        "j2": 0,
+        "formalCount": null,
+        "status": "unsupported"
+      },
+      "status": "unsupported",
+      "geometryClass": "disconnected",
+      "nominalClass": null,
+      "nominalMobility": null,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F13",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "token": "P02"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "token": "H12"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 1,
+        "prismaticLocations": 1,
+        "contactLocations": 1,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 1
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "normal"
+          }
+        ],
+        "j1": 2,
+        "j2": 1,
+        "freeCoordinates": 6,
+        "Cnom": 5,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 2,
+        "j2": 1,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F14",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 3,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 6,
+        "Cnom": 6,
+        "arithmeticDifference": 0,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 0,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "singular-locked",
+      "nominalClass": "nominal-zero",
+      "nominalMobility": 0,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "specific-exact-geometry",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F15",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01a"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01b"
+          }
+        ]
+      },
+      "actual": {
+        "n": 2,
+        "movingBodies": 1,
+        "physicalJoints": 2,
+        "pinLocations": 0,
+        "prismaticLocations": 2,
+        "contactLocations": 0,
+        "membershipIncidences": 4,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "orientation"
+          }
+        ],
+        "j1": 2,
+        "j2": 0,
+        "freeCoordinates": 3,
+        "Cnom": 4,
+        "arithmeticDifference": -1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "components": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 2,
+        "locations": 2,
+        "j1": 2,
+        "j2": 0,
+        "formalCount": -1,
+        "status": "infeasible"
+      },
+      "status": "infeasible",
+      "geometryClass": "incompatible",
+      "nominalClass": "nominal-excess",
+      "nominalMobility": -1,
+      "formalCountDiagnosticOnly": true,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F16",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              0,
+              2
+            ],
+            "token": "H02"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 2,
+        "prismaticLocations": 0,
+        "contactLocations": 1,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "H",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 1
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "normal"
+          }
+        ],
+        "j1": 2,
+        "j2": 1,
+        "freeCoordinates": 6,
+        "Cnom": 5,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 2,
+        "j2": 1,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F17",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 3,
+        "pinLocations": 3,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 6,
+        "arithmeticDifference": 3,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 3,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 3,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 3,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F18",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2
+            ],
+            "token": "R012"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 2,
+        "pinLocations": 2,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 5,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 6,
+        "arithmeticDifference": 3,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 2,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 3,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 3,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F19",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "token": "P02"
+          },
+          {
+            "id": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "token": "H12"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 0,
+        "prismaticLocations": 2,
+        "contactLocations": 1,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "P",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "H",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 1
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "normal"
+          }
+        ],
+        "j1": 2,
+        "j2": 1,
+        "freeCoordinates": 6,
+        "Cnom": 5,
+        "arithmeticDifference": 1,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 2,
+        "j2": 1,
+        "formalCount": 1,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 1,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F20",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          }
+        ]
+      },
+      "actual": {
+        "n": 4,
+        "movingBodies": 3,
+        "physicalJoints": 2,
+        "pinLocations": 2,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 4,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 2,
+        "j2": 0,
+        "freeCoordinates": 9,
+        "Cnom": 4,
+        "arithmeticDifference": 5,
+        "connected": false,
+        "reachableBodies": [
+          0,
+          1
+        ],
+        "components": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 4,
+        "locations": 2,
+        "j1": 2,
+        "j2": 0,
+        "formalCount": null,
+        "status": "unsupported"
+      },
+      "status": "unsupported",
+      "geometryClass": "disconnected",
+      "nominalClass": null,
+      "nominalMobility": null,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F21",
+      "input": {
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              1,
+              2
+            ],
+            "token": "P12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "token": "R23"
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          }
+        ]
+      },
+      "actual": {
+        "n": 5,
+        "movingBodies": 4,
+        "physicalJoints": 4,
+        "pinLocations": 3,
+        "prismaticLocations": 1,
+        "contactLocations": 0,
+        "membershipIncidences": 8,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "P",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              2,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J4",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "normal"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "orientation"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J4",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 4,
+        "j2": 0,
+        "freeCoordinates": 12,
+        "Cnom": 8,
+        "arithmeticDifference": 4,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 5,
+        "locations": 4,
+        "j1": 4,
+        "j2": 0,
+        "formalCount": 4,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 4,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F22",
+      "input": {
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "token": "R0123"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "token": "R34"
+          }
+        ]
+      },
+      "actual": {
+        "n": 5,
+        "movingBodies": 4,
+        "physicalJoints": 2,
+        "pinLocations": 2,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              3
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              3,
+              4
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              2,
+              3
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              3,
+              4
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 4,
+        "j2": 0,
+        "freeCoordinates": 12,
+        "Cnom": 8,
+        "arithmeticDifference": 4,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 5,
+        "locations": 2,
+        "j1": 4,
+        "j2": 0,
+        "formalCount": 4,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "not-assessed",
+      "nominalClass": "nominal-positive",
+      "nominalMobility": 4,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "not-established",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    {
+      "id": "M02-F23",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "token": "R01"
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "token": "R12"
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              2,
+              0
+            ],
+            "token": "R20"
+          }
+        ]
+      },
+      "actual": {
+        "n": 3,
+        "movingBodies": 2,
+        "physicalJoints": 3,
+        "pinLocations": 3,
+        "prismaticLocations": 0,
+        "contactLocations": 0,
+        "membershipIncidences": 6,
+        "equivalentPairs": [
+          {
+            "joint": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J2",
+            "type": "R",
+            "members": [
+              1,
+              2
+            ],
+            "constraints": 2
+          },
+          {
+            "joint": "J3",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ],
+            "constraints": 2
+          }
+        ],
+        "independentReferenceConstraintLedger": [
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J1",
+            "pair": [
+              0,
+              1
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J2",
+            "pair": [
+              1,
+              2
+            ],
+            "coordinate": "y"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "x"
+          },
+          {
+            "joint": "J3",
+            "pair": [
+              0,
+              2
+            ],
+            "coordinate": "y"
+          }
+        ],
+        "j1": 3,
+        "j2": 0,
+        "freeCoordinates": 6,
+        "Cnom": 6,
+        "arithmeticDifference": 0,
+        "connected": true,
+        "reachableBodies": [
+          0,
+          1,
+          2
+        ],
+        "components": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "expectedBaseline": {
+        "n": 3,
+        "locations": 3,
+        "j1": 3,
+        "j2": 0,
+        "formalCount": 0,
+        "status": "valid"
+      },
+      "status": "valid",
+      "geometryClass": "singular-locked",
+      "nominalClass": "nominal-zero",
+      "nominalMobility": 0,
+      "formalCountDiagnosticOnly": false,
+      "actualMobilityApplicability": "specific-exact-geometry",
+      "comparison": {
+        "counts": "PASS",
+        "order": "PASS",
+        "relabel": "PASS",
+        "equivalence": "PASS",
+        "atol": 0,
+        "rtol": 0
+      }
+    }
+  ],
+  "jacobians": [
+    {
+      "id": "M02-F05",
+      "coordinateOrder": [
+        "vAx_m_per_s",
+        "vAy_m_per_s",
+        "vBx_m_per_s",
+        "vBy_m_per_s",
+        "omegaA_rad_per_s",
+        "omegaB_rad_per_s"
+      ],
+      "normalization": "lever arm coefficients divided by 1 m; rates expressed numerically in m/s and rad/s",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          2,
+          0
+        ],
+        "C_m": [
+          1,
+          1
+        ],
+        "movingSquaredLengths_m2": [
+          2,
+          2
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rank": 6,
+      "pivotColumns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "echelon": [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-2"
+        ]
+      ],
+      "expectedRank": 6,
+      "instantaneousDOF": 0,
+      "nullVector": null,
+      "nullResidual": null,
+      "finiteClosure": {
+        "xNumerator_m2": 4,
+        "xDenominator_m": 4,
+        "x_m": 1,
+        "ySquared_m2": 1,
+        "solutions": [
+          {
+            "point_m": [
+              1,
+              1
+            ],
+            "squaredLengthResidual_m2": [
+              0,
+              0
+            ]
+          },
+          {
+            "point_m": [
+              1,
+              -1
+            ],
+            "squaredLengthResidual_m2": [
+              0,
+              0
+            ]
+          }
+        ],
+        "finiteLocalDOF": 0
+      },
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M02-F14",
+      "coordinateOrder": [
+        "vAx_m_per_s",
+        "vAy_m_per_s",
+        "vBx_m_per_s",
+        "vBy_m_per_s",
+        "omegaA_rad_per_s",
+        "omegaB_rad_per_s"
+      ],
+      "normalization": "lever arm coefficients divided by 1 m; rates expressed numerically in m/s and rad/s",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          2,
+          0
+        ],
+        "C_m": [
+          1,
+          0
+        ],
+        "movingSquaredLengths_m2": [
+          1,
+          1
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rank": 5,
+      "pivotColumns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "echelon": [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "expectedRank": 5,
+      "instantaneousDOF": 1,
+      "nullVector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1
+      ],
+      "nullResidual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finiteClosure": {
+        "xNumerator_m2": 4,
+        "xDenominator_m": 4,
+        "x_m": 1,
+        "ySquared_m2": 0,
+        "solutions": [
+          {
+            "point_m": [
+              1,
+              0
+            ],
+            "squaredLengthResidual_m2": [
+              0,
+              0
+            ]
+          }
+        ],
+        "finiteLocalDOF": 0
+      },
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M02-F23",
+      "coordinateOrder": [
+        "vAx_m_per_s",
+        "vAy_m_per_s",
+        "vBx_m_per_s",
+        "vBy_m_per_s",
+        "omegaA_rad_per_s",
+        "omegaB_rad_per_s"
+      ],
+      "normalization": "lever arm coefficients divided by 1 m; rates expressed numerically in m/s and rad/s",
+      "geometry": {
+        "A_m": [
+          0,
+          0
+        ],
+        "B_m": [
+          3,
+          0
+        ],
+        "C_m": [
+          1,
+          0
+        ],
+        "movingSquaredLengths_m2": [
+          1,
+          4
+        ]
+      },
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          2
+        ]
+      ],
+      "rank": 5,
+      "pivotColumns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "echelon": [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "expectedRank": 5,
+      "instantaneousDOF": 1,
+      "nullVector": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        -1
+      ],
+      "nullResidual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finiteClosure": {
+        "xNumerator_m2": 6,
+        "xDenominator_m": 6,
+        "x_m": 1,
+        "ySquared_m2": 0,
+        "solutions": [
+          {
+            "point_m": [
+              1,
+              0
+            ],
+            "squaredLengthResidual_m2": [
+              0,
+              0
+            ]
+          }
+        ],
+        "finiteLocalDOF": 0
+      },
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M02-F07",
+      "coordinateOrder": [
+        "vx_m_per_s",
+        "vy_m_per_s",
+        "omega_rad_per_s"
+      ],
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank": 2,
+      "pivotColumns": [
+        1,
+        2
+      ],
+      "echelon": [
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "expectedRank": 2,
+      "instantaneousDOF": 1,
+      "nullVector": [
+        1,
+        0,
+        0
+      ],
+      "nullResidual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finiteLocalDOF": 1,
+      "finiteFamily": "q=(x,0,0), x in local guide interval",
+      "exampleFamilyResiduals": [
+        {
+          "q": [
+            -1,
+            0,
+            0
+          ],
+          "residual": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "q": [
+            0,
+            0,
+            0
+          ],
+          "residual": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "q": [
+            1,
+            0,
+            0
+          ],
+          "residual": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "incompatible": {
+    "id": "M02-F15",
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "augmentedMatrixRhsScaledBy100": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "coefficientRank": 2,
+    "augmentedRank": 3,
+    "offsets_m": [
+      0,
+      0.01
+    ],
+    "contradiction_m": 0.01,
+    "actualDOF": null,
+    "status": "PASS",
+    "method": "rank invariant to scaling RHS column; y=0 and y=1/100 m cannot both hold"
+  },
+  "anchorChecks": [
+    {
+      "k": 2,
+      "anchor": 0,
+      "scalarEqualityMatrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rank": 1,
+      "planarScalarConstraints": 2,
+      "status": "PASS"
+    },
+    {
+      "k": 2,
+      "anchor": 1,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rank": 1,
+      "planarScalarConstraints": 2,
+      "status": "PASS"
+    },
+    {
+      "k": 3,
+      "anchor": 0,
+      "scalarEqualityMatrix": [
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rank": 2,
+      "planarScalarConstraints": 4,
+      "status": "PASS"
+    },
+    {
+      "k": 3,
+      "anchor": 1,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rank": 2,
+      "planarScalarConstraints": 4,
+      "status": "PASS"
+    },
+    {
+      "k": 3,
+      "anchor": 2,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rank": 2,
+      "planarScalarConstraints": 4,
+      "status": "PASS"
+    },
+    {
+      "k": 4,
+      "anchor": 0,
+      "scalarEqualityMatrix": [
+        [
+          -1,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank": 3,
+      "planarScalarConstraints": 6,
+      "status": "PASS"
+    },
+    {
+      "k": 4,
+      "anchor": 1,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rank": 3,
+      "planarScalarConstraints": 6,
+      "status": "PASS"
+    },
+    {
+      "k": 4,
+      "anchor": 2,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rank": 3,
+      "planarScalarConstraints": 6,
+      "status": "PASS"
+    },
+    {
+      "k": 4,
+      "anchor": 3,
+      "scalarEqualityMatrix": [
+        [
+          1,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rank": 3,
+      "planarScalarConstraints": 6,
+      "status": "PASS"
+    }
+  ],
+  "adversarial": [
+    {
+      "id": "frame-only",
+      "input": {
+        "n": 1,
+        "joints": []
+      },
+      "expectedStructuralValidity": true,
+      "actualStructuralValidity": true,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "n-zero",
+      "input": {
+        "n": 0,
+        "joints": []
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "n-13",
+      "input": {
+        "n": 13,
+        "joints": []
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "n-fractional",
+      "input": {
+        "n": 2.5,
+        "joints": []
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "n-nonfinite",
+      "input": {
+        "n": null,
+        "joints": []
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "empty-member",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": []
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "self-joint",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "unknown-link",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "negative-link",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              -1,
+              0
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "fractional-link",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "R-five",
+      "input": {
+        "n": 5,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "P-three",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "H-three",
+      "input": {
+        "n": 3,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "H",
+            "members": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "unknown-type",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "S",
+            "members": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "duplicate-location",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "distinct-duplicate-guide-members",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01a"
+          },
+          {
+            "id": "J2",
+            "type": "P",
+            "members": [
+              0,
+              1
+            ],
+            "token": "P01b"
+          }
+        ]
+      },
+      "expectedStructuralValidity": true,
+      "actualStructuralValidity": true,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "21-joints",
+      "input": {
+        "n": 4,
+        "joints": [
+          {
+            "id": "J0",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J6",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J7",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J8",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J9",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J10",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J11",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J12",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J13",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J14",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J15",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J16",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J17",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J18",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J19",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J20",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "max-structural-80-incidences",
+      "input": {
+        "n": 12,
+        "joints": [
+          {
+            "id": "J0",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J2",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J3",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J4",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J5",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J6",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J7",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J8",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J9",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J10",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J11",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J12",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J13",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J14",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J15",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J16",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J17",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J18",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "J19",
+            "type": "R",
+            "members": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": true,
+      "actualStructuralValidity": true,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "null-member",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "type": "R",
+            "members": [
+              0,
+              null
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    },
+    {
+      "id": "missing-type",
+      "input": {
+        "n": 2,
+        "joints": [
+          {
+            "id": "J1",
+            "members": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "expectedStructuralValidity": false,
+      "actualStructuralValidity": false,
+      "status": "PASS",
+      "note": "offline structural reference only; canonical-case admission is additional"
+    }
+  ],
+  "problems": [
+    {
+      "id": "M02-P001",
+      "case": "M02-F01",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        4,
+        4,
+        0,
+        1
+      ],
+      "actual": [
+        4,
+        4,
+        0,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P002",
+      "case": "M02-F03",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        4,
+        3,
+        4,
+        0,
+        1
+      ],
+      "actual": [
+        4,
+        3,
+        4,
+        0,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P003",
+      "case": "M02-F06",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P004",
+      "case": "M02-F07",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility",
+        "finiteLocalDOF"
+      ],
+      "expected": [
+        2,
+        2,
+        0,
+        -1,
+        1
+      ],
+      "actual": [
+        2,
+        2,
+        0,
+        -1,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P005",
+      "case": "M02-F21",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        5,
+        4,
+        4,
+        0,
+        4
+      ],
+      "actual": [
+        5,
+        4,
+        4,
+        0,
+        4
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P006",
+      "case": "M02-F22",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        5,
+        2,
+        4,
+        0,
+        4
+      ],
+      "actual": [
+        5,
+        2,
+        4,
+        0,
+        4
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P007",
+      "case": "M02-F16",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "actual": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P008",
+      "case": "M02-F23",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility",
+        "instantaneousDOF",
+        "finiteLocalDOF"
+      ],
+      "expected": [
+        3,
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      "actual": [
+        3,
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P009",
+      "case": "M02-F08",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "reachableBodies"
+      ],
+      "expected": [
+        3,
+        2,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "actual": [
+        3,
+        2,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P010",
+      "case": "M02-F09",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        6,
+        6,
+        7,
+        0,
+        1
+      ],
+      "actual": [
+        6,
+        6,
+        7,
+        0,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P011",
+      "case": "M02-F13",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "actual": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P012",
+      "case": "M02-F12",
+      "keys": [
+        "components",
+        "nominalMobility"
+      ],
+      "expected": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        null
+      ],
+      "actual": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        null
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P013",
+      "case": "M02-F17",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "reachableBodies"
+      ],
+      "expected": [
+        4,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "actual": [
+        4,
+        3,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P014",
+      "case": "M02-F18",
+      "keys": [
+        "n",
+        "physicalJoints",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        4,
+        2,
+        3,
+        0,
+        3
+      ],
+      "actual": [
+        4,
+        2,
+        3,
+        0,
+        3
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P015",
+      "case": "M02-F19",
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "nominalMobility"
+      ],
+      "expected": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "actual": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    },
+    {
+      "id": "M02-P016",
+      "case": "M02-F20",
+      "keys": [
+        "components",
+        "nominalMobility"
+      ],
+      "expected": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        null
+      ],
+      "actual": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        null
+      ],
+      "tolerance": {
+        "atol": 0,
+        "rtol": 0
+      },
+      "status": "PASS",
+      "reasoningReview": "see review-ledger.md"
+    }
+  ],
+  "activities": [
+    {
+      "id": "M02-A001",
+      "cases": [
+        "M02-F01",
+        "M02-F02"
+      ],
+      "keys": [
+        "n",
+        "physicalJoints"
+      ],
+      "expected": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "status": "PASS for arithmetic only",
+      "captureStatuses": [
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "id": "M02-A002",
+      "cases": [
+        "M02-F03",
+        "M02-F10"
+      ],
+      "keys": [
+        "j1",
+        "physicalJoints"
+      ],
+      "expected": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "status": "PASS for arithmetic only",
+      "captureStatuses": [
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "id": "M02-A003",
+      "cases": [
+        "M02-F04",
+        "M02-F06"
+      ],
+      "keys": [
+        "n",
+        "j1",
+        "j2",
+        "arithmeticDifference"
+      ],
+      "expected": [
+        [
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          2
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          2
+        ]
+      ],
+      "status": "PASS for arithmetic only",
+      "captureStatuses": [
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "id": "M02-A004",
+      "cases": [
+        "M02-F07",
+        "M02-F05",
+        "M02-F14",
+        "M02-F15"
+      ],
+      "keys": [
+        "arithmeticDifference",
+        "connected"
+      ],
+      "expected": [
+        [
+          -1,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          -1,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          -1,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          -1,
+          true
+        ]
+      ],
+      "status": "PASS for arithmetic only",
+      "captureStatuses": [
+        "valid",
+        "valid",
+        "valid",
+        "infeasible"
+      ]
+    }
+  ],
+  "coverage": {
+    "fixtures": 23,
+    "problems": 16,
+    "activities": 4,
+    "jacobians": 4,
+    "anchorVariants": 9,
+    "structuralAdversarialCases": 20,
+    "source": "six printed counts independently checked from source diagrams; see public disposition only, private record separate",
+    "notApplicable": [
+      "sweep",
+      "interpolation",
+      "time integration",
+      "convergence grid",
+      "energy balance",
+      "physical 3D",
+      "geometric construction tolerance"
+    ],
+    "blocked": [
+      "runtime complete validation and actual browser evidence",
+      "rights and faculty/owner approval",
+      "M01 Q4",
+      "approved policy and syllabus"
+    ]
+  }
+}
