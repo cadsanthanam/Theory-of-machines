@@ -4,7 +4,7 @@ Content version: 0.4.0-editorial-draft
 Authority: sole ../SSOT.md, H05 baseline 990e1d6c77bb13fad9a23e84ea3e15548ebe7bbe.
 Provisional original manuscript: owner and independent faculty acceptance, syllabus/core designation, source and publication licence, M03 lattice API and visualization policy pending. Not approved Phase B/T1, not runtime content.
 Block IDs in comments are stable extraction locators; question, hint, solution, feedback and observation-key blocks have separate visibility. Only learner blocks and the current question may be displayed initially. Do not import teacher-key blocks into initial learner views. No independent attempt after answer exposure for that fixed case/version.
-Proposed foundational reading: W01 and T01 (concepts supported by notes, independently authored). P and S extensions are proposed enrichment; all four LO retained in the full candidate unit, no official mandatory/core classification.
+Proposed foundational reading: W01 and T01 (concepts supported by notes, independently authored). E01 and S01 are proposed enrichment. The entire M07 unit remains catalogue enrichment E/R3 pending formal syllabus acceptance; all four objectives are retained in the candidate. No official mandatory/core classification.
 -->
 
 # Special linkages
@@ -87,15 +87,16 @@ $$
 
 E and S are lengths; E/S is dimensionless and may be expressed as a percentage. Compare both lengths when judging a useful motion window. If the sampled maximum is small, the path may be suitable for that sampled tolerance. This alone cannot prove that a larger error does not occur between samples.
 
-![Sampled signed Watt path error over two motion windows, with the 1 degree sample points and zero line.](../assets/M07-F05-watt-error.svg)
+Predict whether doubling H will double the maximum deviation before looking at the following plot.
 
-Before studying the plot in detail, predict whether doubling H will double the maximum deviation. The curve does not generally depart from the tangent line at a constant rate. Nor must equal positive and negative angle offsets give equal error magnitudes.
+![Sampled signed Watt path error over two motion windows, with the 1 degree sample points and zero line.](../assets/M07-F05-watt-error.svg)
+ The curve does not generally depart from the tangent line at a constant rate. Nor must equal positive and negative angle offsets give equal error magnitudes.
 
 #### Why this direction is tangent (optional derivation)
 
 At centre B = D − A. Let J(x,y) = (−y,x), a counterclockwise rotation through 90°. Differentiate with respect to θ, not time. Then A′ = J(A). If ψ denotes the output rocker angle, B′ = ψ′J(B−D) = −ψ′J(A). Since AB is vertical at centre and its length is constant, (B−A)·(B′−A′) = 0 forces the y-components of A′ and B′ to agree. As Aₓ = g/2 is nonzero, ψ′ = −1. Hence P′ = (A′+B′)/2 = J(A) = a u. Its normal component is zero at centre. This proves a tangent direction, not a straight path for other angles.
 
-For the two shapes and the specified windows (5°, 10°, 15°, 20°), the chosen four-bar assembly stays geometrically regular. Outside a valid assembly range one must not invent a position. This is an ideal rigid-link position study, not a collision or accuracy test of a manufactured guide.
+For the two shapes, rocker lengths from 80 to 120 mm in 5 mm increments, and the specified windows (5°, 10°, 15°, 20°), the chosen four-bar assembly stays geometrically regular. Outside a valid assembly range one must not invent a position. This is an ideal rigid-link position study, not a collision or accuracy test of a manufactured guide.
 
 <!-- block:M07-E01 audience:learner -->
 ### 2.2 Peaucellier–Lipkin linkage: an exact ideal straight line
@@ -132,7 +133,9 @@ $$
 
 The x-coordinate is constant, irrespective of q, while the y-coordinate changes. That is the equation of a vertical straight line. It is exact for this ideal geometric branch, not a promise of zero error in a manufactured mechanism. The line location is not the error; the error is Qₓ−k/(2c).
 
-#### Derivation of the inverse-point product
+#### Derivation of the inverse-point product (optional deeper study)
+
+If you are meeting inversion for the first time, apply the line equation in the worked example first; return to this proof before attempting the derivation question.
 
 Write v=P/ρ, T=fv. Subtract the squared link constraints:
 
@@ -160,6 +163,8 @@ At OP=120 mm, the driven and tracing vertices coincide. The two circles centred 
 At OP=240 mm, the side joints U and V coincide. The two circle constraints on Q become identical, leaving a whole circle of possible Q positions. A limiting Q calculated from the regular branch is not a unique current position.
 
 For c=60 mm there is no regular motion in the requested window. For c between 61 and 84 mm there are collapse limits; for 85–119 mm the entire requested window is regular. At 120 mm there is an upper tangent at q=0; for 121–130 mm there is a central gap. The other inner branch is outside the study. Near limits a calculation may also be withheld when the geometry cannot be reliably resolved; move back into a regular interval.
+
+![Watt midpoint samples and the Peaucellier driver arc and tracing segment; each view has its own equal-aspect scale.](../assets/M07-F14-path-comparison.svg)
 
 When a regular interval ends, its usable sample span is not obtained by joining points on the opposite side of an invalid gap. A fine grid may change the reported sample span without changing the exact line equation. The extra joints needed for exact ideal motion are a practical design consideration.
 
@@ -195,7 +200,7 @@ $$
 
 The ratio is dimensionless; mechanical advantage is its magnitude. For positive q, pushing down means Fᵧ is negative and Fₓ is positive. For negative q, pushing up gives positive extension force.
 
-![Aligned position and mirrored negative angle with force directions; ratios not defined at exact alignment.](../assets/M07-F08-toggle-limits.svg)
+![Aligned position and mirrored negative angle with force directions; ratios are not defined at exact alignment.](../assets/M07-F08-toggle-limits.svg)
 
 As q approaches zero the slider displacement per radian becomes very small, while the vertical knee displacement per radian remains finite. The ideal ratio becomes large in magnitude. At q=0 the mechanism has a finite position x=2ℓ, y=0, but the ratio involves division by zero and is undefined. Neither infinite safe force nor self-locking follows from this model. Real link strength, buckling, pin clearance, compliance, friction and the actual actuator determine usable load. The angle is prescribed, not a time or speed law.
 
@@ -234,7 +239,7 @@ If both front wheels are steered through the same nonzero angle, their normal li
 
 ![Equal-angle nonzero turn and straight-ahead normal lines; neither has a common finite turning centre.](../assets/M07-F09-steering-comparison.svg)
 
-The equations are an ideal low-speed steering target. A rack-and-pinion or steering trapezoid must be designed to approximate the target over a range of angles; tyre deformation and slip are not represented here. We are not calculating tie-rod dimensions or safe vehicle handling.
+The equations are an ideal low-speed steering target. A rack-and-pinion steering system or steering trapezoid must be designed to approximate the target over a range of angles; tyre deformation and slip are not represented here. We are not calculating tie-rod dimensions or safe vehicle handling.
 
 <!-- block:M07-experiment audience:learner -->
 ## 3. Experiment
@@ -244,7 +249,7 @@ Use the indicated settings as a starting point. Make a prediction before reading
 <!-- block:M07-A001 audience:learner -->
 ### A. How much motion can a nearly straight linkage provide?
 
-**M07-A001 — Watt linkage.** Start with W1, a=100 mm, H=10°, q=0°. Predict whether P will stay exactly on the tangent, and whether widening the motion window will affect the error.
+**Watt linkage.** Start with W1, a=100 mm, H=10°, q=0°. Predict whether P will stay exactly on the tangent, and whether widening the motion window will affect the error.
 
 1. At q=0 record s and e. Move to q=+10° using the angle entry, pause and record s and signed e. Repeat at −10°.
 2. Record the sampled maximum E, span S and relative error E/S for the 1° grid. Save the H=10° case with the observations.
@@ -261,7 +266,7 @@ If the signs surprise you, look at the normal arrow rather than the horizontal a
 <!-- block:M07-A002 audience:learner -->
 ### B. When does an exact straight-line mechanism stop being usable?
 
-**M07-A002 — Peaucellier–Lipkin.** Set c=100 mm, with l=150 mm and r=90 mm. Predict whether Qₓ changes when the crank turns.
+**Peaucellier–Lipkin.** Set c=100 mm, with l=150 mm and r=90 mm. Predict whether Qₓ changes when the crank turns.
 
 1. Enter q=−60°, 0° and +60° separately. Record Qₓ and Qᵧ at each regular position.
 2. Record the full-window sampled span and transverse error. Compare with your saved Watt H=10° case; the two spans are different, so do not claim an equal-travel comparison.
@@ -283,7 +288,7 @@ Explain the constant line location using the inverse product and the driver circ
 <!-- block:M07-A003 audience:learner -->
 ### C. Why does a clamp become more effective near alignment?
 
-**M07-A003 — Knee toggle.** Set ℓ=100 mm and q=+30°. Predict how the horizontal displacement and force ratio change as the knee approaches the guide.
+**Knee toggle.** Set ℓ=100 mm and q=+30°. Predict how the horizontal displacement and force ratio change as the knee approaches the guide.
 
 1. Record x, y, signed force ratio and its magnitude at +30°.
 2. Move to +10° and +5°, pausing and recording each result. Compare the remaining extension with the change in knee height.
@@ -303,7 +308,7 @@ Explain the result in terms of small compatible displacements. Would you specify
 <!-- block:M07-A004 audience:learner -->
 ### D. Why should inner and outer wheels have different steering angles?
 
-**M07-A004 — Ideal steering.** Set track t=1.5 m, wheelbase L=3 m, left turn, δᵢ=45°. Predict which front wheel is steered through the greater angle.
+**Ideal steering.** Set track t=1.5 m, wheelbase L=3 m, left turn, δᵢ=45°. Predict which front wheel is steered through the greater angle.
 
 1. Record inner and outer angles, the rear midpoint radius R and the centre I. Trace the two front axle normals to the rear axle.
 2. Show the equal-angle comparison without changing the ideal steering case. Record the two rear-axis intercepts and their separation. Explain whether the normals meet at one point.
@@ -329,48 +334,56 @@ Use one length unit throughout a calculation. The diagrams labelled “schematic
 
 W1 has equal rockers a=100 mm, g=120 mm and b=160 mm. H=10°, q=+10°. Find signed deviation e and projected travel s relative to the central tangent. Use the selected negative-cross-product assembly and the midpoint of AB.
 
-![Watt circle construction at the worked pose.](../assets/M07-F06-watt-construction.svg)
+![Watt linkage topology, not a solved pose.](../assets/M07-F10-watt-question.svg)
 
 <!-- block:M07-P002-question audience:learner -->
 ### Practice 1 — Choose a useful window
 
-For W2 take a=100 mm, g=160 mm, b=120 mm, H=15° and q=+15°. Calculate s and e. For the 1° grid from −15° to +15° calculate E and S. Explain why the maximum obtained is a sampled value. Use the general Watt geometry in Figure F01; construct the new pose rather than measuring the central illustration.
+For W2 take a=100 mm, g=160 mm, b=120 mm, H=15° and q=+15°. Calculate s and e. For the 1° grid from −15° to +15° calculate E and S. Explain why the maximum obtained is a sampled value. Use the general topology below; construct the new pose rather than measuring the sketch.
+
+![General Watt topology, not to scale.](../assets/M07-F10-watt-question.svg)
 
 <!-- block:M07-P003-question audience:learner -->
 ### Worked example 2 — Locate an inverse point
 
 A Peaucellier–Lipkin cell has l=150 mm, r=90 mm, c=100 mm and q=+60°. Find the coordinates of Q and confirm that the prescribed point lies on the regular branch.
 
-![Peaucellier cell at the given crank angle.](../assets/M07-F02-peaucellier.svg)
+![Inverse-cell topology, not a solved pose.](../assets/M07-F11-peaucellier-question.svg)
 
 <!-- block:M07-P004-question audience:learner -->
 ### Practice 2 — Change the crank radius
 
-The same cell has c=90 mm and q=45°. Find the constant x-coordinate of the tracing line and Qᵧ at the stated angle. Check the regular-domain condition. Use the labelled topology of Figure F02, not its numerical coordinates.
+The same cell has c=90 mm and q=45°. Find the constant x-coordinate of the tracing line and Qᵧ at the stated angle. Check the regular-domain condition. Use the labelled topology below, not measured coordinates from the sketch.
+
+![Inverse-cell topology, not to scale.](../assets/M07-F11-peaucellier-question.svg)
 
 <!-- block:M07-P005-question audience:learner -->
 ### Worked example 3 — Signed toggle force ratio
 
 A symmetric toggle has ℓ=100 mm and q=10°. Calculate slider position x, knee height y, signed Fₓ/Fᵧ and mechanical advantage. State the input force direction for extension.
 
-![Toggle at the given angle, with the vertical input and horizontal output directions.](../assets/M07-F03-toggle.svg)
+![Toggle topology only; construct the positive-angle position using the given q.](../assets/M07-F12-toggle-question.svg)
 
 <!-- block:M07-P006-question audience:learner -->
 ### Practice 3 — Does changing link length change mechanical advantage?
 
-Take ℓ=120 mm and q=20°. Calculate x, y, signed force ratio and MA. Explain whether changing both equal lengths, while keeping q fixed, changes the ideal force ratio. Refer to the general topology of Figure F03.
+Take ℓ=120 mm and q=20°. Calculate x, y, signed force ratio and MA. Explain whether changing both equal lengths, while keeping q fixed, changes the ideal force ratio. Construct the positive-angle pose from the general topology below; the sketch is not the given position.
+
+![Toggle topology, not to scale.](../assets/M07-F12-toggle-question.svg)
 
 <!-- block:M07-P007-question audience:learner -->
 ### Worked example 4 — Inner and outer steering angles
 
 A vehicle has t=1.5 m, L=3 m and turns left. If δᵢ=45°, find δₒ, the rear midpoint radius R and the signed front wheel angles. Locate I.
 
-![Ideal turn for the given wheelbase and track.](../assets/M07-F04-steering.svg)
+![Wheel-centre layout without solved wheel orientations.](../assets/M07-F13-steering-question.svg)
 
 <!-- block:M07-P008-question audience:learner -->
 ### Practice 4 — A right turn
 
-A vehicle has t=1.2 m, L=2.4 m and turns right with inner steering magnitude 30°. Find the outer angle, R, signed left and right wheel angles and the common centre. Sketch the mirror arrangement of the left-turn diagram.
+A vehicle has t=1.2 m, L=2.4 m and turns right with inner steering magnitude 30°. Find the outer angle, R, signed left and right wheel angles and the common centre. Sketch the right-turn arrangement on the general wheel-centre layout.
+
+![Wheel-centre layout, schematic only.](../assets/M07-F13-steering-question.svg)
 
 <!-- block:M07-assessment audience:learner -->
 ## 5. Assessment
@@ -387,7 +400,7 @@ W2, a=80 mm, H=10°, q=+10°. The negative-cross-product assembly is selected. C
 Choose the most appropriate reason:
 
 - A. The point starts on its tangent, so the entire path is exact.
-- B. The finite sample grid meets the tolerance, but nonzero deviation remains and no continuous bound has been established.
+- B. Compare the largest magnitude on the finite grid with the tolerance. A nonzero deviation prevents exact straightness; a continuous bound needs separate evidence.
 - C. The deviation at one input angle is enough to certify the whole window.
 
 <!-- block:M07-P010-question audience:learner -->
@@ -401,7 +414,7 @@ For l=150 mm, r=90 mm, c=110 mm and q=−30°, find Qₓ and Qᵧ in mm. Complet
 2. For the noncoincident rhombus root: (A) OP=OQ for all inputs; (B) Q=2T−P and OP·OQ=k; (C) Q=P for every input.
 3. Driver circle through O: (A) ρ²=c²; (B) ρ²=2cPᵧ; (C) ρ²=2cPₓ.
 
-Use the chosen relations to justify why the line coordinate is constant. Is that line exact within the selected regular branch? Select yes, in the ideal regular geometry, or no, merely because a drawing looks straight.
+Use the chosen relations to justify why the line coordinate is constant. Is that line exact within the selected regular branch? Select yes or no and explain using your chosen relations, not the appearance of a drawing.
 
 <!-- block:M07-P011-question audience:learner -->
 ### Question 3 — Force direction below the guide
@@ -449,16 +462,22 @@ Before selecting a linkage, ask three questions: what motion must it produce, ov
 
 <!-- block:M07-feedback-bank audience:reveal-only
 The following independent blocks are not part of the initial learner view. The teacher/author uses the explicit block IDs to associate hints, steps, observations and feedback. These are original problems derived from the candidate SSOT, not source transcriptions. Do not count answer exposure as unseen mastery. -->
-## Hints, worked steps and feedback (separate reveal blocks)
+## Hints, worked steps and feedback
 
 <!-- block:M07-P001-hints audience:reveal-only -->
-### P001 hints
+### Hints
 1. Find the midpoint, not a rocker endpoint. Determine the input angle relative to +x.
 2. Intersect the two circles with radii b and a, choose the stated branch, then subtract P₀ and project along u and n.
 
 <!-- block:M07-P001-solution audience:reveal-only -->
-### P001 solution
-θ₀=atan2(160,120)=53.130102°, θ=63.130102°. Draw OA=100 mm at θ; draw the circle about A with radius 160 mm and about D=(120,0) with radius 100 mm. Select B for which cross(D−A,B−A)<0. Bisect AB. This gives P=(47.259284,9.230107) mm. Since P₀=(60,0), u=(−0.8,0.6), n=(0.6,0.8), the displacement is (−12.740716,9.230107) mm.
+### Solution
+![Circle construction and exaggerated signed projection at the worked pose.](../assets/M07-F06-watt-construction.svg)
+
+**Step 1 — Locate the input joint.** θ₀=atan2(160,120)=53.130102°, θ=63.130102°. A=(100 cosθ,100 sinθ)=(45.196611,89.203511) mm and D=(120,0) mm.
+
+**Step 2 — Close the triangle.** Draw the circle about A with radius 160 mm and about D with radius 100 mm. For a numerical construction, d=|D−A|=116.416551 mm. Let α be the direction of D−A from +x, and use the cosine rule for the angle at A: cos β=(d²+b²−a²)/(2db). For the specified branch, AB has direction α−β. Thus B=A+b(cos(α−β),sin(α−β))=(49.321956,−70.743298) mm. This is the intersection with cross(D−A,B−A)<0. Bisect AB to obtain P=(47.259284,9.230107) mm.
+
+**Step 3 — Project.** Since P₀=(60,0), u=(−0.8,0.6), n=(0.6,0.8), the displacement is (−12.740716,9.230107) mm.
 
 s=(−0.8)(−12.740716)+0.6(9.230107)=15.730637 mm.
 
@@ -467,114 +486,120 @@ e=0.6(−12.740716)+0.8(9.230107)=−0.260344 mm.
 The negative sign means the point lies opposite the chosen normal. The deviation is small relative to travel but not zero. The circle construction respects all three moving link lengths; the position is a regular pose.
 
 <!-- block:M07-P002-hints audience:reveal-only -->
-### P002 hints
+### Hints
 1. Use the W2 central tangent, not W1.
 2. Calculate the signed projections at +15°. For E and S include all integer offsets −15,…,+15, not only the current cursor.
 
 <!-- block:M07-P002-solution audience:reveal-only -->
-### P002 solution
-θ₀=atan2(120,160)=36.869898°, θ=51.869898°. Close the selected four-bar as in the previous problem, with the changed ground and coupler radii. P=(65.297109,18.766316) mm, P₀=(80,0), u=(−0.6,0.8), n=(0.8,0.6). Thus s=23.834787 mm and e=−0.502524 mm. Repeating the projection at the 31 sample angles gives E=0.884412 mm and S=52.653829 mm. E is larger than |e| at this cursor; the larger magnitude occurs elsewhere in the sampled window. The result is not a certified continuous extremum.
+### Solution
+θ₀=atan2(120,160)=36.869898°, θ=51.869898°. Close the selected four-bar as in the previous problem, with the changed ground and coupler radii. P=(65.297109,18.766316) mm, P₀=(80,0), u=(−0.6,0.8), n=(0.8,0.6). Thus s=23.834787 mm and e=−0.502524 mm. Use the same triangle construction for each of the 31 integer offsets. In a table keep q, s, e and |e| in separate columns; take the largest |e| and subtract the smallest s from the largest s. This gives E=0.884412 mm and S=52.653829 mm. E is larger than |e| at this cursor; the larger magnitude occurs elsewhere in the sampled window. The result is not a certified continuous extremum.
 
 <!-- block:M07-P003-hints audience:reveal-only -->
-### P003 hints
+### Hints
 1. The product of the inverse distances is fixed, not the distances separately.
 2. Compute k=l²−r², P and ρ²; multiply P by k/ρ².
 
 <!-- block:M07-P003-solution audience:reveal-only -->
-### P003 solution
+### Solution
+![Regular cell at the given angle.](../assets/M07-F02-peaucellier.svg)
+
 k=150²−90²=14,400 mm². P=(100+100 cos60°,100 sin60°)=(150,86.602540) mm. ρ²=150²+86.602540²≈30,000 mm² using the unrounded coordinates. ρ=173.205 mm, between 120 and 240 mm. Therefore Q=(14,400/30,000)P=(72,41.569219) mm. The predicted line is x=14,400/(2×100)=72 mm. Its ideal transverse deviation is zero. The domain check matters: the same formula for a limiting inverse point would not establish a regular assembly.
 
 <!-- block:M07-P004-hints audience:reveal-only -->
-### P004 hints
+### Hints
 1. Find the inverse constant before the line location.
 2. Use Qᵧ=Qₓ tan(q/2) and verify ρ=2c cos(q/2).
 
 <!-- block:M07-P004-solution audience:reveal-only -->
-### P004 solution
+### Solution
 k=14,400 mm², Qₓ=14,400/(2×90)=80 mm. Qᵧ=80 tan22.5°=33.137085 mm. ρ=180 cos22.5°≈166.30 mm, inside the regular branch. The ideal error is zero; the line is farther from O than for c=100 mm, as expected from the reciprocal dependence on c.
 
 <!-- block:M07-P005-hints audience:reveal-only -->
-### P005 hints
+### Hints
 1. Sum the horizontal projections of the two equal bars.
 2. Use the ratio of the derivatives, including the minus sign of dx/dq.
 
 <!-- block:M07-P005-solution audience:reveal-only -->
-### P005 solution
+### Solution
+![Force directions at the given positive angle.](../assets/M07-F03-toggle.svg)
+
 x=200 cos10°=196.961551 mm; y=100 sin10°=17.364818 mm. The derivatives are dx/dq=−200 sin10° and dy/dq=100 cos10°, in mm/rad. The force ratio is (100 cos10°)/(−200 sin10°)=−2.835641. MA=2.835641. Since the signed ratio is negative, a downward input gives positive extension force. The slider is short of its aligned length of 200 mm. At exact alignment the ratio is undefined; this is not an estimate of physical clamp strength.
 
 <!-- block:M07-P006-hints audience:reveal-only -->
-### P006 hints
+### Hints
 1. The two lengths affect displacement but appear in both derivatives.
 2. Evaluate x=2ℓ cos q, y=ℓ sin q, and simplify dy/dx before substitution.
 
 <!-- block:M07-P006-solution audience:reveal-only -->
-### P006 solution
+### Solution
 x=240 cos20°=225.526229 mm, y=120 sin20°=41.042417 mm. Fₓ/Fᵧ=(120 cos20°)/(−240 sin20°)=−1.373739, MA=1.373739. The common length cancels, so at the same angle the ideal force ratio is independent of ℓ. A greater ℓ changes the available displacement, not this ratio.
 
 <!-- block:M07-P007-hints audience:reveal-only -->
-### P007 hints
+### Hints
 1. Use the inner rear-axis leg R−t/2.
 2. Add t/L to cot δᵢ to find cot δₒ; use the common centre for the sign.
 
 <!-- block:M07-P007-solution audience:reveal-only -->
-### P007 solution
+### Solution
+![Ideal left-turn geometry at the given input.](../assets/M07-F04-steering.svg)
+
 R=3 cot45°+0.75=3.75 m. cot δₒ=cot45°+1.5/3=1.5, so δₒ=atan(1/1.5)=33.690068°. The inner left angle is +45°, outer right +33.690068°; I=(−3.75,0) m. The outer angle is smaller, because the outer rear-axis distance is larger. The centre is to the left of the vehicle, consistent with the turn.
 
 <!-- block:M07-P008-hints audience:reveal-only -->
-### P008 hints
+### Hints
 1. First calculate positive magnitudes.
 2. Use cot30°=√3, then reflect the centre and assign negative steering signs.
 
 <!-- block:M07-P008-solution audience:reveal-only -->
-### P008 solution
+### Solution
 R=0.6+2.4 cot30°=4.756922 m. cot δₒ=√3+0.5, hence δₒ=24.133261°. The signed inner right angle is −30°, outer left −24.133261°, I=(+4.756922,0) m. The magnitudes are ordered inner greater than outer; the centre sign correctly changes for a right turn.
 
 <!-- block:M07-P009-hints audience:reveal-only -->
-### P009 hints
+### Hints
 1. The largest deviation is a magnitude over the full sample set, not the signed deviation at one pose.
 2. Form u and n using W2. Calculate dot products and include both endpoints in the 1° grid.
 
 <!-- block:M07-P009-solution audience:reveal-only -->
-### P009 answer and feedback
+### Answer and feedback
 P=(56.033849,10.402999) mm; P₀=(64,0), u=(−0.6,0.8), n=(0.8,0.6). s=13.102090 mm, e=−0.131122 mm. E=0.192910 mm on the 1° grid (S=28.010872 mm). The path is not exactly straight; the sampled tolerance is met because the unrounded E is below 0.20 mm. Reason B. A confuses tangent with a whole path; C uses only one pose. Correct the projection if its sign is wrong; calculate all samples if E was taken from the current pose.
 
 <!-- block:M07-P010-hints audience:reveal-only -->
-### P010 hints
+### Hints
 1. Subtract the squared long and short constraints; choose the other circle intersection.
 2. Use the circle through O to eliminate ρ² from the x-component of Q.
 
 <!-- block:M07-P010-solution audience:reveal-only -->
-### P010 answer and feedback
+### Answer and feedback
 k=14,400 mm²; Qₓ=14,400/220=65.454545 mm, Qᵧ=Qₓ tan(−15°)=−17.538493 mm. ρ=220 cos15° is within the regular domain. Choices 1A, 2B, 3C and yes. The subtraction yields f, the noncoincident root yields the inverse product, and ρ²=2cPₓ cancels Pₓ in Qₓ=kPₓ/ρ². The drawing alone proves nothing. Equal OP and OQ would occur at collapse, not throughout the regular branch.
 
 <!-- block:M07-P011-hints audience:reveal-only -->
-### P011 hints
+### Hints
 1. Reflect the positive-angle pose below the axis and retain the signs.
 2. Calculate −cot q/2, not merely its magnitude.
 
 <!-- block:M07-P011-solution audience:reveal-only -->
-### P011 answer and feedback
+### Answer and feedback
 x=160 cos15°=154.548132 mm, y=80 sin(−15°)=−20.705524 mm. Signed ratio=+1.866025, MA=1.866025. Reason A: upward input extends the slider; at zero the ratio is undefined. B ignores the angle sign; C confuses a singular ideal ratio with real strength. Check y and the ratio separately when reflecting a pose.
 
 <!-- block:M07-P012-hints audience:reveal-only -->
-### P012 hints
+### Hints
 1. Use the inner triangle based on R−t/2.
 2. cot δₒ=cot δᵢ+t/L. The axle normals, not the headings, are the lines through I.
 
 <!-- block:M07-P012-solution audience:reveal-only -->
-### P012 answer and feedback
+### Answer and feedback
 δₒ=atan(1/(cot40°+1.6/2.8))=29.560016°, R=0.8+2.8 cot40°=4.136910 m, I=(−4.136910,0) m. Reason C. Equal nonzero steering makes the two rear-axis intercepts differ by t. A confuses perpendicular directions; B confuses the distinct wheel radii with the common centre. If the outer angle exceeds the inner, recheck the sign in the cotangent equation.
 
 <!-- block:M07-A001-feedback audience:reveal-only -->
-### A001 observation check
+### Check your observations
 At 0° s=e=0. At +10° s=15.730637 mm, e=−0.260344 mm; at −10° s=−19.988745 mm, e=+0.535493 mm. H10: E=0.535493 mm, S=35.719382 mm, E/S=1.499166%. H20: E=8.623924 mm, S=77.996701 mm, E/S=11.056780%. H10 meets the stated sampled 1 mm tolerance; H20 does not. Check both run settings and all requested cursor captures. If you recorded a horizontal difference, project onto the normal instead.
 
 <!-- block:M07-A002-feedback audience:reveal-only -->
-### A002 observation check
+### Check your observations
 For c100, Qₓ=72 mm at −60°,0°,60°; Qᵧ=−41.569219,0,+41.569219 mm. Full sampled span=144 mm, ideal transverse error=0. For c90 at 45°, Q=(80,33.137085) mm; full sampled span=160 mm. c120 at exact zero has coincident side joints and no unique Q; do not enter a numerical Q. Recovery to c100, q=0 gives Q=(72,0) mm. Compare the spans rather than claiming equal travel.
 
 <!-- block:M07-A003-feedback audience:reveal-only -->
-### A003 observation check
+### Check your observations
 | q (°) | x (mm) | y (mm) | Signed ratio | MA |
 |---:|---:|---:|---:|---:|
 | 30 | 173.205081 | 50 | −0.866025 | 0.866025 |
@@ -586,8 +611,8 @@ For c100, Qₓ=72 mm at −60°,0°,60°; Qᵧ=−41.569219,0,+41.569219 mm. Ful
 The smaller horizontal movement near alignment accounts for the increased ideal ratio. Do not replace an undefined ratio by zero, infinity or a load capacity.
 
 <!-- block:M07-A004-feedback audience:reveal-only -->
-### A004 observation check
-At t=1.5, left45: δₒ=33.690068°, R=3.75 m, I=(−3.75,0) m; equal-angle intercepts −3.75 and −2.25 m, gap 1.5 m. At t=1.2, left45: outer=35.537678°, R=3.6 m, I=(−3.6,0) m. Right45: left=−35.537678°, right=−45°, I=(3.6,0) m. At zero both headings are zero and no finite centre exists. A narrower track brings outer angle closer to inner for fixed L and inner angle. Check the signs and the direction of the normal, not the heading.
+### Check your observations
+At t=1.5 m, left turn 45°: δₒ=33.690068°, R=3.75 m, I=(−3.75,0) m; equal-angle intercepts −3.75 and −2.25 m, gap 1.5 m. At t=1.2 m, left turn 45°: outer=35.537678°, R=3.6 m, I=(−3.6,0) m. Right turn 45°: left=−35.537678°, right=−45°, I=(3.6,0) m. At zero both headings are zero and no finite centre exists. A narrower track brings outer angle closer to inner for fixed L and inner angle. Check the signs and the direction of the normal, not the heading.
 
 <!-- block:M07-editorial-scoring audience:author-only -->
 ## Editorial scoring and case map (not learner prose)
