@@ -26318,6 +26318,299 @@
       "Semantic reason propositions and diagrams checked manually, not independent faculty approval.",
       "Generic topology counts do not prove feasible geometry or independent constraints.",
       "Full all-ref historical scan, source licensing, syllabus, owner/faculty scope, M01 Q4, visual freeze, U7 decision and weaker-learner pilot blocked."
-    ]
+    ],
+    "closureReadback": {
+      "parentCommit": "7b025e91c393cb4c1d4926a13ef7b8a9c06dc113",
+      "assertions": [
+        {
+          "id": "case inventory preserved",
+          "actual": [
+            "| F01 | Four-link loop; n=4; R01,R12,R23,R30 | Grounded closed chain, generic nominal case |",
+            "| F02 | Five-link loop; n=5; R01,R12,R23,R34,R40 | Compare an added binary link and pin with F01 |",
+            "| F03 | Shared pin with a free arm; n=4; R01,R02,R123 | Two arms joined to ground at distinct locations; third body pivots at common pin |",
+            "| F04 | Slider linkage; n=4; R01,R12,R23,P03 | 3 pins plus guide; ground includes pivot and rail |",
+            "| F05 | Triangular frame; n=3; R01,R12,R20 | Geometric demonstration with pivots A=(0,0), B=(2,0), C=(1,1) m; moving side lengths sqrt(2) m; fixed base 2 m |",
+            "| F06 | Smooth disk on guide; n=2; H01 | Maintained smooth contact; spin and tangential slide independent; no rolling-only assumption |",
+            "| F07 | Compatible double guide; n=2; P01a,P01b | Two parallel compatible prismatic guides constrain same moving body; see §2.4 |",
+            "| F08 | Open two-arm chain; n=3; R01,R12 | Grounded serial chain; no loop required |",
+            "| F09 | Six-body closed linkage; n=6; R01,R123,R24,R35,R45,R50 | One shared pin and five binary pins; unfamiliar incidence problem |",
+            "| F10 | Four bodies on one pin; n=4; R0123 | Ground and three freely pivoting arms at one center |",
+            "| F11 | Frame only; n=1; no joints | Zero moving-body freedoms, not a mechanism |",
+            "| F12 | Detached arm; n=3; R01 | Body 2 has no path to ground; unsupported assembly for this topic |",
+            "| F13 | Pivoted smooth cam and translating follower; n=3; R01,P02,H12 | Maintained smooth contact only, no cam profile/force solution |",
+            "| F14 | Straight-line locked triangle; n=3; R01,R12,R20 | A=(0,0), B=(2,0), C=(1,0) m; both moving lengths 1 m; singular example |",
+            "| F15 | Incompatible double guide; n=2; P01a,P01b | Illustrative incompatible constraints y=0 and y=0.01 m for same moving reference, theta=0; no assembly |",
+            "| F16 | Hinged arm and disk; n=3; R01,R12,H02 | Disk pinned at arm tip and maintained smooth contact with ground guide; generic topology, not no-slip |",
+            "| F17 | Three-arm serial linkage; n=4; R01,R12,R23 | Reserve assessment: open chain |",
+            "| F18 | Shared grounded pin and distal arm; n=4; R012,R23 | Reserve assessment: two physical pins, one ternary |",
+            "| F19 | Two guided blocks in smooth contact; n=3; P01,P02,H12 | Reserve assessment: maintained normal constraint, both guide directions along +x; contact normal along +x at the opposed vertical faces (at least one guide must project nontrivially onto the normal); no friction |",
+            "| F20 | Detached pair; n=4; R01,R23 | Reserve assessment: two components, unsupported as a single grounded mechanism |",
+            "| F21 | Four moving bodies in an open chain; n=5; R01,P12,R23,R34 | Unseen practice: one P and three R locations |",
+            "| F22 | Common grounded four-body pin and distal arm; n=5; R0123,R34 | Unseen practice: quaternary pin plus binary pin |",
+            "| F23 | Unequal straight-line locked triangle; n=3; R01,R12,R20 | A=(0,0), B=(3,0), C=(1,0) m; moving lengths 1 and 2 m; unseen practice, singular |"
+          ],
+          "expected": [
+            "| F01 | Four-link loop; n=4; R01,R12,R23,R30 | Grounded closed chain, generic nominal case |",
+            "| F02 | Five-link loop; n=5; R01,R12,R23,R34,R40 | Compare an added binary link and pin with F01 |",
+            "| F03 | Shared pin with a free arm; n=4; R01,R02,R123 | Two arms joined to ground at distinct locations; third body pivots at common pin |",
+            "| F04 | Slider linkage; n=4; R01,R12,R23,P03 | 3 pins plus guide; ground includes pivot and rail |",
+            "| F05 | Triangular frame; n=3; R01,R12,R20 | Geometric demonstration with pivots A=(0,0), B=(2,0), C=(1,1) m; moving side lengths sqrt(2) m; fixed base 2 m |",
+            "| F06 | Smooth disk on guide; n=2; H01 | Maintained smooth contact; spin and tangential slide independent; no rolling-only assumption |",
+            "| F07 | Compatible double guide; n=2; P01a,P01b | Two parallel compatible prismatic guides constrain same moving body; see §2.4 |",
+            "| F08 | Open two-arm chain; n=3; R01,R12 | Grounded serial chain; no loop required |",
+            "| F09 | Six-body closed linkage; n=6; R01,R123,R24,R35,R45,R50 | One shared pin and five binary pins; unfamiliar incidence problem |",
+            "| F10 | Four bodies on one pin; n=4; R0123 | Ground and three freely pivoting arms at one center |",
+            "| F11 | Frame only; n=1; no joints | Zero moving-body freedoms, not a mechanism |",
+            "| F12 | Detached arm; n=3; R01 | Body 2 has no path to ground; unsupported assembly for this topic |",
+            "| F13 | Pivoted smooth cam and translating follower; n=3; R01,P02,H12 | Maintained smooth contact only, no cam profile/force solution |",
+            "| F14 | Straight-line locked triangle; n=3; R01,R12,R20 | A=(0,0), B=(2,0), C=(1,0) m; both moving lengths 1 m; singular example |",
+            "| F15 | Incompatible double guide; n=2; P01a,P01b | Illustrative incompatible constraints y=0 and y=0.01 m for same moving reference, theta=0; no assembly |",
+            "| F16 | Hinged arm and disk; n=3; R01,R12,H02 | Disk pinned at arm tip and maintained smooth contact with ground guide; generic topology, not no-slip |",
+            "| F17 | Three-arm serial linkage; n=4; R01,R12,R23 | Reserve assessment: open chain |",
+            "| F18 | Shared grounded pin and distal arm; n=4; R012,R23 | Reserve assessment: two physical pins, one ternary |",
+            "| F19 | Two guided blocks in smooth contact; n=3; P01,P02,H12 | Reserve assessment: maintained normal constraint, both guide directions along +x; contact normal along +x at the opposed vertical faces (at least one guide must project nontrivially onto the normal); no friction |",
+            "| F20 | Detached pair; n=4; R01,R23 | Reserve assessment: two components, unsupported as a single grounded mechanism |",
+            "| F21 | Four moving bodies in an open chain; n=5; R01,P12,R23,R34 | Unseen practice: one P and three R locations |",
+            "| F22 | Common grounded four-body pin and distal arm; n=5; R0123,R34 | Unseen practice: quaternary pin plus binary pin |",
+            "| F23 | Unequal straight-line locked triangle; n=3; R01,R12,R20 | A=(0,0), B=(3,0), C=(1,0) m; moving lengths 1 and 2 m; unseen practice, singular |"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "fixture rows preserved",
+          "actual": [
+            "| F01 | 4/4/4/0 | 9/8/1 | valid, ordinary four-bar |",
+            "| F02 | 5/5/5/0 | 12/10/2 | valid, added link comparison |",
+            "| F03 | 4/3/4/0 | 9/8/1 | valid, ternary equivalent |",
+            "| F04 | 4/4/4/0 | 9/8/1 | valid, R/P equivalent |",
+            "| F05 | 3/3/3/0 | 6/6/0 | valid, regular triangle; rank6, instantaneous0, finite0 |",
+            "| F06 | 2/1/0/1 | 3/1/2 | valid, smooth contact |",
+            "| F07 | 2/2/2/0 | 3/4/−1 | valid nominal; compatible redundancy rank2, instantaneous1, finite1 |",
+            "| F08 | 3/2/2/0 | 6/4/2 | valid, open chain |",
+            "| F09 | 6/6/7/0 | 15/14/1 | valid, compound common pin |",
+            "| F10 | 4/1/3/0 | 9/6/3 | valid, quaternary pin |",
+            "| F11 | 1/0/0/0 | 0/0/0 | valid, frame-only zero case |",
+            "| F12 | 3/1/1/0 | inventory only; no supported assembly Mnom | unsupported, component containing 0 is {0,1}; detached {2} |",
+            "| F13 | 3/3/2/1 | 6/5/1 | valid, mixed R/P/H |",
+            "| F14 | 3/3/3/0 | 6/6/0 | valid count, singular rank5, instantaneous1, finite0 |",
+            "| F15 | 2/2/2/0 | nominal inventory 3/4/−1 only | infeasible, y=0 vs y=0.01 m contradict; no actual DOF |",
+            "| F16 | 3/3/2/1 | 6/5/1 | valid, arm and disk mixed pairs |",
+            "| F17 | 4/3/3/0 | 9/6/3 | valid, serial reserve |",
+            "| F18 | 4/2/3/0 | 9/6/3 | valid, grounded ternary reserve |",
+            "| F19 | 3/3/2/1 | 6/5/1 | valid, two P and H reserve |",
+            "| F20 | 4/2/2/0 | inventory only; no supported assembly Mnom | unsupported, components {0,1},{2,3} |",
+            "| F21 | 5/4/4/0 | 12/8/4 | valid, unseen mixed lower-pair chain |",
+            "| F22 | 5/2/4/0 | 12/8/4 | valid, unseen common pin plus distal pin |",
+            "| F23 | 3/3/3/0 | 6/6/0 | valid nominal; singular rank5, instantaneous1, finite0 |"
+          ],
+          "expected": [
+            "| F01 | 4/4/4/0 | 9/8/1 | valid, ordinary four-bar |",
+            "| F02 | 5/5/5/0 | 12/10/2 | valid, added link comparison |",
+            "| F03 | 4/3/4/0 | 9/8/1 | valid, ternary equivalent |",
+            "| F04 | 4/4/4/0 | 9/8/1 | valid, R/P equivalent |",
+            "| F05 | 3/3/3/0 | 6/6/0 | valid, regular triangle; rank6, instantaneous0, finite0 |",
+            "| F06 | 2/1/0/1 | 3/1/2 | valid, smooth contact |",
+            "| F07 | 2/2/2/0 | 3/4/−1 | valid nominal; compatible redundancy rank2, instantaneous1, finite1 |",
+            "| F08 | 3/2/2/0 | 6/4/2 | valid, open chain |",
+            "| F09 | 6/6/7/0 | 15/14/1 | valid, compound common pin |",
+            "| F10 | 4/1/3/0 | 9/6/3 | valid, quaternary pin |",
+            "| F11 | 1/0/0/0 | 0/0/0 | valid, frame-only zero case |",
+            "| F12 | 3/1/1/0 | inventory only; no supported assembly Mnom | unsupported, component containing 0 is {0,1}; detached {2} |",
+            "| F13 | 3/3/2/1 | 6/5/1 | valid, mixed R/P/H |",
+            "| F14 | 3/3/3/0 | 6/6/0 | valid count, singular rank5, instantaneous1, finite0 |",
+            "| F15 | 2/2/2/0 | nominal inventory 3/4/−1 only | infeasible, y=0 vs y=0.01 m contradict; no actual DOF |",
+            "| F16 | 3/3/2/1 | 6/5/1 | valid, arm and disk mixed pairs |",
+            "| F17 | 4/3/3/0 | 9/6/3 | valid, serial reserve |",
+            "| F18 | 4/2/3/0 | 9/6/3 | valid, grounded ternary reserve |",
+            "| F19 | 3/3/2/1 | 6/5/1 | valid, two P and H reserve |",
+            "| F20 | 4/2/2/0 | inventory only; no supported assembly Mnom | unsupported, components {0,1},{2,3} |",
+            "| F21 | 5/4/4/0 | 12/8/4 | valid, unseen mixed lower-pair chain |",
+            "| F22 | 5/2/4/0 | 12/8/4 | valid, unseen common pin plus distal pin |",
+            "| F23 | 3/3/3/0 | 6/6/0 | valid nominal; singular rank5, instantaneous1, finite0 |"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "M02-F05 differential redundancy",
+          "actual": 0,
+          "expected": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "M02-F14 differential redundancy",
+          "actual": 1,
+          "expected": 1,
+          "status": "PASS"
+        },
+        {
+          "id": "M02-F23 differential redundancy",
+          "actual": 1,
+          "expected": 1,
+          "status": "PASS"
+        },
+        {
+          "id": "M02-F07 differential redundancy",
+          "actual": 2,
+          "expected": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "M02-A001 reference case mapping",
+          "actual": [
+            "M02-F01",
+            "M02-F02"
+          ],
+          "expected": [
+            "M02-F01",
+            "M02-F02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "M02-A002 reference case mapping",
+          "actual": [
+            "M02-F03",
+            "M02-F10"
+          ],
+          "expected": [
+            "M02-F03",
+            "M02-F10"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "M02-A003 reference case mapping",
+          "actual": [
+            "M02-F04",
+            "M02-F06"
+          ],
+          "expected": [
+            "M02-F04",
+            "M02-F06"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "M02-A004 reference case mapping",
+          "actual": [
+            "M02-F07",
+            "M02-F05",
+            "M02-F14",
+            "M02-F15"
+          ],
+          "expected": [
+            "M02-F07",
+            "M02-F05",
+            "M02-F14",
+            "M02-F15"
+          ],
+          "status": "PASS"
+        }
+      ],
+      "passed": 10,
+      "failed": 0,
+      "redundancy": [
+        {
+          "id": "M02-F05",
+          "nominal": 0,
+          "instantaneous": 0,
+          "rank": 6,
+          "nominalConstraints": 6,
+          "dIminusMnom": 0,
+          "CnomMinusRank": 0
+        },
+        {
+          "id": "M02-F14",
+          "nominal": 0,
+          "instantaneous": 1,
+          "rank": 5,
+          "nominalConstraints": 6,
+          "dIminusMnom": 1,
+          "CnomMinusRank": 1
+        },
+        {
+          "id": "M02-F23",
+          "nominal": 0,
+          "instantaneous": 1,
+          "rank": 5,
+          "nominalConstraints": 6,
+          "dIminusMnom": 1,
+          "CnomMinusRank": 1
+        },
+        {
+          "id": "M02-F07",
+          "nominal": -1,
+          "instantaneous": 1,
+          "rank": 2,
+          "nominalConstraints": 4,
+          "dIminusMnom": 2,
+          "CnomMinusRank": 2
+        }
+      ],
+      "activityReasonPlan": [
+        {
+          "activity": "M02-A001",
+          "cases": [
+            "M02-F01",
+            "M02-F02"
+          ],
+          "reason": "comparison: ground remains one body; one moving body and one pin added"
+        },
+        {
+          "activity": "M02-A002",
+          "cases": [
+            "M02-F03",
+            "M02-F10"
+          ],
+          "reason": "common-pin-star",
+          "selection": "reference member plus unique star; original selection separate from corrected response"
+        },
+        {
+          "activity": "M02-A003",
+          "cases": [
+            "M02-F04",
+            "M02-F06"
+          ],
+          "perCase": {
+            "M02-F04": [
+              "feasible-regular-independent"
+            ],
+            "M02-F06": [
+              "feasible-regular-independent",
+              "maintained-normal-only"
+            ]
+          }
+        },
+        {
+          "activity": "M02-A004",
+          "cases": [
+            "M02-F07",
+            "M02-F05",
+            "M02-F14",
+            "M02-F15"
+          ],
+          "perCase": {
+            "M02-F07": [
+              "repeated-constraints"
+            ],
+            "M02-F05": [],
+            "M02-F14": [
+              "singular-tangent-not-finite"
+            ],
+            "M02-F15": [
+              "incompatible-offsets"
+            ]
+          },
+          "neutralGuidedNames": {
+            "M02-F07": "Guide arrangement A",
+            "M02-F05": "Triangle A",
+            "M02-F14": "Triangle B",
+            "M02-F15": "Guide arrangement B"
+          }
+        }
+      ],
+      "reviewScope": "Exact new identity checks and differential redundancy comparisons; semantic reason plan and reveal masking reviewed statically. No UI or runtime grading tests. Earlier 892 comparisons unchanged.",
+      "responsePredicateReproduction": "For each scored expected object in finalAnswers: compare its exact key set and values; array values are sets of distinct IDs, order ignored. Correct object accepted; add extra:1 rejected; delete each required field rejected; wrong numeric value +1, string 'incorrect', or append duplicate first array value rejected; reversed set accepted. This explains inputs to earlier reference boolean comparisons, not runtime code."
+    }
   }
 }
