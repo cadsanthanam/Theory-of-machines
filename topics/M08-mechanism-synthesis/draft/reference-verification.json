@@ -21,8 +21,8 @@
     "branchGuardRad": 1e-8
   },
   "summary": {
-    "cases": 51,
-    "pass": 51,
+    "cases": 53,
+    "pass": 53,
     "fail": 0,
     "maxAErrorMm": 2.7747580858440755e-14,
     "maxBErrorMm": 6.94007863278033e-13,
@@ -6465,6 +6465,86 @@
         }
       },
       "result": "PASS"
+    },
+    {
+      "id": "V038-primary",
+      "coverage": "P010/A006 revised independent three-position construction",
+      "input": {
+        "pointsMm": [
+          [
+            20,
+            10
+          ],
+          [
+            100,
+            10
+          ],
+          [
+            20,
+            -70
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          60,
+          -30
+        ],
+        "radius": 56.568542494923804
+      },
+      "actual": {
+        "status": "valid",
+        "rank": 2,
+        "augmentedRank": 2,
+        "centerMm": [
+          60,
+          -30
+        ],
+        "radiusMm": 56.568542494923804,
+        "residualMm": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V038-alternate",
+      "coverage": "P010/A006 revised independent three-position construction",
+      "input": {
+        "pointsMm": [
+          [
+            10,
+            5
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            10,
+            -35
+          ]
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "center": [
+          30,
+          -15
+        ],
+        "radius": 28.284271247461902
+      },
+      "actual": {
+        "status": "valid",
+        "rank": 2,
+        "augmentedRank": 2,
+        "centerMm": [
+          30,
+          -15
+        ],
+        "radiusMm": 28.284271247461902,
+        "residualMm": 0
+      },
+      "result": "PASS"
     }
   ],
   "conceptualCoverage": [
@@ -6478,12 +6558,12 @@
       "id": "P010/A006",
       "primary": [
         "V033-two",
-        "V033-three",
+        "V038-primary",
         "V033-collinear"
       ],
       "alternate": [
         "V034-two",
-        "V034-three",
+        "V038-alternate",
         "V034-collinear"
       ]
     },
@@ -6768,6 +6848,200 @@
         }
       ],
       "qualification": "BLOCKED: actual owner canonical event identity, interval guard union, near-coincidence guard and adjacent-representable boundary classification not implemented. No inferred owner PASS."
+    },
+    "adjacentBinary64PredicateChecks": {
+      "method": "executed Python Fraction exact arithmetic on nextafter values; sign vector order C,G,inner,outer; no production classification or guard result inferred",
+      "cases": [
+        {
+          "family": "closure",
+          "lengthsSI": [
+            0.03125,
+            0.03125,
+            0.0625,
+            0.12499999999999999
+          ],
+          "marginsM": [
+            1.3877787807814457e-17,
+            -0.062499999999999986,
+            -0.062499999999999986,
+            0.12499999999999999
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "family": "closure",
+          "lengthsSI": [
+            0.03125,
+            0.03125,
+            0.0625,
+            0.125
+          ],
+          "marginsM": [
+            0,
+            -0.0625,
+            -0.0625,
+            0.125
+          ],
+          "signs": [
+            0,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "family": "closure",
+          "lengthsSI": [
+            0.03125,
+            0.03125,
+            0.0625,
+            0.12500000000000003
+          ],
+          "marginsM": [
+            -2.7755575615628914e-17,
+            -0.06250000000000003,
+            -0.06250000000000003,
+            0.12500000000000003
+          ],
+          "signs": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "family": "G/outer",
+          "lengthsSI": [
+            0.12499999999999999,
+            0.0625,
+            0.09375,
+            0.09375
+          ],
+          "marginsM": [
+            0.125,
+            1.3877787807814457e-17,
+            0.062499999999999986,
+            1.3877787807814457e-17
+          ],
+          "signs": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "family": "G/outer",
+          "lengthsSI": [
+            0.125,
+            0.0625,
+            0.09375,
+            0.09375
+          ],
+          "marginsM": [
+            0.125,
+            0,
+            0.0625,
+            0
+          ],
+          "signs": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "family": "G/outer",
+          "lengthsSI": [
+            0.12500000000000003,
+            0.0625,
+            0.09375,
+            0.09375
+          ],
+          "marginsM": [
+            0.12499999999999997,
+            -2.7755575615628914e-17,
+            0.06250000000000003,
+            -2.7755575615628914e-17
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "family": "inner",
+          "lengthsSI": [
+            0.12499999999999999,
+            0.0625,
+            0.125,
+            0.0625
+          ],
+          "marginsM": [
+            0.12499999999999999,
+            -1.3877787807814457e-17,
+            -1.3877787807814457e-17,
+            1.3877787807814457e-17
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "family": "inner",
+          "lengthsSI": [
+            0.125,
+            0.0625,
+            0.125,
+            0.0625
+          ],
+          "marginsM": [
+            0.125,
+            0,
+            0,
+            0
+          ],
+          "signs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "family": "inner",
+          "lengthsSI": [
+            0.12500000000000003,
+            0.0625,
+            0.125,
+            0.0625
+          ],
+          "marginsM": [
+            0.12499999999999997,
+            -2.7755575615628914e-17,
+            2.7755575615628914e-17,
+            -2.7755575615628914e-17
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            -1
+          ]
+        }
+      ]
     }
   },
   "s4Recheck": {
@@ -7207,5 +7481,168 @@
       }
     ],
     "meaning": "SSOT target-fit eps and normalized closure checks on actual reference values, not production solver."
-  }
+  },
+  "rankGuardAdjacent": {
+    "method": "Python Fraction exact squared comparison, using canonical binary64 X1=(0,0),X2=(.06,0),X3=(.12,y), guard .001; cancel nonzero u² to compare y²−guard²(.12²+y²). No production predicate executed.",
+    "inputsSI": {
+      "X1": [
+        0,
+        0
+      ],
+      "X2": [
+        0.06,
+        0
+      ],
+      "X3_x": 0.12,
+      "guard": 0.001
+    },
+    "cases": [
+      {
+        "y": 0.00012000006000004499,
+        "roundedQ": 0.001,
+        "squaredSign": -1
+      },
+      {
+        "y": 0.000120000060000045,
+        "roundedQ": 0.001,
+        "squaredSign": 1
+      },
+      {
+        "y": 0.00012000006000004502,
+        "roundedQ": 0.0010000000000000002,
+        "squaredSign": 1
+      }
+    ],
+    "finding": "Rounded q can be exactly .001 on opposite sides of the guard. First singular; latter algebraic centers still outside supported bounds. Exact predicate needed; status not inferred from rounded q."
+  },
+  "additionalHandChecks": [
+    {
+      "id": "historical-P010-alternate",
+      "input": {
+        "pointsMm": [
+          [
+            5,
+            10
+          ],
+          [
+            35,
+            10
+          ]
+        ],
+        "offsetMm": 20,
+        "collinearThirdMm": [
+          65,
+          10
+        ]
+      },
+      "answer": {
+        "centerMm": [
+          20,
+          30
+        ],
+        "radiusMm": 25,
+        "collinearRank": 1,
+        "augmentedRank": 2
+      },
+      "method": "midpoint and Pythagoras; preserved historical key"
+    },
+    {
+      "id": "zero-ground",
+      "input": {
+        "targetsMm": [
+          [
+            [
+              30,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ],
+          [
+            [
+              -30,
+              0
+            ],
+            [
+              -50,
+              0
+            ]
+          ]
+        ],
+        "offsetsMm": [
+          0,
+          0
+        ],
+        "direction": 1,
+        "mountingHalfWidthMm": 150,
+        "minAcuteDeg": 50
+      },
+      "answer": {
+        "Omm": [
+          0,
+          0
+        ],
+        "Dmm": [
+          0,
+          0
+        ],
+        "lengthsMm": [
+          0,
+          30,
+          20,
+          50
+        ],
+        "status": "infeasible"
+      },
+      "method": "diameter midpoints; no regular frame transform"
+    },
+    {
+      "id": "invalid-coordinate",
+      "input": {
+        "pointsSI": [
+          [
+            0,
+            0
+          ],
+          [
+            2.1,
+            0
+          ]
+        ],
+        "offsetSI": 0.04
+      },
+      "answer": {
+        "status": "invalid-input"
+      },
+      "method": "2.1 > 2 scalar bound; schema not executed"
+    },
+    {
+      "id": "mount-boundary",
+      "input": {
+        "case": "R3",
+        "mountingHalfWidthMm": 120,
+        "minAcuteDeg": 50
+      },
+      "answer": {
+        "status": "valid-reference",
+        "verdict": "boundary-review"
+      },
+      "method": "mount margin ≈−2.45e−11 mm; guard ≈2.2e−7 mm; reference only"
+    },
+    {
+      "id": "mount-boundary-angle-fail",
+      "input": {
+        "case": "R3",
+        "mountingHalfWidthMm": 120,
+        "minAcuteDeg": 60
+      },
+      "answer": {
+        "status": "valid-reference",
+        "verdict": "not-met"
+      },
+      "method": "angle margin ≈−1.24844 deg; negative outside guard overrides mount boundary"
+    }
+  ]
 }
