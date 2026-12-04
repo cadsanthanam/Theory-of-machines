@@ -711,6 +711,48 @@
         0.1,
         "valid"
       ]
+    ],
+    [
+      "F28",
+      "frame",
+      0.03125,
+      0.046875,
+      0.079,
+      1,
+      90,
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "infeasible"
+      ]
+    ],
+    [
+      "F29",
+      "rod",
+      0.0625,
+      0.0625,
+      0,
+      1,
+      0,
+      [
+        0,
+        0.0625,
+        0,
+        0,
+        0,
+        0.0625,
+        0,
+        null,
+        null,
+        "underdetermined"
+      ]
     ]
   ],
   "special": [
@@ -1133,11 +1175,11 @@
       "P016": "F11",
       "P017": "F05/F06",
       "P018": "F10",
-      "P019": "historical F08 fails exact equality; replacement F08",
+      "P019": "historical F08 fails exact equality; replacement F08; expanded independent diagnostic classification F28/F29",
       "P020": "F18b",
       "P021": "F14"
     },
-    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests; F25 exact binary64 counterexample, F26/F27 fresh offset/centered contrast, additional continuous-domain edge probes and direct chart sweep.",
+    "fixtures": "F01–F19, F22–F24 numerics or explicit analytic event evidence; F20/F21 validation policy only, no runtime rejection tests; F25 exact binary64 counterexample, F26/F27 fresh offset/centered contrast, additional continuous-domain edge probes and direct chart sweep. F28/F29 expanded unseen assessment exact rational predicates.",
     "invalidPolicy": {
       "F20": [
         "rod nonzero e",
@@ -1296,5 +1338,18 @@
       "A004minus",
       "F10"
     ]
+  },
+  "P019Additional": {
+    "F28": {
+      "minimumSeparation_m": 0.04775,
+      "exactGapAboveRod_m": 0.0008750000000000008,
+      "exactGapFraction": "63050394783187/72057594037927936",
+      "method": "Python Fraction exact binary64 values, e-r-l"
+    },
+    "F29": {
+      "method": "Python Fraction exact difference l-r=0 at q=0; fixed anchors coincide",
+      "s_m": 0,
+      "orientation": null
+    }
   }
 }
