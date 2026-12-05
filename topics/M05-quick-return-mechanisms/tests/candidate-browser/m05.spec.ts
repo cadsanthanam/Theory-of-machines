@@ -34,3 +34,35 @@ test('mobile overflow, keyboard focus, accessible name and contrast scan',async(
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(results.violations).toEqual([]);
  await page.screenshot({path:testInfo.outputPath('m05-mobile.png'),fullPage:true});
 });
+
+test('P2-R invalid angle hides current geometry and export; exact recovery and dimension layers',async({page})=>{
+ await page.goto('/#/lab/M05/experiment');await page.getByRole('button',{name:'Explore',exact:true}).click();
+ const exportButton=page.getByRole('button',{name:'Download run JSON'}),angle=page.getByRole('textbox',{name:'Exact driver angle'});
+ await expect(exportButton).toBeEnabled();
+ await expect(page.locator('.m05-stage [data-dimension]')).toHaveCount(5);
+ await angle.fill('361');await expect(exportButton).toBeDisabled();await expect(page.locator('.m05-stage')).toHaveCount(0);await expect(page.locator('.m05-plot')).toHaveCount(0);
+ await angle.press('Enter');await expect(exportButton).toBeDisabled();
+ await angle.fill('360');await angle.press('Enter');await expect(exportButton).toBeEnabled();
+ await expect(page.locator('.m05-stage')).toContainText('360.00°');
+ await page.getByRole('checkbox',{name:'Dimensions'}).uncheck();await expect(page.locator('.m05-stage [data-dimension]')).toHaveCount(0);
+ await page.getByRole('button',{name:'Whitworth',exact:true}).click();await page.getByRole('button',{name:'Crank and slotted lever',exact:true}).click();await expect(exportButton).toBeEnabled();
+ await expect(page.getByRole('heading',{name:'Mechanism parameters'})).toBeVisible();
+});
+test('P2-R assessment stays formative after reveal, retry, remount and notebook clear',async({page})=>{
+ await page.goto('/#/lab/M05/assessment');
+ await expect(page.getByText('independent mastery is not awarded')).toBeVisible();
+ await page.getByRole('button',{name:'Show next hint'}).click();await page.getByRole('button',{name:'Reveal solution'}).click();
+ await page.getByRole('button',{name:'Retry'}).click();
+ await page.getByRole('button',{name:'Question 2'}).click();await page.getByRole('button',{name:'Question 1'}).click();
+ await page.reload();await expect(page.getByText('independent mastery is not awarded')).toBeVisible();
+ // P2-R is fail closed, independent of the presence or absence of notebook storage.
+ await page.evaluate(()=>new Promise<void>((resolve,reject)=>{const r=indexedDB.deleteDatabase('tomm-review-notebook-v1');r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Notebook database blocked'));}));
+ await page.reload();await expect(page.getByText('independent mastery is not awarded')).toBeVisible();
+});
+test('P2-R storage failure never announces a saved observation',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(window.indexedDB,'open',{value:()=>{throw Error('Notebook storage blocked');}});});
+ await page.goto('/#/lab/M05/experiment');await page.getByRole('button',{name:'Explore',exact:true}).click();
+ await page.getByRole('textbox',{name:'Your observation'}).fill('Paused observation');
+ await page.getByRole('button',{name:'Save observation'}).click();
+ await expect(page.getByText('Notebook storage blocked')).toBeVisible();await expect(page.getByText('Observation saved in the notebook.')).toHaveCount(0);
+});

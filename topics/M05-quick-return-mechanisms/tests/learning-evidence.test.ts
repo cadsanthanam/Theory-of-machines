@@ -8,7 +8,7 @@ import {metadata} from '../topic';
 import {activitySteps,requiredCoordinates,activityFields,problemFields,checkActivity,checkProblem} from '../learning';
 import type {Answers,AnswerField,Capture} from '../learning';
 import {sampleCsv,scientificExport,parseRunExport,revalidateCapture,attemptData,observationData,inspectNotebookRecord,topicTitle} from '../evidence';
-import {parseBackup,backupParts} from '../../../src/shared/notebook-codec';
+import {parseBackup,backupParts,mergeRecords} from '../../../src/shared/notebook-codec';
 import type {ReviewRecord} from '../../../src/shared/notebook-codec';
 const noHelp={hints:0,revealed:false,fixedCaseExposed:false};
 const answer=(fields:readonly AnswerField[]):Answers=>Object.fromEntries(fields.map(f=>[f.key,String(f.expected)]));
@@ -95,5 +95,31 @@ describe('P2-R fail-closed formative credit',()=>{
  it('requires A002 endpoint coordinates, event angles, elapsed times and period; A003 actual dimension and Q',()=>{
   expect(activityFields('M05-A002',{}).map(x=>x.key)).toEqual(expect.arrayContaining(['base-min','base-max','base-thetaMin','base-thetaMax','base-tMin','base-tMax','base-period']));
   expect(activityFields('M05-A003',{}).map(x=>x.key)).toEqual(expect.arrayContaining(['csl-dimension','csl-ratio','wh-dimension','wh-ratio']));
+ });
+});
+
+describe('P2-R record conflicts and stale capture checks',()=>{
+ it('atomic backup conflict leaves original immutable record and denies legacy independence',async()=>{
+  const id='M05-P008',yes=answer(problemFields(id)),data=attemptData(id,yes,{},noHelp,commit,build),r=record('attempt',data);
+  const original=JSON.stringify(r),conflict=record('attempt',{...data,correct:false});
+  expect(mergeRecords([r],[r]).added).toBe(0);expect(()=>mergeRecords([r],[conflict])).toThrow();expect(JSON.stringify(r)).toBe(original);
+  const {buildId,...legacy}=data;expect(buildId).toBe(build);
+  await expect(inspectNotebookRecord(record('attempt',{...legacy,schemaVersion:1,independent:true}))).rejects.toThrow();
+  const invalid=record('attempt',{...data,buildId:'bad'});await expect(inspectNotebookRecord(invalid)).rejects.toThrow();
+ });
+ it('P009 rejects altered fixed dimension, forged result, and outside both-mode cases',async()=>{
+  const c=await capture('F-C5typed'),w=await capture('F-W5typed'),caps={csl:[c],wh:[w]},yes=answer(problemFields('M05-P009',caps));
+  const altered=await buildRun(snapshot('M05-CSL',{...c.run.input.parametersSI,L:.151})),q=query('M05-CSL',altered,0);
+  if(q.status!=='valid')throw Error(q.status);
+  expect(checkProblem('M05-P009',yes,{...caps,csl:[{run:altered,pose:q.data,cursorSI:0}]},noHelp).correct).toBe(false);
+  expect(checkProblem('M05-P009',yes,{...caps,wh:[await capture('F-P009outsideW')]},noHelp).correct).toBe(false);
+  await expect(revalidateCapture({...w,run:{...w.run,result:{...w.run.result,diagnostics:[{code:'fake',message:'fake',fields:[]}]}}})).rejects.toThrow();
+ });
+ it('does not admit invalid or obsolete runs after rapid preset and cursor changes',async()=>{
+  const s=new QuickReturnSession();await s.start();
+  const a=s.commit('M05-WH',defaults('M05-WH')),b=s.commit('M05-CSL',{...defaults('M05-CSL'),r:.3});
+  await Promise.all([a,b]);expect(s.getSnapshot().status).toBe('invalid');expect(()=>s.capture()).toThrow();
+  await s.commit('M05-WH',defaults('M05-WH'),TAU);const valid=s.capture();
+  s.togglePlay();s.tick(Number.MAX_VALUE);s.pause();expect(Number.isFinite(s.capture().cursorSI)).toBe(true);expect(s.capture().run.runId).toBe(valid.run.runId);s.stop();
  });
 });

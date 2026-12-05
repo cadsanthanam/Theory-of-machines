@@ -110,3 +110,27 @@ describe('M05 exact events, independent geometry and properties',()=>{
   expect(()=>snapshot('M05-CSL',{...fixture('F-C1').snapshot.parametersSI,omega:0})).toThrow();
  });
 });
+
+describe('P2-R exact edge and inverse regression',()=>{
+ it('tiny positive Whitworth separation preserves separate zero and reversal grid coordinates',()=>{
+  const r=run(fixture('F-Wtiny')),d=data(r),min=d.thetaMin!.valueSI;
+  expect(min).toBeGreaterThan(0);expect(min).toBeLessThan(1e-10);
+  expect(d.sampleAngles).toContain(0);expect(d.sampleAngles).toContain(min);
+  expect(at(r,0).phase).toBe('cutting');expect(at(r,min).phase).toBe('reversal-min');
+  expect(at(r,min/2).phase).toBe('cutting');expect(at(r,min*1.5).phase).toBe('returning');
+ });
+ it('exact quarter-cycle and seam phases in coaxial Whitworth',()=>{
+  const r=run(fixture('F-W0'));expect(at(r,0).phase).toBe('reversal-min');expect(at(r,TAU).phase).toBe('reversal-min');
+  expect(at(r,Math.PI).phase).toBe('reversal-max');expect(at(r,Math.PI/2).direction).toBe(1);expect(at(r,3*Math.PI/2).direction).toBe(-1);
+ });
+ it('inverse target domain, fixed dimensions and unrounded P009 acceptance',()=>{
+  for(const id of ['F-C5typed','F-W5typed','F-P009insideC','F-P009outsideC','F-P009outsideW']){
+   const r=run(fixture(id)),modeId=mode(r.input),p=r.input.parametersSI,fixed=modeId==='M05-CSL'?{d:p.d,L:p.L,rodLength:p.rodLength,omega:p.omega}:{r:p.r,L:p.L,rodLength:p.rodLength,omega:p.omega};
+   expect(designAccept(r,modeId,fixed,2.5,.01)).toBe(!id.includes('outside'));
+   expect(designAccept(r,modeId,{...fixed,L:p.L+.001},2.5,.01)).toBe(false);
+   expect(targetDimension(modeId,p,NaN).status).toBe('invalid-input');
+   expect(targetDimension(modeId,p,.99).status).toBe('invalid-input');
+   expect(targetDimension(modeId,p,100).status).not.toBe('valid');
+  }
+ });
+});
