@@ -1,0 +1,59 @@
+{
+  "evidenceType": "isolated-local-core-projection-not-qualification",
+  "baseline": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "academic": "526e38f394035c724acbb8c70f8836ffe3b7ad82",
+  "runtime": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+  "sourceBlobs": {
+    "numeric": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "model": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "run": "16679ef28ade467a9160632af678328e2f8a63b6",
+    "scientificRun": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "runAdmission": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+    "fixtures": "eab2e86dfc7cd8b9cff184e1473fa2f9e569f2f1"
+  },
+  "environment": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "pinnedEnvironment": false,
+    "network": "git clone failed DNS resolution"
+  },
+  "compilation": {
+    "exitCode": 0,
+    "command": "tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --noUnusedParameters --target ES2022 --module commonjs --outDir /tmp/m04-compile src/shared/{scientific-run,run-admission}.ts topics/M04-single-slider-crank-inversions/{numeric,model,run}.ts"
+  },
+  "executed": {
+    "fixtureProjection": {
+      "records": 98,
+      "passed": 98,
+      "failed": 0,
+      "uniqueRuns": 36,
+      "groupsWithGeometry": 33,
+      "excludedPolicyOnly": 22,
+      "maxClosure": 2.7755575615628914e-16,
+      "maxTravelError_m": 1.3877787807814457e-17,
+      "scope": "Manually transferred projection of pinned reference group records, run/query statuses and supplied signed travel; infeasible runs checked at run level; F35 conditional valid case resolved. Not a check of all expected fields or supplemental groups."
+    },
+    "independentRegularGeometry": {
+      "cases": 24,
+      "maxTravelError_m": 2.7755575615628914e-17,
+      "scope": "Independent binary64 nominal Cartesian equations and two link lengths at six non-cardinal angles in each chart."
+    },
+    "admission": {
+      "assertions": 8,
+      "passed": 8,
+      "scope": "Latest request wins, valid query, forged object rejected, capture exists, frozen pose, exact re-solve, altered identity rejected."
+    }
+  },
+  "notExecuted": [
+    "npm ci (pinned lock/toolchain unavailable)",
+    "full repository typecheck/lint",
+    "Vitest tests",
+    "Playwright tests",
+    "browser and accessibility review",
+    "all expected fields, policy rows and extra fixture groups",
+    "independent interval proof and full numerical certification",
+    "performance acceptance",
+    "notebook import/export integration"
+  ]
+}
