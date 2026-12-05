@@ -31,3 +31,17 @@
 .m02-hint{padding:.5rem .75rem;border-inline-start:3px solid var(--accent,#2559db)}
 @media print{.m02-lab button,.m02-lab .m02-actions,.m02-lab details{display:none}}
 @media(max-width:600px){.m02-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.m02-lab .m02-actions>*{flex:1 1 auto}}
+
+/* P2-R: original labelled SVG stage, selection and inspection kept separate. */
+.m02-stage-scroll{max-width:100%;overflow:auto;position:relative;padding:4px}
+.m02-stage{position:relative;width:100%;max-width:640px;aspect-ratio:640 / 340;background:#fff;border:1px solid #64748b;border-radius:6px;box-sizing:border-box}
+.m02-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.m02-stage-expanded .m02-stage{width:640px;max-width:none}
+.m02-lab .m02-marker{position:absolute;transform:translate(-50%,-50%);min-height:24px;min-width:24px;padding:1px 4px;font-size:12px;font-weight:700;line-height:1.2;border:1px solid #475569;background:#fff;color:#162333;border-radius:3px;z-index:1}
+.m02-lab .m02-marker-joint{border-radius:50%}
+.m02-lab .m02-marker[aria-pressed=true]{border:3px double #162333;background:#fef08a;color:#162333;z-index:2}
+.m02-marker-list{display:flex;flex-wrap:wrap;gap:.4rem;min-width:0;margin:.6rem 0;padding:.5rem;border:1px solid var(--border,#94a3b8)}
+.m02-lab .m02-marker-list button[aria-pressed=true]{border:3px double currentColor;font-weight:700}
+.m02-star{max-width:320px;width:100%;height:auto}
+@media(max-width:600px){.m02-stage-scroll:not(.m02-stage-expanded) .m02-marker{min-width:18px;min-height:18px;font-size:11px;padding:0}.m02-marker-list button{flex:1 0 72px}}
+@media print{.m02-stage .m02-marker,.m02-marker-list{display:none}}

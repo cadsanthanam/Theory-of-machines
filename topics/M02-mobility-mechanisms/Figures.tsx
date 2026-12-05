@@ -1,20 +1,44 @@
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {assetUrls,caseArtwork,teachingArtwork,bodyLabel,jointLabel} from './artwork';
+import {assetUrls,caseArtwork,bodyLabel,jointLabel} from './artwork';
+import {anchors,allowFigure,matchesKind,selectLabel,selected,selectionFields} from './presentation';
+import type {Marker} from './presentation';
 import {findCase,jointNames} from './catalogue';
 import type {Block,Field} from './lesson';
 import type {Response} from './answers';
 import type {MobilityResult} from './model';
 
 export function Diagram({file,alt,role='teaching'}:{file:string;alt:string;role?:'teaching'|'prompt'|'solution'}){
- const url=assetUrls[file];if(!url||role==='prompt'&&teachingArtwork[file])return null;
+ const url=assetUrls[file];if(!url||!allowFigure(file,role))return null;
  return <figure className="m02-figure"><img src={url} alt={alt}/><details><summary>Enlarge diagram</summary><div className="m02-enlarge"><img src={url} alt={alt}/></div></details></figure>;
 }
-export function CaseFigure({caseId,alt}:{caseId:string;alt?:string}){
- const a=caseArtwork(caseId),[incidence,setIncidence]=useState(false);
- return <section aria-label="Mechanism drawing"><div className="m02-actions"><button aria-pressed={!incidence} onClick={()=>setIncidence(false)}>Mechanical view</button><button aria-pressed={incidence} onClick={()=>setIncidence(true)}>Connection view</button></div>
- <Diagram role="prompt" file={incidence?a.incidence:a.primary} alt={incidence?a.incidenceDescription:alt??a.accessibleDescription}/>
- <p className="m02-caption">{a.metric&&!incidence?'Equal-aspect geometry. Lengths in metres.':'Illustrative schematic — not to scale.'}</p></section>;
+export function CaseFigure({caseId,alt,fields=[],response={},onChange,data,disabled=false}:{caseId:string;alt?:string;fields?:readonly Field[];response?:Response;onChange?:(v:Response)=>void;data?:MobilityResult;disabled?:boolean}){
+ const a=caseArtwork(caseId),[incidence,setIncidence]=useState(false),[expanded,setExpanded]=useState(false),[target,setTarget]=useState('inspect'),[inspection,setInspection]=useState<{kind:Marker['kind'];id:string}|null>(null),[equivalents,setEquivalents]=useState(false);
+ const expandButton=useRef<HTMLButtonElement>(null),fitButton=useRef<HTMLButtonElement>(null);
+ const choices=selectionFields(fields),field=choices.find(f=>f.key===target),file=incidence?a.incidence:a.primary;
+ const list=[...Object.entries(a.bodyLabels).map(([label,id])=>({kind:'body' as const,id:String(id),label})),...Object.entries(a.jointLabels).map(([label,id])=>({kind:'joint' as const,id,label}))];
+ const show=(m:{kind:Marker['kind'];id:string})=>!field||matchesKind(field,m.kind);
+ const pressed=(m:{kind:Marker['kind'];id:string})=>field?selected(response,field,m.id):inspection?.kind===m.kind&&inspection.id===m.id;
+ const choose=(m:{kind:Marker['kind'];id:string})=>{if(disabled||!show(m))return;if(field&&onChange)onChange(selectLabel(caseId,field,response,m.kind,m.id));else setInspection(old=>old?.kind===m.kind&&old.id===m.id?null:m);};
+ const label=(m:{kind:Marker['kind'];label:string})=>(field?'Select ':'Inspect ')+m.kind+' '+m.label;
+ const points=anchors[file]??[];
+ const common=inspection?.kind==='joint'?inspection.id:typeof response.commonJoint==='string'?response.commonJoint:undefined;
+ // Only owner-returned binary pairs; layout is schematic and not a solved physical geometry.
+ const starPairs=data?.equivalentPairs.filter(pair=>pair.type==='R'&&(!common||pair.joint===common))??[];
+ const starBodies=[...new Set(starPairs.flatMap(pair=>pair.members))].sort((x,y)=>x-y);
+ const starPosition=(id:number)=>{const index=starBodies.indexOf(id),theta=2*Math.PI*index/Math.max(starBodies.length,1)-Math.PI/2;return [160+95*Math.cos(theta),120+78*Math.sin(theta)];};
+ return <section aria-label="Mechanism drawing"><div className="m02-actions"><button aria-pressed={!incidence} onClick={()=>setIncidence(false)}>Mechanical view</button><button aria-pressed={incidence} onClick={()=>setIncidence(true)}>Connection view</button>
+ <button ref={expandButton} aria-pressed={expanded} onClick={()=>{setExpanded(true);requestAnimationFrame(()=>fitButton.current?.focus());}}>Enlarge diagram</button><button ref={fitButton} disabled={!expanded} onClick={()=>{setExpanded(false);requestAnimationFrame(()=>expandButton.current?.focus());}}>Fit diagram</button></div>
+ {choices.length>0&&<label>Diagram selection mode<select value={field?.key??'inspect'} disabled={disabled} onChange={e=>setTarget(e.target.value)}><option value="inspect">Inspect without changing the response</option>{choices.map(f=><option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}
+ <div className={'m02-stage-scroll'+(expanded?' m02-stage-expanded':'')} tabIndex={expanded?0:undefined} aria-label={expanded?'Scrollable enlarged diagram':undefined}>
+ <div className="m02-stage"><img src={assetUrls[file]} alt={incidence?a.incidenceDescription:alt??a.accessibleDescription}/>
+ {points.filter(show).map(m=><button key={m.kind+':'+m.id} type="button" className={'m02-marker m02-marker-'+m.kind} style={{left:(m.x/640*100)+'%',top:(m.y/340*100)+'%'}} aria-label={label(m)} aria-pressed={pressed(m)} disabled={disabled} onClick={()=>choose(m)}>{m.label}</button>)}</div></div>
+ <p className="m02-caption">{a.metric&&!incidence?'Equal-aspect geometry. Lengths in metres.':'Illustrative schematic — not to scale.'}</p>
+ <fieldset className="m02-marker-list"><legend>{field?'Select in the diagram or list':'Inspect a label in the diagram or list'}</legend>{list.filter(show).map(m=><button key={m.kind+':'+m.id} type="button" aria-label={label(m)} aria-pressed={pressed(m)} disabled={disabled} onClick={()=>choose(m)}>{m.kind==='body'?'Body ':'Location '}{m.label}</button>)}</fieldset>
+ {!points.length&&<p>Use the connection view or label list to inspect the specified restrictions.</p>}
+ {data&&<><button type="button" aria-pressed={equivalents} onClick={()=>setEquivalents(v=>!v)}>Equivalent connections</button>{equivalents&&<section aria-label="Equivalent connections"><h4>Binary revolute equivalents</h4><p>Each line represents an equivalent connection, not a new physical pin. Select a joint to inspect its connections.</p>
+ {starPairs.length>0?<><svg className="m02-star" viewBox="0 0 320 240" role="img" aria-label="Schematic of the admitted equivalent revolute connections">{starPairs.map((pair,i)=>{const [x1,y1]=starPosition(pair.members[0]!),[x2,y2]=starPosition(pair.members[1]!);return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="2"/>;})}{starBodies.map(id=>{const [x,y]=starPosition(id);return <g key={id}><circle cx={x} cy={y} r="16" fill="white" stroke="#162333"/><text x={x} y={y+5} textAnchor="middle" fill="#162333">{bodyLabel(caseId,id)}</text></g>;})}</svg><ul>{starPairs.map((pair,i)=><li key={i}>Location {jointLabel(caseId,pair.joint)}: {pair.members.map(id=>bodyLabel(caseId,id)).join(' — ')}</li>)}</ul></>:<p>No revolute equivalents at the selected location.</p>}</section>}</>}
+ </section>;
 }
 export function Blocks({blocks,role='teaching'}:{blocks:readonly Block[];role?:'teaching'|'prompt'|'solution'}){
  return <>{blocks.map((b,i)=>{switch(b.kind){
