@@ -1,0 +1,368 @@
+{
+  "method": "Independent JS set-union/consecutive-member reference replay from actual SSOT rows, compared with pinned B06 fixture data; not execution of authored TypeScript or Vitest",
+  "baseline": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "fixtures": [
+    {
+      "id": "M02-F01",
+      "counts": [
+        4,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F02",
+      "counts": [
+        5,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F03",
+      "counts": [
+        4,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F04",
+      "counts": [
+        4,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F05",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F06",
+      "counts": [
+        0,
+        1
+      ],
+      "components": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F07",
+      "counts": [
+        2,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F08",
+      "counts": [
+        2,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F09",
+      "counts": [
+        7,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F10",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F11",
+      "counts": [
+        0,
+        0
+      ],
+      "components": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F12",
+      "counts": [
+        1,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F13",
+      "counts": [
+        2,
+        1
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F14",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F15",
+      "counts": [
+        2,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F16",
+      "counts": [
+        2,
+        1
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F17",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F18",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F19",
+      "counts": [
+        2,
+        1
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F20",
+      "counts": [
+        2,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F21",
+      "counts": [
+        4,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F22",
+      "counts": [
+        4,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "M02-F23",
+      "counts": [
+        3,
+        0
+      ],
+      "components": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "pass": 23,
+  "fail": 0
+}

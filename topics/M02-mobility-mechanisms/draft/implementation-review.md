@@ -1,0 +1,17 @@
+# M02 P0 candidate implementation checkpoint
+
+P0 bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c; direct parent B06 526e38f394035c724acbb8c70f8836ffe3b7ad82; runtime ancestor 553a49a2f4c7564d15c1b1cfc318a47d62aead02. Q3a owner authorization verified. Original master d572d394dee2c0eaab2458b838c41de24042039f; P0 master 92fafb302df890c631cbe05f70ec4aeeccde919b. Six workflow triggers inspected, none matches implementation/m02. D1–D6 open, no formal T1–T4 or M01 Q4 acceptance.
+
+Exact pinned topic artifacts: SSOT 3c546450f24e88b9cfc09c0e21035929def18e29; content b11a531a2b7a00412aa55c1c99e76b4bfa913885; fixtures 90d69357e49ffefaa8a214c6a988597093049acb; historical d1399246f0452ee67bfa24762c6e4caab3f4672b; editorial review 75638f5899fc4611df3ef86126ef00864c9ab27e; ledger 2dad54d0219335fd3f3e835727f4a518040fab84. No academic file amended. Model 0.2.0-draft; content 0.5.0-editorial-draft. No numerical prerequisite API; M01 concepts only.
+
+## Implemented initial coherent slice
+
+- SSOT §2.2–2.4: catalogue literal inputs derived from all 23 SSOT incidence rows; independent current fixture comparison. Static model computes incidence inventory, bounded bipartite traversal, sorted canonical equivalences, signed nominal and exact named exception results. Invalid input strict metadata and JSON; no arbitrary graph admission, query, cursor, pose or animation.
+- S2/S3: run adapter uses shared createRun, canonical SHA-256 and immutable JSON; session uses shared LatestRunAdmission, invalid/stale suppression, diagnostic-only state, history/undo/reset. No failure admitted as valid scientific run.
+- Topic-local model tests authored for all 23 expected results, independent graph/count invariance, malformed inputs, identity and latest-request handling. Actual isolated reference replay: 23/23 PASS, see implementation-reference.json; not execution of model.ts or Vitest.
+
+Local command git ls-remote https://github.com/cadsanthanam/Theory-of-machines.git refs/heads/review/parallel-runtime-p0 returned exit 128: Could not resolve host github.com. Installed Node v22.16.0, npm 10.9.2, tsc 5.8.3; required Node 24.23.0/npm 11.21.3, locked npm ci and pinned Vitest/Playwright unavailable. No test reports, no runtime test claim. No CI.
+
+## Remaining/blocked at this checkpoint
+
+Native lesson/manifest/view, all activity and practice/assessment interactions, durable exposure/progress and evidence/CSV, browser tests, integration are not yet implemented at this checkpoint. The shared notebook API only has ordinary deletable records and merge/import; it has no atomic durable exposure/attempt ledger that survives individual deletion, merges imports conservatively, and distinguishes historical local independence. Do not award independent mastery until coordinator supplies this shared facility. Draft registry is intentionally excluded: scripts/generate-catalogue.mjs only permits M01 review; scripts/verify-dist.mjs allowlists JS/CSS/woff2, not SVG assets, and enforces baseline-specific home/bundle guards. Coordinator must separately authorize isolated review selection, exact SVG allowlisting and bundle budget/route isolation regression; retain M01-only preview and production guards now. Existing 45+45 floors and mandatory suite checks untouched. Formal science/faculty, rights, original-material licensing, syllabus, visual/2D, device, security/performance and predecessor gates remain open. No public preview or deployment.
