@@ -84,3 +84,75 @@ Authored five Vitest files: model (69 cases including generated fixture/schema c
 - `topic.ts` — `cb01cf81cfb3b31575ef15c682b63da48ae22fa7`
 
 No code outside M08, no deletions, no pinned academic asset or evidence modifications, no forced update/merge/promotion/CI dispatch. Final branch and workflow-run checks must be done against the final audit commit after this append.
+
+
+## P2-R — static construction and evidence repair checkpoint (2026-12-05)
+
+**Disposition: repaired topic-local draft candidate; not qualified for release or integration.**
+Exact standalone instruction: `docs/p2-prompts/M08.md` at P2 commit `e457ec934f9278c38f0f017e6de1f9ff1112594c`, blob `9a0f670f122430ba8589be1d8469d35ac952c42d`; central report blob `3905d8f39279c67a38d53845122f65471ae8fdcb`; shared plan blob `350f8e3ab857e1e6b6210cdb0821e0e6309918d1`. Starting implementation `1031bffaffd04c60e44bcc32c06f4620119511dc`; P0 `bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c`. Q3a only. No owner, version, registry, shared contract, approval, workflow, or deployment changes.
+
+### Implemented and traced
+
+| Requirement | Implementation | Evidence and limit |
+|---|---|---|
+| Learner-created chord, midpoint, bisector, intersection, signed offset, circle; measurement before Check | construction.ts, Workbench.tsx; canonical measurement tied to current construction; free pointer and typed placement | construction.test.ts and executed static probe; browser qualification pending |
+| Parent edits invalidate dependent objects, measurement and stale checks; exact reset and undo | construction.ts, session.ts, Workbench.tsx | construction/session tests; executed parent invalidation comparisons |
+| No solution-based fit or snapping; common scale and pan/zoom | drawing-frame.ts, Workbench.tsx, lesson.css, Lab.tsx | drawing-case.test.ts, executed transform comparisons; device calibration pending |
+| A001: +40, 0, -40 mm and comparison | Lab.tsx, evidence.ts, three independently checked constructions, common frame | evidence.test.ts, isolated replay, authored candidate browser case |
+| A002: valid triple and three rejected triples | Lab.tsx, evidence.ts: target-only view, diagnostic code/status/rank, restore, never invented result | evidence.test.ts, isolated replay, authored candidate browser case |
+| P001–P004 | Lab.tsx/Workbench.tsx, problem-specific givens, measured construction, numeric response, side or rank as applicable, exact case link | model/construction/evidence tests and isolated replay; browser suite authored |
+| P009 primary/reserve | Lab.tsx/evidence.ts, formative classification plus reason | isolated evidence replay for both variants |
+| P010 primary/reserve | Lab.tsx/evidence.ts, two measured constructions and three diagnostic replacements; check before reveal, explicit reveal before result-bearing notebook save | isolated replay both variants; browser cases authored |
+| P005–P008, P011–P012; A003/A004/A007/A008 | preserved conditional study only | blocked owner, no executable guide |
+| Exact input links and restoration | case-link.ts, Lab.tsx, 2048-character cap, strict snapshot validation, no result or personal data in link | drawing-case.test.ts and browser test authored; not executed in locked stack |
+| Checked evidence/CSV/print/backup | evidence.ts schema 2, Lab.tsx; measured construction, result, assumptions, re-solve; v1 historical read-only; CSV per target and blank invalid values | executed evidence replay; print is explicitly not physically calibrated; actual shared IndexedDB and browser pending |
+| Independent mastery | never grants independent credit | both variants replayed; durable exposure tracking remains a shared blocker |
+
+### Content and figures
+
+Pinned SSOT `e67a1b4d33e95e2308b08bc6b658a4d602f59733`; manuscript `23d6f3852c86b31f1f3655de9b62c0cf1a6f42dc`; fixture bank `623286a67bf551da7dd7df7e194f4a0e42e96049`; lesson role map `e017170b00d457ca3b9b4e12ac1a300166776d52` unchanged. Actual source scan: 6 sections, 12 problems, 16 variants, 8 stable activities, 52 figure occurrences and 44 unique original SVGs, all source spans match. All 44 SVG source files inspected for visible labels, metadata and unsafe embedded script/image/event/external references; no such unsafe occurrence found in that scan. No rendered screenshot or visual browser claim. Initial question/hint/common role scan found zero assessment answer SVG references. This is a source-level check, not a browser leak test.
+
+Figure-to-role/test mapping (lesson.ts contains exact per-occurrence spans; lesson.test.ts checks role integrity, candidate browser tests exercise reveal and masking):
+- Introduction F00; Concepts F05, F02a/b/c, F06 feedback, F03a/b, F07, F01, R3-givens, F08, F09.
+- A001 F02a; A002 F03a; A003 BDEF givens and F04-R3-result feedback; A004 F10 feedback.
+- P001 F02a/F02c; P002 P002 givens/answer; P003 F03a/b; P004 P004 givens/answer.
+- P005 R2 givens/answer; P006 S2 givens/answer; P007 R3 givens, F04a-A-construction, F04b-B-construction, F04-R3-result; P008 S3 givens/answer.
+- P009 no figure; P010 primary/reserve P010a/b two/three givens and corresponding answer assets; P011 T3/V049 givens/answers; P012 V031/V032 givens/answers. All conditional figures remain study-only. No historical asset overwritten.
+
+### Actual executed checks (new, not cumulative)
+
+- `draft/p2r-static-results.json` blob `384ed4e21b973cf5f0bddf521c46f2a7cd6020bf`: **1,396 comparisons, zero failures**. 331 fixture checks covering all 51 static records (25 valid, 26 rejected); 179 construction checks; 66 drawing-frame checks; 14 schema checks; 6 adjacent binary64 boundary checks; 800 known-circle comparisons (160 independent dyadic circles under rotation/translation). Actual source bodies in V8, limited type-syntax removal, actual shared canonical JSON and immutable copy; no real run hashing/admission, TS compiler or test runner. Initial harness syntax error and 25 false failures from accidentally changing strict inequality during non-null erasure were diagnosed, corrected in the harness, then rerun. Production predicates were not changed to satisfy those failures. Corrected result retains source hashes and per-case results.
+- `draft/p2r-evidence-results.json` blob `78172b0552a1e68368a342bc518dd8e924ca380c`: **46 comparisons, zero failures**. All six static problems (including primary/reserve of P009/P010), both investigations, tampering, missing measurement, diagnostic CSV, v1 historical handling, explicit reveal guard, Explore backup and CSV. Actual shared codec with explicit UTF8 and deterministic canonical-input identity shims; not a Web Crypto/admission/IndexedDB test. Hash-pinned replay script: `node topics/M08-mechanism-synthesis/tests/p2r-evidence-probe.mjs` from repository root. The probe function was actually run in V8; Node file invocation remains unexecuted.
+- Authored tests: 106 generated unit cases across six test files, six baseline isolation cases and 25 candidate browser cases. Counts refer to authored cases only, not actual Vitest/Playwright execution. Historical P2 204 cases/804 comparisons and earlier evidence preserved, not counted as new passes.
+- Environment probe: Node v22.16.0; npm 10.9.2; TypeScript 5.8.3. `git ls-remote https://github.com/cadsanthanam/Theory-of-machines.git refs/heads/implementation/m08` exit 128, Could not resolve host github.com. Pinned Node 24.23.0/npm 11.21.3/TS 5.9.3 and locked dependency install unavailable. No npm ci, lint, complete typecheck, build, Vitest, Playwright, screenshots or physical print/device test executed. No GitHub Actions invoked.
+
+### Explicit blocked or partial requirements and decisions
+
+- No continuous guidance until independently accepted immutable M03-planar-four-bar-exact-continuous owner 0.2.0-draft provides certified regularIntervals/component IDs/seamRegular and exact target queries, directed unwrapped travel without sub-ULP gap coalescence, whole-interval transmission/mounting proof. All 35 conditional and 3 analytical records, 21 grids, 53 families, V052/V053 and V046 exact zero-ground classification retained. No M07 dependency and no fabricated guide status.
+- No shared exposure ledger, independent mastery credit, secure examination claim or durable cross-reload assessment draft restoration. In-memory variant drafts only; exact link restores input, not full learner objects. Explore confirms certain parameter/case changes but unsaved work can still be lost on shell navigation. Full compass-arc interaction and physical calibration remain open.
+- Registry remains draft, existing semver alias and omitted optional modelApiVersion retained rather than changing shared metadata semantics. Coordinator must authorize exact version mapping, SVG build allowlist and MIME, notebook planar presentation and candidate browser integration. Rights, faculty, visualization, prerequisite, D1–D6, M01 F05, Q3/Q4 and T1–T4 gates remain open.
+- Implementation choices within Q3a: require explicit measurement to Check, use canonical geometry binding rather than pixel tolerance, use schema 2 additive evidence and historical read-only v1, require explicit reveal for P010 result-bearing notebook save, preserve input-only links rather than inventing shared draft persistence. No deployment, release or merge.
+
+### Changed source/evidence blobs at pre-review head `81c491b497c57df1382747a2bdf7022e4c73e4a4`
+
+- `Lab.tsx` — `d488c66e85b9e8d33ea5b1cbd30ea2c7409182ec`
+- `Workbench.tsx` — `260e02bea882012b4255c3bb8d7ef9bd30e7f1c1`
+- `case-link.ts` — `31c64535db3ff42beb86ab239f4c58998211ae83`
+- `construction.ts` — `0fb630d1e5c492b31bb7c52596c2241463bac472`
+- `draft/p2r-evidence-results.json` — `78172b0552a1e68368a342bc518dd8e924ca380c`
+- `draft/p2r-static-results.json` — `384ed4e21b973cf5f0bddf521c46f2a7cd6020bf`
+- `drawing-frame.ts` — `3d005302b3109c83d27aedebc9ed8812e9133afc`
+- `evidence.ts` — `269409a59f4b9515b4021042ee22e4e201339bdb`
+- `lesson.css` — `ba05da5301c3f889fc929c9e63204af67cb1cf78`
+- `model.ts` — `a80aa82b782d0ff331460aec9bdfbcbf00b16e81`
+- `session.ts` — `3c656dd9a1d31ef5b2af20ca5a4b5f9c97dd208c`
+- `tests/construction.test.ts` — `72ca5f1524c3d700bb7b1af924c346079ef8fc86`
+- `tests/drawing-case.test.ts` — `82aebd7edeedf662bfe91b3fc8dacf2e32fd382a`
+- `tests/evidence.test.ts` — `f96dce238539a03f97472be3363b743e1f01ea27`
+- `tests/integration/m08.spec.ts` — `0e9e46a8cba7aa0c40fa134415b646b6b00c8e6d`
+- `tests/lesson.test.ts` — `9d33394d30320a7ed1f88a22d4d13510c1c6f41e`
+- `tests/model.test.ts` — `095870d7f8c3da195c5d18ade90a8cb01e96a001`
+- `tests/p2r-evidence-probe.mjs` — `0e236d1465048174711c612a151515ad1caf8a41`
+- `tests/session.test.ts` — `33111eef973e5b5758051839910403cce7fc46cc`
+
+All 601 baseline P0 blobs compared unchanged before this append; historical implementation files not overwritten except surgical source edits and this appended review. No deletions or non-topic edits. Final branch/tree and Actions verification follows the audit commit.
