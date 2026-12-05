@@ -56,11 +56,11 @@ export async function execute(src,d){
  const c=new Function('canonicalJson','immutableJson',codec+';return {csv,exact,plain,validateRecord,utf8Size,parseBackup,backupParts,mergeRecords}')(canonicalJson,immutableJson);
  let e=strip(cut(src[d+'evidence.ts'],'export const topicTitle'));
  e=change(e,[
-  ...fn([['recordProvenance','appCommit:string,buildId:string',''],['revalidateCapture','raw:unknown',':Promise<Capture>'],['strings','raw:unknown',':Answers'],['assistance','raw:unknown',':Assistance'],['captureGroups','raw:unknown',':Promise<Captures>'],['sampleCsv','run:MechanismRun',':string'],['scientificExport','c:Capture,appCommit:string,buildId:string',''],['parseRunExport','text:string',':Promise<Capture>'],['attemptData','id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string,buildId:string',''],['observationData','id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance,appCommit:string,buildId:string',''],['poseRows','p:Pose',':[string,string][]'],['inspectNotebookRecord','raw:ReviewRecord',':Promise<NotebookPresentation>'],['freeObservationData','c:Capture,appCommit:string,buildId:string','']]),
+  ...fn([['recordProvenance','appCommit:string,buildId:string',''],['revalidateCapture','raw:unknown',':Promise<Capture>'],['strings','raw:unknown',':Answers'],['assistance','raw:unknown',':Assistance'],['captureGroups','raw:unknown',':Promise<Captures>'],['sampleCsv','run:MechanismRun',':string'],['scientificExport','c:Capture,appCommit:string,buildId:string',''],['parseRunExport','text:string',':Promise<Capture>'],['attemptData','id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string,buildId:string',''],['observationData','id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance,appCommit:string,buildId:string',''],['poseRows','p:Pose',':[string,string][]'],['cycleRows','c:Capture',':[string,string][]'],['inspectNotebookRecord','raw:ReviewRecord',':Promise<NotebookPresentation>'],['freeObservationData','c:Capture,appCommit:string,buildId:string','']]),
   ['(a:unknown,b:unknown)=>','(a,b)=>'],['assert(ok:unknown,message:string):asserts ok','assert(ok,message)'],["near(a:unknown,b:unknown,path=''):boolean","near(a,b,path='')"],
   [' as Answers',''],[' as Assistance',''],['const out:Record<string,Capture[]>={}','const out={}'],['const rows:(string|number)[][]=','const rows='],['const raw:unknown=','const raw='],['const rows:[string,string][]=[]','const rows=[]']
- ]).replace(/ as Mode/g,'');
- const ev=new Function('canonicalJson','immutableJson','csv','exact','plain','validateRecord','utf8Size','query','readSnapshot','buildRun','checkProblem','checkActivity','contentVersion','problems','activities','modeName',e+';return {attemptData,observationData,freeObservationData,inspectNotebookRecord,revalidateCapture,sampleCsv,scientificExport,parseRunExport,topicTitle}')(canonicalJson,immutableJson,c.csv,c.exact,c.plain,c.validateRecord,c.utf8Size,model.query,model.readSnapshot,buildRun,learn.checkProblem,learn.checkActivity,contentVersion,problems,activities,mode=>mode==='M05-CSL'?'Crank and slotted lever':'Whitworth');
+ ]).replace(/ as Mode/g,'').replace(/ as const/g,'').replace(/ as \[string,string\]/g,'');
+ const ev=new Function('canonicalJson','immutableJson','csv','exact','plain','validateRecord','utf8Size','query','readSnapshot','buildRun','checkProblem','checkActivity','problemFields','activityFields','contentVersion','problems','activities','modeName',e+';return {attemptData,observationData,freeObservationData,inspectNotebookRecord,revalidateCapture,sampleCsv,scientificExport,parseRunExport,topicTitle}')(canonicalJson,immutableJson,c.csv,c.exact,c.plain,c.validateRecord,c.utf8Size,model.query,model.readSnapshot,buildRun,learn.checkProblem,learn.checkActivity,learn.problemFields,learn.activityFields,contentVersion,problems,activities,mode=>mode==='M05-CSL'?'Crank and slotted lever':'Whitworth');
  const result={method:'Explicit TS syntax erasure of fetched source; actual canonical JSON/immutable and notebook codec; canonical string identity shim and equivalent UTF-8 length substitute. No Web Crypto, full compiler, Vitest, browser or IndexedDB.',counts:{},failures:[],caseResults:[],learning:[]};let kind='science';
  function check(ok,label,actual,expected){result.counts[kind]=(result.counts[kind]??0)+1;if(!ok)result.failures.push({label,actual,expected})}
  const unwrap=x=>x&&typeof x==='object'&&'valueSI'in x?x.valueSI:x;
@@ -156,9 +156,53 @@ export async function execute(src,d){
  await rejects(()=>ev.revalidateCapture({...cap,run:{...cap.run,runId:'forged'}}),'corrupt identity');
  await rejects(()=>ev.parseRunExport(JSON.stringify({...raw,contentVersion:'invalid'})),'invalid content version');
  const csv=ev.sampleCsv(cap.run).trim().split('\r\n');check(Number(csv[1].split(',')[0])===0&&Number(csv.at(-1).split(',')[0])===model.TAU,'CSV seam',csv.length,'exact endpoints');
+
+ // Independent assessment keys from the pinned fixture fields, not from the grading implementation.
+ kind='key audit';
+ const rowsById=new Map(fixture.cases.map(x=>[x.id,x]));
+ function fieldCheck(fields,key,expected,tolerance){const f=fields.find(x=>x.key===key);check(!!f&&typeof f.expected===typeof expected&&(typeof expected==='number'?Math.abs(f.expected-expected)<=tolerance:f.expected===expected),'field '+key,f?.expected,expected)}
+ function timingKeys(fields,prefix,id,extrema=false,ratio=true,angles=true){
+  const e=rowsById.get(id).expected;
+  fieldCheck(fields,prefix+'stroke',1000*e.stroke,1e-7);
+  fieldCheck(fields,prefix+'cutTime',e.cutTime,1e-10);fieldCheck(fields,prefix+'returnTime',e.returnTime,1e-10);
+  if(extrema){fieldCheck(fields,prefix+'min',1000*e.ramMin,1e-7);fieldCheck(fields,prefix+'max',1000*e.ramMax,1e-7)}
+  if(ratio)fieldCheck(fields,prefix+'ratio',e.ratio,1e-9);
+  if(angles){fieldCheck(fields,prefix+'cutAngle',e.cutAngle*180/Math.PI,1e-7);fieldCheck(fields,prefix+'returnAngle',e.returnAngle*180/Math.PI,1e-7)}
+ }
+ timingKeys(learn.problemFields('M05-P002'),'','F-C3');
+ timingKeys(learn.problemFields('M05-P004'),'','F-W3',true,false);
+ const p6=learn.problemFields('M05-P006');fieldCheck(p6,'r',1000*rowsById.get('F-C4').snapshot.parametersSI.r,1e-7);fieldCheck(p6,'d',1000*rowsById.get('F-W4').snapshot.parametersSI.d,1e-7);timingKeys(p6,'c-','F-C4',false,false,false);timingKeys(p6,'w-','F-W4',false,false,false);
+ const p7=learn.problemFields('M05-P007');for(const prefix of ['first-','second-']){
+  for(const [key,v] of Object.entries({centre:'C',pivot:'O',block:'B',pin:'P',ram:'R',crank:'CB',slot:'Strip through O, B and P',rod:'PR',reason:'B slides; OP stays fixed'}))fieldCheck(p7,prefix+key,v,0);
+  fieldCheck(p7,prefix+'inside',prefix==='first-'?'Outside driver circle':'Inside driver circle',0);fieldCheck(p7,prefix+'motion',prefix==='first-'?'Rocks between limits':'Turns continuously',0);fieldCheck(p7,prefix+'event',prefix==='first-'?'OB tangent to driver circle':'OP horizontal',0)
+ }
+ const p8=learn.problemFields('M05-P008');for(const [key,v] of Object.entries({sum:360,q:11/7,tc:11/12,tr:7/12,vc:-3/25,vr:33/175}))fieldCheck(p8,key,v,1e-10);timingKeys(p8,'c-','F-A008C');timingKeys(p8,'w-','F-A008W');
+ const p9=learn.problemFields('M05-P009',{csl:[capture('F-C5typed')],wh:[capture('F-W5typed')]});fieldCheck(p9,'c-stroke',rowsById.get('F-C5typed').expected.stroke*1000,1e-7);fieldCheck(p9,'w-stroke',rowsById.get('F-W5typed').expected.stroke*1000,1e-7);
+ const a2=learn.activityFields('M05-A002',{});for(const step of learn.activitySteps['M05-A002']){
+  const prefix=step.key+'-',e=rowsById.get(step.required).expected,omega=rowsById.get(step.required).snapshot.parametersSI.omega;timingKeys(a2,prefix,step.required,true);for(const [key,v] of Object.entries({thetaMin:e.thetaMin*180/Math.PI,thetaMax:e.thetaMax*180/Math.PI,tMin:e.thetaMin/omega,tMax:e.thetaMax/omega,period:e.period,cutSpeed:Math.abs(e.meanCutVelocity),returnSpeed:Math.abs(e.meanReturnVelocity)}))fieldCheck(a2,prefix+key,v,1e-7)
+ }
+ const a3=learn.activityFields('M05-A003',{csl:[capture('F-C2')],wh:[capture('F-W2')]});for(const [prefix,id,key] of [['csl-','F-C2','r'],['wh-','F-W2','d']]){const r=rowsById.get(id);fieldCheck(a3,prefix+'dimension',r.snapshot.parametersSI[key]*1000,1e-7);timingKeys(a3,prefix,id,false,true,false)}
+ // Exercise actual session and latest-admission class with only identity and AbortController substitutes.
+ kind='session';
+ let admission=strip(cut(src['src/shared/run-admission.ts'],'export class LatestRunAdmission')).replaceAll('private ','');
+ admission=change(admission,[['class LatestRunAdmission<P,O>','class LatestRunAdmission'],['active:AbortController|null=','active='],['cancel():void','cancel()'],['request(snapshot:Snapshot<P>,build:RunBuilder<P,O>):Promise<Admission<P,O>>','request(snapshot,build)']]);
+ const AbortShim=class{constructor(){this.signal={aborted:false}}abort(){this.signal.aborted=true}};
+ const snapshotIdentity=async input=>canonicalJson(input);
+ const LatestRunAdmission=new Function('canonicalJson','immutableJson','snapshotIdentity','AbortController',admission+';return LatestRunAdmission')(canonicalJson,immutableJson,snapshotIdentity,AbortShim);
+ let session=strip(cut(src[d+'run.ts'],'export const defaults=')).replace(/^type Saved=.*$/gm,'').replace(/^type SessionState=.*$/gm,'').replaceAll('private ','');
+ session=change(session,[['(mode:Mode):Parameters=>','(mode)=>'],['modeOf(s:Snapshot<Parameters>):Mode','modeOf(s)'],['buildRun(input:Snapshot<Parameters>):Promise<MechanismRun>','buildRun(input)'],['state:SessionState;','state;'],['history:Saved[]=[]','history=[]'],['lastAdmitted:Saved|null=null','lastAdmitted=null'],['new Set<()=>void>()','new Set()'],['new LatestRunAdmission<Parameters,Cycle>()','new LatestRunAdmission()'],["constructor(initial:Mode='M05-CSL')","constructor(initial='M05-CSL')"],['subscribe=(listener:()=>void)=>','subscribe=(listener)=>'],['publish(patch:Partial<SessionState>)','publish(patch)'],['let input:Snapshot<Parameters>;','let input;'],['invalidate(message:string)','invalidate(message)'],['commit(mode:Mode,parameters:Parameters,cursor=this.state.cursor,remember=true)','commit(mode,parameters,cursor=this.state.cursor,remember=true)'],['switchMode(mode:Mode)','switchMode(mode)'],['setRate(rate:number)','setRate(rate)'],['seek(cursor:number)','seek(cursor)'],['step(direction:-1|1)','step(direction)'],['tick(seconds:number)','tick(seconds)']]);
+ const createRun=async(raw,validate,solve)=>{const input=immutableJson(validate(immutableJson(raw))),runId=await snapshotIdentity(input),result=immutableJson(solve(input));return Object.freeze({runId,input,result})};
+ const {QuickReturnSession,defaults}=new Function('createRun','canonicalJson','immutableJson','LatestRunAdmission','readSnapshot','solve','query','snapshot','TAU','STEP',session+';return {QuickReturnSession,defaults}')(createRun,canonicalJson,immutableJson,LatestRunAdmission,model.readSnapshot,model.solve,model.query,model.snapshot,model.TAU,model.STEP);
+ const s=new QuickReturnSession();await s.start();const first=s.capture();
+ s.seek(model.TAU);check(s.capture().run.runId===first.run.runId&&s.capture().cursorSI===model.TAU,'cursor identity',s.capture().cursorSI,model.TAU);
+ s.togglePlay();await rejects(()=>s.capture(),'playing capture rejected');s.pause();
+ const p=s.commit('M05-WH',defaults('M05-WH')),bad=s.commit('M05-CSL',{...defaults('M05-CSL'),r:.3});await Promise.all([p,bad]);check(s.getSnapshot().status==='invalid','obsolete valid request cannot replace latest invalid',s.getSnapshot().status,'invalid');await rejects(()=>s.capture(),'invalid capture');
+ await s.commit('M05-WH',defaults('M05-WH'),model.TAU);const good=s.capture();s.togglePlay();s.tick(Number.MAX_VALUE);s.pause();check(Number.isFinite(s.capture().cursorSI)&&s.capture().run.runId===good.run.runId,'large finite elapsed safe',s.capture().cursorSI,'finite');
+ s.invalidate('Editing');await rejects(()=>s.capture(),'edit invalidation');s.stop();await rejects(()=>s.capture(),'stopped capture');
  return {...result,validCases:fixture.cases.length,referenceQueries:oracleQueries,gridQueries,maxClosure,maxOracleError}
+
 }
 const d="topics/M05-quick-return-mechanisms/";
-const paths=["topics/M05-quick-return-mechanisms/model.ts","topics/M05-quick-return-mechanisms/learning.ts","topics/M05-quick-return-mechanisms/evidence.ts","topics/M05-quick-return-mechanisms/lesson.ts","topics/M05-quick-return-mechanisms/cases.ts","topics/M05-quick-return-mechanisms/draft/fixtures.json","src/shared/scientific-run.ts","src/shared/notebook-codec.ts"];
+const paths=["topics/M05-quick-return-mechanisms/model.ts","topics/M05-quick-return-mechanisms/learning.ts","topics/M05-quick-return-mechanisms/evidence.ts","topics/M05-quick-return-mechanisms/lesson.ts","topics/M05-quick-return-mechanisms/cases.ts","topics/M05-quick-return-mechanisms/draft/fixtures.json","src/shared/scientific-run.ts","src/shared/notebook-codec.ts","topics/M05-quick-return-mechanisms/run.ts","src/shared/run-admission.ts"];
 const src=Object.fromEntries(paths.map(p=>[p,readFileSync(p,'utf8')]));
 const result=await execute(src,d);console.log(JSON.stringify(result,null,2));if(result.failures.length)process.exitCode=1;
