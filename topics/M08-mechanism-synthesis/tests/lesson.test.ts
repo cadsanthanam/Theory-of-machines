@@ -15,3 +15,13 @@ describe('Exact pinned learning inventory',()=>{
  it('static preset inputs equal the exact fixture records, no assessment preset in general exploration',()=>{for(const [id,p] of Object.entries(presets)){const f=bank.records.find(x=>x.id===id)!;expect(f.scope).toBe('static-dyad');expect(p.modelId).toBe(f.modelId);expect(canonicalJson(p.parametersSI)).toBe(canonicalJson(f.parametersSI));expect(Object.keys(p).sort()).toEqual(['modelId','parametersSI']);}for(const id of practicePresets)expect(bank.problemMap['M08-P010']).not.toContain(id);});
  it('preserves conditional owner-bound reference families and refuses to present them as static practice',()=>{expect(bank.records).toHaveLength(89);expect(bank.gridCases).toHaveLength(21);expect(bank.inventory.families).toHaveLength(53);expect(lesson.problems.filter(x=>x.conditional).map(x=>x.id)).toEqual(['M08-P005','M08-P006','M08-P007','M08-P008','M08-P011','M08-P012']);expect(lesson.activities.filter(x=>x.conditional).map(x=>x.id)).toEqual(['M08-A003','M08-A004']);for(const f of bank.records.filter(x=>x.scope!=='static-dyad'))expect(presets[f.id]).toBeUndefined();});
 });
+
+it('assessment-only solved artwork is never in the corresponding initial question, hint, common help or other variant',()=>{
+ const publicBlocks=[...lesson.sections.intro,...lesson.sections.summary,...lesson.sections.tools,...lesson.sections.concepts.flatMap(x=>x.body),...lesson.activities.flatMap(x=>x.body)];
+ const exposed=new Set(figures(publicBlocks));
+ for(const p of lesson.problems.filter(x=>x.activity))for(const v of p.variants){
+  const own=figures(v.solution);
+  for(const x of own){expect(exposed.has(x)).toBe(false);expect(figures(v.question)).not.toContain(x);expect(v.hints.flatMap(figures)).not.toContain(x);}
+  for(const alternate of p.variants.filter(x=>x.id!==v.id))for(const x of figures(alternate.solution))expect(figures(v.question)).not.toContain(x);
+ }
+});

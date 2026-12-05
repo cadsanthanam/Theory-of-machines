@@ -78,3 +78,39 @@ it('subnormal distinct points fail the exact short-chord guard without nonfinite
   expect(r.status).toBe('singular');expect(r.data?.rank).toBe(2);expect(r.data?.centerSI).toBeUndefined();
   expect(()=>canonicalJson(r)).not.toThrow();
 });
+
+function adjacent(x:number,up:boolean){const d=new DataView(new ArrayBuffer(8));d.setFloat64(0,x,false);d.setBigUint64(0,d.getBigUint64(0,false)+(up?1n:-1n),false);return d.getFloat64(0,false);}
+it('adjacent represented short-chord and minimum-radius boundaries are classified exactly',()=>{
+ const run=(l:number,t:number)=>dyad2Model.solve(dyadSnapshot({pointsSI:[[0,0],[l,0]],offsetSI:t},'M08-dyad2-exact'));
+ expect(run(adjacent(.001,false),.001).status).toBe('singular');
+ expect(run(.001,.001).status).toBe('valid');
+ expect(run(adjacent(.001,true),.001).status).toBe('valid');
+ expect(run(adjacent(.002,false),0).status).toBe('unsupported');
+ expect(run(.002,0).status).toBe('valid');
+ expect(run(adjacent(.002,true),0).status).toBe('valid');
+ const bound=dyad2Model.solve(dyadSnapshot({pointsSI:[[-1,2],[1,2]],offsetSI:2},'M08-dyad2-exact'));
+ expect(bound.status).toBe('valid');if(bound.status==='valid')expect(bound.data.centerSI).toEqual([0,4]);
+});
+it('exact rank is separate from conditioning and unknown model IDs are refused',()=>{
+ const run=(pointsSI:readonly Point[])=>dyad3Model.solve(dyadSnapshot({pointsSI},'M08-dyad3-exact'));
+ for(const [p,status,rank,aug] of [
+  [[[0,0],[0,0],[0,0]],'underdetermined',0,0],
+  [[[0,0],[.06,0],[0,0]],'underdetermined',1,1],
+  [[[0,0],[.06,0],[.12,0]],'infeasible',1,2],
+  [[[0,0],[.06,0],[.12,Number.MIN_VALUE]],'singular',2,2],
+  [[[0,0],[Number.MIN_VALUE,0],[0,.08]],'singular',2,2]
+ ] as const){const r=run(p);expect(r.status).toBe(status);expect(r.data?.rank).toBe(rank);expect(r.data?.augmentedRank).toBe(aug);expect(r.data?.centerSI).toBeUndefined();}
+ expect(()=>modelFor('M08-guide2-exact' as ModelId)).toThrow();
+});
+it('known dyadic circles rotated and translated by exact quarter turns; independent centre and radius oracle',()=>{
+ for(let i=1;i<=40;i++){
+  const r=i/64,center:Point=[(i-20)/128,(20-i)/256];
+  const points=[[r,0],[0,r],[-r,0]] as const;
+  for(let turn=0;turn<4;turn++){
+   const rot=(p:Point):Point=>{const [x,y]=p;return turn===0?[x,y]:turn===1?[-y,x]:turn===2?[-x,-y]:[y,-x];};
+   const p=points.map(v=>{const a=rot(v);return [a[0]+center[0],a[1]+center[1]];});
+   const actual=dyad3Model.solve(dyadSnapshot({pointsSI:p},'M08-dyad3-exact'));expect(actual.status).toBe('valid');
+   if(actual.status==='valid'){near(actual.data.centerSI[0],center[0]);near(actual.data.centerSI[1],center[1]);near(actual.data.radiusSI,r);expect(actual.data.residualM).toBeLessThanOrEqual(1e-10+1e-9*Math.max(2*r,r));}
+  }
+ }
+});

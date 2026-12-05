@@ -28,3 +28,10 @@ it('strict static snapshots never carry a cursor',()=>{
   expect(Object.hasOwn(s,'cursorSI')).toBe(false);
   expect(()=>dyadSnapshot({...s.parametersSI,cursorSI:0},'M08-dyad2-exact')).toThrow();
 });
+
+it('reset restores the selected exact named case, not the generic dyad default',async()=>{
+ const initial=dyadSnapshot({pointsSI:[[.01,.02],[.07,.02],[.01,.1]]},'M08-dyad3-exact');
+ const session=new DyadSession(buildDyadRun,initial);await session.start();const id=session.capture().runId;
+ await session.commit(defaultDyad(3),'M08-dyad3-exact');expect(session.capture().runId).not.toBe(id);
+ await session.reset();expect(session.capture().runId).toBe(id);expect(session.capture().input).toEqual(initial);session.stop();
+});
