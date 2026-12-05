@@ -6,7 +6,7 @@ import {getCase} from '../cases';
 import {activities,problems,blocks,figureUrls,contentVersion} from '../lesson';
 import {metadata} from '../topic';
 import {activitySteps,requiredCoordinates,activityFields,problemFields,checkActivity,checkProblem} from '../learning';
-import type {Answers,AnswerField,Capture,Captures} from '../learning';
+import type {Answers,AnswerField,Capture} from '../learning';
 import {sampleCsv,scientificExport,parseRunExport,revalidateCapture,attemptData,observationData,inspectNotebookRecord,topicTitle} from '../evidence';
 import {parseBackup,backupParts} from '../../../src/shared/notebook-codec';
 import type {ReviewRecord} from '../../../src/shared/notebook-codec';

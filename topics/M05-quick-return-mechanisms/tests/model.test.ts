@@ -61,7 +61,7 @@ describe('M05 pinned scientific references',()=>{
  });
  for(const c of f.nonFiniteAndSchemaCases.metadataRecords)it('metadata '+c.id,()=>expect(solve('M05-CSL',{...f.nonFiniteAndSchemaCases.baseSnapshot,...c.input}).status).toBe(c.expected));
  for(const c of f.queryRangeCases.records)it('query '+c.id,()=>{
-  const t=c.inputType==='number'?Number(c.inputRepresentation):c.inputType==='null'?null:c.inputRepresentation;
+  const t=c.inputType==='number'?Number(c.inputRepresentation):c.inputType==='null'||c.inputType==='object'?null:c.inputRepresentation;
   expect(query('M05-CSL',run(fixture('F-C1')),t as number).status).toBe(c.expected);
  });
  it('rejects accessor, unknown and non-plain input shapes',()=>{
