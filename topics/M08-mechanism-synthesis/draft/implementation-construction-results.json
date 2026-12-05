@@ -1,0 +1,298 @@
+{
+  "kind": "isolated-learner-construction-source-body-check",
+  "fixtureBlob": "623286a67bf551da7dd7df7e194f4a0e42e96049",
+  "environment": "V8 isolate, annotations removed; plain fixture JSON adapter; no Vitest or browser execution",
+  "results": [
+    {
+      "id": "V001",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        1.4142135623730951,
+        1.4142135623730951,
+        1.4142135623730951
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V002",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V003-zero",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.03,
+        0.03
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V003-negative",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V004",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V005",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V009-three",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05000000000000001,
+        0.04999999999999999
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V009-two",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.04999999999999999,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V033-two",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V033-three",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05,
+        0.05000000000000001
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V034-two",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.025,
+        0.025
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V034-three",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.025,
+        0.025,
+        0.025000000000000005
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V038-primary",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05656854249492381,
+        0.05656854249492381,
+        0.05656854249492382
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V038-alternate",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.028284271247461905,
+        0.028284271247461905,
+        0.02828427124746191
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V041-large-translation",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.050000000000000044,
+        0.050000000000000044,
+        0.050000000000000044
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V041-reverse-chord",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V042-chord-equal",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.010012492197250393,
+        0.010012492197250393
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V042-chord-above",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.010012492197250393,
+        0.010012492197250393
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V042-radius-equal",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.001,
+        0.001
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V042-radius-above",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.0010000000000000002,
+        0.0010000000000000002
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V048-two",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.05,
+        0.05
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V048-three",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        0.042426406871192854,
+        0.042426406871192854,
+        0.042426406871192854
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V051-center-bound-below",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        2.5,
+        2.5,
+        2.4999999999999996
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V051-center-bound-equal",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        2.5,
+        2.5,
+        2.5
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    },
+    {
+      "id": "V051-dyad2-center-equality",
+      "valid": true,
+      "missingChordRejected": true,
+      "wrongRadiusRejected": true,
+      "measurementsM": [
+        2.0008997975910736,
+        2.0008997975910736
+      ],
+      "message": "The construction satisfies the required geometric checks."
+    }
+  ],
+  "summary": {
+    "cases": 25,
+    "checks": 75,
+    "matched": 75
+  }
+}

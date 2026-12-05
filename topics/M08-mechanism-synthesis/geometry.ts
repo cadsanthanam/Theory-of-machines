@@ -82,7 +82,9 @@ export function solveDyad(p: DyadParameters ): Outcome<DyadResult>  {
     const us: Point =[u[0]/L,u[1]/L],vs: Point =[v[0]/L,v[1]/L];
     const d=cross(us,vs),conditionQ=Math.abs(d)/(norm(us)*norm(vs));
     const chordRatio=Math.min(...lengths)/L;
-    Object.assign(info,{conditionQ,chordRatio});
+    // Short, distinct canonical chords can underflow after scaling. Never emit NaN diagnostics.
+    if(Number.isFinite(conditionQ))Object.assign(info,{conditionQ});
+    if(Number.isFinite(chordRatio))Object.assign(info,{chordRatio});
     if(lo<sq(SHORT)||sq(det)*sq(ONE)<sq(GUARD)*u2*v2||lo*sq(ONE)<sq(GUARD)*hi)return conditionFailure(info);
     // The exact centre is rational. Compare its coordinates and squared radius without rounding.
     const den=2n*det,nx=u2*V[1]-v2*U[1],ny=U[0]*v2-V[0]*u2;

@@ -71,3 +71,10 @@ it('independent global oracle, translation, scale and reversal properties',()=>{
     if(f.status==='valid'&&g.status==='valid'){near(f.data.centerSI[0],g.data.centerSI[0]);near(f.data.centerSI[1],g.data.centerSI[1]);near(f.data.radiusSI,g.data.radiusSI);}
   }
 });
+
+it('subnormal distinct points fail the exact short-chord guard without nonfinite diagnostics',()=>{
+  const p={pointsSI:[[0,0],[Number.MIN_VALUE,0],[2,2]]} as const;
+  const r=dyad3Model.solve(dyadSnapshot(p,'M08-dyad3-exact'));
+  expect(r.status).toBe('singular');expect(r.data?.rank).toBe(2);expect(r.data?.centerSI).toBeUndefined();
+  expect(()=>canonicalJson(r)).not.toThrow();
+});
