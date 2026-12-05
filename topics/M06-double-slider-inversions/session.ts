@@ -7,7 +7,8 @@ import {buildRun, snapshot, validateSnapshot, query, validCoordinate, tau, sameI
 import type {Parameters, RunData, InversionRun, QueryData, ModelId} from './model';
 export type Case=Readonly<{input:Snapshot<Parameters>;theta:number}>;
 export type Capture=Readonly<{topicId:'M06';schemaVersion:number;modelVersion:string;contentVersion:string;assumptionsId:string;run:InversionRun;cursorSI:number;query:QueryData}>;
-export type SessionState=Readonly<{settings:Case;resetCase:Case;history:readonly {settings:Case;resetCase:Case}[];run:InversionRun|null;current:QueryData|null;phase:'pending'|'ready'|'invalid'|'failed';message:string;playing:boolean;factor:.25|.5|1|2;editEpoch:number}>;
+export type ViewSettings=Readonly<{trace:boolean;axes:boolean;velocities:boolean;scale:number}>;
+export type SessionState=Readonly<{view:ViewSettings;comparison:Capture|null;settings:Case;resetCase:Case;history:readonly {settings:Case;resetCase:Case}[];run:InversionRun|null;current:QueryData|null;phase:'pending'|'ready'|'invalid'|'failed';message:string;playing:boolean;factor:.25|.5|1|2;editEpoch:number}>;
 export const home=(id:ModelId='m06-trammel'):Case=>immutableJson({input:snapshot(id),theta:0});
 export function exactCase(input:Snapshot<Parameters>,theta:number):Case{
   if(!validCoordinate(theta))throw Error('Choose an angle from 0° to 360°.');
@@ -25,7 +26,7 @@ export class InversionSession{
   private state:SessionState;
   constructor(private readonly builder:RunBuilder<Parameters,RunData>=buildRun,initial=home()){
     const settings=exactCase(initial.input,initial.theta);
-    this.state=Object.freeze({settings,resetCase:settings,history:[],run:null,current:null,phase:'pending',message:'Preparing motion…',playing:false,factor:1,editEpoch:0});
+    this.state=Object.freeze({settings,resetCase:settings,history:Object.freeze([]),view:Object.freeze({trace:true,axes:true,velocities:false,scale:1}),comparison:null,run:null,current:null,phase:'pending',message:'Preparing motion…',playing:false,factor:1,editEpoch:0});
   }
   getSnapshot=():SessionState=>this.state;
   subscribe=(listener:()=>void):(()=>void)=>{this.listeners.add(listener);return ()=>{this.listeners.delete(listener);};};
@@ -62,15 +63,19 @@ export class InversionSession{
     try{const input=validateSnapshot({...this.state.settings.input,parametersSI:raw});await this.commit({input,theta:this.state.settings.theta});}
     catch(e){this.invalid(e instanceof Error?e.message:'Invalid setting.');}
   }
+  beginAngleEdit():void{if(this.state.phase==='ready'||(this.state.phase==='invalid'&&this.state.message==='Choose an angle from 0° to 360°.'))this.invalid('Choose an angle from 0° to 360°.');}
+  setView(patch:Partial<ViewSettings>):void{const view={...this.state.view,...patch};if(![.75,1,1.25].includes(view.scale))return;this.publish({view:Object.freeze(view)});}
+  pinComparison():void{this.publish({comparison:this.capture()});}
+  clearComparison():void{this.publish({comparison:null});}
   async angle(theta:number):Promise<void>{if(this.state.phase!=='ready'&&!(this.state.phase==='invalid'&&this.state.message==='Choose an angle from 0° to 360°.'))return;if(!validCoordinate(theta)){this.invalid('Choose an angle from 0° to 360°.');return;}await this.commit({input:this.state.settings.input,theta});}
   // A cursor-only operation never rehashes a valid run.
-  step(direction:1|-1):void{if(this.state.current)void this.angle(Math.max(0,Math.min(tau,this.state.settings.theta+direction*Math.PI/36)));}
+  step(direction:1|-1):Promise<void>{if(!this.state.current)return Promise.resolve();const next=this.state.settings.theta+direction*Math.PI/36;const seam=8*Number.EPSILON*tau;return this.angle(next<=seam?0:next>=tau-seam?tau:next);}
   pause():void{if(this.state.playing)this.publish({playing:false});}
   togglePlay():void{if(this.state.current&&this.state.settings.input.parametersSI.omega!==0)this.publish({playing:!this.state.playing});}
   setFactor(factor:SessionState['factor']):void{if([.25,.5,1,2].includes(factor))this.publish({factor});}
   tick(seconds:number):void{
     const s=this.state;if(!s.playing||!s.current||!Number.isFinite(seconds)||seconds<0)return;
-    const next=s.settings.theta+s.settings.input.parametersSI.omega*s.factor*seconds;
+    const next=s.settings.theta+s.settings.input.parametersSI.omega*s.factor*seconds;if(!Number.isFinite(next))return;
     const theta=next>=0&&next<=tau?next:((next%tau)+tau)%tau;
     this.publish({settings:Object.freeze({input:s.settings.input,theta})});
   }
