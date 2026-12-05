@@ -1232,6 +1232,7 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
     {
       "id": "M08-P001",
       "objectives": [
+        "LO1",
         "LO2"
       ],
       "conditional": false,
@@ -1577,7 +1578,8 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
     {
       "id": "M08-P005",
       "objectives": [
-        "LO3"
+        "LO3",
+        "LO4"
       ],
       "conditional": true,
       "activity": null,
@@ -1701,7 +1703,8 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
     {
       "id": "M08-P006",
       "objectives": [
-        "LO3"
+        "LO3",
+        "LO4"
       ],
       "conditional": true,
       "activity": null,
@@ -1817,7 +1820,8 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
     {
       "id": "M08-P007",
       "objectives": [
-        "LO3"
+        "LO3",
+        "LO4"
       ],
       "conditional": true,
       "activity": null,
@@ -1980,6 +1984,7 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
     {
       "id": "M08-P008",
       "objectives": [
+        "LO3",
         "LO4"
       ],
       "conditional": true,
@@ -2607,6 +2612,14 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
                 775,
                 775
               ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Construct both fixed pivots and find the four lengths, branch and input travel. Explain whether matching target lengths proves continuous motion; check the ordered interval. If the order changes to 1,3,2 with the same direction, can it be visited within one turn?",
+              "source": [
+                760,
+                760
+              ]
             }
           ],
           "hints": [
@@ -2803,7 +2816,7 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
           "question": [
             {
               "kind": "paragraph",
-              "text": "Use these independent target poses with the same W, minimum and CCW direction:",
+              "text": "Use these independent target poses with the W = 150 mm, minimum acute angle 50°, and CCW direction:",
               "source": [
                 838,
                 838
@@ -2835,7 +2848,7 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
             },
             {
               "kind": "paragraph",
-              "text": "Compare (0,0) with (21.650635094610966,64.5774369230823) mm. For the independent interval question use g/a/b/c=90/30/70/60 mm, same CW interval and 55° limit.",
+              "text": "Compare (0,0) with (21.650635094610966,64.5774369230823) mm. For the independent interval question use g/a/b/c=90/30/70/60 mm, CW input travel from 60° to 300° through 0°, and a 55° minimum acute-angle limit.",
               "source": [
                 845,
                 845
