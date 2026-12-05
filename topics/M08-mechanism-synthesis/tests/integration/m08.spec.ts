@@ -49,3 +49,77 @@ test('zoom and pan controls do not reveal model answer or change input',async({p
  const w=page.locator('.m08-workbench');await w.getByRole('button',{name:'Lock drawing scale'}).click();for(let i=0;i<4;i++)await w.getByRole('button',{name:'Zoom in'}).click();
  await w.getByRole('button',{name:'Pan right'}).click();await w.getByRole('button',{name:'Fit',exact:true}).click();await expect(w.getByLabel('X2 x (mm)')).toHaveValue('60');await expect(w.getByText('Calculated centre (mm)')).toHaveCount(0);
 });
+
+async function drawThree(page:Page,scope=page.locator('.m08-workbench').first()){
+ await scope.getByRole('button',{name:'Draw chord',exact:true}).click();
+ await scope.getByRole('button',{name:'Construct midpoint',exact:true}).click();
+ await scope.getByRole('button',{name:'Construct perpendicular',exact:true}).click();
+ await scope.getByLabel('To',{exact:true}).selectOption('2');
+ await scope.getByRole('button',{name:'Draw chord',exact:true}).click();
+ await scope.getByLabel('Chord',{exact:true}).selectOption('1');
+ await scope.getByRole('button',{name:'Construct midpoint',exact:true}).click();
+ await scope.getByRole('button',{name:'Construct perpendicular',exact:true}).click();
+ await scope.getByRole('button',{name:'Intersect bisectors',exact:true}).click();
+ await scope.getByRole('button',{name:'Draw through point',exact:true}).click();
+ await scope.getByRole('button',{name:'Measure distances',exact:true}).click();
+ await scope.getByRole('button',{name:'Check construction',exact:true}).click();
+ await expect(scope.getByRole('status').filter({hasText:'The construction satisfies'})).toBeVisible();
+}
+const reasonLabels=['No finite circle: three distinct collinear points give parallel distinct bisectors','Insufficient distinct points: one independent constraint is missing','Unreliable: nearly collinear points make the centre sensitive'];
+test('A001 prediction, all three measured circles, reasoning and notebook save',async({page})=>{
+ await go(page,'experiment');
+ for(const [i,step] of ['Offset +40 mm','Offset 0 mm','Offset −40 mm'].entries()){
+  await page.getByRole('button',{name:step,exact:true}).click();
+  await page.getByLabel('Predict before investigating').selectOption({label:'Both positions remain on the circle; radius may change'});
+  await drawTwo(page,page.locator('.m08-workbench'),['40','0','-40'][i]!);
+ }
+ await expect(page.locator('.m08-comparison .m08-drawing')).toHaveCount(3);
+ await page.getByLabel('Marker follows a curve').selectOption('Path');
+ await page.getByLabel('Input-output angular relation').selectOption('Function');
+ await page.getByLabel('Required plate position and orientation').selectOption('Motion');
+ await page.getByLabel('Can a path alone prescribe tool orientation?').selectOption('No');
+ await page.getByLabel('Observation and explanation').fill('Both distances equal the radius. A path alone cannot prescribe orientation.');
+ await page.getByRole('button',{name:'Save investigation'}).click();
+ await expect(page.getByRole('status').filter({hasText:'Observation saved. Reasoning choices are correct.'})).toBeVisible();
+});
+test('A002 original construction, three rejected comparisons and restoration',async({page})=>{
+ await go(page,'experiment');await page.getByLabel('Investigation').selectOption('1');
+ await page.getByLabel('Predict before investigating').selectOption('One reliable centre');await drawThree(page);
+ for(const [i,step] of ['Third point (120,0) mm','Third point (60,0) mm','Third point (120,0.001) mm'].entries()){
+  await page.getByRole('button',{name:step,exact:true}).click();await page.getByLabel('Predict before investigating').selectOption(reasonLabels[i]!);
+  await page.getByRole('button',{name:'Inspect replacement'}).click();await page.getByLabel('Diagnosis and reason').selectOption(reasonLabels[i]!);
+  await expect(page.getByRole('button',{name:'Save investigation'})).toBeDisabled();
+ }
+ await page.getByRole('button',{name:'Restore starting positions'}).click();
+ await expect(page.getByRole('table',{name:'Your measured distances (mm)'})).toBeVisible();
+ await page.getByLabel('Observation and explanation').fill('Increase the spread of the third point.');
+ await page.getByRole('button',{name:'Save investigation'}).click();await expect(page.getByRole('status').filter({hasText:'Observation saved. Reasoning choices are correct.'})).toBeVisible();
+});
+for(const [variant,offset,answers] of [['primary','-30',['60','-20','50','60','-30','56.56854','2']],['reserve','40',['-55','35','50','15','35','42.42641','2']]] as const)test('P010 '+variant+' measured constructions, pre-reveal save block and formative save',async({page})=>{
+ await go(page,'assessment');await page.getByLabel('Question',{exact:true}).selectOption('1');await page.getByLabel('Question version').selectOption(variant);
+ await drawTwo(page,page.locator('.m08-workbench').nth(0),offset);await drawThree(page,page.locator('.m08-workbench').nth(1));
+ for(const [i,label] of ['Centre x (mm)','Centre y (mm)','Radius (mm)'].entries()){await page.getByLabel(label,{exact:true}).nth(0).fill(answers[i]!);await page.getByLabel(label,{exact:true}).nth(1).fill(answers[i+3]!);}
+ await page.getByLabel('Coefficient rank',{exact:true}).fill(answers[6]);
+ for(let i=0;i<3;i++)await page.getByLabel(/Replacement third position/).nth(i).selectOption(reasonLabels[i]!);
+ await page.getByRole('button',{name:'Check response',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Reveal the solution before saving result-bearing evidence.'})).toBeVisible();
+ await page.getByRole('button',{name:'Reveal solution (practice)'}).click();await page.getByRole('button',{name:'Check and save practice response'}).click();await expect(page.getByRole('status').filter({hasText:'Saved in Notebook'})).toBeVisible();
+});
+for(const [index,answers,offset] of [[0,['30','40','50'],'40'],[1,['30','40','50'],'-30'],[2,['30','40','50'],''],[3,['40','60','50'],'']] as const)test('static solve problem '+(index+1),async({page})=>{
+ await go(page,'solve');await page.getByLabel('Problem',{exact:true}).selectOption(String(index));
+ if(index<2)await drawTwo(page,page.locator('.m08-workbench'),offset);else await drawThree(page);
+ for(const [i,label] of ['Centre x (mm)','Centre y (mm)','Radius (mm)'].entries())await page.getByLabel(label,{exact:true}).fill(answers[i]!);
+ if(index===1)await page.getByLabel('Side of directed chord').selectOption('Right');if(index===3)await page.getByLabel('Coefficient rank',{exact:true}).fill('2');
+ await page.getByRole('button',{name:'Check answer'}).click();await expect(page.getByRole('status').filter({hasText:'Correct. Your numerical answer agrees'})).toBeVisible();
+ await page.getByRole('button',{name:'Open exact case in Experiment'}).click();await expect(page.locator('.m08-workbench')).toBeVisible();await expect(page.getByText('Calculated centre (mm)')).toHaveCount(0);
+});
+test('keyboard numeric construction equivalent with no pointer',async({page})=>{
+ await go(page,'experiment');await page.getByRole('button',{name:'Explore',exact:true}).click();const w=page.locator('.m08-workbench');
+ await w.getByRole('button',{name:'Draw chord',exact:true}).focus();await page.keyboard.press('Enter');
+ await w.getByText('Enter exact drawing coordinates',{exact:true}).click();
+ await w.getByLabel('x (mm)',{exact:true}).fill('30');await w.getByLabel('y (mm)',{exact:true}).fill('0');await w.getByRole('button',{name:'Set midpoint',exact:true}).click();
+ await w.getByLabel('a',{exact:true}).fill('1');await w.getByLabel('b',{exact:true}).fill('0');await w.getByLabel('c (mm)',{exact:true}).fill('30');await w.getByRole('button',{name:'Draw typed line'}).click();
+ await w.getByLabel('x (mm)',{exact:true}).fill('30');await w.getByLabel('y (mm)',{exact:true}).fill('40');await w.getByRole('button',{name:'Set centre',exact:true}).click();
+ await w.getByLabel('Or radius (mm)').fill('50');await w.getByRole('button',{name:'Draw typed radius'}).click();await w.getByRole('button',{name:'Measure distances'}).click();await w.getByRole('button',{name:'Check construction'}).click();
+ await expect(w.getByRole('status').filter({hasText:'The construction satisfies'})).toBeVisible();
+});
