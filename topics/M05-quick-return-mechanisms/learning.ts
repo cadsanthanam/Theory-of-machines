@@ -125,7 +125,9 @@ export function checkActivity(id:string,answers:Answers,captures:Captures,predic
  if(!steps||!activities.some(x=>x.id===id))throw Error('Unknown activity.');
  const fs=activityFields(id,captures);
  const complete=Object.keys(captures).every(k=>steps.some(s=>s.key===k))&&steps.every(s=>typeof predictions[s.key]==='string'&&predictions[s.key]!.trim()!==''&&checkGroup(captures[s.key],s,id==='M05-A003'))&&observation.trim()!==''&&fieldsComplete(fs,answers);
- return checked(complete,fieldsCorrect(fs,answers),help);
+ const result=checked(complete,fieldsCorrect(fs,answers),help);
+ if(id==='M05-A003'&&!complete&&steps.some(s=>validGroup(captures[s.key])&&!checkGroup(captures[s.key],s,true)))return {...result,message:'Check the fixed dimensions and actual cutting/return ratio, then capture both exact endpoints of each design.'};
+ return result;
 }
 export function problemFields(id:string,captures:Captures={}):AnswerField[]{
  switch(id){
@@ -155,5 +157,5 @@ export function checkProblem(id:string,answers:Answers,captures:Captures,help:As
  });
  const complete=fs.length>0&&fieldsComplete(fs,answers)&&(id==='M05-P009'?designs&&Object.keys(captures).length===2:Object.keys(captures).length===0);
  const result=checked(complete,fieldsCorrect(fs,answers),help);
- return {...result,independent:p.kind==='assessment'&&result.independent};
+ return {...result,independent:p.kind==='assessment'&&result.independent,...(id==='M05-P009'&&!designs?{message:'Record both valid paused designs with the specified fixed dimensions and an actual ratio within 2.5 ± 0.01. Adjust the missing length if needed.'}:{})};
 }
