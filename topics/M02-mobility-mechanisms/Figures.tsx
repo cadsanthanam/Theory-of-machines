@@ -14,7 +14,7 @@ export function CaseFigure({caseId,alt}:{caseId:string;alt?:string}){
  const a=caseArtwork(caseId),[incidence,setIncidence]=useState(false);
  return <section aria-label="Mechanism drawing"><div className="m02-actions"><button aria-pressed={!incidence} onClick={()=>setIncidence(false)}>Mechanical view</button><button aria-pressed={incidence} onClick={()=>setIncidence(true)}>Connection view</button></div>
  <Diagram role="prompt" file={incidence?a.incidence:a.primary} alt={incidence?a.incidenceDescription:alt??a.accessibleDescription}/>
- <p className="m02-caption">{a.metric?'Equal-aspect geometry. Lengths in metres.':'Illustrative schematic — not to scale.'}</p></section>;
+ <p className="m02-caption">{a.metric&&!incidence?'Equal-aspect geometry. Lengths in metres.':'Illustrative schematic — not to scale.'}</p></section>;
 }
 export function Blocks({blocks,role='teaching'}:{blocks:readonly Block[];role?:'teaching'|'prompt'|'solution'}){
  return <>{blocks.map((b,i)=>{switch(b.kind){
@@ -58,7 +58,7 @@ export function Ledger({caseId,data,diagnostic=false}:{caseId:string;data:Partia
  {!diagnostic&&data.Mnom!==undefined&&<p className="m02-formula">Mnom = 3({data.n} − 1) − 2({data.j1}) − {data.j2} = {data.Mnom}</p>}
  {data.actualMobilityApplicability==='not-established'&&<p>This is a nominal count. It equals local mobility only if the assembly exists and the constraints are independent.</p>}
  {data.actualMobilityApplicability==='frame-only'&&<p>No moving bodies; this is a frame, not a mechanism.</p>}
- {data.geometryClass==='redundant-compatible'&&<p>Nominal count is negative; actual mobility cannot be negative. The specified guide restrictions repeat and leave one local translation.</p>}
+ {data.geometryClass==='redundant-compatible'&&<p>Nominal count is negative; actual mobility cannot be negative. Check independent constraints and assembly. The specified guide restrictions repeat and leave one local translation.</p>}
  {data.geometryClass==='regular-triangle'&&<p>The fixed-length circle intersections are isolated configurations. Neither has finite local freedom.</p>}
  {data.geometryClass==='singular-locked'&&<p>Instantaneous freedom does not establish finite motion in this straight-line triangle.</p>}
  {diagnostic&&data.geometryClass==='disconnected'&&<p>Not one grounded mechanism: at least one body has no connection to the frame.</p>}
