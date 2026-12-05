@@ -106,20 +106,20 @@ async function persist(data:Record<string,unknown>,note:string):Promise<ReviewRe
 export async function saveExplore(run:MobilityRun,study:StudyText,appCommit:string):Promise<ReviewRecord>{
  requireThat(safeCase(run.input.parametersSI.caseId),'Protected study cases cannot be saved in this candidate.');
  const fresh=await revalidateRun(run),text=checkedText(study);
- return persist({...base('explore',appCommit),caseId:fresh.input.parametersSI.caseId,study:text,run:fresh},text.observation);
+ return persist({...base('explore',appCommit),caseId:fresh.input.parametersSI.caseId,catalogue:findCase(fresh.input.parametersSI.caseId),study:text,run:fresh},text.observation);
 }
 export async function saveExploreDiagnostic(study:StudyText,reason:string,appCommit:string):Promise<ReviewRecord>{
  requireThat(reason==='incompatible-offsets'&&mobilityModel.solve(snapshot('M02-F15')).status==='infeasible','The specified guide diagnostic is required.');
  const text=checkedText(study);
- return persist({...base('explore-diagnostic',appCommit),caseId:'M02-F15',status:'infeasible',input:snapshot('M02-F15'),reason,study:text},text.observation);
+ return persist({...base('explore-diagnostic',appCommit),caseId:'M02-F15',status:'infeasible',input:snapshot('M02-F15'),catalogue:findCase('M02-F15'),reason,study:text},text.observation);
 }
 export async function saveGuided(activityId:string,capture:Capture,note:string,appCommit:string):Promise<ReviewRecord>{
  const checked=await checkedCapture(activityId,capture);
- return persist({...base('guided',appCommit),activityId,objectiveId:objective(activityId),caseId:checked.caseId,capture:checked},note.trim()||'Investigation observation');
+ return persist({...base('guided',appCommit),activityId,objectiveId:objective(activityId),caseId:checked.caseId,catalogue:findCase(checked.caseId),capture:checked},note.trim()||'Investigation observation');
 }
 export async function saveDiagnostic(capture:DiagnosticCapture,appCommit:string):Promise<ReviewRecord>{
  requireThat(validDiagnostic(capture),'Invalid guide reasoning.');
- return persist({...base('diagnostic',appCommit),activityId:'M02-A004',objectiveId:'LO4',caseId:'M02-F15',status:'infeasible',input:snapshot('M02-F15'),capture},'Incompatible guide requirements');
+ return persist({...base('diagnostic',appCommit),activityId:'M02-A004',objectiveId:'LO4',caseId:'M02-F15',status:'infeasible',input:snapshot('M02-F15'),catalogue:findCase('M02-F15'),capture},'Incompatible guide requirements');
 }
 export async function saveActivity(activityId:string,records:readonly ReviewRecord[],comparison:string,appCommit:string):Promise<ReviewRecord>{
  return persist({...base('activity',appCommit),activityId,objectiveId:objective(activityId),records:immutableJson(records),comparison},'Completed investigation (formative)');
@@ -130,7 +130,7 @@ export async function recordBackup(record:ReviewRecord):Promise<string>{
  return parts[0];
 }
 function rowsFor(run:MobilityRun):[string,string][]{
- const d=validData(run),id=run.input.parametersSI.caseId,c=findCase(id)!;return [['Arrangement',c.name],['Assumptions','Ideal rigid planar links and ideal joint restrictions; smooth contacts are maintained, with no no-slip condition.'],['Physical connections',c.joints.map(j=>jointLabel(id,j.id)+': '+j.members.map(b=>bodyLabel(id,b)).join('–')).join('; ')||'No physical joints'],...(c.geometrySI?[['Exact SI geometry',canonicalJson(c.geometrySI)] as [string,string]]:[]),['Rigid links',String(d.n)],['Physical joint locations',String(d.physicalJoints)],['One-freedom pairs',String(d.j1)],['Maintained smooth contacts',String(d.j2)],['Nominal scalar constraints',String(d.Cnom)],['Signed nominal mobility',String(d.Mnom)],['Instantaneous freedom',d.instantaneousDOF===undefined?'Not established or not applicable':String(d.instantaneousDOF)],['Finite local freedom',d.finiteDOF===undefined?'Not established or not applicable':String(d.finiteDOF)],['Actual-mobility applicability',d.actualMobilityApplicability],['Scientific run identity',run.runId]];
+ const d=validData(run),id=run.input.parametersSI.caseId,c=findCase(id)!;return [['Arrangement',c.name],['Assumptions','Ideal rigid planar links and ideal joint restrictions; smooth contacts are maintained, with no no-slip condition.'],['Physical connections',c.joints.map(j=>jointLabel(id,j.id)+': '+j.members.map(b=>bodyLabel(id,b)).join('–')).join('; ')||'No physical joints'],...(c.geometrySI?[['Exact SI geometry',canonicalJson(c.geometrySI)] as [string,string]]:[]),['Rigid links',String(d.n)],['Physical joint locations',String(d.physicalJoints)],['One-freedom pairs',String(d.j1)],['Maintained smooth contacts',String(d.j2)],['Nominal scalar constraints',String(d.Cnom)],['Signed nominal mobility',String(d.Mnom)],['Instantaneous freedom',d.instantaneousDOF===undefined?'Not established or not applicable':String(d.instantaneousDOF)],['Finite local freedom',d.finiteDOF===undefined?'Not established or not applicable':String(d.finiteDOF)],['Actual-mobility applicability',({'specific-exact-geometry':'Established for this exact named geometry','frame-only':'Frame only; not a moving mechanism','not-established':'Not established by counting','no-assembly':'No assembly','unsupported-assembly':'Not one grounded assembly'} as const)[d.actualMobilityApplicability]],['Scientific run identity',run.runId]];
 }
 function responseRows(activityId:string,c:Capture):[string,string][]{
  const fields=activities.find(a=>a.id===activityId)!.observations.find(x=>x.caseId===c.caseId)!.fields;
@@ -176,36 +176,36 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
 const v2Keys=[...baseKeys,'formative'];
 function textRows(text:StudyText):[string,string][]{return [['Learner prediction',text.prediction||'Not recorded'],['Learner observation',text.observation],['Physical explanation',text.conclusion]];}
 function provenance(record:ReviewRecord,data:Record<string,unknown>):[string,string][]{
- return [['Record type','Formative observation — no independent credit'],['Observation identity',record.id],['Captured (UTC)',record.created],['App build',String(data.appCommit)],['Model version',modelVersion],['Content version',contentVersion],['Evidence schema',String(version)]];
+ return [['Record type','Formative observation — no independent credit'],['Observation identity',record.id],['Captured (UTC)',record.created],['App build',String(data.appCommit)],['Model version',modelVersion],['Content version',contentVersion],['Evidence schema',String(version)],['Observation note',record.note]];
 }
 async function inspectV2(record:ReviewRecord,data:Record<string,unknown>):Promise<NotebookPresentation>{
  requireThat(data.formative===true,'Independent credit is not supported by this candidate.');
  const rows=provenance(record,data);
  const shape=(keys:string[])=>requireThat(exact(data,[...v2Keys,...keys]),'Invalid mobility evidence envelope.');
  if(data.recordType==='explore'){
-  shape(['caseId','study','run']);
+  shape(['caseId','catalogue','study','run']);
   const run=await revalidateRun(data.run),id=run.input.parametersSI.caseId;
-  requireThat(id===data.caseId&&safeCase(id),'Protected or mismatched arrangement.');
+  requireThat(id===data.caseId&&safeCase(id)&&same(data.catalogue,findCase(id)),'Protected or mismatched arrangement.');
   const study=checkedText(data.study);
   return {historical:false,summary:'Mechanism observation (formative)',rows:[...rows,...rowsFor(run),...textRows(study)],csvText:resultCSV(run)};
  }
  if(data.recordType==='explore-diagnostic'||data.recordType==='diagnostic'){
   const guided=data.recordType==='diagnostic';
-  shape(guided?['activityId','objectiveId','caseId','status','input','capture']:['caseId','status','input','reason','study']);
+  shape(guided?['activityId','objectiveId','caseId','status','input','catalogue','capture']:['caseId','status','input','catalogue','reason','study']);
   const input=snapshot('M02-F15');
-  requireThat(data.caseId==='M02-F15'&&data.status==='infeasible'&&same(data.input,input)&&mobilityModel.solve(input).status==='infeasible','Invalid diagnostic identity.');
+  requireThat(data.caseId==='M02-F15'&&data.status==='infeasible'&&same(data.input,input)&&same(data.catalogue,findCase('M02-F15'))&&mobilityModel.solve(input).status==='infeasible','Invalid diagnostic identity.');
   if(guided)requireThat(data.activityId==='M02-A004'&&data.objectiveId==='LO4'&&validDiagnostic(data.capture),'Invalid guided diagnostic acknowledgement.');
   else requireThat(data.reason==='incompatible-offsets','Invalid diagnostic explanation.');
   const prediction=guided?(data.capture as DiagnosticCapture).prediction.feasibility:undefined;
   return {historical:false,summary:'Guide requirements (diagnostic only)',...(guided?{objective:'Interpret exceptional constraints and configurations'}:{}),rows:[...rows,['Required offsets','0 m and 0.01 m; orientation 0 rad'],['Status','No assembly satisfies both specified offsets.'],...(guided?[['Prediction',prediction==='conflict'?'Requirements conflict':'Requirements can be satisfied'] as [string,string]]:textRows(checkedText(data.study))),['Conclusion','No valid scientific run or mobility credit.']]};
  }
  if(data.recordType==='guided'){
-  shape(['activityId','objectiveId','caseId','capture']);
+  shape(['activityId','objectiveId','caseId','catalogue','capture']);
   if(typeof data.activityId!=='string')throw Error('Unknown investigation.');
   const activityId=data.activityId,a=activities.find(x=>x.id===activityId);
   if(!a||data.objectiveId!==a.objective)throw Error('Invalid objective identity.');
   const capture=await checkedCapture(activityId,data.capture);
-  requireThat(data.caseId===capture.caseId&&safeCase(capture.caseId),'Invalid guided case identity.');
+  requireThat(data.caseId===capture.caseId&&safeCase(capture.caseId)&&same(data.catalogue,findCase(capture.caseId)),'Invalid guided case identity.');
   return {historical:false,summary:a.title+' (formative)',objective:a.title,rows:[...rows,['Objective identity',a.objective],...rowsFor(capture.run),...responseRows(activityId,capture)],csvText:resultCSV(capture.run)};
  }
  if(data.recordType==='activity'){

@@ -6,7 +6,7 @@ import {downloadText} from '../../src/shared/review-notebook';
 import {immutableJson} from '../../src/shared/scientific-run';
 import type {ReviewRecord,NotebookPresentation} from '../../src/shared/notebook-codec';
 import {findCase} from './catalogue';
-import {activities,problems,reading,objectives,initialExplore,guidedNames,protectedCase,guidedReveal} from './lesson';
+import {activities,problems,reading,objectives,initialExplore,guidedNames,protectedCase,guidedReveal,predictionPrompts} from './lesson';
 import type {Block,Problem} from './lesson';
 import {checkFields,checkProblem,checkStar,completeResponse} from './answers';
 import type {Response} from './answers';
@@ -29,7 +29,7 @@ function StudyProblem({problem,values,setValues,exposed,onExpose,onStudy}:{probl
  const solution=problem.solution;
  const reveal=()=>{if(!worked&&!exposed&&!window.confirm('Study the solution? This reveals the answer.'))return;onExpose();setSteps(solution.length);};
  const check=()=>{if(!completeResponse(problem.fields,values)){setFeedback('missing');return;}const correct=checkProblem(problem,values);setFeedback(correct?'correct':'incorrect');if(correct){onExpose();setSteps(solution.length);}};
- return <article className="m02-problem"><h3>{problem.title}</h3><p>{problem.question}</p><CaseFigure key={problem.caseId} caseId={problem.caseId} alt={problem.alt} fields={problem.fields} response={values} onChange={v=>{setValues(v);setFeedback(null);}}/>
+ return <article className="m02-problem" data-problem-id={problem.id}><h3>{problem.title}</h3><p>{problem.question}</p><CaseFigure key={problem.caseId} caseId={problem.caseId} alt={problem.alt} fields={problem.fields} response={values} onChange={v=>{setValues(v);setFeedback(null);}}/>
  {worked?<div className="m02-actions"><button onClick={()=>setSteps(v=>Math.min(v+1,solution.length))} disabled={steps===solution.length}>Show next worked step</button></div>:<>
  <Fields caseId={problem.caseId} fields={problem.fields} value={values} onChange={v=>{setValues(v);setFeedback(null);}}/>
  <p className="m02-caption">{exposed?'Answer studied in this visit. ':' '}Study check only; independent completion is not recorded.</p>
@@ -49,9 +49,10 @@ export default function Lab({section}:{section:SectionId}){
  const [captures,setCaptures]=useState<Record<string,ReviewRecord>>({}),[diagnostic,setDiagnostic]=useState<ReviewRecord|null>(null);
  const [study,setStudy]=useState<StudyText>(emptyStudy),[diagnosticReason,setDiagnosticReason]=useState(''),[savedRecord,setSavedRecord]=useState<{record:ReviewRecord;view:NotebookPresentation}|null>(null);
  const [comparison,setComparison]=useState(''),[note,setNote]=useState(''),[message,setMessage]=useState(''),[savedActivities,setSavedActivities]=useState<string[]>([]),[savedCurrent,setSavedCurrent]=useState(false);
+ const [shareLink,setShareLink]=useState('');
  const [baseline,setBaseline]=useState<MobilityRun|null>(null),[busy,setBusy]=useState(false),[pendingLink,setPendingLink]=useState<string|null>(null),[linkError,setLinkError]=useState('');
- const navigate=useNavigate(),location=useLocation(),processed=useRef(''),saving=useRef(false);
- async function displaySaved(record:ReviewRecord){setSavedRecord({record,view:await inspectNotebookRecord(record)});}
+ const navigate=useNavigate(),location=useLocation(),processed=useRef(''),saving=useRef(false),captureScope=useRef(0);
+ async function displaySaved(record:ReviewRecord,scope:number){const view=await inspectNotebookRecord(record);if(scope===captureScope.current)setSavedRecord({record,view});}
  async function downloadSaved(record:ReviewRecord){try{downloadText(await recordBackup(record),'mobility-observation.json');}catch{setMessage('Unable to export this observation.');}}
  const activity=activities.find(a=>a.id===activityId)!;
  const allowed=mode==='guided'?activity.cases:[...new Set([...initialExplore,...allowedStudy])];
@@ -60,48 +61,62 @@ export default function Lab({section}:{section:SectionId}){
  const current=state.run?.result.status==='valid'?state.run.result.data:null;
  const caseId=state.caseId;
  useEffect(()=>{void session.start();return()=>session.stop();},[session]);
- function clearCurrent(){setPrediction({});setSubmitted(null);setObservation({});setStar(emptyStar());setPredictedStar(null);setObservedStar(emptyStar());setNote('');setStudy(emptyStudy());setDiagnosticReason('');setSavedRecord(null);setMessage('');setSavedCurrent(false);}
+ function clearCurrent(){captureScope.current++;setShareLink('');setPrediction({});setSubmitted(null);setObservation({});setStar(emptyStar());setPredictedStar(null);setObservedStar(emptyStar());setNote('');setStudy(emptyStudy());setDiagnosticReason('');setSavedRecord(null);setMessage('');setSavedCurrent(false);}
  function confirmDiscard(){return savedCurrent||!Object.keys(prediction).length&&!submitted&&!note.trim()&&!Object.values(study).some(s=>s.trim())||window.confirm('Discard the unsaved response for this arrangement?');}
- function selectCase(id:string,list:readonly string[]=allowed){if(busy||!confirmDiscard())return;clearCurrent();void session.select(id,list);}
- function changeActivity(id:string){const next=activities.find(a=>a.id===id);if(!next||busy||!confirmDiscard())return;setActivityId(id);setMode('guided');setBaseline(null);session.clearHistory();clearCurrent();void session.select(next.initial,next.cases);}
- function changeMode(next:'guided'|'explore'){if(mode===next||busy||!confirmDiscard())return;setMode(next);setBaseline(null);session.clearHistory();clearCurrent();void session.select(next==='guided'?activity.initial:'M02-F01',next==='guided'?activity.cases:[...initialExplore,...allowedStudy]);}
+ function clearCaseLink(){if(location.search){processed.current='';navigate('/lab/M02/experiment',{replace:true});}}
+ function selectCase(id:string,list:readonly string[]=allowed){if(busy||pendingLink||!confirmDiscard())return;clearCurrent();clearCaseLink();void session.select(id,list);}
+ function changeActivity(id:string){const next=activities.find(a=>a.id===id);if(!next||busy||!confirmDiscard())return;setActivityId(id);setMode('guided');setBaseline(null);session.clearHistory();clearCurrent();clearCaseLink();void session.select(next.initial,next.cases);}
+ function changeMode(next:'guided'|'explore'){if(mode===next||busy||!confirmDiscard())return;setMode(next);setBaseline(null);session.clearHistory();clearCurrent();clearCaseLink();void session.select(next==='guided'?activity.initial:'M02-F01',next==='guided'?activity.cases:[...initialExplore,...allowedStudy]);}
  function expose(id:string){setExposed(old=>old.includes(id)?old:[...old,id]);}
- function openStudy(problem:Problem){if(busy||!confirmDiscard())return;if(problem.kind!=='worked-not-scored'&&!exposed.includes(problem.id)&&!window.confirm('Study this arrangement? The answer will be revealed.'))return;expose(problem.id);setAllowedStudy(old=>old.includes(problem.caseId)?old:[...old,problem.caseId]);setMode('explore');clearCurrent();setBaseline(null);session.clearHistory();void session.select(problem.caseId,[...initialExplore,...allowedStudy,problem.caseId]);navigate(studyPath(problem.caseId));}
+ function openStudy(problem:Problem,confirmed=false){
+  if(busy||!confirmDiscard())return;
+  if(!confirmed&&problem.kind!=='worked-not-scored'&&!exposed.includes(problem.id)&&!window.confirm('Study this arrangement? The answer will be revealed.'))return;
+  expose(problem.id);setPendingLink(null);setLinkError('');
+  setAllowedStudy(old=>old.includes(problem.caseId)?old:[...old,problem.caseId]);setMode('explore');clearCurrent();setBaseline(null);session.clearHistory();
+  processed.current=encodeCase(problem.caseId);
+  void session.select(problem.caseId,[...initialExplore,...allowedStudy,problem.caseId]);navigate(studyPath(problem.caseId));
+ }
  useEffect(()=>{
   if(section!=='experiment')return;
-  const encoded=new URLSearchParams(location.search).get('case');
-  if(!encoded){processed.current='';setPendingLink(null);setLinkError('');return;}
-  if(processed.current===encoded)return;processed.current=encoded;
-  try{const id=decodeCase(encoded),p=protectedCase(id);if(p&&!exposed.includes(p.id)){setPendingLink(id);clearCurrent();setBaseline(null);return;}
+  const params=new URLSearchParams(location.search),encoded=params.get('case');
+  if(!encoded&&!params.has('case')){processed.current='';setPendingLink(null);setLinkError('');return;}
+  if(encoded===processed.current)return;
+  processed.current=encoded??'';
+  try{
+   if(params.getAll('case').length!==1||[...params.keys()].some(k=>k!=='case'))throw Error('Invalid case link.');
+   const id=decodeCase(encoded),p=protectedCase(id);
+   if(p&&!exposed.includes(p.id)){setPendingLink(id);return;}
+   if(!confirmDiscard()){processed.current='';navigate('/lab/M02/experiment',{replace:true});return;}
    setMode('explore');setPendingLink(null);setLinkError('');setAllowedStudy(old=>old.includes(id)?old:[...old,id]);clearCurrent();setBaseline(null);session.clearHistory();void session.select(id,[...initialExplore,id]);
   }catch{setLinkError('This case link is not supported. Choose a listed arrangement.');setPendingLink(null);clearCurrent();setBaseline(null);void session.select('invalid',[]);}
- // URL case handling is keyed to navigation, not later response state.
+ // Case link handling is keyed to navigation, not changes in a draft response.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[section,location.search,session]);
+ function revealShareLink(){if(!visible)return;const url=new URL(window.location.href);url.hash=studyPath(caseId);setShareLink(url.href);}
  function submitPrediction(){
   if(!activeObservation||!validPrediction(activityId,caseId,prediction)||state.phase==='pending'||state.phase==='failed'){setMessage('Complete the requested prediction first.');return;}
   if(activityId==='M02-A002'&&(typeof prediction.commonJoint!=='string'||!star.edges.length||!validStarPrediction(caseId,prediction.commonJoint,star))){setMessage('Choose a reference member and mark its connections.');return;}
   setSubmitted(immutableJson(prediction));setPredictedStar(activityId==='M02-A002'?immutableJson(star):null);setObservation({});setObservedStar(emptyStar());setMessage('Prediction recorded. Inspect the result and enter your observation.');
  }
  async function saveCurrent(){
-  if(saving.current||busy||!visible)return;saving.current=true;setBusy(true);
+  if(saving.current||busy||!visible)return;const scope=captureScope.current;saving.current=true;setBusy(true);
   try{
-   if(mode==='explore'){if(protectedCase(caseId))throw Error('Protected study results cannot be recorded.');const record=state.run?await saveExplore(state.run,study,commit()):caseId==='M02-F15'&&state.phase==='diagnostic'?await saveExploreDiagnostic(study,diagnosticReason,commit()):null;if(!record)throw Error('Choose a valid arrangement or the listed guide diagnostic.');await displaySaved(record);setSavedCurrent(true);setMessage('Observation saved.');return;}
+   if(mode==='explore'){if(protectedCase(caseId))throw Error('Protected study results cannot be recorded.');const record=state.run?await saveExplore(state.run,study,commit()):caseId==='M02-F15'&&state.phase==='diagnostic'?await saveExploreDiagnostic(study,diagnosticReason,commit()):null;if(!record)throw Error('Choose a valid arrangement or the listed guide diagnostic.');await displaySaved(record,scope);setSavedCurrent(true);setMessage('Observation saved.');return;}
    if(!submitted||!activeObservation)throw Error('Submit your prediction first.');
    if(activeObservation.diagnostic){
     if(state.phase!=='diagnostic'||state.diagnostic?.diagnostics[0]?.code!=='INCOMPATIBLE_GUIDES')throw Error('The current diagnostic is unavailable.');
     if(observation.reason!=='conflict')throw Error('Check whether both offsets can be satisfied together.');
-    const c:DiagnosticCapture={caseId:'M02-F15',prediction:submitted,reason:'incompatible-offsets'};const record=await saveDiagnostic(c,commit());setDiagnostic(record);await displaySaved(record);setSavedCurrent(true);setMessage('Diagnostic acknowledgement saved.');return;
+    const c:DiagnosticCapture={caseId:'M02-F15',prediction:submitted,reason:'incompatible-offsets'};const record=await saveDiagnostic(c,commit());setDiagnostic(record);await displaySaved(record,scope);setSavedCurrent(true);setMessage('Diagnostic acknowledgement saved.');return;
    }
    if(!state.run||state.run.input.parametersSI.caseId!==caseId)throw Error('A current valid arrangement is required.');
    if(!checkFields(caseId,activeObservation.fields,observation,state.run.result.data??{}))throw Error('Review the ledger and correct your observation.');
    if(activityId==='M02-A002'&&(typeof observation.commonJoint!=='string'||!checkStar(caseId,observation.commonJoint,observedStar.anchor,observedStar.edges)))throw Error('Choose a reference member and mark one connection to each other member.');
    const capture:Capture=immutableJson({caseId,prediction:submitted,observation,run:state.run,...(activityId==='M02-A002'&&predictedStar?{predictionStar:predictedStar,observationStar:observedStar}:{})});
    if(!validateCapture(activityId,capture))throw Error('Review the required selections and observation.');
-   const record=await saveGuided(activityId,capture,note,commit());setCaptures(old=>({...old,[caseId]:record}));await displaySaved(record);setSavedCurrent(true);setMessage('Observation saved.');
+   const record=await saveGuided(activityId,capture,note,commit());setCaptures(old=>({...old,[caseId]:record}));await displaySaved(record,scope);setSavedCurrent(true);setMessage('Observation saved.');
   }catch(error){setMessage(error instanceof Error?error.message:'Unable to save observation.');}finally{saving.current=false;setBusy(false);}
  }
- async function finishActivity(){if(saving.current||busy)return;saving.current=true;setBusy(true);try{const records=activity.cases.flatMap(id=>id==='M02-F15'?(diagnostic?[diagnostic]:[]):captures[id]?[captures[id]!]:[]);const record=await saveActivity(activityId,records,activityId==='M02-A001'?comparison:'',commit());await displaySaved(record);setSavedActivities(old=>old.includes(activityId)?old:[...old,activityId]);setMessage('Investigation completed and saved.');}catch(error){setMessage(error instanceof Error?error.message:'Unable to save investigation.');}finally{saving.current=false;setBusy(false);}}
+ async function finishActivity(){if(saving.current||busy)return;const scope=captureScope.current;saving.current=true;setBusy(true);try{const records=activity.cases.flatMap(id=>id==='M02-F15'?(diagnostic?[diagnostic]:[]):captures[id]?[captures[id]!]:[]);const record=await saveActivity(activityId,records,activityId==='M02-A001'?comparison:'',commit());await displaySaved(record,scope);setSavedActivities(old=>old.includes(activityId)?old:[...old,activityId]);setMessage('Investigation completed and saved.');}catch(error){setMessage(error instanceof Error?error.message:'Unable to save investigation.');}finally{saving.current=false;setBusy(false);}}
  const problemView=(p:Problem)=><StudyProblem key={p.id} problem={p} values={answers[p.id]??{}} setValues={v=>setAnswers(old=>({...old,[p.id]:v}))} exposed={exposed.includes(p.id)} onExpose={()=>expose(p.id)} onStudy={()=>openStudy(p)}/>;
  const assessment=problems.filter(p=>p.kind==='assessment'&&(!p.reserve||exposed.includes('M02-P'+String(Number(p.id.slice(-3))-4).padStart(3,'0'))||exposed.includes(p.id)));
  const q=assessment.find(p=>p.id===question)??assessment[0]!;
@@ -112,9 +127,9 @@ export default function Lab({section}:{section:SectionId}){
  {section==='intro'&&<><Blocks blocks={cast(reading.intro)}/><Link className="primary-link" to="/lab/M02/experiment">Start investigation</Link></>}
  {section==='concepts'&&<>{reading.concepts.map(c=><section key={c.id} className="m02-reading">{c.id==='concepts/limits'?<><Blocks blocks={cast(c.blocks).filter(b=>b.kind!=='heading'||!b.text.startsWith('Optional advanced')) .slice(0,cast(c.blocks).findIndex(b=>b.kind==='heading'&&b.text.startsWith('Optional advanced')))}/><details><summary>Optional advanced explanation</summary><Blocks blocks={cast(c.blocks).slice(cast(c.blocks).findIndex(b=>b.kind==='heading'&&b.text.startsWith('Optional advanced')))}/></details></>:<Blocks blocks={cast(c.blocks)}/>}</section>)}</>}
  {section==='experiment'&&<><h2>Investigate mechanism mobility</h2><Blocks blocks={mode==='guided'?reading.experiment:reading.explore}/>
- {linkError&&<div><p role="alert">{linkError}</p><button onClick={()=>{setLinkError('');setMode('guided');clearCurrent();void session.select(activity.initial,activity.cases);navigate('/lab/M02/experiment');}}>Return to the starting arrangement</button></div>}{pendingLink&&<div><p>Study a reserved arrangement? Opening it reveals its answer.</p><button onClick={()=>{const p=protectedCase(pendingLink);if(p){setPendingLink(null);openStudy(p);}}}>Study this case (reveals answer)</button><button onClick={()=>{setPendingLink(null);navigate('/lab/M02/experiment');}}>Cancel</button></div>}
- <div className="m02-actions"><button aria-pressed={mode==='guided'} disabled={busy} onClick={()=>changeMode('guided')}>Guided</button><button aria-pressed={mode==='explore'} disabled={busy} onClick={()=>changeMode('explore')}>Explore</button></div>
- {mode==='guided'&&<><label>Investigation<select value={activityId} disabled={busy} onChange={e=>changeActivity(e.target.value)}>{activities.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label><p>{activity.title}. Make a prediction before viewing the results.</p><details><summary>Investigation instructions</summary><Blocks blocks={activity.instructions.filter(b=>b.kind!=='figure'&&b.kind!=='list'&&(submitted!==null||b.kind==='heading'||b.kind==='paragraph'&&(/Start with|Begin with|Select the fixed frame|Select the common physical pin|Count n, j|Switch to Triangle|Finally inspect/.test(b.text))))} role="prompt"/></details></>}
+ {linkError&&<div><p role="alert">{linkError}</p><button onClick={()=>{setLinkError('');setMode('guided');clearCurrent();void session.select(activity.initial,activity.cases);navigate('/lab/M02/experiment');}}>Return to the starting arrangement</button></div>}{pendingLink&&<div><p>Study a reserved arrangement? Opening it reveals its answer.</p><button onClick={()=>{const p=protectedCase(pendingLink);if(p)openStudy(p,true);}}>Study this case (reveals answer)</button><button onClick={()=>{setPendingLink(null);navigate('/lab/M02/experiment');}}>Cancel</button></div>}
+ {!pendingLink&&<><div className="m02-actions"><button aria-pressed={mode==='guided'} disabled={busy} onClick={()=>changeMode('guided')}>Guided</button><button aria-pressed={mode==='explore'} disabled={busy} onClick={()=>changeMode('explore')}>Explore</button></div>
+ {mode==='guided'&&<><label>Investigation<select value={activityId} disabled={busy} onChange={e=>changeActivity(e.target.value)}>{activities.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label><p>{predictionPrompts[activity.id]}</p>{savedActivities.includes(activityId)&&<details><summary>Review investigation instructions</summary><Blocks blocks={activity.instructions} role="teaching"/></details>}</>}
  <Workspace layout="calculation-first" primary={<>{!linkError&&!pendingLink&&state.phase!=='failed'&&state.phase!=='pending'&&<><h3>{currentName??'Arrangement'}</h3><CaseFigure key={caseId+(submitted?':observe':':predict')} caseId={caseId} fields={mode==='guided'&&activeObservation?(submitted?observationFields:predictionFields(activityId,caseId)):[]} response={submitted?observation:prediction} onChange={v=>{if(submitted){if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);}else{if(v.commonJoint!==prediction.commonJoint)setStar(emptyStar());setPrediction(v);}setSavedCurrent(false);}} {...(visible&&current?{data:current}:{})} disabled={busy}/></>}
  {visible&&state.phase==='ready'&&current&&<Ledger caseId={caseId} data={current}/>}
  {visible&&state.phase==='diagnostic'&&state.diagnostic?.data&&<Ledger caseId={caseId} data={state.diagnostic.data} diagnostic/>}
@@ -122,11 +137,11 @@ export default function Lab({section}:{section:SectionId}){
  {state.phase==='pending'&&!pendingLink&&<p role="status">Preparing arrangement…</p>}
  {!visible&&<p>Submit your prediction to view the mobility ledger.</p>}</>}
  inspector={<><label>Arrangement<select value={caseId} disabled={busy} onChange={e=>selectCase(e.target.value)}>{allowed.map(id=><option key={id} value={id}>{mode==='guided'?guidedNames[id]??findCase(id)?.name:findCase(id)?.name}</option>)}</select></label>
- <div className="m02-actions"><button disabled={busy} onClick={()=>{if(confirmDiscard()){clearCurrent();void session.reset(mode==='guided'?activity.initial:'M02-F01',allowed);}}}>Reset</button><button disabled={busy||!state.history.length||!allowed.includes(state.history.at(-1)??'')} onClick={()=>{if(confirmDiscard()){clearCurrent();void session.undo(allowed);}}}>Undo</button></div>
+ <div className="m02-actions"><button disabled={busy} onClick={()=>{if(confirmDiscard()){clearCurrent();clearCaseLink();void session.reset(mode==='guided'?activity.initial:'M02-F01',allowed);}}}>Reset</button><button disabled={busy||!state.history.length||!allowed.includes(state.history.at(-1)??'')} onClick={()=>{if(confirmDiscard()){clearCurrent();clearCaseLink();void session.undo(allowed);}}}>Undo</button></div>
  {!pendingLink&&!linkError&&mode==='guided'&&activeObservation&&state.phase!=='failed'&&(!submitted?<><h3>Prediction</h3><Fields caseId={caseId} fields={predictionFields(activityId,caseId)} value={prediction} onChange={v=>{if(v.commonJoint!==prediction.commonJoint)setStar(emptyStar());setPrediction(v);setSavedCurrent(false);}}/>
  {activityId==='M02-A002'&&<StarFields caseId={caseId} jointId={String(prediction.commonJoint??'')} anchor={star.anchor} edges={star.edges} onChange={(anchor,edges)=>{setStar({anchor,edges});setSavedCurrent(false);}}/>}
  <button disabled={busy||state.phase==='pending'||state.phase==='failed'} onClick={submitPrediction}>Submit prediction</button></>:<>
- <h3>Observation</h3><Fields caseId={caseId} fields={observationFields} value={observation} onChange={v=>{if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);setSavedCurrent(false);}} disabled={busy}/>
+ <h3>Observation</h3><Fields caseId={caseId} fields={observationFields} value={observation} onChange={v=>{if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);setSavedCurrent(false);setSavedRecord(null);}} disabled={busy}/>
  {activityId==='M02-A002'&&<StarFields caseId={caseId} jointId={String(observation.commonJoint??'')} anchor={observedStar.anchor} edges={observedStar.edges} onChange={(anchor,edges)=>{setObservedStar({anchor,edges});setSavedCurrent(false);}} disabled={busy}/>}
  {visible&&activityId==='M02-A004'&&<Blocks blocks={guidedReveal['M02-A004/'+caseId.slice(-3)+(activeObservation.diagnostic?'-diagnostic':'-observation')]??[]} role="solution"/>}
  </>)}
@@ -134,12 +149,13 @@ export default function Lab({section}:{section:SectionId}){
  {caseId==='M02-F15'&&<label>Guide requirements<select value={diagnosticReason} onChange={e=>{setDiagnosticReason(e.target.value);setSavedCurrent(false);setSavedRecord(null);}}><option value="">Choose an explanation</option><option value="compatible">Both conditions can be met</option><option value="incompatible-offsets">The same coordinate cannot satisfy both required offsets</option></select></label>}
  <button onClick={()=>void saveCurrent()}>Save observation</button></fieldset>}
  {visible&&mode==='guided'&&activeObservation&&<><label>Optional observation note<textarea maxLength={2000} disabled={busy} value={note} onChange={e=>{setNote(e.target.value);setSavedCurrent(false);}}/></label><button disabled={busy||!state.run&&!activeObservation.diagnostic} onClick={()=>void saveCurrent()}>Save observation</button></>}
+ {visible&&<><button disabled={busy} onClick={revealShareLink}>Share case link</button>{shareLink&&<label>Case link<input readOnly value={shareLink} onFocus={e=>e.target.select()}/></label>}</>}
  {visible&&state.run&&<button disabled={busy} onClick={()=>setBaseline(state.run)}>Capture comparison case</button>}
  </>}/>
  {visible&&baseline&&state.run&&state.run.result.status==='valid'&&baseline.result.status==='valid'&&<section><h3>Compare valid arrangements</h3><p>{findCase(baseline.input.parametersSI.caseId)?.name} and {currentName}</p><div className="m02-table-wrap"><table><thead><tr><th>Quantity</th><th>Earlier case</th><th>Current case</th></tr></thead><tbody>{(['n','j1','j2','Cnom','Mnom'] as const).map(k=><tr key={k}><th scope="row">{k}</th><td>{baseline.result.data?.[k]}</td><td>{current?.[k]}</td></tr>)}</tbody></table></div><button onClick={()=>setBaseline(null)}>Clear comparison</button></section>}
  {mode==='guided'&&<section><h3>Investigation observations</h3><p>{Object.keys(captures).filter(id=>activity.cases.includes(id)).length+(activityId==='M02-A004'&&diagnostic?1:0)} of {activity.cases.length} observations saved in this visit.</p>{activity.comparison&&activity.cases.every(id=>captures[id])&&<Fields caseId={caseId} fields={[activity.comparison]} value={{comparisonReason:comparison}} onChange={v=>setComparison(String(v.comparisonReason??''))} disabled={busy}/>}<button disabled={!activityComplete||busy||savedActivities.includes(activityId)} onClick={()=>void finishActivity()}>Complete investigation</button>{savedActivities.includes(activityId)&&<Blocks blocks={guidedReveal[activityId+(activityId==='M02-A004'?'/transfer':'/observation')]??[]} role="solution"/>}</section>}
  {visible&&savedRecord&&<section className="m02-print-record" aria-label="Saved formative observation"><h3>{savedRecord.view.summary}</h3><dl className="m02-record-rows">{savedRecord.view.rows.map(([key,value],i)=><div key={i}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><div className="m02-actions"><button onClick={()=>void downloadSaved(savedRecord.record)}>Export observation backup</button>{savedRecord.view.csvText&&<button onClick={()=>downloadText(savedRecord.view.csvText!,'mobility-count.csv','text/csv')}>Export count CSV</button>}<button onClick={()=>window.print()}>Print observation</button></div></section>}
- <p role="status">{message}</p><Link to="/notebook">Review saved observations</Link></>}
+ <p role="status">{message}</p><Link to="/notebook">Review saved observations</Link></>}</>}
  {section==='solve'&&<><Blocks blocks={cast(reading.worked)}/>{problems.filter(p=>p.kind==='worked-not-scored').map(problemView)}<Blocks blocks={cast(reading.practice)}/>{problems.filter(p=>p.kind==='practice').map(problemView)}</>}
  {section==='assessment'&&<><Blocks blocks={reading.assessment}/>{assessment.some(p=>p.reserve)&&<Blocks blocks={reading.reserve}/>}<nav aria-label="Assessment questions" className="m02-actions">{assessment.map((p,i)=><button key={p.id} aria-current={q.id===p.id?'step':undefined} onClick={()=>setQuestion(p.id)}>{p.reserve?'Reserve '+(Number(p.id.slice(-3))-12):'Question '+(i+1)}</button>)}</nav>{problemView(q)}<p>Independent completion is not recorded in this study version. You can check your reasoning and use a reserve arrangement after studying a primary solution.</p></>}
  {section==='summary'&&<><Blocks blocks={cast(reading.summary)}/><h3>Learning objectives</h3><ul>{objectives.map(o=><li key={o.id}>{o.title}</li>)}</ul><button onClick={()=>window.print()}>Print reference</button><Link to="/lab/M03/intro">Next: Four-bar chain and inversions</Link></>}

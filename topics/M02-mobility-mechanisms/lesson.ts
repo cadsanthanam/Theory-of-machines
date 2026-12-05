@@ -2390,7 +2390,7 @@ export const activities:readonly Activity[]=immutableJson([
     ]
   }
 ] satisfies Activity[]);
-export const guidedReveal=immutableJson({
+export const guidedReveal:Readonly<Record<string,readonly Block[]>>=immutableJson({
   "M02-A001/observation": [
     {
       "kind": "paragraph",
@@ -2876,5 +2876,14 @@ export const sourceSpans:Readonly<Record<string,readonly number[]>>=immutableJso
 });
 export const contentVersion='0.5.0-editorial-draft';
 export const initialExplore=Object.freeze(['M02-F01','M02-F02','M02-F03','M02-F04','M02-F05','M02-F06','M02-F07','M02-F10','M02-F11','M02-F14','M02-F15']);
-export const guidedNames:Readonly<Record<string,string>>=Object.freeze({'M02-F07':'Guide arrangement A','M02-F05':'Triangle A','M02-F14':'Triangle B','M02-F15':'Guide arrangement B'});
+export const guidedNames:Readonly<Record<string,string>>=Object.freeze({'M02-F01':'Linkage A','M02-F02':'Linkage B','M02-F03':'Pin arrangement A','M02-F10':'Pin arrangement B','M02-F04':'Slider linkage','M02-F06':'Disk and guide','M02-F07':'Guide arrangement A','M02-F05':'Triangle A','M02-F14':'Triangle B','M02-F15':'Guide arrangement B'});
 export const protectedCase=(id:string)=>problems.find(p=>p.caseId===id&&p.kind!=='worked-not-scored');
+
+// Neutral pre-prediction instructions, derived from the corresponding SSOT §3 activity.
+// The original detailed instructions and reveal blocks remain in the typed manuscript.
+export const predictionPrompts:Readonly<Record<string,string>>=Object.freeze({
+ 'M02-A001':'Select the fixed frame, each separate moving body and each physical pin. Predict the link and physical-joint counts.',
+ 'M02-A002':'Select the common physical pin, choose a reference member and mark the connections to the other members. Predict the equivalent count at that pin and the total one-freedom pairs.',
+ 'M02-A003':'Count the bodies and classify the pairs. Predict the signed nominal mobility before checking the result.',
+ 'M02-A004':'For the guide and triangle arrangements, predict the signed nominal count and whether finite movement exists. For Guide arrangement B, predict whether both required conditions can be met.'
+});
