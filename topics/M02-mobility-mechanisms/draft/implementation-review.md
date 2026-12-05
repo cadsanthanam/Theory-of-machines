@@ -49,3 +49,94 @@ Code re-read repairs: exact geometry metadata now owner catalogue inputs rather 
 P0 permits isolated development only. D1–D6 and formal T1/T2/T3/T4, independent faculty/science review, syllabus, original-source and original-asset licensing, final U7, device/visual/a11y, performance/security, historical all-ref rights/secret audit and M01 predecessor Q4 remain open. No restricted original, new third-party content, external source, credential, public preview, promotion or production authorization. The six sections and all IDs are preserved; academic sources and historical evidence remain untouched.
 
 Pre-report readback: exact head 77ff96eb71f97c2934457c3957d9b39b783e2df5, 5 commits ahead/0 behind P0, untruncated tree; 22 additions only, zero outside topic, all 53 SVGs identical, unchanged master and lock, zero branch workflow runs. Final report commit is a descendant of that head, with only this report and the small Figures.tsx caption/message correction; final branch/tree and workflow readback to be checked separately. No CI dispatch.
+
+
+## P2-R checkpoint — 5 December 2026 (isolated candidate; not acceptance)
+
+Authority: exact P2 commit `e457ec934f9278c38f0f017e6de1f9ff1112594c` on review/parallel-runtime-p2; standalone docs/p2-prompts/M02.md blob `c1a266dbfe804d9227d376723a05ed3697abccdb`; central report blob `3905d8f39279c67a38d53845122f65471ae8fdcb`; shared proposals blob `350f8e3ab857e1e6b6210cdb0821e0e6309918d1`. Starting implementation/m02 head matched `d569728190ad067a479e9b7f33dab3728100d6ee`. P0 `bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c`, B06 `526e38f394035c724acbb8c70f8836ffe3b7ad82`, development `553a49a2f4c7564d15c1b1cfc318a47d62aead02`, governing master blob `92fafb302df890c631cbe05f70ec4aeeccde919b`. Reopened the exact full prompt, master, topic SSOT, manuscript, fixtures, historical and prior implementation evidence, ledger and relevant runtime/test sources. Historical evidence was inspected structurally and against relevant cases, not every historical row independently recalculated in this checkpoint. No academic artifact rewritten.
+
+Owner is M02, modelId planar-mobility-count, modelVersion 0.2.0-draft, schemaVersion 1, conventionId planar-fixed-frame-v1, contentVersion 0.5.0-editorial-draft; owner model.ts blob `c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59`, catalogue.ts blob `e87fad74950f4519ab60d38de2650a405d629412`. No cross-topic scientific runtime dependency; M01 pedagogical prerequisite remains open. Manifest unchanged draft. No additional solver or constraint-rank generalization. All 23 fixtures remain exact. Scientific status valid vs unsupported/infeasible retained; F12/F20 disconnected and F15 infeasible cannot produce a valid assembly observation, valid CSV or actual mobility claim.
+
+### Implemented and traceable
+
+| Requirement | Source | Test / disposition |
+|---|---|---|
+| Six section routes; original neutral figure and separate physical/equivalent presentation | Lab.tsx, Figures.tsx, lesson.ts, artwork.ts, presentation.ts, label-anchors-a/b/c.ts, lesson.css | Source implemented; isolated role, mapping and selection checks PASS; actual layout, screenshots, contrast, keyboard, zoom and visual quality BLOCKED |
+| A001 F01/F02 fixed frame, distinct moving bodies, physical joint locations, link/joint count and comparison | Lab.tsx, answers.ts, evidence.ts, presentation.ts, lesson.ts | Both captures checked in isolated source; full candidate workflow and completion/storage tests authored, BLOCKED execution |
+| A002 F03/F10 common physical pin, learner-selected reference member and unordered star edges; independent count and corrected response | Figures.tsx, Lab.tsx, answers.ts, evidence.ts | Both captures, seven valid anchor stars, wrong/duplicate edges, no early equivalent diagram: isolated predicates PASS; actual click/keyboard and capture browser BLOCKED |
+| A003 F04/F06 one-/two-freedom pairs and maintained contact assumption | Lab.tsx, lesson.ts, answers.ts, evidence.ts | Both fixture and capture predicates PASS; actual browser/persistence BLOCKED |
+| A004 F07/F05/F14 exact count/instantaneous/finite distinctions; F15 predicted feasibility and corrected diagnostic-only acknowledgement | Lab.tsx, lesson.ts, evidence.ts, model.ts | All four fixture/capture predicates PASS; F15 rejects extra run and wrong reason; actual storage/browser BLOCKED |
+| Owner result/score validation and malformed problem metadata | answers.ts, model.ts; P2 independent reason oracle | 16 dispositions and adversarial checks PASS isolated; no independent credit |
+| Predict/correct gates, neutral guided labels, hints, protected case admission, reserve/exposure per visit | Lab.tsx, lesson.ts, Figures.tsx, share.ts, existing session.ts | Topic source implemented; candidate route/hint/retry/link tests authored; runtime/browser leak audit BLOCKED; durable protected attempt lifecycle BLOCKED S02 |
+| Permitted concept / investigation / diagnostic records, re-solve, exact effective input and UUID/UTC/topic/model/content/build/objective/activity provenance | evidence.ts version 2 formative records, shared v1 codec/transaction import; Lab.tsx | Pure capture predicates PASS; unit tests for actual save/backup/re-solve, invalid import, storage rejection authored; real IndexedDB, cryptographic identity, async admission, print/export and reload round trip BLOCKED |
+| Draft exclusion and candidate allowlist | topic manifest unchanged, tests/e2e/isolation.spec.ts, tests/candidate/p2.spec.ts | Baseline test strengthened across six routes; candidate suite deliberately outside baseline discovery. No build or actual browser run |
+
+### Per-problem mapping
+
+All IDs below have real source workflows in Lab.tsx + lesson.ts + answers.ts, original neutral figure in Figures.tsx/artwork.ts; worked steps, hints/solution/retry as prescribed; exact owner validation against fixtures. Each row is exercised in tests/p2.test.ts and tests/candidate/p2.spec.ts (authored, not executed in Vitest/Playwright), isolated replay verifies exact key/disposition. Protected persistence/export/import and independent mastery are blocked, not counted as completed functionality.
+
+| Problem | Case | Permitted workflow | Fields | Scientific disposition |
+|---|---|---|---|---|
+| M02-P001 | M02-F01 | Worked solution progression; no score | n, j1, j2, Mnom | Exact owner key |
+| M02-P002 | M02-F03 | Worked solution progression; no score | n, physicalJoints, j1, j2, Mnom, commonEquivalent | Exact owner key |
+| M02-P003 | M02-F06 | Worked solution progression; no score | n, j1, j2, Mnom | Exact owner key |
+| M02-P004 | M02-F07 | Worked solution progression; no score | n, j1, j2, Mnom, finiteDOF | Exact owner key |
+| M02-P005 | M02-F21 | Formative check/hints/reveal/retry; no independent credit | n, physicalJoints, j1, j2, Mnom, reason | Exact owner key |
+| M02-P006 | M02-F22 | Formative check/hints/reveal/retry; no independent credit | physicalJoints, commonEquivalent, j1, Mnom, reason | Exact owner key |
+| M02-P007 | M02-F16 | Formative check/hints/reveal/retry; no independent credit | n, j1, j2, Mnom, contactReason, interpretation | Exact owner key |
+| M02-P008 | M02-F23 | Formative check/hints/reveal/retry; no independent credit | Mnom, finiteDOF, reason | Exact owner key |
+| M02-P009 | M02-F08 | Formative check/hints/reveal/retry; no independent credit | ground, physicalJointSelection, n, physicalJoints, reason | Exact owner key |
+| M02-P010 | M02-F09 | Formative check/hints/reveal/retry; no independent credit | commonJoint, commonEquivalent, n, physicalJoints, j1, Mnom, reason | Exact owner key |
+| M02-P011 | M02-F13 | Formative check/hints/reveal/retry; no independent credit | n, j1, j2, Mnom, contactReason, interpretation | Exact owner key |
+| M02-P012 | M02-F12 | Formative check/hints/reveal/retry; no independent credit | reachableBodies, groundReason, redundancyReason, feasibilityReason, singularityReason | Diagnostic-only; no valid run or actual mobility |
+| M02-P013 | M02-F17 | Formative check/hints/reveal/retry; no independent credit | ground, physicalJointSelection, n, physicalJoints, reason | Exact owner key |
+| M02-P014 | M02-F18 | Formative check/hints/reveal/retry; no independent credit | commonJoint, commonEquivalent, physicalJoints, j1, Mnom, reason | Exact owner key |
+| M02-P015 | M02-F19 | Formative check/hints/reveal/retry; no independent credit | n, j1, j2, Mnom, contactReason, interpretation | Exact owner key |
+| M02-P016 | M02-F20 | Formative check/hints/reveal/retry; no independent credit | reachableBodies, groundReason, redundancyReason, feasibilityReason, singularityReason | Diagnostic-only; no valid run or actual mobility |
+
+### Per-figure mapping
+
+23 primary + 23 incidence + 7 original teaching/solution = 53. Reopened all 46 arrangement SVGs, extracted display-only label centers from original text positions; F15 deliberately has no assembled body/joint labels. Reopened all seven teaching assets; viewBox/title/desc present, basic unsafe script/external-reference scan negative (not security certification). No SVG edits. 24 not directly linked by manuscript remain in exact allowlist. artwork.ts roles, presentation.ts guards, label-anchors-a/b/c.ts, Figures.tsx, tests/p2.test.ts per-case checks and tests/p2-isolated-science.mjs role/selection replay. All original neutral descriptions preserved. No answer-specific teaching/solution figure permitted by prompt role. Actual SVG rendering, overlay readability and no-leak browser/network verification BLOCKED.
+
+| Case | Primary | Incidence | Interaction |
+|---|---|---|---|
+| M02-F01 | m02-f01.svg | m02-f01-incidence.svg | Label anchors and list |
+| M02-F02 | m02-f02.svg | m02-f02-incidence.svg | Label anchors and list |
+| M02-F03 | m02-f03.svg | m02-f03-incidence.svg | Label anchors and list |
+| M02-F04 | m02-f04.svg | m02-f04-incidence.svg | Label anchors and list |
+| M02-F05 | m02-f05.svg | m02-f05-incidence.svg | Label anchors and list |
+| M02-F06 | m02-f06.svg | m02-f06-incidence.svg | Label anchors and list |
+| M02-F07 | m02-f07.svg | m02-f07-incidence.svg | Label anchors and list |
+| M02-F08 | m02-f08.svg | m02-f08-incidence.svg | Label anchors and list |
+| M02-F09 | m02-f09.svg | m02-f09-incidence.svg | Label anchors and list |
+| M02-F10 | m02-f10.svg | m02-f10-incidence.svg | Label anchors and list |
+| M02-F11 | m02-f11.svg | m02-f11-incidence.svg | Label anchors and list |
+| M02-F12 | m02-f12.svg | m02-f12-incidence.svg | Label anchors and list |
+| M02-F13 | m02-f13.svg | m02-f13-incidence.svg | Label anchors and list |
+| M02-F14 | m02-f14.svg | m02-f14-incidence.svg | Label anchors and list |
+| M02-F15 | m02-f15.svg | m02-f15-incidence.svg | No assembled mechanical label anchors; text/connection view only |
+| M02-F16 | m02-f16.svg | m02-f16-incidence.svg | Label anchors and list |
+| M02-F17 | m02-f17.svg | m02-f17-incidence.svg | Label anchors and list |
+| M02-F18 | m02-f18.svg | m02-f18-incidence.svg | Label anchors and list |
+| M02-F19 | m02-f19.svg | m02-f19-incidence.svg | Label anchors and list |
+| M02-F20 | m02-f20.svg | m02-f20-incidence.svg | Label anchors and list |
+| M02-F21 | m02-f21.svg | m02-f21-incidence.svg | Label anchors and list |
+| M02-F22 | m02-f22.svg | m02-f22-incidence.svg | Label anchors and list |
+| M02-F23 | m02-f23.svg | m02-f23-incidence.svg | Label anchors and list |
+
+Seven original teaching files: m02-d00.svg, m02-d02-binary.svg, m02-d02-quaternary-solution.svg, m02-d02-ternary-solution.svg, m02-d03-pairs.svg, m02-d04-circle-solution.svg, m02-d04-tangent-solution.svg; exact original role allowlist, prompt routing rejects all seven; explicit teaching or solution routing only. No graphical physics, 3D or pose animation applicable to this static scope (NA).
+
+### Executed evidence and command limitations
+
+Actual local attempt: git ls-remote https://github.com/cadsanthanam/Theory-of-machines.git refs/heads/implementation/m02 → exit 128, Could not resolve host: github.com. Available Node 22.16.0, npm 10.9.2, tsc 5.8.3; required Node 24.23.0/npm 11.21.3/locked toolchain unavailable. No locked npm ci, lint/typecheck, actual Vitest, browser, build, screenshots or distribution verification. Authored tests are not executed tests. Connector exact Git source was available. Isolated V8 replay explicitly erases only TypeScript syntax from fetched source; source hashes in JSON, local replay scripts verify Git blob hashes prior to execution. Independent generator/union-find/BigInt rank and fixed fixture answer oracle are test-only. Asset URL key shim is not an actual Vite import or renderer. Capture test uses synthetic unhashed envelope, not shared run identity or actual storage. Raw results retained:
+
+- tests/p2-isolated-science.mjs + draft/p2-science-executed.json: 3360/3360 PASS, including 146 repeated prior scientific/answer checks (do not add historical prior pass counts), 3,000 generated-topology comparisons over 200 topologies, 15 exact geometry, 56 additional answer, 112 figure/role and 31 selection checks. These are assertions, not Vitest cases or P2-central 1,600 structural checks. The central probe is historical separate evidence.
+- tests/p2-isolated-capture.mjs + draft/p2-capture-executed.json: 73/73 PASS on actual pure prediction, star, capture and diagnostic predicates with owner result and independent fixture responses; malformed fields/cross-case run/diagnostic-as-valid rejected. No actual revalidateRun, SHA-256 browser identity, save, IndexedDB or backup round trip executed.
+- Total fresh isolated assertions 3,433/3,433; overlapping assertions across harnesses are not unique scientific cases; no failures in these executions.
+- New authored tests/p2.test.ts 249 unit cases, tests/p2-evidence.test.ts 6 unit cases, tests/candidate/p2.spec.ts 24 candidate browser cases, prior tests retained. Strengthened existing single baseline isolation test for six routes. Zero executed Vitest/Playwright cases. Actual candidate browser eligibility requires shared approval; no bypass of M01 45/45 floors or baseline discoverability.
+
+### Shared coordinator requests / exact blockers
+
+S02: versioned common atomic exposure/attempt ledger and loss-of-history semantics, keyed by topic/content/item/variant, before reveal or protected exposure; preserve user clear/delete privacy, imported flags cannot prove independence, no retroactive unseen credit. Current E1/E2 shared v1 notebook does not implement this; topic remains strictly formative. No independent credit, protected attempt persistence, protected case export or imported independent claim. No parallel local ledger or exam-security claim. Current v2 permitted records embed exact owner catalogue and revalidate on save/import/display/export, completed investigations reference self-contained captured records; compatibility with current v1 M02 evidence retained, unsupported historical versions rejected pending common historical-read-only contract. Actual cross-tab/rollback/delete/import conflicts/caps/storage and chronology enforcement qualification remain blocked. S04: explicitly authorized non-promoted M02-only candidate registration/build with exact topic and prerequisites; default preview and production unchanged. S05: exact 53 SVG reviewed bytes allowlist, MIME/nosniff and build budget. S06: shared notebook presentation/print/CSV integration under coordinator; topic supplies textual count rows and valid-only CSV, no pose coordinates. S08: separate candidate suite discovery and mandatory behavioral tests, preserve existing baseline mode and M01 requirements. S09: reuse graphical tools only after shared owner contract; topic-local implementation now exists. Existing session/run/model scientific owners retained, no new dependency or shared API. Help/rail, notebook importer, cross-mode leak and multi-browser device tests require authorized integration. Actual browser inspection may discover further interaction, layout or role-routing defects; no claim of complete production-quality behavior or visual qualification.
+
+All D1–D6, M01 F05, Q3/Q4, formal T1–T4, independent faculty/science approval, source/art rights, final U7 and security/performance/device gates remain open. No new external material. No action dispatch, merge, force, promotion or deployment. All commits [skip ci]; all six workflow triggers rechecked (manual, main-only, ui-v2-modernization-only or w1-production-bootstrap-only). Pre-report head `50a87fa3615c8c03a10908c97780a5a9dd12c4fc`, tree `d9c95fecf41f3f620ed9aa273e54fa11fbf0260d`. Final readback separately verifies new report commit, source identities, byte preservation, branch ancestry and zero workflows.
