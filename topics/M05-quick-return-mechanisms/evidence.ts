@@ -99,7 +99,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  if(record.kind==='observation'&&exact(d,[...baseKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;
   assert(cycle.status==='valid','Invalid saved run.');
-  return {historical:false,summary:modeName(c.run.input.modelId as Mode)+' — saved paused observation',rows:[...poseRows(c.pose),['Stroke (m)',String(cycle.data.stroke.valueSI)],['Run identity',c.run.runId]],csvText:sampleCsv(c.run)};
+  return {historical:false,summary:modeName(c.run.input.modelId as Mode)+' — saved paused observation',rows:[...poseRows(c.pose),['Stroke (m)',String(cycle.data.stroke.valueSI)],['Run identity',c.run.runId],['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)],['Observation',record.note]],csvText:sampleCsv(c.run)};
  }
  assert(record.kind==='attempt'||record.kind==='observation','Unsupported M05 record type.');
  const attempt=record.kind==='attempt';
@@ -116,6 +116,8 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  for(const group of Object.values(groups))for(const c of group)rows.push(['Mechanism',modeName(c.run.input.modelId as Mode)],['Run identity',c.run.runId],...poseRows(c.pose));
  rows.push(['Credit','Formative only — independent history not established']);
  for(const [key,value] of Object.entries(answers))rows.push(['Response: '+key,value]);
+ rows.push(['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)]);
+ if(!attempt){for(const [key,value] of Object.entries(strings(d.predictions)))rows.push(['Prediction: '+key,value]);rows.push(['Observation',String(d.observation)]);}
  return {historical:false,summary:grade.correct?'Correct formative response':'Formative response to review',objective:item.objective,rows};
 }
 export function freeObservationData(c:Capture,appCommit:string,buildId:string){

@@ -69,6 +69,6 @@ export class QuickReturnSession{
  setRate(rate:number){if([.25,.5,1,2].includes(rate))this.publish({rate});}
  seek(cursor:number){if(this.state.pose&&Number.isFinite(cursor)&&cursor>=0&&cursor<=TAU)this.publish({cursor,playing:false});}
  step(direction:-1|1){this.seek(Math.max(0,Math.min(TAU,this.state.cursor+direction*STEP)));}
- tick(seconds:number){if(this.state.playing&&this.state.pose&&Number.isFinite(seconds)&&seconds>=0)this.publish({cursor:(this.state.cursor+seconds*this.state.parameters.omega*this.state.rate)%TAU});}
+ tick(seconds:number){if(this.state.playing&&this.state.pose&&Number.isFinite(seconds)&&seconds>=0){const period=TAU/(this.state.parameters.omega*this.state.rate);const advance=(seconds%period)*this.state.parameters.omega*this.state.rate;this.publish({cursor:(this.state.cursor+advance)%TAU});}}
  capture(){const s=this.state;if(s.status!=='ready'||!s.run||!s.pose||s.playing)throw Error('Pause at a valid pose before recording.');return immutableJson({run:s.run,cursorSI:s.cursor,pose:s.pose});}
 }

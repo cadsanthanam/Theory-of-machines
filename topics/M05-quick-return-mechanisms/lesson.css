@@ -37,3 +37,6 @@
 .m05 :focus-visible {outline:2px solid var(--focus,#2559db);outline-offset:2px}
 @media(max-width:680px){.m05 .m05-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.m05 .m05-actions,.m05 button,.m05 input,.m05 select,.m05 textarea {display:none!important}.m05-svg-scroll,.m05-figure-scroll,.m05-table-scroll {overflow:visible}.m05-svg,.m05-figure-scroll img {min-width:0;max-width:100%}.m05-panel {break-inside:avoid}}
+
+.m05-print-evidence{display:none}
+@media print{.m05-print-evidence{display:block;overflow-wrap:anywhere}.m05-print-evidence pre{white-space:pre-wrap}}
