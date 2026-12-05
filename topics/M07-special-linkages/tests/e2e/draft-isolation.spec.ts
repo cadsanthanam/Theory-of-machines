@@ -1,0 +1,2 @@
+import { test, expect } from '@playwright/test';
+test('M07 is not exposed by the unchanged authorized build',async({page})=>{for(const section of ['intro','concepts','experiment','solve','assessment','summary']){await page.goto('/#/lab/M07/'+section);await expect(page.getByTestId('lesson-content')).toHaveCount(0);await expect(page.getByText('Peaucellier–Lipkin linkage',{exact:true})).toHaveCount(0);}});
