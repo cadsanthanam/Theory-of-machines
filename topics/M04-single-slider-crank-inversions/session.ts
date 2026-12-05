@@ -22,7 +22,7 @@ export function nearestCursor(run:PositionRun,wanted:number):{qRad:number;fallba
  choices.sort((x,y)=>Math.abs(x-wanted)-Math.abs(y-wanted)||x-y);
  return {qRad:choices[0]??wanted,fallback:true};
 }
-function observed(run:PositionRun,qRad:number):Observation|null{
+export function observed(run:PositionRun,qRad:number):Observation|null{
  const d=domainOf(run);if(!d)return null;
  const o=queryPosition(run,qRad);if(o.status!=='valid'&&o.status!=='infeasible'&&o.status!=='underdetermined')return null;
  return immutableJson({input:run.input,runId:run.runId,qRad,eventId:d.events.find(e=>e.qRad===qRad)?.id??null,status:o.status,pose:o.status==='valid'?o.data:null,diagnostics:o.diagnostics});
@@ -37,8 +37,8 @@ export async function resolveObservation(raw:unknown):Promise<{observation:Obser
  }catch{return null;}
 }
 export function matchesCase(run:PositionRun,o:Observation,c:Case):boolean{
- const target=caseCursor(run,c);
- return !!target&&o.runId===run.runId&&canonicalJson(o.input)===canonicalJson(run.input)&&target.qRad===o.qRad&&target.eventId===o.eventId&&o.status===c.status&&(o.status==='valid'?o.pose!==null:o.pose===null);
+ const target=caseCursor(run,c),actual=observed(run,o.qRad);
+ return !!actual&&canonicalJson(actual)===canonicalJson(o)&&!!target&&o.runId===run.runId&&canonicalJson(o.input)===canonicalJson(run.input)&&target.qRad===o.qRad&&target.eventId===o.eventId&&o.status===c.status&&(o.status==='valid'?o.pose!==null:o.pose===null);
 }
 export class PositionSession{
  private service=new PositionAdmission();

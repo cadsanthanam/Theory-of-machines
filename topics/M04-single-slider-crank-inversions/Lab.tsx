@@ -146,7 +146,7 @@ function Explore({cases}:{cases?:readonly Case[]}){
  const sync=()=>{setAngle(String(degrees(session.qRad)));if(session.run)setDraft(draftOf(session.run.input.parametersSI));};
  useEffect(()=>{
   const first=cases?.[0];const work=session.load(first?.parameters??home(),first??0);
-  void work.then(()=>{setAngle(String(degrees(session.qRad)));refresh();});
+  void work.then(ok=>{if(ok)setAngle(String(degrees(session.qRad)));refresh();});
  },[session,cases,refresh]);
  useEffect(()=>{
   if(!session.playing)return;
@@ -161,10 +161,10 @@ function Explore({cases}:{cases?:readonly Case[]}){
   if(!p.r.trim()||!p.l.trim()||!p.e.trim()){session.invalidate('Enter all applicable dimensions.');refresh();return;}
   const v=model.validate({mode:p.mode,r:Number(p.r)/1000,l:Number(p.l)/1000,e:Number(p.e)/1000,branch:p.branch});
   if(!v.ok){session.invalidate('Enter crank length 20–120 mm, rod length 40–300 mm and guide offset −80–80 mm.');refresh();return;}
-  await act(()=>session.load(v.value,requested,nearest));sync();
+  if(await act(()=>session.load(v.value,requested,nearest)))sync();
  }
  function select(q:number){session.select(q);setAngle(String(degrees(session.qRad)));refresh();}
- async function choose(c:Case){setNotice('');await act(()=>session.load(c.parameters,c));sync();}
+ async function choose(c:Case){setNotice('');if(await act(()=>session.load(c.parameters,c)))sync();}
  function setMode(mode:Mode){
   const p={...draft,mode,e:mode==='frame'?draft.e:'0',branch:1 as const};
   setDraft(p);setNotice((draft.branch===-1?'Assembly root reset to positive. ':'')+(mode!=='frame'?'This inversion uses a centered guide; offset reset to 0 mm.':''));
@@ -181,7 +181,7 @@ function Explore({cases}:{cases?:readonly Case[]}){
    {(['r','l','e'] as const).map(k=><label key={k}>{k==='r'?'Crank length (mm)':k==='l'?'Rod length (mm)':'Guide offset (mm)'}<input type="number" step="any" disabled={k==='e'&&draft.mode!=='frame'} value={draft[k]} onChange={e=>edit(k,e.target.value)}/></label>)}
    <label>Assembly root<select disabled={draft.mode==='rod'} value={draft.branch} onChange={e=>{const p={...draft,branch:(e.target.value==='1'?1:-1) as 1|-1};setDraft(p);session.invalidate();void calculate(p);}}><option value="1">Positive projection</option><option value="-1">Negative projection</option></select></label>
    <Button tone="primary" disabled={session.busy} onClick={()=>void calculate()}>Calculate</Button>
-   <Button disabled={session.busy} onClick={()=>void act(()=>session.reset()).then(sync)}>Reset dimensions</Button>
+   <Button disabled={session.busy} onClick={()=>void act(()=>session.reset()).then(ok=>{if(ok)sync();})}>Reset dimensions</Button>
    <Button disabled={!session.canUndo||session.busy} onClick={()=>void act(()=>session.undo()).then(sync)}>Undo dimensions</Button>
    <label>{angleName[draft.mode]} (°)<input type="number" min="0" max="360" step="any" value={angle} disabled={!session.domain} onChange={e=>{session.editAngle();setAngle(e.target.value);refresh();}}/></label>
    <Button disabled={!session.domain} onClick={()=>{try{if(!angle.trim())throw Error();select(radians(Number(angle)));}catch{session.editAngle();session.message='Enter an angle from 0 to 360 degrees.';refresh();}}}>Select exact angle</Button>
@@ -209,7 +209,7 @@ function Guided({entry}:{entry:Entry}){
  function record(){if(!next||needPrediction)return;const observation=session.record(next);if(!observation){setNotice('Select the required paused configuration or diagnostic first.');return;}setRecords(old=>[...old,observation]);session.invalidate('Select the next configuration.');refresh();setNotice('Observation recorded.');setChecks(null);}
  function undo(){session.invalidate();setRecords(old=>old.slice(0,-1));setChecks(null);setNotice('Previous observation removed. Select the configuration again.');refresh();}
  function reset(){session.invalidate();setStarted(false);setPrediction('');setPredictions([]);setRecords([]);setValues(fields.map(()=>''));setChecks(null);setRevealed(false);setNotice('');refresh();}
- async function save(){if(!checks||records.length!==cases.length)return;setSaving(true);try{const data=guidedData(entry.id,predictions,records,values,buildCommit());await saveChecked('observation','Formative investigation: '+(data.correct?'Correct':'Try again'),data);setNotice('Investigation saved as a formative record.');}catch(e){setNotice(e instanceof Error?e.message:'Notebook unavailable.');}finally{setSaving(false);}}
+ async function save(){if(!checks||records.length!==cases.length)return;setSaving(true);try{const data=guidedData(entry.id,predictions,records,values,buildCommit(),{hint:false,solution:revealed,caseOpened:true});await saveChecked('observation','Formative investigation: '+(data.correct?'Correct':'Try again'),data);setNotice('Investigation saved as a formative record.');}catch(e){setNotice(e instanceof Error?e.message:'Notebook unavailable.');}finally{setSaving(false);}}
  return <article className="m04-card" aria-label={entry.heading}>
   <h3>{entry.heading}</h3>{predictions.length===0?<Blocks blocks={entry.id==='M04-A001'?entry.prompt.slice(0,3):entry.id==='M04-A002'?entry.prompt.slice(0,1):entry.id==='M04-A003'?[{kind:'paragraph',text:'Use a centered 50 mm crank and 150 mm rod, positive root. Begin in the crank-fixed arrangement at 90°. Predict which body turns, which slides, and which pins stay in place.'}]:[{kind:'paragraph',text:'Use a centered frame-fixed chain, 100 mm crank and 60 mm rod, positive root, at 0°. Will it assemble at 90°? What happens when the two possible positions meet?'}]}/>:<Blocks blocks={entry.prompt}/>}
   {needPrediction&&<><label>{predictions.length?'Predict the effect of raising the guide by 30 mm':'Your prediction'}<textarea maxLength={1000} rows={3} value={prediction} onChange={e=>setPrediction(e.target.value)}/></label><Button disabled={!prediction.trim()} onClick={()=>{setPredictions(old=>[...old,prediction.trim()]);setPrediction('');setNotice('Prediction recorded. It does not count towards your score.');}}>Check prediction</Button></>}
@@ -248,15 +248,15 @@ function Exercise({entry,index,state,onState}:{entry:Entry;index:number;state:Re
  </article>;
 }
 export default function Lab({section}:{section:SectionId}){
- const [question,setQuestion]=useState(0),[responses,setResponses]=useState<Record<string,ResponseState>>({});
- useEffect(()=>setQuestion(0),[section]);
+ const [question,setQuestion]=useState(0),[responses,setResponses]=useState<Record<string,ResponseState>>({}),[freeExplore,setFreeExplore]=useState(false);
+ useEffect(()=>{setQuestion(0);setFreeExplore(false);},[section]);
  const routeEntries=entries.filter(e=>e.route===section),selected=routeEntries[Math.min(question,Math.max(0,routeEntries.length-1))];
  const exercise=(e:Entry,i:number)=><Exercise key={e.id} entry={e} index={i} state={responses[e.id]??newResponse(e)} onState={v=>setResponses(old=>({...old,[e.id]:v}))}/>;
  return <div className="m04-lesson" key={section}>
   <Blocks blocks={sectionBlocks[section]}/>
   {section==='intro'&&<Link to="/lab/M04/experiment">Start experiment</Link>}
-  {section==='experiment'&&<>{routeEntries.map(e=><Guided key={e.id} entry={e}/>)}<Explore/></>}
+  {section==='experiment'&&<>{routeEntries.map(e=><Guided key={e.id} entry={e}/>)}<Button onClick={()=>setFreeExplore(v=>!v)}>{freeExplore?'Close free exploration':'Open free exploration'}</Button>{freeExplore&&<Explore/>}</>}
   {section==='solve'&&routeEntries.map(exercise)}
-  {section==='assessment'&&<><p>Check each part of your response. Hints, solution reveal and exact case exploration are available for study. No independent mastery credit is awarded in this candidate.</p><nav aria-label="Assessment question">{routeEntries.map((e,i)=><Button key={e.id} tone={question===i?'primary':'secondary'} onClick={()=>setQuestion(i)}>Question {i+1}</Button>)}</nav>{selected&&exercise(selected,Math.min(question,routeEntries.length-1))}</>}
+  {section==='assessment'&&<><p>Check each part of your response. Hints, solution reveal and exact case exploration are available for study. These study checks do not award independent mastery credit.</p><nav aria-label="Assessment question">{routeEntries.map((e,i)=><Button key={e.id} tone={question===i?'primary':'secondary'} onClick={()=>setQuestion(i)}>Question {i+1}</Button>)}</nav>{selected&&exercise(selected,Math.min(question,routeEntries.length-1))}</>}
  </div>;
 }

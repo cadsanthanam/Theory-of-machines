@@ -4,8 +4,8 @@ import {csv,exact,validateRecord} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
 import {entries} from './lesson';
 import {metadata} from './topic';
-import {activityCases,activityFields,problemFields,completeFields} from './tasks';
-import {domainOf,matchesCase,resolveObservation} from './session';
+import {activityCases,activityFields,problemFields,completeFields,objectiveOf} from './tasks';
+import {domainOf,matchesCase,resolveObservation,observed} from './session';
 import type {Observation} from './session';
 import type {PositionRun} from './model';
 
@@ -32,12 +32,12 @@ const flags=(raw:unknown):raw is {hint:boolean;solution:boolean;caseOpened:boole
 export type Assistance={hint:boolean;solution:boolean;caseOpened:boolean};
 export function attemptData(id:string,responses:readonly string[],assistance:Assistance,appCommit:string){
  const values=checkedResponses(id,responses,false);if(!known(id,false)||!flags(assistance))throw Error('Unknown problem or assistance state.');
- return immutableJson({...common(appCommit),problemId:id,responses:values,assistance,correct:completeFields(problemFields[id]!,values)});
+ return immutableJson({...common(appCommit),problemId:id,objectiveId:objectiveOf[id]!,responses:values,assistance,correct:completeFields(problemFields[id]!,values)});
 }
-export function guidedData(id:string,predictions:readonly string[],captures:readonly Observation[],responses:readonly string[],appCommit:string){
- const cases=activityCases[id],fields=activityFields[id];if(!known(id,true)||!cases||!fields||captures.length!==cases.length||predictions.length!==(id==='M04-A002'?2:1)||predictions.some(p=>!p.trim()||p.length>1000))throw Error('Complete the required investigation first.');
+export function guidedData(id:string,predictions:readonly string[],captures:readonly Observation[],responses:readonly string[],appCommit:string,assistance:Assistance){
+ const cases=activityCases[id],fields=activityFields[id];if(!known(id,true)||!flags(assistance)||!cases||!fields||captures.length!==cases.length||predictions.length!==(id==='M04-A002'?2:1)||predictions.some(p=>!p.trim()||p.length>1000))throw Error('Complete the required investigation first.');
  const values=checkedResponses(id,responses,true);
- return immutableJson({...common(appCommit),activityId:id,predictions,captures,responses:values,correct:completeFields(fields,values)});
+ return immutableJson({...common(appCommit),activityId:id,objectiveId:known(id,true)!.objective,assistance,predictions,captures,responses:values,correct:completeFields(fields,values)});
 }
 export function poseData(observation:Observation,appCommit:string){
  if(observation.status!=='valid'||!observation.pose)throw Error('Only a valid paused position can be saved as a pose.');
@@ -48,17 +48,17 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  if(record.topic!==metadata.title||d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.topicId!==metadata.id||d.modelVersion!==metadata.modelApiVersion||d.contentVersion!==metadata.contentVersion||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit))throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
  const rows:[string,string][]=[['Model',metadata.modelApiVersion],['Content',metadata.contentVersion],['Application commit',d.appCommit],['Assessment credit','Formative only; independence is not established'],['Assumptions','Ideal rigid planar links and bilateral joints; no collision, velocity or forces.']];
  if(record.kind==='attempt'){
-  if(!exact(d,[...baseKeys,'problemId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||!flags(d.assistance))throw Error('Invalid attempt evidence.');
+  if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');
   const id=d.problemId,values=checkedResponses(id,d.responses,false),fields=problemFields[id]!,correct=completeFields(fields,values);
   if(d.correct!==correct||record.note!=='Formative response: '+(correct?'Correct':'Try again'))throw Error('Saved correctness differs from regrading.');
   rows.push(['Problem',id],['Assistance',Object.entries(d.assistance).filter(([,v])=>v).map(([k])=>k).join(', ')||'None reported']);
-  fields.forEach((f,i)=>rows.push([f.label,values[i]!]));return {historical:false,summary:correct?'Correct formative response':'Formative response needs another try',rows};
+  fields.forEach((f,i)=>rows.push([f.label,values[i]!]));return {historical:false,summary:correct?'Correct formative response':'Formative response needs another try',objective:objectiveOf[id]!,rows};
  }
  if(record.kind==='observation'&&exact(d,[...baseKeys,'observation'])){
   const checked=await resolveObservation(d.observation);if(!checked||checked.observation.status!=='valid'||record.note!=='Paused position')throw Error('Saved position does not match the re-solved model.');
   rows.push(...rowsFor(checked.observation));return {historical:false,summary:'Paused position',rows,csvText:gridCsv(checked.run)};
  }
- if(record.kind==='observation'&&exact(d,[...baseKeys,'activityId','predictions','captures','responses','correct'])&&typeof d.activityId==='string'&&known(d.activityId,true)){
+ if(record.kind==='observation'&&exact(d,[...baseKeys,'activityId','objectiveId','assistance','predictions','captures','responses','correct'])&&typeof d.activityId==='string'&&known(d.activityId,true)&&d.objectiveId===known(d.activityId,true)!.objective&&flags(d.assistance)){
   const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true);
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
   for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));}
@@ -79,6 +79,7 @@ export function gridCsv(run:PositionRun):string{
  return csv(table);
 }
 export function gridJson(run:PositionRun,capture:Observation,appCommit:string):string{
- if(!domainOf(run)||capture.status!=='valid'||capture.runId!==run.runId||canonicalJson(capture.input)!==canonicalJson(run.input))throw Error('No current valid paused position.');
+ const actual=observed(run,capture.qRad);
+ if(!actual||actual.status!=='valid'||canonicalJson(actual)!==canonicalJson(capture))throw Error('No current valid paused position.');
  return canonicalJson({...common(appCommit),created:new Date().toISOString(),capture,run});
 }

@@ -1,0 +1,442 @@
+{
+  "method": "Actual syntax-erased shared codec, evidence, task, session and model sources; canonical-string run identity, cached solves, AbortController and UTF8 byte-length shims. No Web Crypto, IndexedDB or pinned browser tests. Expected field values used for regrade self-consistency only.",
+  "sourceBlobs": {
+    "shared": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "numeric": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "model": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "tasks": "d0e20509064240660620b4815141056b13a28f58",
+    "session": "7723231bd32c0872214332ee6ed44e8c097d4dc5",
+    "admission": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+    "run": "16679ef28ade467a9160632af678328e2f8a63b6",
+    "codec": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92",
+    "evidence": "c2a74adb9dad4be26ee264e8aedffd4fca15efd5",
+    "lesson": "5402a93a62074e2cd48e465cff620fec6322625c",
+    "topic": "4545303f05d0b6469ab71b87137b4b959518a81c",
+    "harness": "bd4032eec43ea3ed6b87dcccff61dd9503d8d679"
+  },
+  "checks": 105,
+  "failures": [],
+  "elapsedMs": 7574,
+  "rows": [
+    {
+      "name": "M04-P001 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 regrade",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 reject wrong grade",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 reject independent claim",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 codec backup roundtrip",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 revalidated",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 shortened captures rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 forged observation rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 compact backup",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 revalidated",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 shortened captures rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged observation rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 compact backup",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 revalidated",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 shortened captures rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged observation rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 compact backup",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 revalidated",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 shortened captures rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged observation rejected",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 compact backup",
+      "pass": true
+    },
+    {
+      "name": "pose re-solve",
+      "pass": true
+    },
+    {
+      "name": "full grid CSV",
+      "pass": true
+    },
+    {
+      "name": "grid JSON capture",
+      "pass": true
+    },
+    {
+      "name": "forged export rejected",
+      "pass": true
+    },
+    {
+      "name": "forged notebook pose rejected",
+      "pass": true
+    }
+  ]
+}

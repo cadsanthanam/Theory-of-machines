@@ -43,3 +43,94 @@ Host Node 22.16.0 / npm 10.9.2 / TypeScript 5.8.3, not the pinned Node 24.23.0 /
 3. playwright.config.ts and build/verification scripts: coordinator-controlled candidate-only test entry/config and manifest-aware verifier; include candidate-browser.spec.ts only in explicitly authorized candidate run. Keep current baseline dist guard, test floors and workflows intact. Run pinned npm ci/typecheck/lint/Vitest/Playwright locally, inspect actual responsive output, keyboard/focus, color contrast and accessibility. No bypass or CI dispatch.
 4. Complete topic-local task/preset/capture/assessment mechanics before qualification. Then inspect src/app/notebook-adapters.ts and src/shared/notebook-codec.ts contracts for compact M04 snapshot/cursor evidence and full grid external export (not full grids in notebook rows). Topic-local evidence adapter may use existing loadNotebookEvidence interface once complete; if a shared change is required, propose versioned backward-compatible registration and regression for M01 backup/import/revalidation and storage limits. No replacement store.
 5. Maintain T1, T2, T3 and T4 OPEN, U7 candidate, M01 F05/predecessor gate, numerical D4, rights and independent faculty/visual approval. This commit is partial implementation, not a completed lab or production authorization.
+
+
+---
+
+## P2-R checkpoint — isolated interactive candidate, 2026-12-05
+
+Authorization: exact P2 e457ec934f9278c38f0f017e6de1f9ff1112594c, standalone docs/p2-prompts/M04.md blob 22d357ec88d60e0b16fe5901bb90d2873040e224; central P2 report blob 3905d8f39279c67a38d53845122f65471ae8fdcb, shared plan 350f8e3ab857e1e6b6210cdb0821e0e6309918d1 and defect record 66460cd1533c1b04a037b22740ffffbad9291cb2. Verified expected branch HEAD 59e53b0658320aad4fe74b943e684d90d10f8366 and exact P2 review ref before work; first P2-R repair commit fd1ad16c239f844d8ed28b8890dd32fbe32a012a. P0 ancestry, SSOT/rights constraints, master v0.9.1, B06 and shared exact version IDs as recorded above remain authoritative. No P2 merge or shared edit. Manifest draft, position model m04-rrrp-position 0.1.0, convention m04-planar-ground-v1, schema 1, content 0.1.0-editorial-draft. All D1–D6, M01 F05 and Q3/Q4 remain open. No T1–T4 acceptance.
+
+### Repair coverage and actual qualification
+
+| Requirement | Source and status |
+|---|---|
+| Four charts; signed roots and offset; F08 replacement distinct from F25; F35; exact cardinals and events | model.ts blob 6c5329c79f6db88af5aa4b17c39f0cb88c326b0c, numeric.ts e28d5efa740818eb1d2c048077e69bcdb387995a unchanged. PASS sampled independent field/status and topology probes. Exact sign before D; dyadic outward fixed-point integer bounds, alternating Taylor tails for bounded radian range, atan reduction and bounded alternating tail, normal 224 bits / fallback 2304, exact symbolic event algebra and adjacent binary64 checks. No assumed Math.sin error bound. BLOCKED formal proof over full domain, SSOT method equivalence/owner acceptance (direct inverse-trig enclosure rather than prescribed monotone-cell bisection), worst-case near-event precision/performance and exhaustive angular/residual contract. No expanded physical domain. |
+| S2/S3, current/previous state, U4 | session.ts + existing run.ts use existing shared admission; angle separate from parameters, paused record, invalid edit suppresses view and saves; 30 retained dimension bookmarks, reset, nearest certified candidate selection, explicit event selection and branch controls; event-bounded display clock; PASS isolated session assertions. BLOCKED continuous numerical admission proof between display steps, actual browser timing, focus, keyboard, reduced-motion/accessibility, control ergonomics, complete geometry styling/alternate-root overlay and full visual qualification. |
+| Guided activities | tasks.ts, session.ts, Lab.tsx. A001 4 matched captures, A002 8 and two predictions, A003 6, A004 5 (3 valid + 2 diagnostics). Only paused exact case identity/status allowed, typed comparison/field feedback and restart/undo. PASS 23 captures/re-solve/tamper/stale checks; browser prediction/feedback/actual learner-flow BLOCKED. |
+| P001–P021 and LO1–LO4 | tasks.ts + lesson.ts + Lab Exercise. Typed numerical/qualitative responses and all required fields, ±0.1 mm/deg; case links explicit assisted study; hint/reveal and answer blocks separate; navigation retains in-memory drafts. PASS all-field self-consistency checks and regrade, independent numeric model fixture comparisons. BLOCKED actual DOM/alt-text inspection, cross-route/reload/exposure ledger, durable independent mastery and faculty content review. No independent credit. |
+| Notebook and E1/E2 | evidence.ts, topic.ts lazy loadNotebookEvidence; use shared existing store and codec (6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92). Compact schema 1 m04-formative-v1, attempt/problem/activity/objective IDs, assistance flags, predictions/captures, app commit, model/content versions, assumptions ID. Re-solve canonical observations and regrade; reject tampered claims, unsupported versions, and missing identity; no fabricated migrated grades; previous unsupported records not modified. CSV full grid and companion JSON separate from notebook; explicit save and print. PASS isolated adapter/codec/roundtrip probes; BLOCKED actual IndexedDB, storage failure UX, printing/download/registry integration, real Web Crypto identity and backward compatibility qualification. |
+| Draft isolation | topic manifest remains draft; existing default isolation tests and registry/config/allowlist unchanged. Candidate browser tests separate; actual browser execution BLOCKED. No production promotion. |
+
+### Per-problem traceability
+
+| Stable problem | Objective and type | Pinned independent references | Source, evidence status |
+|---|---|---|---|
+| M04-P001 | LO1; worked | F01a, topology | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P002 | LO1; practice | P002 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P003 | LO2; worked | F01a, F01b | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P004 | LO2; practice | F15 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P005 | LO2; worked | F03a, F24 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P006 | LO2; practice | F12, supplement.P006 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P007 | LO3; worked | F18a | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P008 | LO3; practice | F13 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P009 | LO3; worked | F09 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P010 | LO3; practice | F16 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P020 | LO3; worked | F18b | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P021 | LO3; practice | F14 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P017 | LO4; worked | F05, F06 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P018 | LO4; practice | F10 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P011 | LO1; assessment | topology, A001, P011, stationary B at rod/slider, supplement.P011 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P012 | LO2; assessment | F17, P012-extra | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P013 | LO2; assessment | F04, F30 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P014 | LO3; assessment | P014 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P015 | LO3; assessment | F22 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P016 | LO3; assessment | F11, F31 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+| M04-P019 | LO4; assessment | F08-replacement, F28, F29, F33 | tasks.ts fields/cases; lesson.ts prompt/hints/reveal; Lab Exercise; all-field scoring and regrade probe PASS; actual UI BLOCKED |
+
+### Per-activity traceability
+
+| ID | Exact case inventory | Test status |
+|---|---|---|
+| M04-A001 | frame, crank, rod, slider mapped A001 configurations, 4 records | session probe: captures/re-solves/forgery/stale, PASS; browser prediction gate authored, BLOCKED |
+| M04-A002 | four centered plus two offset quadratures and two extrema, 8 records | same probe PASS; second prediction and offset manipulation UI BLOCKED |
+| M04-A003 | 90/180 in crank, rod, slider, 6 records | same probe PASS; browser comparison BLOCKED |
+| M04-A004 | first symbolic meeting, 90 infeasible, 180 both branches, rod coincidence, 5 records | same probe PASS; two diagnostics not standalone poses; browser flow BLOCKED |
+
+### Figure traceability (16 source asset links)
+
+| Original SVG | Typed lesson use | Implementation and qualification |
+|---|---|---|
+| f01-frame.svg | intro; concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f01-chain.svg | concepts; M04-A001 prompt | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f01-crank.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f01-rod.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f01-slider.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f02-centered.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f02-offset-roots.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f04-centered-stroke.svg | concepts; M04-P003 reveal | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f04-offset-stroke.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f03-crank-projection.svg | concepts; M04-P007 reveal | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f03-rod-projection.svg | concepts; M04-P009 reveal | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f03-slider-projection.svg | concepts; M04-P020 reveal | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f04-feasibility.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| f04-coincidence.svg | concepts | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| p005-offset.svg | M04-P005 reveal | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+| p011-neutral.svg | M04-P011 prompt | figures.ts / Blocks; source link preserved; browser rendering/accessibility BLOCKED |
+
+### Raw results and reproduction
+
+New files in draft/p2-results/ preserve exact raw individual JSON records; no old evidence modified. tests/p2-reference-probe.mjs and tests/p2-topology-probe.mjs compare independently pinned data against the candidate owner; tests/p2-probe-harness.mjs is explicit source-specific syntax erasure for isolated execution only. Host actual Python command `python /tmp/m04_p2_hp.py` exit 0 (committed identical tests/p2-high-precision-reference.py, blob 8d926466c43631e7d28477a0374172b952dff1f1, produces /tmp/m04-p2-hp.json); 120-decimal-digit mpmath calculations from exact stored dyadics, generated reference blob f90f44220cfda61171eceb000080868a31dac10a (SHA256 462472574420951c90994a7ed13f5ccd39a88dc3bbf12f74ed8a55b2754ba166). Production output never used as expected oracle. Actual isolated connector V8 commands fetched the exact source blobs, applied the recorded erasure functions, evaluated JS with shared canonical JSON/immutability functions, and invoked runReferences/runHighPrecision/runTopology. For session and evidence probes only, canonical-string run identity replaced Web Crypto SHA, exact same immutable input solves memoized, AbortController and UTF8 byte-length shims supplied; real shared admission generation and notebook codec logic syntax-erased, actual lesson metadata parsed from typed source. No DOM or browser/storage emulation. These are not pinned tsc/Vitest/Playwright passes.
+
+- F01–24: 56 records, 597 field, 106 status, 16 neighbor comparisons (neighbor subset counted within the field/status counts), 22 policy rows including deferred branded check, 11 unavailable whole-run partial fields. F25–35: 64 records, 1198 field, 125 status, 22 unavailable fields and one conditional case. Supplementary: 21 records, 314 field, 36 status. Total 141 records (120 grouped + 21 supplemental), 2109 field and 267 status comparisons, zero mismatches; 33 historical partial expected fields unavailable for wholly failed runs per SSOT. F21 unadmitted-run additionally tested in session probe. 13 supplementary groups preserved. F35 nonzero underflow/fail-closed status tested; conditional case retained, not treated as universal proof.
+- High precision: 8 poses, 124 quantities and 124 returned error bounds; 12 event enclosures and 12 exact rounded aliases; zero failures. Reference decimal tail allowance 1e-105 in rational comparisons; this is finite sampling, not an outward proof.
+- Interval topology: 15 independent reference cases, 245 comparisons, zero discrepancies (crossing, touch, isolated, seams, one-ULP neighboring geometry). Prior 5485 oracle probes remain historical only.
+- Session and task: 248 assertions, zero failures, 23 activity captures across exact prescribed sequences, forged capture rejected, stale/dirty/playing and F21 unadmitted-run blocked, latest generation/undo/event stop, 21 problem all-field scoring and 4 activity completion self-consistency. Not independent validation of every authored pedagogical key.
+- Evidence and codec: 105 assertions, zero failures, attempts and guided records regraded/re-solved, compact backup round trips, unsupported/tampered independence rejected, full grid export and forged pose rejection. Actual browser persistence/import/print not run.
+- Observed isolated runtime elapsed: fixture batches 10874/7871/7496 ms for 21/17/14 distinct input solves; HP 5377 ms for 10. Session 6126 ms with 8 memoized solves. Tool-host timing is not browser performance acceptance.
+
+Host remains Node 22.16.0 / npm 10.9.2 / tsc 5.8.3; pinned Node 24.23.0 / npm 11.21.3 / TS 5.9.3 not available; git ls-remote/clone DNS failure, locked npm ci not possible. Authored tests/p2-reference.test.mjs, p2-session.test.mjs and updated candidate-browser.spec.ts; NOT RUN under pinned Vitest/Playwright. No full repository build/typecheck/lint, screenshots, actual GUI or storage qualification. Prior P0 compiled-core result is historical only. Suggested exact local commands after authorized checkout and pinned installation: `npm ci`, `npm run check`, `npm test -- topics/M04-single-slider-crank-inversions/tests`, and authorized coordinator candidate browser config; do not modify default allowlist or config. No CI dispatch, no deployment.
+
+### Coordinator handoff / remaining blockers
+
+D1–D6, M01 F05, Q3/Q4, T1–T4 all OPEN. Maintain M04 unregistered; authorize isolated preview only after independent faculty/rights/syllabus/visual, model/precision and downstream physical-domain decisions. Durable exposure ledger and true independent credit need shared versioned owner contract; no topic-local fake durable mastery. P2 shared integration requests remain coordinator-owned (registry, notebook routing and eligibility, candidate build/test config), including regression of all existing M01 45/45 per mode gates and draft isolation. Full pinned local qualification and actual browser acceptance must occur before promotion. No scope changes to normative or historical files. This P2-R checkpoint closes the specified code-preparation work only to the extent documented; it is NOT full runtime or production acceptance.

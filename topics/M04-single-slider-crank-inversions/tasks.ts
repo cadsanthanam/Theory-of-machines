@@ -88,3 +88,8 @@ export function caseCursor(run:PositionRun,c:Case):{qRad:number;eventId:string|n
  const matches=d?.events.filter((e:Event)=>e.kinds.includes(sel.kind))??[];
  const e=matches[sel.index];return e?{qRad:e.qRad,eventId:e.id}:null;
 }
+
+// Stable objective IDs, including the practice and worked variants.
+export const objectiveOf:Readonly<Record<string,string>>=immutableJson(Object.fromEntries([
+ ['LO1',[1,2,11]],['LO2',[3,4,5,6,12,13]],['LO3',[7,8,9,10,14,15,16,20,21]],['LO4',[17,18,19]]
+].flatMap(([lo,ids])=>(ids as number[]).map(id=>['M04-P'+String(id).padStart(3,'0'),lo as string]))));

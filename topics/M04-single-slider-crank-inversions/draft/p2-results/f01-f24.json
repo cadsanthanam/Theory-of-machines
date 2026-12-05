@@ -1,0 +1,429 @@
+{
+  "scope": "F01–F24",
+  "sourceBlobs": [
+    "16a0ddf790fcadfc7550d25b54e607b29068bf59",
+    "3c860786b9eb09d4a14ef58506115b615a274326",
+    "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "c8fcf84e32a8d3a3196b843f5aa4d31c415b9d72",
+    "eab2e86dfc7cd8b9cff184e1473fa2f9e569f2f1"
+  ],
+  "method": "Syntax-only erasure of fetched model/numeric/shared canonicalJson/immutableJson; independent pinned fixture values. F21 unadmitted policy deferred to session check.",
+  "records": 56,
+  "runCount": 21,
+  "counts": {
+    "fields": 597,
+    "status": 106,
+    "policy": 22,
+    "unavailableRunFields": 11,
+    "conditional": 0,
+    "adjacent": 16,
+    "unadmittedPolicyDeferred": 1
+  },
+  "elapsedMs": 10874,
+  "failures": [],
+  "rows": [
+    {
+      "id": "F01/F01a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F01/F01b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "F02/F02a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F02/F02b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F03/F03a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F03/F03b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F04/F04/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F05/F05/0",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-1--1/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0.6435011087932844,
+      "eventId": "root-h-1-c1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-1-1/1",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0.6435011087932844,
+      "eventId": "root-h-1-c1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-2--1/2",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 2.498091544796509,
+      "eventId": "root-h-1-c-1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-2-1/3",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 2.498091544796509,
+      "eventId": "root-h-1-c-1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-3--1/4",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.7850937623830774,
+      "eventId": "root-h1-c-1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-3-1/5",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.7850937623830774,
+      "eventId": "root-h1-c-1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-4--1/6",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 5.639684198386302,
+      "eventId": "root-h1-c1",
+      "passed": true
+    },
+    {
+      "id": "F06/F06-event-4-1/7",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 5.639684198386302,
+      "eventId": "root-h1-c1",
+      "passed": true
+    },
+    {
+      "id": "F07/F07/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F08/F08-replacement/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F09/F09/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F10/F10/0",
+      "runStatus": "event-limited",
+      "queryStatus": "underdetermined",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F11/F11/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F12/F12/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.5235987755982988,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F13/F13/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 2.0943951023931953,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F14/F14/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F15/F15/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F16/F16/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F17/F17/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F18/F18a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F18/F18b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F19/F19/0",
+      "runStatus": "infeasible",
+      "query": "not admitted",
+      "passed": true
+    },
+    {
+      "id": "F20/F20-zero-r/0",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-negative-l/1",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-nonfinite-r/2",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-r-out-of-bound/3",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-l-out-of-bound/4",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-e-out-of-bound/5",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-nonframe-offset/6",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-negative-rod-branch/7",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-bad-branch/8",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-bad-mode/9",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-extra-key/10",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F20/F20-missing-r/11",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-nonfinite-cursor/0",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-cursor-outside/1",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-unknown-snapshot-field/2",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-nonempty-solver-config/3",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-wrong-topic/4",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-recognized-unimplemented-version/5",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-unadmitted-run/6",
+      "policy": true,
+      "passed": true,
+      "deferred": true
+    },
+    {
+      "id": "F21/F21-missing-snapshot/7",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-nonfinite-nested/8",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F21/F21-forbidden-combination/9",
+      "policy": true,
+      "passed": true,
+      "deferred": false
+    },
+    {
+      "id": "F22/F22/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F23/F23-swing/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.2309594173407747,
+      "eventId": "swing-1",
+      "passed": true
+    },
+    {
+      "id": "F24/F24-outer/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.1886163861754041,
+      "eventId": "stroke-outer",
+      "passed": true
+    },
+    {
+      "id": "F24/F24-inner/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.5259894280854325,
+      "eventId": "stroke-inner",
+      "passed": true
+    }
+  ]
+}
