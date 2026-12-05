@@ -50,18 +50,20 @@ export function Stage({run,pose,neutral}:{run:MechanismRun;pose:Pose;neutral:boo
  const ground=(q:Point)=><g><circle cx={q[0]} cy={q[1]} r={5} fill="#475569" stroke="#fff"/><path d={`M${q[0]-11} ${q[1]+9} H${q[0]+11} m-17 0 l-4 6 m10 -6 l-4 6 m10 -6 l-4 6`} stroke="#64748b" fill="none"/></g>;
  const pin=(q:Point)=><circle cx={q[0]} cy={q[1]} r={4} fill="#162333" stroke="white"/>;
  const label=(q:Point,name:string,dx:number,dy:number)=><g>{line(q,[q[0]+dx*.6,q[1]+dy*.6],'#475569',1)}<text x={q[0]+dx} y={q[1]+dy} textAnchor={dx<0?'end':'start'} fontWeight="bold" fill="#162333">{name}</text></g>;
- const oc=p.d===0,bc=p.r===0,bp=mode==='M05-CSL'&&Math.hypot(pose.B[0]-pose.P[0],pose.B[1]-pose.P[1])<1e-12;
+ const arc=(a:number,b:number)=>{const rad=p.r*scale;const point=(t:number)=>[C[0]+rad*Math.cos(t),C[1]-rad*Math.sin(t)];const u=point(a),v=point(b);return `M${u[0]} ${u[1]} A${rad} ${rad} 0 ${b-a>Math.PI?1:0} 0 ${v[0]} ${v[1]}`;};
+ const oc=p.d===0,bc=p.r===0,bp=mode==='M05-CSL'&&pose.B[0]===pose.P[0]&&pose.B[1]===pose.P[1];
  return <div className="m05-stage">
   <div className="m05-actions" aria-label="Drawing view controls"><Button onClick={()=>{setZoom(1);setPan([0,0]);}}>Fit</Button><Button onClick={()=>setZoom(z=>Math.min(2.5,z+.25))} disabled={zoom>=2.5}>Zoom +</Button><Button onClick={()=>setZoom(z=>Math.max(1,z-.25))} disabled={zoom<=1}>Zoom −</Button>
   <Button onClick={()=>setPan(x=>[x[0]-30,x[1]])} disabled={zoom===1}>Pan left</Button><Button onClick={()=>setPan(x=>[x[0]+30,x[1]])} disabled={zoom===1}>Pan right</Button><Button onClick={()=>setPan(x=>[x[0],x[1]-30])} disabled={zoom===1}>Pan up</Button><Button onClick={()=>setPan(x=>[x[0],x[1]+30])} disabled={zoom===1}>Pan down</Button>
   <label><input type="checkbox" checked={dimensions} onChange={e=>setDimensions(e.target.checked)}/> Dimensions</label><label><input type="checkbox" checked={axes} onChange={e=>setAxes(e.target.checked)}/> Axes</label>{!neutral&&<label><input type="checkbox" checked={path} onChange={e=>setPath(e.target.checked)}/> Travel</label>}</div>
   <div className="m05-svg-scroll" tabIndex={0} aria-label="Mechanism drawing, scroll locally to magnify">
-  <svg viewBox={`${viewX} ${viewY} ${viewW} ${viewH}`} role="img" aria-label={neutral?'Joint-centre geometry with fixed centres O and C, crank CB, points B and P, rod PR and horizontal guide.':`Mechanism at ${deg(pose.theta.valueSI)} degrees; ${phaseLabel(pose.phase)}`} className="m05-svg">
+  <svg viewBox={`${viewX} ${viewY} ${viewW} ${viewH}`} role="img" aria-label={neutral?'Joint-centre geometry with labelled points O, C, B, P and R.':`Mechanism at ${deg(pose.theta.valueSI)} degrees; ${phaseLabel(pose.phase)}`} className="m05-svg">
    <rect x={viewX} y={viewY} width={viewW} height={viewH} fill="#fff"/>
    <g strokeLinecap="round" strokeLinejoin="round" fontSize="15">
    {axes&&<>{line([28,O[1]],[732,O[1]],'#cbd5e1',1,'4 5')}{line([O[0],18],[O[0],312],'#cbd5e1',1,'4 5')}<text x="713" y={O[1]-8} fill="#475569">+x</text><text x={O[0]+7} y="21" fill="#475569">+y</text></>}
    {line([28,R[1]-10],[732,R[1]-10],'#64748b',1.5)}{line([28,R[1]+10],[732,R[1]+10],'#64748b',1.5)}
    {line(O,C,'#64748b',1.5,'4 4')}<circle cx={C[0]} cy={C[1]} r={p.r*scale} fill="none" stroke="#64748b" strokeDasharray="5 4" strokeWidth="1.5"/>
+   {!neutral&&path&&d.thetaMin&&d.thetaMax&&<g><path d={arc(d.thetaMax.valueSI,d.thetaMin.valueSI+TAU)} stroke="#2559db" strokeWidth="3" fill="none"/><path d={arc(d.thetaMin.valueSI,d.thetaMax.valueSI)} stroke="#0f766e" strokeWidth="3" strokeDasharray="6 4" fill="none"/></g>}
    {line(start,end,'#b8d8d4',13)}{line(start,end,'#0f766e',3)}{line(C,B,'#2559db',5)}{line(P,R,'#475569',4)}
    {ground(O)}{!oc&&ground(C)}<rect x={B[0]-7} y={B[1]-7} width="14" height="14" rx="2" fill="#eef2f7" stroke="#2559db" strokeWidth="2"/>
    <rect x={R[0]-18} y={R[1]-10} width="36" height="20" rx="2" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2"/>
@@ -73,9 +75,9 @@ export function Stage({run,pose,neutral}:{run:MechanismRun;pose:Pose;neutral:boo
    {dimensions&&<g fontSize="14" fill="#162333"><text x="18" y="322">OC {mm(p.d)} mm · CB {mm(p.r)} mm · OP {mm(p.L)} mm · PR {mm(p.rodLength)} mm · h {mm(h)} mm</text></g>}
    </g>
   </svg></div>
-  <p className="m05-legend">Blue solid — crank; teal double line — slotted member; grey — connecting rod; violet — ram. Link-centre geometry; widths illustrative.</p>
+  <p className="m05-legend">{neutral?'Labelled joint-centre geometry; widths illustrative.':'Blue solid — crank; teal double line — slotted member; grey — connecting rod; violet — ram. Link-centre geometry; widths illustrative. Driver circle: solid cutting arc, dashed return arc.'}</p>
   {!neutral&&<p>{phaseLabel(pose.phase)} · θ {deg(pose.theta.valueSI)}° · t {pose.elapsed.valueSI.toFixed(4)} s</p>}
-  <details><summary>{neutral?'Joint labels':'Current joint coordinates'}</summary><p>O and C are fixed centres; B is the crank-pin block; P is the connecting-rod pin; R is the ram pin.</p>{!neutral&&<table><thead><tr><th>Point</th><th>x (mm)</th><th>y (mm)</th></tr></thead><tbody>{(['O','C','B','P','R'] as const).map(k=><tr key={k}><th scope="row">{k}</th><td>{mm(pose[k][0])}</td><td>{mm(pose[k][1])}</td></tr>)}</tbody></table>}</details>
+  <details><summary>{neutral?'Joint labels':'Current joint coordinates'}</summary>{!neutral&&<p>O and C are fixed centres; B is the crank-pin block; P is the connecting-rod pin; R is the ram pin.</p>}<table><thead><tr><th>Point</th><th>x (mm)</th><th>y (mm)</th></tr></thead><tbody>{(['O','C','B','P','R'] as const).map(k=><tr key={k}><th scope="row">{k}</th><td>{mm(pose[k][0])}</td><td>{mm(pose[k][1])}</td></tr>)}</tbody></table></details>
  </div>;
 }
 function samples(run:MechanismRun):Pose[]{
@@ -95,6 +97,7 @@ export function DisplacementPlot({run,pose,reference,onSeek}:{run:MechanismRun;p
  {[0,90,180,270,360].map(a=><g key={a}><line x1={x(a*Math.PI/180)} y1="40" x2={x(a*Math.PI/180)} y2="184" stroke="#e2e8f0"/><text x={x(a*Math.PI/180)} y="205" textAnchor="middle">{a}°</text></g>)}
  <text x="54" y="17">Displacement (mm)</text><polyline points={series(points)} stroke="#2559db" strokeWidth="2.5" fill="none"/>
  {other.length>0&&<polyline points={series(other)} stroke="#7c3aed" strokeDasharray="5 4" strokeWidth="2" fill="none"/>}
+ {reference?.result.status==='valid'&&reference.result.data.events.map(e=><line key={'reference-'+e.kind} x1={x(e.coordinateSI)} x2={x(e.coordinateSI)} y1="40" y2="184" stroke="#7c3aed" strokeDasharray="2 5"/>)}
  {d.events.map(e=><g key={e.kind}><line x1={x(e.coordinateSI)} x2={x(e.coordinateSI)} y1="28" y2="184" stroke="#92400e" strokeDasharray="3 4"/><text x={x(e.coordinateSI)} y="27" textAnchor="middle" fontSize="12">{e.kind==='reversal-min'?'min':'max'}</text></g>)}
  <line x1={x(pose.theta.valueSI)} x2={x(pose.theta.valueSI)} y1="40" y2="184" stroke="#b45309" strokeWidth="1.5"/><circle cx={x(pose.theta.valueSI)} cy={y(pose.displacement.valueSI)} r="4" fill="#b45309"/>
  </g></svg></div><p>Solid blue: current case{reference?' · Dashed violet: reference case at the same absolute driver angle':''}. Exact values use the angle control, not interpolation.</p>

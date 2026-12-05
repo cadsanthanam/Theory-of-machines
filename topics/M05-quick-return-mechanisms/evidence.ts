@@ -1,6 +1,6 @@
 // Topic-owned re-solve/regrade adapter, shared notebook format and storage only.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
-import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
+import {csv,exact,plain,validateRecord,utf8Size} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
 import {query,readSnapshot} from './model';
 import type {MechanismRun,Mode,Pose} from './model';
@@ -16,7 +16,9 @@ function assert(ok:unknown,message:string):asserts ok{if(!ok)throw Error(message
 function near(a:unknown,b:unknown,path=''):boolean{
  if(typeof a==='number'){
   if(typeof b!=='number'||!Number.isFinite(b))return false;
-  if(/(?:schemaVersion|direction|coordinateSI|sampleAngles|theta(?:Min|Max)?\.valueSI)$/.test(path))return a===b;
+  if(/(?:schemaVersion|direction|coordinateSI|sampleAngles\.\d+|theta(?:Min|Max)?\.valueSI)$/.test(path))return a===b;
+  if(path.endsWith('slotAngle.valueSI')&&(b< -Math.PI||b>=Math.PI))return false;
+  if(path.endsWith('normalizedClosure.valueSI')&&(b<0||b>1e-9))return false;
   const e=path.includes('slotAngle')?Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b))):Math.abs(a-b);
   const atol=/Angle|theta|Velocity|normalizedClosure/.test(path)?1e-9:1e-10;
   return e<=atol+1e-8*Math.abs(a);
@@ -66,6 +68,12 @@ export function sampleCsv(run:MechanismRun):string{
 export function scientificExport(c:Capture,appCommit:string,buildId:string){
  assert(/^[0-9a-f]{40}$/.test(appCommit)&&/^[0-9a-f]{64}$/.test(buildId),'Invalid build identity.');
  return immutableJson({...common,appCommit,buildId,savedUTC:new Date().toISOString(),assumptions:'Ideal rigid planar mechanism, positive uniform driver speed, right-hand rod assembly; no force or clearance analysis.',capture:c});
+}
+export async function parseRunExport(text:string):Promise<Capture>{
+ assert(utf8Size(text)<=262144,'Run file exceeds 256 KiB.');
+ const raw:unknown=JSON.parse(text);
+ assert(exact(raw,['schemaVersion','topicId','modelVersion','contentVersion','appCommit','buildId','savedUTC','assumptions','capture'])&&raw.schemaVersion===1&&raw.topicId==='M05'&&raw.modelVersion==='0.1.0'&&raw.contentVersion===contentVersion&&typeof raw.appCommit==='string'&&/^[0-9a-f]{40}$/.test(raw.appCommit)&&typeof raw.buildId==='string'&&/^[0-9a-f]{64}$/.test(raw.buildId)&&typeof raw.savedUTC==='string'&&Number.isFinite(Date.parse(raw.savedUTC))&&typeof raw.assumptions==='string','Unsupported saved run.');
+ return revalidateCapture(raw.capture);
 }
 export function attemptData(id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string){
  const grade=checkProblem(id,answers,captures,help);

@@ -18,6 +18,7 @@ type Saved=Readonly<{mode:Mode;parameters:Parameters;cursor:number}>;
 export class QuickReturnSession{
  private state:SessionState;
  private history:Saved[]=[];
+ private lastAdmitted:Saved|null=null;
  private listeners=new Set<()=>void>();
  private gate=new LatestRunAdmission<Parameters,Cycle>();
  private generation=0;
@@ -33,6 +34,7 @@ export class QuickReturnSession{
   next.playing=next.playing&&next.pose!==null;
   // Run is already recursively immutable by createRun; avoid copying it at each animation tick.
   this.state=Object.freeze({...next,parameters:immutableJson(next.parameters),pose:next.pose?immutableJson(next.pose):null});
+  if(next.status==='ready'&&next.pose)this.lastAdmitted=immutableJson({mode:next.mode,parameters:next.parameters,cursor:next.cursor});
   this.listeners.forEach(x=>x());
  }
  async start(){if(this.active)return;this.active=true;await this.request();}
@@ -53,8 +55,9 @@ export class QuickReturnSession{
   if(!Number.isFinite(cursor)||cursor<0||cursor>TAU){this.invalidate('Choose a valid driver angle.');return;}
   const old=this.state;
   try{immutableJson(parameters);}catch{this.invalidate('Enter finite dimensions.');return;}
-  if(remember&&(mode!==old.mode||canonicalJson(parameters)!==canonicalJson(old.parameters)))
-   this.history=[...this.history.slice(-29),immutableJson({mode:old.mode,parameters:old.parameters,cursor:old.cursor})];
+  const prior=this.lastAdmitted;
+  if(remember&&prior&&(mode!==prior.mode||canonicalJson(parameters)!==canonicalJson(prior.parameters))&&canonicalJson(this.history.at(-1)??null)!==canonicalJson(prior))
+   this.history=[...this.history.slice(-29),prior];
   this.publish({mode,parameters:immutableJson(parameters),cursor,playing:false,status:'pending',run:null,pose:null,editEpoch:old.editEpoch+1});
   await this.request();
  }
