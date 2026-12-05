@@ -94,3 +94,116 @@ Pre-review head: `4f07bf9f628da4ae232d4fa0c323828cfc1f233b`. Review file added s
 | topic.ts | `9c21a99cea2272e1ab006792d26b44489889e2df` |
 | draft/implementation-review.md | this document (self hash intentionally not included) |
 
+
+
+## P2-R execution checkpoint — isolated M05 repair (5 December 2026)
+
+**Disposition: implemented candidate repair; isolated reference/learning/evidence/session checks PASS; integration and qualification BLOCKED.** This checkpoint supplements, not supersedes or rewrites, the preceding P1 record. No formal T1–T4 or D1–D6 decision is awarded.
+
+### Authorization, source identities and scope
+- Exact standalone P2 instruction: `e457ec934f9278c38f0f017e6de1f9ff1112594c:docs/p2-prompts/M05.md`, blob `e6bf540915aa7d120936dbbc2c56f8846083aed2`. Read in full. The P2 ref was verified against this commit. Central report blob `3905d8f39279c67a38d53845122f65471ae8fdcb`, shared dispositions blob `350f8e3ab857e1e6b6210cdb0821e0e6309918d1`, prior P2 M05 probe blob `8477a206ff55d757025bd05556adee563e94905f`.
+- Starting implementation head `cf43d0c54419166d20f9827ef1f69606d251f702`; P0/Q3a `bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c`; B06 `526e38f394035c724acbb8c70f8836ffe3b7ad82`; runtime `553a49a2f4c7564d15c1b1cfc318a47d62aead02`; master v0.9.1 blob `92fafb302df890c631cbe05f70ec4aeeccde919b`.
+- Sole M05 SSOT `0cef2ec241e2c5f671f1a38bf907dc08e6f68fb3`; manuscript `56184725ace237037d37c98a94d4c8d121412880`; fixture JSON `4b6576b45c03d5d06975bc877fccd54e783115a8`; historical verification `0d6d8cd7d4e0bacf05a6a3c5aa97a89abc89711f`; historical ledger `802a5b9143e6c707defd3d9091e3a5fd7e257f39`; content review `ab1e2b69ed22b6e3064cbd039402e5b6ebbda6b9`. All retained byte-identical, including original 25 SVGs and prior P1 numerical evidence. Scientific model blob `33ecd35069aa1d44b2c8219d79d32213e0da9a3d` unchanged; no new solver or tolerance.
+- Reopened the exact prompt, central report/shared dispositions and P2 probe; inspected governing clauses, pinned topic source, question/activity definitions, exact fixtures, prior evidence and actual runtime/shared contracts. Fresh verification exercised all specified fixture families. This pass is not a new exhaustive line-by-line audit of every large historical payload or a new raster review of all artwork. Previous source review remains historical evidence, not a new pass. No private source original published.
+- Models M05-CSL and M05-WH, both 0.1.0; snapshot schema 1; content 0.1.0-editorial-draft. No scientific runtime dependency on M04. M01/M02/M04 remain conceptual prerequisites. No upstream/shared modifications or API approval.
+
+### P2-R changes and source-level disposition
+
+| Repair | Actual implementation | Evidence / remaining limitation |
+|---|---|---|
+| Fail closed independent-credit path | learning.ts always returns formative-only; evidence.ts rejects claimed independent credit and does not emit correctQuestion; Lab explicitly labels formative practice | PASS isolated learning/evidence checks including forged flags and backup import; BLOCKED actual browser reload/clear and shared durable exposure history |
+| Required learning responses and capture integrity | A002 endpoint coordinates, driver angles, elapsed times and period; A003 actual submitted dimension and ratio; exact field set, re-solve capture cycle and exact pose query; P009 checks current paused admitted capture and unrounded Q | PASS isolated field-key and grading probes; browser workflow BLOCKED |
+| Comparison and stale state | Preserve guided captured stages; compare recorded runs/designs; hide current output while angle text uncommitted; reject stale/invalid captures; bounded elapsed-time advancement | PASS isolated session checks with specified shims; native UI verification BLOCKED |
+| Dimensional presentation | SVG dimension extension lines, leaders and ticks, reserved label rails and coincidence handling; actual model-owned quantities and x,y coordinate tables; full-precision SI result and reference tables | Implemented; visual non-overlap, mobile reflow, keyboard, contrast, real print BLOCKED |
+| Evidence integrity | Topic record schema 2 on existing notebook envelope; app commit and buildId required; actual inputs, exact run/capture, response keys/units, predictions, observation; guarded saves; visible failure; print-only provenance and objective/conclusion; matched JSON/CSV filenames | PASS isolated regrade/tamper/duplicate/merge checks; actual IndexedDB transactions, browser file and print round trip BLOCKED |
+| Unsupported historical records | Prior schema 1 M05 attempts are not treated as current supported records; import rejected visibly; prior records not overwritten; compatible historical read-only presentation/migration deferred | PASS source/isolated rejection path; BLOCKED integration/migration |
+| Isolation | Extended baseline draft exclusion and candidate browser tests; no registry/allowlist change | Authored, NOT RUN; candidate deliberately not eligible |
+
+No durable exposure record was fabricated. Ordinary formative checking, hint/reveal and case opening remain possible; current help flags are descriptive only. Clearing, deleting or importing notebook records cannot earn independent credit through this topic adapter. Durable versioned exposure tracking and qualified independent progress are deferred to approved shared work. Build and commit identifiers are provenance fields, not proof of authenticity. Schema 2 is a topic-local candidate record decision, not a shared schema or approved compatibility promise.
+
+### Per-item traceability
+All 6 sections, 69 structured blocks, 9 stable problems and 3 activities remain. The following field counts are actual candidate answer fields (worked examples use staged reveal), not marks or independent tests.
+
+| ID | Source case and expected interaction | Implemented response/observation | Verification |
+|---|---|---|---|
+| P001 | F-C1 worked CSL | Staged original solution and exact-case link | Reference PASS; reveal UI BLOCKED |
+| P002 | F-C3 CSL practice | 6 required fields, hints/reveal | Isolated keys/checks PASS; UI BLOCKED |
+| P003 | F-W1 fully dimensioned Whitworth replacement | Staged solution, actual stroke 120 mm; no ambiguous historical stroke | Reference PASS; replacement approval/UI BLOCKED |
+| P004 | F-W3 WH practice | 7 required fields | Isolated keys/checks PASS; UI BLOCKED |
+| P005 | F-C2/F-W2 worked inverse | Distinct loop solutions and reveal-only exact designs | Reference PASS; UI BLOCKED |
+| P006 | F-C4/F-W4 and typed variants | 9 fields, exact vs rounded input distinction | Isolated keys/checks PASS; UI BLOCKED |
+| P007 | F-C8/F-W8 neutral topology | 24 fields, neutral initial figures | Isolated keys/checks PASS; UI BLOCKED |
+| P008 | F-T1, F-A008C/F-A008W | 22 fields, signed timing/actual geometry | Isolated keys/checks PASS; UI BLOCKED |
+| P009 | F-C5/F-W5, typed and design-boundary variants | 3 response fields plus both distinct valid paused designs and exact fixed inputs; actual Q target, no credit from rounded display | Isolated actual-design acceptance, stale/forgery rejection PASS; UI BLOCKED |
+| A001 | Both CSL and WH | 24 fields; 2 CSL reversal and 5 WH quarter-cycle captures; predictions | Isolated checks PASS; UI BLOCKED |
+| A002 | F-C1/F-C1R/F-C1N/F-W1 | 71 fields including endpoint readings; 8 captures; compare retained stages | Isolated checks PASS; UI BLOCKED |
+| A003 | F-C2/F-W2 | 11 fields including actual chosen dimension/Q; 4 endpoint captures and comparison | Isolated checks PASS; UI BLOCKED |
+
+Mapping: lesson.ts carries original blocks; learning.ts and cases.ts own answer/case requirements; Lab.tsx owns prediction, capture and reveal interaction; run.ts/model.ts own current immutable scientific state; evidence.ts validates supported records. Tests are tests/model.test.ts, tests/learning-evidence.test.ts, tests/p2-isolated-reference.mjs and tests/candidate-browser/m05.spec.ts. No new problem or activity ID.
+
+### Figure-role readback (25 unchanged SVGs, 27 occurrences)
+| Block(s) | Original assets | Initial/reveal role |
+|---|---|---|
+| I01 | shaper-cycle.svg | Introduction |
+| C02, P001-question | csl-c1.svg; C02 also csl-extrema.svg | Concept/worked given |
+| C03, P003-question | whitworth-w1.svg; C03 also whitworth-extrema.svg | Concept/worked given |
+| C04 | csl-timing.svg, whitworth-timing.svg | Timing concepts |
+| A002-feedback | csl-radius-change.svg, csl-speed-change.svg | Feedback |
+| A003-question | csl-design-start.svg, whitworth-design-start.svg | Initial givens |
+| E01-explore | csl-zero.svg, whitworth-coaxial.svg | Explore limiting cases |
+| P002-question | csl-c3.svg | Given |
+| P004-question | whitworth-w3.svg | Given |
+| P005-solution-step-2 | csl-c2.svg, whitworth-w2.svg | Reveal only |
+| P006-solution | csl-c4.svg, whitworth-w4.svg | Reveal only |
+| P007-question | assessment-p007-first.svg, assessment-p007-second.svg | Neutral given, no topology label |
+| P008-question | assessment-p008-csl.svg, assessment-p008-whitworth.svg | Given |
+| P009-answer | csl-c5.svg, whitworth-w5.svg | Reveal-only ideal design |
+
+All pinned lesson figure references and alt-role mappings inspected from actual source; no new artwork or new visual qualification. Stage dimension leaders are implemented, but crossing/overlap has not been ruled out in a browser.
+
+### Fresh executed evidence (not cumulative with historical checks)
+Final result `draft/p2r-final-check.json` blob `5bf94983246abd421fd90f16652fd3fc6cb7ee34` and runner `tests/p2-isolated-reference.mjs` blob `f7a74101ffaeed688ac8f89734396c8f48b1bc5c`. Executed source commit `313481335887ebe19c28af4652b92d622b28668b`; harness commit `65860586259bdaf7c3add53b0fa4e167dfcc9bdb`. The subsequent Lab/browser/test-only change leaves the executed scientific, learning, evidence and session source blobs unchanged. The intermediate actual result `draft/p2r-isolated-check.json` blob `c12d41c269646a5cba50e3302b74c9e47002fbd4` is retained separately (overlapping checks, not added).
+
+| Final execution category | Assertions | Failures |
+|---|---:|---:|
+| Scientific/reference | 274747 | 0 |
+| Admission/schema/range (20+8+12+9+9) | 58 | 0 |
+| Properties/design/timing | 192 | 0 |
+| Learning and evidence | 119 | 0 |
+| Independent response-key comparison | 135 | 0 |
+| Session/admission logic | 7 | 0 |
+| **Total** | **275258** | **0** |
+
+35 valid cases, 241 reference queries and independent bisection position checks, 88,491 refined-grid queries including exact events, 6 design decisions. Maximum normalized closure residual 6.661338147750939e-16; maximum independent position discrepancy 1.4397271087773018e-16 m. These are numerical comparisons, not physical experiments. No fresh discrepancy requiring a scientific SSOT edit. Prior P2 1,448 poses / 10,160 regular checks and P1 verification counts remain historical and are not summed with this execution.
+
+Reproduce from repository root:
+```sh
+node topics/M05-quick-return-mechanisms/tests/p2-isolated-reference.mjs
+```
+Actual execution used the exact retrieved source function bodies with explicit TypeScript syntax erasure in V8. Shared canonical JSON, immutable JSON and codec logic were exercised; canonical-string identity substitutes for SHA-256; equivalent UTF-8 length and AbortController substitutes are used as described in the result. Session probes use transformed actual shared LatestRunAdmission and topic session. No fresh real Web Crypto, TypeScript project compiler, DOM, Vitest, Playwright or IndexedDB pass is claimed. Two initial harness syntax attempts failed before assertions; corrected harness produced the recorded results; neither failed attempt is counted as a successful check.
+
+### Blocked qualification and exact shared requests
+
+The execution environment did not provide a network-resolved GitHub checkout or required Node 24.23.0/npm 11.21.3/TS 5.9.3 locked environment (available Node 22.16.0/npm 10.9.2/TS 5.8.3). Locked install, full typecheck/lint, builds, Vitest and Playwright are NOT RUN. Current candidate browser eligibility is intentionally blocked; authored 7 candidate-browser tests and 1 baseline isolation test are NOT RUN. No screenshot, accessibility, physical-device or print execution evidence. Existing M01 45-unit/45-browser floor per mode retained.
+
+| Central dependency | Request for coordinator only | Acceptance/regression |
+|---|---|---|
+| S02: src/shared/review-notebook.ts, src/app/notebook-adapters.ts, src/app/ReviewNotebook.tsx | Approved versioned durable exposure/attempt provenance and transaction before reveal; privacy-safe clear/delete, migration and rejection of imported independent assertions; read-only historical handling | Real cross-tab/reload/clear/import/tamper/quota/transaction tests; preserve existing notebook behavior and M01 evidence |
+| S04: scripts/generate-catalogue.mjs, distribution verifier and bootstrap/scaffold route assertions | Separately authorized candidate build/registry eligibility with exact dependency checks; no public or release eligibility change | Planned route stays isolated in ordinary builds; M05 only in approved candidate mode; dependency/manifest/draft regression |
+| S05: scripts/verify-dist.mjs and actual build server MIME/allowlist | Verify exact SVG bytes and safe delivery in authorized candidate build | No new asset rights, path escape or distribution leak; serve actual MIME and verify all 25 assets |
+| S06: src/shared/notebook-codec.ts, src/app/ReviewNotebook.tsx | Explicit planar coordinate/axis/units contract, no assumed x-z spatial mapping | Planar and M01 spatial displays/exports tested from real model values; current M05 uses x,y tables only |
+| S08: playwright.config.ts and baseline/candidate report gate | Approved candidate-only test discovery plus exact test coverage thresholds; locked local execution | All three engines, 320px/mobile, keyboard/screen-reader/reduced motion, full routes, saved-record and print tests, existing baseline floors unchanged |
+
+S07 is not required for the current M05 phase-clock/zero-CSL policy. No partial-cycle/event-limited interval is authorized: rejected full cycle hides current plot and result, with no fabricated interpolated gap. Manual graded construction remains outside current specified scope unless separately approved. Formal rights/licensing, full historical rights/secret audit, official syllabus, F-W1 original replacement, independent science/faculty review, U7 2D-only approval, weak-learner pilot, prerequisite and owner/API decisions, M01 F05/Q4 and sequential T1–T4 remain BLOCKED/open. No next topic started.
+
+### Source tree / handoff
+Pre-checkpoint implementation head: `48963f4f169b3336f81066969da3585595f20fad`. P2-R commits to this point, all topic-local, atomic and marked [skip ci]:
+`da972a622c05dcc106c98aeecf4bd2ae9d1c77f4`,
+`9f269ae04da93c9948ad8404f413acea1a70eda4`,
+`0ec95ecf8a7209125e8eb74eaedeef4967d28b4c`,
+`24fb4d725b2d3b81355d0f6a0d011248c29e4a2f`,
+`313481335887ebe19c28af4652b92d622b28668b`,
+`65860586259bdaf7c3add53b0fa4e167dfcc9bdb`,
+`acc74890a5b2642ad93582419c179dd65e28a0b8`,
+`48963f4f169b3336f81066969da3585595f20fad`.
+Pre-checkpoint tree verified no changes outside M05, no deletions, all P0 blobs unchanged, P2 branch unchanged and zero Actions runs for M05. The enclosing checkpoint commit records this append; its exact SHA and post-commit branch/tree verification are supplied in the handoff. No force push, merge, workflow dispatch, promotion or deployment.
