@@ -13,6 +13,7 @@ const inRange=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&
 const isPoint=(x:unknown):x is Point=>Array.isArray(x)&&x.length===2&&x.every(inRange);
 const invalid=()=>({code:'M08_INPUT',message:'Check the highlighted input and its allowed range.',fields:['parametersSI']});
 export function checkedParameters(raw:unknown,id:ModelId):DyadParameters{
+  if(id!=='M08-dyad2-exact'&&id!=='M08-dyad3-exact')throw Error('Unsupported static model.');
   const p=immutableJson(raw),two=id==='M08-dyad2-exact';
   if(!exact(p,two?['pointsSI','offsetSI']:['pointsSI'])||!Array.isArray(p.pointsSI)||p.pointsSI.length!==(two?2:3)||!p.pointsSI.every(isPoint)||(two&&!inRange(p.offsetSI)))throw Error('Invalid static dyad parameters.');
   return p as unknown as DyadParameters;
@@ -41,7 +42,7 @@ function makeModel(id:ModelId):Extract<Model<DyadParameters,DyadResult,never>,{k
   }};
 }
 export const dyad2Model=makeModel('M08-dyad2-exact'),dyad3Model=makeModel('M08-dyad3-exact');
-export function modelFor(id:ModelId){return id==='M08-dyad2-exact'?dyad2Model:dyad3Model;}
+export function modelFor(id:ModelId){if(id==='M08-dyad2-exact')return dyad2Model;if(id==='M08-dyad3-exact')return dyad3Model;throw Error('Unsupported static model.');}
 export function buildDyadRun(input:DyadSnapshot):Promise<DyadRun>{
   return createRun(input,validateDyadSnapshot,validated=>modelFor(validated.modelId as ModelId).solve(validated));
 }

@@ -65,7 +65,9 @@ export function selectOffsetCenter(s: Construction ,p: DyadParameters ,t: number
   sameCase(s,p);if(!('offsetSI' in p)||!Number.isFinite(t))throw Error('Choose a finite signed offset for two positions.');
   const c=selected(s,0);if(!c.midpoint||!c.line)throw Error('Construct the perpendicular bisector first.');
   const n=chordNormal(p,c),v=c.line.direction,sign=dot(v,n)>=0?1:-1;
-  const point=requirePoint([c.midpoint[0]+sign*t*v[0],c.midpoint[1]+sign*t*v[1]]);
+  // Project the learner midpoint to the learner line before traversing it.
+  const along=dot(delta(c.midpoint,c.line.point),v);
+  const point=requirePoint([c.line.point[0]+(along+sign*t)*v[0],c.line.point[1]+(along+sign*t)*v[1]]);
   return copy({...s,center:{point,parents:[0]},circle:null});
 }
 export function intersectLines(s: Construction ,p: DyadParameters ): Construction {
@@ -139,4 +141,38 @@ export function checkConstruction(raw: unknown ,run: DyadRun ,guided=false): Con
 export function measuredDistances(s: Construction ,p: DyadParameters ): readonly number[] {
   sameCase(s,p);const circle=s.circle;if(!circle)return [];
   return p.pointsSI.map(x=>length(delta(x,circle.center)));
+}
+
+/** Free placement derives only from the selected midpoint and the learner's pointer. */
+export function setLineThroughPoint(s:Construction,p:DyadParameters,i:number,at:Point):Construction{
+  sameCase(s,p);const c=selected(s,i);
+  if(!c.midpoint)throw Error('Construct the chord midpoint first.');
+  return replaceChord(s,i,{...c,line:{point:c.midpoint,direction:unit(delta(requirePoint(at),c.midpoint))}});
+}
+export function drawCircleThroughLocation(s:Construction,p:DyadParameters,at:Point):Construction{
+  if(!s.center)throw Error('Locate the centre first.');
+  return drawCircle(s,p,0,length(delta(requirePoint(at),s.center.point)));
+}
+// Measurements are tied to the full learner construction, not to a solved overlay.
+// The key changes if any parent is edited, even when the resulting radius is unchanged.
+export type Measurements=Readonly<{constructionKey:string;distancesSI:readonly number[]}>;
+export function measureConstruction(s:Construction,p:DyadParameters):Measurements{
+  const checked=validateConstruction(s,p);
+  if(!checked.circle)throw Error('Draw the circle before measuring.');
+  return immutableJson({constructionKey:canonicalJson(checked),distancesSI:measuredDistances(checked,p)});
+}
+export function validateMeasurements(raw:unknown,s:Construction,p:DyadParameters):Measurements{
+  const value=immutableJson(raw),expected=measureConstruction(s,p);
+  if(!exact(value,['constructionKey','distancesSI'])||value.constructionKey!==expected.constructionKey||
+    !Array.isArray(value.distancesSI)||value.distancesSI.length!==expected.distancesSI.length||
+    !value.distancesSI.every((v,i)=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v-expected.distancesSI[i]!)<=1e-12+1e-8*Math.abs(expected.distancesSI[i]!)))
+    throw Error('Measure the current circle and all required positions again.');
+  return expected;
+}
+export function checkMeasuredConstruction(raw:unknown,measurements:unknown,run:DyadRun,guided=false):ConstructionCheck{
+  const checked=checkConstruction(raw,run,guided);
+  if(!checked.ok)return checked;
+  try{validateMeasurements(measurements,validateConstruction(raw,run.input.parametersSI),run.input.parametersSI);}
+  catch{return incorrect('Measure the current circle before checking the construction.');}
+  return checked;
 }

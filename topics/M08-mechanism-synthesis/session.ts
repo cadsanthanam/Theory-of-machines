@@ -11,8 +11,10 @@ export class DyadSession{
   private active=false;
   private generation=0;
   private state:State;
+  private readonly initial:DyadSnapshot;
   constructor(private readonly build:RunBuilder<DyadParameters,DyadResult>=buildDyadRun,initial=dyadSnapshot(defaultDyad(2),'M08-dyad2-exact')){
-    this.state=Object.freeze({input:initial,phase:'pending',run:null,history:Object.freeze([]),message:'Preparing construction…'});
+    this.initial=immutableJson(initial);
+    this.state=Object.freeze({input:this.initial,phase:'pending',run:null,history:Object.freeze([]),message:'Preparing construction…'});
   }
   getSnapshot=()=>this.state;
   subscribe=(fn:()=>void)=>{this.listeners.add(fn);return ()=>{this.listeners.delete(fn);};};
@@ -29,7 +31,7 @@ export class DyadSession{
     await this.request();
   }
   async undo(){const s=this.state,last=s.history.at(-1);if(!last)return;this.publish({input:last,history:Object.freeze(s.history.slice(0,-1)),run:null,phase:'pending'});await this.request();}
-  reset(){const id=this.state.input.modelId as ModelId;return this.commit(defaultDyad(id==='M08-dyad2-exact'?2:3),id);}
+  reset(){return this.commit(this.initial.parametersSI,this.initial.modelId as ModelId);}
   private async request(){
     const generation=++this.generation,input=this.state.input;
     this.publish({phase:'pending',run:null,message:'Preparing construction…'});
