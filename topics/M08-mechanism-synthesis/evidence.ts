@@ -1,0 +1,112 @@
+import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
+import {csv,exact,plain} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import {buildDyadRun,dyadSnapshot,MODEL_VERSION,validateDyadSnapshot} from './model';
+import type {DyadRun,DyadSnapshot} from './model';
+import {checkConstruction,validateConstruction} from './construction';
+import type {Construction} from './construction';
+import {presets} from './presets';
+export const CONTENT_VERSION='0.4-b04-revised-draft';
+export const TOPIC_TITLE='Mechanism synthesis';
+export type Capture=Readonly<{input:DyadSnapshot;runId:string;construction:Construction}>;
+export type Assistance=Readonly<{hints:number;revealed:boolean}>;
+const same=(a:unknown,b:unknown)=>canonicalJson(a)===canonicalJson(b);
+const assert=(ok:unknown,message:string)=>{if(!ok)throw Error(message);};
+const strings=(raw:unknown,n:number):string[]=>{if(!Array.isArray(raw)||raw.length!==n||raw.some(x=>typeof x!=='string'||x.length>200||!x.trim()))throw Error('Complete every response.');return raw as string[];};
+const finite=(v:string)=>v.trim()!==''&&Number.isFinite(Number(v));
+const close=(v:string,n:number)=>finite(v)&&Math.abs(Number(v)-n)<=.1;
+export function captureConstruction(run:DyadRun,construction:Construction):Capture{
+ if(run.result.status!=='valid'||!checkConstruction(construction,run).ok)throw Error('Complete a checked construction first.');
+ return immutableJson({input:run.input,runId:run.runId,construction});
+}
+export async function validateCapture(raw:unknown,preset:string,guided=false){
+ if(!exact(raw,['input','runId','construction']))throw Error('Invalid saved construction.');
+ const g=presets[preset];if(!g)throw Error('Unknown construction case.');
+ const input=validateDyadSnapshot(raw.input),expected=dyadSnapshot(g.parametersSI,g.modelId);
+ assert(same(input,expected),'Construction belongs to a different case.');
+ const run=await buildDyadRun(input),construction=validateConstruction(raw.construction,input.parametersSI);
+ assert(run.runId===raw.runId&&run.result.status==='valid'&&checkConstruction(construction,run,guided).ok,'Saved construction does not match its re-solved case.');
+ if(run.result.status!=='valid')throw Error('No admitted scientific result.');
+ return {run,result:run.result.data,construction};
+}
+export const classificationOptions=['Function','Path','Motion'] as const;
+export const familyOptions=['No — all points on the perpendicular bisector are possible centres','Yes — the chord midpoint is the only centre','Yes — either required point is the centre'] as const;
+export const diagnosisOptions=['No finite circle: three distinct collinear points give parallel distinct bisectors','Insufficient distinct points: one independent constraint is missing','Unreliable: nearly collinear points make the centre sensitive','One reliable centre'] as const;
+export const statusKeys=['infeasible','underdetermined','singular','valid'] as const;
+export const assessmentCases={primary:['V033-two','V038-primary','V033-collinear','V044-P010-primary-duplicate','V044-P010-primary-near'],reserve:['V048-two','V048-three','V048-collinear','V048-duplicate','V048-near']} as const;
+export type VariantId=keyof typeof assessmentCases;
+export function checkClassification(variant:VariantId,raw:unknown){
+ const v=strings(raw,4),expected=variant==='primary'?['Motion','Function','Path']:['Function','Path','Motion'];
+ assert(v.slice(0,3).every(x=>classificationOptions.includes(x as typeof classificationOptions[number]))&&familyOptions.includes(v[3] as typeof familyOptions[number]),'Invalid classification response.');
+ return expected.every((x,i)=>x===v[i])&&v[3]===familyOptions[0];
+}
+export async function checkPivotAssessment(variant:VariantId,raw:unknown,captures:unknown){
+ const v=strings(raw,10),cases=assessmentCases[variant];
+ assert(Array.isArray(captures)&&captures.length===2,'Both constructions must be checked.');
+ const a=await validateCapture((captures as unknown[])[0],cases[0]),b=await validateCapture((captures as unknown[])[1],cases[1]);
+ assert(v.slice(0,7).every(finite),'Enter numerical values.');
+ const nums=[...a.result.centerSI.map(x=>x*1000),a.result.radiusSI*1000,...b.result.centerSI.map(x=>x*1000),b.result.radiusSI*1000];
+ let ok=nums.every((x,i)=>close(v[i]!,x))&&Number(v[6])===b.result.rank;
+ for(let i=0;i<3;i++){const answer=diagnosisOptions.indexOf(v[7+i] as typeof diagnosisOptions[number]);assert(answer>=0,'Select a diagnosis with its reason.');const g=presets[cases[i+2]!]!;const run=await buildDyadRun(dyadSnapshot(g.parametersSI,g.modelId));ok=ok&&run.result.status===statusKeys[answer];}
+ return ok;
+}
+export async function checkPractice(id:string,raw:unknown,cap:unknown){
+ const cases:Record<string,string>={'M08-P001':'V002','M08-P002':'V005','M08-P003':'V004','M08-P004':'V009-three'};
+ const c=cases[id];if(!c)throw Error('No static practice case.');
+ const v=strings(raw,id==='M08-P002'||id==='M08-P004'?4:3),a=await validateCapture(cap,c);
+ let ok=[...a.result.centerSI.map(x=>x*1000),a.result.radiusSI*1000].every((x,i)=>close(v[i]!,x));
+ if(id==='M08-P002')ok=ok&&v[3]==='Right';if(id==='M08-P004')ok=ok&&Number(v[3])===a.result.rank;
+ return ok;
+}
+export const activityCases={ 'M08-A001':['V002','V003-zero','V003-negative'],'M08-A002':['V004','V006','V007','V008']} as const;
+export type StaticActivity=keyof typeof activityCases;
+export async function diagnoseCase(id:string){const g=presets[id];if(!g)throw Error('Unknown static case.');const run=await buildDyadRun(dyadSnapshot(g.parametersSI,g.modelId));return {input:run.input,runId:run.runId,status:run.result.status};}
+export async function validateActivity(id:StaticActivity,raw:unknown,predictions:unknown,diagnoses:unknown,explanation:unknown){
+ const cases=activityCases[id],count=id==='M08-A001'?3:1;
+ assert(typeof explanation==='string'&&explanation.trim().length>0&&explanation.length<=2000,'Write your own observation and explanation.');
+ assert(Array.isArray(raw)&&raw.length===count,'Complete the required constructions.');
+ const entries=await Promise.all((raw as unknown[]).map((c,i)=>validateCapture(c,cases[i]!,true)));
+ const pred=strings(predictions,cases.length);
+ if(id==='M08-A001'){
+  const choices=['Both positions remain on the circle; radius may change','One or both positions leave the circle','The radius is always unchanged'];assert(pred.every(v=>choices.includes(v)),'Choose a prediction before each construction.');
+  const d=strings(diagnoses,4);assert(d.slice(0,3).every(x=>classificationOptions.includes(x as typeof classificationOptions[number]))&&['No','Yes'].includes(d[3]!),'Complete the classification and orientation responses.');
+  return {entries,correct:d[0]==='Path'&&d[1]==='Function'&&d[2]==='Motion'&&d[3]==='No',diagnostics:[]};
+ }
+ assert(pred.every(v=>diagnosisOptions.includes(v as typeof diagnosisOptions[number])),'Choose a prediction before each comparison.');
+ const d=strings(diagnoses,3),diagnostics=await Promise.all(cases.slice(1).map(diagnoseCase));
+ const correct=d.every((v,i)=>diagnosisOptions.indexOf(v as typeof diagnosisOptions[number])>=0&&statusKeys[diagnosisOptions.indexOf(v as typeof diagnosisOptions[number])]===diagnostics[i]!.status);
+ return {entries,correct,diagnostics};
+}
+const common=['schemaVersion','topicId','modelVersion','contentVersion','appCommit','assistance'];
+export function recordBase(assistance:Assistance){return {schemaVersion:1,topicId:'M08',modelVersion:MODEL_VERSION,contentVersion:CONTENT_VERSION,appCommit:__TOMM_BUILD_INFO__.commit,assistance};}
+function checkBase(d:Record<string,unknown>){
+ assert(d.schemaVersion===1&&d.topicId==='M08'&&d.modelVersion===MODEL_VERSION&&d.contentVersion===CONTENT_VERSION&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported record version.');
+ assert(exact(d.assistance,['hints','revealed'])&&typeof d.assistance.hints==='number'&&Number.isInteger(d.assistance.hints)&&d.assistance.hints>=0&&d.assistance.hints<=3&&typeof d.assistance.revealed==='boolean','Invalid assistance history.');
+}
+export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
+ if(record.topic!==TOPIC_TITLE||!plain(record.data))throw Error('Not a mechanism synthesis record.');
+ const d=record.data;checkBase(d);
+ const rows:[string,string][]=[['Version',CONTENT_VERSION],['Assessment status','Practice only — independent exposure history is not available.']];
+ if(record.kind==='attempt'){
+  assert(exact(d,[...common,'problemId','activityId','variant','response','captures']),'Invalid attempt record.');
+  assert(d.variant==='primary'||d.variant==='reserve','Invalid variant.');const variant=d.variant as VariantId;
+  let correct=false;
+  if(d.problemId==='M08-P009'&&d.activityId==='M08-A005'){assert(Array.isArray(d.captures)&&d.captures.length===0,'Concept response cannot contain geometry.');correct=checkClassification(variant,d.response);}
+  else if(d.problemId==='M08-P010'&&d.activityId==='M08-A006')correct=await checkPivotAssessment(variant,d.response,d.captures);
+  else throw Error('Unsupported attempt identity.');
+  rows.push(['Question',d.problemId==='M08-P009'?'Classify design requirements':'Construct the pivot'],['Version of question',variant],['Rechecked response',correct?'Correct':'Try again'],['Assistance',JSON.stringify(d.assistance)],['Response',(d.response as string[]).join('; ')]);
+  // No correctQuestion: no durable independent-exposure ledger at P0.
+  return {historical:false,summary:'Saved formative attempt',rows};
+ }
+ if(record.kind==='observation'){
+  assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation']),'Invalid observation record.');
+  assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');
+  const v=await validateActivity(d.activityId as StaticActivity,d.captures,d.predictions,d.diagnoses,d.explanation);
+  const table:(string|number)[][]=[['Case','Quantity','Unit','Value','Status']];
+  for(const [i,e] of v.entries.entries()){const label='Construction '+(i+1);rows.push([label,e.result.centerSI.join(', ')+' m; radius '+e.result.radiusSI+' m'],['Run identity',e.run.runId]);table.push([label,'centre_x','m',e.result.centerSI[0],'valid'],[label,'centre_y','m',e.result.centerSI[1],'valid'],[label,'radius','m',e.result.radiusSI,'valid'],[label,'coefficient rank','1',e.result.rank,'valid']);}
+  for(const [i,x] of v.diagnostics.entries()){rows.push(['Comparison '+(i+1),x.status]);table.push(['Comparison '+(i+1),'classification','',x.status,'diagnostic only']);}
+  rows.push(['Reasoning choices',v.correct?'Correct':'Review the reasoning'],['Observation',String(d.explanation)]);
+  return {historical:false,summary:'Static construction investigation',rows,csvText:csv(table)};
+ }
+ throw Error('Unsupported notebook record type.');
+}
