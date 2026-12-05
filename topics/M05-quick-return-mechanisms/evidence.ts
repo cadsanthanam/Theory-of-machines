@@ -11,6 +11,11 @@ import {contentVersion,problems,activities} from './lesson';
 import {modeName} from './cases';
 export const topicTitle='Quick-return mechanisms';
 const common={schemaVersion:1,topicId:'M05',modelVersion:'0.1.0',contentVersion};
+// Run interchange stays schema 1. New notebook records carry build provenance and formative-only status.
+function recordProvenance(appCommit:string,buildId:string){
+ assert(/^[0-9a-f]{40}$/.test(appCommit)&&/^[0-9a-f]{64}$/.test(buildId),'Invalid build identity.');
+ return {...common,schemaVersion:2,appCommit,buildId};
+}
 const same=(a:unknown,b:unknown)=>canonicalJson(a)===canonicalJson(b);
 function assert(ok:unknown,message:string):asserts ok{if(!ok)throw Error(message);}
 function near(a:unknown,b:unknown,path=''):boolean{
@@ -75,21 +80,21 @@ export async function parseRunExport(text:string):Promise<Capture>{
  assert(exact(raw,['schemaVersion','topicId','modelVersion','contentVersion','appCommit','buildId','savedUTC','assumptions','capture'])&&raw.schemaVersion===1&&raw.topicId==='M05'&&raw.modelVersion==='0.1.0'&&raw.contentVersion===contentVersion&&typeof raw.appCommit==='string'&&/^[0-9a-f]{40}$/.test(raw.appCommit)&&typeof raw.buildId==='string'&&/^[0-9a-f]{64}$/.test(raw.buildId)&&typeof raw.savedUTC==='string'&&Number.isFinite(Date.parse(raw.savedUTC))&&typeof raw.assumptions==='string','Unsupported saved run.');
  return revalidateCapture(raw.capture);
 }
-export function attemptData(id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string){
+export function attemptData(id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string,buildId:string){
  const grade=checkProblem(id,answers,captures,help);
  if(!grade.complete)throw Error(grade.message);
- return immutableJson({...common,appCommit,problemId:id,answers,captures,assistance:help,correct:grade.correct,independent:grade.independent});
+ return immutableJson({...recordProvenance(appCommit,buildId),problemId:id,answers,captures,assistance:help,correct:grade.correct,independent:false});
 }
-export function observationData(id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance,appCommit:string){
+export function observationData(id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance,appCommit:string,buildId:string){
  const grade=checkActivity(id,answers,captures,predictions,observation,help);
  if(!grade.complete)throw Error(grade.message);
- return immutableJson({...common,appCommit,activityId:id,answers,captures,predictions,observation,assistance:help,correct:grade.correct,independent:grade.independent});
+ return immutableJson({...recordProvenance(appCommit,buildId),activityId:id,answers,captures,predictions,observation,assistance:help,correct:grade.correct,independent:false});
 }
-const baseKeys=['schemaVersion','topicId','modelVersion','contentVersion','appCommit'];
+const baseKeys=['schemaVersion','topicId','modelVersion','contentVersion','appCommit','buildId'];
 function poseRows(p:Pose):[string,string][]{return [['Driver angle (rad)',String(p.theta.valueSI)],['Elapsed (s)',String(p.elapsed.valueSI)],['Ram x (m)',String(p.ramX.valueSI)],['Phase',p.phase],['Slot distance (m)',String(p.slotDistance.valueSI)]];}
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data;
- assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.schemaVersion===1&&d.modelVersion==='0.1.0'&&d.contentVersion===contentVersion&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported M05 notebook version; no historical runtime records are supported by this candidate.');
+ assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.schemaVersion===2&&d.modelVersion==='0.1.0'&&d.contentVersion===contentVersion&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit)&&typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
  const rows:[string,string][]=[];
  if(record.kind==='observation'&&exact(d,[...baseKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;
@@ -106,12 +111,13 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  assert(item,'Unknown learning item.');
  assert(attempt||typeof d.observation==='string'&&d.observation.length<=2000,'Invalid observation text.');
  const grade=attempt?checkProblem(id,answers,groups,help):checkActivity(id,answers,groups,strings(d.predictions),String(d.observation),help);
- assert(grade.complete&&grade.correct===d.correct&&grade.independent===d.independent,'Saved assessment does not match its recomputed result.');
- rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'None']);
+ assert(grade.complete&&grade.correct===d.correct&&d.independent===false,'Saved assessment does not match its recomputed result.');
+ rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'No assistance reported (history unverified)']);
  for(const group of Object.values(groups))for(const c of group)rows.push(['Mechanism',modeName(c.run.input.modelId as Mode)],['Run identity',c.run.runId],...poseRows(c.pose));
- const index=problems.filter(p=>p.kind==='assessment').findIndex(p=>p.id===id);
- return {historical:false,summary:grade.correct?'Completed response':'Response to review',objective:item.objective,rows,...(attempt&&grade.independent&&index>=0?{correctQuestion:index+1}:{})};
+ rows.push(['Credit','Formative only — independent history not established']);
+ for(const [key,value] of Object.entries(answers))rows.push(['Response: '+key,value]);
+ return {historical:false,summary:grade.correct?'Correct formative response':'Formative response to review',objective:item.objective,rows};
 }
-export function freeObservationData(c:Capture,appCommit:string){
- return immutableJson({...common,appCommit,scientific:c});
+export function freeObservationData(c:Capture,appCommit:string,buildId:string){
+ return immutableJson({...recordProvenance(appCommit,buildId),scientific:c});
 }

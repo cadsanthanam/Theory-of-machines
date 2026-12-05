@@ -44,11 +44,12 @@ describe('M05 learning predicates and notebook interchange',()=>{
  });
  it('P009 actual typed design acceptance and reject outside even if display rounds close',async()=>{
   const c=await capture('F-C5typed'),w=await capture('F-W5typed'),caps={csl:[c],wh:[w]},yes=answer(problemFields('M05-P009',caps));
-  expect(checkProblem('M05-P009',yes,caps,noHelp).independent).toBe(true);
+  expect(checkProblem('M05-P009',yes,caps,noHelp)).toMatchObject({correct:true,independent:false});
   expect(checkProblem('M05-P009',yes,{csl:[await capture('F-P009outsideC')],wh:[w]},noHelp).correct).toBe(false);
   expect(checkProblem('M05-P009',yes,{wh:[w]},noHelp).complete).toBe(false);
-  const data=attemptData('M05-P009',yes,caps,noHelp,commit),r=record('attempt',data);const restored=parseBackup(backupParts([r])[0]!)[0]!;
-  expect((await inspectNotebookRecord(restored)).correctQuestion).toBe(3);
+  const data=attemptData('M05-P009',yes,caps,noHelp,commit,build),r=record('attempt',data);const restored=parseBackup(backupParts([r])[0]!)[0]!;
+  expect((await inspectNotebookRecord(restored)).correctQuestion).toBeUndefined();
+  await expect(inspectNotebookRecord(record('attempt',{...data,independent:true}))).rejects.toThrow();
   await expect(inspectNotebookRecord(record('attempt',{...data,correct:false}))).rejects.toThrow();
  });
  for(const a of activities)it(a.id+' requires every prediction and exact capture group, and regrades a restored record',async()=>{
@@ -60,7 +61,7 @@ describe('M05 learning predicates and notebook interchange',()=>{
   const grade=checkActivity(a.id,answers,caps,predictions,note,noHelp);expect(grade.correct).toBe(true);
   expect(checkActivity(a.id,answers,{},predictions,note,noHelp).complete).toBe(false);
   expect(checkActivity(a.id,answers,caps,{},note,noHelp).complete).toBe(false);
-  const r=record('observation',observationData(a.id,answers,caps,predictions,note,noHelp,commit));
+  const r=record('observation',observationData(a.id,answers,caps,predictions,note,noHelp,commit,build));
   expect((await inspectNotebookRecord(parseBackup(backupParts([r])[0]!)[0]!)).historical).toBe(false);
  });
  it('run JSON and full precision CSV reparse; tamper rejected',async()=>{
@@ -71,5 +72,28 @@ describe('M05 learning predicates and notebook interchange',()=>{
   await expect(revalidateCapture({...c,pose:{...c.pose,ramX:{...c.pose.ramX,valueSI:9}}})).rejects.toThrow();
   await expect(revalidateCapture({...c,pose:{...c.pose,slotAngle:{...c.pose.slotAngle,valueSI:c.pose.slotAngle.valueSI+TAU}}})).rejects.toThrow();
   await expect(parseRunExport(JSON.stringify({...raw,contentVersion:'unapproved'}))).rejects.toThrow();
+ });
+});
+
+describe('P2-R fail-closed formative credit',()=>{
+ for(const id of ['M05-P007','M05-P008'])it(id+' never claims independence regardless of assistance, new draft or import',async()=>{
+  const yes=answer(problemFields(id));
+  for(const help of [noHelp,{...noHelp,hints:1},{...noHelp,revealed:true},{...noHelp,fixedCaseExposed:true}]){
+   expect(checkProblem(id,yes,{},help)).toMatchObject({complete:true,correct:true,independent:false});
+   const data=attemptData(id,yes,{},help,commit,build);
+   const restored=parseBackup(backupParts([record('attempt',data)])[0]!)[0]!;
+   expect((await inspectNotebookRecord(restored)).correctQuestion).toBeUndefined();
+   await expect(inspectNotebookRecord(record('attempt',{...data,independent:true}))).rejects.toThrow();
+   await expect(inspectNotebookRecord(record('attempt',{...data,correct:false}))).rejects.toThrow();
+  }
+ });
+ it('rejects fabricated pose and cycle at the learning boundary',async()=>{
+  const c=await capture('F-C5typed'),w=await capture('F-W5typed'),caps={csl:[c],wh:[w]},yes=answer(problemFields('M05-P009',caps));
+  expect(checkProblem('M05-P009',yes,{...caps,csl:[{...c,pose:{...c.pose,ramX:{...c.pose.ramX,valueSI:9}}}]},noHelp).correct).toBe(false);
+  expect(checkProblem('M05-P009',{...yes,extra:'1'},caps,noHelp).complete).toBe(false);
+ });
+ it('requires A002 endpoint coordinates, event angles, elapsed times and period; A003 actual dimension and Q',()=>{
+  expect(activityFields('M05-A002',{}).map(x=>x.key)).toEqual(expect.arrayContaining(['base-min','base-max','base-thetaMin','base-thetaMax','base-tMin','base-tMax','base-period']));
+  expect(activityFields('M05-A003',{}).map(x=>x.key)).toEqual(expect.arrayContaining(['csl-dimension','csl-ratio','wh-dimension','wh-ratio']));
  });
 });

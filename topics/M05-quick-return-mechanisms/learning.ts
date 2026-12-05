@@ -1,7 +1,7 @@
 // M05 grading, activity admission and reasoning rules. Model-owned values are never taken from DOM or display rounding.
 import {canonicalJson} from '../../src/shared/scientific-run';
 import {getCase} from './cases';
-import {solve,snapshot,designAccept,TAU} from './model';
+import {solve,snapshot,query,designAccept,TAU} from './model';
 import type {Cycle,Field,Mode,Parameters} from './model';
 import type {QuickReturnSession} from './run';
 import {problems,activities} from './lesson';
@@ -20,7 +20,7 @@ export function decimal(text:string):number|null{
  const n=Number(text);return Number.isFinite(n)?n:null;
 }
 export function fieldsComplete(fields:readonly AnswerField[],answers:Answers){
- return fields.every(f=>typeof answers[f.key]==='string'&&answers[f.key]!.trim()!=='');
+ return Object.keys(answers).length===fields.length&&fields.every(f=>Object.hasOwn(answers,f.key)&&typeof answers[f.key]==='string'&&answers[f.key]!.trim()!=='');
 }
 export function fieldsCorrect(fields:readonly AnswerField[],answers:Answers){
  return Object.keys(answers).length===fields.length&&fieldsComplete(fields,answers)&&fields.every(f=>{
@@ -88,7 +88,16 @@ export function matchesCase(c:Capture,id:string){
  return c.run.result.status==='valid'&&canonicalJson(c.run.input)===canonicalJson(snapshot(spec.mode,spec.parameters));
 }
 function validGroup(group:readonly Capture[]|undefined):group is readonly Capture[]{
- return !!group?.length&&group.every(c=>c.run.result.status==='valid'&&c.run.runId===group[0]!.run.runId&&canonicalJson(c.run.input)===canonicalJson(group[0]!.run.input)&&c.pose.theta.valueSI===c.cursorSI);
+ if(!group?.length)return false;
+ try{return group.every(c=>{
+  const mode=c.run.input.modelId;
+  if(mode!=='M05-CSL'&&mode!=='M05-WH')return false;
+  if(c.run.result.status!=='valid'||c.run.runId!==group[0]!.run.runId||canonicalJson(c.run.input)!==canonicalJson(group[0]!.run.input)||c.pose.theta.valueSI!==c.cursorSI)return false;
+  const solved=solve(mode,c.run.input);
+  if(solved.status!=='valid'||canonicalJson(solved)!==canonicalJson(c.run.result))return false;
+  const q=query(mode,{...c.run,result:solved},c.cursorSI);
+  return q.status==='valid'&&canonicalJson(q.data)===canonicalJson(c.pose);
+ });}catch{return false;}
 }
 export function requiredCoordinates(c:Capture,policy:'reversals'|'quarters'):number[]{
  if(c.run.result.status!=='valid')return [];
@@ -111,20 +120,32 @@ export function activityFields(id:string,captures:Captures):AnswerField[]{
  const steps=activitySteps[id]??[];
  const rows=steps.flatMap(step=>{
   const c=cycleOf(captures[step.key]);
-  if(id==='M05-A003')return [numeric(step.key+'-stroke',step.label+' stroke','mm',c?mm(c.stroke.valueSI):null,.1),numeric(step.key+'-cutTime',step.label+' cutting time','s',c?.cutTime.valueSI??null,.002),numeric(step.key+'-returnTime',step.label+' return time','s',c?.returnTime.valueSI??null,.002)];
+  if(id==='M05-A003'){
+   const params=captures[step.key]?.[0]?.run.input.parametersSI;
+   return [numeric(step.key+'-dimension',step.label+' chosen '+(step.mode==='M05-CSL'?'crank radius r':'pivot separation d'),'mm',params?mm(params[step.mode==='M05-CSL'?'r':'d']):null,.1),
+   numeric(step.key+'-ratio',step.label+' actual cutting / return time','1',c?.ratio.valueSI??null,.005),
+   numeric(step.key+'-stroke',step.label+' stroke','mm',c?mm(c.stroke.valueSI):null,.1),numeric(step.key+'-cutTime',step.label+' cutting time','s',c?.cutTime.valueSI??null,.002),numeric(step.key+'-returnTime',step.label+' return time','s',c?.returnTime.valueSI??null,.002)];}
   const e=cycleFor(step.required!);
-  return [...timingFields(step.key+'-',step.label,e),numeric(step.key+'-cutSpeed',step.label+' mean cutting speed magnitude','m/s',Math.abs(e.meanCutVelocity.valueSI!),.001),numeric(step.key+'-returnSpeed',step.label+' mean return speed magnitude','m/s',e.meanReturnVelocity.valueSI,.001),...directions(step.key+'-',step.label)];
+  return [...timingFields(step.key+'-',step.label,e,true),
+   numeric(step.key+'-thetaMin',step.label+' driver angle at minimum ram position','°',degrees(e.thetaMin?.valueSI??null),.1),
+   numeric(step.key+'-thetaMax',step.label+' driver angle at maximum ram position','°',degrees(e.thetaMax?.valueSI??null),.1),
+   numeric(step.key+'-tMin',step.label+' elapsed time at minimum position','s',e.thetaMin?e.thetaMin.valueSI*e.period.valueSI/TAU:null,.002),
+   numeric(step.key+'-tMax',step.label+' elapsed time at maximum position','s',e.thetaMax?e.thetaMax.valueSI*e.period.valueSI/TAU:null,.002),
+   numeric(step.key+'-period',step.label+' cycle period','s',e.period.valueSI,.002),
+   numeric(step.key+'-cutSpeed',step.label+' mean cutting speed magnitude','m/s',Math.abs(e.meanCutVelocity.valueSI!),.001),numeric(step.key+'-returnSpeed',step.label+' mean return speed magnitude','m/s',e.meanReturnVelocity.valueSI,.001),...directions(step.key+'-',step.label)];
  });
  return id==='M05-A003'?[...rows,strokeReason]:[...rows,distanceReason,timeReason,speedReason];
 }
 function checked(complete:boolean,correct:boolean,help:Assistance):Check{
- return {complete,correct:complete&&correct,independent:complete&&correct&&!help.revealed&&!help.fixedCaseExposed&&help.hints===0,message:!complete?'Complete the required responses and paused observations first.':correct?'Your response meets the stated conditions.':'Not quite. Review the geometry, units and the relevant hint, then try again.'};
+ // P2-R: no approved durable exposure ledger exists. Neither a fresh UI
+ // nor imported assistance flags can establish independence, including after clear/delete.
+ return {complete,correct:complete&&correct,independent:false,message:!complete?'Complete the required responses and paused observations first.':correct?(help.revealed||help.fixedCaseExposed||help.hints>0?'Your response meets the stated conditions with assistance.':'Your response meets the stated conditions. Record it as formative practice.'):'Not quite. Review the geometry, units and the relevant hint, then try again.'};
 }
 export function checkActivity(id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance):Check{
  const steps=activitySteps[id];
  if(!steps||!activities.some(x=>x.id===id))throw Error('Unknown activity.');
  const fs=activityFields(id,captures);
- const complete=Object.keys(captures).every(k=>steps.some(s=>s.key===k))&&steps.every(s=>typeof predictions[s.key]==='string'&&predictions[s.key]!.trim()!==''&&checkGroup(captures[s.key],s,id==='M05-A003'))&&observation.trim()!==''&&fieldsComplete(fs,answers);
+ const complete=Object.keys(captures).length===steps.length&&Object.keys(predictions).length===steps.length&&Object.keys(captures).every(k=>steps.some(s=>s.key===k))&&steps.every(s=>typeof predictions[s.key]==='string'&&predictions[s.key]!.trim()!==''&&checkGroup(captures[s.key],s,id==='M05-A003'))&&observation.trim()!==''&&fieldsComplete(fs,answers);
  const result=checked(complete,fieldsCorrect(fs,answers),help);
  if(id==='M05-A003'&&!complete&&steps.some(s=>validGroup(captures[s.key])&&!checkGroup(captures[s.key],s,true)))return {...result,message:'Check the fixed dimensions and actual cutting/return ratio, then capture both exact endpoints of each design.'};
  return result;
@@ -157,5 +178,5 @@ export function checkProblem(id:string,answers:Answers,captures:Captures,help:As
  });
  const complete=fs.length>0&&fieldsComplete(fs,answers)&&(id==='M05-P009'?designs&&Object.keys(captures).length===2:Object.keys(captures).length===0);
  const result=checked(complete,fieldsCorrect(fs,answers),help);
- return {...result,independent:p.kind==='assessment'&&result.independent,...(id==='M05-P009'&&!designs?{message:'Record both valid paused designs with the specified fixed dimensions and an actual ratio within 2.5 ± 0.01. Adjust the missing length if needed.'}:{})};
+ return {...result,independent:false,...(id==='M05-P009'&&!designs?{message:'Record both valid paused designs with the specified fixed dimensions and an actual ratio within 2.5 ± 0.01. Adjust the missing length if needed.'}:{})};
 }
