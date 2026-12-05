@@ -13,8 +13,8 @@ async function fill(root:Locator,fields:Record<string,unknown>){
   const el=root.locator('[data-response-field="'+key+'"]');
   await expect(el).toHaveCount(1);
   if(Array.isArray(value)){for(const v of value)await el.locator('input[value="'+String(v)+'"]').check();}
-  else if(typeof value==='number')await el.fill(String(value));
-  else await el.selectOption(reasonToChoice[String(value)]??String(value));
+  else if(await el.evaluate(n=>n.tagName==='SELECT'))await el.selectOption(reasonToChoice[String(value)]??String(value));
+  else await el.fill(String(value));
  }
 }
 async function star(root:Locator,anchor:string,edges:string[]){await root.locator('[data-star-anchor]').selectOption(anchor);for(const edge of edges)await root.locator('[data-star-edge][value="'+edge+'"]').check();}
@@ -101,4 +101,24 @@ test('actual browser storage failure reports unsaved and does not award completi
  await gotoExperiment(page);await page.getByRole('button',{name:'Explore',exact:true}).click();
  await page.getByLabel('Observation',{exact:true}).fill('I examined the linkage.');await page.getByLabel('Physical explanation').fill('The count assumes independent restrictions.');
  await page.getByRole('button',{name:'Save observation',exact:true}).click();await expect(page.getByText('Notebook storage unavailable.',{exact:true})).toBeVisible();await expect(page.getByRole('region',{name:'Saved formative observation'})).toHaveCount(0);
+});
+
+test('marker contrast, keyboard target sizes and responsive stage in both actual shell themes',async({page})=>{
+ await page.setViewportSize({width:320,height:640});await gotoExperiment(page);
+ const diagram=page.getByRole('region',{name:'Mechanism drawing'});
+ await diagram.getByLabel('Diagram selection mode').selectOption('ground');
+ const marker=diagram.locator('.m02-stage').getByRole('button',{name:'Select body K'}),list=diagram.locator('.m02-marker-list').getByRole('button',{name:'Select body K'});
+ for(const theme of ['light','dark']){
+  const current=await page.locator('html').getAttribute('data-theme');if(current!==theme)await page.getByRole('button',{name:'Switch to '+theme+' theme'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  for(const state of [false,true]){
+   if((await marker.getAttribute('aria-pressed'))!==String(state))await list.click();
+   await expect(marker).toHaveAttribute('aria-pressed',String(state));
+   const metrics=await marker.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();const lum=(c:string)=>{const values=c.match(/[\\d.]+/g)!.slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*values[0]!+.7152*values[1]!+.0722*values[2]!;};const a=lum(s.color),b=lum(s.backgroundColor);return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),width:r.width,height:r.height,font:parseFloat(s.fontSize)};});
+   expect(metrics.ratio).toBeGreaterThanOrEqual(4.5);expect(metrics.width).toBeGreaterThanOrEqual(24);expect(metrics.height).toBeGreaterThanOrEqual(24);expect(metrics.font).toBeGreaterThanOrEqual(12);
+   expect((await list.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await test.info().attach('M02 '+theme+' narrow marker state',{body:await page.screenshot(),contentType:'image/png'});
+ }
 });
