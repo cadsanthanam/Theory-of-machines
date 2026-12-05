@@ -1,0 +1,202 @@
+{
+  "sourceCommit": "abb4976c227a3325c6ecb67e79c87a7ce5ad3ef5",
+  "sourceBlobs": {
+    "topics/M08-mechanism-synthesis/geometry.ts": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+    "topics/M08-mechanism-synthesis/construction.ts": "0fb630d1e5c492b31bb7c52596c2241463bac472",
+    "topics/M08-mechanism-synthesis/model.ts": "a80aa82b782d0ff331460aec9bdfbcbf00b16e81",
+    "topics/M08-mechanism-synthesis/evidence.ts": "269409a59f4b9515b4021042ee22e4e201339bdb",
+    "topics/M08-mechanism-synthesis/presets.ts": "36507faf67c21c9bd4c96dd661c349699c0c0bea",
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "src/shared/notebook-codec.ts": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92"
+  },
+  "method": "Exact fetched TypeScript bodies after explicit syntax erasure. Shared canonical JSON and actual notebook-codec backup/CSV logic; deterministic canonical-input run identity shim (NOT SHA-256 or admission), test UTF-8 length shim. No React, IndexedDB, Web Crypto or locked runner.",
+  "replay": "node topics/M08-mechanism-synthesis/tests/p2r-evidence-probe.mjs",
+  "checks": 46,
+  "failures": [],
+  "results": [
+    {
+      "name": "P009 primary",
+      "pass": true
+    },
+    {
+      "name": "P009 primary wrong reason",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-P009",
+      "pass": true
+    },
+    {
+      "name": "P009 primary no mastery",
+      "pass": true
+    },
+    {
+      "name": "P010 primary",
+      "pass": true
+    },
+    {
+      "name": "P010 primary wrong reason",
+      "pass": true
+    },
+    {
+      "name": "P010 primary missing capture",
+      "pass": true
+    },
+    {
+      "name": "P010 primary swapped",
+      "pass": true
+    },
+    {
+      "name": "P010 primary unrevealed result export blocked",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-P010",
+      "pass": true
+    },
+    {
+      "name": "P010 primary formative no mastery",
+      "pass": true
+    },
+    {
+      "name": "P010 primary legacy read-only",
+      "pass": true
+    },
+    {
+      "name": "P009 reserve",
+      "pass": true
+    },
+    {
+      "name": "P009 reserve wrong reason",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-P009",
+      "pass": true
+    },
+    {
+      "name": "P009 reserve no mastery",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve wrong reason",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve missing capture",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve swapped",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve unrevealed result export blocked",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-P010",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve formative no mastery",
+      "pass": true
+    },
+    {
+      "name": "P010 reserve legacy read-only",
+      "pass": true
+    },
+    {
+      "name": "M08-P001",
+      "pass": true
+    },
+    {
+      "name": "M08-P001 wrong numeric",
+      "pass": true
+    },
+    {
+      "name": "M08-P002",
+      "pass": true
+    },
+    {
+      "name": "M08-P002 wrong numeric",
+      "pass": true
+    },
+    {
+      "name": "M08-P003",
+      "pass": true
+    },
+    {
+      "name": "M08-P003 wrong numeric",
+      "pass": true
+    },
+    {
+      "name": "M08-P004",
+      "pass": true
+    },
+    {
+      "name": "M08-P004 wrong numeric",
+      "pass": true
+    },
+    {
+      "name": "changed result rejected",
+      "pass": true
+    },
+    {
+      "name": "changed measurements rejected",
+      "pass": true
+    },
+    {
+      "name": "changed identity rejected",
+      "pass": true
+    },
+    {
+      "name": "different case rejected",
+      "pass": true
+    },
+    {
+      "name": "A001",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-A001",
+      "pass": true
+    },
+    {
+      "name": "A001 exact CSV and no mastery",
+      "pass": true
+    },
+    {
+      "name": "A002",
+      "pass": true
+    },
+    {
+      "name": "A002 diagnostic status",
+      "pass": true
+    },
+    {
+      "name": "A002 altered diagnostic rejected",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved M08-A002",
+      "pass": true
+    },
+    {
+      "name": "A002 missing output fields and reasons",
+      "pass": true
+    },
+    {
+      "name": "backup bytes preserved explore",
+      "pass": true
+    },
+    {
+      "name": "exploration CSV full per-target rows",
+      "pass": true
+    }
+  ]
+}
