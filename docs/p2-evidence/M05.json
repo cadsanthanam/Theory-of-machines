@@ -1,0 +1,10 @@
+{
+  "ref": "cf43d0c54419166d20f9827ef1f69606d251f702",
+  "blob": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+  "method": "Actual fetched M05 core from TAU through query, explicit syntax-only type erasure, real snapshot validator retained; independent angular construction using atan2/cos/sin and rod reach, regular samples only; no run identity or UI.",
+  "configurations": 8,
+  "poses": 1448,
+  "checks": 10160,
+  "maxAbsMixedUnits": 1.7763568394002505e-15,
+  "failures": []
+}

@@ -1,0 +1,9 @@
+{
+  "ref": "59e53b0658320aad4fe74b943e684d90d10f8366",
+  "blob": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+  "method": "Actual fetched interval arithmetic numeric.ts syntax-only type erasure (TS parameter property expanded); ordinary trigonometry, atan2 and sqrt compared with binary64 Math references. This is a smoke test, not an independent proof of outward enclosures, exact event classification or physical position model.",
+  "cases": 181,
+  "checks": 724,
+  "maxAbs": 0,
+  "failures": []
+}

@@ -1,0 +1,10 @@
+{
+  "ref": "3c78424d175988f17dcec2646707905bd18ee35e",
+  "blob": "32e06e821ac0c8f577cb4b4ba9c76bb8ee30638a",
+  "method": "Fetched actual validity, solve, validCoordinate and query function bodies; explicit TypeScript erasure; identity snapshot stub and JSON round-trip stub to isolate valid-domain arithmetic only. Does not test snapshot validation, admission, hashing, or immutability. Independent Oldham double-angle versus product form, signed rates and known limiting cases; trammel/yoke analytic hand cases.",
+  "configurations": 35,
+  "queries": 2555,
+  "checks": 37305,
+  "maxAbsMixedUnits": 1.7763568394002505e-15,
+  "failures": []
+}

@@ -1,0 +1,2459 @@
+{
+  "baseline": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "scope": "Fresh compare-patch lexical scan, not full semantic review; complete flag is line count only, flags are candidates not verified defects.",
+  "branches": [
+    {
+      "branch": "implementation/m02",
+      "head": "d569728190ad067a479e9b7f33dab3728100d6ee",
+      "source": [
+        {
+          "path": "topics/M02-mobility-mechanisms/Figures.tsx",
+          "blob": "f5c6d41b014d876957e6ccf203e4fcf71728da34",
+          "additions": 68,
+          "patchLines": 68,
+          "complete": true,
+          "imports": [
+            "import {useState} from 'react';",
+            "import type {ReactNode} from 'react';",
+            "import {assetUrls,caseArtwork,teachingArtwork,bodyLabel,jointLabel} from './artwork';",
+            "import {findCase,jointNames} from './catalogue';",
+            "import type {Block,Field} from './lesson';",
+            "import type {Response} from './answers';",
+            "import type {MobilityResult} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/Lab.tsx",
+          "blob": "03be85332d08be7feda7c5541cba4d712b1647d0",
+          "additions": 139,
+          "patchLines": 139,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useRef,useState,useSyncExternalStore} from 'react';",
+            "import {Link,useLocation,useNavigate} from 'react-router-dom';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import {Workspace} from '../../src/shared/ui/Workspace';",
+            "import {downloadText} from '../../src/shared/review-notebook';",
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {findCase} from './catalogue';",
+            "import {activities,problems,reading,objectives,initialExplore,guidedNames,protectedCase,guidedReveal} from './lesson';",
+            "import type {Block,Problem} from './lesson';",
+            "import {checkFields,checkProblem,checkStar,completeResponse} from './answers';",
+            "import type {Response} from './answers';",
+            "import {CaseFigure,Blocks,Fields,StarFields,Ledger} from './Figures';",
+            "import {MobilitySession} from './session';",
+            "import {encodeCase,decodeCase} from './share';",
+            "import {predictionFields,validPrediction,validateCapture,saveExplore,saveGuided,saveDiagnostic,saveActivity,resultCSV} from './evidence';",
+            "import type {Capture,DiagnosticCapture,StarResponse} from './evidence';",
+            "import type {MobilityRun} from './run';",
+            "import './lesson.css';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M02-P009"
+          ],
+          "activityIds": [
+            "M02-A001",
+            "M02-A002",
+            "M02-A004"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/answers.ts",
+          "blob": "00c206a3a54fae2a83de7f571324448e6ed16d5f",
+          "additions": 58,
+          "patchLines": 58,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';",
+            "import {findCase} from './catalogue';",
+            "import {mobilityModel,snapshot} from './model';",
+            "import type {MobilityResult} from './model';",
+            "import {reasonAnswers} from './lesson';",
+            "import type {Field,Problem} from './lesson';"
+          ],
+          "flags": [
+            [
+              46,
+              " if(outcome.status==='unsupported'&&(problem.id==='M02-P012'||problem.id==='M02-P016')&&outcome.data)return checkFields(problem.caseId,problem.fields,raw,outcome.data);"
+            ]
+          ],
+          "problemIds": [
+            "M02-P012",
+            "M02-P016"
+          ],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/artwork.ts",
+          "blob": "c0e38b011237627fd0146661ddb891f6c293b408",
+          "additions": 542,
+          "patchLines": 542,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/catalogue.ts",
+          "blob": "e87fad74950f4519ab60d38de2650a405d629412",
+          "additions": 821,
+          "patchLines": 821,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              406,
+              "    \"assumptions\": \"Body 2 has no path to ground; unsupported assembly for this topic\""
+            ],
+            [
+              695,
+              "    \"assumptions\": \"Reserve assessment: two components, unsupported as a single grounded mechanism\""
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/evidence.ts",
+          "blob": "3f0e53a520c6a69fe36d92e674aea358163c03ff",
+          "additions": 153,
+          "patchLines": 153,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {csv,exact,validateRecord} from '../../src/shared/notebook-codec';",
+            "import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';",
+            "import {addRecord} from '../../src/shared/review-notebook';",
+            "import {findCase} from './catalogue';",
+            "import {modelVersion,mobilityModel,snapshot} from './model';",
+            "import type {MobilityResult} from './model';",
+            "import {buildRun} from './run';",
+            "import type {MobilityRun} from './run';",
+            "import {activities,contentVersion,initialExplore} from './lesson';",
+            "import type {Field} from './lesson';",
+            "import {checkFields,checkStar,parseInteger} from './answers';",
+            "import type {Response} from './answers';",
+            "import {bodyLabel,jointLabel} from './artwork';"
+          ],
+          "flags": [
+            [
+              125,
+              " if(record.topic!==title||record.kind!=='observation'||d===null||typeof d!=='object'||Array.isArray(d))throw Error('Unsupported mobility record.');"
+            ],
+            [
+              127,
+              " requireThat(data.schemaVersion===version&&data.topicId==='M02'&&data.modelVersion===modelVersion&&data.contentVersion===contentVersion&&typeof data.appCommit==='string'&&commit.test(data.appCommit),'Unsupported mobility evidence version.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [
+            "M02-A001",
+            "M02-A002",
+            "M02-A004"
+          ],
+          "testDeclarations": 2
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.css",
+          "blob": "0bf6360a089b0fbb6a61f89c21afd2200a166778",
+          "additions": 33,
+          "patchLines": 33,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.ts",
+          "blob": "aec0e7e2cd6de6d05d0a07c438f8579c17986814",
+          "additions": 2880,
+          "patchLines": 1,
+          "complete": false,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/model.ts",
+          "blob": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59",
+          "additions": 118,
+          "patchLines": 118,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Diagnostic,Model,Outcome,Snapshot} from '../../src/shared/scientific-run';",
+            "import {findCase,defaultCase} from './catalogue';",
+            "import type {JointKind,Topology} from './catalogue';"
+          ],
+          "flags": [
+            [
+              15,
+              "type Applicability='specific-exact-geometry'|'frame-only'|'not-established'|'no-assembly'|'unsupported-assembly';"
+            ],
+            [
+              87,
+              "  if(!v.connected)return {status:'unsupported',data:tagged({...v,geometryClass:'disconnected',actualMobilityApplicability:'unsupported-assembly'},'diagnostic-only'),diagnostics:[{code:'DISCONNECTED_GRAPH',message:'Not one grounded mechanism: at least one body has no connection to the frame.',fields:"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/run.ts",
+          "blob": "d538528de8501f7a5604170eddc4d3a17952a89f",
+          "additions": 7,
+          "patchLines": 7,
+          "complete": true,
+          "imports": [
+            "import {createRun} from '../../src/shared/scientific-run';",
+            "import type {Run} from '../../src/shared/scientific-run';",
+            "import {mobilityModel,validateSnapshot,snapshot} from './model';",
+            "import type {Parameters,MobilityResult} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/session.ts",
+          "blob": "4967fa628ddda63d211bee246f3c75d24072d3d2",
+          "additions": 49,
+          "patchLines": 49,
+          "complete": true,
+          "imports": [
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {RunBuilder} from '../../src/shared/run-admission';",
+            "import type {Outcome} from '../../src/shared/scientific-run';",
+            "import {snapshot} from './model';",
+            "import type {Parameters,MobilityResult} from './model';",
+            "import {buildRun} from './run';",
+            "import type {MobilityRun} from './run';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/share.ts",
+          "blob": "15ff1006f744f9b6d083bccee0e57d01867d7796",
+          "additions": 13,
+          "patchLines": 13,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson} from '../../src/shared/scientific-run';",
+            "import {snapshot,validateSnapshot} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/candidate/learning.spec.ts",
+          "blob": "eac4965e7046e5deb7ca696b74981dda45892801",
+          "additions": 52,
+          "patchLines": 52,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [
+            "M02-A004"
+          ],
+          "testDeclarations": 3
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/e2e/isolation.spec.ts",
+          "blob": "4cb1d3133c3fa8f3bfb81eaf87132cc751509773",
+          "additions": 7,
+          "patchLines": 7,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/evidence.test.ts",
+          "blob": "b7280d43dfe9a332ad6fdeb5f210da3effe280a7",
+          "additions": 30,
+          "patchLines": 30,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {runCase} from '../run';",
+            "import {revalidateRun,resultCSV,validPrediction,validateCapture,inspectNotebookRecord} from '../evidence';",
+            "import {decodeCase,encodeCase} from '../share';",
+            "import {cases} from '../catalogue';"
+          ],
+          "flags": [
+            [
+              9,
+              " it('valid exact run round trip; invalid, protected and altered records blocked',async()=>{"
+            ],
+            [
+              23,
+              " it('re-solve imported record and reject unsupported versions or changed result',async()=>{"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [
+            "M02-A001"
+          ],
+          "testDeclarations": 5
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/isolated-replay.mjs",
+          "blob": "918516e9895fccb49f0778dc21ae296bc57be483",
+          "additions": 40,
+          "patchLines": 40,
+          "complete": true,
+          "imports": [
+            "import {readFileSync} from 'node:fs';",
+            "import {createHash} from 'node:crypto';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [
+            "M02-A002"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/learning.test.ts",
+          "blob": "1a06c27189beb20898ed85790b18b437f5db4999",
+          "additions": 34,
+          "patchLines": 34,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {activities,problems,reasonAnswers,sourceSpans,initialExplore,protectedCase} from '../lesson';",
+            "import {assetBlobs,assetUrls,artwork,teachingArtwork} from '../artwork';",
+            "import {parseInteger,checkProblem,checkStar} from '../answers';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 4
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/model.test.ts",
+          "blob": "080ddbcc91dc3015a0f2376ead3894bf34ac4691",
+          "additions": 55,
+          "patchLines": 55,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {canonicalJson,snapshotIdentity} from '../../../src/shared/scientific-run';",
+            "import {cases} from '../catalogue';",
+            "import {inventory,mobilityModel,snapshot,validateSnapshot} from '../model';",
+            "import {runCase} from '../run';",
+            "import {MobilitySession} from '../session';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 6
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/topic.ts",
+          "blob": "3f63bec2cc9d66f8fa6a6cb2cfc9d81e146c5735",
+          "additions": 8,
+          "patchLines": 8,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              4,
+              " difficulty:\"introductory\",estimatedMinutes:50,synonyms:[\"planar mobility\",\"Kutzbach criterion\",\"Grübler criterion\",\"multiple joints\"],modelDependencies:[],modelApiVersion:\"0.2.0-draft\",contentVersion:\"0.5.0-editorial-draft\",status:\"draft\","
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m03",
+      "head": "04ca9c224785b404ff0b6d6b64256074b57b060b",
+      "source": [
+        {
+          "path": "topics/M03-four-bar/domain.ts",
+          "blob": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b",
+          "additions": 168,
+          "patchLines": 168,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M03-four-bar/model.ts",
+          "blob": "2a1d250bae2985ce4c052533931f79ba669929ae",
+          "additions": 143,
+          "patchLines": 143,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,createRun,immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Failure,Model,Outcome,Run,Snapshot} from '../../src/shared/scientific-run';",
+            "import {TAU,buildDomain,contains,distanceAllowed,distances,nearEvent,physicalSide} from './domain';",
+            "import type {FourBarDomain,FourBarEvent,LengthRoles,RotationFlags} from './domain';"
+          ],
+          "flags": [
+            [
+              106,
+              "    }catch{return fail('unsupported','M03_RESOLUTION','The regular angular range could not be resolved.');}"
+            ],
+            [
+              124,
+              "    if(side==='unresolved')return fail('unsupported','M03_RESOLUTION','The physical side of this coordinate could not be resolved.');"
+            ],
+            [
+              127,
+              "    if(distance===null||!domain.regularIntervals.some(i=>contains(i,theta)))return fail('unsupported','M03_RESOLUTION','This coordinate is not in a resolved regular interval.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M03-four-bar/tests/lattice-isolated.cjs",
+          "blob": "1fe75d3d818283afda76ff78fa7c446740b73a69",
+          "additions": 45,
+          "patchLines": 45,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              42,
+              "let seed=20261205;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let n=0;n<80;n++){const L=Array.from({length:4},()=>10+Math.floor(rng()*291));const sorted=[...L].sort((a,b)=>a-b);if(sorted[0]+sorted[1]+sorted[2]<=sorted[3])continue;for(let g=1;g<=4;g++)for("
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M03-four-bar/tests/lattice-owner.test.mjs",
+          "blob": "3c1d03661db1970e94fc104e64baffc6fbc7cc8b",
+          "additions": 93,
+          "patchLines": 93,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {createFourBarRun,fourBarSnapshot,fourBarModel,verifyFourBarRun} from '../model.ts';",
+            "import {TAU,contains} from '../domain.ts';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 7
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m04",
+      "head": "59e53b0658320aad4fe74b943e684d90d10f8366",
+      "source": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/Lab.tsx",
+          "blob": "151de0a4dd2c40c6a7486db6a8a7bdc63f064762",
+          "additions": 188,
+          "patchLines": 188,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useMemo,useRef,useState} from 'react';",
+            "import type {ReactNode} from 'react';",
+            "import {Link} from 'react-router-dom';",
+            "import katex from 'katex';",
+            "import 'katex/dist/katex.min.css';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import {sectionBlocks,entries} from './lesson';",
+            "import type {Block,Entry} from './lesson';",
+            "import {figureUrls} from './figures';",
+            "import {home,model,radians,TURN,modes} from './model';",
+            "import type {Domain,Mode,Parameters,Pose,PositionRun,Vec} from './model';",
+            "import {PositionAdmission,queryPosition,capturePosition} from './run';",
+            "import type {PositionCapture} from './run';",
+            "import './lesson.css';"
+          ],
+          "flags": [
+            [
+              23,
+              " return <span className={displayMode?'m04-equation':''} dangerouslySetInnerHTML={{__html:katex.renderToString(tex,{displayMode,trust:false,throwOnError:false,output:'htmlAndMathml'})}}/>;"
+            ],
+            [
+              184,
+              "  {section==='experiment'&&<><p>Guided completion and observation checking are not yet available. Read the investigations, predict, and use Explore separately.</p>{routeEntries.map((e,i)=><Exercise key={e.id} entry={e} index={i}/>)}<Explore/></>}"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/figures.ts",
+          "blob": "0bc7e19bb13cf8928f50c378a9ae34c345f70884",
+          "additions": 19,
+          "patchLines": 19,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.css",
+          "blob": "e9248a89e78d6fc5fee015037385fd723e4695c8",
+          "additions": 1,
+          "patchLines": 1,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.ts",
+          "blob": "5402a93a62074e2cd48e465cff620fec6322625c",
+          "additions": 1676,
+          "patchLines": 1676,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [
+            "M04-P001",
+            "M04-P002",
+            "M04-P003",
+            "M04-P004",
+            "M04-P005",
+            "M04-P006",
+            "M04-P007",
+            "M04-P008",
+            "M04-P009",
+            "M04-P010",
+            "M04-P011",
+            "M04-P012",
+            "M04-P013",
+            "M04-P014",
+            "M04-P015",
+            "M04-P016",
+            "M04-P017",
+            "M04-P018",
+            "M04-P019",
+            "M04-P020",
+            "M04-P021"
+          ],
+          "activityIds": [
+            "M04-A001",
+            "M04-A002",
+            "M04-A003",
+            "M04-A004"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/model.ts",
+          "blob": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+          "additions": 167,
+          "patchLines": 167,
+          "complete": true,
+          "imports": [
+            "import {Arithmetic, adjacent, Uncertified} from './numeric';",
+            "import type {Interval} from './numeric';",
+            "import {immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Diagnostic, Failure, Model, Outcome, Snapshot, Run} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              26,
+              "class InputError extends Error{constructor(readonly status:'invalid-input'|'unsupported',message:string){super(message);}}"
+            ],
+            [
+              37,
+              " if(v.modelVersion!==MODEL_VERSION||v.schemaVersion!==1)throw new InputError('unsupported','This position model version is not supported.');"
+            ],
+            [
+              159,
+              " const rows:Row[]=[];for(const qRad of angles){const event=catalogue.events.find(x=>x.qRad===qRad);const outcome=checked(()=>poseAt(p,qRad,event));if(outcome.status==='nonconverged'||outcome.status==='invalid-input'||outcome.status==='unsupported')return failure<Domain>('nonconverged','A mandatory a"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/numeric.ts",
+          "blob": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+          "additions": 98,
+          "patchLines": 98,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              31,
+              " constructor(readonly bits=224){if(bits!==224&&bits!==2304)throw new Uncertified('Unsupported precision');this.scale=1n<<BigInt(bits);}"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/run.ts",
+          "blob": "16679ef28ade467a9160632af678328e2f8a63b6",
+          "additions": 46,
+          "patchLines": 46,
+          "complete": true,
+          "imports": [
+            "import {createRun,immutableJson,canonicalJson} from '../../src/shared/scientific-run';",
+            "import type {Outcome} from '../../src/shared/scientific-run';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import {model,validateSnapshot,snapshot} from './model';",
+            "import type {Domain,Parameters,PositionRun,Pose} from './model';"
+          ],
+          "flags": [
+            [
+              28,
+              "// Captures are scientific pose records, not evidence of independent mastery."
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/candidate-browser.spec.ts",
+          "blob": "b8d6bb0736f895cf090d1576039e37393f0fbfc5",
+          "additions": 23,
+          "patchLines": 23,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 2
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/e2e/draft-isolation.spec.ts",
+          "blob": "557af19ad335abdc0b2ef244de5c095570d985ed",
+          "additions": 6,
+          "patchLines": 6,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/lesson.test.ts",
+          "blob": "47458ed212a1f9922e4b277f3ad84855e92ed059",
+          "additions": 16,
+          "patchLines": 16,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {entries,sectionBlocks,sourceAssetFiles} from '../lesson';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M04-P011"
+          ],
+          "activityIds": [],
+          "testDeclarations": 2
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/model.test.ts",
+          "blob": "b8665abc8be144dd126841d8f739b505380a4178",
+          "additions": 78,
+          "patchLines": 78,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {model,snapshot,home,TURN,radians} from '../model';",
+            "import type {Parameters,PositionRun} from '../model';",
+            "import {adjacent} from '../numeric';",
+            "import {PositionAdmission,queryPosition,capturePosition,verifyCapture} from '../run';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 6
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/topic.ts",
+          "blob": "20d5aafef414605e572db4902519a63b89e849d6",
+          "additions": 13,
+          "patchLines": 13,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              10,
+              " modelDependencies:[],modelApiVersion:\"0.1.0\",contentVersion:\"0.1.0-editorial-draft\",status:\"draft\","
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m05",
+      "head": "cf43d0c54419166d20f9827ef1f69606d251f702",
+      "source": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/Figures.tsx",
+          "blob": "e5300898316bc6cb776708cecbc067b15b6fab44",
+          "additions": 108,
+          "patchLines": 108,
+          "complete": true,
+          "imports": [
+            "import {useLayoutEffect,useMemo,useRef,useState} from 'react';",
+            "import type {ReactNode} from 'react';",
+            "import katex from 'katex';",
+            "import 'katex/dist/katex.min.css';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import {blocks,figureUrls} from './lesson';",
+            "import type {Block} from './lesson';",
+            "import {query,TAU} from './model';",
+            "import type {MechanismRun,Pose,Point,Mode} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/Lab.tsx",
+          "blob": "f49ce5ca5bab47f25003a08929f0ee198927114e",
+          "additions": 199,
+          "patchLines": 199,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';",
+            "import {Link,useNavigate} from 'react-router-dom';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import type {Numeric} from '../../src/shared/scientific-run';",
+            "import {canonicalJson} from '../../src/shared/scientific-run';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import {Workspace} from '../../src/shared/ui/Workspace';",
+            "import {Playback} from '../../src/shared/ui/Playback';",
+            "import {addRecord,downloadText} from '../../src/shared/review-notebook';",
+            "import {QuickReturnSession,defaults} from './run';",
+            "import type {SessionState} from './run';",
+            "import {bounds,query,TAU,STEP,snapshot} from './model';",
+            "import type {Field,Mode,Parameters,MechanismRun} from './model';",
+            "import {getCase,modeName} from './cases';",
+            "import {activities,problems,conceptBlocks} from './lesson';",
+            "import type {Problem} from './lesson';",
+            "import {activitySteps,activityFields,problemFields,checkActivity,checkProblem,requiredCoordinates,matchesCase,designInput,fixedDesign,decimal} from './learning';",
+            "import type {AnswerField,Answers,Assistance,Captures,ActivityStep} from './learning';",
+            "import {attemptData,observationData,freeObservationData,sampleCsv,scientificExport,parseRunExport,topicTitle} from './evidence';",
+            "import {Content,Stage,DisplacementPlot,phaseLabel} from './Figures';",
+            "import './lesson.css';"
+          ],
+          "flags": [
+            [
+              18,
+              "import type {AnswerField,Answers,Assistance,Captures,ActivityStep} from './learning';"
+            ],
+            [
+              23,
+              "const NO_HELP:Assistance={hints:0,revealed:false,fixedCaseExposed:false};"
+            ],
+            [
+              35,
+              "type ProblemDraft={answers:Answers;help:Assistance;steps:number;checked:boolean;message:string};"
+            ],
+            [
+              36,
+              "type TaskDraft={answers:Answers;predictions:Answers;captures:Captures;parameters:Readonly<Record<string,Parameters>>;observation:string;help:Assistance;message:string;checked:boolean};"
+            ],
+            [
+              127,
+              " // Fixed assessment cases opened as ordinary exploration are assistance, not independent mastery."
+            ],
+            [
+              147,
+              " const checkResponse=async(p:Problem)=>{if(p.id==='M05-P009'&&(!paused||angleDraft!==null)){updateProblem(p.id,{checked:false,message:'Return to a valid paused design before checking.'});return;}const draft=problemDrafts[p.id]??freshProblem(),caps=p.id==='M05-P009'?designCaptures:{};const g=checkPro"
+            ]
+          ],
+          "problemIds": [
+            "M05-P009"
+          ],
+          "activityIds": [
+            "M05-A003"
+          ],
+          "testDeclarations": 2
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/cases.ts",
+          "blob": "60a3f0bd5e8d980b1816e2211f21e56e7119cfa3",
+          "additions": 392,
+          "patchLines": 392,
+          "complete": true,
+          "imports": [
+            "import type {Mode,Parameters} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/evidence.ts",
+          "blob": "f06d05baa22fbb0578ad52ab469a434351cb2961",
+          "additions": 117,
+          "patchLines": 117,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {csv,exact,plain,validateRecord,utf8Size} from '../../src/shared/notebook-codec';",
+            "import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';",
+            "import {query,readSnapshot} from './model';",
+            "import type {MechanismRun,Mode,Pose} from './model';",
+            "import {buildRun} from './run';",
+            "import {checkProblem,checkActivity} from './learning';",
+            "import type {Answers,Assistance,Capture,Captures} from './learning';",
+            "import {contentVersion,problems,activities} from './lesson';",
+            "import {modeName} from './cases';"
+          ],
+          "flags": [
+            [
+              9,
+              "import type {Answers,Assistance,Capture,Captures} from './learning';"
+            ],
+            [
+              32,
+              " const mode=raw.run.input.modelId;assert(mode==='M05-CSL'||mode==='M05-WH','Unsupported mechanism.');"
+            ],
+            [
+              44,
+              "function assistance(raw:unknown):Assistance{"
+            ],
+            [
+              45,
+              " assert(exact(raw,['hints','revealed','fixedCaseExposed'])&&typeof raw.hints==='number'&&Number.isInteger(raw.hints)&&raw.hints>=0&&raw.hints<=50&&typeof raw.revealed==='boolean'&&typeof raw.fixedCaseExposed==='boolean','Invalid assistance metadata.');"
+            ],
+            [
+              46,
+              " return immutableJson(raw) as Assistance;"
+            ],
+            [
+              75,
+              " assert(exact(raw,['schemaVersion','topicId','modelVersion','contentVersion','appCommit','buildId','savedUTC','assumptions','capture'])&&raw.schemaVersion===1&&raw.topicId==='M05'&&raw.modelVersion==='0.1.0'&&raw.contentVersion===contentVersion&&typeof raw.appCommit==='string'&&/^[0-9a-f]{40}$/.test"
+            ],
+            [
+              78,
+              "export function attemptData(id:string,answers:Answers,captures:Captures,help:Assistance,appCommit:string){"
+            ],
+            [
+              81,
+              " return immutableJson({...common,appCommit,problemId:id,answers,captures,assistance:help,correct:grade.correct,independent:grade.independent});"
+            ],
+            [
+              83,
+              "export function observationData(id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance,appCommit:string){"
+            ],
+            [
+              86,
+              " return immutableJson({...common,appCommit,activityId:id,answers,captures,predictions,observation,assistance:help,correct:grade.correct,independent:grade.independent});"
+            ],
+            [
+              92,
+              " assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.schemaVersion===1&&d.modelVersion==='0.1.0'&&d.contentVersion===contentVersion&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported M05 notebook version; no historical runtime records are supported by this c"
+            ],
+            [
+              99,
+              " assert(record.kind==='attempt'||record.kind==='observation','Unsupported M05 record type.');"
+            ],
+            [
+              101,
+              " assert(exact(d,[...baseKeys,attempt?'problemId':'activityId','answers','captures','assistance','correct','independent',...(attempt?[]:['predictions','observation'])]),'Unexpected evidence fields.');"
+            ],
+            [
+              102,
+              " const help=assistance(d.assistance),answers=strings(d.answers),groups=await captureGroups(d.captures);"
+            ],
+            [
+              110,
+              " rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'None']);"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 9
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/learning.ts",
+          "blob": "23e7c0849fc4eea891e7d103114864426290e80f",
+          "additions": 161,
+          "patchLines": 161,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson} from '../../src/shared/scientific-run';",
+            "import {getCase} from './cases';",
+            "import {solve,snapshot,designAccept,TAU} from './model';",
+            "import type {Cycle,Field,Mode,Parameters} from './model';",
+            "import type {QuickReturnSession} from './run';",
+            "import {problems,activities} from './lesson';"
+          ],
+          "flags": [
+            [
+              10,
+              "export type Assistance=Readonly<{hints:number;revealed:boolean;fixedCaseExposed:boolean}>;"
+            ],
+            [
+              120,
+              "function checked(complete:boolean,correct:boolean,help:Assistance):Check{"
+            ],
+            [
+              123,
+              "export function checkActivity(id:string,answers:Answers,captures:Captures,predictions:Answers,observation:string,help:Assistance):Check{"
+            ],
+            [
+              151,
+              "export function checkProblem(id:string,answers:Answers,captures:Captures,help:Assistance):Check{"
+            ]
+          ],
+          "problemIds": [
+            "M05-P002",
+            "M05-P004",
+            "M05-P006",
+            "M05-P007",
+            "M05-P008",
+            "M05-P009"
+          ],
+          "activityIds": [
+            "M05-A001",
+            "M05-A002",
+            "M05-A003"
+          ],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.css",
+          "blob": "8b878373b371fc11382409f10c1ae34e292c9f20",
+          "additions": 39,
+          "patchLines": 39,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.ts",
+          "blob": "8d885f07406c4033e50314db9d7fa131bdfed86f",
+          "additions": 1381,
+          "patchLines": 1381,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              940,
+              "      \"text\": \"Answer independently before asking for a hint or solution. Include units and the sign or direction of motion where required. You can try again after feedback. If you use the experiment for the design task, pause and record each submitted configuration. A solution you reveal is useful "
+            ]
+          ],
+          "problemIds": [
+            "M05-P001",
+            "M05-P002",
+            "M05-P003",
+            "M05-P004",
+            "M05-P005",
+            "M05-P006",
+            "M05-P007",
+            "M05-P008",
+            "M05-P009"
+          ],
+          "activityIds": [
+            "M05-A001",
+            "M05-A002",
+            "M05-A003"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/model.ts",
+          "blob": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+          "additions": 190,
+          "patchLines": 190,
+          "complete": true,
+          "imports": [
+            "import type { Diagnostic, Failure, Numeric, Outcome, Run, Snapshot, Model } from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              49,
+              "     !exact(raw.solverConfig,[\"sampleStepRad\",\"eventPolicy\"])||raw.solverConfig.sampleStepRad!==STEP||raw.solverConfig.eventPolicy!==\"analytic-insert-v1\")throw Error(\"Unsupported quick-return snapshot or configuration.\");"
+            ],
+            [
+              70,
+              "  if(csl?r>d:d>r)return fail(\"unsupported\",\"unsupported-topology\",\"This pivot position belongs to a different mechanism configuration.\",[\"d\",\"r\"]);"
+            ],
+            [
+              76,
+              "    return fail(\"unsupported\",\"unsupported-ratio\",\"Choose a dimension ratio within the supported range.\",[\"d\",\"r\",\"L\",\"rodLength\"]);"
+            ],
+            [
+              88,
+              "  if(![360,720,1440].includes(intervals))throw Error(\"Unsupported grid.\");"
+            ],
+            [
+              168,
+              "  if(mode===\"M05-CSL\"&&Q===1)return fail(\"unsupported\",\"target\",\"A stationary crank has no stroke time ratio.\",[\"ratio\"]);"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/run.ts",
+          "blob": "51a613e769f6bc882845688322df9c275fc431c0",
+          "additions": 74,
+          "patchLines": 74,
+          "complete": true,
+          "imports": [
+            "import {createRun,canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {Snapshot} from '../../src/shared/scientific-run';",
+            "import {readSnapshot,solve,query,snapshot,TAU,STEP} from './model';",
+            "import type {Mode,Parameters,Cycle,MechanismRun,Pose} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/candidate-browser/m05.spec.ts",
+          "blob": "8bc42abe92d645d3f280777af2a0e2bcb0793c5c",
+          "additions": 36,
+          "patchLines": 36,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';",
+            "import AxeBuilder from '@axe-core/playwright';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 2
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/e2e/draft-isolation.spec.ts",
+          "blob": "456f738c73a8b5788ac5961d39267c3496386634",
+          "additions": 11,
+          "patchLines": 11,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/learning-evidence.test.ts",
+          "blob": "c4db840701fd2dbc7e848c3eb885c58086b854a9",
+          "additions": 75,
+          "patchLines": 75,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync,readdirSync} from 'node:fs';",
+            "import {buildRun,QuickReturnSession,defaults} from '../run';",
+            "import {snapshot,query,TAU} from '../model';",
+            "import {getCase} from '../cases';",
+            "import {activities,problems,blocks,figureUrls,contentVersion} from '../lesson';",
+            "import {metadata} from '../topic';",
+            "import {activitySteps,requiredCoordinates,activityFields,problemFields,checkActivity,checkProblem} from '../learning';",
+            "import type {Answers,AnswerField,Capture} from '../learning';",
+            "import {sampleCsv,scientificExport,parseRunExport,revalidateCapture,attemptData,observationData,inspectNotebookRecord,topicTitle} from '../evidence';",
+            "import {parseBackup,backupParts} from '../../../src/shared/notebook-codec';",
+            "import type {ReviewRecord} from '../../../src/shared/notebook-codec';"
+          ],
+          "flags": [
+            [
+              20,
+              "  expect(metadata.status).toBe('draft');expect(metadata.sections).toHaveLength(6);expect(metadata.modelDependencies).toHaveLength(0);"
+            ]
+          ],
+          "problemIds": [
+            "M05-P002",
+            "M05-P004",
+            "M05-P006",
+            "M05-P007",
+            "M05-P008",
+            "M05-P009"
+          ],
+          "activityIds": [
+            "M05-A001",
+            "M05-A002",
+            "M05-A003"
+          ],
+          "testDeclarations": 7
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/model.test.ts",
+          "blob": "52906ae0fc857752f3063724fbc9abf52711835d",
+          "additions": 112,
+          "patchLines": 112,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {solve,query,snapshot,grid,phaseAt,targetDimension,designAccept,TAU} from '../model';",
+            "import type {Mode,Parameters,MechanismRun} from '../model';",
+            "import type {Snapshot} from '../../../src/shared/scientific-run';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 16
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/topic.ts",
+          "blob": "9c21a99cea2272e1ab006792d26b44489889e2df",
+          "additions": 10,
+          "patchLines": 10,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              6,
+              " modelDependencies:[],modelApiVersion:'0.1.0',contentVersion:'0.1.0-editorial-draft',status:'draft',"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m06",
+      "head": "3c78424d175988f17dcec2646707905bd18ee35e",
+      "source": [
+        {
+          "path": "topics/M06-double-slider-inversions/Figures.tsx",
+          "blob": "ceb6129985bce1b2ebbdbb747f4e2c0b13e3a547",
+          "additions": 22,
+          "patchLines": 22,
+          "complete": true,
+          "imports": [
+            "import {useId} from 'react';",
+            "import type {ModelId,Parameters,QueryData} from './model';",
+            "import {names,rowNames} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/Lab.tsx",
+          "blob": "7e69b00f351d9eb3930d6ee65d4420a8e0a797d1",
+          "additions": 39,
+          "patchLines": 39,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';",
+            "import type {ReactNode} from 'react';",
+            "import {Link,useNavigate} from 'react-router-dom';",
+            "import katex from 'katex';",
+            "import 'katex/dist/katex.min.css';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import {Workspace,Metrics,Metric} from '../../src/shared/ui/Workspace';",
+            "import {Playback} from '../../src/shared/ui/Playback';",
+            "import {addRecord,listRecords,downloadText} from '../../src/shared/review-notebook';",
+            "import '../../src/app/build-info';",
+            "import {metadata} from './topic';",
+            "import {modelIds,names,fields,fieldLimits,rowNames,sampleRun,isModelId,tau,contentVersion} from './model';",
+            "import type {ModelId,QueryData} from './model';",
+            "import {InversionSession,home} from './session';",
+            "import type {Case,Capture,SessionState} from './session';",
+            "import {activities,activityCases,problems,problemCases,fieldsFor,gradeActivity,gradeProblem,matchesCase} from './learning';",
+            "import type {ProblemId,ActivityId,Field} from './learning';",
+            "import {evidenceBase,captureCsv} from './evidence';",
+            "import {spans,assetUrls} from './lesson';",
+            "import type {Block} from './lesson-types';",
+            "import {Mechanism,RatePlot} from './Figures';",
+            "import './lesson.css';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M06-P007"
+          ],
+          "activityIds": [
+            "M06-A001"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/evidence.ts",
+          "blob": "a2253a0fa2d8afab0468aa556871acb7bf869850",
+          "additions": 73,
+          "patchLines": 73,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';",
+            "import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';",
+            "import {buildRun,validateSnapshot,modelVersion,contentVersion,schemaVersion,validCoordinate,sampleRun,isModelId,rowNames,names} from './model';",
+            "import type {Capture} from './session';",
+            "import {makeCapture} from './session';",
+            "import {activities,problems,fieldsFor,gradeActivity,gradeProblem} from './learning';",
+            "import type {ActivityId,ProblemId} from './learning';"
+          ],
+          "flags": [
+            [
+              28,
+              "  if(!exact(v,['topicId','schemaVersion','modelVersion','contentVersion','assumptionsId','run','cursorSI','query'])||v.topicId!=='M06'||v.schemaVersion!==schemaVersion||v.modelVersion!==modelVersion||v.contentVersion!==contentVersion||v.assumptionsId!==assumptions||!validCoordinate(v.cursorSI)||!exa"
+            ],
+            [
+              52,
+              "// Assistance notes are append-only in the notebook; imported history cannot prove independent mastery."
+            ],
+            [
+              55,
+              "  if(record.topic!==title||!plain(d)||d.topicId!=='M06'||d.modelVersion!==modelVersion||d.contentVersion!==contentVersion||d.schemaVersion!==schemaVersion||typeof d.appCommit!=='string'||!/^[0-9a-f]{40}$/.test(d.appCommit))throw Error('Unsupported mechanism record version.');"
+            ],
+            [
+              57,
+              "    if(!exact(d,[...base,'problemId','assisted'])||d.assisted!==true)throw Error('Unsupported mechanism note.');"
+            ],
+            [
+              58,
+              "    problemId(d.problemId);return {historical:false,summary:'Guided practice assistance recorded',rows:[]};"
+            ],
+            [
+              71,
+              "  // Do not present imported correctQuestion credit: assistance history cannot be established by one record."
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 4
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/learning.ts",
+          "blob": "34749ec4cfdf1b21f871e0fee625537500cad760",
+          "additions": 73,
+          "patchLines": 73,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';",
+            "import {snapshot,buildRun,query,topology,sameInput} from './model';",
+            "import type {ModelId,Parameters} from './model';",
+            "import {exactCase,makeCapture} from './session';",
+            "import type {Case,Capture} from './session';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M06-P001",
+            "M06-P002",
+            "M06-P003",
+            "M06-P004",
+            "M06-P005",
+            "M06-P006",
+            "M06-P007",
+            "M06-P008",
+            "M06-P009",
+            "M06-P010"
+          ],
+          "activityIds": [
+            "M06-A001",
+            "M06-A002",
+            "M06-A003",
+            "M06-A004"
+          ],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson-types.ts",
+          "blob": "126ec8a623be43e2900742c94da8cb80d05655bf",
+          "additions": 3,
+          "patchLines": 3,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.css",
+          "blob": "191397af601c07da86b1a7abe9abd8161f5fda47",
+          "additions": 1,
+          "patchLines": 1,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.ts",
+          "blob": "f4786abfe02d7c85c2a6d9615a25a8c951c67ee0",
+          "additions": 1863,
+          "patchLines": 1863,
+          "complete": true,
+          "imports": [
+            "import type {Span} from './lesson-types';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M06-P001",
+            "M06-P002",
+            "M06-P003",
+            "M06-P004",
+            "M06-P005",
+            "M06-P006",
+            "M06-P007",
+            "M06-P008",
+            "M06-P009",
+            "M06-P010"
+          ],
+          "activityIds": [
+            "M06-A001",
+            "M06-A002",
+            "M06-A003",
+            "M06-A004"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/model.ts",
+          "blob": "32e06e821ac0c8f577cb4b4ba9c76bb8ee30638a",
+          "additions": 106,
+          "patchLines": 106,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson, immutableJson, createRun} from '../../src/shared/scientific-run';",
+            "import type {Diagnostic, Model, Outcome, Run, Snapshot} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              31,
+              "  constructor(readonly status:'invalid-input'|'unsupported', message:string,readonly fields:string[]=['input']){super(message);this.name='InputError';}"
+            ],
+            [
+              56,
+              "  if(!isModelId(v.modelId)||v.modelVersion!==modelVersion||v.schemaVersion!==schemaVersion||v.conventionId!==conventionId)throw new InputError('unsupported','This model or saved version is not supported.');"
+            ],
+            [
+              93,
+              "  const mismatch=():Outcome<never>=>({status:'unsupported',diagnostics:[{code:'model-id',message:'Wrong model for this adapter.',fields:['modelId']}]});"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/session.ts",
+          "blob": "f4bbbe535f7d280ef7697608c5cd616afc668c4c",
+          "additions": 80,
+          "patchLines": 80,
+          "complete": true,
+          "imports": [
+            "import {immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Snapshot} from '../../src/shared/scientific-run';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {RunBuilder} from '../../src/shared/run-admission';",
+            "import {buildRun, snapshot, validateSnapshot, query, validCoordinate, tau, sameInput, modelVersion, contentVersion, schemaVersion} from './model';",
+            "import type {Parameters, RunData, InversionRun, QueryData, ModelId} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/e2e/isolation.spec.ts",
+          "blob": "2a324b592b66b4c6dd940d0e7664040903dd94e4",
+          "additions": 4,
+          "patchLines": 4,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/isolated-check.mjs",
+          "blob": "7e414fe9da221a0927dce6d9ae9d86c1cd7e08c2",
+          "additions": 42,
+          "patchLines": 42,
+          "complete": true,
+          "imports": [
+            "import {readFileSync,writeFileSync} from 'node:fs';",
+            "import {createRequire} from 'node:module';",
+            "import {resolve} from 'node:path';"
+          ],
+          "flags": [
+            [
+              37,
+              "const T=m.snapshot(ids.T),Y=m.snapshot(ids.Y),O=m.snapshot(ids.O);for(const [r,expected] of [[{...T,parametersSI:{a:.002,b:.002,omega:0}},'invalid-input'],[{...T,parametersSI:{a:-Number.MIN_VALUE,b:.04,omega:0}},'invalid-input'],[{...T,parametersSI:{a:.12000000000000022,b:.04,omega:0}},'invalid-inpu"
+            ]
+          ],
+          "problemIds": [
+            "M06-P001",
+            "M06-P002",
+            "M06-P003",
+            "M06-P004",
+            "M06-P005",
+            "M06-P006",
+            "M06-P007",
+            "M06-P008",
+            "M06-P009",
+            "M06-P010"
+          ],
+          "activityIds": [
+            "M06-A001",
+            "M06-A002",
+            "M06-A003",
+            "M06-A004"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/oracle.ts",
+          "blob": "961a04d9f590e112bfff6bc8d000e3ab908371e9",
+          "additions": 21,
+          "patchLines": 21,
+          "complete": true,
+          "imports": [
+            "import type {Parameters, Rows} from '../model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/reference.test.ts",
+          "blob": "c0a776b55ae83a3f2f185c597e821b4bae338e8d",
+          "additions": 29,
+          "patchLines": 29,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {buildRun,validateSnapshot,solve,query,sampleRun,snapshot,interpolationBound,tau,isModelId} from '../model';",
+            "import type {Parameters,ModelId} from '../model';",
+            "import type {Snapshot} from '../../../src/shared/scientific-run';",
+            "import {oracle,finiteDifference,closure} from './oracle';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 9
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/session.test.ts",
+          "blob": "2c04226dbbf24d766b4573690342e0d23063af1e",
+          "additions": 12,
+          "patchLines": 12,
+          "complete": true,
+          "imports": [
+            "import {it,expect} from 'vitest';",
+            "import {buildRun,snapshot,tau} from '../model';",
+            "import {InversionSession,home} from '../session';",
+            "import {revalidateCapture,captureCsv,inspectNotebookRecord,evidenceBase} from '../evidence';",
+            "import {activityCases,gradeActivity,gradeProblem,numericAnswer,fieldsFor} from '../learning';",
+            "import {backupParts,parseBackup} from '../../../src/shared/notebook-codec';",
+            "import type {ReviewRecord} from '../../../src/shared/notebook-codec';"
+          ],
+          "flags": [],
+          "problemIds": [
+            "M06-P009"
+          ],
+          "activityIds": [
+            "M06-A004"
+          ],
+          "testDeclarations": 5
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/topic.ts",
+          "blob": "c786d1227e363e6f40dd47302792be72da12d092",
+          "additions": 7,
+          "patchLines": 7,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              4,
+              " difficulty:'intermediate',estimatedMinutes:65,synonyms:['elliptical trammel','Scotch yoke','Oldham coupling','double slider crank chain'],modelDependencies:[],modelApiVersion:'0.1.0',contentVersion:'0.3.1-editorial-draft',status:'draft',sections:['intro','concepts','experiment','solve','assessment'"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m07",
+      "head": "edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5",
+      "source": [
+        {
+          "path": "topics/M07-special-linkages/Figures.tsx",
+          "blob": "593582d4de86ef9463cb977c22d7eebb3977346f",
+          "additions": 49,
+          "patchLines": 49,
+          "complete": true,
+          "imports": [
+            "import { useMemo } from 'react';",
+            "import {DEG,sampleRun} from './model';",
+            "import type {Point,SpecialRun,Pose,Sample} from './model';",
+            "import type {Numeric,Outcome} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/Lab.tsx",
+          "blob": "7a9cfaa3e113c7ed4f9113789e5cd730bedc4531",
+          "additions": 102,
+          "patchLines": 102,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';",
+            "import {Link,useNavigate} from 'react-router-dom';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import {Workspace,Metrics,Metric} from '../../src/shared/ui/Workspace';",
+            "import {Playback} from '../../src/shared/ui/Playback';",
+            "import {addRecord,downloadText} from '../../src/shared/review-notebook';",
+            "import {canonicalJson} from '../../src/shared/scientific-run';",
+            "import {activities,content,figures,problems} from './lesson';",
+            "import type {Block,Problem} from './lesson-types';",
+            "import {DEG,modeOf,query,sampleRun,snapshot} from './model';",
+            "import type {Mode,Parameters,Pose,SpecialRun} from './model';",
+            "import {admitted,buildRun,defaults,SpecialSession} from './session';",
+            "import type {Case} from './session';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {Domain} from './model';",
+            "import {grade,targetMatches} from './learning';",
+            "import type {Check} from './learning';",
+            "import {attemptData,observationData,runCSV} from './evidence';",
+            "import {Mechanism,Plot,format} from './Figures';",
+            "import './lesson.css';"
+          ],
+          "flags": [
+            [
+              39,
+              "function ProblemCard({problem,onCase,onAssistance,assisted,draft,onDraft}:{problem:Problem;onCase:(c:Case)=>void;onAssistance:()=>void;assisted:boolean;draft:ProblemDraft;onDraft:(d:ProblemDraft)=>void}){"
+            ],
+            [
+              47,
+              " const blocked=modeOf(problem.case.parameters)==='W';"
+            ],
+            [
+              48,
+              " return <article className=\"panel m07-problem\"><Reading id={problem.questionBlock}/>{blocked&&<p role=\"status\">Live geometry and numerical checking for this case are not yet available. You can still study the worked method.</p>}"
+            ],
+            [
+              49,
+              " {problem.kind!=='worked'&&<><p className=\"muted\">Practice feedback only. No independent mastery credit is recorded in this candidate.</p><div className=\"m07-answer-fields\">{problem.fields.map((field,i)=><label key={field.key}>{field.label} ({field.unit})<input type=\"number\" step=\"any\" value={values"
+            ],
+            [
+              50,
+              " <div className=\"actions\"><Button disabled={hint>=hints.length} onClick={()=>{onAssistance();onDraft({...draft,hint:hint+1});}}>Show next hint</Button><Button onClick={()=>{onAssistance();onDraft({...draft,revealed:true});}} disabled={revealed}>Reveal solution</Button><Button disabled={blocked} onCl"
+            ],
+            [
+              51,
+              " {hint>0&&<ol>{hints.slice(0,hint).map((x,i)=><li key={i}>{x}</li>)}</ol>}{revealed&&<Reading id={problem.solutionBlock} role=\"reveal-only\"/>}{assisted&&<p className=\"muted\">This case has been opened with assistance.</p>}</article>;"
+            ],
+            [
+              77,
+              " {guided?<><label>Investigation<select value={activityIndex} disabled={saving} onChange={e=>chooseActivity(Number(e.target.value))}>{activities.map((a,i)=><option value={i} key={a.id}>{a.title}</option>)}</select></label><Reading id={activity.block}/>{activity.blockedComparison&&<p role=\"status\">The"
+            ],
+            [
+              99,
+              " {(section==='solve'||section==='assessment')&&p&&<><Reading id={section==='solve'?'M07-solve':'M07-assessment'}/><label>{section==='solve'?'Example or practice':'Question'}<select value={section==='solve'?solveIndex:question} onChange={e=>section==='solve'?setSolveIndex(Number(e.target.value)):setQ"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/evidence.ts",
+          "blob": "abe05d41e49e5138672aee98645f49ef1c6f5774",
+          "additions": 79,
+          "patchLines": 79,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,createRun,immutableJson} from '../../src/shared/scientific-run';",
+            "import {csv,exact,plain} from '../../src/shared/notebook-codec';",
+            "import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';",
+            "import {query,sampleRun,solve,validateSnapshot,VERSION} from './model';",
+            "import type {SpecialRun,Pose} from './model';",
+            "import {grade,targetMatches,CONTENT_VERSION} from './learning';",
+            "import {activities,problems} from './lesson';",
+            "import type {Capture} from './session';"
+          ],
+          "flags": [
+            [
+              64,
+              " if(d.contentVersion!==CONTENT_VERSION||d.modelVersion!==VERSION)throw Error('Unsupported historical M07 runtime version; retain the original backup ungraded.');"
+            ],
+            [
+              76,
+              "  const p=problems.find(p=>p.id===d.problemId)!;return present(c,expected.correct?'Correct formative response':'Formative response needs another try',[['Status','Practice only; no independent mastery credit']],p.objective);"
+            ],
+            [
+              78,
+              " throw Error('This candidate does not yet support personal-note evidence.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M07-special-linkages/learning.ts",
+          "blob": "4ff580ca91115c4a1b8de6b02d9e4051d59479ce",
+          "additions": 31,
+          "patchLines": 31,
+          "complete": true,
+          "imports": [
+            "import {admitted,sameCase} from './session';",
+            "import type {Capture,Case} from './session';",
+            "import {modeOf,query} from './model';",
+            "import type {SpecialRun,Pose} from './model';",
+            "import type {Problem,Target} from './lesson-types';"
+          ],
+          "flags": [
+            [
+              16,
+              "export type Check = {kind:'blocked'|'incomplete'|'correct'|'incorrect';message:string;fieldResults:boolean[];formative:true};"
+            ],
+            [
+              19,
+              " if(modeOf(problem.case.parameters)==='W')return result('blocked','The required four-bar geometry model is not available for this case.');"
+            ],
+            [
+              21,
+              " if(!run||!current||!sameCase(problem.case,current)||!admitted(run.result))return result('blocked','The exact problem case is not available.');"
+            ],
+            [
+              22,
+              " const pose=query(run,cursor);if(pose.status!=='valid')return result('blocked','The problem does not have a valid regular result.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson-types.ts",
+          "blob": "12aeffad2c882d5c39a3ebbe43586cd26b6276f7",
+          "additions": 8,
+          "patchLines": 8,
+          "complete": true,
+          "imports": [
+            "import type { Case } from './session';"
+          ],
+          "flags": [
+            [
+              8,
+              "export type Activity = {id:string;objective:string;title:string;block:string;feedback:string;targets:Target[];blockedComparison:boolean};"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.css",
+          "blob": "9bab8659ea377367ee680d7ed7055f62468c936f",
+          "additions": 21,
+          "patchLines": 21,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.ts",
+          "blob": "06840841b75a1ab7cb5950e55e75b4c944ad9b67",
+          "additions": 2674,
+          "patchLines": 2674,
+          "complete": true,
+          "imports": [
+            "import type {ContentBlock,Problem,Activity} from './lesson-types';",
+            "import fig0 from './assets/M07-F01-watt-centre.svg?url';",
+            "import fig1 from './assets/M07-F02-peaucellier.svg?url';",
+            "import fig2 from './assets/M07-F03-toggle.svg?url';",
+            "import fig3 from './assets/M07-F04-steering.svg?url';",
+            "import fig4 from './assets/M07-F05-watt-error.svg?url';",
+            "import fig5 from './assets/M07-F06-watt-construction.svg?url';",
+            "import fig6 from './assets/M07-F07-peaucellier-limits.svg?url';",
+            "import fig7 from './assets/M07-F08-toggle-limits.svg?url';",
+            "import fig8 from './assets/M07-F09-steering-comparison.svg?url';",
+            "import fig9 from './assets/M07-F10-watt-question.svg?url';",
+            "import fig10 from './assets/M07-F11-peaucellier-question.svg?url';",
+            "import fig11 from './assets/M07-F12-toggle-question.svg?url';",
+            "import fig12 from './assets/M07-F13-steering-question.svg?url';",
+            "import fig13 from './assets/M07-F14-path-comparison.svg?url';"
+          ],
+          "flags": [
+            [
+              2382,
+              "  \"blockedComparison\": true,"
+            ],
+            [
+              2448,
+              "  \"blockedComparison\": true,"
+            ],
+            [
+              2530,
+              "  \"blockedComparison\": false,"
+            ],
+            [
+              2600,
+              "  \"blockedComparison\": false,"
+            ]
+          ],
+          "problemIds": [
+            "M07-P001",
+            "M07-P002",
+            "M07-P003",
+            "M07-P004",
+            "M07-P005",
+            "M07-P006",
+            "M07-P007",
+            "M07-P008",
+            "M07-P009",
+            "M07-P010",
+            "M07-P011",
+            "M07-P012"
+          ],
+          "activityIds": [
+            "M07-A001",
+            "M07-A002",
+            "M07-A003",
+            "M07-A004"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/model.ts",
+          "blob": "850ec413c63dedf52550319b82453c82c73e3237",
+          "additions": 189,
+          "patchLines": 189,
+          "complete": true,
+          "imports": [
+            "import { immutableJson } from '../../src/shared/scientific-run';",
+            "import type { Diagnostic, Failure, Model, Numeric, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              50,
+              " if(!exact(raw,['topicId','modelId','modelVersion','schemaVersion','conventionId','parametersSI','solverConfig'])||raw.topicId!=='M07'||raw.modelVersion!==VERSION||raw.schemaVersion!==1||raw.conventionId!==CONVENTION||!exact(raw.solverConfig,['sampleStepRad'])||raw.solverConfig.sampleStepRad!==DEG)t"
+            ],
+            [
+              71,
+              " if('rockerSI'in p)return failure('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));"
+            ],
+            [
+              110,
+              "  if(z>B)return failure('unsupported',diag('M07_P_INNER','This is the other inverse-cell branch; choose an angle in the indicated outer-branch range.'));"
+            ],
+            [
+              141,
+              "   const status=q===0?'unsupported':'singular',reason=q===0?'Both wheels point straight ahead. There is no finite turning centre.':'The turning centre is too distant to resolve reliably; the steering angles remain valid.';"
+            ],
+            [
+              152,
+              " return failure('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));"
+            ],
+            [
+              171,
+              " const span=(rs:typeof rows):Numeric=>{const s=rs.flatMap(r=>r.result.status==='valid'&&r.result.data.quantities.s?.status==='valid'?[r.result.data.quantities.s.valueSI]:[]);return s.length<2?missing('m','unsupported','Fewer than two regular samples.'):val(Math.max(...s)-Math.min(...s),'m');};"
+            ],
+            [
+              172,
+              " const E=regular.length&&d.mode==='P'?val(Math.max(...regular.map(r=>r.result.status==='valid'&&r.result.data.quantities.absError?.status==='valid'?r.result.data.quantities.absError.valueSI:0)),'m'):missing('m','unsupported','Not a regular path-error sample.');"
+            ],
+            [
+              173,
+              " const S=span(regular),relativeError=E.status==='valid'&&S.status==='valid'&&S.valueSI>0?val(E.valueSI/S.valueSI,'1'):missing('1','unsupported','No nonzero regular sampled span.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/session.ts",
+          "blob": "d023bdf33f2840085c59a7bc0fd0c4b9b5c1b4a3",
+          "additions": 81,
+          "patchLines": 81,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,createRun,immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Outcome,Snapshot} from '../../src/shared/scientific-run';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {RunBuilder} from '../../src/shared/run-admission';",
+            "import {DEG,contains,modeOf,query,snapshot,solve,validateSnapshot} from './model';",
+            "import type {Domain,Mode,Parameters,Pose,SpecialRun} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/e2e/draft-isolation.spec.ts",
+          "blob": "b1cd21894a905207270daf1251bfce0f0f20e5a9",
+          "additions": 2,
+          "patchLines": 2,
+          "complete": true,
+          "imports": [
+            "import { test, expect } from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/integration/m07.preview.spec.ts",
+          "blob": "d6a7731acba489ba6f0cd076513d2429b2a96c4b",
+          "additions": 6,
+          "patchLines": 6,
+          "complete": true,
+          "imports": [
+            "import { test, expect } from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 3
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/isolated-reference.mjs",
+          "blob": "34431c640df53272ef41dde7317e16776befb43a",
+          "additions": 45,
+          "patchLines": 45,
+          "complete": true,
+          "imports": [
+            "import assert from 'node:assert/strict';",
+            "import {createRequire} from 'node:module';",
+            "import {writeFileSync} from 'node:fs';"
+          ],
+          "flags": [
+            [
+              18,
+              "  const q=qd*r,pose=m.query(R,q),P=[c*(1+Math.cos(q)),c*Math.sin(q)],rho=Math.hypot(...P),expected=mm===120&&qd===0?'underdetermined':rho>.24?'infeasible':rho<.12?'unsupported':'valid';"
+            ],
+            [
+              42,
+              "const w=await run({rockerSI:.1,shape:'W1',halfWindowRad:10*r});check('W',w.result.status==='unsupported','owner unavailable');check('W',m.query(w,0).status==='unsupported','no substitute pose');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/isolated-session.mjs",
+          "blob": "e1f31701fb66964e68f2ceec554350b91956b6d7",
+          "additions": 11,
+          "patchLines": 11,
+          "complete": true,
+          "imports": [
+            "import assert from 'node:assert/strict';",
+            "import {createRequire} from 'node:module';",
+            "import {writeFileSync} from 'node:fs';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/learning.test.ts",
+          "blob": "3864c74d5cf869dfda43d8ee99492440d340663d",
+          "additions": 13,
+          "patchLines": 13,
+          "complete": true,
+          "imports": [
+            "import { describe, expect, it } from 'vitest';",
+            "import { content, problems, activities, figures } from '../lesson';",
+            "import { buildRun } from '../session';",
+            "import { snapshot, query } from '../model';",
+            "import { grade } from '../learning';",
+            "import { attemptData, revalidateCapture, runCSV, inspectNotebookRecord } from '../evidence';"
+          ],
+          "flags": [
+            [
+              11,
+              " it('independent known toggle answer, malformed and nonmatching response',async()=>{const p=problems.find(x=>x.id==='M07-P011')!,r=await buildRun(snapshot(p.case.parameters),new AbortController().signal),values=['154.548132','-20.705524','1.866025','1.866025','A'];expect(grade(p,values,r,p.case.q).k"
+            ]
+          ],
+          "problemIds": [
+            "M07-P011"
+          ],
+          "activityIds": [],
+          "testDeclarations": 3
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/model.test.ts",
+          "blob": "1b5dc29395e78c274726447aac96a0903b90982f",
+          "additions": 47,
+          "patchLines": 47,
+          "complete": true,
+          "imports": [
+            "import { describe, expect, it } from 'vitest';",
+            "import { readFileSync } from 'node:fs';",
+            "import { createRun } from '../../../src/shared/scientific-run';",
+            "import { DEG, query, sampleRun, snapshot, solve, validateSnapshot, specialModel } from '../model';",
+            "import type { Parameters, Pose } from '../model';"
+          ],
+          "flags": [
+            [
+              22,
+              "  if(f.mode==='W'){expect(r.result.status).toBe('unsupported');expect(p.status).toBe('unsupported');expect(p.data).toBeUndefined();return;}"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 6
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/session.test.ts",
+          "blob": "ef0cda1640f68a3a2d538da9949ccd7b2a67dc07",
+          "additions": 10,
+          "patchLines": 10,
+          "complete": true,
+          "imports": [
+            "import { describe, expect, it } from 'vitest';",
+            "import { DEG } from '../model';",
+            "import { buildRun, defaults, SpecialSession } from '../session';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 5
+        },
+        {
+          "path": "topics/M07-special-linkages/topic.ts",
+          "blob": "d2c72acb8c38062f3dfdcf3f3110d29503d16a84",
+          "additions": 10,
+          "patchLines": 10,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              6,
+              " modelDependencies:[{topicId:'M03',apiVersion:'1.3.0-draft'}],modelApiVersion:'0.1.0-draft',contentVersion:'0.4.0-editorial-draft',status:'draft',"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    },
+    {
+      "branch": "implementation/m08",
+      "head": "1031bffaffd04c60e44bcc32c06f4620119511dc",
+      "source": [
+        {
+          "path": "topics/M08-mechanism-synthesis/Lab.tsx",
+          "blob": "9e49020e7a1b1a87f03d2a69a2a166543c71385f",
+          "additions": 91,
+          "patchLines": 91,
+          "complete": true,
+          "imports": [
+            "import {useState} from 'react';",
+            "import {useNavigate} from 'react-router-dom';",
+            "import type {SectionId} from '../../src/shared/catalogue';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import {addRecord} from '../../src/shared/review-notebook';",
+            "import {lesson,figureUrls} from './lesson';",
+            "import type {Activity,Block,Problem,Variant} from './lesson';",
+            "import {presets,practicePresets} from './presets';",
+            "import {Workbench} from './Workbench';",
+            "import type {CheckedConstruction} from './Workbench';",
+            "import {activityCases,assessmentCases,captureConstruction,checkClassification,checkPivotAssessment,checkPractice,classificationOptions,diagnoseCase,diagnosisOptions,familyOptions,recordBase,TOPIC_TITLE,validateActivity} ",
+            "import type {Capture,StaticActivity,VariantId} from './evidence';",
+            "import type {Construction} from './construction';",
+            "import './lesson.css';"
+          ],
+          "flags": [
+            [
+              68,
+              " const check=async()=>{setBusy(true);try{const correct=concept?checkClassification(variant,responses):await checkPivotAssessment(variant,responses,captures);setStatus(correct?'Correct formative response.':'Not yet correct. Check your reasoning and numerical entries.');await addRecord({topic:TOPIC_TI"
+            ],
+            [
+              70,
+              " return <article className=\"m08-card\"><fieldset disabled={busy}>{problem.conditional?<Conditional/>:<p className=\"m08-notice\">Formative practice. This version checks your work but cannot verify that a fixed answer was never seen; independent mastery credit is not awarded.</p>}<Blocks blocks={v.quest"
+            ]
+          ],
+          "problemIds": [
+            "M08-P002",
+            "M08-P004",
+            "M08-P009",
+            "M08-P010"
+          ],
+          "activityIds": [
+            "M08-A001"
+          ],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/Workbench.tsx",
+          "blob": "2049b9d5d69e4a63a35bd97dbdb8423b97741bd9",
+          "additions": 70,
+          "patchLines": 70,
+          "complete": true,
+          "imports": [
+            "import {useEffect,useId,useState,useSyncExternalStore} from 'react';",
+            "import type {FormEvent,PointerEvent} from 'react';",
+            "import {Button} from '../../src/shared/ui/Button';",
+            "import {Workspace} from '../../src/shared/ui/Workspace';",
+            "import {canonicalJson} from '../../src/shared/scientific-run';",
+            "import {buildDyadRun,dyadSnapshot} from './model';",
+            "import type {DyadParameters,DyadRun,ModelId,Point} from './model';",
+            "import {DyadSession} from './session';",
+            "import {addChord,beginConstruction,checkConstruction,drawCircle,intersectLines,measuredDistances,placeCenter,selectOffsetCenter,setLineEquation,setMidpoint,setPerpendicular,validateConstruction} from './construction';",
+            "import type {Construction} from './construction';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/construction.ts",
+          "blob": "7ec06ad6bca4fcccf26a4d7cc8d88aea4aef7773",
+          "additions": 142,
+          "patchLines": 142,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import type {DyadParameters,DyadRun,Point} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/evidence.ts",
+          "blob": "8cf5d0450f804ad66d4dd01d47037798e1e93339",
+          "additions": 114,
+          "patchLines": 114,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {csv,exact,plain} from '../../src/shared/notebook-codec';",
+            "import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';",
+            "import {buildDyadRun,dyadSnapshot,MODEL_VERSION,validateDyadSnapshot} from './model';",
+            "import type {DyadRun,DyadSnapshot} from './model';",
+            "import {checkConstruction,validateConstruction} from './construction';",
+            "import type {Construction} from './construction';",
+            "import {presets} from './presets';"
+          ],
+          "flags": [
+            [
+              12,
+              "export type Assistance=Readonly<{hints:number;revealed:boolean}>;"
+            ],
+            [
+              82,
+              "const common=['schemaVersion','topicId','modelVersion','contentVersion','appCommit','assistance'];"
+            ],
+            [
+              83,
+              "export function recordBase(assistance:Assistance){return {schemaVersion:1,topicId:'M08',modelVersion:MODEL_VERSION,contentVersion:CONTENT_VERSION,appCommit:__TOMM_BUILD_INFO__.commit,assistance};}"
+            ],
+            [
+              85,
+              " assert(d.schemaVersion===1&&d.topicId==='M08'&&d.modelVersion===MODEL_VERSION&&d.contentVersion===CONTENT_VERSION&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported record version.');"
+            ],
+            [
+              86,
+              " assert(exact(d.assistance,['hints','revealed'])&&typeof d.assistance.hints==='number'&&Number.isInteger(d.assistance.hints)&&d.assistance.hints>=0&&d.assistance.hints<=3&&typeof d.assistance.revealed==='boolean','Invalid assistance history.');"
+            ],
+            [
+              98,
+              "  else throw Error('Unsupported attempt identity.');"
+            ],
+            [
+              99,
+              "  rows.push(['Question',d.problemId==='M08-P009'?'Classify design requirements':'Construct the pivot'],['Version of question',variant],['Rechecked response',correct?'Correct':'Try again'],['Assistance',JSON.stringify(d.assistance)],['Response',(d.response as string[]).join('; ')]);"
+            ],
+            [
+              105,
+              "  assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');"
+            ],
+            [
+              113,
+              " throw Error('Unsupported notebook record type.');"
+            ]
+          ],
+          "problemIds": [
+            "M08-P001",
+            "M08-P002",
+            "M08-P003",
+            "M08-P004",
+            "M08-P009",
+            "M08-P010"
+          ],
+          "activityIds": [
+            "M08-A001",
+            "M08-A002",
+            "M08-A005",
+            "M08-A006"
+          ],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/geometry.ts",
+          "blob": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+          "additions": 107,
+          "patchLines": 107,
+          "complete": true,
+          "imports": [
+            "import type {Failure,Outcome,Diagnostic} from '../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              44,
+              "const boundsFailure=(data: Partial<DyadResult> )=>fail('unsupported','M08_BOUNDS','This candidate is outside the model’s supported size range.',data);"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.css",
+          "blob": "eae959166882df00bde7726f98f5d2f48a21bea8",
+          "additions": 1,
+          "patchLines": 1,
+          "complete": true,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.ts",
+          "blob": "e017170b00d457ca3b9b4e12ac1a300166776d52",
+          "additions": 3003,
+          "patchLines": 1,
+          "complete": false,
+          "imports": [],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/model.ts",
+          "blob": "c7ac0ed02ce79935ca414ca6d76ea5428db99bf3",
+          "additions": 50,
+          "patchLines": 50,
+          "complete": true,
+          "imports": [
+            "import {createRun,immutableJson} from '../../src/shared/scientific-run';",
+            "import type {Model,Outcome,Run,Snapshot} from '../../src/shared/scientific-run';",
+            "import {solveDyad} from './geometry';",
+            "import type {DyadParameters,DyadResult,Point} from './geometry';"
+          ],
+          "flags": [
+            [
+              25,
+              "    s.solverConfig.rankGuard!==.001||s.solverConfig.relativeResidualLimit!==1e-9)throw Error('Unsupported dyad snapshot or solver configuration.');"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/presets.ts",
+          "blob": "36507faf67c21c9bd4c96dd661c349699c0c0bea",
+          "additions": 367,
+          "patchLines": 367,
+          "complete": true,
+          "imports": [
+            "import type {DyadParameters,ModelId} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/session.ts",
+          "blob": "3fd13eeda51e59932c0b01390fed14d97662f310",
+          "additions": 48,
+          "patchLines": 48,
+          "complete": true,
+          "imports": [
+            "import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';",
+            "import {LatestRunAdmission} from '../../src/shared/run-admission';",
+            "import type {RunBuilder} from '../../src/shared/run-admission';",
+            "import {buildDyadRun,defaultDyad,dyadSnapshot} from './model';",
+            "import type {DyadParameters,DyadResult,DyadRun,DyadSnapshot,ModelId} from './model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/construction.test.ts",
+          "blob": "7f29da9be7393f739608543680ae560770b449e6",
+          "additions": 46,
+          "patchLines": 46,
+          "complete": true,
+          "imports": [
+            "import {it,expect} from 'vitest';",
+            "import {buildDyadRun,dyadSnapshot} from '../model';",
+            "import {addChord,beginConstruction,checkConstruction,drawCircle,intersectLines,measuredDistances,placeCenter,selectOffsetCenter,setLineEquation,setMidpoint,setPerpendicular,validateConstruction} from '../construction';",
+            "import type {Dyad2,Dyad3} from '../model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 3
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/e2e/draft-isolation.spec.ts",
+          "blob": "dddd897d5d820a3d5cf670192b808edf23d270f4",
+          "additions": 9,
+          "patchLines": 9,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 1
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/evidence.test.ts",
+          "blob": "e1632b33fbee142076c7a272478cfdc6d5646014",
+          "additions": 26,
+          "patchLines": 26,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {buildDyadRun,dyadSnapshot} from '../model';",
+            "import {addChord,beginConstruction,drawCircle,intersectLines,selectOffsetCenter,setMidpoint,setPerpendicular} from '../construction';",
+            "import {activityCases,assessmentCases,captureConstruction,checkClassification,checkPivotAssessment,checkPractice,diagnoseCase,diagnosisOptions,familyOptions,inspectNotebookRecord,validateActivity,validateCapture,CONTENT_",
+            "import {presets} from '../presets';",
+            "import type {Capture,VariantId} from '../evidence';",
+            "import type {ReviewRecord} from '../../../src/shared/notebook-codec';",
+            "import {backupParts,parseBackup} from '../../../src/shared/notebook-codec';"
+          ],
+          "flags": [
+            [
+              14,
+              "const base={schemaVersion:1,topicId:'M08',modelVersion:'0.4-draft',contentVersion:CONTENT_VERSION,appCommit:'a'.repeat(40),assistance:{hints:0,revealed:false}};"
+            ],
+            [
+              25,
+              " it('no conditional credit, historical or forged current attempt cannot become mastery',async()=>{const v:VariantId='primary';const rec=record('attempt',{...base,problemId:'M08-P009',activityId:'M08-A005',variant:v,response:['Motion','Function','Path',familyOptions[0]],captures:[]});expect((await in"
+            ]
+          ],
+          "problemIds": [
+            "M08-P001",
+            "M08-P002",
+            "M08-P003",
+            "M08-P004",
+            "M08-P009",
+            "M08-P010",
+            "M08-P011"
+          ],
+          "activityIds": [
+            "M08-A001",
+            "M08-A002",
+            "M08-A005",
+            "M08-A006",
+            "M08-A007"
+          ],
+          "testDeclarations": 7
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/integration/m08.spec.ts",
+          "blob": "a8beac1b3040818332a6293a40e47acfe1044f12",
+          "additions": 24,
+          "patchLines": 24,
+          "complete": true,
+          "imports": [
+            "import {test,expect} from '@playwright/test';",
+            "import type {Page} from '@playwright/test';",
+            "import AxeBuilder from '@axe-core/playwright';"
+          ],
+          "flags": [
+            [
+              20,
+              "test('P009 check and save a formative attempt, never claim independent mastery',async({page})=>{await go(page,'assessment');await page.getByLabel('Tray pickup and delivery poses').selectOption('Motion');await page.getByLabel('Brake-lever angle relationship').selectOption('Function');await page.getBy"
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 7
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/lesson.test.ts",
+          "blob": "4f4494cf85d0acb7a5bff9bf57181a6a9af4d215",
+          "additions": 17,
+          "patchLines": 17,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync,readdirSync} from 'node:fs';",
+            "import {lesson,figureUrls} from '../lesson';",
+            "import type {Block} from '../lesson';",
+            "import {metadata} from '../topic';",
+            "import {presets,practicePresets} from '../presets';",
+            "import {topicMetadataSchema} from '../../../src/shared/catalogue';",
+            "import {canonicalJson} from '../../../src/shared/scientific-run';"
+          ],
+          "flags": [
+            [
+              12,
+              " it('valid draft manifest, no runtime guide dependency, all six sections',()=>{expect(topicMetadataSchema.parse(metadata).status).toBe('draft');expect(metadata.sections).toEqual(['intro','concepts','experiment','solve','assessment','summary']);expect(metadata.objectives.map(x=>x.id)).toEqual(['LO1',"
+            ]
+          ],
+          "problemIds": [
+            "M08-P005",
+            "M08-P006",
+            "M08-P007",
+            "M08-P008",
+            "M08-P010",
+            "M08-P011",
+            "M08-P012"
+          ],
+          "activityIds": [
+            "M08-A003",
+            "M08-A004"
+          ],
+          "testDeclarations": 5
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/model.test.ts",
+          "blob": "d3bf78ee67ca07447b69135017a4ba6fa1f5f4d5",
+          "additions": 80,
+          "patchLines": 80,
+          "complete": true,
+          "imports": [
+            "import {describe,it,expect} from 'vitest';",
+            "import {readFileSync} from 'node:fs';",
+            "import {canonicalJson,snapshotIdentity} from '../../../src/shared/scientific-run';",
+            "import {buildDyadRun,dyadSnapshot,dyad2Model,dyad3Model,modelFor,validateDyadSnapshot} from '../model';",
+            "import type {ModelId,Point,DyadParameters} from '../model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 6
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/session.test.ts",
+          "blob": "851d820451676a65eca9e71af40b4d04b760885f",
+          "additions": 30,
+          "patchLines": 30,
+          "complete": true,
+          "imports": [
+            "import {it,expect} from 'vitest';",
+            "import {DyadSession} from '../session';",
+            "import {buildDyadRun,dyadSnapshot,defaultDyad} from '../model';",
+            "import type {DyadSnapshot,DyadRun} from '../model';"
+          ],
+          "flags": [],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 3
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/topic.ts",
+          "blob": "cb01cf81cfb3b31575ef15c682b63da48ae22fa7",
+          "additions": 9,
+          "patchLines": 9,
+          "complete": true,
+          "imports": [],
+          "flags": [
+            [
+              5,
+              " difficulty:\"intermediate\",estimatedMinutes:55,synonyms:[\"mechanism synthesis\",\"pivot construction\",\"perpendicular bisector\"],modelDependencies:[],contentVersion:\"0.4.0-b04-revised-draft\",status:\"draft\","
+            ]
+          ],
+          "problemIds": [],
+          "activityIds": [],
+          "testDeclarations": 0
+        }
+      ]
+    }
+  ]
+}

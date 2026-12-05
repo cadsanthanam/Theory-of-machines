@@ -1,0 +1,8 @@
+{
+  "ref": "d569728190ad067a479e9b7f33dab3728100d6ee",
+  "blob": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59",
+  "method": "Fetched exact, validateTopology and inventory function bodies with syntax-only type erasure; JSON copy shim. Independent union-find connectivity and arithmetic on deterministic generated structural inventories. Initial syntax-erasure attempt failed before execution; corrected harness, not production. Does not verify curated geometry classification or application integration.",
+  "cases": 200,
+  "checks": 1600,
+  "failures": []
+}

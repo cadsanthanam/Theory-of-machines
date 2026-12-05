@@ -1,0 +1,9 @@
+{
+  "ref": "edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5",
+  "blob": "850ec413c63dedf52550319b82453c82c73e3237",
+  "method": "Fetched pointPose and vector helpers; type erasure, explicit valid-domain fixtures and wrapper stubs for status/quantities only. Independent toggle geometry/ratio, cotangent steering and inverse point identities. Not domain/event/sampling certification, actual adapter or Watt.",
+  "poses": 728,
+  "checks": 2912,
+  "maxAbsMixedUnits": 3.552713678800501e-15,
+  "failures": []
+}

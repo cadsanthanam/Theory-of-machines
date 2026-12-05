@@ -1,0 +1,9 @@
+{
+  "ref": "1031bffaffd04c60e44bcc32c06f4620119511dc",
+  "blob": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+  "method": "Actual fetched geometry.ts, syntax-only removal of types/import and non-null assertions; V8 execution. Independently generated known-circle and signed normal-offset cases, not full locked suite or model adapter.",
+  "cases": 204,
+  "checks": 804,
+  "maxAbsMixedMetres": 1.1102230246251565e-16,
+  "failures": []
+}

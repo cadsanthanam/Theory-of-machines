@@ -1,0 +1,150 @@
+{
+  "p0": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "scope": "Source-level defects and incomplete/blocked requirements; severity reflects review/integration impact, not formal release certification. No runtime modification.",
+  "defects": [
+    {
+      "id": "P2-01",
+      "severity": "Critical",
+      "topic": "M03",
+      "issue": "No native vertical slice",
+      "evidence": "Only domain.ts/model.ts plus two scientific tests; all 10 problem and 4 activity IDs absent from native lesson",
+      "repair": "P2-R-M03 implement lattice lesson/manifest/session/GUI/evidence/test",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-02",
+      "severity": "High",
+      "topic": "M03/shared",
+      "issue": "Run admission clone loses owner brand",
+      "evidence": "model.ts:89,115,132–142 vs src/shared/run-admission.ts:29 (immutableJson clone)",
+      "repair": "Owner reverify after admission and check latest generation; test real query, no bypass",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-03",
+      "severity": "High",
+      "topic": "M05/shared",
+      "issue": "Independent-credit provenance not established",
+      "evidence": "Lab.tsx:105,127–133,150–152; evidence.ts:101–113 and ReviewNotebook correct count; transient/imported flags",
+      "repair": "Formative only until approved durable ledger; regrade scientific correctness without unsupported independent credit",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-04",
+      "severity": "High",
+      "topic": "M04",
+      "issue": "Guided/scoring/evidence incomplete",
+      "evidence": "Lab.tsx:41–50,104–184; no evidence.ts or lazy evidence adapter",
+      "repair": "Complete actual guided task/case checks, assessment, current-run capture, persistent evidence",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-05",
+      "severity": "High",
+      "topic": "M02",
+      "issue": "Durable protected attempts incomplete",
+      "evidence": "Lab.tsx:25–37; evidence.ts:93–110 only observations/activity; handoff protected export/credit withheld",
+      "repair": "Finish activity/figure interactions and lawful evidence; keep independence blocked",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-06",
+      "severity": "High",
+      "topic": "M07",
+      "issue": "Watt owner unavailable",
+      "evidence": "model.ts:71,152 unsupported; topic.ts:6 M03 dependency; M03 lacks topic.ts; registry validates even drafts",
+      "repair": "Pinned M03 lattice owner handoff with coordinator candidate-use decision; complete independent P/T/S",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-07",
+      "severity": "High",
+      "topic": "M08",
+      "issue": "Continuous guidance not implemented",
+      "evidence": "Static geometry/model; manifest no continuous dep; SSOT §2.5–2.8 conditional",
+      "repair": "Separately accepted qualified continuous M03; no fake guide; finish static scope",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-08",
+      "severity": "High",
+      "topic": "All",
+      "issue": "Pinned suite and GUI not executed",
+      "evidence": "All handoffs; current environment Node22/npm10/TS5.8, DNS fails",
+      "repair": "Pinned local Linux/WSL full dual mode and candidate tests, no fake evidence",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-09",
+      "severity": "High",
+      "topic": "Shared",
+      "issue": "Current registry and build guards intentionally exclude M02–M08",
+      "evidence": "generate-catalogue.mjs:89–120/184, verify-dist.mjs; Playwright candidate suites outside default",
+      "repair": "Separate coordinator-authorized draft review configuration and test discovery; retain baseline/production guards",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-10",
+      "severity": "High",
+      "topic": "Shared/M03/M08",
+      "issue": "Single API version and semver mismatch",
+      "evidence": "src/shared/catalogue.ts version regex, modelDependencies + modelApiVersion single; M08 metadata alias",
+      "repair": "Coordinator reviewed exact named/versioned owner contracts; do not alias versions silently",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-11",
+      "severity": "High",
+      "topic": "Shared",
+      "issue": "SVG and planar evidence support absent",
+      "evidence": "verify-dist only js/css/woff2; serve-build MIME no SVG; ReviewNotebook x-z projection; CSV name joint-quantities",
+      "repair": "Strict cleared asset allowlist and MIME; coordinate-frame-aware presentation/units; test all browsers",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-12",
+      "severity": "High",
+      "topic": "M06/shared",
+      "issue": "No candidate-browser suite, shared Playback groups play/step",
+      "evidence": "tests/e2e/isolation.spec.ts only; Playback invalid disables all 3",
+      "repair": "Author full candidate behavior tests; zero-rate step/inspect; request separate flags where needed",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-13",
+      "severity": "High",
+      "topic": "M04 science",
+      "issue": "Event-enclosure and full field independent qualification open",
+      "evidence": "numeric.ts bounded interval code, model.ts makeCatalogue/poseAt/solve; handoff pending",
+      "repair": "High precision independent endpoint/adjacent/event and worst-case performance tests; no weaken",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-14",
+      "severity": "High",
+      "topic": "All",
+      "issue": "Academic acceptance still pending",
+      "evidence": "B06 D1–D6, all seven topic SSOTs unchanged",
+      "repair": "No formal T1/T2/T3/T4 until exact accepted scope, rights, independent reviewer, Q3/Q4",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-15",
+      "severity": "Medium",
+      "topic": "M05/M06/M07/M08",
+      "issue": "Actual evidence/GUI/interaction gaps not yet browser verified",
+      "evidence": "Topic handoffs, Lab and evidence source inspection",
+      "repair": "Close topic-specific functional gaps; validate rendered roles, accessibility, print, storage and performance",
+      "status": "OPEN"
+    },
+    {
+      "id": "P2-16",
+      "severity": "Medium",
+      "topic": "All",
+      "issue": "Manifest/lesson ID count not behavior completeness",
+      "evidence": "P2-COVERAGE.json; 80/90 problem IDs and 27/31 activity IDs in six lessons, 150/164 directly linked asset literals",
+      "repair": "Full semantic requirement/role/capture/assessment map and actual tests; M03 missing all",
+      "status": "OPEN"
+    }
+  ]
+}

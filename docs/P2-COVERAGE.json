@@ -1,0 +1,1914 @@
+{
+  "baseline": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "scope": "All manuscript stable IDs and directly referenced asset basenames checked against exact lesson source. Literal matches are not functional coverage; no claim of role/answer equivalence or rendering. Catalogue-only assets tracked in B06 asset inventory.",
+  "topics": [
+    {
+      "topic": "M02",
+      "ref": "d569728190ad067a479e9b7f33dab3728100d6ee",
+      "manuscript": "b11a531a2b7a00412aa55c1c99e76b4bfa913885",
+      "lesson": "aec0e7e2cd6de6d05d0a07c438f8579c17986814",
+      "ids": [
+        {
+          "id": "M02-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P011",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P012",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P013",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P014",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P015",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M02-P016",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/m02-f01.svg",
+          "basename": "m02-f01.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d00.svg",
+          "basename": "m02-d00.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f02.svg",
+          "basename": "m02-f02.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d03-pairs.svg",
+          "basename": "m02-d03-pairs.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f06.svg",
+          "basename": "m02-f06.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d02-binary.svg",
+          "basename": "m02-d02-binary.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d02-ternary-solution.svg",
+          "basename": "m02-d02-ternary-solution.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d02-quaternary-solution.svg",
+          "basename": "m02-d02-quaternary-solution.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d04-tangent-solution.svg",
+          "basename": "m02-d04-tangent-solution.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f03.svg",
+          "basename": "m02-f03.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f10.svg",
+          "basename": "m02-f10.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f04.svg",
+          "basename": "m02-f04.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f07.svg",
+          "basename": "m02-f07.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f05.svg",
+          "basename": "m02-f05.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f14.svg",
+          "basename": "m02-f14.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f15.svg",
+          "basename": "m02-f15.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f21.svg",
+          "basename": "m02-f21.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f22.svg",
+          "basename": "m02-f22.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f16.svg",
+          "basename": "m02-f16.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f23.svg",
+          "basename": "m02-f23.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f08.svg",
+          "basename": "m02-f08.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f09.svg",
+          "basename": "m02-f09.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f13.svg",
+          "basename": "m02-f13.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f12.svg",
+          "basename": "m02-f12.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f17.svg",
+          "basename": "m02-f17.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f18.svg",
+          "basename": "m02-f18.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f19.svg",
+          "basename": "m02-f19.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-f20.svg",
+          "basename": "m02-f20.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/m02-d04-circle-solution.svg",
+          "basename": "m02-d04-circle-solution.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M03",
+      "ref": "04ca9c224785b404ff0b6d6b64256074b57b060b",
+      "manuscript": "f62b008232ca2065ae55240d4b5b463fdb1f54a5",
+      "lesson": null,
+      "ids": [
+        {
+          "id": "M03-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M03-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": false,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/anatomy.svg",
+          "basename": "anatomy.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/closure.svg",
+          "basename": "closure.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/inversions.svg",
+          "basename": "inversions.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/special-cases.svg",
+          "basename": "special-cases.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/circle-construction.svg",
+          "basename": "circle-construction.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/branches.svg",
+          "basename": "branches.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/reachable-range.svg",
+          "basename": "reachable-range.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/events.svg",
+          "basename": "events.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/vector-loop.svg",
+          "basename": "vector-loop.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/transmission.svg",
+          "basename": "transmission.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/loci.svg",
+          "basename": "loci.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/practice-centres.svg",
+          "basename": "practice-centres.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-roles-primary.svg",
+          "basename": "assessment-roles-primary.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-roles-alternate.svg",
+          "basename": "assessment-roles-alternate.svg",
+          "literalInLesson": false,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M04",
+      "ref": "59e53b0658320aad4fe74b943e684d90d10f8366",
+      "manuscript": "3be15f618b01de52e81c72b9617ab0f3315d004b",
+      "lesson": "5402a93a62074e2cd48e465cff620fec6322625c",
+      "ids": [
+        {
+          "id": "M04-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P011",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P012",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P013",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P014",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P015",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P016",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P017",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P018",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P019",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P020",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M04-P021",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/f01-frame.svg",
+          "basename": "f01-frame.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f01-chain.svg",
+          "basename": "f01-chain.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f01-crank.svg",
+          "basename": "f01-crank.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f01-rod.svg",
+          "basename": "f01-rod.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f01-slider.svg",
+          "basename": "f01-slider.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f02-centered.svg",
+          "basename": "f02-centered.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f02-offset-roots.svg",
+          "basename": "f02-offset-roots.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f04-centered-stroke.svg",
+          "basename": "f04-centered-stroke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f04-offset-stroke.svg",
+          "basename": "f04-offset-stroke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f03-crank-projection.svg",
+          "basename": "f03-crank-projection.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f03-rod-projection.svg",
+          "basename": "f03-rod-projection.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f03-slider-projection.svg",
+          "basename": "f03-slider-projection.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f04-feasibility.svg",
+          "basename": "f04-feasibility.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/f04-coincidence.svg",
+          "basename": "f04-coincidence.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p011-neutral.svg",
+          "basename": "p011-neutral.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p005-offset.svg",
+          "basename": "p005-offset.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M05",
+      "ref": "cf43d0c54419166d20f9827ef1f69606d251f702",
+      "manuscript": "56184725ace237037d37c98a94d4c8d121412880",
+      "lesson": "8d885f07406c4033e50314db9d7fa131bdfed86f",
+      "ids": [
+        {
+          "id": "M05-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M05-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/shaper-cycle.svg",
+          "basename": "shaper-cycle.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-c1.svg",
+          "basename": "csl-c1.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-extrema.svg",
+          "basename": "csl-extrema.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-w1.svg",
+          "basename": "whitworth-w1.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-extrema.svg",
+          "basename": "whitworth-extrema.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-timing.svg",
+          "basename": "csl-timing.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-timing.svg",
+          "basename": "whitworth-timing.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-radius-change.svg",
+          "basename": "csl-radius-change.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-speed-change.svg",
+          "basename": "csl-speed-change.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-design-start.svg",
+          "basename": "csl-design-start.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-design-start.svg",
+          "basename": "whitworth-design-start.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-zero.svg",
+          "basename": "csl-zero.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-coaxial.svg",
+          "basename": "whitworth-coaxial.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-c3.svg",
+          "basename": "csl-c3.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-w3.svg",
+          "basename": "whitworth-w3.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-c2.svg",
+          "basename": "csl-c2.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-w2.svg",
+          "basename": "whitworth-w2.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-c4.svg",
+          "basename": "csl-c4.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-w4.svg",
+          "basename": "whitworth-w4.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-p007-first.svg",
+          "basename": "assessment-p007-first.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-p007-second.svg",
+          "basename": "assessment-p007-second.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-p008-csl.svg",
+          "basename": "assessment-p008-csl.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/assessment-p008-whitworth.svg",
+          "basename": "assessment-p008-whitworth.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/csl-c5.svg",
+          "basename": "csl-c5.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/whitworth-w5.svg",
+          "basename": "whitworth-w5.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M06",
+      "ref": "3c78424d175988f17dcec2646707905bd18ee35e",
+      "manuscript": "573ad887c09d3bc9503ae27cf8193c2c636eda4b",
+      "lesson": "f4786abfe02d7c85c2a6d9615a25a8c951c67ee0",
+      "ids": [
+        {
+          "id": "M06-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M06-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/chain.svg",
+          "basename": "chain.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/topology.svg",
+          "basename": "topology.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/trammel.svg",
+          "basename": "trammel.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/trammel-limits.svg",
+          "basename": "trammel-limits.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/yoke.svg",
+          "basename": "yoke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/yoke-curves.svg",
+          "basename": "yoke-curves.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/oldham-faces.svg",
+          "basename": "oldham-faces.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/oldham.svg",
+          "basename": "oldham.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/oldham-orbit.svg",
+          "basename": "oldham-orbit.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/oldham-zero.svg",
+          "basename": "oldham-zero.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p007-chain.svg",
+          "basename": "p007-chain.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/yoke-radius.svg",
+          "basename": "yoke-radius.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/oldham-seam.svg",
+          "basename": "oldham-seam.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p001-trammel.svg",
+          "basename": "p001-trammel.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p002-trammel.svg",
+          "basename": "p002-trammel.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p003-yoke.svg",
+          "basename": "p003-yoke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p004-yoke.svg",
+          "basename": "p004-yoke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p005-oldham.svg",
+          "basename": "p005-oldham.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p006-oldham.svg",
+          "basename": "p006-oldham.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p008-trammel.svg",
+          "basename": "p008-trammel.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p009-yoke.svg",
+          "basename": "p009-yoke.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/p010-oldham.svg",
+          "basename": "p010-oldham.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M07",
+      "ref": "edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5",
+      "manuscript": "584a6132adf713bc56a6d5c35f8d6fc5d0acda07",
+      "lesson": "06840841b75a1ab7cb5950e55e75b4c944ad9b67",
+      "ids": [
+        {
+          "id": "M07-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P011",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M07-P012",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/M07-F01-watt-centre.svg",
+          "basename": "M07-F01-watt-centre.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F06-watt-construction.svg",
+          "basename": "M07-F06-watt-construction.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F05-watt-error.svg",
+          "basename": "M07-F05-watt-error.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F02-peaucellier.svg",
+          "basename": "M07-F02-peaucellier.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F07-peaucellier-limits.svg",
+          "basename": "M07-F07-peaucellier-limits.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F14-path-comparison.svg",
+          "basename": "M07-F14-path-comparison.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F03-toggle.svg",
+          "basename": "M07-F03-toggle.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F08-toggle-limits.svg",
+          "basename": "M07-F08-toggle-limits.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F04-steering.svg",
+          "basename": "M07-F04-steering.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F09-steering-comparison.svg",
+          "basename": "M07-F09-steering-comparison.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F10-watt-question.svg",
+          "basename": "M07-F10-watt-question.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F11-peaucellier-question.svg",
+          "basename": "M07-F11-peaucellier-question.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F12-toggle-question.svg",
+          "basename": "M07-F12-toggle-question.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/M07-F13-steering-question.svg",
+          "basename": "M07-F13-steering-question.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    },
+    {
+      "topic": "M08",
+      "ref": "1031bffaffd04c60e44bcc32c06f4620119511dc",
+      "manuscript": "23d6f3852c86b31f1f3655de9b62c0cf1a6f42dc",
+      "lesson": "e017170b00d457ca3b9b4e12ac1a300166776d52",
+      "ids": [
+        {
+          "id": "M08-A001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-A008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P001",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P002",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P003",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P004",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P005",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P006",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P007",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P008",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P009",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P010",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P011",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        },
+        {
+          "id": "M08-P012",
+          "manuscriptPresent": true,
+          "lessonLiteral": true,
+          "semanticCoverage": "PENDING",
+          "behaviourQualification": "NOT RUN"
+        }
+      ],
+      "extraRuntimeIDs": [],
+      "assets": [
+        {
+          "manuscriptPath": "../assets/F00-application.svg",
+          "basename": "F00-application.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F05-generation.svg",
+          "basename": "F05-generation.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F02a-chord.svg",
+          "basename": "F02a-chord.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F02b-bisector.svg",
+          "basename": "F02b-bisector.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F02c-result.svg",
+          "basename": "F02c-result.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F06-family.svg",
+          "basename": "F06-family.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F03a-chords.svg",
+          "basename": "F03a-chords.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F03b-result.svg",
+          "basename": "F03b-result.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F07-rank.svg",
+          "basename": "F07-rank.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F01-four-bar.svg",
+          "basename": "F01-four-bar.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/R3-givens.svg",
+          "basename": "R3-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F08-branch.svg",
+          "basename": "F08-branch.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F09-transmission.svg",
+          "basename": "F09-transmission.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/BDEF-givens.svg",
+          "basename": "BDEF-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F04-R3-result.svg",
+          "basename": "F04-R3-result.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F10-interval.svg",
+          "basename": "F10-interval.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P002-givens.svg",
+          "basename": "P002-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P002-answer.svg",
+          "basename": "P002-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P004-givens.svg",
+          "basename": "P004-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P004-answer.svg",
+          "basename": "P004-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/R2-givens.svg",
+          "basename": "R2-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/R2-answer.svg",
+          "basename": "R2-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/S2-givens.svg",
+          "basename": "S2-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/S2-answer.svg",
+          "basename": "S2-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F04a-A-construction.svg",
+          "basename": "F04a-A-construction.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/F04b-B-construction.svg",
+          "basename": "F04b-B-construction.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/S3-givens.svg",
+          "basename": "S3-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/S3-answer.svg",
+          "basename": "S3-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010a-two-givens.svg",
+          "basename": "P010a-two-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010a-three-givens.svg",
+          "basename": "P010a-three-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010b-two-givens.svg",
+          "basename": "P010b-two-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010b-three-givens.svg",
+          "basename": "P010b-three-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010a-two-answer.svg",
+          "basename": "P010a-two-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010a-three-answer.svg",
+          "basename": "P010a-three-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010b-two-answer.svg",
+          "basename": "P010b-two-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/P010b-three-answer.svg",
+          "basename": "P010b-three-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/T3-givens.svg",
+          "basename": "T3-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V049-givens.svg",
+          "basename": "V049-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/T3-answer.svg",
+          "basename": "T3-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V049-answer.svg",
+          "basename": "V049-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V031-givens.svg",
+          "basename": "V031-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V032-givens.svg",
+          "basename": "V032-givens.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V031-answer.svg",
+          "basename": "V031-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        },
+        {
+          "manuscriptPath": "../assets/V032-answer.svg",
+          "basename": "V032-answer.svg",
+          "literalInLesson": true,
+          "renderQualification": "NOT RUN"
+        }
+      ]
+    }
+  ]
+}

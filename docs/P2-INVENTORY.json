@@ -1,0 +1,776 @@
+{
+  "p0": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "masterBlob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
+  "branches": [
+    {
+      "id": "M02",
+      "branch": "implementation/m02",
+      "head": "d569728190ad067a479e9b7f33dab3728100d6ee",
+      "ahead": 6,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M02-mobility-mechanisms/Figures.tsx",
+          "blob": "f5c6d41b014d876957e6ccf203e4fcf71728da34",
+          "status": "added",
+          "additions": 68
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/Lab.tsx",
+          "blob": "03be85332d08be7feda7c5541cba4d712b1647d0",
+          "status": "added",
+          "additions": 139
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/answers.ts",
+          "blob": "00c206a3a54fae2a83de7f571324448e6ed16d5f",
+          "status": "added",
+          "additions": 58
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/artwork.ts",
+          "blob": "c0e38b011237627fd0146661ddb891f6c293b408",
+          "status": "added",
+          "additions": 542
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/catalogue.ts",
+          "blob": "e87fad74950f4519ab60d38de2650a405d629412",
+          "status": "added",
+          "additions": 821
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/draft/implementation-executed.json",
+          "blob": "949b423e3d385ba59dc5d2825057cb8e23caf573",
+          "status": "added",
+          "additions": 785
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/draft/implementation-reference.json",
+          "blob": "0e0f0fd8dac132c2fe708511c914de0132d9123d",
+          "status": "added",
+          "additions": 368
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/draft/implementation-review.md",
+          "blob": "dea1c9bab720f38385fb28f7907af700d557f3bd",
+          "status": "added",
+          "additions": 51
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/evidence.ts",
+          "blob": "3f0e53a520c6a69fe36d92e674aea358163c03ff",
+          "status": "added",
+          "additions": 153
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.css",
+          "blob": "0bf6360a089b0fbb6a61f89c21afd2200a166778",
+          "status": "added",
+          "additions": 33
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.ts",
+          "blob": "aec0e7e2cd6de6d05d0a07c438f8579c17986814",
+          "status": "added",
+          "additions": 2880
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/model.ts",
+          "blob": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59",
+          "status": "added",
+          "additions": 118
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/run.ts",
+          "blob": "d538528de8501f7a5604170eddc4d3a17952a89f",
+          "status": "added",
+          "additions": 7
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/session.ts",
+          "blob": "4967fa628ddda63d211bee246f3c75d24072d3d2",
+          "status": "added",
+          "additions": 49
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/share.ts",
+          "blob": "15ff1006f744f9b6d083bccee0e57d01867d7796",
+          "status": "added",
+          "additions": 13
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/candidate/learning.spec.ts",
+          "blob": "eac4965e7046e5deb7ca696b74981dda45892801",
+          "status": "added",
+          "additions": 52
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/e2e/isolation.spec.ts",
+          "blob": "4cb1d3133c3fa8f3bfb81eaf87132cc751509773",
+          "status": "added",
+          "additions": 7
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/evidence.test.ts",
+          "blob": "b7280d43dfe9a332ad6fdeb5f210da3effe280a7",
+          "status": "added",
+          "additions": 30
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/isolated-replay.mjs",
+          "blob": "918516e9895fccb49f0778dc21ae296bc57be483",
+          "status": "added",
+          "additions": 40
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/learning.test.ts",
+          "blob": "1a06c27189beb20898ed85790b18b437f5db4999",
+          "status": "added",
+          "additions": 34
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/model.test.ts",
+          "blob": "080ddbcc91dc3015a0f2376ead3894bf34ac4691",
+          "status": "added",
+          "additions": 55
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/topic.ts",
+          "blob": "3f63bec2cc9d66f8fa6a6cb2cfc9d81e146c5735",
+          "status": "added",
+          "additions": 8
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "branch": "implementation/m03",
+      "head": "04ca9c224785b404ff0b6d6b64256074b57b060b",
+      "ahead": 1,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M03-four-bar/domain.ts",
+          "blob": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b",
+          "status": "added",
+          "additions": 168
+        },
+        {
+          "path": "topics/M03-four-bar/draft/implementation-executed.json",
+          "blob": "0d2ebfa946c42ab7d596c04bd7c304a69bc00ef3",
+          "status": "added",
+          "additions": 58
+        },
+        {
+          "path": "topics/M03-four-bar/draft/implementation-review.md",
+          "blob": "19b4cc7c33979b061c689f1b61b030a389774cf0",
+          "status": "added",
+          "additions": 56
+        },
+        {
+          "path": "topics/M03-four-bar/model.ts",
+          "blob": "2a1d250bae2985ce4c052533931f79ba669929ae",
+          "status": "added",
+          "additions": 143
+        },
+        {
+          "path": "topics/M03-four-bar/tests/lattice-isolated.cjs",
+          "blob": "1fe75d3d818283afda76ff78fa7c446740b73a69",
+          "status": "added",
+          "additions": 45
+        },
+        {
+          "path": "topics/M03-four-bar/tests/lattice-owner.test.mjs",
+          "blob": "3c1d03661db1970e94fc104e64baffc6fbc7cc8b",
+          "status": "added",
+          "additions": 93
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "branch": "implementation/m04",
+      "head": "59e53b0658320aad4fe74b943e684d90d10f8366",
+      "ahead": 1,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/Lab.tsx",
+          "blob": "151de0a4dd2c40c6a7486db6a8a7bdc63f064762",
+          "status": "added",
+          "additions": 188
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/draft/implementation-review.md",
+          "blob": "ec23d3ae22a9c405b279a308cd49d0d2305afb82",
+          "status": "added",
+          "additions": 45
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/draft/isolated-reference-results.json",
+          "blob": "3aac3060ba62984f771b89d945b8d4b68f1b61dd",
+          "status": "added",
+          "additions": 59
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/figures.ts",
+          "blob": "0bc7e19bb13cf8928f50c378a9ae34c345f70884",
+          "status": "added",
+          "additions": 19
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.css",
+          "blob": "e9248a89e78d6fc5fee015037385fd723e4695c8",
+          "status": "added",
+          "additions": 1
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.ts",
+          "blob": "5402a93a62074e2cd48e465cff620fec6322625c",
+          "status": "added",
+          "additions": 1676
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/model.ts",
+          "blob": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+          "status": "added",
+          "additions": 167
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/numeric.ts",
+          "blob": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+          "status": "added",
+          "additions": 98
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/run.ts",
+          "blob": "16679ef28ade467a9160632af678328e2f8a63b6",
+          "status": "added",
+          "additions": 46
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/candidate-browser.spec.ts",
+          "blob": "b8d6bb0736f895cf090d1576039e37393f0fbfc5",
+          "status": "added",
+          "additions": 23
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/e2e/draft-isolation.spec.ts",
+          "blob": "557af19ad335abdc0b2ef244de5c095570d985ed",
+          "status": "added",
+          "additions": 6
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/lesson.test.ts",
+          "blob": "47458ed212a1f9922e4b277f3ad84855e92ed059",
+          "status": "added",
+          "additions": 16
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/model.test.ts",
+          "blob": "b8665abc8be144dd126841d8f739b505380a4178",
+          "status": "added",
+          "additions": 78
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/topic.ts",
+          "blob": "20d5aafef414605e572db4902519a63b89e849d6",
+          "status": "added",
+          "additions": 13
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "branch": "implementation/m05",
+      "head": "cf43d0c54419166d20f9827ef1f69606d251f702",
+      "ahead": 9,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/Figures.tsx",
+          "blob": "e5300898316bc6cb776708cecbc067b15b6fab44",
+          "status": "added",
+          "additions": 108
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/Lab.tsx",
+          "blob": "f49ce5ca5bab47f25003a08929f0ee198927114e",
+          "status": "added",
+          "additions": 199
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/cases.ts",
+          "blob": "60a3f0bd5e8d980b1816e2211f21e56e7119cfa3",
+          "status": "added",
+          "additions": 392
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/draft/compiled-core-check.json",
+          "blob": "8c7b880fd97f515e2e5959796a978c89d8ff73b3",
+          "status": "added",
+          "additions": 377
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/draft/implementation-reference.json",
+          "blob": "20b04195c559a3a5ccb0006f5196800f8b6f8f5e",
+          "status": "added",
+          "additions": 1
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/draft/implementation-review.md",
+          "blob": "1a588ed1d206ce6a09549d5971cd544b867dae03",
+          "status": "added",
+          "additions": 96
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/evidence.ts",
+          "blob": "f06d05baa22fbb0578ad52ab469a434351cb2961",
+          "status": "added",
+          "additions": 117
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/learning.ts",
+          "blob": "23e7c0849fc4eea891e7d103114864426290e80f",
+          "status": "added",
+          "additions": 161
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.css",
+          "blob": "8b878373b371fc11382409f10c1ae34e292c9f20",
+          "status": "added",
+          "additions": 39
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.ts",
+          "blob": "8d885f07406c4033e50314db9d7fa131bdfed86f",
+          "status": "added",
+          "additions": 1381
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/model.ts",
+          "blob": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+          "status": "added",
+          "additions": 190
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/run.ts",
+          "blob": "51a613e769f6bc882845688322df9c275fc431c0",
+          "status": "added",
+          "additions": 74
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/candidate-browser/m05.spec.ts",
+          "blob": "8bc42abe92d645d3f280777af2a0e2bcb0793c5c",
+          "status": "added",
+          "additions": 36
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/e2e/draft-isolation.spec.ts",
+          "blob": "456f738c73a8b5788ac5961d39267c3496386634",
+          "status": "added",
+          "additions": 11
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/learning-evidence.test.ts",
+          "blob": "c4db840701fd2dbc7e848c3eb885c58086b854a9",
+          "status": "added",
+          "additions": 75
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/model.test.ts",
+          "blob": "52906ae0fc857752f3063724fbc9abf52711835d",
+          "status": "added",
+          "additions": 112
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/topic.ts",
+          "blob": "9c21a99cea2272e1ab006792d26b44489889e2df",
+          "status": "added",
+          "additions": 10
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "branch": "implementation/m06",
+      "head": "3c78424d175988f17dcec2646707905bd18ee35e",
+      "ahead": 1,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M06-double-slider-inversions/Figures.tsx",
+          "blob": "ceb6129985bce1b2ebbdbb747f4e2c0b13e3a547",
+          "status": "added",
+          "additions": 22
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/Lab.tsx",
+          "blob": "7e69b00f351d9eb3930d6ee65d4420a8e0a797d1",
+          "status": "added",
+          "additions": 39
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/draft/implementation-reference-results.json",
+          "blob": "11e5afc3b74bbd58d94d72f03d7147b38c9e029f",
+          "status": "added",
+          "additions": 1
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/draft/implementation-review.md",
+          "blob": "c149da4ac05b6087e9fbe88935391e942a3044ca",
+          "status": "added",
+          "additions": 54
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/evidence.ts",
+          "blob": "a2253a0fa2d8afab0468aa556871acb7bf869850",
+          "status": "added",
+          "additions": 73
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/learning.ts",
+          "blob": "34749ec4cfdf1b21f871e0fee625537500cad760",
+          "status": "added",
+          "additions": 73
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson-types.ts",
+          "blob": "126ec8a623be43e2900742c94da8cb80d05655bf",
+          "status": "added",
+          "additions": 3
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.css",
+          "blob": "191397af601c07da86b1a7abe9abd8161f5fda47",
+          "status": "added",
+          "additions": 1
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.ts",
+          "blob": "f4786abfe02d7c85c2a6d9615a25a8c951c67ee0",
+          "status": "added",
+          "additions": 1863
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/model.ts",
+          "blob": "32e06e821ac0c8f577cb4b4ba9c76bb8ee30638a",
+          "status": "added",
+          "additions": 106
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/session.ts",
+          "blob": "f4bbbe535f7d280ef7697608c5cd616afc668c4c",
+          "status": "added",
+          "additions": 80
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/e2e/isolation.spec.ts",
+          "blob": "2a324b592b66b4c6dd940d0e7664040903dd94e4",
+          "status": "added",
+          "additions": 4
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/isolated-check.mjs",
+          "blob": "7e414fe9da221a0927dce6d9ae9d86c1cd7e08c2",
+          "status": "added",
+          "additions": 42
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/oracle.ts",
+          "blob": "961a04d9f590e112bfff6bc8d000e3ab908371e9",
+          "status": "added",
+          "additions": 21
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/reference.test.ts",
+          "blob": "c0a776b55ae83a3f2f185c597e821b4bae338e8d",
+          "status": "added",
+          "additions": 29
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/session.test.ts",
+          "blob": "2c04226dbbf24d766b4573690342e0d23063af1e",
+          "status": "added",
+          "additions": 12
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/topic.ts",
+          "blob": "c786d1227e363e6f40dd47302792be72da12d092",
+          "status": "added",
+          "additions": 7
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "branch": "implementation/m07",
+      "head": "edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5",
+      "ahead": 1,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M07-special-linkages/Figures.tsx",
+          "blob": "593582d4de86ef9463cb977c22d7eebb3977346f",
+          "status": "added",
+          "additions": 49
+        },
+        {
+          "path": "topics/M07-special-linkages/Lab.tsx",
+          "blob": "7a9cfaa3e113c7ed4f9113789e5cd730bedc4531",
+          "status": "added",
+          "additions": 102
+        },
+        {
+          "path": "topics/M07-special-linkages/draft/implementation-results.json",
+          "blob": "8d3a68972ec6d0e8b634808778bf4d86804c638d",
+          "status": "added",
+          "additions": 541
+        },
+        {
+          "path": "topics/M07-special-linkages/draft/implementation-review.md",
+          "blob": "6d1a852ed375cadcd667bd3c60176c574c887081",
+          "status": "added",
+          "additions": 54
+        },
+        {
+          "path": "topics/M07-special-linkages/evidence.ts",
+          "blob": "abe05d41e49e5138672aee98645f49ef1c6f5774",
+          "status": "added",
+          "additions": 79
+        },
+        {
+          "path": "topics/M07-special-linkages/learning.ts",
+          "blob": "4ff580ca91115c4a1b8de6b02d9e4051d59479ce",
+          "status": "added",
+          "additions": 31
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson-types.ts",
+          "blob": "12aeffad2c882d5c39a3ebbe43586cd26b6276f7",
+          "status": "added",
+          "additions": 8
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.css",
+          "blob": "9bab8659ea377367ee680d7ed7055f62468c936f",
+          "status": "added",
+          "additions": 21
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.ts",
+          "blob": "06840841b75a1ab7cb5950e55e75b4c944ad9b67",
+          "status": "added",
+          "additions": 2674
+        },
+        {
+          "path": "topics/M07-special-linkages/model.ts",
+          "blob": "850ec413c63dedf52550319b82453c82c73e3237",
+          "status": "added",
+          "additions": 189
+        },
+        {
+          "path": "topics/M07-special-linkages/session.ts",
+          "blob": "d023bdf33f2840085c59a7bc0fd0c4b9b5c1b4a3",
+          "status": "added",
+          "additions": 81
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/e2e/draft-isolation.spec.ts",
+          "blob": "b1cd21894a905207270daf1251bfce0f0f20e5a9",
+          "status": "added",
+          "additions": 2
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/integration/m07.preview.spec.ts",
+          "blob": "d6a7731acba489ba6f0cd076513d2429b2a96c4b",
+          "status": "added",
+          "additions": 6
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/isolated-reference.mjs",
+          "blob": "34431c640df53272ef41dde7317e16776befb43a",
+          "status": "added",
+          "additions": 45
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/isolated-session.mjs",
+          "blob": "e1f31701fb66964e68f2ceec554350b91956b6d7",
+          "status": "added",
+          "additions": 11
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/learning.test.ts",
+          "blob": "3864c74d5cf869dfda43d8ee99492440d340663d",
+          "status": "added",
+          "additions": 13
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/model.test.ts",
+          "blob": "1b5dc29395e78c274726447aac96a0903b90982f",
+          "status": "added",
+          "additions": 47
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/session.test.ts",
+          "blob": "ef0cda1640f68a3a2d538da9949ccd7b2a67dc07",
+          "status": "added",
+          "additions": 10
+        },
+        {
+          "path": "topics/M07-special-linkages/topic.ts",
+          "blob": "d2c72acb8c38062f3dfdcf3f3110d29503d16a84",
+          "status": "added",
+          "additions": 10
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "branch": "implementation/m08",
+      "head": "1031bffaffd04c60e44bcc32c06f4620119511dc",
+      "ahead": 10,
+      "behind": 0,
+      "files": [
+        {
+          "path": "topics/M08-mechanism-synthesis/Lab.tsx",
+          "blob": "9e49020e7a1b1a87f03d2a69a2a166543c71385f",
+          "status": "added",
+          "additions": 91
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/Workbench.tsx",
+          "blob": "2049b9d5d69e4a63a35bd97dbdb8423b97741bd9",
+          "status": "added",
+          "additions": 70
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/construction.ts",
+          "blob": "7ec06ad6bca4fcccf26a4d7cc8d88aea4aef7773",
+          "status": "added",
+          "additions": 142
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/draft/implementation-construction-results.json",
+          "blob": "976d227d1267c8d8432cdbc0027a412ac8117105",
+          "status": "added",
+          "additions": 298
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/draft/implementation-final-static-results.json",
+          "blob": "5ed6e237c114a76310592626c9c91d37fb584491",
+          "status": "added",
+          "additions": 416
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/draft/implementation-reference-results.json",
+          "blob": "87b708099c88ad3e3cd720e357239efa101bf10a",
+          "status": "added",
+          "additions": 2473
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/draft/implementation-review.md",
+          "blob": "5a73ae097f2ac27a38d93d2916f4b1ae4358ebb0",
+          "status": "added",
+          "additions": 86
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/evidence.ts",
+          "blob": "8cf5d0450f804ad66d4dd01d47037798e1e93339",
+          "status": "added",
+          "additions": 114
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/geometry.ts",
+          "blob": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+          "status": "added",
+          "additions": 107
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.css",
+          "blob": "eae959166882df00bde7726f98f5d2f48a21bea8",
+          "status": "added",
+          "additions": 1
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.ts",
+          "blob": "e017170b00d457ca3b9b4e12ac1a300166776d52",
+          "status": "added",
+          "additions": 3003
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/model.ts",
+          "blob": "c7ac0ed02ce79935ca414ca6d76ea5428db99bf3",
+          "status": "added",
+          "additions": 50
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/presets.ts",
+          "blob": "36507faf67c21c9bd4c96dd661c349699c0c0bea",
+          "status": "added",
+          "additions": 367
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/session.ts",
+          "blob": "3fd13eeda51e59932c0b01390fed14d97662f310",
+          "status": "added",
+          "additions": 48
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/construction.test.ts",
+          "blob": "7f29da9be7393f739608543680ae560770b449e6",
+          "status": "added",
+          "additions": 46
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/e2e/draft-isolation.spec.ts",
+          "blob": "dddd897d5d820a3d5cf670192b808edf23d270f4",
+          "status": "added",
+          "additions": 9
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/evidence.test.ts",
+          "blob": "e1632b33fbee142076c7a272478cfdc6d5646014",
+          "status": "added",
+          "additions": 26
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/integration/m08.spec.ts",
+          "blob": "a8beac1b3040818332a6293a40e47acfe1044f12",
+          "status": "added",
+          "additions": 24
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/lesson.test.ts",
+          "blob": "4f4494cf85d0acb7a5bff9bf57181a6a9af4d215",
+          "status": "added",
+          "additions": 17
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/model.test.ts",
+          "blob": "d3bf78ee67ca07447b69135017a4ba6fa1f5f4d5",
+          "status": "added",
+          "additions": 80
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/session.test.ts",
+          "blob": "851d820451676a65eca9e71af40b4d04b760885f",
+          "status": "added",
+          "additions": 30
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/topic.ts",
+          "blob": "cb01cf81cfb3b31575ef15c682b63da48ae22fa7",
+          "status": "added",
+          "additions": 9
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "topicLocalOnly": true,
+    "allAdditions": true,
+    "pinnedExistingFilesUnchanged": true
+  }
+}
