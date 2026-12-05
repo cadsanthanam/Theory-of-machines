@@ -22,11 +22,12 @@ export function CaseFigure({caseId,alt,fields=[],response={},onChange,data,disab
  const choose=(m:{kind:Marker['kind'];id:string})=>{if(disabled||!show(m))return;if(field&&onChange)onChange(selectLabel(caseId,field,response,m.kind,m.id));else setInspection(old=>old?.kind===m.kind&&old.id===m.id?null:m);};
  const label=(m:{kind:Marker['kind'];label:string})=>(field?'Select ':'Inspect ')+m.kind+' '+m.label;
  const points=anchors[file]??[];
- const common=inspection?.kind==='joint'?inspection.id:typeof response.commonJoint==='string'?response.commonJoint:undefined;
+ const canonicalCommon=data?.equivalentPairs.find(pair=>pair.type==='R'&&data.equivalentPairs.filter(other=>other.joint===pair.joint).length>1)?.joint;
+ const common=inspection?.kind==='joint'?inspection.id:typeof response.commonJoint==='string'?response.commonJoint:canonicalCommon;
  // Only owner-returned binary pairs; layout is schematic and not a solved physical geometry.
  const starPairs=data?.equivalentPairs.filter(pair=>pair.type==='R'&&(!common||pair.joint===common))??[];
  const starBodies=[...new Set(starPairs.flatMap(pair=>pair.members))].sort((x,y)=>x-y);
- const starPosition=(id:number)=>{const index=starBodies.indexOf(id),theta=2*Math.PI*index/Math.max(starBodies.length,1)-Math.PI/2;return [160+95*Math.cos(theta),120+78*Math.sin(theta)];};
+ const starPosition=(id:number):[number,number]=>{const index=starBodies.indexOf(id),theta=2*Math.PI*index/Math.max(starBodies.length,1)-Math.PI/2;return [160+95*Math.cos(theta),120+78*Math.sin(theta)];};
  return <section aria-label="Mechanism drawing"><div className="m02-actions"><button aria-pressed={!incidence} onClick={()=>setIncidence(false)}>Mechanical view</button><button aria-pressed={incidence} onClick={()=>setIncidence(true)}>Connection view</button>
  <button ref={expandButton} aria-pressed={expanded} onClick={()=>{setExpanded(true);requestAnimationFrame(()=>fitButton.current?.focus());}}>Enlarge diagram</button><button ref={fitButton} disabled={!expanded} onClick={()=>{setExpanded(false);requestAnimationFrame(()=>expandButton.current?.focus());}}>Fit diagram</button></div>
  {choices.length>0&&<label>Diagram selection mode<select value={field?.key??'inspect'} disabled={disabled} onChange={e=>setTarget(e.target.value)}><option value="inspect">Inspect without changing the response</option>{choices.map(f=><option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}

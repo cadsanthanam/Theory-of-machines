@@ -27,5 +27,6 @@ export function selected(response:Response,field:Field|undefined,id:string):bool
 export function allowFigure(file:string,role:'teaching'|'prompt'|'solution'):boolean{
  if(!Object.hasOwn(assetUrls,file))return false;
  if(role==='prompt')return !Object.hasOwn(teachingArtwork,file);
+ if(role==='teaching')return Object.hasOwn(teachingArtwork,file)||['m02-f01.svg','m02-f02.svg','m02-f06.svg'].includes(file);
  return true;
 }

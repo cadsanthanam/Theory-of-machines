@@ -45,3 +45,6 @@
 .m02-star{max-width:320px;width:100%;height:auto}
 @media(max-width:600px){.m02-stage-scroll:not(.m02-stage-expanded) .m02-marker{min-width:18px;min-height:18px;font-size:11px;padding:0}.m02-marker-list button{flex:1 0 72px}}
 @media print{.m02-stage .m02-marker,.m02-marker-list{display:none}}
+
+.m02-record-rows{display:grid;gap:.5rem}.m02-record-rows div{padding:.45rem;border-bottom:1px solid var(--border,#94a3b8)}.m02-record-rows dt{font-weight:600}.m02-record-rows dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media print{.m02-problem{display:none}.m02-lab:has(.m02-print-record)>:not(.m02-print-record){display:none}.m02-print-record{display:block}}

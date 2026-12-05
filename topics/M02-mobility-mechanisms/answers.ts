@@ -1,9 +1,9 @@
 // One owner answer evaluator. Fixed diagnostic reasoning is not invalid-run numerical grading.
-import {immutableJson} from '../../src/shared/scientific-run';
+import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {findCase} from './catalogue';
 import {mobilityModel,snapshot} from './model';
 import type {MobilityResult} from './model';
-import {reasonAnswers} from './lesson';
+import {problems,reasonAnswers} from './lesson';
 import type {Field,Problem} from './lesson';
 export type Response=Record<string,string|string[]>;
 export function parseInteger(raw:unknown):number|undefined{
@@ -40,7 +40,9 @@ export function checkFields(caseId:string,fields:readonly Field[],raw:unknown,da
  }catch{return false;}
 }
 export function checkProblem(problem:Problem,raw:unknown):boolean{
- if(problem.kind==='worked-not-scored')return false;
+ const owner=problems.find(p=>p.id===problem.id);
+ if(!owner||owner.kind==='worked-not-scored')return false;
+ try{if(canonicalJson(owner)!==canonicalJson(problem))return false;}catch{return false;}
  const outcome=mobilityModel.solve(snapshot(problem.caseId));
  if(outcome.status==='valid')return checkFields(problem.caseId,problem.fields,raw,outcome.data);
  if(outcome.status==='unsupported'&&(problem.id==='M02-P012'||problem.id==='M02-P016')&&outcome.data)return checkFields(problem.caseId,problem.fields,raw,outcome.data);
