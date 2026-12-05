@@ -61,11 +61,12 @@ export async function checkPractice(id:string,raw:unknown,cap:unknown){
 export const activityCases={ 'M08-A001':['V002','V003-zero','V003-negative'],'M08-A002':['V004','V006','V007','V008']} as const;
 export type StaticActivity=keyof typeof activityCases;
 export async function diagnoseCase(id:string){const g=presets[id];if(!g)throw Error('Unknown static case.');const run=await buildDyadRun(dyadSnapshot(g.parametersSI,g.modelId));return {input:run.input,runId:run.runId,status:run.result.status};}
-export async function validateActivity(id:StaticActivity,raw:unknown,predictions:unknown,diagnoses:unknown,explanation:unknown){
+export async function validateActivity(id:StaticActivity,raw:unknown,predictions:unknown,diagnoses:unknown,explanation:unknown,observed:unknown){
  const cases=activityCases[id],count=id==='M08-A001'?3:1;
  assert(typeof explanation==='string'&&explanation.trim().length>0&&explanation.length<=2000,'Write your own observation and explanation.');
  assert(Array.isArray(raw)&&raw.length===count,'Complete the required constructions.');
  const entries=await Promise.all((raw as unknown[]).map((c,i)=>validateCapture(c,cases[i]!,true)));
+ assert(Array.isArray(observed)&&observed.length===(id==='M08-A001'?0:3),'Inspect every required replacement position.');
  const pred=strings(predictions,cases.length);
  if(id==='M08-A001'){
   const choices=['Both positions remain on the circle; radius may change','One or both positions leave the circle','The radius is always unchanged'];assert(pred.every(v=>choices.includes(v)),'Choose a prediction before each construction.');
@@ -74,6 +75,7 @@ export async function validateActivity(id:StaticActivity,raw:unknown,predictions
  }
  assert(pred.every(v=>diagnosisOptions.includes(v as typeof diagnosisOptions[number])),'Choose a prediction before each comparison.');
  const d=strings(diagnoses,3),diagnostics=await Promise.all(cases.slice(1).map(diagnoseCase));
+ for(const [i,diagnostic] of diagnostics.entries()){const saved=(observed as unknown[])[i];assert(exact(saved,['input','runId','status'])&&same(saved,diagnostic),'Saved diagnostic does not match its re-solved comparison.');}
  const correct=d.every((v,i)=>diagnosisOptions.indexOf(v as typeof diagnosisOptions[number])>=0&&statusKeys[diagnosisOptions.indexOf(v as typeof diagnosisOptions[number])]===diagnostics[i]!.status);
  return {entries,correct,diagnostics};
 }
@@ -99,9 +101,9 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   return {historical:false,summary:'Saved formative attempt',rows};
  }
  if(record.kind==='observation'){
-  assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation']),'Invalid observation record.');
+  assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation','observed']),'Invalid observation record.');
   assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');
-  const v=await validateActivity(d.activityId as StaticActivity,d.captures,d.predictions,d.diagnoses,d.explanation);
+  const v=await validateActivity(d.activityId as StaticActivity,d.captures,d.predictions,d.diagnoses,d.explanation,d.observed);
   const table:(string|number)[][]=[['Case','Quantity','Unit','Value','Status']];
   for(const [i,e] of v.entries.entries()){const label='Construction '+(i+1);rows.push([label,e.result.centerSI.join(', ')+' m; radius '+e.result.radiusSI+' m'],['Run identity',e.run.runId]);table.push([label,'centre_x','m',e.result.centerSI[0],'valid'],[label,'centre_y','m',e.result.centerSI[1],'valid'],[label,'radius','m',e.result.radiusSI,'valid'],[label,'coefficient rank','1',e.result.rank,'valid']);}
   for(const [i,x] of v.diagnostics.entries()){rows.push(['Comparison '+(i+1),x.status]);table.push(['Comparison '+(i+1),'classification','',x.status,'diagnostic only']);}

@@ -2816,7 +2816,7 @@ export const lesson: {sourceBlob:string;editorialVersion:string;sections:{intro:
           "question": [
             {
               "kind": "paragraph",
-              "text": "Use these independent target poses with the W = 150 mm, minimum acute angle 50°, and CCW direction:",
+              "text": "Use these independent target poses with W = 150 mm, minimum acute angle 50°, and CCW direction:",
               "source": [
                 838,
                 838
