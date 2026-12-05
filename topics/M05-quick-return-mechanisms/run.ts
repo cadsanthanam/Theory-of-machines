@@ -52,6 +52,7 @@ export class QuickReturnSession{
  async commit(mode:Mode,parameters:Parameters,cursor=this.state.cursor,remember=true){
   if(!Number.isFinite(cursor)||cursor<0||cursor>TAU){this.invalidate('Choose a valid driver angle.');return;}
   const old=this.state;
+  try{immutableJson(parameters);}catch{this.invalidate('Enter finite dimensions.');return;}
   if(remember&&(mode!==old.mode||canonicalJson(parameters)!==canonicalJson(old.parameters)))
    this.history=[...this.history.slice(-29),immutableJson({mode:old.mode,parameters:old.parameters,cursor:old.cursor})];
   this.publish({mode,parameters:immutableJson(parameters),cursor,playing:false,status:'pending',run:null,pose:null,editEpoch:old.editEpoch+1});

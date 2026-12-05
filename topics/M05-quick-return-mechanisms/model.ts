@@ -3,7 +3,7 @@ import type { Diagnostic, Failure, Numeric, Outcome, Run, Snapshot, Model } from
 export type Mode='M05-CSL'|'M05-WH';
 export interface Parameters { d:number;r:number;L:number;rodLength:number;omega:number }
 export type Field=keyof Parameters;
-export type Point=readonly number[];
+export type Point=readonly [number,number];
 export type ValidNumber=Extract<Numeric,{status:'valid'}>;
 export type Phase='cutting'|'returning'|'reversal-min'|'reversal-max'|'stationary';
 type Failed={status:Failure;diagnostics:Diagnostic[]};
@@ -100,7 +100,7 @@ export function solve(mode:Mode,raw:unknown):Outcome<Cycle>{
     const H=Math.sqrt((l-gmax)*(l+gmax)),ramMin=csl?H-L*k:l-L,ramMax=csl?H+L*k:l+L,stroke=csl?2*L*k:2*L;
     const thetaMin=stationary?null:csl?Math.PI+a:a,thetaMax=stationary?null:csl?TAU-a:Math.PI-a;
     const cut=Math.PI+2*a,ret=Math.PI-2*a,period=TAU/omega,tc=cut/omega,tr=ret/omega;
-    const O=[0,0],C=[0,csl?d:-d];
+    const O:Point=[0,0],C:Point=[0,csl?d:-d];
     return {status:"valid",diagnostics:[],data:{
       O,C,h:number(h,"m"),k:number(k,"1"),gmax:number(gmax,"m"),branch:"right",slotRay:csl?"same":"opposite",
       slotDistanceMin:number(Math.abs(d-r),"m"),slotDistanceMax:number(d+r,"m"),
@@ -168,7 +168,7 @@ export function targetDimension(mode:Mode,p:Parameters,Q:number):Outcome<Snapsho
   if(mode==="M05-CSL"&&Q===1)return fail("unsupported","target","A stationary crank has no stroke time ratio.",["ratio"]);
   const k=Math.sin((Math.PI/2)*((Q-1)/(Q+1)));
   const next=mode==="M05-CSL"?{...p,r:p.d*k}:{...p,d:p.r*k};
-  try{const s=snapshot(mode,next),result=solve(mode,s);if(result.status!=="valid")return result;
+  try{const s=snapshot(mode,next),result=solve(mode,s);if(result.status!=="valid")return fail(result.status==='event-limited'?'nonconverged':result.status,'target-dimension',result.diagnostics[0]?.message??'The requested geometry is not admitted.', ['ratio']);
     return {status:"valid",data:s,diagnostics:[]};
   }catch(e){return fail("invalid-input","target-dimension",e instanceof Error?e.message:"Invalid target dimension.",["ratio"])}
 }
