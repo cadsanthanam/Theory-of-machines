@@ -1,5 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
-import type {ReactNode} from 'react';
+import {useCallback,useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
@@ -9,9 +8,17 @@ import {sectionBlocks,entries} from './lesson';
 import type {Block,Entry} from './lesson';
 import {figureUrls} from './figures';
 import {home,model,radians,TURN,modes} from './model';
-import type {Domain,Mode,Parameters,Pose,PositionRun,Vec} from './model';
-import {PositionAdmission,queryPosition,capturePosition} from './run';
-import type {PositionCapture} from './run';
+import type {Domain,Mode,Parameters,Pose,Vec} from './model';
+import {PositionSession} from './session';
+import type {Observation} from './session';
+import {activityCases,activityFields,problemCases,problemFields,checkFields,completeFields} from './tasks';
+import type {Case,Field} from './tasks';
+import {attemptData,guidedData,poseData,inspectNotebookRecord,gridCsv,gridJson} from './evidence';
+import type {Assistance} from './evidence';
+import {addRecord,downloadText} from '../../src/shared/review-notebook';
+import type {ReviewRecord} from '../../src/shared/notebook-codec';
+import {metadata} from './topic';
+import type {} from '../../src/app/build-info';
 import './lesson.css';
 
 const display=(v:number|null|undefined,scale=1)=>v===null||v===undefined?'Not defined':(v*scale).toPrecision(8);
@@ -37,19 +44,6 @@ function Blocks({blocks}:{blocks:readonly Block[]}){
   }
  })}</>;
 }
-function Exercise({entry,index}:{entry:Entry;index:number}){
- const [hint,setHint]=useState(0),[reveal,setReveal]=useState(false),[response,setResponse]=useState(''),[predicted,setPredicted]=useState(false);
- const activity=entry.kind==='activity';
- return <article className="m04-card">
-  <h3>{entry.heading||(entry.kind==='worked'?'Worked example ':activity?'Investigation ':entry.kind==='practice'?'Practice ':'Question ')+(index+1)}</h3>
-  <Blocks blocks={entry.prompt}/>
-  {entry.kind!=='worked'&&<label>{activity?'Your prediction':'Your response'}<textarea value={response} onChange={e=>{setResponse(e.target.value);if(activity)setPredicted(false);}} rows={3}/></label>}
-  {activity&&<Button disabled={!response.trim()} onClick={()=>setPredicted(true)}>Record prediction</Button>}
-  {!activity&&entry.hints.length>0&&<><Button disabled={hint>=entry.hints.length} onClick={()=>setHint(hint+1)}>Next hint</Button>{entry.hints.slice(0,hint).map(h=><div key={h.id}><Blocks blocks={h.blocks}/></div>)}</>}
-  <Button disabled={reveal||(activity&&!predicted)} onClick={()=>setReveal(true)}>{activity?'Show expected observations':entry.kind==='worked'?'Show worked solution':'Show solution (assisted)'}</Button>
-  {reveal&&<div className="m04-reveal"><Blocks blocks={entry.reveal}/>{entry.kind!=='worked'&&<p>This is a study comparison, not an independently scored attempt.</p>}</div>}
- </article>;
-}
 function PoseFigure({p,parameters}:{p:Pose;parameters:Parameters}){
  const {O,A,B,F,guideUnit}=p;if(!O||!A||!B||!guideUnit)return null;
  const extent=parameters.r+parameters.l+Math.abs(parameters.e);
@@ -59,7 +53,7 @@ function PoseFigure({p,parameters}:{p:Pose;parameters:Parameters}){
  const [ux,uy]=guideUnit;
  const g=p.groundId;
  const angle=p.theta[3]===null?0:degrees(p.theta[3]);
- const className=(link:string)=>g===link?'m04-held':link==='L2'?'m04-input':link==='L3'?'m04-rod':'m04-slider';
+ const className=(link:string)=>g===link?'m04-held':link===(parameters.mode==='crank'?'L1':'L2')?'m04-input':link==='L3'?'m04-rod':'m04-slider';
  const ground=(id:string)=>g===id?' (held)':'';
  return <figure><svg viewBox="0 0 400 380" role="img" aria-label={names[parameters.mode]+': pins O, A, B and common guide; held body '+g+'. Schematic link thickness.'}>
   <defs><pattern id="m04-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="white"/><path d="M0 0V7" stroke="#344153" strokeWidth="3"/></pattern></defs>
@@ -99,90 +93,170 @@ function TravelPlot({domain,q}:{domain:Domain;q:number}){
   <text x="155" y="231" fill="currentColor" fontSize="12">Input angle (°)</text><text x="4" y="35" fontSize="11" fill="currentColor">{display(high,1000)}</text><text x="4" y="195" fontSize="11" fill="currentColor">{display(low,1000)}</text>
  </svg><figcaption>Travel against the chosen chart's input angle; orange line marks the selected angle.</figcaption></figure>;
 }
-const initialDraft=()=>({mode:'frame' as Mode,r:'50',l:'150',e:'0',branch:1 as 1|-1});
-function Explore(){
- const [draft,setDraft]=useState(initialDraft),[run,setRun]=useState<PositionRun|null>(null),[q,setQ]=useState(0),[angle,setAngle]=useState('0'),[busy,setBusy]=useState(false),[message,setMessage]=useState('Choose dimensions and calculate.'),[captures,setCaptures]=useState<PositionCapture[]>([]);
- const [service]=useState(()=>new PositionAdmission());
- const generation=useRef(0);
- useEffect(()=>()=>{generation.current++;service.cancel();},[service]);
- function invalidate(){generation.current++;service.cancel();setRun(null);setBusy(false);setMessage('Dimensions changed. Calculate the new case.');}
- function changeMode(mode:Mode){invalidate();setDraft(d=>({...d,mode,e:mode==='frame'?d.e:'0',branch:mode==='rod'?1:d.branch}));if(mode!=='frame')setMessage('This inversion uses a centered guide; offset reset to 0 mm. Calculate the new case.');setQ(0);setAngle('0');}
- async function calculate(){
-  const request=++generation.current;setRun(null);setBusy(true);setMessage('Calculating the position range.');
-  try{
-   const p:Parameters={mode:draft.mode,r:Number(draft.r)/1000,l:Number(draft.l)/1000,e:Number(draft.e)/1000,branch:draft.branch};
-   if(!draft.r.trim()||!draft.l.trim()||!draft.e.trim())throw Error('Enter all applicable dimensions.');
-   const valid=model.validate(p);if(!valid.ok)throw Error('Enter crank length 20–120 mm, rod length 40–300 mm and offset −80–80 mm, with a supported assembly root.');
-   const outcome=await service.request(valid.value);if(request!==generation.current)return;
-   if(outcome.kind==='admitted'){setRun(outcome.run);setMessage(outcome.run.result.diagnostics[0]?.message??'Select a position.');}
-   else if(outcome.kind==='failed')setMessage(outcome.message);
-  }catch(e){if(request===generation.current)setMessage(e instanceof Error?e.message:'Calculation failed.');}
-  finally{if(request===generation.current)setBusy(false);}
+
+const draftOf=(p:Parameters)=>({mode:p.mode,r:String(p.r*1000),l:String(p.l*1000),e:String(p.e*1000),branch:p.branch});
+type Draft=ReturnType<typeof draftOf>;
+const eventName=(k:string)=>(({'branch-meeting':'Roots meet','stroke-min':'Minimum position','stroke-max':'Maximum position','guide-extremum':'Guide extremum','orientation-underdetermined':'Guide direction undefined','orientation-wrap':'Angle display wrap',seam:'Cycle endpoint'} as Record<string,string>)[k]??'Geometry event');
+function usePosition(){
+ const [session]=useState(()=>new PositionSession()),[,setRevision]=useState(0);
+ const refresh=useCallback(()=>setRevision(v=>v+1),[]);
+ useEffect(()=>()=>session.dispose(),[session]);
+ const act=useCallback(async(f:()=>Promise<boolean>)=>{const p=f();refresh();const result=await p;refresh();return result;},[refresh]);
+ return {session,refresh,act};
+}
+function PositionResults({session,plot=true}:{session:PositionSession;plot?:boolean}){
+ const d=session.domain,result=session.query,p=result?.status==='valid'?result.data:null;
+ const params=session.run?.input.parametersSI;
+ if(session.pending)return <p role="status">{session.message} No current position is recorded.</p>;
+ return <div className="m04-output">
+  <p role="status">{result?.diagnostics[0]?.message??(p?'Valid position':session.message)}</p>
+  {p&&params?<PoseFigure p={p} parameters={params}/>:<p>No complete position to display.</p>}
+  {d&&<p>Stroke: {d.stroke===null?'A complete regular cycle is not available.':display(d.stroke,1000)+' mm'} · Guide: {d.guideMotion}</p>}
+  {result?.data&&<dl className="m04-results">
+   <dt>Held member</dt><dd>{result.data.groundId??'Not available'}</dd>
+   <dt>Signed relative travel (mm)</dt><dd>{display(result.data.s,1000)}</dd>
+   {(['O','A','B'] as const).map(k=><div key={k}><dt>{k} (mm)</dt><dd>{result.data?.[k]?.map(v=>display(v,1000)).join(', ')??'Not defined'}</dd></div>)}
+   <dt>Guide direction (°)</dt><dd>{display(result.data.theta?.[0],180/Math.PI)}</dd>
+   <dt>Rod direction (°)</dt><dd>{display(result.data.theta?.[2],180/Math.PI)}</dd>
+   <dt>Rod projection (mm)</dt><dd>{display(result.data.p,1000)}</dd>
+   <dt>Discriminant (mm²)</dt><dd>{display(result.data.D,1e6)}</dd>
+   <dt>Assembly root</dt><dd>{params?.branch===1?'Positive':'Negative'}</dd>
+   <dt>Joint pairs</dt><dd>R12 at O; R23 at A; R34 at B; P41 along guide.</dd>
+  </dl>}
+  {d&&plot&&<><TravelPlot domain={d} q={session.qRad}/><details><summary>Calculated sample table</summary><div className="m04-table"><table><thead><tr><th>Input angle (°)</th><th>s (mm)</th><th>Status</th></tr></thead><tbody>{d.rows.map(row=><tr key={row.qRad}><td>{degrees(row.qRad).toPrecision(9)}</td><td>{display(row.outcome.status==='valid'?row.outcome.data.s:null,1000)}</td><td>{row.outcome.status}</td></tr>)}</tbody></table></div></details></>}
+ </div>;
+}
+function ObservationTable({records}:{records:readonly Observation[]}){
+ if(!records.length)return null;
+ return <div className="m04-table"><table><thead><tr><th>Frame</th><th>Angle (°)</th><th>Root</th><th>s (mm)</th><th>Guide (°)</th><th>O / A / B (mm)</th><th>Held body / status</th></tr></thead><tbody>{records.map((c,i)=><tr key={i}><td>{names[c.input.parametersSI.mode]}</td><td>{degrees(c.qRad).toPrecision(9)}</td><td>{c.input.parametersSI.branch===1?'Positive':'Negative'}</td><td>{display(c.pose?.s,1000)}</td><td>{display(c.pose?.theta[0],180/Math.PI)}</td><td>{c.pose?[c.pose.O,c.pose.A,c.pose.B].map(v=>v?.map(x=>display(x,1000)).join(', ')).join(' / '):'Diagnostic only'}</td><td>{c.pose?.groundId??c.diagnostics[0]?.message??c.status}</td></tr>)}</tbody></table></div>;
+}
+function buildCommit(){if(typeof __TOMM_BUILD_INFO__==='undefined')throw Error('Build identity is unavailable.');return __TOMM_BUILD_INFO__.commit;}
+async function saveChecked(kind:ReviewRecord['kind'],note:string,data:unknown){
+ // Validate with the same adapter as backup import before using the existing store.
+ await inspectNotebookRecord({id:crypto.randomUUID(),created:new Date().toISOString(),topic:metadata.title,kind,note,data});
+ await addRecord({topic:metadata.title,kind,note,data});
+}
+function ResponseFields({fields,values,onChange,checks,disabled=false}:{fields:readonly Field[];values:readonly string[];onChange:(i:number,s:string)=>void;checks:readonly boolean[]|null;disabled?:boolean}){
+ return <fieldset className="m04-fields" disabled={disabled}><legend>Your response</legend>{fields.map((f,i)=><label key={i}>{f.label}{f.unit==='mm'?' (mm)':f.unit==='deg'?' (°)':''}
+ {f.options?<select value={values[i]??''} onChange={e=>onChange(i,e.target.value)}><option value="">Choose an answer</option>{f.options.map(v=><option key={v} value={v}>{v}</option>)}</select>:<input type="text" inputMode="decimal" maxLength={100} value={values[i]??''} onChange={e=>onChange(i,e.target.value)}/>}
+ {checks&&<span className="m04-field-feedback">{checks[i]?'Correct':'Review this response'}</span>}</label>)}</fieldset>;
+}
+function Explore({cases}:{cases?:readonly Case[]}){
+ const {session,refresh,act}=usePosition(),[draft,setDraft]=useState<Draft>(()=>draftOf(cases?.[0]?.parameters??home())),[angle,setAngle]=useState('0'),[records,setRecords]=useState<Observation[]>([]),[speed,setSpeed]=useState(1),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
+ const sync=()=>{setAngle(String(degrees(session.qRad)));if(session.run)setDraft(draftOf(session.run.input.parametersSI));};
+ useEffect(()=>{
+  const first=cases?.[0];const work=session.load(first?.parameters??home(),first??0);
+  void work.then(()=>{setAngle(String(degrees(session.qRad)));refresh();});
+ },[session,cases,refresh]);
+ useEffect(()=>{
+  if(!session.playing)return;
+  const id=window.setInterval(()=>{session.advance(radians(1)*speed);setAngle(String(degrees(session.qRad)));refresh();},1000/30);
+  const hidden=()=>{if(document.hidden){session.pause();refresh();}};
+  document.addEventListener('visibilitychange',hidden);
+  return()=>{window.clearInterval(id);document.removeEventListener('visibilitychange',hidden);};
+ },[session,session.playing,speed,refresh]);
+ const current=session.query,canRecord=current?.status==='valid'&&!session.playing&&!session.busy;
+ function edit(key:'r'|'l'|'e',value:string){session.invalidate();setDraft(d=>({...d,[key]:value}));setNotice('');refresh();}
+ async function calculate(p:Draft=draft,requested=session.qRad,nearest=true){
+  if(!p.r.trim()||!p.l.trim()||!p.e.trim()){session.invalidate('Enter all applicable dimensions.');refresh();return;}
+  const v=model.validate({mode:p.mode,r:Number(p.r)/1000,l:Number(p.l)/1000,e:Number(p.e)/1000,branch:p.branch});
+  if(!v.ok){session.invalidate('Enter crank length 20–120 mm, rod length 40–300 mm and guide offset −80–80 mm.');refresh();return;}
+  await act(()=>session.load(v.value,requested,nearest));sync();
  }
- const domain=run&&(run.result.status==='valid'||run.result.status==='event-limited')?run.result.data:null;
- const result=useMemo(()=>run&&domain?queryPosition(run,q):null,[run,domain,q]);
- const pose=result?.status==='valid'?result.data:null;
- const anglePending=angle!==String(degrees(q));
- const cursor=(value:number)=>{setQ(value);setAngle(String(degrees(value)));};
- const commitAngle=()=>{try{if(!angle.trim())throw Error();cursor(radians(Number(angle)));}catch{setMessage('Enter an angle from 0 to 360 degrees.');}};
- function step(direction:1|-1){
-  if(!domain||!pose||anglePending)return;
-  const target=Math.max(0,Math.min(TURN,q+direction*Math.PI/180));
-  const events=domain.events.filter(e=>direction===1?e.qRad>q&&e.qRad<=target:e.qRad<q&&e.qRad>=target).sort((a,b)=>direction*(a.qRad-b.qRad));
-  const end=events[0]?.qRad??target;
-  const segment=domain.intervals.some(v=>q>=v.minSI&&q<=v.maxSI&&end>=v.minSI&&end<=v.maxSI&&!(end===v.minSI&&!v.includeMin)&&!(end===v.maxSI&&!v.includeMax));
-  if(!segment){setMessage('The next step crosses a limit. Choose a feasible angle explicitly.');return;}
-  cursor(end);
+ function select(q:number){session.select(q);setAngle(String(degrees(session.qRad)));refresh();}
+ async function choose(c:Case){setNotice('');await act(()=>session.load(c.parameters,c));sync();}
+ function setMode(mode:Mode){
+  const p={...draft,mode,e:mode==='frame'?draft.e:'0',branch:1 as const};
+  setDraft(p);setNotice((draft.branch===-1?'Assembly root reset to positive. ':'')+(mode!=='frame'?'This inversion uses a centered guide; offset reset to 0 mm.':''));
+  session.invalidate();void calculate(p,0,false);
  }
- const reset=()=>{invalidate();const p=home();setDraft({mode:p.mode,r:String(p.r*1000),l:String(p.l*1000),e:String(p.e*1000),branch:p.branch});setQ(0);setAngle('0');};
- const record=()=>{if(run&&pose&&!anglePending){const capture=capturePosition(run,q);if(capture)setCaptures(old=>[...old.slice(-29),capture]);}};
- let drawing:ReactNode=<p>No complete position to display.</p>;
- if(pose&&run)drawing=<PoseFigure p={pose} parameters={run.input.parametersSI}/>;
+ async function savePose(){const o=session.record();if(!o)return;setSaving(true);try{await saveChecked('observation','Paused position',poseData(o,buildCommit()));setNotice('Paused position saved to the notebook.');}catch(error){setNotice(error instanceof Error?error.message:'Notebook unavailable.');}finally{setSaving(false);}}
+ function exportGrid(json:boolean){try{const o=session.record(),run=session.run;if(!o||!run)throw Error('Select a valid paused position first.');downloadText(json?gridJson(run,o,buildCommit()):gridCsv(run),json?'m04-position.json':'m04-position.csv',json?'application/json':'text/csv');}catch(e){setNotice(e instanceof Error?e.message:'Export failed.');}}
+ const step=(dir:1|-1)=>{session.pause();session.advance(dir*radians(1));setAngle(String(degrees(session.qRad)));refresh();};
  return <section className="m04-card" aria-label="Explore the mechanism">
-  <h3>Explore the mechanism</h3><p>Calculate a case, select an exact angle and compare paused positions. Continuous playback and guided completion are not available in this version.</p>
-  <div className="m04-workspace"><div>{drawing}
-   {domain&&<TravelPlot domain={domain} q={q}/>}
-   <p role="status">{result?.diagnostics[0]?.message??(result?result.status:message)}</p>
-   {domain&&<p>Stroke: {display(domain.stroke,1000)} {domain.stroke===null?'':'mm'} · Guide: {domain.guideMotion}</p>}
-   {result?.data&&<dl className="m04-results">
-    <dt>Held member</dt><dd>{result.data.groundId??'Not available'}</dd>
-    <dt>Signed relative travel (mm)</dt><dd>{display(result.data.s,1000)}</dd>
-    <dt>O (mm)</dt><dd>{result.data.O?.map(v=>display(v,1000)).join(', ')??'Not defined'}</dd>
-    <dt>A (mm)</dt><dd>{result.data.A?.map(v=>display(v,1000)).join(', ')??'Not defined'}</dd>
-    <dt>B (mm)</dt><dd>{result.data.B?.map(v=>display(v,1000)).join(', ')??'Not defined'}</dd>
-    <dt>Guide direction (°)</dt><dd>{display(result.data.theta?.[0],180/Math.PI)}</dd>
-    <dt>Rod projection (mm)</dt><dd>{display(result.data.p,1000)}</dd>
-    <dt>Discriminant (m²)</dt><dd>{display(result.data.D)}</dd>
-    <dt>Assembly root</dt><dd>{run?.input.parametersSI.branch===1?'Positive':'Negative'}</dd>
-    <dt>Joint pairs</dt><dd>R12 at O; R23 at A; R34 at B; P41 along the guide.</dd>
-   </dl>}
-   {domain&&<details><summary>Calculated sample table</summary><div className="m04-table"><table><thead><tr><th>Input angle (°)</th><th>s (mm)</th><th>Status</th></tr></thead><tbody>{domain.rows.map(row=><tr key={row.qRad}><td>{degrees(row.qRad).toPrecision(9)}</td><td>{display(row.outcome.status==='valid'?row.outcome.data.s:null,1000)}</td><td>{row.outcome.status}</td></tr>)}</tbody></table></div></details>}
-  </div><div className="m04-controls">
-   <label>Held member<select value={draft.mode} onChange={e=>changeMode(e.target.value as Mode)}>{modes.map(mode=><option key={mode} value={mode}>{names[mode]}</option>)}</select></label>
-   {(['r','l','e'] as const).map(key=><label key={key}>{key==='r'?'Crank length (mm)':key==='l'?'Rod length (mm)':'Guide offset (mm)'}<input type="number" step="any" disabled={key==='e'&&draft.mode!=='frame'} value={draft[key]} onChange={e=>{invalidate();setDraft(d=>({...d,[key]:e.target.value}));}}/></label>)}
-   <label>Assembly root<select disabled={draft.mode==='rod'} value={draft.branch} onChange={e=>{invalidate();setDraft(d=>({...d,branch:e.target.value==='1'?1:-1}));}}><option value="1">Positive projection</option><option value="-1">Negative projection</option></select></label>
-   <Button tone="primary" disabled={busy} onClick={()=>void calculate()}>Calculate</Button><Button onClick={reset}>Reset dimensions</Button>
-   <label>{angleName[draft.mode]} (°)<input type="number" min="0" max="360" step="any" value={angle} disabled={!domain} onChange={e=>setAngle(e.target.value)}/></label>
-   <Button disabled={!domain} onClick={commitAngle}>Select exact angle</Button>
-   <label>Angle scrub (°)<input type="range" min="0" max="360" step="1" disabled={!domain} value={degrees(q)} onChange={e=>cursor(radians(Number(e.target.value)))}/></label>
-   <Button disabled={!pose||anglePending} onClick={()=>step(-1)}>Previous degree</Button><Button disabled={!pose||anglePending} onClick={()=>step(1)}>Next degree</Button>
-   {domain&&<label>Geometry event<select value={domain.events.find(e=>e.qRad===q)?.id??''} onChange={e=>{const event=domain.events.find(x=>x.id===e.target.value);if(event)cursor(event.qRad);}}><option value="">Choose an event</option>{domain.events.map(e=><option key={e.id} value={e.id}>{e.kinds.join(', ')}: {degrees(e.qRad).toFixed(2)}°</option>)}</select></label>}
-   {anglePending&&<p role="status">The displayed result belongs to the last selected angle. Select the edited angle before recording.</p>}
-   <Button disabled={!pose||anglePending} onClick={record}>Record this position</Button>
+  <h3>Explore the mechanism</h3><p>Choose dimensions and a grounding arrangement. The angle controls inspect ideal positions, not physical running speed.</p>
+  {cases&&<div className="m04-case-buttons">{cases.map((c,i)=><Button key={i} disabled={session.busy} onClick={()=>void choose(c)}>{c.label}</Button>)}</div>}
+  <div className="m04-workspace"><PositionResults session={session}/><div className="m04-controls">
+   <label>Held member<select value={draft.mode} onChange={e=>setMode(e.target.value as Mode)}>{modes.map(mode=><option key={mode} value={mode}>{names[mode]}</option>)}</select></label>
+   {(['r','l','e'] as const).map(k=><label key={k}>{k==='r'?'Crank length (mm)':k==='l'?'Rod length (mm)':'Guide offset (mm)'}<input type="number" step="any" disabled={k==='e'&&draft.mode!=='frame'} value={draft[k]} onChange={e=>edit(k,e.target.value)}/></label>)}
+   <label>Assembly root<select disabled={draft.mode==='rod'} value={draft.branch} onChange={e=>{const p={...draft,branch:(e.target.value==='1'?1:-1) as 1|-1};setDraft(p);session.invalidate();void calculate(p);}}><option value="1">Positive projection</option><option value="-1">Negative projection</option></select></label>
+   <Button tone="primary" disabled={session.busy} onClick={()=>void calculate()}>Calculate</Button>
+   <Button disabled={session.busy} onClick={()=>void act(()=>session.reset()).then(sync)}>Reset dimensions</Button>
+   <Button disabled={!session.canUndo||session.busy} onClick={()=>void act(()=>session.undo()).then(sync)}>Undo dimensions</Button>
+   <label>{angleName[draft.mode]} (°)<input type="number" min="0" max="360" step="any" value={angle} disabled={!session.domain} onChange={e=>{session.editAngle();setAngle(e.target.value);refresh();}}/></label>
+   <Button disabled={!session.domain} onClick={()=>{try{if(!angle.trim())throw Error();select(radians(Number(angle)));}catch{session.editAngle();session.message='Enter an angle from 0 to 360 degrees.';refresh();}}}>Select exact angle</Button>
+   <label>Angle scrub (°)<input type="range" min="0" max="360" step="1" disabled={!session.domain} value={degrees(session.qRad)} onChange={e=>select(radians(Number(e.target.value)))}/></label>
+   <Button disabled={current?.status!=='valid'} onClick={()=>step(-1)}>Previous degree</Button><Button disabled={current?.status!=='valid'} onClick={()=>step(1)}>Next degree</Button>
+   <label>Display playback speed<select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label>
+   <Button disabled={current?.status!=='valid'||!current.data.locallyDifferentiable||session.domain?.intervals.every(i=>i.minSI===i.maxSI)} onClick={()=>{if(session.playing)session.pause();else session.play();refresh();}}>{session.playing?'Pause':'Play'}</Button>
+   {session.domain&&<label>Geometry event<select value={session.domain.events.find(e=>e.qRad===session.qRad)?.id??''} onChange={e=>{const event=session.domain?.events.find(x=>x.id===e.target.value);if(event)select(event.qRad);}}><option value="">Choose an event</option>{session.domain.events.map(e=><option key={e.id} value={e.id}>{e.kinds.map(eventName).join(', ')}: {degrees(e.qRad).toFixed(2)}°</option>)}</select></label>}
+   <Button disabled={!canRecord} onClick={()=>{const o=session.record();if(o)setRecords(old=>[...old.slice(-29),o]);}}>Record this position</Button>
+   <Button disabled={!canRecord||saving} onClick={()=>void savePose()}>Save to notebook</Button>
+   <Button disabled={!canRecord} onClick={()=>exportGrid(false)}>Download full grid CSV</Button>
+   <Button disabled={!canRecord} onClick={()=>exportGrid(true)}>Download grid and position JSON</Button>
   </div></div>
-  {captures.length>0&&<><h4>Recorded positions (this session)</h4><div className="m04-table"><table><thead><tr><th>Frame</th><th>Input angle (°)</th><th>Relative travel (mm)</th><th>Held member</th></tr></thead><tbody>{captures.map((c,i)=><tr key={i}><td>{names[c.input.parametersSI.mode]}</td><td>{degrees(c.qRad).toPrecision(9)}</td><td>{display(c.pose.s,1000)}</td><td>{c.pose.groundId}</td></tr>)}</tbody></table></div><p>These are calculated observations, not assessment credit.</p><Button onClick={()=>setCaptures([])}>Clear records</Button></>}
+  {notice&&<p role="status">{notice}</p>}
+  {records.length>0&&<><h4>Recorded positions (this session)</h4><ObservationTable records={records}/><Button onClick={()=>setRecords([])}>Clear records</Button></>}
+  <p>Assumptions: ideal rigid planar links and joints; calculated positions, not measurements.</p><Button onClick={()=>window.print()}>Print observations</Button>
  </section>;
 }
+function Guided({entry}:{entry:Entry}){
+ const {session,refresh,act}=usePosition(),cases=activityCases[entry.id]!,fields=activityFields[entry.id]!;
+ const [started,setStarted]=useState(false),[prediction,setPrediction]=useState(''),[predictions,setPredictions]=useState<string[]>([]),[records,setRecords]=useState<Observation[]>([]),[values,setValues]=useState<string[]>(()=>fields.map(()=>'')),[checks,setChecks]=useState<boolean[]|null>(null),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false),[revealed,setRevealed]=useState(false);
+ const next=cases[records.length],needPrediction=predictions.length===0||entry.id==='M04-A002'&&records.length===4&&predictions.length<2;
+ async function loadNext(){if(!next||needPrediction)return;await act(()=>session.load(next.parameters,next));}
+ async function start(){if(entry.id==='M04-A004'){const ok=await act(()=>session.load(cases[0]!.parameters,0));if(ok)setStarted(true);}else{setStarted(true);await loadNext();}}
+ function record(){if(!next||needPrediction)return;const observation=session.record(next);if(!observation){setNotice('Select the required paused configuration or diagnostic first.');return;}setRecords(old=>[...old,observation]);session.invalidate('Select the next configuration.');refresh();setNotice('Observation recorded.');setChecks(null);}
+ function undo(){session.invalidate();setRecords(old=>old.slice(0,-1));setChecks(null);setNotice('Previous observation removed. Select the configuration again.');refresh();}
+ function reset(){session.invalidate();setStarted(false);setPrediction('');setPredictions([]);setRecords([]);setValues(fields.map(()=>''));setChecks(null);setRevealed(false);setNotice('');refresh();}
+ async function save(){if(!checks||records.length!==cases.length)return;setSaving(true);try{const data=guidedData(entry.id,predictions,records,values,buildCommit());await saveChecked('observation','Formative investigation: '+(data.correct?'Correct':'Try again'),data);setNotice('Investigation saved as a formative record.');}catch(e){setNotice(e instanceof Error?e.message:'Notebook unavailable.');}finally{setSaving(false);}}
+ return <article className="m04-card" aria-label={entry.heading}>
+  <h3>{entry.heading}</h3>{predictions.length===0?<Blocks blocks={entry.id==='M04-A001'?entry.prompt.slice(0,3):entry.id==='M04-A002'?entry.prompt.slice(0,1):entry.id==='M04-A003'?[{kind:'paragraph',text:'Use a centered 50 mm crank and 150 mm rod, positive root. Begin in the crank-fixed arrangement at 90°. Predict which body turns, which slides, and which pins stay in place.'}]:[{kind:'paragraph',text:'Use a centered frame-fixed chain, 100 mm crank and 60 mm rod, positive root, at 0°. Will it assemble at 90°? What happens when the two possible positions meet?'}]}/>:<Blocks blocks={entry.prompt}/>}
+  {needPrediction&&<><label>{predictions.length?'Predict the effect of raising the guide by 30 mm':'Your prediction'}<textarea maxLength={1000} rows={3} value={prediction} onChange={e=>setPrediction(e.target.value)}/></label><Button disabled={!prediction.trim()} onClick={()=>{setPredictions(old=>[...old,prediction.trim()]);setPrediction('');setNotice('Prediction recorded. It does not count towards your score.');}}>Check prediction</Button></>}
+  {!needPrediction&&next&&<>{!started?<Button disabled={session.busy} onClick={()=>void start()}>Start at the initial position</Button>:<><p>{'Observation '+(records.length+1)+' of '+cases.length+': '+next.label}</p><Button disabled={session.busy} onClick={()=>void loadNext()}>{entry.id==='M04-A002'&&records.length===4?'Raise guide by 30 mm':('kind' in next.selector?'Select required geometry event':'Select required configuration')}</Button>
+   {session.run&&<PositionResults session={session} plot={false}/>}
+   <Button disabled={session.busy||!session.record(next)} onClick={record}>{next.status==='valid'?'Record this position':'Record diagnostic observation'}</Button></>}</>}
+  {records.length>0&&<><h4>Compare recorded positions ({records.length} of {cases.length})</h4><ObservationTable records={records}/><Button disabled={saving} onClick={undo}>Undo last observation</Button></>}
+  {records.length===cases.length&&<><h4>Explain</h4><ResponseFields fields={fields} values={values} checks={checks} disabled={saving} onChange={(i,v)=>{setValues(old=>old.map((x,k)=>i===k?v:x));setChecks(null);}}/>
+   <Button disabled={saving||values.some(v=>!v.trim())} onClick={()=>setChecks(checkFields(fields,values))}>Check explanation</Button>
+   {checks&&<p role="status">{checks.every(Boolean)?'All required observations and explanations are correct (formative).':'Review the indicated quantities or reasoning and try again.'}</p>}
+   <Button disabled={!checks||saving} onClick={()=>void save()}>Save investigation</Button>
+   <Button disabled={revealed} onClick={()=>setRevealed(true)}>Show expected observations</Button>
+   {revealed&&<div className="m04-reveal"><Blocks blocks={entry.reveal}/></div>}</>}
+  <Button disabled={saving} onClick={reset}>Restart investigation</Button>{notice&&<p role="status">{notice}</p>}
+ </article>;
+}
+type ResponseState={values:string[];hint:number;reveal:boolean;revealStep:number;caseOpened:boolean;checks:boolean[]|null};
+const newResponse=(entry:Entry):ResponseState=>({values:problemFields[entry.id]!.map(()=>''),hint:0,reveal:false,revealStep:0,caseOpened:false,checks:null});
+function Exercise({entry,index,state,onState}:{entry:Entry;index:number;state:ResponseState;onState:(v:ResponseState)=>void}){
+ const [notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
+ const fields=problemFields[entry.id]!,assistance:Assistance={hint:state.hint>0,solution:state.reveal,caseOpened:state.caseOpened};
+ async function save(){if(!state.checks)return;setSaving(true);try{const data=attemptData(entry.id,state.values,assistance,buildCommit());await saveChecked('attempt','Formative response: '+(data.correct?'Correct':'Try again'),data);setNotice('Checked response saved. No independent mastery credit is awarded.');}catch(e){setNotice(e instanceof Error?e.message:'Notebook unavailable.');}finally{setSaving(false);}}
+ return <article className="m04-card">
+  <h3>{entry.heading||(entry.kind==='worked'?'Worked example ':entry.kind==='practice'?'Practice ':'Question ')+(index+1)}</h3>
+  <Blocks blocks={entry.prompt}/>
+  <ResponseFields fields={fields} values={state.values} checks={state.checks} disabled={saving} onChange={(i,v)=>onState({...state,values:state.values.map((x,k)=>k===i?v:x),checks:null})}/>
+  <Button disabled={saving||state.values.some(v=>!v.trim())} onClick={()=>onState({...state,checks:checkFields(fields,state.values)})}>Check response</Button>
+  {state.checks&&<p role="status">{completeFields(fields,state.values)?'Correct response (formative).':'Review the indicated fields, request a hint if needed, and try again.'}</p>}
+  {entry.hints.length>0&&<><Button disabled={saving||state.hint>=entry.hints.length} onClick={()=>onState({...state,hint:state.hint+1,checks:null})}>Next hint</Button>{state.hint>0&&<Blocks blocks={entry.hints[state.hint-1]!.blocks}/>}</>}
+  <Button disabled={saving||state.reveal} onClick={()=>onState({...state,reveal:true,revealStep:1,checks:null})}>{entry.kind==='worked'?'Show worked solution':'Show solution (assisted)'}</Button>
+  {state.reveal&&<div className="m04-reveal"><Blocks blocks={entry.kind==='worked'?entry.reveal.slice(0,state.revealStep):entry.reveal}/>{entry.kind==='worked'&&state.revealStep<entry.reveal.length&&<Button onClick={()=>onState({...state,revealStep:state.revealStep+1})}>Next worked step</Button>}<p>This is a study comparison, not an independently scored attempt.</p></div>}
+  <Button disabled={saving||state.caseOpened} onClick={()=>onState({...state,caseOpened:true,checks:null})}>Explore exact case (assisted)</Button>
+  {state.caseOpened&&<Explore cases={problemCases[entry.id]!}/>}
+  <Button disabled={saving||!state.checks} onClick={()=>void save()}>Save checked response</Button>
+  {notice&&<p role="status">{notice}</p>}
+ </article>;
+}
 export default function Lab({section}:{section:SectionId}){
- const [question,setQuestion]=useState(0);
+ const [question,setQuestion]=useState(0),[responses,setResponses]=useState<Record<string,ResponseState>>({});
  useEffect(()=>setQuestion(0),[section]);
- const routeEntries=entries.filter(e=>e.route===section);
- const selected=routeEntries[Math.min(question,Math.max(0,routeEntries.length-1))];
+ const routeEntries=entries.filter(e=>e.route===section),selected=routeEntries[Math.min(question,Math.max(0,routeEntries.length-1))];
+ const exercise=(e:Entry,i:number)=><Exercise key={e.id} entry={e} index={i} state={responses[e.id]??newResponse(e)} onState={v=>setResponses(old=>({...old,[e.id]:v}))}/>;
  return <div className="m04-lesson" key={section}>
   <Blocks blocks={sectionBlocks[section]}/>
   {section==='intro'&&<Link to="/lab/M04/experiment">Start experiment</Link>}
-  {section==='experiment'&&<><p>Guided completion and observation checking are not yet available. Read the investigations, predict, and use Explore separately.</p>{routeEntries.map((e,i)=><Exercise key={e.id} entry={e} index={i}/>)}<Explore/></>}
-  {section==='solve'&&routeEntries.map((e,i)=><Exercise key={e.id} entry={e} index={i}/>)}
-  {section==='assessment'&&<><p>Practice checking your reasoning against a revealed solution. Independent scoring is not available in this version.</p><nav aria-label="Assessment question">{routeEntries.map((e,i)=><Button key={e.id} tone={question===i?'primary':'secondary'} onClick={()=>setQuestion(i)}>Question {i+1}</Button>)}</nav>{selected&&<Exercise key={selected.id} entry={selected} index={Math.min(question,routeEntries.length-1)}/>}</>}
+  {section==='experiment'&&<>{routeEntries.map(e=><Guided key={e.id} entry={e}/>)}<Explore/></>}
+  {section==='solve'&&routeEntries.map(exercise)}
+  {section==='assessment'&&<><p>Check each part of your response. Hints, solution reveal and exact case exploration are available for study. No independent mastery credit is awarded in this candidate.</p><nav aria-label="Assessment question">{routeEntries.map((e,i)=><Button key={e.id} tone={question===i?'primary':'secondary'} onClick={()=>setQuestion(i)}>Question {i+1}</Button>)}</nav>{selected&&exercise(selected,Math.min(question,routeEntries.length-1))}</>}
  </div>;
 }
