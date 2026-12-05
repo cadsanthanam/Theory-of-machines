@@ -479,13 +479,16 @@ export const problems:readonly Problem[]=immutableJson([
         "text": "Solution — Four-link loop"
       },
       {
-        "kind": "list",
-        "ordered": true,
-        "items": [
-          "The hatched base K is one link and the three moving bars are separate links: n=4. The four circles mark separate binary pins, so j₁=4 and j₂=0.",
-          "Start with 3(4−1)=9 coordinates. The four pins impose 2×4=8 nominal restrictions.",
-          "Mnom=9−8=1. The dimensionless result is one independent local configuration coordinate in a regular feasible assembly with independent constraints. It does not prove any particular bar can rotate completely."
-        ]
+        "kind": "paragraph",
+        "text": "1. The hatched base K is one link and the three moving bars are separate links: n=4. The four circles mark separate binary pins, so j₁=4 and j₂=0."
+      },
+      {
+        "kind": "paragraph",
+        "text": "2. Start with 3(4−1)=9 coordinates. The four pins impose 2×4=8 nominal restrictions."
+      },
+      {
+        "kind": "paragraph",
+        "text": "3. Mnom=9−8=1. The dimensionless result is one independent local configuration coordinate in a regular feasible assembly with independent constraints. It does not prove any particular bar can rotate completely."
       }
     ],
     "reserve": false
@@ -526,13 +529,16 @@ export const problems:readonly Problem[]=immutableJson([
         "text": "Solution — Shared-pin linkage"
       },
       {
-        "kind": "list",
-        "ordered": true,
-        "items": [
-          "K and the three moving arms are separate bodies, n=4. There are two ordinary binary pins and one common pin F; the physical count is 3.",
-          "The shared pin joins three members, giving 3−1=2 equivalents. Hence j₁=1+1+2=4, j₂=0.",
-          "Mnom=3(4−1)−2(4)=9−8=1. In a regular assembled triangle with the free arm attached at F, the free arm can pivot while a triangle side need not be a suitable input. The count is conditional."
-        ]
+        "kind": "paragraph",
+        "text": "1. K and the three moving arms are separate bodies, n=4. There are two ordinary binary pins and one common pin F; the physical count is 3."
+      },
+      {
+        "kind": "paragraph",
+        "text": "2. The shared pin joins three members, giving 3−1=2 equivalents. Hence j₁=1+1+2=4, j₂=0."
+      },
+      {
+        "kind": "paragraph",
+        "text": "3. Mnom=3(4−1)−2(4)=9−8=1. In a regular assembled triangle with the free arm attached at F, the free arm can pivot while a triangle side need not be a suitable input. The count is conditional."
       }
     ],
     "reserve": false
@@ -573,13 +579,16 @@ export const problems:readonly Problem[]=immutableJson([
         "text": "Solution — Disk and guide"
       },
       {
-        "kind": "list",
-        "ordered": true,
-        "items": [
-          "Count the fixed guide and disk as separate bodies, n=2. A maintained smooth contact is not a pin or a prismatic pair, so j₁=0, j₂=1.",
-          "The disk starts with three coordinates. The maintained contact removes one nominal normal coordinate.",
-          "Mnom=3(2−1)−1=2. The disk can translate along the straight guide and rotate about its centre; no rolling-without-slip condition was imposed."
-        ]
+        "kind": "paragraph",
+        "text": "1. Count the fixed guide and disk as separate bodies, n=2. A maintained smooth contact is not a pin or a prismatic pair, so j₁=0, j₂=1."
+      },
+      {
+        "kind": "paragraph",
+        "text": "2. The disk starts with three coordinates. The maintained contact removes one nominal normal coordinate."
+      },
+      {
+        "kind": "paragraph",
+        "text": "3. Mnom=3(2−1)−1=2. The disk can translate along the straight guide and rotate about its centre; no rolling-without-slip condition was imposed."
       }
     ],
     "reserve": false
@@ -620,13 +629,16 @@ export const problems:readonly Problem[]=immutableJson([
         "text": "Solution — Double guide"
       },
       {
-        "kind": "list",
-        "ordered": true,
-        "items": [
-          "The block and the frame give n=2. Both physical guides are prismatic; j₁=2, j₂=0.",
-          "The formal count is Mnom=3(2−1)−2(2)=−1. Each guide prescribes the same transverse coordinate and orientation, y=0 and θ=0.",
-          "Only two independent restrictions remain. x is free, giving one actual finite local freedom. The negative nominal number is not negative physical motion."
-        ]
+        "kind": "paragraph",
+        "text": "1. The block and the frame give n=2. Both physical guides are prismatic; j₁=2, j₂=0."
+      },
+      {
+        "kind": "paragraph",
+        "text": "2. The formal count is Mnom=3(2−1)−2(2)=−1. Each guide prescribes the same transverse coordinate and orientation, y=0 and θ=0."
+      },
+      {
+        "kind": "paragraph",
+        "text": "3. Only two independent restrictions remain. x is free, giving one actual finite local freedom. The negative nominal number is not negative physical motion."
       }
     ],
     "reserve": false
@@ -2422,7 +2434,12 @@ export const guidedReveal=immutableJson({
   "M02-A004/F14-observation": [
     {
       "kind": "paragraph",
-      "text": "Triangle B: nominal 0, instantaneous 1, finite local 0. The first-order direction does not extend to finite movement. ![Dashed first-order direction only.](../assets/m02-d04-tangent-solution.svg)"
+      "text": "Triangle B: nominal 0, instantaneous 1, finite local 0. The first-order direction does not extend to finite movement."
+    },
+    {
+      "kind": "figure",
+      "file": "m02-d04-tangent-solution.svg",
+      "text": "Dashed first-order direction only."
     }
   ],
   "M02-A004/F15-diagnostic": [

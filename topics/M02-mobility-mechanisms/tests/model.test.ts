@@ -30,14 +30,14 @@ describe('M02 independent fixture comparison',()=>{
   expect([reversed.j1,reversed.j2,reversed.Cnom,reversed.connected]).toEqual([v.j1,v.j2,v.Cnom,v.connected]);
  });
  it('strict snapshot and no arbitrary topology admission',()=>{
-  const s=snapshot();for(const bad of [null,[],{}, {...s,extra:1},{...s,modelVersion:'0.1.0-draft'},{...s,solverConfig:{x:1}},{...s,parametersSI:{caseId:'F01'}},{...s,parametersSI:{caseId:'M02-F01',n:4}},{...s,parametersSI:{caseId:NaN}},{...s,parametersSI:{caseId:undefined}},{...s,parametersSI:new Date()},{...s,parametersSI:[,]}]){
+  const s=snapshot();for(const bad of [null,[],{}, {...s,extra:1},{...s,modelVersion:'0.1.0-draft'},{...s,solverConfig:{x:1}},{...s,parametersSI:{caseId:'F01'}},{...s,parametersSI:{caseId:'M02-F01',n:4}},{...s,parametersSI:{caseId:NaN}},{...s,parametersSI:{caseId:undefined}},{...s,parametersSI:new Date()},{...s,parametersSI:new Array(1)}]){
    expect(()=>validateSnapshot(bad)).toThrow();
    expect(mobilityModel.solve(bad as ReturnType<typeof snapshot>).status).toBe('invalid-input');
   }
  });
  it('rejects malformed incidence records',()=>{
   const joint={id:'J1',type:'R',members:[0,1]};
-  for(const bad of [{n:0,ground:0,joints:[]},{n:13,ground:0,joints:[]},{n:2,ground:1,joints:[]},{n:2,ground:0,joints:[{...joint,members:[0,0]}]},{n:2,ground:0,joints:[{...joint,members:[0,2]}]},{n:2,ground:0,joints:[joint,joint]},{n:3,ground:0,joints:[{...joint,type:'P',members:[0,1,2]}]},{n:2,ground:0,joints:[{...joint,type:'X'}]},{n:2,ground:0,joints:[,]}])expect(()=>inventory(bad)).toThrow();
+  for(const bad of [{n:0,ground:0,joints:[]},{n:13,ground:0,joints:[]},{n:2,ground:1,joints:[]},{n:2,ground:0,joints:[{...joint,members:[0,0]}]},{n:2,ground:0,joints:[{...joint,members:[0,2]}]},{n:2,ground:0,joints:[joint,joint]},{n:3,ground:0,joints:[{...joint,type:'P',members:[0,1,2]}]},{n:2,ground:0,joints:[{...joint,type:'X'}]},{n:2,ground:0,joints:new Array(1)}])expect(()=>inventory(bad)).toThrow();
  });
  it('immutable static identity, no cursor/query',async()=>{
   const run=await runCase('M02-F01');
