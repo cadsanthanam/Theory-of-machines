@@ -32,6 +32,11 @@ export function validateFourBarParameters(raw:unknown):FourBarParameters{
   if(v.branch!==1&&v.branch!==-1)throw Error('Invalid assembly branch');
   return immutableJson({lengthsSI,groundIndex,inputIndex,branch:v.branch,couplerU:grid(v.couplerU,20,-20,40),couplerV:grid(v.couplerV,20,-20,20)});
 }
+// Exact lattice arithmetic for diagnostic observations, not a moving pose.
+export function latticeMargins(raw:unknown):{closureMarginSI:number;grashofMarginSI:number|null}{
+  const p=validateFourBarParameters(raw),[s,j,k,l]=p.lengthsSI.map(x=>Math.round(x*1000)).sort((a,b)=>a-b) as [number,number,number,number];
+  const C=s+j+k-l;return {closureMarginSI:C/1000,grashofMarginSI:C>0?(j+k-s-l)/1000:null};
+}
 export function validateFourBarSnapshot(raw:unknown):Snapshot<FourBarParameters>{
   const v=immutableJson(raw);
   if(!exact(v,['topicId','modelId','modelVersion','schemaVersion','conventionId','parametersSI','solverConfig'])||v.topicId!=='M03'||v.modelId!==modelId||v.modelVersion!==modelVersion||v.schemaVersion!==1||v.conventionId!==conventionId||!exact(v.solverConfig,['sampleStepRad'])||v.solverConfig.sampleStepRad!==sampleStepRad)throw Error('Invalid four-bar snapshot');
