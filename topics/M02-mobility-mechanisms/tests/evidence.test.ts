@@ -10,7 +10,6 @@ describe('M02 evidence and links',()=>{
   const run=await runCase('M02-F07');expect(await revalidateRun(run)).toEqual(run);expect(resultCSV(run)).toContain(',-1,2,1,1,');
   await expect(revalidateRun({...run,runId:'x'})).rejects.toThrow();
   await expect(revalidateRun(await runCase('M02-F15'))).rejects.toThrow();
-  expect(()=>resultCSV(awaitNever())).toThrow();
   const protectedRun=await runCase('M02-F09');expect(()=>resultCSV(protectedRun)).toThrow();
  });
  it('guided prediction and observation are separate; wrong prediction not penalized',async()=>{
@@ -29,4 +28,3 @@ describe('M02 evidence and links',()=>{
   await expect(inspectNotebookRecord({...record,data:{...record.data,run:{...run,runId:'x'}}})).rejects.toThrow();
  });
 });
-function awaitNever():never{throw Error('No run');}

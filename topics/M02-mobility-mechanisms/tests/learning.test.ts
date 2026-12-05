@@ -9,7 +9,7 @@ describe('M02 exact learning contracts',()=>{
   expect(problems).toHaveLength(16);expect(activities).toHaveLength(4);
   expect(activities.flatMap(a=>a.cases)).toHaveLength(10);expect(artwork).toHaveLength(23);
   expect(Object.keys(assetUrls)).toHaveLength(53);expect(Object.keys(assetBlobs)).toHaveLength(53);expect(Object.keys(teachingArtwork)).toHaveLength(7);
-  expect(problems.every(p=>sourceSpans[p.id+'/question' as keyof typeof sourceSpans]&&p.hints.length===2&&p.solution.length>0)).toBe(true);
+  expect(problems.every(p=>sourceSpans[p.id+'/question']&&p.hints.length===2&&p.solution.length>0)).toBe(true);
   expect(initialExplore.some(id=>protectedCase(id))).toBe(false);
  });
  for(const p of problems)it(p.id+' exact answer contract',()=>{
@@ -25,7 +25,7 @@ describe('M02 exact learning contracts',()=>{
   for(const [raw,want] of [['  −1 ', -1],['+120',120],['-0',0],['0001',1],['-120',-120]] as const)expect(parseInteger(raw)).toBe(want);
   for(const raw of ['','1.0','1e0','Infinity','121','-121','00001','+ 1','1mm','1−',1,null])expect(parseInteger(raw)).toBeUndefined();
  });
- it('all nine reference anchors for the ternary and quaternary cases and binary rule',()=>{
+ it('all seven possible anchors in the ternary and quaternary guided cases',()=>{
   for(const [id,joint,members] of [['M02-F03','J3',[1,2,3]],['M02-F10','J1',[0,1,2,3]]] as const)for(const anchor of members){
    const edges=members.filter(m=>m!==anchor).map(m=>[m,anchor].sort((a,b)=>a-b).join(':'));
    expect(checkStar(id,joint,String(anchor),edges)).toBe(true);expect(checkStar(id,joint,String(anchor),[...edges,edges[0]])).toBe(false);

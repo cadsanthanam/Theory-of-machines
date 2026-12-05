@@ -7,7 +7,7 @@ export type Field = {key:string;label:string;kind:'integer'|'body'|'joint'|'bodi
 export interface Problem {id:string;caseId:string;kind:'worked-not-scored'|'practice'|'assessment';objective:string;title:string;question:string;figure:string;alt:string;fields:Field[];hints:Block[][];feedback:Block[];solution:Block[];reserve:boolean}
 export interface Activity {id:string;objective:string;title:string;cases:string[];initial:string;instructions:Block[];observations:{caseId:string;fields:Field[];diagnostic:boolean}[];comparison?:Field}
 export const objectives=immutableJson([{id:'LO1',title:'Identify rigid links and physical joint locations'},{id:'LO2',title:'Convert common pins to binary equivalents'},{id:'LO3',title:'Calculate signed nominal planar mobility'},{id:'LO4',title:'Interpret exceptional constraints and configurations'}]);
-export const reading=immutableJson({
+export const reading:{intro:Block[];concepts:{id:string;blocks:Block[]}[];summary:Block[];experiment:Block[];explore:Block[];worked:Block[];practice:Block[];assessment:Block[];reserve:Block[]}=immutableJson({
   "intro": [
     {
       "kind": "paragraph",
@@ -442,7 +442,7 @@ export const reading=immutableJson({
     }
   ]
 });
-export const problems=immutableJson([
+export const problems:readonly Problem[]=immutableJson([
   {
     "id": "M02-P001",
     "caseId": "M02-F01",
@@ -1781,7 +1781,7 @@ export const problems=immutableJson([
     "reserve": true
   }
 ] satisfies Problem[]);
-export const activities=immutableJson([
+export const activities:readonly Activity[]=immutableJson([
   {
     "id": "M02-A001",
     "objective": "LO1",
@@ -2439,7 +2439,7 @@ export const guidedReveal=immutableJson({
   ]
 } satisfies Record<string,Block[]>);
 export const reasonAnswers:Readonly<Record<string,string>>=immutableJson({"feasible-regular-independent":"independent","common-pin-star":"star","maintained-normal-only":"normal-only","open-chain-valid":"open-valid","disconnected-from-ground":"ground-path","repeated-constraints":"repeat","incompatible-offsets":"conflict","singular-tangent-not-finite":"singular","ground-one-added":"one-added"});
-export const sourceSpans=immutableJson({
+export const sourceSpans:Readonly<Record<string,readonly number[]>>=immutableJson({
   "intro/application": [
     7,
     23

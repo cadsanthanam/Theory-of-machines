@@ -13,6 +13,7 @@ test('M02 neutral prediction and static diagnostic admission',async({page})=>{
  await page.getByRole('button',{name:'Submit prediction'}).click();
  await expect(page.getByRole('heading',{name:'Mobility ledger'})).toBeVisible();
  await expect(page.getByText('Nominal count is negative',{exact:false})).toBeVisible();
+ page.once('dialog',d=>d.accept());
  await page.getByLabel('Arrangement',{exact:true}).selectOption('M02-F15');
  await expect(page.getByRole('heading',{name:'Guide arrangement B'})).toBeVisible();
  await expect(page.getByText('No assembly: the specified guides require incompatible offsets.')).toHaveCount(0);

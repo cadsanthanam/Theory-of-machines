@@ -60,7 +60,7 @@ export function validPrediction(activityId:string,caseId:string,raw:unknown):boo
 export interface StarResponse {anchor:string;edges:string[]}
 function validStarPrediction(caseId:string,jointId:string,raw:unknown):boolean{
  // Prediction can be wrong; preserve a bounded selection from actual member pairs.
- const j=findCase(caseId)?.joints.find(x=>x.id===jointId&&x.type==='R'&&x.members.length>2);
+ const j=findCase(caseId)?.joints.find(x=>x.id===jointId&&x.type==='R');
  if(!j||!exact(raw,['anchor','edges'])||typeof raw.anchor!=='string'||!j.members.map(String).includes(raw.anchor)||!Array.isArray(raw.edges)||new Set(raw.edges).size!==raw.edges.length)return false;
  const all:string[]=[];for(const x of j.members)for(const y of j.members)if(x<y)all.push(x+':'+y);
  return raw.edges.every(e=>typeof e==='string'&&all.includes(e));
@@ -110,7 +110,7 @@ export async function saveActivity(activityId:string,captures:readonly Capture[]
  await addRecord({topic:title,kind:'observation',note:'Completed investigation',data:immutableJson({...base('activity',appCommit),activityId,captures:current,diagnostic,comparison})});
 }
 function rowsFor(run:MobilityRun):[string,string][]{
- const d=validData(run);return [['Arrangement',findCase(run.input.parametersSI.caseId)!.name],['Rigid links',String(d.n)],['Physical joint locations',String(d.physicalJoints)],['One-freedom pairs',String(d.j1)],['Maintained smooth contacts',String(d.j2)],['Nominal scalar constraints',String(d.Cnom)],['Signed nominal mobility',String(d.Mnom)],['Instantaneous freedom',d.instantaneousDOF===undefined?'Not established or not applicable':String(d.instantaneousDOF)],['Finite local freedom',d.finiteDOF===undefined?'Not established or not applicable':String(d.finiteDOF)]];
+ const d=validData(run),id=run.input.parametersSI.caseId,c=findCase(id)!;return [['Arrangement',c.name],['Assumptions','Ideal rigid planar links and ideal joint restrictions; smooth contacts are maintained, with no no-slip condition.'],['Physical connections',c.joints.map(j=>jointLabel(id,j.id)+': '+j.members.map(b=>bodyLabel(id,b)).join('–')).join('; ')||'No physical joints'],...(c.geometrySI?[['Exact SI geometry',canonicalJson(c.geometrySI)] as [string,string]]:[]),['Rigid links',String(d.n)],['Physical joint locations',String(d.physicalJoints)],['One-freedom pairs',String(d.j1)],['Maintained smooth contacts',String(d.j2)],['Nominal scalar constraints',String(d.Cnom)],['Signed nominal mobility',String(d.Mnom)],['Instantaneous freedom',d.instantaneousDOF===undefined?'Not established or not applicable':String(d.instantaneousDOF)],['Finite local freedom',d.finiteDOF===undefined?'Not established or not applicable':String(d.finiteDOF)]];
 }
 function responseRows(activityId:string,c:Capture):[string,string][]{
  const fields=activities.find(a=>a.id===activityId)!.observations.find(x=>x.caseId===c.caseId)!.fields;

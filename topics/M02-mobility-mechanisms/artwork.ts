@@ -1,4 +1,5 @@
 // All 53 original B06 SVGs explicitly classified; only requested role is rendered.
+import {immutableJson} from '../../src/shared/scientific-run';
 export const assetUrls:Readonly<Record<string,string>>=Object.freeze({"m02-d00.svg":new URL('./assets/m02-d00.svg',import.meta.url).href,
 "m02-d02-binary.svg":new URL('./assets/m02-d02-binary.svg',import.meta.url).href,
 "m02-d02-quaternary-solution.svg":new URL('./assets/m02-d02-quaternary-solution.svg',import.meta.url).href,
@@ -108,7 +109,7 @@ export const assetBlobs:Readonly<Record<string,string>>=Object.freeze({
   "m02-f23.svg": "2d8d9eaf17c78ddbc0db1b9a729cdefc15d2a816"
 });
 export interface CaseArtwork {case:string;primary:string;incidence:string;bodyLabels:Record<string,number>;jointLabels:Record<string,string>;accessibleDescription:string;incidenceDescription:string;metric:boolean}
-export const artwork:readonly CaseArtwork[]=[
+export const artwork:readonly CaseArtwork[]=immutableJson([
   {
     "case": "M02-F01",
     "primary": "m02-f01.svg",
@@ -526,7 +527,7 @@ export const artwork:readonly CaseArtwork[]=[
     "incidenceDescription": "Hatched K is the fixed support. A (pin) connects K, R. C (pin) connects R, V. B (pin) connects V, K.",
     "metric": true
   }
-];
+]);
 export const teachingArtwork:Readonly<Record<string,'concept'|'solution'>>=Object.freeze({
   "m02-d00.svg": "concept",
   "m02-d02-binary.svg": "concept",

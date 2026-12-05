@@ -87,14 +87,22 @@ function solve(input:Snapshot<Parameters>):Outcome<MobilityResult>{
   if(!v.connected)return {status:'unsupported',data:tagged({...v,geometryClass:'disconnected',actualMobilityApplicability:'unsupported-assembly'},'diagnostic-only'),diagnostics:[{code:'DISCONNECTED_GRAPH',message:'Not one grounded mechanism: at least one body has no connection to the frame.',fields:['parametersSI.caseId']}]};
   const Mnom=v.freeCoordinates-v.Cnom,nominalClass:NominalClass=c.n===1?'frame-only':Mnom>0?'nominal-positive':Mnom===0?'nominal-zero':'nominal-excess';
   const nominal={...v,Mnom,nominalClass};
-  if(caseId==='M02-F15')return {status:'infeasible',data:tagged({...nominal,geometryClass:'incompatible',actualMobilityApplicability:'no-assembly'},'diagnostic-only'),diagnostics:[{code:'INCOMPATIBLE_GUIDES',message:'No assembly: the specified guides require incompatible offsets.',fields:['parametersSI.caseId']}]};
+  if(caseId==='M02-F15'){
+   const guide=c.geometrySI;if(guide?.kind!=='guides'||guide.guideNormalOffsets_m[0]===guide.guideNormalOffsets_m[1])throw Error('Invalid incompatible guide catalogue.');
+   return {status:'infeasible',data:tagged({...nominal,geometryClass:'incompatible',actualMobilityApplicability:'no-assembly'},'diagnostic-only'),diagnostics:[{code:'INCOMPATIBLE_GUIDES',message:'No assembly: the specified guides require incompatible offsets.',fields:['parametersSI.caseId']}]};}
   // §2.4: identical y=0 and theta=0 guide constraints have two independent rows.
-  if(caseId==='M02-F07')return {status:'valid',data:tagged({...nominal,geometryClass:'redundant-compatible',actualMobilityApplicability:'specific-exact-geometry',rank:2,instantaneousDOF:v.freeCoordinates-2,finiteDOF:1},'valid'),diagnostics:[]};
+  if(caseId==='M02-F07'){
+   const guide=c.geometrySI;if(guide?.kind!=='guides'||guide.guideNormalOffsets_m[0]!==guide.guideNormalOffsets_m[1]||guide.orientation_rad!==0||guide.guideAxis[0]!==1||guide.guideAxis[1]!==0)throw Error('Invalid compatible guide catalogue.');
+   return {status:'valid',data:tagged({...nominal,geometryClass:'redundant-compatible',actualMobilityApplicability:'specific-exact-geometry',rank:2,instantaneousDOF:v.freeCoordinates-2,finiteDOF:1},'valid'),diagnostics:[]};
+  }
   // §2.4 exact named triangles, no general closure or rank solver.
   // d = fixed pivot separation in m, a2/b2 = squared bar lengths in m².
   if(caseId==='M02-F05'||caseId==='M02-F14'||caseId==='M02-F23'){
-   const d=caseId==='M02-F23'?3:2,a2=caseId==='M02-F05'?2:1,b2=caseId==='M02-F05'?2:caseId==='M02-F23'?4:1;
+   const geometry=c.geometrySI;
+   if(geometry?.kind!=='triangle'||geometry.A_m[0]!==0||geometry.A_m[1]!==0||geometry.B_m[1]!==0)throw Error('Invalid triangle catalogue.');
+   const d=geometry.B_m[0],[a2,b2]=geometry.squaredLengths_m2;
    const X=(d*d+a2-b2)/(2*d),Y2=a2-X*X;
+   if(d<=0||Y2<0||geometry.C_m[0]!==X||geometry.C_m[1]**2!==Y2)throw Error('Inconsistent exact triangle catalogue.');
    // At these exact feasible poses the two angular rows have determinant -dY.
    // Each circle intersection is isolated; at Y=0 only first-order nullity survives.
    const rank=Y2===0?5:6;
