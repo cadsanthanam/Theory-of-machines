@@ -1,0 +1,58 @@
+{
+  "status": "isolated candidate checks only",
+  "baseline": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "modelId": "M03-planar-four-bar-exact",
+  "modelVersion": "1.3.0-draft",
+  "sourceBlobs": {
+    "domain.ts": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b",
+    "model.ts": "2a1d250bae2985ce4c052533931f79ba669929ae",
+    "tests/lattice-isolated.cjs": "1fe75d3d818283afda76ff78fa7c446740b73a69",
+    "shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "draft/fixtures.json": "e68a977b84213d36aaf4d7f94036b11bac90c0dc"
+  },
+  "fixtureProjectionSha256": "51a4dbab2c0b50df18e44036e6edab316e84a29d7e27bb23b84b54daeeff48a8",
+  "environment": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "pinnedNode": "24.23.0",
+    "pinnedNpm": "11.21.3",
+    "gitNetwork": "DNS blocked"
+  },
+  "commands": [
+    {
+      "command": "tsc --target es2022 --module commonjs --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --noUnusedParameters --outDir compiled topics/M03-four-bar/model.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "node topics/M03-four-bar/tests/lattice-isolated.cjs ./compiled/topics/M03-four-bar ./projection.json > isolated-results.json",
+      "exitCode": 0
+    }
+  ],
+  "checks": {
+    "currentFixtureStatusClassification": 61,
+    "historicalFixtureCompatibility": 24,
+    "seededAndSpecialConfigurations": 1114,
+    "regularOracleComparisons": 1731,
+    "tangentChecks": 2208,
+    "nearEventExclusionChecks": 4416,
+    "invalidSchemaChecks": 8,
+    "reflectionChecks": 5,
+    "identityChecks": 5,
+    "seamChecked": true,
+    "assertionFailures": 0,
+    "maxPointErrorM": 7.563394355258879e-16,
+    "maxAngleErrorRad": 1.3766765505351941e-14,
+    "maxResidualM": 2.220446049250313e-16
+  },
+  "notExecuted": [
+    "pinned npm ci",
+    "Vitest",
+    "Playwright",
+    "complete stored numerical fixture comparison",
+    "independent exact guard-side boundary qualification",
+    "browser and accessibility",
+    "continuous owner"
+  ],
+  "limitations": "Status/classification projection and semantic event selectors; independent triangle-bearing oracle checks admitted regular poses. Historical records were not rewritten. Near-event checks allow singular/infeasible/unsupported rather than certifying exact status. Counts are assertion families, not Vitest test counts."
+}
