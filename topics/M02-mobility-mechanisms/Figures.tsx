@@ -79,7 +79,7 @@ export function Ledger({caseId,data,diagnostic=false}:{caseId:string;data:Partia
  if(data.rank!==undefined)counts.push(['Rank of exact constraint differential',data.rank]);
  if(data.instantaneousDOF!==undefined)counts.push(['Instantaneous freedom',data.instantaneousDOF]);
  if(data.finiteDOF!==undefined)counts.push(['Finite local freedom',data.finiteDOF]);
- return <section aria-label={diagnostic?'Diagnostic inventory':'Mobility results'}><h3>{diagnostic?'Diagnostic inventory — not a valid assembly result':'Mobility ledger'}</h3><dl className="m02-ledger">{counts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v??'Not applicable'}</dd></div>)}</dl>
+ return <section aria-live="polite" aria-label={diagnostic?'Diagnostic inventory':'Mobility results'}><h3>{diagnostic?'Diagnostic inventory — not a valid assembly result':'Mobility ledger'}</h3><dl className="m02-ledger">{counts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v??'Not applicable'}</dd></div>)}</dl>
  {!diagnostic&&data.Mnom!==undefined&&<p className="m02-formula">Mnom = 3({data.n} − 1) − 2({data.j1}) − {data.j2} = {data.Mnom}</p>}
  {data.actualMobilityApplicability==='not-established'&&<p>This is a nominal count. It equals local mobility only if the assembly exists and the constraints are independent.</p>}
  {data.actualMobilityApplicability==='frame-only'&&<p>No moving bodies; this is a frame, not a mechanism.</p>}

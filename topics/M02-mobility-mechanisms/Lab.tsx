@@ -73,15 +73,15 @@ export default function Lab({section}:{section:SectionId}){
   if(!confirmed&&problem.kind!=='worked-not-scored'&&!exposed.includes(problem.id)&&!window.confirm('Study this arrangement? The answer will be revealed.'))return;
   expose(problem.id);setPendingLink(null);setLinkError('');
   setAllowedStudy(old=>old.includes(problem.caseId)?old:[...old,problem.caseId]);setMode('explore');clearCurrent();setBaseline(null);session.clearHistory();
-  processed.current=encodeCase(problem.caseId);
+  processed.current='?case='+encodeCase(problem.caseId);
   void session.select(problem.caseId,[...initialExplore,...allowedStudy,problem.caseId]);navigate(studyPath(problem.caseId));
  }
  useEffect(()=>{
   if(section!=='experiment')return;
   const params=new URLSearchParams(location.search),encoded=params.get('case');
   if(!encoded&&!params.has('case')){processed.current='';setPendingLink(null);setLinkError('');return;}
-  if(encoded===processed.current)return;
-  processed.current=encoded??'';
+  if(location.search===processed.current)return;
+  processed.current=location.search;
   try{
    if(params.getAll('case').length!==1||[...params.keys()].some(k=>k!=='case'))throw Error('Invalid case link.');
    const id=decodeCase(encoded),p=protectedCase(id);
@@ -129,26 +129,26 @@ export default function Lab({section}:{section:SectionId}){
  {section==='experiment'&&<><h2>Investigate mechanism mobility</h2><Blocks blocks={mode==='guided'?reading.experiment:reading.explore}/>
  {linkError&&<div><p role="alert">{linkError}</p><button onClick={()=>{setLinkError('');setMode('guided');clearCurrent();void session.select(activity.initial,activity.cases);navigate('/lab/M02/experiment');}}>Return to the starting arrangement</button></div>}{pendingLink&&<div><p>Study a reserved arrangement? Opening it reveals its answer.</p><button onClick={()=>{const p=protectedCase(pendingLink);if(p)openStudy(p,true);}}>Study this case (reveals answer)</button><button onClick={()=>{setPendingLink(null);navigate('/lab/M02/experiment');}}>Cancel</button></div>}
  {!pendingLink&&<><div className="m02-actions"><button aria-pressed={mode==='guided'} disabled={busy} onClick={()=>changeMode('guided')}>Guided</button><button aria-pressed={mode==='explore'} disabled={busy} onClick={()=>changeMode('explore')}>Explore</button></div>
- {mode==='guided'&&<><label>Investigation<select value={activityId} disabled={busy} onChange={e=>changeActivity(e.target.value)}>{activities.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label><p>{predictionPrompts[activity.id]}</p>{savedActivities.includes(activityId)&&<details><summary>Review investigation instructions</summary><Blocks blocks={activity.instructions} role="teaching"/></details>}</>}
- <Workspace layout="calculation-first" primary={<>{!linkError&&!pendingLink&&state.phase!=='failed'&&state.phase!=='pending'&&<><h3>{currentName??'Arrangement'}</h3><CaseFigure key={caseId+(submitted?':observe':':predict')} caseId={caseId} fields={mode==='guided'&&activeObservation?(submitted?observationFields:predictionFields(activityId,caseId)):[]} response={submitted?observation:prediction} onChange={v=>{if(submitted){if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);}else{if(v.commonJoint!==prediction.commonJoint)setStar(emptyStar());setPrediction(v);}setSavedCurrent(false);}} {...(visible&&current?{data:current}:{})} disabled={busy}/></>}
+ {mode==='guided'&&<><label>Investigation<select value={activityId} disabled={busy} onChange={e=>changeActivity(e.target.value)}>{activities.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label><p>{predictionPrompts[activity.id]}</p>{savedActivities.includes(activityId)&&<details><summary>Review investigation instructions</summary><Blocks blocks={activity.instructions} role="solution"/></details>}</>}
+ <Workspace layout="calculation-first" primary={<>{!linkError&&!pendingLink&&state.phase!=='failed'&&state.phase!=='pending'&&<><h3>{currentName??'Arrangement'}</h3><CaseFigure key={caseId+(submitted?':observe':':predict')} caseId={caseId} fields={mode==='guided'&&activeObservation?(submitted?observationFields:predictionFields(activityId,caseId)):[]} response={submitted?observation:prediction} onChange={v=>{if(submitted){if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);setSavedRecord(null);}else{if(v.commonJoint!==prediction.commonJoint)setStar(emptyStar());setPrediction(v);}setSavedCurrent(false);}} {...(visible&&current?{data:current}:{})} disabled={busy}/></>}
  {visible&&state.phase==='ready'&&current&&<Ledger caseId={caseId} data={current}/>}
  {visible&&state.phase==='diagnostic'&&state.diagnostic?.data&&<Ledger caseId={caseId} data={state.diagnostic.data} diagnostic/>}
  {state.phase==='failed'&&!linkError&&<p role="alert">{state.message}</p>}
  {state.phase==='pending'&&!pendingLink&&<p role="status">Preparing arrangement…</p>}
- {!visible&&<p>Submit your prediction to view the mobility ledger.</p>}</>}
+ {mode==='guided'&&!visible&&state.phase!=='failed'&&<p>Submit your prediction to view the mobility ledger.</p>}</>}
  inspector={<><label>Arrangement<select value={caseId} disabled={busy} onChange={e=>selectCase(e.target.value)}>{allowed.map(id=><option key={id} value={id}>{mode==='guided'?guidedNames[id]??findCase(id)?.name:findCase(id)?.name}</option>)}</select></label>
  <div className="m02-actions"><button disabled={busy} onClick={()=>{if(confirmDiscard()){clearCurrent();clearCaseLink();void session.reset(mode==='guided'?activity.initial:'M02-F01',allowed);}}}>Reset</button><button disabled={busy||!state.history.length||!allowed.includes(state.history.at(-1)??'')} onClick={()=>{if(confirmDiscard()){clearCurrent();clearCaseLink();void session.undo(allowed);}}}>Undo</button></div>
  {!pendingLink&&!linkError&&mode==='guided'&&activeObservation&&state.phase!=='failed'&&(!submitted?<><h3>Prediction</h3><Fields caseId={caseId} fields={predictionFields(activityId,caseId)} value={prediction} onChange={v=>{if(v.commonJoint!==prediction.commonJoint)setStar(emptyStar());setPrediction(v);setSavedCurrent(false);}}/>
  {activityId==='M02-A002'&&<StarFields caseId={caseId} jointId={String(prediction.commonJoint??'')} anchor={star.anchor} edges={star.edges} onChange={(anchor,edges)=>{setStar({anchor,edges});setSavedCurrent(false);}}/>}
  <button disabled={busy||state.phase==='pending'||state.phase==='failed'} onClick={submitPrediction}>Submit prediction</button></>:<>
  <h3>Observation</h3><Fields caseId={caseId} fields={observationFields} value={observation} onChange={v=>{if(v.commonJoint!==observation.commonJoint)setObservedStar(emptyStar());setObservation(v);setSavedCurrent(false);setSavedRecord(null);}} disabled={busy}/>
- {activityId==='M02-A002'&&<StarFields caseId={caseId} jointId={String(observation.commonJoint??'')} anchor={observedStar.anchor} edges={observedStar.edges} onChange={(anchor,edges)=>{setObservedStar({anchor,edges});setSavedCurrent(false);}} disabled={busy}/>}
+ {activityId==='M02-A002'&&<StarFields caseId={caseId} jointId={String(observation.commonJoint??'')} anchor={observedStar.anchor} edges={observedStar.edges} onChange={(anchor,edges)=>{setObservedStar({anchor,edges});setSavedCurrent(false);setSavedRecord(null);}} disabled={busy}/>}
  {visible&&activityId==='M02-A004'&&<Blocks blocks={guidedReveal['M02-A004/'+caseId.slice(-3)+(activeObservation.diagnostic?'-diagnostic':'-observation')]??[]} role="solution"/>}
  </>)}
  {visible&&mode==='explore'&&!protectedCase(caseId)&&(state.run||caseId==='M02-F15'&&state.phase==='diagnostic')&&<fieldset disabled={busy} className="m02-fields"><legend>Record your investigation</legend>{(['prediction','observation','conclusion'] as const).map(key=><label key={key}>{key==='prediction'?'Prediction (if recorded before inspecting)':key==='observation'?'Observation':'Physical explanation'}<textarea maxLength={2000} value={study[key]} onChange={e=>{setStudy(old=>({...old,[key]:e.target.value}));setSavedCurrent(false);setSavedRecord(null);}}/></label>)}
  {caseId==='M02-F15'&&<label>Guide requirements<select value={diagnosticReason} onChange={e=>{setDiagnosticReason(e.target.value);setSavedCurrent(false);setSavedRecord(null);}}><option value="">Choose an explanation</option><option value="compatible">Both conditions can be met</option><option value="incompatible-offsets">The same coordinate cannot satisfy both required offsets</option></select></label>}
  <button onClick={()=>void saveCurrent()}>Save observation</button></fieldset>}
- {visible&&mode==='guided'&&activeObservation&&<><label>Optional observation note<textarea maxLength={2000} disabled={busy} value={note} onChange={e=>{setNote(e.target.value);setSavedCurrent(false);}}/></label><button disabled={busy||!state.run&&!activeObservation.diagnostic} onClick={()=>void saveCurrent()}>Save observation</button></>}
+ {visible&&mode==='guided'&&activeObservation&&<><label>Optional observation note<textarea maxLength={2000} disabled={busy} value={note} onChange={e=>{setNote(e.target.value);setSavedCurrent(false);setSavedRecord(null);}}/></label><button disabled={busy||!state.run&&!activeObservation.diagnostic} onClick={()=>void saveCurrent()}>Save observation</button></>}
  {visible&&<><button disabled={busy} onClick={revealShareLink}>Share case link</button>{shareLink&&<label>Case link<input readOnly value={shareLink} onFocus={e=>e.target.select()}/></label>}</>}
  {visible&&state.run&&<button disabled={busy} onClick={()=>setBaseline(state.run)}>Capture comparison case</button>}
  </>}/>

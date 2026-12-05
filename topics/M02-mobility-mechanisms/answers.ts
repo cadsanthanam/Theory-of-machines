@@ -40,6 +40,7 @@ export function checkFields(caseId:string,fields:readonly Field[],raw:unknown,da
  }catch{return false;}
 }
 export function checkProblem(problem:Problem,raw:unknown):boolean{
+ if(!problem||typeof problem.id!=='string')return false;
  const owner=problems.find(p=>p.id===problem.id);
  if(!owner||owner.kind==='worked-not-scored')return false;
  try{if(canonicalJson(owner)!==canonicalJson(problem))return false;}catch{return false;}
