@@ -56,6 +56,6 @@ function Shell({build,children}:{build:BuildInfo;children:ReactNode}){
       <Link className="drawer-catalogue" to="/topics" onClick={closeOnNavigate}>Browse all topics</Link>
       <CourseNav mode={build.mode} activeId={activeId} onNavigate={closeOnNavigate}/>
     </dialog>
-    <dialog ref={notebook} className="reference-drawer" aria-label="Notebook" onClose={()=>{setNotebookOpen(false);notebookTrigger.current?.focus();}}><div className="drawer-heading"><h2>Notebook</h2><button className="icon-button" aria-label="Close notebook" onClick={()=>notebook.current?.close()}><X size={20}/></button></div>{notebookOpen&&<ReviewNotebook compact/>}<Link to="/notebook" onClick={()=>notebook.current?.close()}>Open full notebook</Link></dialog>
+    <dialog ref={notebook} className="reference-drawer" aria-label="Notebook" onClose={()=>{setNotebookOpen(false);notebookTrigger.current?.focus();}}><div className="drawer-heading"><h2>Notebook</h2><button className="icon-button" aria-label="Close notebook" onClick={()=>notebook.current?.close()}><X size={20}/></button></div>{notebookOpen&&<ReviewNotebook compact candidate={build.mode==='candidate'}/>}<Link to="/notebook" onClick={()=>notebook.current?.close()}>Open full notebook</Link></dialog>
   </>;
 }

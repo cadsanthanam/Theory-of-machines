@@ -4,9 +4,14 @@ import {listRecords,removeRecord,clearRecords,downloadText} from '../shared/revi
 import {backupParts} from '../shared/notebook-codec';
 import type {EvidenceDiagram,NotebookPresentation,ReviewRecord} from '../shared/notebook-codec';
 import {inspectRecord,importNotebook} from './notebook-adapters';
+import {planarProjection} from '../shared/evidence-projection';
+import {clearLearningHistory} from '../shared/learning-history-store';
 
 type DisplayRecord={record:ReviewRecord;detail:NotebookPresentation|null};
 function PoseDiagram({diagram}:{diagram:EvidenceDiagram}){
+  if(diagram.frame==='xy'){
+    try{const p=planarProjection(diagram),[x,y]=p.origin;return <figure className="notebook-diagram"><svg viewBox="0 0 200 180" role="img" aria-label={diagram.label+' recorded planar geometry, x-y coordinates in metres'}>{p.anchors.map(([a,b],i)=><g key={i}><line x1={x} y1={y} x2={a} y2={b} stroke="currentColor" strokeWidth="2"/><circle cx={a} cy={b} r="2" fill="currentColor"/><text x={a+3} y={b-3} fontSize="11" fill="currentColor">{diagram.anchorLabels[i]}</text></g>)}<circle cx={x} cy={y} r="3" fill="currentColor"/></svg><figcaption>{diagram.label}: recorded planar coordinates (x–y, equal aspect; schematic).</figcaption></figure>;}catch{return <p role="status">Recorded diagram cannot be displayed.</p>;}
+  }
   // Schematic x-z projection of model-owned anchors. Not another scientific calculation.
   const project=(p:readonly number[])=>[100+(p[0]??0)*1200,90-(p[2]??0)*1200] as const;
   const [x,y]=project(diagram.origin);
@@ -23,7 +28,7 @@ function Details({record,detail}:{record:ReviewRecord;detail:NotebookPresentatio
     {detail.diagrams?.map((diagram,i)=><PoseDiagram key={i} diagram={diagram}/>)}
     <p>Saved: {new Date(record.created).toLocaleString()}</p></>;
 }
-export function ReviewNotebook({compact=false}:{compact?:boolean}={}){
+export function ReviewNotebook({compact=false,candidate=false}:{compact?:boolean;candidate?:boolean}={}){
   const [records,setRecords]=useState<DisplayRecord[]>([]),[message,setMessage]=useState('Loading notebook…'),
     [busy,setBusy]=useState(false),[parts,setParts]=useState<string[]>([]),[printing,setPrinting]=useState<DisplayRecord|null>(null);
   const generation=useRef(0),fileInput=useRef<HTMLInputElement>(null),mounted=useRef(false);
@@ -65,13 +70,15 @@ export function ReviewNotebook({compact=false}:{compact?:boolean}={}){
     <p>Self-study record, not a grade certificate.</p></section>;
   return <div className="notebook-page">{!compact&&<h1>Notebook</h1>}
     <p>Revisit observations and responses saved in this browser.</p><p role="status">{message}</p>
-    {!compact&&<><p className="muted">Validated assessment responses: {correct.size} correct. Earlier preview records do not count.</p>
+    {!compact&&<><p className="muted">{candidate?'Validated formative responses':'Validated assessment responses'}: {correct.size} correct. Earlier preview records do not count.</p>
+      {candidate&&<p>Learning exposure history is stored separately in this browser. It is not imported as independent credit. Clearing either history or notebook cannot establish unseen status.</p>}
       <div className="actions">
         <button disabled={busy} onClick={()=>{void backup();}}>Download notebook</button>
         <button disabled={busy} onClick={()=>fileInput.current?.click()}>Import backup</button>
         <input ref={fileInput} type="file" accept=".json,application/json" aria-label="Notebook backup file" hidden
           onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void perform(async()=>{const count=await importNotebook(file);return count+' record(s) imported. Existing identical records were retained.';});}}/>
         <button disabled={busy||!records.length} onClick={()=>{if(window.confirm('Delete all notebook records in this browser? Download a backup first.'))void perform(async()=>{await clearRecords();return 'Notebook cleared.';});}}>Clear notebook</button>
+        {candidate&&<button disabled={busy} onClick={()=>{if(window.confirm('Delete local learning exposure and attempt history? Notebook observations will remain.'))void perform(async()=>{await clearLearningHistory();return 'Learning history cleared. Prior exposure remains unknown.';});}}>Clear learning history</button>}
         <button disabled={busy} onClick={()=>{void reload();}}>Refresh</button>
       </div>
       {parts.map((part,i)=><button key={i} onClick={()=>downloadText(part,'theory-of-machines-notebook-part-'+(i+1)+'-of-'+parts.length+'.json')}>Download backup part {i+1} of {parts.length}</button>)}
@@ -83,7 +90,7 @@ export function ReviewNotebook({compact=false}:{compact?:boolean}={}){
       {!compact&&detail&&!detail.historical&&<><details><summary>View record details</summary><Details record={record} detail={detail}/></details>
         <div className="actions"><button onClick={()=>setPrinting({record,detail})}>Print record</button>
           <button onClick={()=>downloadText(backupParts([record])[0]!,'laboratory-record.json')}>Download record JSON</button>
-          {detail.csvText&&<button onClick={()=>{downloadText(detail.csvText!,'joint-quantities.csv','text/csv;charset=utf-8');}}>Download quantities CSV</button>}</div>
+          {detail.csvText&&<button onClick={()=>{downloadText(detail.csvText!,record.topic==='Links, joints and constrained motion'?'joint-quantities.csv':'mechanism-quantities.csv','text/csv;charset=utf-8');}}>Download quantities CSV</button>}</div>
       </>}
       <button disabled={busy} onClick={()=>{if(window.confirm('Delete this saved record?'))void perform(async()=>{await removeRecord(record.id);return 'Record deleted.';});}}>Delete record</button>
     </article>)}

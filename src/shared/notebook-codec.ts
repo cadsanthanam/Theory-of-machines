@@ -92,9 +92,14 @@ export function csv(rows:readonly (readonly (string|number)[])[]):string{
     return '"'+safe.replaceAll('"','""')+'"';
   }).join(',')).join('\r\n')+'\r\n';
 }
-export interface EvidenceDiagram {
-  label:string; origin:readonly number[]; anchors:readonly (readonly number[])[];
+export interface SpatialEvidenceDiagram {
+  frame?:'xz'; label:string; origin:readonly number[]; anchors:readonly (readonly number[])[];
 }
+export interface PlanarEvidenceDiagram {
+  frame:'xy'; unit:'m'; label:string; origin:readonly [number,number];
+  anchors:readonly (readonly [number,number])[]; anchorLabels:readonly string[];
+}
+export type EvidenceDiagram=SpatialEvidenceDiagram|PlanarEvidenceDiagram;
 export interface NotebookPresentation {
   historical:boolean; summary:string; objective?:string;
   rows:readonly (readonly [string,string])[];

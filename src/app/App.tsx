@@ -77,7 +77,7 @@ export function App({build}:{build:BuildInfo}){
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
-    <Route path="/notebook" element={build.mode!=='production'?<ReviewNotebook/>:<Information page="notebook"/>}/>
+    <Route path="/notebook" element={build.mode!=='production'?<ReviewNotebook candidate={build.mode==='candidate'}/>:<Information page="notebook"/>}/>
     <Route path="/help" element={<Information page="help"/>}/>
     <Route path="/about" element={<Information page="about"/>}/>
     <Route path="/privacy" element={<Information page="privacy"/>}/>
