@@ -44,9 +44,11 @@ function TopicPage({build}:{build:BuildInfo}){
   const {id,section}=useParams(),topic=findTopic(id);
   if(!topic||!isSection(section))return <Recovery/>;
   const preview=topicStatus(topic,build.mode)==='Preview';
-  const Lesson=build.mode==='preview'?lessons.get(topic.id):undefined;
+  const candidate=build.mode==='candidate'&&topicStatus(topic,build.mode)==='Local review';
+  const Lesson=build.mode==='preview'||candidate?lessons.get(topic.id):undefined;
   return <article className="topic-page">
-    <div className="topic-head"><div className="topic-heading"><p className="eyebrow"><Link to="/topics">{topic.family}</Link><ChevronRight size={14} aria-hidden="true"/></p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Preview':'Coming soon'}</span></div>
+    <div className="topic-head"><div className="topic-heading"><p className="eyebrow"><Link to="/topics">{topic.family}</Link><ChevronRight size={14} aria-hidden="true"/></p><h1>{topic.title}</h1></div><span className={preview||candidate?'status-preview':'status-planned'} data-testid="topic-status">{topicStatus(topic,build.mode)}</span></div>
+    {candidate&&<p role="note" data-testid="candidate-scope">Local evaluation only — {build.candidateTopics?.find(t=>t.id===topic.id)?.scope??'Scope unavailable'}. Not a released lesson.</p>}
     <TopicSections topic={topic} section={section} canFocus={Boolean(Lesson)}/>
     {Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
@@ -75,7 +77,7 @@ export function App({build}:{build:BuildInfo}){
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
-    <Route path="/notebook" element={build.mode==='preview'?<ReviewNotebook/>:<Information page="notebook"/>}/>
+    <Route path="/notebook" element={build.mode!=='production'?<ReviewNotebook/>:<Information page="notebook"/>}/>
     <Route path="/help" element={<Information page="help"/>}/>
     <Route path="/about" element={<Information page="about"/>}/>
     <Route path="/privacy" element={<Information page="privacy"/>}/>

@@ -1,8 +1,14 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
-const root=resolve('dist');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2'};
+import {readFileSync,realpathSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {readCandidateScope,SCOPE_PATH} from './candidate-policy.mjs';
+const candidate=process.env.TOMM_BUILD_MODE==='candidate';
+const root=resolve(candidate?'dist-candidate':'dist');
+const verified=candidate?JSON.parse(readFileSync('candidate-evidence/dist-manifest.json','utf8')):null;
+if(candidate){readCandidateScope();const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));if(info.mode!=='candidate'||JSON.stringify(info)!==JSON.stringify(verified.info)||info.scopeSha256!==createHash('sha256').update(readFileSync(SCOPE_PATH)).digest('hex'))throw Error('Unverified candidate artifact');}
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2',...(candidate?{'.svg':'image/svg+xml'}:{})};
 createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url??'/','http://127.0.0.1').pathname);
@@ -11,7 +17,9 @@ createServer(async(req,res)=>{
     const name=!relativePath||relativePath.endsWith('/')?relativePath+'index.html':relativePath;
     const file=resolve(root,name);
     if(!file.startsWith(root+sep)||!Object.hasOwn(mime,extname(file)))throw new Error('Not found');
+    if(candidate&&(name.startsWith('.vite/')||realpathSync(file)!==resolve(realpathSync(root),name)))throw Error('Not found');
     const bytes=await readFile(file);
+    if(candidate&&!verified.files.some(f=>f.path===name&&f.sha256===createHash('sha256').update(bytes).digest('hex')))throw Error('Not verified');
     res.writeHead(200,{'Content-Type':mime[extname(file)],'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
     res.end(bytes);
   }catch{res.writeHead(404);res.end('Not found');}

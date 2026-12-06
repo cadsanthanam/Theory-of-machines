@@ -11,7 +11,7 @@ export const catalogue:readonly CatalogueEntry[]=courseCatalogue;
 export const isSection=(value:string|undefined):value is SectionId=>sections.some(s=>s===value);
 export const findTopic=(id:string|undefined)=>catalogue.find(topic=>topic.id===id);
 export const topicPath=(id:string,section:SectionId='intro')=>'/lab/'+id+'/'+section;
-export const topicStatus=(topic:CatalogueEntry,mode:BuildInfo['mode'])=>mode==='preview'&&(topic.id==='M03'||topicRegistry.some(x=>x.metadata.id===topic.id))?'Preview':'Coming soon';
+export const topicStatus=(topic:CatalogueEntry,mode:BuildInfo['mode'])=>mode==='candidate'?(topicRegistry.some(x=>x.metadata.id===topic.id)?'Local review':'Coming soon'):mode==='preview'&&(topic.id==='M03'||topicRegistry.some(x=>x.metadata.id===topic.id))?'Preview':'Coming soon';
 export function filterTopics(query:string){
   const terms=query.toLocaleLowerCase('en').trim().split(/\s+/).filter(Boolean);
   return catalogue.filter(topic=>terms.every(t=>(topic.id+' '+topic.title+' '+topic.family).toLocaleLowerCase('en').includes(t)));

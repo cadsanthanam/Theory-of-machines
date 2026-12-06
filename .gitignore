@@ -13,3 +13,5 @@ src/topic-registry.ts
 !.env.example
 private-reference/
 local-evidence/
+dist-candidate/
+candidate-evidence/

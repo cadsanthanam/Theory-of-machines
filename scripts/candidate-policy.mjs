@@ -2,6 +2,8 @@
 import {readFileSync,lstatSync,realpathSync} from 'node:fs';
 import {resolve,relative,sep} from 'node:path';
 import {createHash} from 'node:crypto';
+import {TextDecoder} from 'node:util';
+import {execFileSync} from 'node:child_process';
 export const SCOPE_PATH='config/local-candidate-scope.json';
 export const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 export const blobId=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
@@ -67,6 +69,9 @@ export function readCandidateScope(root=process.cwd()){
   const raw=validateScope(JSON.parse(readFileSync(resolve(root,SCOPE_PATH),'utf8')));
   if(!raw.topics.length)fail('Local candidate scope is empty; coordinator approval and exact composition required');
   for(const t of raw.topics){
+    const listing=execFileSync('git',['ls-tree','-r','-z',t.commit,'--','topics/'+t.directory],{cwd:root,encoding:'utf8'});
+    const pinned=new Map(listing.split('\0').filter(Boolean).map(line=>{const [meta,path]=line.split('\t');return [path,meta.split(' ')[2]];}));
+    for(const f of [...t.files,...t.browserSpecs])if(pinned.get(f.path)!==f.blob)fail('Source commit does not own pinned bytes '+f.path);
     for(const f of t.files){const bytes=verifyPinnedFile(root,f.path,f.blob);if(f.path.endsWith('.svg'))checkOriginalSvg(bytes);}
     for(const f of t.browserSpecs)verifyPinnedFile(root,f.path,f.blob);
   }

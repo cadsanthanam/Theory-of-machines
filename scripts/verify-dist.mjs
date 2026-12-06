@@ -4,13 +4,22 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
-const root=resolve('dist'),sha=b=>createHash('sha256').update(b).digest('hex');
+import { readCandidateScope, candidateAssetHashes, SCOPE_PATH } from './candidate-policy.mjs';
+const mode=process.env.TOMM_BUILD_MODE??'production';
+const scope=mode==='candidate'?readCandidateScope():null;
+const root=resolve(scope?'dist-candidate':'dist'),sha=b=>createHash('sha256').update(b).digest('hex');
+const scopeSha256=scope?sha(readFileSync(SCOPE_PATH)):undefined;
+const allowedAssets=scope?candidateAssetHashes(scope):null;
 const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const lockSha256=sha(readFileSync('package-lock.json')),catalogueSha256=sha(readFileSync('TOPICS.md'));
 const registry=readFileSync('src/topic-registry.ts','utf8'),registrySha256=sha(registry);
-const mode=process.env.TOMM_BUILD_MODE??'production';
-if(!['production','preview'].includes(mode)||info.mode!==mode||info.commit!==commit||info.lockSha256!==lockSha256||info.catalogueSha256!==catalogueSha256||info.buildId!==sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha256,mode})))throw new Error('Invalid build identity');
+if(!['production','preview','candidate'].includes(mode)||info.mode!==mode||info.commit!==commit||info.lockSha256!==lockSha256||info.catalogueSha256!==catalogueSha256||info.buildId!==sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha256,mode,...(scope?{scopeSha256}:{})})))throw new Error('Invalid build identity');
+if(scope){
+  if(info.scopeSha256!==scopeSha256||JSON.stringify(info.candidateTopics)!==JSON.stringify(scope.topics.map(t=>({id:t.id,scope:t.scope}))))throw Error('Candidate identity mismatch');
+  const paths=[...registry.matchAll(/import\("\.\.\/topics\/([^"/]+)\/topic"\)/g)].map(m=>m[1]).sort();
+  if(JSON.stringify(paths)!==JSON.stringify(scope.topics.map(t=>t.directory).sort()))throw Error('Candidate registry scope mismatch');
+} else if(info.scopeSha256!==undefined||info.candidateTopics!==undefined)throw Error('Candidate metadata in baseline artifact');
 if(mode==='production'&&registry.includes('load: () => import('))throw new Error('Production must exclude the draft lesson');
 if(mode==='preview'&&!registry.includes('M01-links-joints/topic'))throw new Error('Missing authorized first-topic review');
 writeThirdPartyNotices(resolve(root,'third-party-notices.txt'));
@@ -37,8 +46,10 @@ function walk(dir){
     const name=relative(root,p).split(sep).join('/');
     const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2))$/.test(name);
     const review=mode==='preview'&&(name==='.nojekyll'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
-    if(!common&&!review)throw new Error('Unexpected W2 build artifact '+name);
+    const candidate=scope&&(/^(?:assets\/[A-Za-z0-9_.-]+\.svg|\.vite\/manifest\.json)$/.test(name));
+    if(!common&&!review&&!candidate)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
+    if(name.endsWith('.svg')&&(!allowedAssets||!allowedAssets.has(sha(bytes))))throw Error('Unapproved emitted SVG '+name);
     files.push({path:name,sha256:sha(bytes),bytes:bytes.length,gzipBytes:gzipSync(bytes).length});
   }
 }
@@ -46,10 +57,20 @@ walk(root);files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 const html=readFileSync(resolve(root,'index.html'),'utf8');
 const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
 if(!refs.length||refs.some(x=>!x.startsWith('./assets/')||!files.some(f=>f.path===x.slice(2))))throw new Error('Invalid relative build asset references');
-const gzipJsCss=files.filter(f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+// Baseline guard unchanged. Candidate uses the static entry closure, not lazy topic chunks.
+let homeFiles=files.filter(f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path));
+if(scope){
+  const manifest=JSON.parse(readFileSync(resolve(root,'.vite/manifest.json'),'utf8'));
+  const names=new Set(),visited=new Set();
+  const visit=key=>{if(visited.has(key))return;visited.add(key);const m=manifest[key];if(!m)throw Error('Missing manifest dependency '+key);for(const name of [m.file,...(m.css??[])]){if(!files.some(f=>f.path===name))throw Error('Missing entry asset '+name);names.add(name);}for(const dep of m.imports??[])visit(dep);};
+  const entries=Object.keys(manifest).filter(k=>manifest[k].isEntry);if(entries.length!==1)throw Error('Unexpected candidate entry count');visit(entries[0]);
+  homeFiles=files.filter(f=>names.has(f.path)&&/\.(js|css)$/.test(f.path));
+}
+const gzipJsCss=homeFiles.reduce((n,f)=>n+f.gzipBytes,0);
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
-mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
+const evidence=scope?'candidate-evidence':'w1-evidence';
+mkdirSync(evidence,{recursive:true});
+writeFileSync(evidence+'/dist-manifest.json',JSON.stringify({scope:scope?'Local candidate only; never promote':'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
 console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,reviewCount}));
