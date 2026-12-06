@@ -1,14 +1,14 @@
-import {canonicalJson,createRun,immutableJson} from '../../src/shared/scientific-run';
+import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import type {Outcome,Snapshot} from '../../src/shared/scientific-run';
 import {LatestRunAdmission} from '../../src/shared/run-admission';
 import type {RunBuilder} from '../../src/shared/run-admission';
-import {DEG,contains,modeOf,query,snapshot,solve,validateSnapshot} from './model';
+import {DEG,contains,modeOf,query,snapshot,createSpecialRun} from './model';
 import type {Domain,Mode,Parameters,Pose,SpecialRun} from './model';
 export type Case = {parameters:Parameters;q:number};
 export const defaults:Record<Mode,Case>={W:{parameters:{rockerSI:.1,shape:'W1',halfWindowRad:10*DEG},q:0},P:{parameters:{crankSI:.1},q:0},T:{parameters:{linkSI:.1},q:30*DEG},S:{parameters:{trackSI:1.5,wheelbaseSI:3,turnSide:'left'},q:45*DEG}};
 export type SessionState = Readonly<{current:Case;run:SpecialRun|null;result:Outcome<Pose>|null;phase:'idle'|'pending'|'admitted'|'invalid'|'failed';playing:boolean;direction:1|-1;rate:.25|.5|1|2;message:string;history:readonly Case[]}>;
 export type Capture = {run:SpecialRun;cursorSI:number;query:Outcome<Pose>};
-export const buildRun:RunBuilder<Parameters,Domain>=async(input)=>createRun(input,validateSnapshot,solve);
+export const buildRun:RunBuilder<Parameters,Domain>=async(input)=>createSpecialRun(input);
 export const admitted=(r:Outcome<unknown>|null):boolean=>r?.status==='valid'||r?.status==='event-limited';
 export const sameCase=(a:Case,b:Case):boolean=>a.q===b.q&&canonicalJson(snapshot(a.parameters))===canonicalJson(snapshot(b.parameters));
 function adjacent(x:number,direction:1|-1):number{

@@ -2379,7 +2379,7 @@ export const activities:Activity[]=[
   "title": "Watt linkage",
   "block": "M07-A001",
   "feedback": "M07-A001-feedback",
-  "blockedComparison": true,
+  "blockedComparison": false,
   "targets": [
    {
     "caseId": "W-F01",
@@ -2445,7 +2445,7 @@ export const activities:Activity[]=[
   "title": "Peaucellier–Lipkin linkage",
   "block": "M07-A002",
   "feedback": "M07-A002-feedback",
-  "blockedComparison": true,
+  "blockedComparison": false,
   "targets": [
    {
     "caseId": "P-F03",

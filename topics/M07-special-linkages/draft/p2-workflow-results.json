@@ -1,0 +1,18 @@
+{
+  "method": "isolated V8 type erasure; actual session, learning, evidence, shared codec and M03 owner",
+  "model": "639ee87e2646225bce332fe4fd15976252b4105d",
+  "session": "8595a2ff84d00efff7ec400aeaf78ae9974c3a2c",
+  "learning": "6dd9db14f2cb621638c535027421afe9564776b3",
+  "lesson": "463900da189f579b9681930ac9af254b8320f868",
+  "evidence": "9c819462d869e3baa5f7cf2180f89a43f1952f1f",
+  "test": "f3ed88e44f3d04f86f02e73e36f599da377e98cd",
+  "transform": "d6459540e4ac2f0e0cedcb891bc492226b3ec759",
+  "result": {
+    "assertions": 161,
+    "problemCount": 12,
+    "activityCount": 4,
+    "observations": 20,
+    "attempts": 8,
+    "failures": []
+  }
+}

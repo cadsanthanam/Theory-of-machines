@@ -19,3 +19,7 @@
 .m07-problem {display:grid;gap:1rem}.m07-answer-fields {grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:480px) {.m07-direction,.m07-answer-fields {grid-template-columns:1fr}.m07-figure svg text {font-size:25px}}
 @media print {.m07-lesson button,.m07-lesson .actions {display:none}}
+
+.m07-line.output{stroke:var(--output)}
+.m07-figure .actions button{padding:.4rem .65rem;border:1px solid var(--control-border);border-radius:.4rem;background:var(--surface);color:var(--text)}
+.m07-figure input[type=checkbox]{width:1.2rem;height:1.2rem}

@@ -3,11 +3,11 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFileSync} from 'node:fs';
-const require=createRequire(import.meta.url),m=require(process.argv[2]),shared=require(process.argv[3]);
+const require=createRequire(import.meta.url),m=require(process.argv[2]);
 const checks={P:0,T:0,S:0,W:0,validation:0,identity:0},errors={P:0,T:0,S:0};let cases={P:0,T:0,S:0,guard:0};
 const close=(mode,a,b,atol)=>{assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=atol+1e-8*Math.abs(b),`${mode}: ${a} vs ${b}`);checks[mode]++;errors[mode]=Math.max(errors[mode],Math.abs(a-b));};
 const check=(mode,condition,message)=>{assert.ok(condition,message);checks[mode]++;};
-const run=p=>shared.createRun(m.snapshot(p),m.validateSnapshot,m.solve),r=Math.PI/180;
+const run=p=>m.createSpecialRun(m.snapshot(p)),r=Math.PI/180;
 const next=(x,dir)=>{if(x===0)return dir*Number.MIN_VALUE;const a=new Float64Array([x]),b=new BigUint64Array(a.buffer);b[0]+=BigInt(Math.sign(x)===dir?1:-1);return a[0];};
 const guards=[];
 for(let mm=60;mm<=130;mm++){
@@ -39,7 +39,7 @@ for(let mm=50;mm<=150;mm+=5){const ell=mm/1000,R=await run({linkSI:ell});check('
  for(const q of [-1e-11,1e-11,-1e-6,1e-6])check('T',m.query(R,q).status===(Math.abs(q)<=1e-10?'event-limited':'valid'),'near alignment');}
 for(let ti=8;ti<=20;ti++)for(let Li=20;Li<=40;Li++)for(const turnSide of ['left','right']){const t=ti/10,L=Li/10,R=await run({trackSI:t,wheelbaseSI:L,turnSide});for(let deg=0;deg<=60;deg++){const q=deg*r,p=m.query(R,q);cases.S++;check('S',p.status==='valid','steering status');const a=p.data.quantities;if(!deg){check('S',a.R.valueSI===null&&a.gap.valueSI===null&&a.outerRad.valueSI===0,'straight limit');continue;}const innerLeg=L/Math.tan(q),radius=innerLeg+t/2,outer=Math.atan(L/(innerLeg+t));close('S',a.R.valueSI,radius,1e-10);close('S',a.outerRad.valueSI,outer,1e-9);close('S',a['I.x'].valueSI,turnSide==='left'?-radius:radius,1e-10);close('S',p.data.intercepts[1].valueSI-p.data.intercepts[0].valueSI,t,1e-10);check('S',a.outerRad.valueSI<q,'outer angle smaller');}
  const p=m.query(R,1e-11);check('S',p.status==='valid'&&p.data.quantities.R.status==='singular'&&p.data.quantities.gap.valueSI===t,'distant centre');}
-const w=await run({rockerSI:.1,shape:'W1',halfWindowRad:10*r});check('W',w.result.status==='unsupported','owner unavailable');check('W',m.query(w,0).status==='unsupported','no substitute pose');
+const w=await run({rockerSI:.1,shape:'W1',halfWindowRad:10*r});check('W',w.result.status==='valid','owner available');check('W',m.query(w,0).status==='valid','owner pose');
 for(const invalid of [{crankSI:.059},{crankSI:.1001},{crankSI:.1,extra:0},{linkSI:.049},{linkSI:NaN},{trackSI:.7,wheelbaseSI:0,turnSide:'left'},{rockerSI:.101,shape:'W1',halfWindowRad:10*r}])check('validation',!m.specialModel.validate(invalid).ok,'strict parameter validation');
 const first=await run({crankSI:.1}),again=await run({crankSI:.1});check('identity',first.runId===again.runId&&Object.isFrozen(first.input)&&Object.isFrozen(first.result.data),'immutable deterministic identity');check('identity',first.runId!==(await run({crankSI:.11})).runId,'different case identity');check('validation',m.query(first,NaN).status==='invalid-input','nonfinite cursor');
 const summary={status:'isolated checks executed; not pinned Vitest or browser qualification',node:process.version,checks,cases,errors,guards};console.log(JSON.stringify({...summary,guards:undefined},null,2));if(process.env.M07_RESULTS)writeFileSync(process.env.M07_RESULTS,JSON.stringify(summary,null,2)+'\n');

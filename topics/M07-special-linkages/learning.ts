@@ -1,6 +1,6 @@
 import {admitted,sameCase} from './session';
 import type {Capture,Case} from './session';
-import {modeOf,query} from './model';
+import {query} from './model';
 import type {SpecialRun,Pose} from './model';
 import type {Problem,Target} from './lesson-types';
 export const CONTENT_VERSION='0.4.0-editorial-draft';
@@ -16,9 +16,9 @@ function quantity(pose:Pose,key:string):number|null{
 export type Check = {kind:'blocked'|'incomplete'|'correct'|'incorrect';message:string;fieldResults:boolean[];formative:true};
 export function grade(problem:Problem,values:readonly string[],run:SpecialRun|null,cursor:number):Check{
  const result=(kind:Check['kind'],message:string,fieldResults:boolean[]=[]):Check=>({kind,message,fieldResults,formative:true});
- if(modeOf(problem.case.parameters)==='W')return result('blocked','The required four-bar geometry model is not available for this case.');
  const current:Case|undefined=run?{parameters:run.input.parametersSI,q:cursor}:undefined;
  if(!run||!current||!sameCase(problem.case,current)||!admitted(run.result))return result('blocked','The exact problem case is not available.');
+ if(run.result.status==='valid'&&run.result.data.mode==='W'&&run.result.data.samplingNotice&&problem.fields.some(f=>f.key==='E'||f.key==='S'))return result('blocked','The sampled maximum needs further resolution.');
  const pose=query(run,cursor);if(pose.status!=='valid')return result('blocked','The problem does not have a valid regular result.');
  if(values.length!==problem.fields.length+problem.choices.length||values.some(v=>typeof v!=='string'||!v.trim()||v.length>200))return result('incomplete','Complete each response before checking.');
  const numeric=problem.fields.map((field,i)=>{

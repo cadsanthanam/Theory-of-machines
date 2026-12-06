@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { createRun } from '../../../src/shared/scientific-run';
-import { DEG, query, sampleRun, snapshot, solve, validateSnapshot, specialModel } from '../model';
+import { DEG, query, sampleRun, snapshot, createSpecialRun, validateSnapshot, specialModel } from '../model';
 import type { Parameters, Pose } from '../model';
 
 type Fixture = {caseId:string; mode:string; snapshot:{parametersSI:Parameters};queryRad:number;expectedRunStatus:string;expectedQueryStatus:string;expectedOutputsSI:Record<string,unknown>};
 type GridRef={stepRad:number;totalRows:number;regularRows:number;S:number|null;segmentSpansM:(number|null)[]};
 type Reference={records:Fixture[];additionalActivityCases:Fixture[];referenceSweeps:{peaucellier:{crankSI:number;grids:GridRef[]}[]};adversarialReference:{eventSideCases:{cm:number;requestedRad:number;referenceStatus:string}[];selectedCoordinateCases:{cm:number;qRad:number;h:number;sep:number}[];nearestGuard:{rows:number[][]};toggleNearAlignment:{qRad:number;ratio:number|null}[];steeringNearZero:{qRad:number;outerRad:number;stableDifferenceRad:number;R:number|null;mismatch:number|null}[]}};
 const refs=JSON.parse(readFileSync(new URL('../draft/fixtures.json',import.meta.url),'utf8')) as Reference;
-const run=(p:Parameters)=>createRun(snapshot(p),validateSnapshot,solve);
+const run=(p:Parameters)=>createSpecialRun(snapshot(p));
 function close(actual:number|null|undefined,expected:number,atol=1e-10){expect(typeof actual).toBe('number');expect(Math.abs(actual!-expected)).toBeLessThanOrEqual(atol+1e-8*Math.abs(expected));}
 function checkOutput(p:Pose,key:string,value:unknown){
  if(Array.isArray(value)&&p.anchors[key]){value.forEach((n,i)=>{if(typeof n==='number')close(p.anchors[key]![i],n);});return;}
@@ -19,7 +18,6 @@ describe('M07 pinned independent reference cases',()=>{
  it('retains 32 current and six activity records',()=>{expect(refs.records).toHaveLength(32);expect(refs.additionalActivityCases).toHaveLength(6);});
  for(const f of [...refs.records,...refs.additionalActivityCases])it(f.caseId,async()=>{
   const r=await run(f.snapshot.parametersSI),p=query(r,f.queryRad);
-  if(f.mode==='W'){expect(r.result.status).toBe('unsupported');expect(p.status).toBe('unsupported');expect(p.data).toBeUndefined();return;}
   expect(r.result.status).toBe(f.expectedRunStatus);expect(p.status).toBe(f.expectedQueryStatus);
   if(p.status==='valid'||p.status==='event-limited')for(const [k,v] of Object.entries(f.expectedOutputsSI))checkOutput(p.data,k,v);
   else expect(p.data).toBeUndefined();
@@ -33,7 +31,7 @@ describe('M07 pinned independent reference cases',()=>{
  it('Peaucellier all three grids retain regular counts and sampled spans; excluded-side guard rows are explicitly separate',async()=>{
   for(const f of refs.referenceSweeps.peaucellier){const r=await run({crankSI:f.crankSI});if(f.crankSI===.06){expect(r.result.status).toBe('infeasible');expect(sampleRun(r)).toHaveLength(0);continue;}
    if(r.result.status!=='valid'&&r.result.status!=='event-limited')throw Error('Expected admitted run');
-   for(const [i,ref] of f.grids.entries()){const g=r.result.data.grids[i]!;expect(g.regularCount).toBe(ref.regularRows);expect(g.count).toBeLessThanOrEqual(750);expect(g.count).toBeGreaterThanOrEqual(ref.totalRows);if(ref.S!==null)close(g.S.valueSI,ref.S);for(const [k,s] of ref.segmentSpansM.entries())if(s!==null)close(g.segmentSpans[k]?.valueSI,s);}
+   for(const [i,ref] of f.grids.entries()){const g=r.result.data.grids[i]!;expect(g.regularCount).toBe(ref.regularRows);expect(g.count).toBeLessThanOrEqual(750);expect(g.count).toBe(ref.totalRows+(f.crankSI<.085||f.crankSI>.12?2:0));if(ref.S!==null)close(g.S.valueSI,ref.S);for(const [k,s] of ref.segmentSpansM.entries())if(s!==null)close(g.segmentSpans[k]?.valueSI,s);}
   }
  });
  it('toggle and steering tiny-angle validity',async()=>{

@@ -1,6 +1,11 @@
-import { immutableJson } from '../../src/shared/scientific-run';
+import { canonicalJson, createRun, immutableJson } from '../../src/shared/scientific-run';
 import type { Diagnostic, Failure, Model, Numeric, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
 
+import {fourBarSnapshot,createFourBarRun,verifyFourBarRun,fourBarModel,modelId as ownerModelId,modelVersion as ownerVersion} from '../M03-four-bar/model';
+import type {FourBarRun} from '../M03-four-bar/model';
+
+// Coordinator-authorized Q3a composition only. The M03 files remain on their own branch.
+export const WATT_OWNER = Object.freeze({commit:'1febdfe20c8246d0a249a614ef75d9e773cfe5f0',modelBlob:'f9fdd81fa8ad122f8f1da9c8f91553ed432b587f',domainBlob:'0a24cdbd10031ffc6ac44de5081aa5d98fc5430b',modelId:'M03-planar-four-bar-exact',version:'1.3.0-draft'});
 export const DEG = Math.PI / 180;
 export const GUARD = 1e-10;
 export const VERSION = '0.1.0-draft';
@@ -14,7 +19,7 @@ export type Event = {q:number; kind:'collapse'|'tangent'|'alignment'|'straight';
 export type Pose = {mode:Mode; q:number; anchors:Record<string,Point>; quantities:Record<string,Numeric>; vectors:Record<string,Point>; radii:Numeric[]; intercepts:Numeric[]};
 export type Sample = {q:number; result:Outcome<Pose>};
 export type Grid = {stepRad:number; count:number; regularCount:number; E:Numeric; S:Numeric; relativeError:Numeric; segmentSpans:Numeric[]};
-export type Domain = {mode:Mode; requested:Interval; candidateIntervals:Interval[]; regularIntervals:Interval[]; queryValidIntervals:Interval[]; events:Event[]; isolatedCollapse:number[]; effective:Record<string,number|string>; grids:Grid[]; samplingNotice:boolean; periodic:false};
+export type Domain = {owner?:{commit:string;run:FourBarRun};mode:Mode; requested:Interval; candidateIntervals:Interval[]; regularIntervals:Interval[]; queryValidIntervals:Interval[]; events:Event[]; isolatedCollapse:number[]; effective:Record<string,number|string>; grids:Grid[]; samplingNotice:boolean; periodic:false};
 export type SpecialRun = Run<Parameters,Domain>;
 const modes:readonly Mode[]=['W','P','T','S'];
 const plain=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype;
@@ -66,10 +71,43 @@ function trim(intervals:Interval[],events:Event[]):Interval[]{
   return out;
  });return result;
 }
+function requestedInterval(p:Parameters):Interval{
+ return 'rockerSI'in p?interval(-p.halfWindowRad,p.halfWindowRad):'crankSI'in p?interval(-Math.PI/2,Math.PI/2):'linkSI'in p?interval(-60*DEG,60*DEG):interval(0,60*DEG);
+}
+// At most 18 permitted geometries. Retain the genuine branded owner, not a cloned
+// run. Canonical comparison rejects mutated/deserialized owner records.
+const owners=new Map<string,FourBarRun>();
+function ownerInput(p:Extract<Parameters,{rockerSI:number}>){
+ const a=Math.round(p.rockerSI*1000),g=a*(p.shape==='W1'?6:8)/5,b=a*(p.shape==='W1'?8:6)/5;
+ return fourBarSnapshot({lengthsSI:[g/1000,a/1000,b/1000,a/1000],groundIndex:1,inputIndex:2,branch:-1,couplerU:.5,couplerV:0});
+}
+const unavailable=()=>failure<Domain>('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));
+async function prepareOwner(p:Extract<Parameters,{rockerSI:number}>):Promise<void>{
+ if(ownerModelId!==WATT_OWNER.modelId||ownerVersion!==WATT_OWNER.version)throw Error('M03 owner version mismatch');
+ const input=ownerInput(p),key=canonicalJson(input);
+ if(!owners.has(key)){
+  const run=await verifyFourBarRun(await createFourBarRun(input));
+  if(canonicalJson(run.input)!==key)throw Error('M03 owner input mismatch');
+  if(owners.size>=18)owners.delete(owners.keys().next().value!);
+  owners.set(key,run);
+ }
+}
+export async function createSpecialRun(raw:unknown):Promise<SpecialRun>{
+ const input=validateSnapshot(raw);
+ if('rockerSI'in input.parametersSI){try{await prepareOwner(input.parametersSI);}catch{/* solve fails closed */}}
+ return createRun(input,validateSnapshot,solve);
+}
 function domain(p:Parameters):Outcome<Domain>{
  const m=modeOf(p);
- if('rockerSI'in p)return failure('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));
- const requested=m==='P'?interval(-Math.PI/2,Math.PI/2):m==='T'?interval(-60*DEG,60*DEG):interval(0,60*DEG);
+ if('rockerSI'in p){
+  const owner=owners.get(canonicalJson(ownerInput(p)));
+  if(!owner||owner.result.status!=='valid'&&owner.result.status!=='event-limited')return unavailable();
+  const requested=requestedInterval(p),[g,a,b]=owner.input.parametersSI.lengthsSI,theta0=Math.atan2(b!,g!),lo=theta0+requested.minSI,hi=theta0+requested.maxSI;
+  const domain=owner.result.data.domain;
+  if(!domain.regularIntervals.some(i=>(lo>i.startRad||lo===i.startRad&&i.startIncluded)&&(hi<i.endRad||hi===i.endRad&&i.endIncluded))||domain.events.some(e=>e.thetaRad>=lo&&e.thetaRad<=hi))return unavailable();
+  return good({mode:'W',requested,candidateIntervals:[requested],regularIntervals:[requested],queryValidIntervals:[requested],events:[],isolatedCollapse:[],effective:{g:g!,a:a!,b:b!,theta0,branch:'-1'},owner:{commit:WATT_OWNER.commit,run:owner},grids:[],samplingNotice:false,periodic:false});
+ }
+ const requested=requestedInterval(p);
  let candidateIntervals=[requested],regularIntervals=[requested],queryValidIntervals=[requested],events:Event[]=[],isolatedCollapse:number[]=[],effective:Domain['effective'];
  if('crankSI'in p){
   const c=p.crankSI,mm=Math.round(c*1000);
@@ -103,6 +141,17 @@ function pointPose(p:Parameters,d:Domain,q:number):Outcome<Pose>{
  const v=(key:string,n:number,u:string)=>{pose.quantities[key]=val(n,u);};
  const absent=(key:string,u:string,status:Failure,reason:string)=>{pose.quantities[key]=missing(u,status,reason);};
  try{
+ if('rockerSI'in p){
+  const owner=owners.get(canonicalJson(ownerInput(p)));
+  if(!owner||!d.owner||d.owner.commit!==WATT_OWNER.commit||d.owner.run.runId!==owner.runId||canonicalJson(d.owner.run)!==canonicalJson(owner))return failure('unsupported',diag('M07_W_OWNER','The verified owner run is unavailable.'));
+  const {g,a,b,theta0}=d.effective,theta=Number(theta0)+q,got=fourBarModel.query(owner,theta);
+  if(got.status!=='valid')return failure(got.status==='nonconverged'?'nonconverged':'unsupported',diag('M07_W_OWNER','The owner did not admit this regular Watt pose.'));
+  const {O,D,A,B,P,closureResidualM}=got.data,P0:Point=[Number(g)/2,0],u:Point=[-Number(b)/(2*Number(a)),Number(g)/(2*Number(a))],n:Point=[Number(g)/(2*Number(a)),Number(b)/(2*Number(a))],delta=sub(P,P0);
+  if(closureResidualM/Math.max(Number(a),Number(b),Number(g))>1e-9||got.data.branch!==-1)return failure('nonconverged',numerical());
+  pose.anchors={O,D,A,B,P,P0};pose.vectors={u,n};v('s',dot(u,delta),'m');v('e',dot(n,delta),'m');v('absError',Math.abs(dot(n,delta)),'m');v('thetaRad',theta,'rad');v('theta0Rad',Number(theta0),'rad');v('closureResidual',closureResidualM,'m');
+  const grid=d.grids[0];if(grid){pose.quantities.E=grid.E;pose.quantities.S=grid.S;pose.quantities.relativeError=grid.relativeError;}
+  return good(pose);
+ }
  if('crankSI'in p){
   const c=p.crankSI,mm=Math.round(c*1000),l=.15,r=.09,k=.0144,z=Math.abs(q),A=Number(d.effective.lowerAbsAngleRad),B=Number(d.effective.upperAbsAngleRad),ev=d.events.find(e=>q===e.q);
   if(ev?.kind==='tangent')return failure('underdetermined',diag('M07_P_TANGENT','The two side joints coincide. The tracing point is not uniquely determined; move into a regular interval.'));
@@ -131,7 +180,7 @@ function pointPose(p:Parameters,d:Domain,q:number):Outcome<Pose>{
   const ratio=yp/xp;if(Math.abs(yp-ratio*xp)/Math.max(Math.abs(yp),Math.abs(ratio*xp),ell)>1e-9)return failure('nonconverged',numerical());v('signedRatio',ratio,'1');v('MA',Math.abs(ratio),'1');return good(pose);
  }
  if('trackSI'in p){
-  const t=p.trackSI,L=p.wheelbaseSI,sigma=p.turnSide==='left'?1:-1,si=Math.sin(q),co=Math.cos(q),outer=Math.atan2(L*si,L*co+t*si),left=sigma*(sigma===1?q:outer),right=sigma*(sigma===1?outer:q),delta=Math.atan2((t/L)*si*si,1+(t/L)*si*co),rS=si*Math.cos(outer)-co*Math.sin(outer)-(t/L)*si*Math.sin(outer);
+  const t=p.trackSI,L=p.wheelbaseSI,sigma=p.turnSide==='left'?1:-1,si=Math.sin(q),co=Math.cos(q),outer=Math.atan2(si,co+(t/L)*si),left=sigma*(sigma===1?q:outer),right=sigma*(sigma===1?outer:q),delta=Math.atan2((t/L)*si*si,1+(t/L)*si*co),rS=si*Math.cos(outer)-co*Math.sin(outer)-(t/L)*si*Math.sin(outer);
   if(Math.abs(rS)>1e-9)return failure('nonconverged',numerical());
   pose.anchors={rearLeft:[-t/2,0],rearRight:[t/2,0],frontLeft:[-t/2,L],frontRight:[t/2,L]};
   pose.vectors={leftHeading:[-Math.sin(left),Math.cos(left)],rightHeading:[-Math.sin(right),Math.cos(right)],leftNormal:[Math.cos(left),Math.sin(left)],rightNormal:[Math.cos(right),Math.sin(right)]};
@@ -140,6 +189,7 @@ function pointPose(p:Parameters,d:Domain,q:number):Outcome<Pose>{
   if(q===0||q<=GUARD){
    const status=q===0?'unsupported':'singular',reason=q===0?'Both wheels point straight ahead. There is no finite turning centre.':'The turning centre is too distant to resolve reliably; the steering angles remain valid.';
    for(const key of ['R','I.x','I.y'])absent(key,'m',status,reason);
+   for(const key of ['leftIncidence','rightIncidence'])absent(key,'1',status,reason);
    pose.radii=Array.from({length:4},()=>missing('m',status,reason));pose.intercepts=Array.from({length:2},()=>missing('m',status,reason));
    if(q===0)absent('gap','m',status,reason);else v('gap',t,'m');
    return {status:'valid',data:pose,diagnostics:[diag(q===0?'M07_S_STRAIGHT':'M07_S_DISTANT',reason)]};
@@ -152,24 +202,25 @@ function pointPose(p:Parameters,d:Domain,q:number):Outcome<Pose>{
  return failure('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));
  }catch{return failure('nonconverged',numerical());}
 }
-export function sampleCoordinates(d:Domain,stepDegrees:1|0.5|0.25=1):number[]{
+export function sampleCoordinates(d:Domain,stepDegrees:1|0.5|0.25|0.125=1):number[]{
  const lo=Math.round(d.requested.minSI/DEG),hi=Math.round(d.requested.maxSI/DEG),grid=Array.from({length:Math.round((hi-lo)/stepDegrees)+1},(_,i)=>(lo+i*stepDegrees)*DEG);
  grid[0]=d.requested.minSI;grid[grid.length-1]=d.requested.maxSI;
  const exactEvents=d.events.map(e=>e.q),extras=d.events.flatMap(e=>[e.q,e.guardMin,e.guardMax]);
  if(d.mode==='P')for(const i of d.queryValidIntervals)extras.push(i.minSI+(i.maxSI-i.minSI)/2);
  const coords=[...new Set([...grid.filter(q=>!exactEvents.some(e=>Math.abs(q-e)<=1e-12)),...extras])].sort((a,b)=>a-b);
- if(coords.length>750)throw Error('Sample row limit exceeded');return coords;
+ if(coords.length>(stepDegrees===.125?1500:750))throw Error('Sample row limit exceeded');return coords;
 }
-export function sampleRun(run:SpecialRun,step:1|0.5|0.25=1):Sample[]{
+export function sampleRun(run:SpecialRun,step:1|0.5|0.25|0.125=1):Sample[]{
  if(run.result.status!=='valid'&&run.result.status!=='event-limited')return [];
  return sampleCoordinates(run.result.data,step).map(q=>({q,result:pointPose(run.input.parametersSI,run.result.data as Domain,q)}));
 }
-function gridSummary(p:Parameters,d:Domain,step:1|0.5|0.25):Grid{
+function gridSummary(p:Parameters,d:Domain,step:1|0.5|0.25|0.125):Grid{
  const coords=sampleCoordinates(d,step),rows=coords.map(q=>({q,result:pointPose(p,d,q)}));
  if(rows.some(r=>d.queryValidIntervals.some(i=>contains(i,r.q))&&r.result.status!=='valid'))throw Error('Failed regular sample');
  const regular=rows.filter(r=>r.result.status==='valid'&&d.queryValidIntervals.some(i=>contains(i,r.q)));
  const span=(rs:typeof rows):Numeric=>{const s=rs.flatMap(r=>r.result.status==='valid'&&r.result.data.quantities.s?.status==='valid'?[r.result.data.quantities.s.valueSI]:[]);return s.length<2?missing('m','unsupported','Fewer than two regular samples.'):val(Math.max(...s)-Math.min(...s),'m');};
- const E=regular.length&&d.mode==='P'?val(Math.max(...regular.map(r=>r.result.status==='valid'&&r.result.data.quantities.absError?.status==='valid'?r.result.data.quantities.absError.valueSI:0)),'m'):missing('m','unsupported','Not a regular path-error sample.');
+ const errors=regular.map(r=>{if(r.result.status!=='valid')throw Error('Regular status required');const n=r.result.data.quantities.absError,s=r.result.data.quantities.s;if(n?.status!=='valid'||s?.status!=='valid')throw Error('Regular path metrics unavailable');return n.valueSI;});
+ const E=errors.length&&(d.mode==='P'||d.mode==='W')?val(Math.max(...errors),'m'):missing('m','unsupported','Not a regular path-error sample.');
  const S=span(regular),relativeError=E.status==='valid'&&S.status==='valid'&&S.valueSI>0?val(E.valueSI/S.valueSI,'1'):missing('1','unsupported','No nonzero regular sampled span.');
  return {stepRad:step*DEG,count:coords.length,regularCount:regular.length,E,S,relativeError,segmentSpans:d.queryValidIntervals.map(i=>span(regular.filter(r=>contains(i,r.q))))};
 }
@@ -177,13 +228,54 @@ export function solve(input:Snapshot<Parameters>):Outcome<Domain>{
  let s:Snapshot<Parameters>;
  try{s=validateSnapshot(input);}catch{return failure('invalid-input',badInput());}
  try{const result=domain(s.parametersSI);if(result.status!=='valid'&&result.status!=='event-limited')return result;
-  if(result.data.mode==='P'){const grids=([1,.5,.25] as const).map(step=>gridSummary(s.parametersSI,result.data,step));result.data.grids=grids;const spans=grids.flatMap(g=>g.S.status==='valid'?[g.S.valueSI]:[]);result.data.samplingNotice=spans.length>1&&Math.max(...spans)-Math.min(...spans)>1e-5;}
+  if(result.data.mode==='P'||result.data.mode==='W'){
+   const grids=([1,.5,.25] as const).map(step=>gridSummary(s.parametersSI,result.data,step));
+   const change=(k:'E'|'S',gs:Grid[])=>{const nums=gs.flatMap(g=>g[k].status==='valid'?[g[k].valueSI]:[]);return nums.length===gs.length?Math.max(...nums)-Math.min(...nums):Infinity;};
+   if(result.data.mode==='W'&&(change('E',grids)>1e-5||change('S',grids)>1e-5))grids.push(gridSummary(s.parametersSI,result.data,.125));
+   result.data.grids=grids;result.data.samplingNotice=change('S',grids)>1e-5||result.data.mode==='W'&&change('E',grids)>1e-5;
+  }
   return result;
  }catch{return failure('nonconverged',numerical());}
 }
 export function query(run:SpecialRun,q:number):Outcome<Pose>{
- if(run.result.status!=='valid'&&run.result.status!=='event-limited')return failure(run.result.status,run.result.diagnostics[0]??badInput());
- try{const s=validateSnapshot(run.input);return immutableJson(pointPose(s.parametersSI,run.result.data,q));}catch{return failure('invalid-input',badInput());}
+ try{
+  const s=validateSnapshot(run.input);
+  if(!Number.isFinite(q)||!contains(requestedInterval(s.parametersSI),q))return failure('invalid-input',diag('M07_INPUT','Check the highlighted value and its allowed range.',['coordinateSI']));
+  if(run.result.status!=='valid'&&run.result.status!=='event-limited')return failure(run.result.status,run.result.diagnostics[0]??badInput());
+  if(run.result.data.mode!==modeOf(s.parametersSI))return failure('invalid-input',badInput());
+  return immutableJson(pointPose(s.parametersSI,run.result.data,q));
+ }catch{return failure('invalid-input',badInput());}
+}
+
+/** Display-only refinement. The projector is a view transform of admitted model
+ * outputs, never a geometry solver. No interpolation across gaps or events;
+ * fixed scientific sample grids remain unchanged. At most 8,192 vertices and
+ * eight subdivision levels. A bounded failure is reported to the view. */
+export type DisplayPolyline={segments:Point[][];limited:boolean;vertices:number};
+export function displayPolyline(run:SpecialRun,rows:readonly Sample[],project:(p:Pose)=>Point|null,pixelScale=1):DisplayPolyline{
+ const segments:Point[][]=[];let current:Point[]|null=null,vertices=0,limited=false;
+ const maxVertices=8192;
+ const projectRow=(r:Sample):Point|null=>r.result.status==='valid'||r.result.status==='event-limited'?project(r.result.data):null;
+ const chord=(p:Point,a:Point,b:Point)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
+  const t=len===0?0:Math.min(1,Math.max(0,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/len));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)*pixelScale;};
+ const append=(p:Point)=>{if(vertices>=maxVertices){limited=true;current=null;return;}if(!current){current=[];segments.push(current);}current.push(p);vertices++;};
+ const split=(qa:number,a:Point,qb:number,b:Point,depth:number)=>{
+  if(vertices>=maxVertices){limited=true;current=null;return;}
+  const qm=qa+(qb-qa)/2;if(qm===qa||qm===qb){append(b);return;}
+  const outcome=query(run,qm),mid=outcome.status==='valid'||outcome.status==='event-limited'?project(outcome.data):null;
+  if(!mid){current=null;append(b);return;}
+  const error=chord(mid,a,b);
+  if(error<=.5){append(b);return;}
+  if(depth>=8||vertices>=maxVertices-2){limited=true;append(b);return;}
+  split(qa,a,qm,mid,depth+1);split(qm,mid,qb,b,depth+1);
+ };
+ let previous:{q:number;point:Point}|null=null;
+ for(const row of rows){const point=projectRow(row);
+  if(!point){previous=null;current=null;continue;}
+  if(!previous||!current)append(point);else split(previous.q,previous.point,row.q,point,0);
+  previous={q:row.q,point};
+ }
+ return {segments,limited,vertices};
 }
 
 export const specialModel:Extract<Model<Parameters,Domain,Pose>,{kind:'swept'}>={kind:'swept',validate(raw){try{return {ok:true,value:validateParameters(raw)};}catch{return {ok:false,diagnostics:[badInput()]};}},solve,query};
