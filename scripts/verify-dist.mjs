@@ -16,6 +16,7 @@ const lockSha256=sha(readFileSync('package-lock.json')),catalogueSha256=sha(read
 const registry=readFileSync('src/topic-registry.ts','utf8'),registrySha256=sha(registry);
 if(!['production','preview','candidate'].includes(mode)||info.mode!==mode||info.commit!==commit||info.lockSha256!==lockSha256||info.catalogueSha256!==catalogueSha256||info.buildId!==sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha256,mode,...(scope?{scopeSha256}:{})})))throw new Error('Invalid build identity');
 if(scope){
+  if(execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim())throw Error('Candidate verification requires a clean committed worktree.');
   if(info.scopeSha256!==scopeSha256||JSON.stringify(info.candidateTopics)!==JSON.stringify(scope.topics.map(t=>({id:t.id,scope:t.scope}))))throw Error('Candidate identity mismatch');
   const paths=[...registry.matchAll(/import\("\.\.\/topics\/([^"/]+)\/topic"\)/g)].map(m=>m[1]).sort();
   if(JSON.stringify(paths)!==JSON.stringify(scope.topics.map(t=>t.directory).sort()))throw Error('Candidate registry scope mismatch');

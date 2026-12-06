@@ -13,6 +13,7 @@ const mode=process.env.TOMM_BUILD_MODE??'production';
 if(mode!=='production'&&mode!=='preview'&&mode!=='candidate')throw new Error('Invalid build mode');
 const scope=mode==='candidate'?readCandidateScope():null;
 if(scope){
+  if(execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim())throw Error('Candidate build requires a clean committed worktree.');
   const before=readFileSync('src/topic-registry.ts','utf8');
   execFileSync('node',['scripts/generate-catalogue.mjs'],{stdio:'pipe'});
   if(before!==readFileSync('src/topic-registry.ts','utf8'))throw Error('Stale candidate registry; regenerate and rebuild.');

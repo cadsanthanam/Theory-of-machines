@@ -1,0 +1,89 @@
+{
+  "schema": "tomm-p3a-execution",
+  "version": 1,
+  "sourceCommit": "ac152228e3e2b9c00c2f42519c47ba4d71de2518",
+  "scope": "isolated exact-source compilation and policy/core checks; no integrated candidate",
+  "environment": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "chromium": "144.0.7559.96",
+    "gitNetwork": "Could not resolve host: github.com"
+  },
+  "sourceBlobs": {
+    "src/shared/evidence-projection.ts": "43baa72a798a652431227ec78d500af2abd8d129",
+    "src/shared/learning-history-store.ts": "994675094ac3f4b9875d5b6b41a7f02a88b4e064",
+    "src/shared/learning-history.ts": "a872b1291460e53daf2dd2f313f68e0fd709e105",
+    "src/shared/notebook-codec.ts": "e3492f4585bf20a9daebad9cd818069effb2ad88",
+    "src/shared/run-admission.ts": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "scripts/candidate-policy.mjs": "219625d54dc4310a46a467f80abcf1cc699308d6"
+  },
+  "executed": [
+    {
+      "command": "tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --noUnusedParameters --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM,DOM.Iterable --outDir compiled source/*.ts",
+      "exit": 0,
+      "scope": "six exact TS files only"
+    },
+    {
+      "command": "node --experimental-loader ./loader.mjs check-core.mjs",
+      "exit": 0,
+      "groups": 10,
+      "failures": 0,
+      "checks": [
+        "unknown history never grants independent credit",
+        "exposure persisted across attempts",
+        "separate variants and content versions",
+        "missing history remains unknown after clear",
+        "malformed key, extra fields, capped attempts",
+        "corrupt history and cap fail closed",
+        "equal-scale planar projection and axes",
+        "reject nonfinite or mismatched anchors",
+        "spatial and legacy notebook interchange unchanged",
+        "canonical hash and latest admission still enforce identity"
+      ]
+    },
+    {
+      "command": "node check-policy.mjs",
+      "exit": 0,
+      "groups": 13,
+      "failures": 0,
+      "checks": [
+        "actual git commit and exact scoped source/asset/spec pins",
+        "explicit cleared rights status required",
+        "empty scope refuses candidate generation",
+        "exact draft selection excludes unselected ready/released topics",
+        "exact named owner versions and legacy version compatibility",
+        "duplicate and traversal/non-runtime paths rejected",
+        "approved SVG fragment reference allowed",
+        "active content and obfuscated SVG references rejected",
+        "verified asset hashes and module scope",
+        "changed bytes fail even with original committed pin",
+        "different current byte hash cannot substitute source commit",
+        "symlink rejected even when bytes match",
+        "CI and ordinary preview allowlist rejected for candidate"
+      ]
+    },
+    {
+      "command": "python check-idb.py",
+      "exit": 1,
+      "attempts": 2,
+      "assertionsExecuted": 0,
+      "blocker": "Chromium launched; Page.goto loopback returned net::ERR_BLOCKED_BY_ADMINISTRATOR"
+    }
+  ],
+  "notExecuted": [
+    "locked npm ci",
+    "full project ESLint and TypeScript check",
+    "actual catalogue/Zod/Vitest suites",
+    "baseline production/preview and candidate Vite builds",
+    "pinned Playwright Chromium/Firefox/WebKit",
+    "integrated storage and UI",
+    "Q2/physical-device/rights/faculty qualification"
+  ],
+  "standaloneEvidence": {
+    "filename": "TOMM_P3A_Isolated_Execution_Evidence.zip",
+    "sha256": "5397efc9f3227694cdd73ae7df44a21d8a0907be0b39f6d2b3b8d27663ce6e91"
+  },
+  "approval": "no T1–T4 or release; actual candidate scope empty"
+}

@@ -3,11 +3,18 @@ import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 import {readFileSync,realpathSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {readCandidateScope,SCOPE_PATH} from './candidate-policy.mjs';
 const candidate=process.env.TOMM_BUILD_MODE==='candidate';
 const root=resolve(candidate?'dist-candidate':'dist');
 const verified=candidate?JSON.parse(readFileSync('candidate-evidence/dist-manifest.json','utf8')):null;
-if(candidate){readCandidateScope();const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));if(info.mode!=='candidate'||JSON.stringify(info)!==JSON.stringify(verified.info)||info.scopeSha256!==createHash('sha256').update(readFileSync(SCOPE_PATH)).digest('hex'))throw Error('Unverified candidate artifact');}
+if(candidate){
+ readCandidateScope();
+ const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));
+ const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ const sha=b=>createHash('sha256').update(b).digest('hex');
+ if(execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim()||info.mode!=='candidate'||info.commit!==commit||info.lockSha256!==sha(readFileSync('package-lock.json'))||JSON.stringify(info)!==JSON.stringify(verified.info)||info.scopeSha256!==sha(readFileSync(SCOPE_PATH)))throw Error('Unverified or stale candidate artifact');
+}
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2',...(candidate?{'.svg':'image/svg+xml'}:{})};
 createServer(async(req,res)=>{
   try{
