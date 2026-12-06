@@ -24,7 +24,9 @@ const catalogueSha256=sha(readFileSync('TOPICS.md'));
 const registrySha256=sha(readFileSync('src/topic-registry.ts'));
 const buildId=sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha256,mode,...(scope?{scopeSha256}:{})}));
 const info:BuildInfo={commit,buildId,lockSha256,catalogueSha256,mode,...(scope&&scopeSha256?{scopeSha256,candidateTopics:scope.topics.map(t=>({id:t.id,scope:t.scope}))}:{})};
-export default defineConfig({
+export default defineConfig(({command})=>{
+  if(scope&&command!=='build')throw Error('Use the verified local candidate server, not Vite dev/preview.');
+  return {
   base:'./',
   plugins:[react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(_options,bundle){
     if(scope){
@@ -36,4 +38,5 @@ export default defineConfig({
   define:{__TOMM_BUILD_INFO__:JSON.stringify(info)},
   build:{sourcemap:false,emptyOutDir:true,...(scope?{outDir:'dist-candidate',assetsInlineLimit:0,manifest:true}:{})},
   server:{host:'127.0.0.1'},preview:{host:'127.0.0.1'}
+  };
 });

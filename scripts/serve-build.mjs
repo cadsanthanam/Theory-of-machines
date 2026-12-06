@@ -20,7 +20,7 @@ createServer(async(req,res)=>{
     if(candidate&&(name.startsWith('.vite/')||realpathSync(file)!==resolve(realpathSync(root),name)))throw Error('Not found');
     const bytes=await readFile(file);
     if(candidate&&!verified.files.some(f=>f.path===name&&f.sha256===createHash('sha256').update(bytes).digest('hex')))throw Error('Not verified');
-    res.writeHead(200,{'Content-Type':mime[extname(file)],'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
+    res.writeHead(200,{'Content-Type':mime[extname(file)],'X-Content-Type-Options':'nosniff','Cache-Control':'no-store',...(candidate?{'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()'}:{})});
     res.end(bytes);
   }catch{res.writeHead(404);res.end('Not found');}
-}).listen(4173,'127.0.0.1',()=>console.log('Serving actual dist at http://127.0.0.1:4173/ and /Theory-of-machines/'));
+}).listen(candidate?4174:4173,'127.0.0.1',()=>console.log(candidate?'Serving verified local candidate at http://127.0.0.1:4174/ (never promote)':'Serving actual dist at http://127.0.0.1:4173/ and /Theory-of-machines/'));
