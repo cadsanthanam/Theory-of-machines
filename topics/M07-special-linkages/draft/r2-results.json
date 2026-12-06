@@ -1,0 +1,1113 @@
+{
+  "method": "Connector V8 execution of exact retrieved source blobs with explicit type erasure and test-only SHA-256, UTF-8, abort/UUID shims; owner module genuine, baseline evaluated separately. No native compiler/browser qualification.",
+  "baseline": "6ca6252a253b045751b9d7b77b43f1bbd08708c6",
+  "owner": "1febdfe20c8246d0a249a614ef75d9e773cfe5f0",
+  "sourceBlobs": {
+    "model": "7b821ec24489b853165307e6a298b11104203295",
+    "evidence": "a937f8f43f8160656f91e04393b4fbcbcd52a45f",
+    "session": "8595a2ff84d00efff7ec400aeaf78ae9974c3a2c",
+    "learning": "6dd9db14f2cb621638c535027421afe9564776b3",
+    "lesson": "463900da189f579b9681930ac9af254b8320f868",
+    "ownerModel": "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f",
+    "ownerDomain": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b",
+    "scientific": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "admission": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+    "codec": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92",
+    "fixtures": "153efcab0f80b5d80a3ac47cdb6c96955f87ab93",
+    "reference": "4110fb86a4980c33fff98128a25b68a60b207f32",
+    "workflow": "f3ed88e44f3d04f86f02e73e36f599da377e98cd",
+    "determinism": "e1e44f5fbd1ff1d25e4603c5b2cfe4e5cd7ef8fe",
+    "comparison": "1f05bd07a17a33f22c75d034fec7dec78c2e3710",
+    "transform": "c2b7744a0b4e7a72ccf4c81cc21b477c484661a5",
+    "workflowTransform": "beeb45629ac01bc35bc498e208753e164bf1a538",
+    "ownerTransform": "9372bea6402e2e1fc9d0f48b1e2cf3260e6f9795"
+  },
+  "ownerContract": {
+    "assertions": 2209,
+    "failures": [],
+    "windows": 72,
+    "ownerGeometries": 18,
+    "cases": [
+      {
+        "i": 0,
+        "runId": "dd4b6dc251cc01d39df191a8cdcdef9528c29d23eead6f61c6b0b640d501ea97",
+        "ownerRunId": "48626aed3c5f50325d60fd2f0287e91a12ee32a5eac1602b1079bee2a09633b8",
+        "rows": 11
+      },
+      {
+        "i": 1,
+        "runId": "af439f82b67fa0bed9cdfaaaf62df5936cac6f1a99c3e353743a7107865349a0",
+        "ownerRunId": "48626aed3c5f50325d60fd2f0287e91a12ee32a5eac1602b1079bee2a09633b8",
+        "rows": 21
+      },
+      {
+        "i": 2,
+        "runId": "61b357148cbeb492e05181ddcf2b95f496db616bc499236e1475a3247e4091dd",
+        "ownerRunId": "48626aed3c5f50325d60fd2f0287e91a12ee32a5eac1602b1079bee2a09633b8",
+        "rows": 31
+      },
+      {
+        "i": 3,
+        "runId": "83cbaa94969e79c2c33983619afe13e5ad4cf67888d3a7a37dd42ee3a670c15c",
+        "ownerRunId": "48626aed3c5f50325d60fd2f0287e91a12ee32a5eac1602b1079bee2a09633b8",
+        "rows": 41
+      },
+      {
+        "i": 4,
+        "runId": "53c8126404318f2c9411eaf9cabf4b33a82dc21f1cea14f61162e3fa0c6610ce",
+        "ownerRunId": "f45e90e733b06b0f64a1c4eb1cc3d1ad541e9fc28e1fcc9aa345009c5e84a4f3",
+        "rows": 11
+      },
+      {
+        "i": 5,
+        "runId": "df0f96562c59fe4b4cf9410a7bc7c17d35df03c47c6d56679807977629e8c0df",
+        "ownerRunId": "f45e90e733b06b0f64a1c4eb1cc3d1ad541e9fc28e1fcc9aa345009c5e84a4f3",
+        "rows": 21
+      },
+      {
+        "i": 6,
+        "runId": "0af3fc3c4b1d1d5bdb3bd2a872f063e4f34bd590cadd4ce47622a3d2c51ca452",
+        "ownerRunId": "f45e90e733b06b0f64a1c4eb1cc3d1ad541e9fc28e1fcc9aa345009c5e84a4f3",
+        "rows": 31
+      },
+      {
+        "i": 7,
+        "runId": "8e0073ec8e3e1f3c4914c190de5ede8d358d8fe16e3a5b6130a3c20899b76fdf",
+        "ownerRunId": "f45e90e733b06b0f64a1c4eb1cc3d1ad541e9fc28e1fcc9aa345009c5e84a4f3",
+        "rows": 41
+      },
+      {
+        "i": 8,
+        "runId": "290378ec383fe0dd7091719fdbc0d906d5f8b6fa5d0521bad79b96cdbc33c194",
+        "ownerRunId": "05b963118554102f2d4ecde0f2ba6bc5cb336cb0920dc123eb7cdb7bf5c749db",
+        "rows": 11
+      },
+      {
+        "i": 9,
+        "runId": "47751b7d52532d2e7f79078c387a53665e2155efa72d17cbd2f87f32b4c848f2",
+        "ownerRunId": "05b963118554102f2d4ecde0f2ba6bc5cb336cb0920dc123eb7cdb7bf5c749db",
+        "rows": 21
+      },
+      {
+        "i": 10,
+        "runId": "a927874a9dd300045a747f066c46191a38c79d1a23eeca6d7b8fc927b745e9a2",
+        "ownerRunId": "05b963118554102f2d4ecde0f2ba6bc5cb336cb0920dc123eb7cdb7bf5c749db",
+        "rows": 31
+      },
+      {
+        "i": 11,
+        "runId": "d07971c8e616dfbbc45a22fc2b18e811be819c1e3b80fe8b2352fd6240bd51f2",
+        "ownerRunId": "05b963118554102f2d4ecde0f2ba6bc5cb336cb0920dc123eb7cdb7bf5c749db",
+        "rows": 41
+      },
+      {
+        "i": 12,
+        "runId": "c594020a85c794ca361a9949777358a83340f8588cbca95c0d9571e544600538",
+        "ownerRunId": "a2f02ce91ee2f14a73ab3a970d10ffaccdf62ae013ac897c88b944dfbac79016",
+        "rows": 11
+      },
+      {
+        "i": 13,
+        "runId": "5277f3853fa9b90f3bc84e571fbd44480158e189461305a345ce43ef543f0aa3",
+        "ownerRunId": "a2f02ce91ee2f14a73ab3a970d10ffaccdf62ae013ac897c88b944dfbac79016",
+        "rows": 21
+      },
+      {
+        "i": 14,
+        "runId": "28693debb8bcc0b20a8854cf2850c286eebdd612bcee0a7866899d34c52dd06b",
+        "ownerRunId": "a2f02ce91ee2f14a73ab3a970d10ffaccdf62ae013ac897c88b944dfbac79016",
+        "rows": 31
+      },
+      {
+        "i": 15,
+        "runId": "90d043f10a680eff71a77e5256ba93987d1397b509c64a8e71ef5533ca9bf10a",
+        "ownerRunId": "a2f02ce91ee2f14a73ab3a970d10ffaccdf62ae013ac897c88b944dfbac79016",
+        "rows": 41
+      },
+      {
+        "i": 16,
+        "runId": "99e6e757d6ce4e55fba5013c85d982272a826c448d2df23f82900737095285c1",
+        "ownerRunId": "0390d4b536f0467daa04c3d80c60c2abeccf8ff109a02b37390df80453c8f590",
+        "rows": 11
+      },
+      {
+        "i": 17,
+        "runId": "46607ece459a8f060ccaba1de50ec3cbbccb98111976023bb0d80082498b1e4d",
+        "ownerRunId": "0390d4b536f0467daa04c3d80c60c2abeccf8ff109a02b37390df80453c8f590",
+        "rows": 21
+      },
+      {
+        "i": 18,
+        "runId": "732ad581b6cc49ee39d71f0317ea3f866567ea1ea8b07de04699fe404513fac2",
+        "ownerRunId": "0390d4b536f0467daa04c3d80c60c2abeccf8ff109a02b37390df80453c8f590",
+        "rows": 31
+      },
+      {
+        "i": 19,
+        "runId": "ff1f30dee78be72ca56137400618b5df3719576e140e4873dbc6efa5aae408ba",
+        "ownerRunId": "0390d4b536f0467daa04c3d80c60c2abeccf8ff109a02b37390df80453c8f590",
+        "rows": 41
+      },
+      {
+        "i": 20,
+        "runId": "75ae81437ce5dfaa331f4e904f7b9102e3ae07b6483617314c986efa6103d9a4",
+        "ownerRunId": "a0be840ca21aceb1e64172500c55c25a89beac59a4768558c82f9bf217feb03c",
+        "rows": 11
+      },
+      {
+        "i": 21,
+        "runId": "4ff358113112c3e801ff38cb765da2f195de4707173d325cb81feb3e81df6a63",
+        "ownerRunId": "a0be840ca21aceb1e64172500c55c25a89beac59a4768558c82f9bf217feb03c",
+        "rows": 21
+      },
+      {
+        "i": 22,
+        "runId": "97eb89a581acb5ec0141244ba3a8aec722dfa41c0e1a606f8a48e391e1a1ec4e",
+        "ownerRunId": "a0be840ca21aceb1e64172500c55c25a89beac59a4768558c82f9bf217feb03c",
+        "rows": 31
+      },
+      {
+        "i": 23,
+        "runId": "dc1fdc0e4f74cb001241eb22bbd24dbec3373c184f53ef8d24d52fa369e28963",
+        "ownerRunId": "a0be840ca21aceb1e64172500c55c25a89beac59a4768558c82f9bf217feb03c",
+        "rows": 41
+      },
+      {
+        "i": 24,
+        "runId": "a50beb77c61792388e60c816ce559045a417dc6ea172c6c9303fddb7a6e23dce",
+        "ownerRunId": "230dd0d1df92204576ac797b7319351af72e81c55f2054ba3e949fff31da9a30",
+        "rows": 11
+      },
+      {
+        "i": 25,
+        "runId": "820418ae45062c694c82f0edc5b76899353e9ff3f602b948bb76a8b91289d9bf",
+        "ownerRunId": "230dd0d1df92204576ac797b7319351af72e81c55f2054ba3e949fff31da9a30",
+        "rows": 21
+      },
+      {
+        "i": 26,
+        "runId": "9397c21abff6b8fe73f152ae6e9374d426e21dce255efd3b335a95e4917cdcba",
+        "ownerRunId": "230dd0d1df92204576ac797b7319351af72e81c55f2054ba3e949fff31da9a30",
+        "rows": 31
+      },
+      {
+        "i": 27,
+        "runId": "42a38a438bb9a14cb5e4a57861af4b9f6d6f513472b3d1eac2b37e9634fd66d2",
+        "ownerRunId": "230dd0d1df92204576ac797b7319351af72e81c55f2054ba3e949fff31da9a30",
+        "rows": 41
+      },
+      {
+        "i": 28,
+        "runId": "5dbac82139f804b2beaf1cd6b9fb6b7a14bede6ef69c1c5afc70e862cd5bded3",
+        "ownerRunId": "848befbd114cbb20529cefc615a8c94f3eaeb2858f9603a14c287f5f37dfa1c7",
+        "rows": 11
+      },
+      {
+        "i": 29,
+        "runId": "40bcae1714791be6d153db6d4abc619abbeaac532ad3cd59ee4cc18b770537a4",
+        "ownerRunId": "848befbd114cbb20529cefc615a8c94f3eaeb2858f9603a14c287f5f37dfa1c7",
+        "rows": 21
+      },
+      {
+        "i": 30,
+        "runId": "c512cc4c4f7c2fd4aa9362d10884fd103009c1eca2b655976a6d50ddf3e1d27e",
+        "ownerRunId": "848befbd114cbb20529cefc615a8c94f3eaeb2858f9603a14c287f5f37dfa1c7",
+        "rows": 31
+      },
+      {
+        "i": 31,
+        "runId": "1c6e2e8bc7f4a592d9236d2a54f8e7650b69470e163f5679fbf5113ab0bb5177",
+        "ownerRunId": "848befbd114cbb20529cefc615a8c94f3eaeb2858f9603a14c287f5f37dfa1c7",
+        "rows": 41
+      },
+      {
+        "i": 32,
+        "runId": "fbabb75cdba25c0c665d890b4d403ebfe838b8ca5d02dd6aaa5aa3710b87b1aa",
+        "ownerRunId": "b8dd634c7038ac75220ac9b61a9022d3fc9e64cca34a4c144b2b074a9ae609ec",
+        "rows": 11
+      },
+      {
+        "i": 33,
+        "runId": "9a3d50fcc940d06baa2c2f46858f2095289cf2d70aa0d981be33fa71be03143f",
+        "ownerRunId": "b8dd634c7038ac75220ac9b61a9022d3fc9e64cca34a4c144b2b074a9ae609ec",
+        "rows": 21
+      },
+      {
+        "i": 34,
+        "runId": "876720e8be2198df5e09ce5f828f1b97586e5ea56ee6d00723accfded0de8519",
+        "ownerRunId": "b8dd634c7038ac75220ac9b61a9022d3fc9e64cca34a4c144b2b074a9ae609ec",
+        "rows": 31
+      },
+      {
+        "i": 35,
+        "runId": "7174574c237e8872c72ae28306af8497968e2aa058807d531288551cea1be1b9",
+        "ownerRunId": "b8dd634c7038ac75220ac9b61a9022d3fc9e64cca34a4c144b2b074a9ae609ec",
+        "rows": 41
+      },
+      {
+        "i": 36,
+        "runId": "610dbb75087cff73ed4435e027aa9c0051b0d824b6ec35b00c2d24dc316abb0a",
+        "ownerRunId": "e1747a46f473f857affc69767ff784b05e72ff571b06b8f5bcef47fad36efa2f",
+        "rows": 11
+      },
+      {
+        "i": 37,
+        "runId": "ccda088b9e972f29a8269d38e3509f6ab8c961c283dd9c882c0d71085bce3fb0",
+        "ownerRunId": "e1747a46f473f857affc69767ff784b05e72ff571b06b8f5bcef47fad36efa2f",
+        "rows": 21
+      },
+      {
+        "i": 38,
+        "runId": "3d2ebc54ab5e7a378c90197d0db76c086ea477ecc69f61f8638feae02675fd3a",
+        "ownerRunId": "e1747a46f473f857affc69767ff784b05e72ff571b06b8f5bcef47fad36efa2f",
+        "rows": 31
+      },
+      {
+        "i": 39,
+        "runId": "b07a965f464ea34720001426a59586a4b9fedb95d15430f435fd847358f93ad4",
+        "ownerRunId": "e1747a46f473f857affc69767ff784b05e72ff571b06b8f5bcef47fad36efa2f",
+        "rows": 41
+      },
+      {
+        "i": 40,
+        "runId": "d570a37012ec0ed53a9aedca4bed92aad78720ab00fefcdde38552cc2edf385e",
+        "ownerRunId": "eda520a08194a50a79eb9165d0365980ffbe3a82970b8cc3b50c409f8c9621c7",
+        "rows": 11
+      },
+      {
+        "i": 41,
+        "runId": "bb2825a78279e6b2d2c2c1b9e2f9216ecfbaf9c183bc42b5f547408e0129d0d6",
+        "ownerRunId": "eda520a08194a50a79eb9165d0365980ffbe3a82970b8cc3b50c409f8c9621c7",
+        "rows": 21
+      },
+      {
+        "i": 42,
+        "runId": "8e6b581d0c475d1b0ced5390d815604e0cd2f854d5e4c8b53a0b0e513b1ac976",
+        "ownerRunId": "eda520a08194a50a79eb9165d0365980ffbe3a82970b8cc3b50c409f8c9621c7",
+        "rows": 31
+      },
+      {
+        "i": 43,
+        "runId": "5112394bfe7910260e0691b90353eb4106f37ad292e33204d79b30acca8b44c9",
+        "ownerRunId": "eda520a08194a50a79eb9165d0365980ffbe3a82970b8cc3b50c409f8c9621c7",
+        "rows": 41
+      },
+      {
+        "i": 44,
+        "runId": "692ef6e12fd35a87a67221321cbb149afff715d47265d29e1afe0eddac12b3fc",
+        "ownerRunId": "dd864187c39e6582c27e9642bf842f93c18e0c0e3f1d375ecc10a4859446ad1d",
+        "rows": 11
+      },
+      {
+        "i": 45,
+        "runId": "9cac8a4c6cd46ef4e3bef0511b70fa9caadbaffeb1e92d9b7a9b55653f361f91",
+        "ownerRunId": "dd864187c39e6582c27e9642bf842f93c18e0c0e3f1d375ecc10a4859446ad1d",
+        "rows": 21
+      },
+      {
+        "i": 46,
+        "runId": "fb42c52044576876b35bbecbfe2501b00f1cb73203713f8be977681b16d905b1",
+        "ownerRunId": "dd864187c39e6582c27e9642bf842f93c18e0c0e3f1d375ecc10a4859446ad1d",
+        "rows": 31
+      },
+      {
+        "i": 47,
+        "runId": "d8cebaab2b9a7621d7e997014bfd890178213cc7f29638a874662eab0749d8ef",
+        "ownerRunId": "dd864187c39e6582c27e9642bf842f93c18e0c0e3f1d375ecc10a4859446ad1d",
+        "rows": 41
+      },
+      {
+        "i": 48,
+        "runId": "c244674b07e06c579d954ae4c9948e4679af5e65825e27d28b1bd47cfc6d5cf6",
+        "ownerRunId": "0c4b99b7bd4356de23f2771bf206c26293674f1033c478e42876ff72caf1cd27",
+        "rows": 11
+      },
+      {
+        "i": 49,
+        "runId": "1cd1c7a887387f63a674cbf784dfbaa070f4e71eff2d6faedd2b58746d1a4812",
+        "ownerRunId": "0c4b99b7bd4356de23f2771bf206c26293674f1033c478e42876ff72caf1cd27",
+        "rows": 21
+      },
+      {
+        "i": 50,
+        "runId": "2d1a7bc3190d6f6a4e61c4842000aa87e3199b209aa0adac9cebcc279aa90921",
+        "ownerRunId": "0c4b99b7bd4356de23f2771bf206c26293674f1033c478e42876ff72caf1cd27",
+        "rows": 31
+      },
+      {
+        "i": 51,
+        "runId": "dacbd7f6f420737597e603602d5533482c26eadfa489043e9fef7d879d97e648",
+        "ownerRunId": "0c4b99b7bd4356de23f2771bf206c26293674f1033c478e42876ff72caf1cd27",
+        "rows": 41
+      },
+      {
+        "i": 52,
+        "runId": "ad382b165775894d9c96773ba5f857fa83d0098af512560a327b5603e70b8afc",
+        "ownerRunId": "a2d5d03063cefe4ac85031bcd4b58aaa007c6fc8ca32f0de9ce0f98df2e7b043",
+        "rows": 11
+      },
+      {
+        "i": 53,
+        "runId": "52fef950120e4c2324253757a5b0de5cf6a98ef4fcfd90aaa019f722f809c56d",
+        "ownerRunId": "a2d5d03063cefe4ac85031bcd4b58aaa007c6fc8ca32f0de9ce0f98df2e7b043",
+        "rows": 21
+      },
+      {
+        "i": 54,
+        "runId": "76a2b39e4448c46374c6480f2c4fb934cd6824e5753869143809817d4ba3c45c",
+        "ownerRunId": "a2d5d03063cefe4ac85031bcd4b58aaa007c6fc8ca32f0de9ce0f98df2e7b043",
+        "rows": 31
+      },
+      {
+        "i": 55,
+        "runId": "3474c9ee564bce01cf31ac32e69dd4adfdf91cf4157643da6f48c3da2935816a",
+        "ownerRunId": "a2d5d03063cefe4ac85031bcd4b58aaa007c6fc8ca32f0de9ce0f98df2e7b043",
+        "rows": 41
+      },
+      {
+        "i": 56,
+        "runId": "14409f11f4b9b2730e1d90d4cef0346aa2e0f016b0fc0ef30ed8c91e22c78b2c",
+        "ownerRunId": "c3fcc80fc6fc7ca56a4c2baef0a6c81544ad235cdeeb820ccb43e859326b5e1b",
+        "rows": 11
+      },
+      {
+        "i": 57,
+        "runId": "964da431a24c99b1d86206f2c3474cf2ec02141d8919032829abe9924897b407",
+        "ownerRunId": "c3fcc80fc6fc7ca56a4c2baef0a6c81544ad235cdeeb820ccb43e859326b5e1b",
+        "rows": 21
+      },
+      {
+        "i": 58,
+        "runId": "30152554e711d4f88c08564d663a90d1f595501cc152a0b828d524193e88e220",
+        "ownerRunId": "c3fcc80fc6fc7ca56a4c2baef0a6c81544ad235cdeeb820ccb43e859326b5e1b",
+        "rows": 31
+      },
+      {
+        "i": 59,
+        "runId": "459ebe0ec207497dc11dc07c80b5d2e4f20e2ff8185b5a4e4d63c0c5cb5a33ac",
+        "ownerRunId": "c3fcc80fc6fc7ca56a4c2baef0a6c81544ad235cdeeb820ccb43e859326b5e1b",
+        "rows": 41
+      },
+      {
+        "i": 60,
+        "runId": "a261c78c7dc9171af7dbcfd48cc94f767dc5ac8e57994aedb60b3d3305d53f39",
+        "ownerRunId": "7608a5810f4b093e61ea4e8d70e07fd2edbe153eada93b022e3c164ca92ab067",
+        "rows": 11
+      },
+      {
+        "i": 61,
+        "runId": "ce52c505a3814985fb2ffcfecdb2f75a646ed9505e403cf39904232e77cfbee6",
+        "ownerRunId": "7608a5810f4b093e61ea4e8d70e07fd2edbe153eada93b022e3c164ca92ab067",
+        "rows": 21
+      },
+      {
+        "i": 62,
+        "runId": "226dcf0bc26bb4aba6a2385329411e6d644ee8ecff1817f027a4f2f286b51e0c",
+        "ownerRunId": "7608a5810f4b093e61ea4e8d70e07fd2edbe153eada93b022e3c164ca92ab067",
+        "rows": 31
+      },
+      {
+        "i": 63,
+        "runId": "65bb49deb01162ba3de0af1e4333af19d4ca61658f8c048fa7b3992a15d37af3",
+        "ownerRunId": "7608a5810f4b093e61ea4e8d70e07fd2edbe153eada93b022e3c164ca92ab067",
+        "rows": 41
+      },
+      {
+        "i": 64,
+        "runId": "da3ed70def65c5791e4a191026a0eee36bd91b4e3420d9e9867db3fb2e990da3",
+        "ownerRunId": "dc21cc900adcc72380b28a5d5d5eb712a12e68f1a1c5cfe33b8dcdc6d8d5ebf7",
+        "rows": 11
+      },
+      {
+        "i": 65,
+        "runId": "5ca991ea21060e61c753c50a81a3e6f4f784cc599b7d696b1de7a524167f05df",
+        "ownerRunId": "dc21cc900adcc72380b28a5d5d5eb712a12e68f1a1c5cfe33b8dcdc6d8d5ebf7",
+        "rows": 21
+      },
+      {
+        "i": 66,
+        "runId": "2428f3f5d96db332a335f2fa66b1b692bdd228e7b35911d234ec499cd1384239",
+        "ownerRunId": "dc21cc900adcc72380b28a5d5d5eb712a12e68f1a1c5cfe33b8dcdc6d8d5ebf7",
+        "rows": 31
+      },
+      {
+        "i": 67,
+        "runId": "ccc623ca8faacf8a432cff52230124adbe62ff3dad3b113e18b925875649fe66",
+        "ownerRunId": "dc21cc900adcc72380b28a5d5d5eb712a12e68f1a1c5cfe33b8dcdc6d8d5ebf7",
+        "rows": 41
+      },
+      {
+        "i": 68,
+        "runId": "451f43d48b30c064cd0c07b815809eab4d2e1f412f67bc260a45ae21824ec2d4",
+        "ownerRunId": "7e78c17bb27f014a95ddfffeb5cffb892c13c3cf45bcd7182668567336099277",
+        "rows": 11
+      },
+      {
+        "i": 69,
+        "runId": "8a6ce6435da144c4f3b4d38b6cdc91763ea0c4cabf2ad7fe6bcc1493a63f0b72",
+        "ownerRunId": "7e78c17bb27f014a95ddfffeb5cffb892c13c3cf45bcd7182668567336099277",
+        "rows": 21
+      },
+      {
+        "i": 70,
+        "runId": "1fee4080355e292344ca1fcd19bf2d2f16a40d97a297ed0a98654027649f6f3b",
+        "ownerRunId": "7e78c17bb27f014a95ddfffeb5cffb892c13c3cf45bcd7182668567336099277",
+        "rows": 31
+      },
+      {
+        "i": 71,
+        "runId": "b4676bf1e20031f335813c601c75655ce334f9c73b83dc81391fbf95cb1aabb8",
+        "ownerRunId": "7e78c17bb27f014a95ddfffeb5cffb892c13c3cf45bcd7182668567336099277",
+        "rows": 41
+      }
+    ],
+    "adversarialMutations": 13
+  },
+  "science": {
+    "assertions": 159134,
+    "cases": 38,
+    "fields": 499,
+    "wattWindows": 72,
+    "wattRows": 12816,
+    "peaucellierGrids": 210,
+    "eventSides": 630,
+    "stress": 36,
+    "nearestGuards": 70,
+    "tinyAngles": 17,
+    "diagnosticExtraRows": [
+      {
+        "mm": 61,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 61,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 61,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 62,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 62,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 62,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 63,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 63,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 63,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 64,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 64,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 64,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 65,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 65,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 65,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 66,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 66,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 66,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 67,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 67,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 67,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 68,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 68,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 68,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 69,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 69,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 69,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 70,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 70,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 70,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 71,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 71,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 71,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 72,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 72,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 72,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 73,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 73,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 73,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 74,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 74,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 74,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 75,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 75,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 75,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 76,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 76,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 76,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 77,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 77,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 77,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 78,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 78,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 78,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 79,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 79,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 79,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 80,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 80,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 80,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 81,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 81,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 81,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 82,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 82,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 82,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 83,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 83,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 83,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 84,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 84,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 84,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 121,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 121,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 121,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 122,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 122,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 122,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 123,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 123,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 123,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 124,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 124,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 124,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 125,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 125,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 125,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 126,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 126,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 126,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 127,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 127,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 127,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 128,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 128,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 128,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 129,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 129,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 129,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 130,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 130,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 130,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      }
+    ],
+    "failures": [],
+    "maxAbs": {
+      "1": 2.121566811119635e-15,
+      "m": 4.656612873077393e-10,
+      "rad": 2.7755575615628914e-17,
+      "m²": 5.204170427930421e-18,
+      "m/rad": 1.3877787807814457e-17
+    }
+  },
+  "learning": {
+    "assertions": 161,
+    "problemCount": 12,
+    "activityCount": 4,
+    "observations": 20,
+    "attempts": 8,
+    "failures": []
+  },
+  "comparisons": {
+    "assertions": 22,
+    "comparisons": 2,
+    "failures": []
+  }
+}

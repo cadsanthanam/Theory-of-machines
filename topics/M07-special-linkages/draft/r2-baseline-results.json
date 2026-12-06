@@ -1,0 +1,28 @@
+{
+  "method": "baseline exact source explicit type erasure and pinned owner/host shims; test-only access to private owner map to simulate clear",
+  "baseline": "6ca6252a253b045751b9d7b77b43f1bbd08708c6",
+  "modelBlob": "639ee87e2646225bce332fe4fd15976252b4105d",
+  "input": {
+    "topicId": "M07",
+    "modelId": "M07-watt-path",
+    "modelVersion": "0.1.0-draft",
+    "schemaVersion": 1,
+    "conventionId": "planar-ccw-x-right-y-up",
+    "parametersSI": {
+      "rockerSI": 0.1,
+      "shape": "W1",
+      "halfWindowRad": 0.17453292519943295
+    },
+    "solverConfig": {
+      "sampleStepRad": 0.017453292519943295
+    }
+  },
+  "cold": "unsupported",
+  "warm": "valid",
+  "cleared": "unsupported",
+  "previousValidQuery": "valid",
+  "previousRunQueryAfterClear": "unsupported",
+  "validSampleRowsAfterClear": 0,
+  "sampleRows": 21,
+  "regressionPass": false
+}

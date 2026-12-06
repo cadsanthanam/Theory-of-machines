@@ -78,15 +78,29 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   if(expected.correct!==d.correct||expected.variant!==d.variant)throw Error('The saved score does not match regrading.');
   const p=problems.find(p=>p.id===d.problemId)!;return present(c,expected.correct?'Correct formative response':'Formative response needs another try',[['Status','Practice only; no independent mastery credit']],p.objective);
  }
- throw Error('This candidate does not yet support personal-note evidence.');
+ if(record.kind==='note'){
+  if(!exact(d,[...keys,'comparisonKind','sourceRecordIds','sources'])||(d.comparisonKind!=='watt-window'&&d.comparisonKind!=='watt-peaucellier')||!Array.isArray(d.sources)||d.sources.length!==2)throw Error('Invalid comparison record.');
+  const checked=await comparisonData(d.comparisonKind,d.sources[0],d.sources[1],d.appCommit,d.buildId);
+  if(!equal(checked.sourceRecordIds,d.sourceRecordIds))throw Error('Comparison source identity mismatch.');
+  const first=await comparisonSource(checked.sources[0]),second=await comparisonSource(checked.sources[1]);
+  const rows:[string,string][]=[['Observation A',first.record.id],['Observation B',second.record.id],['Learner explanation',record.note],['Assumptions','Base 1° sampled quantities, different projected spans; not continuous extrema.']];
+  const table:(string|number)[][]=[['case','source observation ID','run ID','grid step (rad)','E (m)','S (m)','E/S']];
+  for(const [label,source] of [['A',first],['B',second]] as const){
+   const g=source.grid;
+   rows.push([label+' run',source.capture.run.runId],[label+' inputs (SI)',canonicalJson(source.capture.run.input.parametersSI)],[label+' E (m)',String(g.E.valueSI)],[label+' S (m)',String(g.S.valueSI)],[label+' E/S',String(g.relativeError.valueSI)]);
+   table.push([label,source.record.id,source.capture.run.runId,g.stepRad,g.E.valueSI??'',g.S.valueSI??'',g.relativeError.valueSI??'']);
+  }
+  return {historical:false,summary:'Saved path comparison',objective:d.comparisonKind==='watt-window'?'LO1':'LO2',rows,csvText:csv(table)};
+ }
+ throw Error('Unsupported M07 notebook record.');
 }
 
 /** Reconstruct only a contiguous, revalidated sequence of observations with
  * the same prediction. Never infer completion from a saved count. */
-export async function restoreActivity(records:readonly ReviewRecord[],activityId:string){
+export async function restoreActivity(records:readonly ReviewRecord[],activityId:string,investigationId?:string){
  const activity=activities.find(a=>a.id===activityId);
  if(!activity)throw Error('Unknown investigation.');
- const candidates=records.filter(r=>r.topic===TOPIC&&r.kind==='observation'&&plain(r.data)&&r.data.activityId===activityId&&r.data.contentVersion===CONTENT_VERSION).sort((a,b)=>a.created.localeCompare(b.created)||a.id.localeCompare(b.id));
+ const candidates=records.filter(r=>r.topic===TOPIC&&r.kind==='observation'&&plain(r.data)&&r.data.activityId===activityId&&r.data.contentVersion===CONTENT_VERSION&&(investigationId===undefined||r.data.investigationId===investigationId)).sort((a,b)=>a.created.localeCompare(b.created)||a.id.localeCompare(b.id));
  const verified:{record:ReviewRecord;capture:Capture;index:number;prediction:string;investigationId:string}[]=[];
  for(const r of candidates){try{const view=await inspectNotebookRecord(r);const d=r.data;if(view.historical||!plain(d)||typeof d.targetIndex!=='number'||typeof d.prediction!=='string'||typeof d.investigationId!=='string')continue;
   const capture=await revalidateCapture(d.scientific);verified.push({record:r,capture,index:d.targetIndex,prediction:d.prediction,investigationId:d.investigationId});}catch{/* Invalid records cannot contribute to restored task progress. */}}
@@ -96,4 +110,30 @@ export async function restoreActivity(records:readonly ReviewRecord[],activityId
   if(seq.length>=best.length)best=seq;
  }
  return {investigationId:best[0]?.investigationId??null,prediction:best[0]?.prediction??'',count:best.length,records:best.map(v=>v.record),captures:best.map(v=>v.capture)};
+}
+
+/** Versioned, self-contained comparison evidence. The two source observation
+ * IDs and immutable records travel together, including in a partial backup.
+ * IDs express provenance, not authentication of the learner or of a database. */
+type ComparisonKind='watt-window'|'watt-peaucellier';
+async function comparisonSource(raw:unknown){
+ const record=validateRecord(raw);
+ if(record.kind!=='observation'||!plain(record.data))throw Error('Comparison requires two saved observations.');
+ const view=await inspectNotebookRecord(record);
+ if(view.historical)throw Error('Historical observations are not current comparison evidence.');
+ const capture=await revalidateCapture(record.data.scientific),run=capture.run;
+ if(capture.query.status!=='valid'||run.result.status!=='valid'||!run.result.data.grids[0]||run.result.data.mode!=='W'&&run.result.data.mode!=='P')throw Error('Comparison requires regular sampled paths.');
+ const grid=run.result.data.grids[0];
+ if(grid.E.status!=='valid'||grid.S.status!=='valid'||grid.relativeError.status!=='valid')throw Error('Comparison metrics unavailable.');
+ return {record,data:record.data,capture,grid};
+}
+export async function comparisonData(kind:ComparisonKind,firstRaw:unknown,secondRaw:unknown,appCommit:string,buildId:string){
+ const first=await comparisonSource(firstRaw),second=await comparisonSource(secondRaw),a=first.data,b=second.data;
+ if(first.record.id===second.record.id||a.activityId!=='M07-A001'||a.targetIndex!==0||a.caseId!=='W-F01')throw Error('Select the saved 10° Watt centre observation first.');
+ if(kind==='watt-window'){
+  if(b.activityId!=='M07-A001'||b.targetIndex!==3||b.caseId!=='A001@H20-centre'||a.investigationId!==b.investigationId||a.prediction!==b.prediction||first.capture.run.runId===second.capture.run.runId)throw Error('Compare 10° and 20° observations from the same Watt investigation.');
+ }else if(kind==='watt-peaucellier'){
+  if(b.activityId!=='M07-A002'||(b.targetIndex!==1&&b.targetIndex!==5)||b.caseId!=='P-F01')throw Error('Select the saved regular 100 mm Peaucellier centre observation.');
+ }else throw Error('Unknown comparison kind.');
+ return immutableJson({...common(appCommit,buildId),comparisonKind:kind,sourceRecordIds:[first.record.id,second.record.id],sources:[first.record,second.record]});
 }

@@ -1,4 +1,4 @@
-import { canonicalJson, createRun, immutableJson } from '../../src/shared/scientific-run';
+import { canonicalJson, createRun, immutableJson, snapshotIdentity } from '../../src/shared/scientific-run';
 import type { Diagnostic, Failure, Model, Numeric, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
 
 import {fourBarSnapshot,createFourBarRun,verifyFourBarRun,fourBarModel,modelId as ownerModelId,modelVersion as ownerVersion} from '../M03-four-bar/model';
@@ -74,33 +74,47 @@ function trim(intervals:Interval[],events:Event[]):Interval[]{
 function requestedInterval(p:Parameters):Interval{
  return 'rockerSI'in p?interval(-p.halfWindowRad,p.halfWindowRad):'crankSI'in p?interval(-Math.PI/2,Math.PI/2):'linkSI'in p?interval(-60*DEG,60*DEG):interval(0,60*DEG);
 }
-// At most 18 permitted geometries. Retain the genuine branded owner, not a cloned
-// run. Canonical comparison rejects mutated/deserialized owner records.
-const owners=new Map<string,FourBarRun>();
+// The finite, authorized Watt dependency is resolved once before module exposure.
+// No request or scientific operation prepares, evicts or mutates an owner.
 function ownerInput(p:Extract<Parameters,{rockerSI:number}>){
  const a=Math.round(p.rockerSI*1000),g=a*(p.shape==='W1'?6:8)/5,b=a*(p.shape==='W1'?8:6)/5;
  return fourBarSnapshot({lengthsSI:[g/1000,a/1000,b/1000,a/1000],groundIndex:1,inputIndex:2,branch:-1,couplerU:.5,couplerV:0});
 }
 const unavailable=()=>failure<Domain>('unsupported',diag('M07_W_OWNER','This four-bar configuration is not supported by the approved geometry model.'));
-async function prepareOwner(p:Extract<Parameters,{rockerSI:number}>):Promise<void>{
- if(ownerModelId!==WATT_OWNER.modelId||ownerVersion!==WATT_OWNER.version)throw Error('M03 owner version mismatch');
- const input=ownerInput(p),key=canonicalJson(input);
- if(!owners.has(key)){
+type WattDependencies={owners:Readonly<Record<string,FourBarRun>>;identities:Readonly<Record<string,string>>};
+async function initializeWattDependencies():Promise<WattDependencies>{
+ // A version mismatch is a fixed dependency incompatibility, not a cache miss.
+ if(ownerModelId!==WATT_OWNER.modelId||ownerVersion!==WATT_OWNER.version)return Object.freeze({owners:Object.freeze({}),identities:Object.freeze({})});
+ const entries=await Promise.all(Array.from({length:9},(_,i)=>80+i*5).flatMap(mm=>(['W1','W2'] as const).map(async shape=>{
+  const p={rockerSI:mm/1000,shape,halfWindowRad:10*DEG},input=ownerInput(p),key=canonicalJson(input);
   const run=await verifyFourBarRun(await createFourBarRun(input));
-  if(canonicalJson(run.input)!==key)throw Error('M03 owner input mismatch');
-  if(owners.size>=18)owners.delete(owners.keys().next().value!);
-  owners.set(key,run);
- }
+  if(canonicalJson(run.input)!==key||!Object.isFrozen(run)||!/^[a-f0-9]{64}$/.test(run.runId))throw Error('M03 owner verification failed');
+  const ids=await Promise.all([5,10,15,20].map(async h=>{
+   const caseInput=snapshot({...p,halfWindowRad:h*DEG});
+   return [canonicalJson(caseInput),await snapshotIdentity(caseInput)] as const;
+  }));
+  return {key,run,ids};
+ })));
+ // Keep the genuine branded references. immutableJson would destroy the M03 brand.
+ const owners=Object.freeze(Object.fromEntries(entries.map(e=>[e.key,e.run])));
+ const identities=Object.freeze(Object.fromEntries(entries.flatMap(e=>e.ids)));
+ if(Object.keys(owners).length!==18||Object.keys(identities).length!==72)throw Error('Incomplete Watt dependency initialization');
+ return Object.freeze({owners,identities});
 }
+// The topic is lazy-loaded on a secure origin. Module evaluation is the admission
+// barrier for the synchronous S2 interface; initialization failure rejects import
+// rather than masquerading as a history-dependent scientific failure.
+const wattDependencies=await initializeWattDependencies();
+// Only a pure, immutable computed-result memo (at most 72 canonical snapshots).
+// A miss recomputes with the same fixed owner; clearing it cannot affect science.
+const wattResults=new Map<string,Outcome<Domain>>();
 export async function createSpecialRun(raw:unknown):Promise<SpecialRun>{
- const input=validateSnapshot(raw);
- if('rockerSI'in input.parametersSI){try{await prepareOwner(input.parametersSI);}catch{/* solve fails closed */}}
- return createRun(input,validateSnapshot,solve);
+ return createRun(raw,validateSnapshot,solve);
 }
 function domain(p:Parameters):Outcome<Domain>{
  const m=modeOf(p);
  if('rockerSI'in p){
-  const owner=owners.get(canonicalJson(ownerInput(p)));
+  const owner=wattDependencies.owners[canonicalJson(ownerInput(p))];
   if(!owner||owner.result.status!=='valid'&&owner.result.status!=='event-limited')return unavailable();
   const requested=requestedInterval(p),[g,a,b]=owner.input.parametersSI.lengthsSI,theta0=Math.atan2(b!,g!),lo=theta0+requested.minSI,hi=theta0+requested.maxSI;
   const domain=owner.result.data.domain;
@@ -142,8 +156,8 @@ function pointPose(p:Parameters,d:Domain,q:number):Outcome<Pose>{
  const absent=(key:string,u:string,status:Failure,reason:string)=>{pose.quantities[key]=missing(u,status,reason);};
  try{
  if('rockerSI'in p){
-  const owner=owners.get(canonicalJson(ownerInput(p)));
-  if(!owner||!d.owner||d.owner.commit!==WATT_OWNER.commit||d.owner.run.runId!==owner.runId||canonicalJson(d.owner.run)!==canonicalJson(owner))return failure('unsupported',diag('M07_W_OWNER','The verified owner run is unavailable.'));
+  const owner=wattDependencies.owners[canonicalJson(ownerInput(p))];
+  if(!owner||!d.owner||d.owner.commit!==WATT_OWNER.commit||d.owner.run.runId!==owner.runId||canonicalJson(d.owner.run)!==canonicalJson(owner))return failure('invalid-input',diag('M07_W_OWNER','The verified owner identity does not match this run.'));
   const {g,a,b,theta0}=d.effective,theta=Number(theta0)+q,got=fourBarModel.query(owner,theta);
   if(got.status!=='valid')return failure(got.status==='nonconverged'?'nonconverged':'unsupported',diag('M07_W_OWNER','The owner did not admit this regular Watt pose.'));
   const {O,D,A,B,P,closureResidualM}=got.data,P0:Point=[Number(g)/2,0],u:Point=[-Number(b)/(2*Number(a)),Number(g)/(2*Number(a))],n:Point=[Number(g)/(2*Number(a)),Number(b)/(2*Number(a))],delta=sub(P,P0);
@@ -211,8 +225,13 @@ export function sampleCoordinates(d:Domain,stepDegrees:1|0.5|0.25|0.125=1):numbe
  if(coords.length>(stepDegrees===.125?1500:750))throw Error('Sample row limit exceeded');return coords;
 }
 export function sampleRun(run:SpecialRun,step:1|0.5|0.25|0.125=1):Sample[]{
- if(run.result.status!=='valid'&&run.result.status!=='event-limited')return [];
- return sampleCoordinates(run.result.data,step).map(q=>({q,result:pointPose(run.input.parametersSI,run.result.data as Domain,q)}));
+ try{
+  const input=validateSnapshot(run.input);
+  if('rockerSI'in input.parametersSI&&!matchesWattRun(run,input))return [];
+  if(run.result.status!=='valid'&&run.result.status!=='event-limited')return [];
+  if(run.result.data.mode!==modeOf(input.parametersSI))return [];
+  return sampleCoordinates(run.result.data,step).map(q=>({q,result:immutableJson(pointPose(input.parametersSI,run.result.data as Domain,q))}));
+ }catch{return [];}
 }
 function gridSummary(p:Parameters,d:Domain,step:1|0.5|0.25|0.125):Grid{
  const coords=sampleCoordinates(d,step),rows=coords.map(q=>({q,result:pointPose(p,d,q)}));
@@ -224,9 +243,8 @@ function gridSummary(p:Parameters,d:Domain,step:1|0.5|0.25|0.125):Grid{
  const S=span(regular),relativeError=E.status==='valid'&&S.status==='valid'&&S.valueSI>0?val(E.valueSI/S.valueSI,'1'):missing('1','unsupported','No nonzero regular sampled span.');
  return {stepRad:step*DEG,count:coords.length,regularCount:regular.length,E,S,relativeError,segmentSpans:d.queryValidIntervals.map(i=>span(regular.filter(r=>contains(i,r.q))))};
 }
-export function solve(input:Snapshot<Parameters>):Outcome<Domain>{
- let s:Snapshot<Parameters>;
- try{s=validateSnapshot(input);}catch{return failure('invalid-input',badInput());}
+function compute(input:Snapshot<Parameters>):Outcome<Domain>{
+ const s=input;
  try{const result=domain(s.parametersSI);if(result.status!=='valid'&&result.status!=='event-limited')return result;
   if(result.data.mode==='P'||result.data.mode==='W'){
    const grids=([1,.5,.25] as const).map(step=>gridSummary(s.parametersSI,result.data,step));
@@ -237,10 +255,29 @@ export function solve(input:Snapshot<Parameters>):Outcome<Domain>{
   return result;
  }catch{return failure('nonconverged',numerical());}
 }
+export function solve(input:Snapshot<Parameters>):Outcome<Domain>{
+ let s:Snapshot<Parameters>;
+ try{s=validateSnapshot(input);}catch{return immutableJson(failure<Domain>('invalid-input',badInput()));}
+ if(!('rockerSI'in s.parametersSI))return immutableJson(compute(s));
+ const key=canonicalJson(s),existing=wattResults.get(key);
+ if(existing)return existing;
+ const result=immutableJson(compute(s));
+ // Only canonical authorized inputs have an identity, so at most 72 entries.
+ if(Object.hasOwn(wattDependencies.identities,key))wattResults.set(key,result);
+ return result;
+}
+function matchesWattRun(run:SpecialRun,input:Snapshot<Parameters>):boolean{
+ const key=canonicalJson(input),identity=wattDependencies.identities[key];
+ // Independently derive identity and full outcome; a caller cannot forge
+ // effective geometry, grid metrics, owner identity or admission status.
+ return typeof identity==='string'&&run.runId===identity&&canonicalJson(run.input)===key&&canonicalJson(run.result)===canonicalJson(solve(input));
+}
 export function query(run:SpecialRun,q:number):Outcome<Pose>{
  try{
   const s=validateSnapshot(run.input);
   if(!Number.isFinite(q)||!contains(requestedInterval(s.parametersSI),q))return failure('invalid-input',diag('M07_INPUT','Check the highlighted value and its allowed range.',['coordinateSI']));
+  if('rockerSI'in s.parametersSI&&Object.hasOwn(wattDependencies.identities,canonicalJson(s))&&!matchesWattRun(run,s))return failure('invalid-input',diag('M07_W_OWNER','The saved Watt run does not match the verified owner and scientific outcome.'));
+  if('rockerSI'in s.parametersSI&&!Object.hasOwn(wattDependencies.identities,canonicalJson(s)))return failure('unsupported',diag('M07_W_OWNER','The pinned geometry owner is incompatible.'));
   if(run.result.status!=='valid'&&run.result.status!=='event-limited')return failure(run.result.status,run.result.diagnostics[0]??badInput());
   if(run.result.data.mode!==modeOf(s.parametersSI))return failure('invalid-input',badInput());
   return immutableJson(pointPose(s.parametersSI,run.result.data,q));
