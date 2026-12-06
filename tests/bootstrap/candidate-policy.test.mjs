@@ -3,7 +3,7 @@ import {validateScope,assertCandidateSelection,exactOwner,checkOriginalSvg,blobI
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-const scope=()=>({schema:'tomm-local-candidate',version:1,purpose:'local-review-only',topics:[{id:'M03',directory:'M03-four-bar',commit:'a'.repeat(40),scope:'lattice only',rightsDecision:'synthetic test only',files:[{path:'topics/M03-four-bar/topic.ts',blob:'b'.repeat(40)}],browserSpecs:[{path:'topics/M03-four-bar/tests/candidate-browser/m03.spec.ts',blob:'c'.repeat(40),titles:['exact test']}]}]});
+const scope=()=>({schema:'tomm-local-candidate',version:1,purpose:'local-review-only',topics:[{id:'M03',directory:'M03-four-bar',commit:'a'.repeat(40),scope:'lattice only',rightsDecision:{status:'cleared-for-local-review',approvedBy:'synthetic test',record:'synthetic test only'},files:[{path:'topics/M03-four-bar/topic.ts',blob:'b'.repeat(40)}],browserSpecs:[{path:'topics/M03-four-bar/tests/candidate-browser/m03.spec.ts',blob:'c'.repeat(40),titles:['exact test']}]}]});
 describe('isolated candidate scope and exact ownership',()=>{
  it('requires pinned draft and excludes all unselected topics',()=>{
   const s=scope(),a={directory:'M03-four-bar',metadata:{id:'M03',status:'draft'}};
@@ -12,7 +12,7 @@ describe('isolated candidate scope and exact ownership',()=>{
   expect(()=>assertCandidateSelection({...s,topics:[]},[])).toThrow();
  });
  it('rejects absent rights decisions, duplicates, traversal and reference imports',()=>{
-  for(const change of [t=>t.rightsDecision='',t=>t.files.push(t.files[0]),t=>t.files[0].path='topics/M03-four-bar/../topic.ts',t=>t.files[0].path='topics/M03-four-bar/draft/topic.ts']){
+  for(const change of [t=>t.rightsDecision.status='pending',t=>t.files.push(t.files[0]),t=>t.files[0].path='topics/M03-four-bar/../topic.ts',t=>t.files[0].path='topics/M03-four-bar/draft/topic.ts']){
    const s=scope();change(s.topics[0]);expect(()=>validateScope(s)).toThrow();
   }
  });

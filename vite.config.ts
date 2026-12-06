@@ -28,6 +28,7 @@ export default defineConfig(({command})=>{
   if(scope&&command!=='build')throw Error('Use the verified local candidate server, not Vite dev/preview.');
   return {
   base:'./',
+  ...(scope?{publicDir:false}:{}),
   plugins:[react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(_options,bundle){
     if(scope){
       for(const id of this.getModuleIds())assertTopicModule(scope,process.cwd(),id);

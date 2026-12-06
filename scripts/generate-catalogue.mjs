@@ -79,6 +79,7 @@ export function parseManifest(source,path='topic.ts'){
   if(metadata.length!==1||!metadata[0].initializer)fail('Manifest requires one exported const metadata');
   const parsed=topicMetadataSchema.parse(literal(metadata[0].initializer));
   verifyLoader(tree,'load',true);
+  if(exportedConsts(tree,'loadNotebookEvidence').length)verifyLoader(tree,'loadNotebookEvidence',true);
   verifyLoader(tree,'load3D',parsed.visualizationPolicy!=='2d-only');
   unique(parsed.prerequisites,'prerequisite');
   unique(parsed.objectives.map(x=>x.id),'objective');

@@ -12,6 +12,7 @@ const exact=(v,keys)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.key
 const hex=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
 const nonblank=v=>typeof v==='string'&&v.trim().length>0&&v.length<=2000;
 const unique=(values,label)=>{if(new Set(values).size!==values.length)fail('Duplicate '+label);};
+const cleared=v=>exact(v,['status','approvedBy','record'])&&v.status==='cleared-for-local-review'&&nonblank(v.approvedBy)&&nonblank(v.record);
 const safePath=p=>typeof p==='string'&&/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(p)&&!p.split('/').some(x=>x==='.'||x==='..');
 export function exactOwner(owner,dependency){
   if(dependency.modelId!==undefined)return (owner.ownedModels??[]).some(m=>m.modelId===dependency.modelId&&m.version===dependency.apiVersion);
@@ -24,7 +25,7 @@ export function assertLocalCandidate(){
 export function validateScope(raw){
   if(!exact(raw,['schema','version','purpose','topics'])||raw.schema!=='tomm-local-candidate'||raw.version!==1||raw.purpose!=='local-review-only'||!Array.isArray(raw.topics)||raw.topics.length>8)fail('Invalid local candidate scope');
   for(const t of raw.topics){
-    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!nonblank(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||!t.browserSpecs.length)fail('Invalid or incomplete topic scope');
+    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!cleared(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||!t.browserSpecs.length)fail('Invalid or incomplete topic scope');
     const base='topics/'+t.directory+'/';
     for(const f of t.files){
       if(!exact(f,['path','blob'])||!safePath(f.path)||!f.path.startsWith(base)||!hex(f.blob))fail('Invalid scoped file');
@@ -57,7 +58,7 @@ export function checkOriginalSvg(bytes){
   if(bytes.length>1024*1024)fail('SVG exceeds local asset cap');
   const s=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   if(!/<svg(?:\s|>)/i.test(s)||!/<\/svg\s*>/i.test(s)||/<!\s*(?:DOCTYPE|ENTITY)|<\?(?!xml\s)|<\s*(?:script|foreignObject|iframe|object|embed|image|use|animate\w*|set|audio|video|a)(?:\s|\/?>)|\bon[a-z]+\s*=|@import|javascript\s*:|data\s*:/i.test(s))fail('Unsafe SVG content');
-  if(/(?:href|src)\s*=/i.test(s))fail('SVG references forbidden');
+  if(/(?:href|src)\s*=/i.test(s)||/<\s*\/?\s*[A-Za-z0-9_.-]+:/i.test(s)||/\\|&(?!amp;|lt;|gt;|quot;|apos;)/i.test(s))fail('SVG references, escapes or unreviewed entities forbidden');
   if(/url\s*\(/i.test(s)){
     const stripped=s.replace(/url\s*\(\s*#[A-Za-z0-9_.:-]+\s*\)/gi,'');
     if(/url\s*\(/i.test(stripped))fail('External or unreviewed SVG URL');
@@ -91,8 +92,13 @@ export function candidateAssetHashes(scope,root=process.cwd()){
 }
 export function assertTopicModule(scope,root,id){
   const file=id.replace(/^\0/,'').split('?')[0];
-  if(!file||!file.startsWith(resolve(root,'topics')+sep))return;
+  const base=resolve(root)+sep;
+  if(!file||!file.startsWith(base))return;
   const path=relative(root,file).split(sep).join('/');
+  if(!path.startsWith('topics/')){
+    if(path==='index.html'||path.startsWith('src/')||path.startsWith('node_modules/'))return;
+    fail('Non-runtime repository module in candidate '+path);
+  }
   const entry=scope.topics.flatMap(t=>t.files).find(f=>f.path===path);
   if(!entry)fail('Unscoped topic module in candidate '+path);
   verifyPinnedFile(root,path,entry.blob);

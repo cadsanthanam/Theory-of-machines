@@ -1,6 +1,6 @@
 export interface CandidateFile {path:string;blob:string}
 export interface CandidateSpec extends CandidateFile {titles:string[]}
-export interface CandidateTopic {id:string;directory:string;commit:string;scope:string;rightsDecision:string;files:CandidateFile[];browserSpecs:CandidateSpec[]}
+export interface CandidateTopic {id:string;directory:string;commit:string;scope:string;rightsDecision:{status:'cleared-for-local-review';approvedBy:string;record:string};files:CandidateFile[];browserSpecs:CandidateSpec[]}
 export interface CandidateScope {schema:'tomm-local-candidate';version:1;purpose:'local-review-only';topics:CandidateTopic[]}
 export const SCOPE_PATH:string;
 export function readCandidateScope(root?:string):CandidateScope;

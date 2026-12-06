@@ -5,6 +5,7 @@ cd "$(git rev-parse --show-toplevel)"
 test "$(uname -s)" = Linux
 test -z "$(git status --porcelain)"
 unset TOMM_PREVIEW_IDS GITHUB_SHA
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then echo 'Candidate qualification is local only.' >&2; exit 1; fi
 export TOMM_BUILD_MODE=candidate
 node --input-type=module -e "import {readCandidateScope} from './scripts/candidate-policy.mjs';readCandidateScope()"
 unset TOMM_BUILD_MODE
