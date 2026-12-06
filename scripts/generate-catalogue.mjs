@@ -3,6 +3,7 @@ import { resolve, relative, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { catalogueEntrySchema, familyOf, topicMetadataSchema } from '../src/shared/catalogue.ts';
+import { readCandidateScope, assertCandidateSelection, exactOwner } from './candidate-policy.mjs';
 
 const tableHeader='| ID / title | Source / priority | Interaction and outputs (candidate) | Learner task (candidate) |';
 const fail=(message)=>{throw new Error(message)};
@@ -81,13 +82,16 @@ export function parseManifest(source,path='topic.ts'){
   verifyLoader(tree,'load3D',parsed.visualizationPolicy!=='2d-only');
   unique(parsed.prerequisites,'prerequisite');
   unique(parsed.objectives.map(x=>x.id),'objective');
-  unique(parsed.modelDependencies.map(x=>x.topicId),'model dependency');
+  unique(parsed.modelDependencies.map(x=>x.topicId+':'+(x.modelId??'')),'model dependency');
+  unique((parsed.ownedModels??[]).map(x=>x.modelId),'owned model ID');
   unique(parsed.refresherPrerequisites??[],'refresher prerequisite');
   if((parsed.refresherPrerequisites??[]).some(x=>!parsed.prerequisites.includes(x)))fail('Refresher must correspond to a prerequisite');
   return parsed;
 }
-export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[],reviewIds=[]}={}){
-  if(!['production','preview'].includes(mode))fail('Unknown build mode');
+export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[],reviewIds=[],candidateScope}={}){
+  if(!['production','preview','candidate'].includes(mode))fail('Unknown build mode');
+  if(mode==='candidate'&&(previewIds.length||reviewIds.length||!candidateScope))fail('Candidate requires its own explicit scope');
+  if(mode!=='candidate'&&candidateScope)fail('Candidate scope forbidden outside candidate mode');
   if(mode==='production'&&(previewIds.length||reviewIds.length))fail('Preview allowlist in production');
   unique(previewIds,'preview allowlist ID');
   unique(reviewIds,'review allowlist ID');
@@ -103,12 +107,12 @@ export function selectRegistry(catalogue,manifests,{mode='production',previewIds
   }
   for(const id of previewIds)if(byId.get(id)?.metadata.status!=='ready')fail('Preview allowlist requires ready manifest '+id);
   for(const id of reviewIds)if(byId.get(id)?.metadata.status!=='draft')fail('Draft review requires an existing draft '+id);
-  const eligible=manifests.filter(m=>m.metadata.status==='release-enabled'||(mode==='preview'&&(previewIds.includes(m.metadata.id)||reviewIds.includes(m.metadata.id))));
+  const eligible=mode==='candidate'?assertCandidateSelection(candidateScope,manifests):manifests.filter(m=>m.metadata.status==='release-enabled'||(mode==='preview'&&(previewIds.includes(m.metadata.id)||reviewIds.includes(m.metadata.id))));
   const eligibleIds=new Set(eligible.map(m=>m.metadata.id));
   for(const m of manifests){
     for(const d of m.metadata.modelDependencies){
       const owner=byId.get(d.topicId)?.metadata;
-      if(!owner||owner.modelApiVersion!==d.apiVersion)fail('Unresolved owner API '+d.topicId);
+      if(!owner||!exactOwner(owner,d))fail('Unresolved owner API '+d.topicId);
     }
   }
   for(const m of eligible){
@@ -169,7 +173,8 @@ export function generate(root,{mode='production',previewIds=[],reviewIds=[]}={})
     if(!lstatSync(p).isFile()||lstatSync(p).isSymbolicLink())fail('Unsafe manifest '+p);
     manifests.push({directory:e.name,metadata:parseManifest(readFileSync(p,'utf8'),p)});
   }
-  const eligible=selectRegistry(catalogue,manifests,{mode,previewIds,reviewIds});
+  const candidateScope=mode==='candidate'?readCandidateScope(root):undefined;
+  const eligible=selectRegistry(catalogue,manifests,{mode,previewIds,reviewIds,candidateScope});
   checkSharedBoundaries(root);
   mkdirSync(resolve(root,'src'),{recursive:true});
   writeFileSync(resolve(root,'src/course-catalogue.ts'),'// Generated from TOPICS.md; do not edit.\nimport type { CatalogueEntry } from "./shared/catalogue";\nexport const courseCatalogue = '+JSON.stringify(catalogue,null,2)+' as const satisfies readonly CatalogueEntry[];\n');

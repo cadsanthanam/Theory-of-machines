@@ -21,6 +21,16 @@ export function familyOf(id:string):Family {
   }
 }
 const version = z.string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
+// Named model contracts preserve exact owner identifiers, including the M08
+// 0.4-draft model identity. Legacy manifest API versions remain semver-shaped.
+// A model identity is not a package version or a compatibility range.
+const modelId=z.string().regex(/^[A-Za-z][A-Za-z0-9_.-]{0,127}$/);
+const modelVersion=z.string().regex(/^\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?$/);
+const namedModel=z.object({modelId,version:modelVersion}).strict();
+const ownerDependency=z.union([
+  z.object({topicId:topicIdSchema,apiVersion:version}).strict(),
+  z.object({topicId:topicIdSchema,modelId,apiVersion:modelVersion}).strict()
+]);
 export const topicMetadataSchema = catalogueEntrySchema.extend({
   slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   prerequisites:z.array(topicIdSchema),
@@ -29,7 +39,8 @@ export const topicMetadataSchema = catalogueEntrySchema.extend({
   difficulty:z.enum(['introductory','intermediate','advanced']),
   estimatedMinutes:z.number().int().positive(),
   synonyms:z.array(z.string().min(1)),
-  modelDependencies:z.array(z.object({topicId:topicIdSchema,apiVersion:version}).strict()),
+  modelDependencies:z.array(ownerDependency),
+  ownedModels:z.array(namedModel).min(1).optional(),
   modelApiVersion:version.optional(),
   contentVersion:version,
   status:z.enum(['draft','ready','release-enabled']),
