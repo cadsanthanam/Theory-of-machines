@@ -1,0 +1,890 @@
+{
+  "schema": "r3c-reference-infrastructure-qualification-v1",
+  "scope": "Checker self-qualification and representative independent reference arithmetic, not topic qualification. BigInt exact rational intervals; arbitrary precision fixed point internally truncated, not certified outward trig/pose bounds. No production APIs used.",
+  "tests": [
+    {
+      "id": "rational.add",
+      "pass": true,
+      "detail": "13/21"
+    },
+    {
+      "id": "rational.decimal",
+      "pass": true,
+      "detail": "exact parser"
+    },
+    {
+      "id": "binary64.point7",
+      "pass": true,
+      "detail": "3fe6666666666666"
+    },
+    {
+      "id": "binary64.signed-zero",
+      "pass": true,
+      "detail": "8000000000000000"
+    },
+    {
+      "id": "binary64.min-subnormal",
+      "pass": true,
+      "detail": "2^-1074"
+    },
+    {
+      "id": "binary64.one-neighbor",
+      "pass": true,
+      "detail": "exact dyadic"
+    },
+    {
+      "id": "rational.rank",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "rational.augmented-incompatible",
+      "pass": true,
+      "detail": "rank A|b"
+    },
+    {
+      "id": "rational.augmented-compatible",
+      "pass": true,
+      "detail": "rank A|b"
+    },
+    {
+      "id": "interval.negative-denominator",
+      "pass": true,
+      "detail": [
+        "-3/2",
+        "-1/2"
+      ]
+    },
+    {
+      "id": "interval.signed-numerator",
+      "pass": true,
+      "detail": [
+        "-3/2",
+        "1/1"
+      ]
+    },
+    {
+      "id": "negative.interval.zero-touch",
+      "pass": true,
+      "detail": "Error: zero-containing denominator"
+    },
+    {
+      "id": "negative.interval.zero-cross",
+      "pass": true,
+      "detail": "Error: zero-containing denominator"
+    },
+    {
+      "id": "negative.nonfinite",
+      "pass": true,
+      "detail": "Error: nonfinite binary64"
+    },
+    {
+      "id": "negative.bad-rational",
+      "pass": true,
+      "detail": "Error: zero denominator"
+    },
+    {
+      "id": "negative.invalid-numeric-string",
+      "pass": true,
+      "detail": "Error: invalid decimal"
+    },
+    {
+      "id": "typed-record.accept",
+      "pass": true,
+      "detail": "all required fields"
+    },
+    {
+      "id": "negative.missing",
+      "pass": true,
+      "detail": "Error: field-set mismatch"
+    },
+    {
+      "id": "negative.extra",
+      "pass": true,
+      "detail": "Error: field-set mismatch"
+    },
+    {
+      "id": "negative.duplicate",
+      "pass": true,
+      "detail": "Error: duplicate/bad actual identity"
+    },
+    {
+      "id": "negative.wrong-unit",
+      "pass": true,
+      "detail": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "negative.wrong-branch",
+      "pass": true,
+      "detail": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "negative.wrong-coordinate",
+      "pass": true,
+      "detail": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "negative.wrong-case",
+      "pass": true,
+      "detail": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "negative.wrong-sign",
+      "pass": true,
+      "detail": "comparison rejected"
+    },
+    {
+      "id": "negative.wrong-status",
+      "pass": true,
+      "detail": "comparison rejected"
+    },
+    {
+      "id": "negative.outside-rounding",
+      "pass": true,
+      "detail": "comparison rejected"
+    },
+    {
+      "id": "negative.false-zero",
+      "pass": true,
+      "detail": "comparison rejected"
+    },
+    {
+      "id": "negative.malformed",
+      "pass": true,
+      "detail": "Error: invalid decimal"
+    },
+    {
+      "id": "negative.numeric-not-string",
+      "pass": true,
+      "detail": "Error: typed number required"
+    },
+    {
+      "id": "p80.fourbar.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "105866138984097204603063872348786735019819",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.fourbar.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "961165849999318772904142112826896332278789",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.fourbar.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "164924569405415294441983419021870069971871",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.fourbar.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "472996416820942431061720813878972134534597",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.slider.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1951228170350852179938313070629410452602339",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.slider.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "19600082669794049357679380284390192821580465",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.slider.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "2161267634531106247008310018010888104037385",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.slider.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "10128694085549337448493281463500444341321602",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.radial.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "17497250307335676854705091310244526206552",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.radial.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "24944308884428635129186652799146893319331",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.known.slider.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "0",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p80.known.slider.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "23868312757201646093188533333333333333333333",
+        "scaleDigits": 80,
+        "threshold": "1e-32"
+      }
+    },
+    {
+      "id": "p120.fourbar.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "10586613898409720460691138420659281836447275765193411054188992",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.fourbar.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "96116584999931877325221289355897913737155383251445802869411055",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.fourbar.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "16492456940541529447175505380290483861838524316798101328067481",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.fourbar.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "47299641682094243095107184680534058239947998505510362340262264",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.slider.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "195122817035085217995835908371804454861591258149474158817354226",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.slider.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1960008266979404936549321892671469507449552939829873485024036356",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.slider.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "216126763453110624730102605962079243540441533321486428128358789",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.slider.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1012869408554933745581856020127389073756886194612670284389735383",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.radial.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1749725030733567685405006970391588942392052619321129860574315",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.radial.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "2494430888442863512870815177104646106764863601982507798263851",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.known.slider.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "0",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p120.known.slider.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "2386831275720164609053497942413366333333333333333333333333333333",
+        "scaleDigits": 120,
+        "threshold": "1e-52"
+      }
+    },
+    {
+      "id": "p160.fourbar.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1058661389840972046069113842069775695502530844728890244595256966111519313675273739",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.fourbar.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "9611658499993187732522128935938080797678980759086978082207775866870196367448937989",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.fourbar.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "1649245694054152944717550538058820020964903992161377674166487750883382434387628860",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.fourbar.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "4729964168209424309510718467942417963788827275261467875209480943704150512399721989",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.slider.1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "19512281703508521799583590837200491499247767361118882903540296004041004912984865454",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.slider.1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "196000826697940493654932189274960692229696790003295493041914207574551425920259140865",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.slider.-1.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "21612676345311062473010260596500640395654060861941325376045777463395406284661616353",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.slider.-1.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "101286940855493374558185602020063924296460446631816728690650950667966477340071444811",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.radial.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "174972503073356768540500697038503872632871434882165396531710753366199549324951907",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.radial.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "249443088844286351287081517709968931695198723085324005490847722077110843181430059",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.known.slider.velocity",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "0",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "p160.known.slider.acceleration",
+      "pass": true,
+      "detail": {
+        "errorNumerator": "238683127572016460905349794238683127572281800000000000000000000000000000000000000000",
+        "scaleDigits": 160,
+        "threshold": "1e-72"
+      }
+    },
+    {
+      "id": "precision.escalation",
+      "pass": true,
+      "detail": [
+        [
+          "-3.0348609441646915031467369",
+          "-0.7480769008489683626340814"
+        ],
+        [
+          "-3.0348609441646915031467369",
+          "-0.7480769008489683626340814"
+        ],
+        [
+          "-3.0348609441646915031467369",
+          "-0.7480769008489683626340814"
+        ]
+      ]
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "interval.zero-touch",
+      "rejected": true,
+      "reason": "Error: zero-containing denominator"
+    },
+    {
+      "id": "interval.zero-cross",
+      "rejected": true,
+      "reason": "Error: zero-containing denominator"
+    },
+    {
+      "id": "nonfinite",
+      "rejected": true,
+      "reason": "Error: nonfinite binary64"
+    },
+    {
+      "id": "bad-rational",
+      "rejected": true,
+      "reason": "Error: zero denominator"
+    },
+    {
+      "id": "invalid-numeric-string",
+      "rejected": true,
+      "reason": "Error: invalid decimal"
+    },
+    {
+      "id": "missing",
+      "rejected": true,
+      "reason": "Error: field-set mismatch"
+    },
+    {
+      "id": "extra",
+      "rejected": true,
+      "reason": "Error: field-set mismatch"
+    },
+    {
+      "id": "duplicate",
+      "rejected": true,
+      "reason": "Error: duplicate/bad actual identity"
+    },
+    {
+      "id": "wrong-unit",
+      "rejected": true,
+      "reason": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "wrong-branch",
+      "rejected": true,
+      "reason": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "wrong-coordinate",
+      "rejected": true,
+      "reason": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "wrong-case",
+      "rejected": true,
+      "reason": "Error: metadata mismatch known.rate"
+    },
+    {
+      "id": "wrong-sign",
+      "rejected": true,
+      "reason": "comparison rejected"
+    },
+    {
+      "id": "wrong-status",
+      "rejected": true,
+      "reason": "comparison rejected"
+    },
+    {
+      "id": "outside-rounding",
+      "rejected": true,
+      "reason": "comparison rejected"
+    },
+    {
+      "id": "false-zero",
+      "rejected": true,
+      "reason": "comparison rejected"
+    },
+    {
+      "id": "malformed",
+      "rejected": true,
+      "reason": "Error: invalid decimal"
+    },
+    {
+      "id": "numeric-not-string",
+      "rejected": true,
+      "reason": "Error: typed number required"
+    }
+  ],
+  "precisionRuns": [
+    {
+      "precision": 80,
+      "step": "1e-10",
+      "comparisonBudget": "1e-32",
+      "checks": [
+        {
+          "id": "fourbar.1.velocity",
+          "pass": true,
+          "errorNumerator": "105866138984097204603063872348786735019819",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "fourbar.1.acceleration",
+          "pass": true,
+          "errorNumerator": "961165849999318772904142112826896332278789",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "fourbar.-1.velocity",
+          "pass": true,
+          "errorNumerator": "164924569405415294441983419021870069971871",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "fourbar.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "472996416820942431061720813878972134534597",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "slider.1.velocity",
+          "pass": true,
+          "errorNumerator": "1951228170350852179938313070629410452602339",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "slider.1.acceleration",
+          "pass": true,
+          "errorNumerator": "19600082669794049357679380284390192821580465",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "slider.-1.velocity",
+          "pass": true,
+          "errorNumerator": "2161267634531106247008310018010888104037385",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "slider.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "10128694085549337448493281463500444341321602",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "radial.velocity",
+          "pass": true,
+          "errorNumerator": "17497250307335676854705091310244526206552",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "radial.acceleration",
+          "pass": true,
+          "errorNumerator": "24944308884428635129186652799146893319331",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "known.slider.velocity",
+          "pass": true,
+          "errorNumerator": "0",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        },
+        {
+          "id": "known.slider.acceleration",
+          "pass": true,
+          "errorNumerator": "23868312757201646093188533333333333333333333",
+          "scaleDigits": 80,
+          "threshold": "1e-32"
+        }
+      ],
+      "radialAcceleration": [
+        "-3.0348609441646915031467369",
+        "-0.7480769008489683626340814"
+      ]
+    },
+    {
+      "precision": 120,
+      "step": "1e-15",
+      "comparisonBudget": "1e-52",
+      "checks": [
+        {
+          "id": "fourbar.1.velocity",
+          "pass": true,
+          "errorNumerator": "10586613898409720460691138420659281836447275765193411054188992",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "fourbar.1.acceleration",
+          "pass": true,
+          "errorNumerator": "96116584999931877325221289355897913737155383251445802869411055",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "fourbar.-1.velocity",
+          "pass": true,
+          "errorNumerator": "16492456940541529447175505380290483861838524316798101328067481",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "fourbar.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "47299641682094243095107184680534058239947998505510362340262264",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "slider.1.velocity",
+          "pass": true,
+          "errorNumerator": "195122817035085217995835908371804454861591258149474158817354226",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "slider.1.acceleration",
+          "pass": true,
+          "errorNumerator": "1960008266979404936549321892671469507449552939829873485024036356",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "slider.-1.velocity",
+          "pass": true,
+          "errorNumerator": "216126763453110624730102605962079243540441533321486428128358789",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "slider.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "1012869408554933745581856020127389073756886194612670284389735383",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "radial.velocity",
+          "pass": true,
+          "errorNumerator": "1749725030733567685405006970391588942392052619321129860574315",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "radial.acceleration",
+          "pass": true,
+          "errorNumerator": "2494430888442863512870815177104646106764863601982507798263851",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "known.slider.velocity",
+          "pass": true,
+          "errorNumerator": "0",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        },
+        {
+          "id": "known.slider.acceleration",
+          "pass": true,
+          "errorNumerator": "2386831275720164609053497942413366333333333333333333333333333333",
+          "scaleDigits": 120,
+          "threshold": "1e-52"
+        }
+      ],
+      "radialAcceleration": [
+        "-3.0348609441646915031467369",
+        "-0.7480769008489683626340814"
+      ]
+    },
+    {
+      "precision": 160,
+      "step": "1e-20",
+      "comparisonBudget": "1e-72",
+      "checks": [
+        {
+          "id": "fourbar.1.velocity",
+          "pass": true,
+          "errorNumerator": "1058661389840972046069113842069775695502530844728890244595256966111519313675273739",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "fourbar.1.acceleration",
+          "pass": true,
+          "errorNumerator": "9611658499993187732522128935938080797678980759086978082207775866870196367448937989",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "fourbar.-1.velocity",
+          "pass": true,
+          "errorNumerator": "1649245694054152944717550538058820020964903992161377674166487750883382434387628860",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "fourbar.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "4729964168209424309510718467942417963788827275261467875209480943704150512399721989",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "slider.1.velocity",
+          "pass": true,
+          "errorNumerator": "19512281703508521799583590837200491499247767361118882903540296004041004912984865454",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "slider.1.acceleration",
+          "pass": true,
+          "errorNumerator": "196000826697940493654932189274960692229696790003295493041914207574551425920259140865",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "slider.-1.velocity",
+          "pass": true,
+          "errorNumerator": "21612676345311062473010260596500640395654060861941325376045777463395406284661616353",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "slider.-1.acceleration",
+          "pass": true,
+          "errorNumerator": "101286940855493374558185602020063924296460446631816728690650950667966477340071444811",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "radial.velocity",
+          "pass": true,
+          "errorNumerator": "174972503073356768540500697038503872632871434882165396531710753366199549324951907",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "radial.acceleration",
+          "pass": true,
+          "errorNumerator": "249443088844286351287081517709968931695198723085324005490847722077110843181430059",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "known.slider.velocity",
+          "pass": true,
+          "errorNumerator": "0",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        },
+        {
+          "id": "known.slider.acceleration",
+          "pass": true,
+          "errorNumerator": "238683127572016460905349794238683127572281800000000000000000000000000000000000000000",
+          "scaleDigits": 160,
+          "threshold": "1e-72"
+        }
+      ],
+      "radialAcceleration": [
+        "-3.0348609441646915031467369",
+        "-0.7480769008489683626340814"
+      ]
+    }
+  ],
+  "summary": {
+    "tests": 67,
+    "pass": 67,
+    "failed": 0,
+    "negativeControls": 18,
+    "rejected": 18
+  }
+}
