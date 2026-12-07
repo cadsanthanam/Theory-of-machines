@@ -1,0 +1,45 @@
+{
+  "schema": "r3c-historical-execution-v1",
+  "r1": {
+    "status": "summary-recovered-checksum-matched-not-reexecuted",
+    "assertions": 2449,
+    "sha256": "af1ea199ae19f7ae69675b9caf423a94d5843b5e269e78a9ba21aefe2eccfb39"
+  },
+  "r2": {
+    "status": "indexed-result-header-located-complete-file-and-script-unavailable",
+    "assertionsReported": 3512,
+    "resultSha256Reported": "e2163cb81ef7e0efc93b1bc4fc9b83d1928ce0a9f165a35273b13c5a3ceac0c0"
+  },
+  "r3": {
+    "status": "locally-reexecuted-byte-identical",
+    "environment": "Python 3, mpmath 1.3.0",
+    "script": "evidence/historical-r3-public-reference.py",
+    "scriptSHA256": "d41d789f002d4bbc8de9506f250e7e631f9ef79f6d3e0fcd677f78896c461d90",
+    "command": "python historical-r3-public-reference.py > historical-r3-rerun.json",
+    "resultSHA256": "a095006db9ac9f22af136a531d9559d748fc3584beb6ac0f19c8e7455bb529e4",
+    "resultBytes": 142789,
+    "assertions": 580,
+    "failed": 0,
+    "scope": "historical public reference only; full output regenerated locally, not copied into Git"
+  },
+  "r3b": {
+    "status": "parsed-results-identical",
+    "primary": 1286,
+    "supplement": 73,
+    "audit": "R3B-REFERENCE-AUDIT.json"
+  },
+  "r3c": {
+    "status": "committed-script-readback-reexecution-parsed-identical",
+    "tests": 67,
+    "negativeControls": 18,
+    "precisionDigits": [
+      80,
+      120,
+      160
+    ],
+    "parsedMatch": true
+  },
+  "limitations": [
+    "R1 and R2 scripts not recovered; large indexed result raw transfer denied; R3 complete script recovered as indexed text and checksum verified after restoring final LF. No native owner qualification."
+  ]
+}

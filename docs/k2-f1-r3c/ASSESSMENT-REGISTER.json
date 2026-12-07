@@ -292,7 +292,7 @@
       "targetGroups": [
         {
           "id": "K01-P003.target.01",
-          "name": "vA.xy",
+          "name": "vA.x",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -303,7 +303,7 @@
         },
         {
           "id": "K01-P003.target.02",
-          "name": "omega3",
+          "name": "vA.y",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -314,7 +314,7 @@
         },
         {
           "id": "K01-P003.target.03",
-          "name": "omega4",
+          "name": "omega3",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -325,7 +325,7 @@
         },
         {
           "id": "K01-P003.target.04",
-          "name": "vB.xy",
+          "name": "omega4",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -336,7 +336,29 @@
         },
         {
           "id": "K01-P003.target.05",
-          "name": "graphical construction",
+          "name": "vB.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K01-P003.target.06",
+          "name": "vB.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K01-P003.target.07",
+          "name": "analytic answer",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3155,7 +3177,7 @@
     },
     {
       "id": "K04-P008",
-      "caseReferences": "F12",
+      "caseReferences": "F11",
       "source": {
         "blob": "c867729321f11b188468891e5747bce319fe1ec0",
         "line": 146
@@ -3164,7 +3186,7 @@
       "targetGroups": [
         {
           "id": "K04-P008.target.01",
-          "name": "construct",
+          "name": "I13.x",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3175,7 +3197,7 @@
         },
         {
           "id": "K04-P008.target.02",
-          "name": "centre classification",
+          "name": "I13.y",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3186,7 +3208,40 @@
         },
         {
           "id": "K04-P008.target.03",
-          "name": "velocity ratio",
+          "name": "I24.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P008.target.04",
+          "name": "I24.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P008.target.05",
+          "name": "independent named triples",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P008.target.06",
+          "name": "actual lines and intersections",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3216,7 +3271,7 @@
       "targetGroups": [
         {
           "id": "K04-P009.target.01",
-          "name": "invariant answer",
+          "name": "F11 signed ratio",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3227,7 +3282,7 @@
         },
         {
           "id": "K04-P009.target.02",
-          "name": "construction",
+          "name": "F11 w3",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3238,7 +3293,7 @@
         },
         {
           "id": "K04-P009.target.03",
-          "name": "velocity ratio",
+          "name": "F11 w4",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3249,7 +3304,95 @@
         },
         {
           "id": "K04-P009.target.04",
-          "name": "group exposure",
+          "name": "F11 vB.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.05",
+          "name": "F11 vB.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.06",
+          "name": "directed-distance explanation",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.07",
+          "name": "F12 wrel",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.08",
+          "name": "F12 I.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.09",
+          "name": "F12 I.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.10",
+          "name": "F12 vrel.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.11",
+          "name": "F12 vrel.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K04-P009.target.12",
+          "name": "protected group exposure",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3567,7 +3710,7 @@
       "targetGroups": [
         {
           "id": "K05-P003.target.01",
-          "name": "reversed drive",
+          "name": "zero drive velocity",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3578,7 +3721,7 @@
         },
         {
           "id": "K05-P003.target.02",
-          "name": "acceleration transfer equivalence",
+          "name": "negative prescribed input acceleration",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -3589,7 +3732,84 @@
         },
         {
           "id": "K05-P003.target.03",
-          "name": "reasoning",
+          "name": "normal terms zero",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.04",
+          "name": "input tangential acceleration",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.05",
+          "name": "aA.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.06",
+          "name": "aA.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.07",
+          "name": "aB.x",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.08",
+          "name": "aB.y",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.09",
+          "name": "zero-speed versus zero-acceleration distinction",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K05-P003.target.10",
+          "name": "answer exposure equivalence review",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -5101,7 +5321,7 @@
       "targetGroups": [
         {
           "id": "K07-P007.target.01",
-          "name": "negative relative speed",
+          "name": "negative Omega",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -5112,7 +5332,7 @@
         },
         {
           "id": "K07-P007.target.02",
-          "name": "direction",
+          "name": "negative u",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -5123,7 +5343,40 @@
         },
         {
           "id": "K07-P007.target.03",
-          "name": "sign",
+          "name": "Coriolis magnitude",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K07-P007.target.04",
+          "name": "Coriolis direction",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K07-P007.target.05",
+          "name": "Coriolis sign",
+          "status": {
+            "referenceMath": "pending",
+            "nativeQualification": "not-executed-or-not-applicable",
+            "specificationCompleteness": "pending-atomic-field-review",
+            "facultyApproval": "pending",
+            "sourceRights": "pending-review-no-source-note-copied"
+          }
+        },
+        {
+          "id": "K07-P007.target.06",
+          "name": "pin/slot material identity",
           "status": {
             "referenceMath": "pending",
             "nativeQualification": "not-executed-or-not-applicable",
@@ -5301,5 +5554,111 @@
   ],
   "distinctProblemIds": 59,
   "versionedRecords": 64,
-  "note": "Manually mapped target groups, not atomic answer-key certification. Source excerpt locators are supplemental; complete source is the pinned SSOT."
+  "note": "Manually mapped target groups, not atomic answer-key certification. Source excerpt locators are supplemental; complete source is the pinned SSOT. A mapping correction pass compared reviewer targets to actual cited lines. K06 v1 and v2 remain distinct even where shared source lines occur. Additional grouped targets still require atomic review; no topic SSOT modified.",
+  "mappingCorrections": [
+    {
+      "id": "K04-P008",
+      "oldCase": "F12",
+      "newCase": "F11",
+      "oldTargets": [
+        "construct",
+        "centre classification",
+        "velocity ratio"
+      ],
+      "newTargets": [
+        "I13.x",
+        "I13.y",
+        "I24.x",
+        "I24.y",
+        "independent named triples",
+        "actual lines and intersections"
+      ]
+    },
+    {
+      "id": "K04-P009",
+      "oldCase": "F11/F12",
+      "newCase": "F11/F12",
+      "oldTargets": [
+        "invariant answer",
+        "construction",
+        "velocity ratio",
+        "group exposure"
+      ],
+      "newTargets": [
+        "F11 signed ratio",
+        "F11 w3",
+        "F11 w4",
+        "F11 vB.x",
+        "F11 vB.y",
+        "directed-distance explanation",
+        "F12 wrel",
+        "F12 I.x",
+        "F12 I.y",
+        "F12 vrel.x",
+        "F12 vrel.y",
+        "protected group exposure"
+      ]
+    },
+    {
+      "id": "K05-P003",
+      "oldCase": "F02b",
+      "newCase": "F02b",
+      "oldTargets": [
+        "reversed drive",
+        "acceleration transfer equivalence",
+        "reasoning"
+      ],
+      "newTargets": [
+        "zero drive velocity",
+        "negative prescribed input acceleration",
+        "normal terms zero",
+        "input tangential acceleration",
+        "aA.x",
+        "aA.y",
+        "aB.x",
+        "aB.y",
+        "zero-speed versus zero-acceleration distinction",
+        "answer exposure equivalence review"
+      ]
+    },
+    {
+      "id": "K07-P007",
+      "oldCase": "F-SIGN-R",
+      "newCase": "F-SIGN-R",
+      "oldTargets": [
+        "negative relative speed",
+        "direction",
+        "sign"
+      ],
+      "newTargets": [
+        "negative Omega",
+        "negative u",
+        "Coriolis magnitude",
+        "Coriolis direction",
+        "Coriolis sign",
+        "pin/slot material identity"
+      ]
+    },
+    {
+      "id": "K01-P003",
+      "oldCase": "F19",
+      "newCase": "F19",
+      "oldTargets": [
+        "vA.xy",
+        "omega3",
+        "omega4",
+        "vB.xy",
+        "graphical construction"
+      ],
+      "newTargets": [
+        "vA.x",
+        "vA.y",
+        "omega3",
+        "omega4",
+        "vB.x",
+        "vB.y",
+        "analytic answer"
+      ]
+    }
+  ]
 }
