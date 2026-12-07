@@ -86,7 +86,7 @@ Minimum speed on finite segment AB (K02-C05): for material location G=A+t d, 0�
 | c_O,c_A,c_B | m/s nonnegative | 4 decimals |
 | P,G, t*, t*l,(1−t)l, min class | m, dimensionless, A/B/interior/all | mm 2 decimals, fraction 4 decimals; explicit nonunique |
 | vector directions | rad atan2(v_y,v_x), only nonzero | degree 2 decimals; zero direction “Not applicable” |
-| κ=l/|p|, lower | dimensionless condition amplification and certified lower |p| | advanced; scientific notation |
+| κ=l/\|p\|, lower | dimensionless condition amplification and certified lower \|p\| | advanced; scientific notation |
 | residuals, errorBounds, quantityValidity, event/branch, diagnostic | S2 per quantity with SI units/reason | advanced and accessible |
  
 All data derived by K02 model from owner pose at same cursor, no renderer or exporter solver. Display nonzero values that round to 0 with scientific notation and sign; internal zero only when justified. Store full precision. For admitted analytic velocity outputs, proposed S4 tolerances component/speed/rubbing 1e−9 m/s +1e−8 relative; angular rates 1e−8 rad/s +1e−8 relative; P,G/distance 1e−10 m +1e−8 relative; dimensionless t 1e−9+1e−8 relative, direction circular 1e−9 rad+1e−8 relative when certified nonzero. Owner tolerances unchanged. Require actual enclosures to meet these targets, including near zero; do not relax by condition. For closure check |d·v_BA|/(l Vscale) ≤1e−9 and norm(v_B−v_A−Ω J(d))/Vscale ≤1e−9, |v_B·Jg|/Vscale ≤1e−9, Vscale=max(1e−6 m/s, |v_A|, |v_B|, |Ω|l). Check independent v_A relation, pin speed nonnegative, point relations and min projection/KKT signs; residual alone is not an accuracy certificate. Angular magnitude/velocity vector consistency checked before marking valid.
@@ -165,7 +165,7 @@ One unseen item at a time, no initial answer-bearing diagram/labels, plot, metri
 | K02-P007 LO1 F25 | r=80,l=240,e=30 mm, negative root, q=120°, ω=−15. Construct space and velocity diagram; find signed U,Ω. | vA=(1.039230485,.6); p=−.2367634303; Ω=+2.534175143; U=+1.138778034. Must draw b from correct two loci, signed rod CCW. Hint negative root affects p, not crank direction. Numerical and construction checks required. |
 | K02-P008 LO2 F16 | r=20,l=300,e=−80 mm, negative root,q=180°,ω=+10, marker λ=.35,n=12 mm. Determine vP, G location and min speed. | vP=(-.02736800499,−.1322134863), speed=.1350163459; t=.9288888889, AG=.2786666667 m, vmin=.05333333333; interior. Hint project onto finite velocity segment, not mechanism line; use normal-offset term. |
 | K02-P009 LO3 F28 | r=80,l=200,e=40 mm, negative root,q=150°,ω=−12; pins diameter 16,12,10 mm. Find rubbing and explain whether the crank-pin difference adds or subtracts magnitudes. | Ω=+4.156921938; signed differences −12,−16.156921938,+4.156921938; c=.096,.09694153163,.02078460969. Opposite signed rotations at A, add magnitudes and multiply radius, not diameter. Hint compare signs before taking absolute. |
-| K02-P010 LO4 F26 and F21 and F29 | (a) r=31.25,l=46.875,e=78.125 mm,+,90°,ω=10; (b) r=20,l=40,e=80 mm,+,90°,ω=10; (c) centered r=60,l=180 mm,negative root,q=180°,ω=12. Choose position/velocity status and explain. | (a) isolated tangent valid position, singular nonunique instantaneous constraint, no unique velocity; (b) global infeasible, no position/velocity; (c) regular dead centre, U=0, Ω=−4 and valid. Hint compare |h| and l, then p and vertical equation. Diagnostic choice/justification not numeric credit for invalid results. |
+| K02-P010 LO4 F26 and F21 and F29 | (a) r=31.25,l=46.875,e=78.125 mm,+,90°,ω=10; (b) r=20,l=40,e=80 mm,+,90°,ω=10; (c) centered r=60,l=180 mm,negative root,q=180°,ω=12. Choose position/velocity status and explain. | (a) isolated tangent valid position, singular nonunique instantaneous constraint, no unique velocity; (b) global infeasible, no position/velocity; (c) regular dead centre, U=0, Ω=−4 and valid. Hint compare \|h\| and l, then p and vertical equation. Diagnostic choice/justification not numeric credit for invalid results. |
 
 LO1 requires both geometry construction and correct numeric signed answers P007; LO2 P008 all subparts; LO3 P009 all subparts and reasoning; LO4 P010 all statuses and correct explanation. Unrevealed independent correct only, validated current exact case if model-dependent. P010 authored reasoning on failure is separate from valid numeric run evidence. No grade from stale run or unrelated pose. Completion of task and objective mastery stored separately.
 
@@ -220,7 +220,7 @@ All cases original except the explicitly identified user-specified starter F01; 
 | K02-F18 | F02 mode=crank | — | unsupported chart; reference validation only |
 | K02-F19 | F05 q=360 | same p/U/Ω | valid exact seam equality |
 | K02-F20 | .06,.18,0,+,45,12; λ=n=0 | .1749285568 / −.6325958638 / −2.910427500 | valid P=A |
-| K02-F21 | .02,.04,.08,+,90,10 | D=−.002 | no assembly globally, |e|>r+l |
+| K02-F21 | .02,.04,.08,+,90,10 | D=−.002 | no assembly globally, \|e\|>r+l |
 | K02-F22 | .0625,.0625,0,−,45,10 | −.04419417382 / 0 / +10 | event-limited geometry, regular query, cA=0 equal rates, B stationary |
 | K02-F23 | .24,.72,0,+,30,14 | .7099295740 / −2.171853637 / −4.098780306 | valid static mathematics only; live r,l invalid |
 | K02-F24 | .04,.12,−.02,+,60,8 | .1068380052 / −.3589582099 / −1.497594416 | valid negative offset drawing |
