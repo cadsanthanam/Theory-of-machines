@@ -1,0 +1,214 @@
+{
+  "schema": "r3c-lineage-replay-v1",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "results": [
+    {
+      "topic": "K01",
+      "originalBlob": "39cab077f11b8a6cf2ba789864e769212a71e70d",
+      "finalBlob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A01",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A02",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A03",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    },
+    {
+      "topic": "K02",
+      "originalBlob": "76cb0ae48158720b95b037ac67e187dbdbbf82df",
+      "finalBlob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A04",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "Historical K06 cross-reference retained, later pin reconciliation moved to manifest; no reverse runtime dependency."
+        },
+        {
+          "id": "A05",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    },
+    {
+      "topic": "K03",
+      "originalBlob": "5a27d5a3e9414fc7fbe75d61e62191576959e439",
+      "finalBlob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A06",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "K03 owner pin moved from K1-R to reconciled K01 R1 candidate; API remains proposed."
+        },
+        {
+          "id": "A07",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A08",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "Missing owner enclosure separated from available but wide enclosure; same inherited guard."
+        },
+        {
+          "id": "A09",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    },
+    {
+      "topic": "K04",
+      "originalBlob": "e5e0df732a66bbef6cb5cf8b1ee06e064747f789",
+      "finalBlob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A10",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "K04 owner pin moved to reconciled K01 R1 candidate; API remains proposed."
+        },
+        {
+          "id": "A11",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A12",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    },
+    {
+      "topic": "K05",
+      "originalBlob": "55000fd022e30085a9d3e000ffb9ec24b2de7a12",
+      "finalBlob": "9fbb28edc758e1889c50b1896125d8677b052703",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A13",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "K05 owner pin moved to reconciled K01 R1 candidate; API remains proposed."
+        },
+        {
+          "id": "A14",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A15",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "Missing owner enclosure precedes guard classification; additive K05 guard retained."
+        },
+        {
+          "id": "A16",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A17",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A18",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A19",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A20",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    },
+    {
+      "topic": "K06",
+      "originalBlob": "16a95fa3957503f67a4810ab229f95af9f6ef1c1",
+      "finalBlob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A21",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A22",
+          "beforeInOriginal": true,
+          "afterInFinal": false,
+          "refinement": "K06 uses actual pinned K02 singular status for both incompatible and nonunique meeting; compatibility remains separate explanation."
+        }
+      ]
+    },
+    {
+      "topic": "K07",
+      "originalBlob": "6658dcbbea0081de04803a18b597f7cd2281e3cd",
+      "finalBlob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+      "patchesReplayToExactFinal": true,
+      "error": null,
+      "amendments": [
+        {
+          "id": "A23",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        },
+        {
+          "id": "A24",
+          "beforeInOriginal": true,
+          "afterInFinal": true,
+          "refinement": null
+        }
+      ]
+    }
+  ],
+  "scope": "Textual reconstruction only. No scientific acceptance inferred."
+}
