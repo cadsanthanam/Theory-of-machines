@@ -1,7 +1,7 @@
 // Current M06 capture validation and regrading. No new storage system or imported score authority.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,plain,validateRecord,IMPORT_CAP,utf8Size} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {buildRun,validateSnapshot,modelVersion,contentVersion,schemaVersion,validCoordinate,sampleRun,isModelId,rowNames,names} from './model';
 import type {Capture} from './session';
 import {makeCapture} from './session';
@@ -83,6 +83,14 @@ export const evidenceBase=(appCommit:string)=>({schemaVersion,topicId:'M06',mode
 function responses(id:ProblemId|ActivityId,raw:unknown):string[]{const f=fieldsFor(id);if(!Array.isArray(raw)||raw.length!==f.length||raw.some(v=>typeof v!=='string'||v.length>200||!v.trim()))throw Error('Invalid saved response.');return raw as string[];}
 function problemId(v:unknown):ProblemId{const p=problems.find(x=>x.id===v);if(!p||p.kind==='worked')throw Error('Unknown practice or assessment problem.');return p.id;}
 function activityId(v:unknown):ActivityId{const a=activities.find(x=>x.id===v);if(!a)throw Error('Unknown activity.');return a.id;}
+function doubleSliderDiagram(c:Capture,label:string):PlanarEvidenceDiagram|null{
+  if(c.run.result.status!=='valid')return null;
+  const id=c.run.input.modelId,q=c.query,x=q.rows[0];
+  if(id==='m06-trammel')return {frame:'xy',unit:'m',label,origin:[0,0],originLabel:'O',anchors:[[x[0]!,x[1]!],[x[2]!,x[3]!],[x[4]!,x[5]!]],anchorLabels:['A','B','P'],edges:[[1,2]]};
+  if(id==='m06-yoke')return {frame:'xy',unit:'m',label,origin:[0,0],originLabel:'O',anchors:[[x[0]!,x[1]!],[x[0]!,0]],anchorLabels:['Q','X'],edges:[[0,1],[1,2]]};
+  if(id==='m06-oldham')return {frame:'xy',unit:'m',label,origin:q.A_m!,originLabel:'A',anchors:[q.B_m!,q.M_m!,[x[0]!,x[1]!]],anchorLabels:['B','M','C'],edges:[[0,1],[2,3]]};
+  return null;
+}
 // Supported records can be re-solved without a UI. No earlier M06 runtime schema exists.
 // Assistance notes are append-only in the notebook; imported history cannot prove independent mastery.
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
@@ -108,5 +116,6 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   // Do not present imported correctQuestion credit: assistance history cannot be established by one record.
   const table:(string|number)[][]=[['Capture','Quantity','Unit','Value','Validity','Reason']];
   captures.forEach((c,i)=>captureTable(c).slice(1).forEach(r=>{table.push([i+1,...r]);rows.push([`Capture ${i+1}: ${r[0]} (${r[1]})`,r[3]==='valid'?String(r[2]):String(r[4])]);}));
-  return {historical:false,summary:ok?'Observation checked':'Review the observations',objective:activities.find(x=>x.id===id)!.objective,rows,csvText:csv(table)};
+  const diagrams=captures.map((c,i)=>{const m=c.run.input.modelId;return doubleSliderDiagram(c,`Observation ${i+1}${isModelId(m)?` (${names[m]})`:''}`);}).filter((x):x is PlanarEvidenceDiagram=>x!==null);
+  return {historical:false,summary:ok?'Observation checked':'Review the observations',objective:activities.find(x=>x.id===id)!.objective,rows,csvText:csv(table),...(diagrams.length?{diagrams}:{})};
 }

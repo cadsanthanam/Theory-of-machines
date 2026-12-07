@@ -97,7 +97,7 @@ test('Explore case link invalid recovery, reset and undo, no stale result',async
  await page.getByRole('button',{name:'Return to the starting arrangement'}).click();await expect(page.getByLabel('Arrangement',{exact:true})).toHaveValue('M02-F01');
 });
 test('actual browser storage failure reports unsaved and does not award completion',async({page})=>{
- await page.addInitScript(()=>{Object.defineProperty(indexedDB,'open',{value:()=>{throw new DOMException('Notebook storage unavailable.','SecurityError');}});});
+ await page.addInitScript(()=>{IDBFactory.prototype.open=()=>{throw new DOMException('Notebook storage unavailable.','SecurityError');};});
  await gotoExperiment(page);await page.getByRole('button',{name:'Explore',exact:true}).click();
  await page.getByLabel('Observation',{exact:true}).fill('I examined the linkage.');await page.getByLabel('Physical explanation').fill('The count assumes independent restrictions.');
  await page.getByRole('button',{name:'Save observation',exact:true}).click();await expect(page.getByText('Notebook storage unavailable.',{exact:true})).toBeVisible();await expect(page.getByRole('region',{name:'Saved formative observation'})).toHaveCount(0);
@@ -114,7 +114,7 @@ test('marker contrast, keyboard target sizes and responsive stage in both actual
   for(const state of [false,true]){
    if((await marker.getAttribute('aria-pressed'))!==String(state))await list.click();
    await expect(marker).toHaveAttribute('aria-pressed',String(state));
-   const metrics=await marker.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();const lum=(c:string)=>{const values=c.match(/[\\d.]+/g)!.slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*values[0]!+.7152*values[1]!+.0722*values[2]!;};const a=lum(s.color),b=lum(s.backgroundColor);return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),width:r.width,height:r.height,font:parseFloat(s.fontSize)};});
+   const metrics=await marker.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();const lum=(c:string)=>{const values=c.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*values[0]!+.7152*values[1]!+.0722*values[2]!;};const a=lum(s.color),b=lum(s.backgroundColor);return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),width:r.width,height:r.height,font:parseFloat(s.fontSize)};});
    expect(metrics.ratio).toBeGreaterThanOrEqual(4.5);expect(metrics.width).toBeGreaterThanOrEqual(24);expect(metrics.height).toBeGreaterThanOrEqual(24);expect(metrics.font).toBeGreaterThanOrEqual(12);
    expect((await list.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }

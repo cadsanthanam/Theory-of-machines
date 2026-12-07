@@ -15,7 +15,7 @@ if(candidate){
  const sha=b=>createHash('sha256').update(b).digest('hex');
  if(execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim()||info.mode!=='candidate'||info.commit!==commit||info.lockSha256!==sha(readFileSync('package-lock.json'))||JSON.stringify(info)!==JSON.stringify(verified.info)||info.scopeSha256!==sha(readFileSync(SCOPE_PATH)))throw Error('Unverified or stale candidate artifact');
 }
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2',...(candidate?{'.svg':'image/svg+xml'}:{})};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2',...(candidate?{'.svg':'image/svg+xml','.woff':'font/woff','.ttf':'font/ttf'}:{})};
 createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url??'/','http://127.0.0.1').pathname);

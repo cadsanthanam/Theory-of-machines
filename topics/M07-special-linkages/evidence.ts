@@ -1,6 +1,6 @@
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {query,sampleRun,createSpecialRun,validateSnapshot,VERSION} from './model';
 import type {SpecialRun,Pose} from './model';
 import {grade,targetMatches,CONTENT_VERSION} from './learning';
@@ -54,11 +54,21 @@ export function runCSV(run:SpecialRun,cursorSI:number,includeSamples=true):strin
  }
  return csv(rows);
 }
+function poseDiagram(c:Capture,label?:string):PlanarEvidenceDiagram|null{
+ if(c.query.status!=='valid'&&c.query.status!=='event-limited')return null;
+ const d=c.query.data,a=d.anchors,title=label??`${d.mode} special linkage pose`;
+ if(d.mode==='W'&&a.O&&a.A&&a.B&&a.D&&a.P)return {frame:'xy',unit:'m',label:title,origin:a.O,originLabel:'O',anchors:[a.A,a.B,a.D,a.P],anchorLabels:['A','B','D','P'],edges:[[0,1],[1,2],[2,3]]};
+ if(d.mode==='P'&&a.O&&a.C&&a.U&&a.V&&a.P&&a.Q)return {frame:'xy',unit:'m',label:title,origin:a.O,originLabel:'O',anchors:[a.C,a.U,a.V,a.P,a.Q],anchorLabels:['C','U','V','P','Q'],edges:[[0,2],[0,3],[1,4],[2,4],[4,3],[3,5],[5,2]]};
+ if(d.mode==='T'&&a.O&&a.B&&a.C)return {frame:'xy',unit:'m',label:title,origin:a.O,originLabel:'O',anchors:[a.B,a.C],anchorLabels:['B','C'],edges:[[0,1],[1,2]]};
+ if(d.mode==='S'&&a.rearLeft&&a.rearRight&&a.frontLeft&&a.frontRight)return {frame:'xy',unit:'m',label:title,origin:a.rearLeft,originLabel:'RL',anchors:[a.rearRight,a.frontLeft,a.frontRight,...(a.I?[a.I]:[])],anchorLabels:['RR','FL','FR',...(a.I?['I']:[])],edges:[[0,1],[0,2],[1,3]]};
+ return null;
+}
 function present(c:Capture,summary:string,rows:[string,string][],objective:string):NotebookPresentation{
  const p=c.query;
  rows.push(['Model',c.run.input.modelId],['Run identity',c.run.runId],['Inputs (SI)',canonicalJson(c.run.input.parametersSI)],['Angle (rad)',String(c.cursorSI)],['Validity',p.status],['Diagnostic',p.diagnostics.map(d=>d.message).join('; ')],['Assumptions','Ideal rigid planar geometry; no physical load rating, collision or vehicle handling claim.']);
  if(p.status==='valid'||p.status==='event-limited')rows.push(...poseRows(p.data));
- return {historical:false,summary,objective,rows,csvText:runCSV(c.run,c.cursorSI,p.status==='valid'||p.status==='event-limited')};
+ const diagram=poseDiagram(c);
+ return {historical:false,summary,objective,rows,csvText:runCSV(c.run,c.cursorSI,p.status==='valid'||p.status==='event-limited'),...(diagram?{diagrams:[diagram]}:{})};
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
  record=validateRecord(record);const d=record.data;if(record.topic!==TOPIC||!plain(d)||d.topicId!=='M07')throw Error('Invalid M07 record.');
@@ -90,7 +100,8 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
    rows.push([label+' run',source.capture.run.runId],[label+' inputs (SI)',canonicalJson(source.capture.run.input.parametersSI)],[label+' E (m)',String(g.E.valueSI)],[label+' S (m)',String(g.S.valueSI)],[label+' E/S',String(g.relativeError.valueSI)]);
    table.push([label,source.record.id,source.capture.run.runId,g.stepRad,g.E.valueSI??'',g.S.valueSI??'',g.relativeError.valueSI??'']);
   }
-  return {historical:false,summary:'Saved path comparison',objective:d.comparisonKind==='watt-window'?'LO1':'LO2',rows,csvText:csv(table)};
+  const diagrams=[poseDiagram(first.capture,'Comparison pose A'),poseDiagram(second.capture,'Comparison pose B')].filter((x):x is PlanarEvidenceDiagram=>x!==null);
+  return {historical:false,summary:'Saved path comparison',objective:d.comparisonKind==='watt-window'?'LO1':'LO2',rows,csvText:csv(table),...(diagrams.length?{diagrams}:{})};
  }
  throw Error('Unsupported M07 notebook record.');
 }

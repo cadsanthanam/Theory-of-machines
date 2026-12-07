@@ -1,6 +1,6 @@
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,plain} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {buildDyadRun,dyadSnapshot,MODEL_VERSION,validateDyadSnapshot} from './model';
 import type {DyadRun,DyadSnapshot,DyadResult} from './model';
 import {checkConstruction,checkMeasuredConstruction,validateConstruction,validateMeasurements} from './construction';
@@ -105,6 +105,9 @@ function checkBase(d:Record<string,unknown>){
  assert((d.schemaVersion===1||d.schemaVersion===2)&&d.topicId==='M08'&&d.modelVersion===MODEL_VERSION&&d.contentVersion===CONTENT_VERSION&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported record version.');
  assert(exact(d.assistance,['hints','revealed'])&&typeof d.assistance.hints==='number'&&Number.isInteger(d.assistance.hints)&&d.assistance.hints>=0&&d.assistance.hints<=3&&typeof d.assistance.revealed==='boolean','Invalid assistance history.');
 }
+function dyadDiagram(v:{run:DyadRun;result:{centerSI:readonly [number,number]}},label:string):PlanarEvidenceDiagram{
+ return {frame:'xy',unit:'m',label,origin:v.result.centerSI,originLabel:'Pivot',anchors:v.run.input.parametersSI.pointsSI,anchorLabels:v.run.input.parametersSI.pointsSI.map((_,i)=>'P'+(i+1))};
+}
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
  if(record.topic!==TOPIC_TITLE||!plain(record.data))throw Error('Not a mechanism synthesis record.');
  const d=record.data;checkBase(d);const legacy=d.schemaVersion===1;
@@ -112,21 +115,21 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
  if(record.kind==='attempt'){
   assert(exact(d,[...common,'problemId','activityId','variant','response','captures']),'Invalid attempt record.');
   assert(d.variant==='primary'||d.variant==='reserve','Invalid variant.');const variant=d.variant as VariantId;
-  let correct=false;let entries:Awaited<ReturnType<typeof validateCapture>>[]=[];
+  let correct:boolean;let entries:Awaited<ReturnType<typeof validateCapture>>[]=[];
   if(d.problemId==='M08-P009'&&d.activityId==='M08-A005'){assert(Array.isArray(d.captures)&&d.captures.length===0,'Concept response cannot contain geometry.');correct=checkClassification(variant,d.response);}
   else if(d.problemId==='M08-P010'&&d.activityId==='M08-A006'){if(!legacy)assert(plain(d.assistance)&&d.assistance.revealed===true,'Solution-bearing evidence may be saved only after explicit reveal.');correct=await checkPivotAssessment(variant,d.response,d.captures,legacy);entries=await Promise.all(assessmentCases[variant].slice(0,2).map((id,i)=>validateCapture((d.captures as unknown[])[i],id,false,legacy)));}
   else throw Error('Unsupported attempt identity.');
   if(legacy)return {historical:true,summary:'Earlier static draft attempt — retained without credit.',rows:[]};
   rows.push(['Question',d.problemId==='M08-P009'?'Classify design requirements':'Construct the pivot'],['Version of question',variant],['Rechecked response',correct?'Correct':'Try again'],['Assistance',JSON.stringify(d.assistance)],['Response',(d.response as string[]).join('; ')]);
   // No correctQuestion: no durable independent-exposure ledger at P0.
-  return {historical:false,summary:'Saved formative attempt',rows,...(entries.length?{csvText:staticCsv(entries,[])}:{})};
+  return {historical:false,summary:'Saved formative attempt',rows,...(entries.length?{csvText:staticCsv(entries,[]),diagrams:entries.map((e,i)=>dyadDiagram(e,'Pivot construction '+(i+1)))}:{})};
  }
  if(record.kind==='observation'){
   if(!legacy&&d.observationKind==='explore'){
    assert(exact(d,[...common,'observationKind','capture','explanation'])&&typeof d.explanation==='string'&&d.explanation.trim().length>0&&d.explanation.length<=2000,'Invalid exploration observation.');
    const v=await validateCapture(d.capture);
    rows.push(['Objective','Construct and measure a static pivot'],['Centre (m)',v.result.centerSI.join(', ')],['Radius (m)',String(v.result.radiusSI)],['Run identity',v.run.runId],['Observation',String(d.explanation)],['Assumptions','Ideal planar rigid pin; positional fit only.']);
-   return {historical:false,summary:'Static exploration observation',rows,csvText:staticCsv([v],[]),diagrams:[{frame:'xy',unit:'m',label:'Re-solved static pivot and target positions',origin:v.result.centerSI,originLabel:'Pivot',anchors:v.run.input.parametersSI.pointsSI,anchorLabels:v.run.input.parametersSI.pointsSI.map((_,i)=>'P'+(i+1))}]};
+   return {historical:false,summary:'Static exploration observation',rows,csvText:staticCsv([v],[]),diagrams:[dyadDiagram(v,'Re-solved static pivot and target positions')]};
   }
   assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation','observed']),'Invalid observation record.');
   assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');
@@ -135,7 +138,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   for(const [i,e] of v.entries.entries()){const label='Construction '+(i+1);rows.push([label,e.result.centerSI.join(', ')+' m; radius '+e.result.radiusSI+' m'],['Run identity',e.run.runId]);}
   for(const [i,x] of v.diagnostics.entries()){rows.push(['Comparison '+(i+1),x.status]);}
   rows.push(['Reasoning choices',v.correct?'Correct':'Review the reasoning'],['Observation',String(d.explanation)]);
-  return {historical:false,summary:'Static construction investigation',rows,csvText:staticCsv(v.entries,v.diagnostics)};
+  return {historical:false,summary:'Static construction investigation',rows,csvText:staticCsv(v.entries,v.diagnostics),diagrams:v.entries.map((e,i)=>dyadDiagram(e,'Construction '+(i+1)))};
  }
  throw Error('Unsupported notebook record type.');
 }

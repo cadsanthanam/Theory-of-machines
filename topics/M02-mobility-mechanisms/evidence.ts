@@ -1,7 +1,7 @@
 // E1/E2: shared notebook transactions and codec, exact current-version re-solve.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {backupParts,csv,exact,validateRecord} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {mergeValidatedRecords} from '../../src/shared/review-notebook';
 import {findCase} from './catalogue';
 import {modelVersion,mobilityModel,snapshot} from './model';
@@ -178,6 +178,11 @@ function textRows(text:StudyText):[string,string][]{return [['Learner prediction
 function provenance(record:ReviewRecord,data:Record<string,unknown>):[string,string][]{
  return [['Record type','Formative observation — no independent credit'],['Observation identity',record.id],['Captured (UTC)',record.created],['App build',String(data.appCommit)],['Model version',modelVersion],['Content version',contentVersion],['Evidence schema',String(version)],['Observation note',record.note]];
 }
+function mobilityDiagram(caseId:string,label?:string):PlanarEvidenceDiagram|undefined{
+ const c=findCase(caseId);
+ if(c?.geometrySI?.kind!=='triangle')return undefined;
+ return {frame:'xy',unit:'m',label:label??c.name+' triangle geometry',origin:c.geometrySI.A_m,originLabel:'A',anchors:[c.geometrySI.B_m,c.geometrySI.C_m],anchorLabels:['B','C'],edges:[[0,1],[1,2],[2,0]]};
+}
 async function inspectV2(record:ReviewRecord,data:Record<string,unknown>):Promise<NotebookPresentation>{
  requireThat(data.formative===true,'Independent credit is not supported by this candidate.');
  const rows=provenance(record,data);
@@ -186,8 +191,8 @@ async function inspectV2(record:ReviewRecord,data:Record<string,unknown>):Promis
   shape(['caseId','catalogue','study','run']);
   const run=await revalidateRun(data.run),id=run.input.parametersSI.caseId;
   requireThat(id===data.caseId&&safeCase(id)&&same(data.catalogue,findCase(id)),'Protected or mismatched arrangement.');
-  const study=checkedText(data.study);
-  return {historical:false,summary:'Mechanism observation (formative)',rows:[...rows,...rowsFor(run),...textRows(study)],csvText:resultCSV(run)};
+  const study=checkedText(data.study),diagram=mobilityDiagram(id);
+  return {historical:false,summary:'Mechanism observation (formative)',rows:[...rows,...rowsFor(run),...textRows(study)],csvText:resultCSV(run),...(diagram?{diagrams:[diagram]}:{})};
  }
  if(data.recordType==='explore-diagnostic'||data.recordType==='diagnostic'){
   const guided=data.recordType==='diagnostic';
@@ -206,25 +211,26 @@ async function inspectV2(record:ReviewRecord,data:Record<string,unknown>):Promis
   if(!a||data.objectiveId!==a.objective)throw Error('Invalid objective identity.');
   const capture=await checkedCapture(activityId,data.capture);
   requireThat(data.caseId===capture.caseId&&safeCase(capture.caseId)&&same(data.catalogue,findCase(capture.caseId)),'Invalid guided case identity.');
-  return {historical:false,summary:a.title+' (formative)',objective:a.title,rows:[...rows,['Objective identity',a.objective],...rowsFor(capture.run),...responseRows(activityId,capture)],csvText:resultCSV(capture.run)};
+  const diagram=mobilityDiagram(capture.caseId,a.title);
+  return {historical:false,summary:a.title+' (formative)',objective:a.title,rows:[...rows,['Objective identity',a.objective],...rowsFor(capture.run),...responseRows(activityId,capture)],csvText:resultCSV(capture.run),...(diagram?{diagrams:[diagram]}:{})};
  }
  if(data.recordType==='activity'){
   shape(['activityId','objectiveId','records','comparison']);
   if(typeof data.activityId!=='string'||!Array.isArray(data.records)||typeof data.comparison!=='string')throw Error('Invalid investigation completion.');
   const activityId=data.activityId,a=activities.find(x=>x.id===activityId);
   if(!a||data.objectiveId!==a.objective||data.records.length!==a.cases.length)throw Error('Missing investigation observations.');
-  const seen=new Set<string>(),cases=new Set<string>(),output:[string,string][]=[...rows,['Objective identity',a.objective]];
+  const seen=new Set<string>(),cases=new Set<string>(),output:[string,string][]=[...rows,['Objective identity',a.objective]],diagrams:PlanarEvidenceDiagram[]=[];
   for(const raw of data.records){
    const item=validateRecord(raw),d=item.data;
    if(d===null||typeof d!=='object'||Array.isArray(d))throw Error('Invalid captured observation.');
    const capture=d as Record<string,unknown>;
    requireThat(item.id!==record.id&&!seen.has(item.id)&&item.created<=record.created&&capture.schemaVersion===version&&capture.activityId===activityId&&capture.objectiveId===a.objective&&typeof capture.caseId==='string'&&!cases.has(capture.caseId)&&a.cases.includes(capture.caseId)&&capture.recordType===(capture.caseId==='M02-F15'?'diagnostic':'guided'),'Mismatched or duplicate captured observation.');
    seen.add(item.id);cases.add(String(capture.caseId));
-   const display=await inspectNotebookRecord(item);output.push(...display.rows.map(([k,v])=>[k,v] as [string,string]));
+   const display=await inspectNotebookRecord(item);output.push(...display.rows.map(([k,v])=>[k,v] as [string,string]));if(display.diagrams)diagrams.push(...display.diagrams.filter((x):x is PlanarEvidenceDiagram=>x.frame==='xy'));
   }
   requireThat(a.cases.every(c=>cases.has(c))&&(activityId==='M02-A001'?data.comparison==='one-added':data.comparison===''),'Missing required comparison or case.');
   if(activityId==='M02-A001')output.push(['Comparison','The frame remains one body; a moving body and a pin were added.']);
-  return {historical:false,summary:a.title+' (formative investigation)',objective:a.title,rows:output};
+  return {historical:false,summary:a.title+' (formative investigation)',objective:a.title,rows:output,...(diagrams.length?{diagrams}:{})};
  }
  throw Error('Unknown mobility evidence type.');
 }

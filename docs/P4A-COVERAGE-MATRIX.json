@@ -1,0 +1,4658 @@
+{
+  "schema": "tomm-p4a-coverage-matrix",
+  "version": 1,
+  "baselineCommit": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+  "totals": {
+    "learningSections": 42,
+    "problems": 90,
+    "activities": 31,
+    "svgAssets": 188,
+    "svgPassingPolicy": 167,
+    "svgBlockedByDecimalEntities": 21
+  },
+  "countsByClassification": {
+    "sections": {
+      "study-only": 18,
+      "formative-only": 18,
+      "blocked": 6
+    },
+    "problems": {
+      "study-only": 24,
+      "formative-only": 56,
+      "blocked": 10
+    },
+    "activities": {
+      "formative-only": 23,
+      "blocked": 4,
+      "study-only": 4
+    }
+  },
+  "sections": [
+    {
+      "topicId": "M02",
+      "section": "intro",
+      "route": "/lab/M02/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M02",
+      "section": "concepts",
+      "route": "/lab/M02/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M02",
+      "section": "experiment",
+      "route": "/lab/M02/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M02",
+      "section": "solve",
+      "route": "/lab/M02/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M02",
+      "section": "assessment",
+      "route": "/lab/M02/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M02",
+      "section": "summary",
+      "route": "/lab/M02/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M03",
+      "section": "intro",
+      "route": "/lab/M03/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M03",
+      "section": "concepts",
+      "route": "/lab/M03/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M03",
+      "section": "experiment",
+      "route": "/lab/M03/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M03",
+      "section": "solve",
+      "route": "/lab/M03/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M03",
+      "section": "assessment",
+      "route": "/lab/M03/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M03",
+      "section": "summary",
+      "route": "/lab/M03/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M04",
+      "section": "intro",
+      "route": "/lab/M04/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M04",
+      "section": "concepts",
+      "route": "/lab/M04/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M04",
+      "section": "experiment",
+      "route": "/lab/M04/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M04",
+      "section": "solve",
+      "route": "/lab/M04/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M04",
+      "section": "assessment",
+      "route": "/lab/M04/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M04",
+      "section": "summary",
+      "route": "/lab/M04/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "intro",
+      "route": "/lab/M05/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "concepts",
+      "route": "/lab/M05/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "experiment",
+      "route": "/lab/M05/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "solve",
+      "route": "/lab/M05/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "assessment",
+      "route": "/lab/M05/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M05",
+      "section": "summary",
+      "route": "/lab/M05/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": "Prerequisite M01 absent from empty candidate scope (and M01 existing browser specs reside under tests/e2e/)"
+    },
+    {
+      "topicId": "M06",
+      "section": "intro",
+      "route": "/lab/M06/intro",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M06",
+      "section": "concepts",
+      "route": "/lab/M06/concepts",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M06",
+      "section": "experiment",
+      "route": "/lab/M06/experiment",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M06",
+      "section": "solve",
+      "route": "/lab/M06/solve",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M06",
+      "section": "assessment",
+      "route": "/lab/M06/assessment",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M06",
+      "section": "summary",
+      "route": "/lab/M06/summary",
+      "implementedInRuntime": true,
+      "classification": "blocked",
+      "candidateBlocker": "21/22 frozen SVGs contain decimal XML character entities (&#NNN;) rejected by unmodified candidate-policy.mjs, plus M01 prerequisite gate"
+    },
+    {
+      "topicId": "M07",
+      "section": "intro",
+      "route": "/lab/M07/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M07",
+      "section": "concepts",
+      "route": "/lab/M07/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M07",
+      "section": "experiment",
+      "route": "/lab/M07/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M07",
+      "section": "solve",
+      "route": "/lab/M07/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M07",
+      "section": "assessment",
+      "route": "/lab/M07/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M07",
+      "section": "summary",
+      "route": "/lab/M07/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "intro",
+      "route": "/lab/M08/intro",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "concepts",
+      "route": "/lab/M08/concepts",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "experiment",
+      "route": "/lab/M08/experiment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "solve",
+      "route": "/lab/M08/solve",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "assessment",
+      "route": "/lab/M08/assessment",
+      "implementedInRuntime": true,
+      "classification": "formative-only",
+      "candidateBlocker": null
+    },
+    {
+      "topicId": "M08",
+      "section": "summary",
+      "route": "/lab/M08/summary",
+      "implementedInRuntime": true,
+      "classification": "study-only",
+      "candidateBlocker": null
+    }
+  ],
+  "problems": [
+    {
+      "topicId": "M02",
+      "problemId": "M02-P001",
+      "objective": "LO1",
+      "kind": "worked-not-scored",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P002",
+      "objective": "LO2",
+      "kind": "worked-not-scored",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P003",
+      "objective": "LO3",
+      "kind": "worked-not-scored",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P004",
+      "objective": "LO4",
+      "kind": "worked-not-scored",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P005",
+      "objective": "LO1",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P006",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P007",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P008",
+      "objective": "LO4",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P009",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P010",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P011",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P012",
+      "objective": "LO4",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P013",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P014",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P015",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M02",
+      "problemId": "M02-P016",
+      "objective": "LO4",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P001",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P002",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P003",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P004",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P005",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P006",
+      "objective": null,
+      "kind": "solve",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P007",
+      "objective": null,
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P008",
+      "objective": null,
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P009",
+      "objective": null,
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M03",
+      "problemId": "M03-P010",
+      "objective": null,
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P001",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P002",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P003",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P004",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P005",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P006",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P007",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P008",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P009",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P010",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P011",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P012",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P013",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P014",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P015",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P016",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P017",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P018",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P019",
+      "objective": "LO4",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P020",
+      "objective": null,
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M04",
+      "problemId": "M04-P021",
+      "objective": null,
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P001",
+      "objective": "LO2",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P002",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P003",
+      "objective": "LO2",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P004",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P005",
+      "objective": "LO3",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P006",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P007",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P008",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M05",
+      "problemId": "M05-P009",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P001",
+      "objective": "LO2",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P002",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P003",
+      "objective": "LO3",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P004",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P005",
+      "objective": "LO4",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": false,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P006",
+      "objective": "LO4",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P007",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P008",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P009",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "problemId": "M06-P010",
+      "objective": "LO4",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Functionally wired as formative-only/study-only in source, but M06 candidate bundle is blocked by 21/22 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P001",
+      "objective": "LO1",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P002",
+      "objective": "LO1",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P003",
+      "objective": "LO2",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P004",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P005",
+      "objective": "LO3",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P006",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P007",
+      "objective": "LO4",
+      "kind": "worked",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Worked/conditional study material without graded attempt."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P008",
+      "objective": "LO4",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P009",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P010",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P011",
+      "objective": "LO3",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M07",
+      "problemId": "M07-P012",
+      "objective": "LO4",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P001",
+      "objective": "LO1",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P002",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P003",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P004",
+      "objective": "LO2",
+      "kind": "practice",
+      "conditional": false,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P005",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P006",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P007",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P008",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 1,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P009",
+      "objective": "LO1",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P010",
+      "objective": "LO2",
+      "kind": "assessment",
+      "conditional": false,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": true,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Interactive check + shared learning-history exposure guard + formative attempt recording (no independent mastery credit)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P011",
+      "objective": "LO3",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    },
+    {
+      "topicId": "M08",
+      "problemId": "M08-P012",
+      "objective": "LO4",
+      "kind": "practice",
+      "conditional": true,
+      "variantCount": 2,
+      "hasSeparateSolution": true,
+      "hasHints": true,
+      "supportsNotebookEvidence": false,
+      "formativeCreditOnly": true,
+      "independentMasterySupported": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Continuous guidance / conditional two-pivot problem kept study-only (no duplicate continuous four-bar solver implemented)."
+    }
+  ],
+  "activities": [
+    {
+      "topicId": "M02",
+      "activityId": "M02-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M02",
+      "activityId": "M02-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M02",
+      "activityId": "M02-A003",
+      "objective": "LO3",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M02",
+      "activityId": "M02-A004",
+      "objective": "LO4",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M03",
+      "activityId": "M03-A001",
+      "objective": null,
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M03",
+      "activityId": "M03-A002",
+      "objective": null,
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M03",
+      "activityId": "M03-A003",
+      "objective": null,
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M03",
+      "activityId": "M03-A004",
+      "objective": null,
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M04",
+      "activityId": "M04-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M04",
+      "activityId": "M04-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M04",
+      "activityId": "M04-A003",
+      "objective": "LO3",
+      "conditional": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M04",
+      "activityId": "M04-A004",
+      "objective": "LO4",
+      "conditional": false,
+      "inFixturesJson": false,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M05",
+      "activityId": "M05-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M05",
+      "activityId": "M05-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M05",
+      "activityId": "M05-A003",
+      "objective": "LO3",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M06",
+      "activityId": "M06-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Blocked from candidate bundle by M06 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "activityId": "M06-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Blocked from candidate bundle by M06 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "activityId": "M06-A003",
+      "objective": "LO3",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Blocked from candidate bundle by M06 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M06",
+      "activityId": "M06-A004",
+      "objective": "LO4",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "blocked",
+      "notes": "Blocked from candidate bundle by M06 SVG decimal XML entities & M01 prerequisite gate."
+    },
+    {
+      "topicId": "M07",
+      "activityId": "M07-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M07",
+      "activityId": "M07-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M07",
+      "activityId": "M07-A003",
+      "objective": "LO3",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M07",
+      "activityId": "M07-A004",
+      "objective": "LO4",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A001",
+      "objective": "LO1",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A002",
+      "objective": "LO2",
+      "conditional": false,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Guided prediction-before-reveal, owner model verification, and formative notebook observation persistence."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A003",
+      "objective": "LO2",
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Conditional continuous guidance / paper study activity; continuous solver intentionally excluded from static M08 candidate."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A004",
+      "objective": "LO4",
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Conditional continuous guidance / paper study activity; continuous solver intentionally excluded from static M08 candidate."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A005",
+      "objective": null,
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Assessment workbench activity backing M08-P009 / M08-P010."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A006",
+      "objective": null,
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "formative-only",
+      "notes": "Assessment workbench activity backing M08-P009 / M08-P010."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A007",
+      "objective": null,
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Paper/problem-linked study activity."
+    },
+    {
+      "topicId": "M08",
+      "activityId": "M08-A008",
+      "objective": null,
+      "conditional": true,
+      "inFixturesJson": true,
+      "inSourceMarkdown": true,
+      "classification": "study-only",
+      "notes": "Paper/problem-linked study activity."
+    }
+  ],
+  "svgAssets": [
+    {
+      "topicId": "M02",
+      "file": "m02-d00.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d00.svg",
+      "blobSha1": "439d88e4f261b2bdf3d7401e3e1c2a75b8659975",
+      "sha256": "609468ea62dfdea0fb9c8e187d8b117b83916ec95954385676cd96ddebee17f1",
+      "runtimeReferenced": true,
+      "roles": [
+        "concept"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d02-binary.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d02-binary.svg",
+      "blobSha1": "71061aa5414e3701a66ca1c6208ded4e12865d86",
+      "sha256": "2516d02861cb9b768625263398e6f1154f2c9a1f64e5dd39024fc8476571fae6",
+      "runtimeReferenced": true,
+      "roles": [
+        "concept"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d02-quaternary-solution.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d02-quaternary-solution.svg",
+      "blobSha1": "bb535b15828277459409cdbe21fb0d1cf6ee548c",
+      "sha256": "4a344c76a63027a3bdf2a8c69eb90d0bb34abdca5aa47cec056402bd155443d2",
+      "runtimeReferenced": true,
+      "roles": [
+        "solution"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d02-ternary-solution.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d02-ternary-solution.svg",
+      "blobSha1": "f1a1292654ba8ff70a798991c942a2a520224e3e",
+      "sha256": "c4587eb4125c89180dbe1c5e016fdcaaf1ac5fd329b1e14d90dcb450bb737bc1",
+      "runtimeReferenced": true,
+      "roles": [
+        "solution"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d03-pairs.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d03-pairs.svg",
+      "blobSha1": "8f1a7da9df7968166c60ddbb18151f209b675dec",
+      "sha256": "e521a9e73381688764725b4297bbeed39f9d61bc57615550cc2860ca21da8829",
+      "runtimeReferenced": true,
+      "roles": [
+        "concept"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d04-circle-solution.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d04-circle-solution.svg",
+      "blobSha1": "a57ba40850b927bcfd5b49186a46a10df6d7601d",
+      "sha256": "f9f5122588f6dc1654edae5602253e27ca917744ef53cebedfbc89924e125caf",
+      "runtimeReferenced": true,
+      "roles": [
+        "solution"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-d04-tangent-solution.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-d04-tangent-solution.svg",
+      "blobSha1": "a92615d906c61876db1ba6cfcd24583baa02bd85",
+      "sha256": "85b2361339e83078fe2b4c1e7073ac4b076e12cbe47d994c929d3ce1f31d4602",
+      "runtimeReferenced": true,
+      "roles": [
+        "solution"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f01-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f01-incidence.svg",
+      "blobSha1": "42371b89d47089c6a04ef8006aed745c4a60a28e",
+      "sha256": "46b56f0b0318d4d03217f1ddf8a05276e3dff92cf0c3a55653380bc543458103",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f01.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f01.svg",
+      "blobSha1": "1c3e275d70fe15c889aaa01c3a9a0eb1e2de44f6",
+      "sha256": "90f89108f94b1d1615d045cb952a257570027e94bf574d264eb58ca3c2a4f840",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f02-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f02-incidence.svg",
+      "blobSha1": "0efac7f9187ac97a14fa2802ade3be57202a6014",
+      "sha256": "7a759a89c2c650bc5287a0d14ed62f17bba4983d99f8839bd7b23186438b4200",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f02.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f02.svg",
+      "blobSha1": "2690d1c5fd83b736f7f0bbb093e5a3407a8c0ac7",
+      "sha256": "3a99082246713617320c020e82ded1f109e610eead455d24dbc810b87462fe40",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f03-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f03-incidence.svg",
+      "blobSha1": "54f7805b837c8816a816f9f5c318ac70e849671b",
+      "sha256": "a457aa64c2e658216a0d931d3714d0172b1b6d9637f28ceffd7ca5a22642a61a",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f03.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f03.svg",
+      "blobSha1": "38d79c7a149eb1285629d56257cf3f47ceb07db0",
+      "sha256": "907fa61171e34518cd6217ea278ef89723e424a989a8c57ba1eb520178436977",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f04-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f04-incidence.svg",
+      "blobSha1": "a7b9df98bc784259392e85fc61226e334f9e2353",
+      "sha256": "40879341ddb7ac0faa9f090eab397de9edaffdecd23a02dccf2322527b5edb9b",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f04.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f04.svg",
+      "blobSha1": "ea9a9ccf46b0f0036940722d780847d74a80b8cc",
+      "sha256": "ea331a41502b64977bc1e29a9de8593175750c5c9b443b569ed20261ca25bdb0",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f05-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f05-incidence.svg",
+      "blobSha1": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+      "sha256": "b7ffef42029f05d0bfdd290634212d2fa3e673a931abff955fb0f21d2e0d3a55",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f05.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f05.svg",
+      "blobSha1": "51f9cb70464fd86684b5e5ebcd14108d22c0ac11",
+      "sha256": "e65d59a66d90cb00f0694ee331e7ad5d77758fc41ee6fdf61a26df2ad44f9ead",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f06-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f06-incidence.svg",
+      "blobSha1": "f405d66828ee385d2c042b61b509778fc37b7896",
+      "sha256": "b2b65023686cae8d0920cea22aba9cd437573707e7431e8916b6ef94dedf4a64",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f06.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f06.svg",
+      "blobSha1": "105a8f1e43cac184f55d8eaa4e794d66d4d08edf",
+      "sha256": "864204b1da2725e7fa481e0db2da549f7863f399f9560e59913bfdee16498c58",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f07-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f07-incidence.svg",
+      "blobSha1": "8651c321c00c339f67f8099c762a0de8c1a8d706",
+      "sha256": "5d2bea394c1c8568323f102573ee2cc107c1d4a7c3e9c4d5c3ff4b79381e2244",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f07.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f07.svg",
+      "blobSha1": "4f31a5a69e83275d34760d8719ed88db0b037511",
+      "sha256": "bedbb324b8e027dc4def9cd866941d8227d5a887241d3f5093f3189e0f5be756",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f08-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f08-incidence.svg",
+      "blobSha1": "25cc9a41b19fd454c320875fdabf78f24ad783fc",
+      "sha256": "cabe2a15c45fbd0f6c89866f794d5677c330b1f719a9aed6c4e999d3fd699318",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f08.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f08.svg",
+      "blobSha1": "661a4456fd9d95ae0ee2db26e72d41102f21e280",
+      "sha256": "2bcd285483080d5ab697b18c65be5fa196d6c0bf2f24aea571bb7d4142b9242d",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f09-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f09-incidence.svg",
+      "blobSha1": "a847842d78a39743f87918dc0f0535d5c1a392f8",
+      "sha256": "aa872baf0f766d5e9097ab7f77c1dafdb3528a3964d8c8a08bd1ff234cbc7ad9",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f09.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f09.svg",
+      "blobSha1": "b2ccb055ed0229df95afb4cbad9ca7acdc488cc7",
+      "sha256": "e3b1a3a4cee1a89664073a4e4d5d4c327f54a1e83bac6a1bad53df48d4741ffc",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f10-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f10-incidence.svg",
+      "blobSha1": "e95c4d1c82f3fa325b2f6c9fb79a3043fcba8081",
+      "sha256": "32a0d96e6248bf02af3dc782c39ae4edce07c0d6deca25f9b7877748d6c858c7",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f10.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f10.svg",
+      "blobSha1": "b10b710b6938b646faf26364416acecc6a9bf057",
+      "sha256": "e76ba365546cf1431cb47fc5109e5c1dcf1b10e3ae1be9a3cbba5df6a98bbe4d",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f11-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f11-incidence.svg",
+      "blobSha1": "bbaf5e8dd2bb140c8a21fb90abe9cd6cbeb880c3",
+      "sha256": "a348d2ebabc151eecd607a3b597e7be35a3d5e70c9f06eb14e9408daf93a5765",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f11.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f11.svg",
+      "blobSha1": "d5498edb0c1bd1c18190da118079e950424ba4fd",
+      "sha256": "d98184b641733ac2f3a5ee2104a7db3d9216b73bb217ff9ab0feb4a83f53a528",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f12-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f12-incidence.svg",
+      "blobSha1": "2405bc76410b720b505a5d2ce32d0f7b5b2085d2",
+      "sha256": "fa075e787d0965014eb824fc2f60d7780967744f654d36cc5482965ed68f1b71",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f12.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f12.svg",
+      "blobSha1": "b6f0967e4db27ed7df9c586654bfc736cd5b66a3",
+      "sha256": "7404cfc2c55c610247ac081873be6c3bc1f72f597d34ef4ef50225e0554d3202",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f13-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f13-incidence.svg",
+      "blobSha1": "fcd43f87f619991c2fb342d102ea5a2d9d77771d",
+      "sha256": "7ce1d8d6422ce1dee801c6919d5ad1665bdc6ec8a212e2af6ae29f23f566f5cd",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f13.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f13.svg",
+      "blobSha1": "b1deb649468d020725a5b991c0bff69d5a8042f6",
+      "sha256": "4480048442a63662ca006d8ae3209681677fe551db1911812a190310e9593375",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f14-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f14-incidence.svg",
+      "blobSha1": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+      "sha256": "b7ffef42029f05d0bfdd290634212d2fa3e673a931abff955fb0f21d2e0d3a55",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f14.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f14.svg",
+      "blobSha1": "0b7ff74da7a10380c7e516cde0c224bcdd251c00",
+      "sha256": "f512af0e096fddf39fffc0d55c96eab123fd36fd4aa4ff83c9510d52d5ba130d",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f15-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f15-incidence.svg",
+      "blobSha1": "8651c321c00c339f67f8099c762a0de8c1a8d706",
+      "sha256": "5d2bea394c1c8568323f102573ee2cc107c1d4a7c3e9c4d5c3ff4b79381e2244",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f15.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f15.svg",
+      "blobSha1": "e344b6f4fa4f872a88053f91f3ef1cc55c7d6d84",
+      "sha256": "bc6a9cbb74fe5c5e1c79c9c5192acced7a70af473d21ea7e9ef1c19a400da2fc",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f16-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f16-incidence.svg",
+      "blobSha1": "6fde50ce85e725437d2629bfce860e60895cf4fd",
+      "sha256": "45917b26db34d5b86119fbbfd6b5e0619d934b82408783d1207c5d2d25597de2",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f16.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f16.svg",
+      "blobSha1": "652e12a5dff577d07581bec9d301e4225b5416e6",
+      "sha256": "bdec7b80221a12339cb8600988df1393f82c2534454c0ef7cbbd39500b572738",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f17-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f17-incidence.svg",
+      "blobSha1": "69c77c7000c06b26bba9eb6f3b8a3b39c38dcc8d",
+      "sha256": "21d87a573fe513142b6702dfada0acffae39d12759d0045e3ae2901beb2eb45d",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f17.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f17.svg",
+      "blobSha1": "46c8b1b4c4f127e00d6ddf1499ddf7e500cc4494",
+      "sha256": "2280b769597f4d65b4ea2995152e41650dfc064b877b04cbfafb69d0672ed5ff",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f18-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f18-incidence.svg",
+      "blobSha1": "4a2ea26f935d54d9f2d6bf88c41467b3c3184ed4",
+      "sha256": "7e80fbf1d1cfc961c04d4eefc247e5807a3d20c4685ffad4c898d8f17226895c",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f18.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f18.svg",
+      "blobSha1": "c14930510654bd55ce560974273922d2bde52316",
+      "sha256": "b7d23381d832034e73e02bad34981ac9ebde1e06d669c079b8316d1a66406b65",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f19-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f19-incidence.svg",
+      "blobSha1": "167d0492393f6417e4dd43ad75187069725694aa",
+      "sha256": "cb3c1d7a4f1d502a54d49810e0ff809dff978ac05a6b9fb80c8330b727af98cb",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f19.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f19.svg",
+      "blobSha1": "0484fbfe67a3299986491efafe06fa9a7940646d",
+      "sha256": "3302066f41c1da4966e21f5d9615ab337434e2baed86fc7446aed70f23bb66af",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f20-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f20-incidence.svg",
+      "blobSha1": "43ff208617b418b3db33cf59cb6ec01b1abf746e",
+      "sha256": "26e0dfefa0e03e7faaa922f86b8f2cd39040dea2d565de2e65031ada518ca24b",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f20.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f20.svg",
+      "blobSha1": "736d7b02692669a1629f7597518ee7a188dd65da",
+      "sha256": "2c470e374c180283f3677e46786c9e01b5811368293705acf8561f289c753ca8",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f21-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f21-incidence.svg",
+      "blobSha1": "70b92c5d36a9b4b383ba45196fda309713439e98",
+      "sha256": "a404540ed588dd065ed4791f4fc080f879775f193fd757576704fedd7bfea21e",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f21.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f21.svg",
+      "blobSha1": "71bbb9fc746a859193a18bfc4f374726e536717f",
+      "sha256": "397b042d8bfe6c3226273a6aa71b7f1ce6e7eb01bb7806fa74963f242759cf73",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f22-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f22-incidence.svg",
+      "blobSha1": "217e24e85ecdd631ba222c415450de42b18c10cc",
+      "sha256": "8b29612fe8aefa7dcf80428cec8d68360bfaec5a2bb8667efce7861291372af1",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f22.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f22.svg",
+      "blobSha1": "44e01db0389c5178da140337a1e8f69b339c671a",
+      "sha256": "d49179a80a9c4d4f38d0741ab703f2eb49591e73cf639fa7bc9cf63d16d00ee6",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f23-incidence.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f23-incidence.svg",
+      "blobSha1": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb",
+      "sha256": "b7ffef42029f05d0bfdd290634212d2fa3e673a931abff955fb0f21d2e0d3a55",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-incidence"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M02",
+      "file": "m02-f23.svg",
+      "path": "topics/M02-mobility-mechanisms/assets/m02-f23.svg",
+      "blobSha1": "2d8d9eaf17c78ddbc0db1b9a729cdefc15d2a816",
+      "sha256": "5b892c3a920d43b90b6fd86a0aae7b99f88061ec42933894280548d599aad3bb",
+      "runtimeReferenced": true,
+      "roles": [
+        "case-primary"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "anatomy.svg",
+      "path": "topics/M03-four-bar/assets/anatomy.svg",
+      "blobSha1": "c0d3c243bf32164f13712d47e2d2e70ed441ac2f",
+      "sha256": "bfc0d9532cbca71334ac354ca8eac2f3a25bf0eb511e860497e33fd96c1c3103",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "assessment-roles-alternate.svg",
+      "path": "topics/M03-four-bar/assets/assessment-roles-alternate.svg",
+      "blobSha1": "948bdf91c65a28547f3ba2bd2249c99948464c8a",
+      "sha256": "d23ce7da273b6ab4e6b248f914770138652b84bb2d666363a26b61f4af08c570",
+      "runtimeReferenced": true,
+      "roles": [
+        "question"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "assessment-roles-primary.svg",
+      "path": "topics/M03-four-bar/assets/assessment-roles-primary.svg",
+      "blobSha1": "787f54f1f7b425f420486bd3af8a9d5ec29dcba2",
+      "sha256": "205ad4359631b87385f38ece754c29b8df3e06765edbee781d7a776f32024eda",
+      "runtimeReferenced": true,
+      "roles": [
+        "question"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "branches.svg",
+      "path": "topics/M03-four-bar/assets/branches.svg",
+      "blobSha1": "4eb8d56cc366c6747a44b0dd53a90cc1c02cec94",
+      "sha256": "a721e88f6d8c986c9ae59ba4d94385729ad514dc25f446e6145923ae3e7c9132",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "circle-construction.svg",
+      "path": "topics/M03-four-bar/assets/circle-construction.svg",
+      "blobSha1": "a39c30610f73f8ec2512bfbf3a8d07ed761aa191",
+      "sha256": "acceaeef01525ffcd2600f7b01895a286b1369d9d8956ecce7063f74e0a07c22",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "closure.svg",
+      "path": "topics/M03-four-bar/assets/closure.svg",
+      "blobSha1": "b83d291e70cf5226d243e9edf8839a270b018056",
+      "sha256": "3618fc5ff0578e42656e31aa77165354792d34039f501bc134e3e2a1e56ef456",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "events.svg",
+      "path": "topics/M03-four-bar/assets/events.svg",
+      "blobSha1": "ff662aaaff40f586bc559306643ec34219687368",
+      "sha256": "7da904298bee63d32dd78eda92266e2cd74f11763ca3d52077d3f30eaeaf1e4c",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "inversions.svg",
+      "path": "topics/M03-four-bar/assets/inversions.svg",
+      "blobSha1": "34f93362478177ab6ca0b13e9a9848c5bf408f43",
+      "sha256": "94cae1eeaac12b2ce42784323b857460284016c0caee16b333d36b4f21ecae98",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "loci.svg",
+      "path": "topics/M03-four-bar/assets/loci.svg",
+      "blobSha1": "5261bdcdb7c36ed5281f8309c20d8e065f381400",
+      "sha256": "14a6d1e9fe2ca23a7521ab67837df469aef4b949c2ad63c74d7fb5809044713a",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "practice-centres.svg",
+      "path": "topics/M03-four-bar/assets/practice-centres.svg",
+      "blobSha1": "2f42a716a30827322be3e9001e6a07e9c884efb9",
+      "sha256": "579c106329740f50f945a7b55f94fa4ae8ca193cc66fc3372841c6eb1a780a39",
+      "runtimeReferenced": true,
+      "roles": [
+        "question"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "reachable-range.svg",
+      "path": "topics/M03-four-bar/assets/reachable-range.svg",
+      "blobSha1": "2ab4c2b4277bb249ba85b5fd0e34c0f9b6254ce0",
+      "sha256": "e7b9a7c91ee9009eb9beecc2dc964abc500cff1f92c642412d624bf5bb505121",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "special-cases.svg",
+      "path": "topics/M03-four-bar/assets/special-cases.svg",
+      "blobSha1": "e5a00eafb29ecd8389b5fd7d5e1bd75cd1d8246e",
+      "sha256": "004e3fb571954d24c1411403f71bc780bfdb193c8438c392dc40e2930f73a4a8",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "transmission.svg",
+      "path": "topics/M03-four-bar/assets/transmission.svg",
+      "blobSha1": "3c8458877fd04ef05524ec6d640ad937444d49fe",
+      "sha256": "ddd34d9ba008f5e936ae20860dd9263297fdcf1a68fde0cf54b6c1feb179e031",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M03",
+      "file": "vector-loop.svg",
+      "path": "topics/M03-four-bar/assets/vector-loop.svg",
+      "blobSha1": "e0c0835a35d1a124290c08759897d858fa4a285d",
+      "sha256": "36f9007af3200a811bd97b43aeb131524c89fb3abe46e522e470d44fcef5cf00",
+      "runtimeReferenced": true,
+      "roles": [
+        "learner"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f01-chain.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f01-chain.svg",
+      "blobSha1": "57fe12ff082f763c3fb4a5910b67752524d71d1f",
+      "sha256": "605b16576f6396cb105c7ebd684adac72c13765992ab4c2f9480c3fd6a64845f",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f01-crank.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f01-crank.svg",
+      "blobSha1": "832665f0052fb6b93fccc5888c9120500adde7e5",
+      "sha256": "a975ff9b121356a8acecd7a46402be0ec7e9200ff6578baba14f4173cc77c266",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f01-frame.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f01-frame.svg",
+      "blobSha1": "1c002a2c76a9ed2e089034257c5c50f4b5b364b9",
+      "sha256": "e4240593a7cd389698b5b06762a6afc0b88f4590dec44affa691cd4816ff9229",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f01-rod.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f01-rod.svg",
+      "blobSha1": "15a8c74c886e0f758b6316b7378436cc34e38066",
+      "sha256": "a1edd6f2daaa1b105c408b95eec9c263fee5f7a2d17f44249014cc785094a03a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f01-slider.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f01-slider.svg",
+      "blobSha1": "15ce890e7472fb8fb6d220aee82a329ebf45f177",
+      "sha256": "13ca8b1f089facdbbd1568a928bbdbd6aba731e91b2264df3822fcd02d489e0f",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f02-centered.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f02-centered.svg",
+      "blobSha1": "3c5add465f3e8764b631676bf3d810bd573ba6ad",
+      "sha256": "f2f1f37238629acf170a0ccaf132f7c6ae1c93e926933995f3bd3dd16eadbf53",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f02-offset-roots.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f02-offset-roots.svg",
+      "blobSha1": "bd336f894c2dc0eab83d1a53e4a0e4132911c59a",
+      "sha256": "138cc218d8ed1a8f74b4f8666c5bba19ab68091b4f224bee8cc1935a64146066",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f03-crank-projection.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f03-crank-projection.svg",
+      "blobSha1": "b50ee6dc9ca060129b2e9a894f38efc974603367",
+      "sha256": "6b6040556e44a4e9ba69e5b0c3244e8e8e2d562671e1843266858f368293a7e2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f03-rod-projection.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f03-rod-projection.svg",
+      "blobSha1": "ebe4bf2e521f2ac585f08a220172dadb69a00ff2",
+      "sha256": "2388839b2dfbf693f9c360f7ff425dde067628d110a4168dbc7f4729c52b9dfa",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f03-slider-projection.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f03-slider-projection.svg",
+      "blobSha1": "4430609ff1a327df59e8642eb1b1bdcf8d8d56ae",
+      "sha256": "6f3eb30ddf02e8c27a334dc89e74df8fbd96f19041b0f4a0f5eceb161700c190",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f04-centered-stroke.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f04-centered-stroke.svg",
+      "blobSha1": "8ef5bde5b708b0cce44ccb6265a9fdbc6b489066",
+      "sha256": "597c22c7891b65fcb2d6b767d17eaa62b72e8058daf763502c782a2c01946dc7",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f04-coincidence.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f04-coincidence.svg",
+      "blobSha1": "eeea88c091825ff4ce2434e684c6216df2b34cda",
+      "sha256": "b238692462de154ae4d034d25cb75552808646e00163ca4f57d22fe730484ebd",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f04-feasibility.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f04-feasibility.svg",
+      "blobSha1": "94f290c6d17a9bd71e428e68464c920c6bfdd3f9",
+      "sha256": "a158458a25d6b9f59735635d7257ee99b2c0ef500269155f1b6e3ebf7db534c3",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "f04-offset-stroke.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/f04-offset-stroke.svg",
+      "blobSha1": "a72868e5ac81ea31fc1bbda6d4129d25e00f08c3",
+      "sha256": "576b5ed6f8ae26ec6e4da00a1d7dfe9319af70d8bd927cfb502eb42f4bc0c290",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "p005-offset.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/p005-offset.svg",
+      "blobSha1": "5673829e55ab5eb7d0acd28dcf2f0f94f3807311",
+      "sha256": "76c3ae6767bdf5c01bf06c2c202572f1bcfa74b5fb29f6f2081bddeec39297d7",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M04",
+      "file": "p011-neutral.svg",
+      "path": "topics/M04-single-slider-crank-inversions/assets/p011-neutral.svg",
+      "blobSha1": "ff60e3ba37987338ceb675d6d62314c3b1abd552",
+      "sha256": "14cc25effac44ab8ef0189670edcbd3b327868409d1b987bbea536980508a7ed",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "assessment-p007-first.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-first.svg",
+      "blobSha1": "daa4e5cafbe27568efa5ad2d59ee36ea4f1a4af5",
+      "sha256": "77b750fc0116f9f2a1177946b869430f0b6ff06f8aaca5d68e8a8e571e25046d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "assessment-p007-second.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-second.svg",
+      "blobSha1": "b531d4b8f7d774bd59d6e2ff48e4eabc7cd48d65",
+      "sha256": "40b2060681601ffdfb2cd65ddc960ad9e9c0bf2aa10721cae87d0fec9b808d30",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "assessment-p008-csl.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-csl.svg",
+      "blobSha1": "d9b8c59bba511061a79744c3ef573f89b061314d",
+      "sha256": "38825de01da0ddd6648ef1501eacf7458a48c4c0163bde591889013e6913b237",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "assessment-p008-whitworth.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-whitworth.svg",
+      "blobSha1": "22fb7eb91d03d4cc29a7209ef37dd66694752190",
+      "sha256": "5997e448fc364567d51fa9d2b8f052464007b6a518bb3238dced604f8c22adb4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-c1.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-c1.svg",
+      "blobSha1": "cad36849e4066059bd70d8b5476c8c2c7b76f346",
+      "sha256": "1373a29db64ad31a0da01bf95f3be258e07c3af8816faccbb709139dcb8b6f0a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-c2.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-c2.svg",
+      "blobSha1": "714063943df268fe2df35c6ac68e83033483cf2b",
+      "sha256": "842bc0d57a951da8b158e16aa1059b12ffbdd5964908ab05b1372e471aabfb78",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-c3.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-c3.svg",
+      "blobSha1": "7ae56332be37c8307964b1337b9814210bda962e",
+      "sha256": "ab0da7b8c7ecec2d0b6009622d71213c31cbae9ea04ff8b6707a829160f7b2f6",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-c4.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-c4.svg",
+      "blobSha1": "60f36967e06355010ab233b03bcef8a79a3f7e9b",
+      "sha256": "bb5f75af6348648138473e45dbd14bac388ad01127e80cb4d7f823dd34fc3e16",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-c5.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-c5.svg",
+      "blobSha1": "775ef848bfe4417ebe375436039b4ed17ec336c6",
+      "sha256": "a44ed6296a9d9dc8c8a42091da4d32c06bb3e54c5980a223f0390662ba618f23",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-design-start.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-design-start.svg",
+      "blobSha1": "98b6b4c4ef60d2cf6514ea3737f661f9531e9180",
+      "sha256": "b5b341dfb2c7604c00ca530c4263d1626bbc37205ebad8766df342a1dba0ec94",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-extrema.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-extrema.svg",
+      "blobSha1": "1c5a6c2f3523136462a32538ed1d8814d215dd12",
+      "sha256": "cf81d1e7f93a06f999b3ab644fb05e7fbc357db8cadb390fe10f7ffe77f647e4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-radius-change.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-radius-change.svg",
+      "blobSha1": "b6b31a4d0031ceb9d0bf0950c3ca93a83123acb9",
+      "sha256": "f0f8fd175aeb1549ca6c17db9cd5f11f4bfb2293513347d2f81ffea8af5809c0",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-speed-change.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-speed-change.svg",
+      "blobSha1": "5e32fc4a4cffb700bca04c3ff6b145f64d0c666a",
+      "sha256": "3180e69a658d2a8bdd2505d56f79893495f0f249c1052b178fc3d357cbd69ab1",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-timing.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-timing.svg",
+      "blobSha1": "f4099051806c594c3d99c23d07142573acbe8a61",
+      "sha256": "de29d2757474eca65525dc9a6e63720cf10933ec00f95ff7c6c60a955b14a651",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "csl-zero.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/csl-zero.svg",
+      "blobSha1": "26308e6a10918a9ccca635b1556ff10befd1ba6a",
+      "sha256": "b6a2148a81980157f5b7930e9f05afe7ff0ac4fcd8ebcac564316cfb40bfae8a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "shaper-cycle.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/shaper-cycle.svg",
+      "blobSha1": "adf830d656859778c9025b90bd9137278ac247b8",
+      "sha256": "824647e85829e6e780c43541f0fd4cf4b69ba3b70786dbbc587406347902becd",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-coaxial.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-coaxial.svg",
+      "blobSha1": "fed55cfda0fdee0cb1fe37d541d6f5e8cfbd2226",
+      "sha256": "6ec0d9ab2d419562330a83c68d77a98ff5abae25a4a292c00aad760d9ff0be0d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-design-start.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-design-start.svg",
+      "blobSha1": "834bed16dbb91abd1d5514e7bb41e07065e27f03",
+      "sha256": "d71e1d99575cc713b08ec8264c3630374ba0a7024d862e17de92c92fe4cba8c6",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-extrema.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-extrema.svg",
+      "blobSha1": "512f24fa96b59f9a81fef3c54e7bbd50daac8e2b",
+      "sha256": "53cb9187137fc6b97a75b26e95366b13dcdf12ba6ea97757a21bcf6ce5975ce1",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-timing.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-timing.svg",
+      "blobSha1": "b79b224c7d4bdbfeea02294c4d161413f6b2e07e",
+      "sha256": "e270f57cf0fedde0cead9ec840e054bcd7831f293400c21b6251f5f8241c5250",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-w1.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w1.svg",
+      "blobSha1": "274fabb66fbc5c7c86bad888a930805fcb5a2633",
+      "sha256": "433f8899a7d7f7f9adbe8f5a212b05a22c9b8ac0a02583789236f08ddca4ac74",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-w2.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w2.svg",
+      "blobSha1": "1f517fd1fd10d60a9946c7ceb3939e2dfff516af",
+      "sha256": "0ca9e301c8d055b9b9cc2c1bee5e17beea4b2e222f23d298c1410e2fc1f46730",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-w3.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w3.svg",
+      "blobSha1": "4d753f8c642e3f5d3285c2291f03c13f13f50a9f",
+      "sha256": "f714ab7d7adcbf2aaaf5b40af7ec79fe3fdf4023608b005b4111cf4cf0e85160",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-w4.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w4.svg",
+      "blobSha1": "c2d7e73bef873f15bf4d4261d72fd26a1d37f4d1",
+      "sha256": "0435432a811027ea0b704bef9fe1559a817c8a824aa00dc68cda295d0bf3384d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M05",
+      "file": "whitworth-w5.svg",
+      "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w5.svg",
+      "blobSha1": "bbe83114e5c97752dfdadc5a7b7e030d34d4c108",
+      "sha256": "bbe4e1d5d33817310fa804cd9cc9a3161b006ec3ea69b356a004d4a0f9dbd4e0",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M06",
+      "file": "chain.svg",
+      "path": "topics/M06-double-slider-inversions/assets/chain.svg",
+      "blobSha1": "e51132adefd0de7cae1af1c5a397492d70fd91e4",
+      "sha256": "8863919955515294b998184aca7a3edaa50510e81c9d49c4293202c74271f6de",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "oldham-faces.svg",
+      "path": "topics/M06-double-slider-inversions/assets/oldham-faces.svg",
+      "blobSha1": "644573cd69055c9853c23b51f0916c9c59da752a",
+      "sha256": "11e0c74863b1b382f6d63ffb7904c7f444bdf35eccb012978cd63279efa48434",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "oldham-orbit.svg",
+      "path": "topics/M06-double-slider-inversions/assets/oldham-orbit.svg",
+      "blobSha1": "26101d6927256600e765f0938a8ec13915e8d3d0",
+      "sha256": "6b3a275c4ee2a9ca67c4bf973ae389759ab4b2d508a862fb06753a44dff4d49a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#952;, &#176;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "oldham-seam.svg",
+      "path": "topics/M06-double-slider-inversions/assets/oldham-seam.svg",
+      "blobSha1": "5eb99226f2afb4e76ead6295a36a86b4207b941f",
+      "sha256": "b4d4cdcdcc06d524d40976de3ee43354540931734347610a960fbca972d64e37",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#952;, &#176;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "oldham-zero.svg",
+      "path": "topics/M06-double-slider-inversions/assets/oldham-zero.svg",
+      "blobSha1": "e1c8a4c2b7d7710c80f999ef03a5f998e3321b73",
+      "sha256": "0ded2d8b134f5858d7370df3781046e175ca9b1c7c5319ef9d76ab725160a166",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#952;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "oldham.svg",
+      "path": "topics/M06-double-slider-inversions/assets/oldham.svg",
+      "blobSha1": "46ffeb364674107658445cf16ecf710bb6a0820c",
+      "sha256": "54d66b67810f242b259bd306662642db2971f62dbb8b6695c534972a3ad5aa7b",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;, &#952;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p001-trammel.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p001-trammel.svg",
+      "blobSha1": "d4d3756328a13802b03944eedc2989cfe4491ed6",
+      "sha256": "0627608167efc6c4b8915efea2de51ce3381a8f5d31914ab23c6ef8718bd87f6",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p002-trammel.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p002-trammel.svg",
+      "blobSha1": "12ec5e7829392fef1b30afe7585d5a232048aa4c",
+      "sha256": "014f5085825af73ec6912db2b8ebcaa2d3a1cf3fb1db630a6c3199d83be59f06",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p003-yoke.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p003-yoke.svg",
+      "blobSha1": "d7de8580f5efd0562b57777c96bb22d7d028777d",
+      "sha256": "aa510a466ca8e30cf4641480a4593371d57efd5328f5fdabd3948ebf9525cae0",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p004-yoke.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p004-yoke.svg",
+      "blobSha1": "681add9c750774a0438ea9b19487964efd0d7b4e",
+      "sha256": "458b20e719b2a7b5efee66e22eb5c85a006044b0cf999e65abd7243a3039dad4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p005-oldham.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p005-oldham.svg",
+      "blobSha1": "c7443eb0c011a2b1122b8d95720f9efa1a094b45",
+      "sha256": "2e65ae5e13c968aee5406c481f653699e2b75b29181b48d8e824a476378523b8",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p006-oldham.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p006-oldham.svg",
+      "blobSha1": "7fecf941a864a2c39673468d1f150581be2be86b",
+      "sha256": "fe49568675bf2d03ef0e5fed50f30040e1b6ecaf6ee5956947baf0f0771fb4b7",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p007-chain.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p007-chain.svg",
+      "blobSha1": "fa050b16958551cc954213035181d5dd268877a8",
+      "sha256": "477b83c61a14390435f9d719dcbb01fc92e6e016beffaa21ea0fa72927fc95a0",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#8226;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p008-trammel.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p008-trammel.svg",
+      "blobSha1": "8a797f7eb912f51eed164bab30d5014e0843597b",
+      "sha256": "3da981ad8050846f39a02bb8852daa78aa0f5adf3371acbbcbbc6826dbdb6bec",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p009-yoke.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p009-yoke.svg",
+      "blobSha1": "6b94186b3be3d8bcd9686d24e96f69107ad0f156",
+      "sha256": "1064d31626a888659754a32c14e63fd2829b2b4930be7be9c43d1f62d7cd6b8e",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "p010-oldham.svg",
+      "path": "topics/M06-double-slider-inversions/assets/p010-oldham.svg",
+      "blobSha1": "2d152d566b97a11efbc08c4e9082ca4e98b8f374",
+      "sha256": "cdf70c5cab5fae7593f5758e75f2b3ce14aae37342b063caf23dcb7f09debfc4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "topology.svg",
+      "path": "topics/M06-double-slider-inversions/assets/topology.svg",
+      "blobSha1": "8882e7541d152db2a5b0bfdc69a025c62999856a",
+      "sha256": "c23a8212656d4ab7e25de702a1c2f83dc9ce63314ee15ee51be8cd6954de0e27",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#8226;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "trammel-limits.svg",
+      "path": "topics/M06-double-slider-inversions/assets/trammel-limits.svg",
+      "blobSha1": "51cae47ddf485d5615ef04c83fec29731dae83dd",
+      "sha256": "c36d71c7fee17031b292cb5c0f3d8fe65890c48e7b41923e5a655285ed47e358",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M06",
+      "file": "trammel.svg",
+      "path": "topics/M06-double-slider-inversions/assets/trammel.svg",
+      "blobSha1": "b605df4f29284f8d40b554ff6c570bfac04480bb",
+      "sha256": "2e6261032d9a172a8ad113b12da9fef6085566a6e64725d2b100a26fb95e7dd4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#8226;, &#183;, &#952;, &#8594;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "yoke-curves.svg",
+      "path": "topics/M06-double-slider-inversions/assets/yoke-curves.svg",
+      "blobSha1": "940c4c03b4afc119076040f570a7120bf5b2cf7d",
+      "sha256": "979d10b6ec3613caf2233453bb503c8f1cdaff20b5b17dd3a5ecdf4304a2dbfb",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#969;, &#8226;, &#8722;, &#178;, &#176;, &#952;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "yoke-radius.svg",
+      "path": "topics/M06-double-slider-inversions/assets/yoke-radius.svg",
+      "blobSha1": "2e50ef00e8bd276aa3d45a1cfd8026091d50d53a",
+      "sha256": "54a0548f3e1f5b3d62728e56fdefb8ece4a3a046942afdf3c5fcb11a46c58b18",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#952;, &#176;, &#969;)"
+    },
+    {
+      "topicId": "M06",
+      "file": "yoke.svg",
+      "path": "topics/M06-double-slider-inversions/assets/yoke.svg",
+      "blobSha1": "13fbf8c2f7915606e4a4bb877ff178fe04331276",
+      "sha256": "84ef086d372f8a0ee420d7da1b0f091928271f795a0960bc72f0f32d6a8808ae",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "blocked",
+      "reason": "SVG references, escapes or unreviewed entities forbidden (decimal entities: &#176;, &#183;, &#952;)"
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F01-watt-centre.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F01-watt-centre.svg",
+      "blobSha1": "3a86461cce6bf07213f6e1f49f3dbf7c9425c563",
+      "sha256": "2ef10d66c993233e5c6a6789a8e35ccd357304660ec358d9bba8be11ba9903e1",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F02-peaucellier.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F02-peaucellier.svg",
+      "blobSha1": "d084a988e3b70283c7e03d1d53111f2f9a07c57d",
+      "sha256": "b5296c58f69d3521bed8b97429943822360b59ea9cb3d8bb5e583cc6ceb28025",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F03-toggle.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F03-toggle.svg",
+      "blobSha1": "bbd4ee752fb59ce2c21532e2ddc1775563766fe8",
+      "sha256": "3c19e5885cfa90daeed4dbdd0476c8f7383e64c79e2f53e371160f154e5a78e8",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F04-steering.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F04-steering.svg",
+      "blobSha1": "b0dcb7e6fa88a7ec7c0b0c2ce99e39d5b2c8512d",
+      "sha256": "85a9dc719ed05203ad70e7e06a933b7088075e32b36b9c0316a12b0dfdc24953",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F05-watt-error.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F05-watt-error.svg",
+      "blobSha1": "eafde0a84a809d48913057dd3fe310dcf9d564ef",
+      "sha256": "e872250a9d8bf0a64038c83cf90eb3f46b443d298d9d837f606dfaa664542f27",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F06-watt-construction.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F06-watt-construction.svg",
+      "blobSha1": "97db1475b4d6549f93659b6ddfeed1464f1e2147",
+      "sha256": "00867d3ab86936b3801ee4637db82afa1adb0b10c6d71188baab7fa871757655",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F07-peaucellier-limits.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F07-peaucellier-limits.svg",
+      "blobSha1": "980f5ace401e9fbef457f7d368b6f0703c186921",
+      "sha256": "6e08ff37659e412619a1b2908e7b3f6f3fa36da297fd6cde1c852f15996b70e8",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F08-toggle-limits.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F08-toggle-limits.svg",
+      "blobSha1": "e6c33bb34873382e6792e38b5f06e9616f69e7a9",
+      "sha256": "f80274020cd808909089f501d9f5b6ac4f09f214593088791118384b0fb5a81e",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F09-steering-comparison.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F09-steering-comparison.svg",
+      "blobSha1": "73616a4907e35dabdebd90f11d5c8df63a147b75",
+      "sha256": "c38de7f88c00efb3f001f6ce92c54ae322dba2a64de6340dd98b818a508fb995",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F10-watt-question.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F10-watt-question.svg",
+      "blobSha1": "d0d1a93841e7d171d9b3fdd19cb8dc2c8ccc5b79",
+      "sha256": "b5d29ef4eea8f1daf3894188576a2769e632a2612dd8ec37d38266106b58567d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F11-peaucellier-question.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F11-peaucellier-question.svg",
+      "blobSha1": "1f1ed91e71440a902541a9e70f1f2c5f50d60974",
+      "sha256": "fb4d625c2830949d3719980e78bf531ccfe2c71d8e8f11d993ea2335b1a281c2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F12-toggle-question.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F12-toggle-question.svg",
+      "blobSha1": "3702fadb765a0c542d9d54c1735e6a4f49666a61",
+      "sha256": "617281f1b8637c2e89f4d13b4c9945bc1a3df74f3271f1a8c25eae3f3607e42a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F13-steering-question.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F13-steering-question.svg",
+      "blobSha1": "b198b6c03aa52e6c205b3f96342f478efe3a4ea7",
+      "sha256": "a7ab7de70a2a5eb56d30eae04ff5100aeb64c388b0a7c1fd9ce168dd0f2f28e5",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M07",
+      "file": "M07-F14-path-comparison.svg",
+      "path": "topics/M07-special-linkages/assets/M07-F14-path-comparison.svg",
+      "blobSha1": "05feb2d40f376b7696c2b59ead4a156fabbf3968",
+      "sha256": "3c096663fbd7b4b3d78077ba8182f20af1383e2dc9fc12ae1260f0ecde0047f8",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "BDEF-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/BDEF-givens.svg",
+      "blobSha1": "cdeaaf7427a63ae77ad562e1447422c73b398c52",
+      "sha256": "cb041e1cde8dd33263f039eca05c4e7d87e79236b97c8b6fcbacf7a1f134fe35",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F00-application.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F00-application.svg",
+      "blobSha1": "a56c131a422cb69859675f02300083754b71431d",
+      "sha256": "17f1ed7822c09900f140599a51626300be19b946221b918576e07382d7b972b4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F01-four-bar.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F01-four-bar.svg",
+      "blobSha1": "31f4fd66e45093fd04afd192f5d95f84b4c6e89c",
+      "sha256": "737608f1929d6fe46b6494a8a615d261b40ec67cea2c39055ce0f5a2937b6c5c",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F02a-chord.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F02a-chord.svg",
+      "blobSha1": "1d8c3f3a26a65537cf727c520d5a69436c5367d4",
+      "sha256": "0adc5acca5cd63da4550ac3d12a927e092b8355a221e6f1dd5356c36e78e2f52",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F02b-bisector.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F02b-bisector.svg",
+      "blobSha1": "1a0eee1b4bd8022bd375728d4394f3e779476e73",
+      "sha256": "4c178f653a206baa878f8a23c90948541dd6a51ed5711377fdebe92c8f6ec45d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F02c-result.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F02c-result.svg",
+      "blobSha1": "c912b3671073bc36ac8531ffafd3e903d130228e",
+      "sha256": "f551c076122513ad79f448b0cc520679742f07e667a54dee6ef9e7e584056396",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F03a-chords.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F03a-chords.svg",
+      "blobSha1": "c9d429b003aac09dc37bf9659db2ffa72918b1c7",
+      "sha256": "0efb2338fe212e9ebaba1e92b89b05bafd94f84954327a44bb97d14d027c4795",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F03b-result.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F03b-result.svg",
+      "blobSha1": "d0208e11b5efe7e574617fa99c5ec472e2c191e5",
+      "sha256": "e54d22e0180abae2d3cda653d20d0501486933c453edf78924d48682ef438600",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F04-R3-result.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F04-R3-result.svg",
+      "blobSha1": "5bf37b684049d60180c09b29e84e3a5b47e52fdf",
+      "sha256": "62799e174f5ed8afc6cf303721aa8016c28e0ec14d144a05bb81c7dc27b2ba88",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F04a-A-construction.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F04a-A-construction.svg",
+      "blobSha1": "9b390e61aa34ccbacaf1199022a70fa07de72c55",
+      "sha256": "d1809141da20671400207f154166f6054459baedb24948121329bfce8620fb4a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F04b-B-construction.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F04b-B-construction.svg",
+      "blobSha1": "5479e41dd3cd182d4a2605515729d9241fbbc85c",
+      "sha256": "480b73af44ad8acd5c3bfbee5df68a919db1f61eb6eef2765044151690916d70",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F05-generation.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F05-generation.svg",
+      "blobSha1": "20ea313c9e97286b6fb6c2c5db4041cb5e40b4b3",
+      "sha256": "76f8f56072a15d7bcc1395510305fe8f9669c10679158a6f1318c4cd282f3c97",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F06-family.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F06-family.svg",
+      "blobSha1": "0e782f6a148dfab46d92aef01b31a05b2bc5f41d",
+      "sha256": "96acdf6d631e32f138237c7264c986ea3dd709832abbb4531de4db2e64cec09a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F07-rank.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F07-rank.svg",
+      "blobSha1": "dc23bd6f84a7bdbac8e244fcd430c0b5aa29a86d",
+      "sha256": "24a92e74be66f90c97312eb8850e6c0c063c6c1a8ea056d75b407051bd004f13",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F08-branch.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F08-branch.svg",
+      "blobSha1": "7325d5f6ec5a18b03d954a72e1d57c309d8b27c8",
+      "sha256": "305c06889d5542ca7d2728fe4ca030092fa0222268010bfb97eacb778eab663d",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F09-transmission.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F09-transmission.svg",
+      "blobSha1": "c48da4d16afef135effc131b7516d9be81d7e37b",
+      "sha256": "fc68a5ef782dce5aef31bea71a20d12c044c770675dd37ed03080f071fd2afd4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "F10-interval.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/F10-interval.svg",
+      "blobSha1": "c35d6906e4f3f1be0702d73ab71b8b44cff2f069",
+      "sha256": "f11bbfa52b598000f7319132e43d5e68d474af93d425065f5c79657549a14902",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P002-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P002-answer.svg",
+      "blobSha1": "c6629d7b3d9e96178100bc0e5ff9460a437a9bde",
+      "sha256": "396057c539b603794701c5574171a263a004771a892b12367da1f0519c736633",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P002-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P002-givens.svg",
+      "blobSha1": "e68520ba9c8cf7d1f08c4d3fb258e5e50e6e91ba",
+      "sha256": "7d5b9da7997c1ad5b57037ce7bada990659200b426f2ecfffad48db0ef171fa1",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P004-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P004-answer.svg",
+      "blobSha1": "b55731750e1f9e5b4dd24cdf36d75992ca3742af",
+      "sha256": "1593c082f859e9dab72d0c58224884e87f316015d5bd033a5fd5b7af1d070e7a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P004-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P004-givens.svg",
+      "blobSha1": "fa2222b41ec3286ed632282526505a12c649d40e",
+      "sha256": "a747387ef57289a569a38920bf7b14087d22e5260dc257e31d25433dc1246c54",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010a-three-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010a-three-answer.svg",
+      "blobSha1": "63c5eb96673c8c65585a40bb35a7c4ee3ec5fe18",
+      "sha256": "2c6603b3a073c3c6e031322840c3f40a51601c6667561c8a912f620ec857ef09",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010a-three-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010a-three-givens.svg",
+      "blobSha1": "a980b72d9c9b602e0ebac57e89beb9424102cdc0",
+      "sha256": "4423918145b293418870f09ecbf000f4a2f0a46a820db57e32ed04f9e25a3b0f",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010a-two-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010a-two-answer.svg",
+      "blobSha1": "65e0dd380abcdf4ed8f129c7c1e8617e22eaafce",
+      "sha256": "ed200244a30c95dc36dbb14261f9ff558ad7cde211868e2668ae579f935393d2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010a-two-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010a-two-givens.svg",
+      "blobSha1": "421e7364f8c9af3f8b51787a04a2e5a9d327b0cc",
+      "sha256": "9b740514c018947d5f0da3ad543aabc91c2d91a2f526ccc0b4c9bd9b5fa204a6",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010b-three-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010b-three-answer.svg",
+      "blobSha1": "05cb04aeedb56069ff9dd2f6a4384da43fc8b437",
+      "sha256": "2b1fd6588c8a92a5d38e3166c2b3573883b6061d57b70a945893f40096e9fab8",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010b-three-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010b-three-givens.svg",
+      "blobSha1": "a6de4e364d2b63ba2bf5ad670fbb211b327a79c5",
+      "sha256": "c99a012e04501796097c809d0af88b9e27b9d1230fa0bf64e48473ee1af00aa2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010b-two-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010b-two-answer.svg",
+      "blobSha1": "5d4cc857b596682a85b87a5692f21d999174aad8",
+      "sha256": "cbd536fc79e807f5439f8aa1625935eacb4567ebdb85983e7d0dff0e6aa30c3a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "P010b-two-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/P010b-two-givens.svg",
+      "blobSha1": "3983da586c5f7111a5c1dd68036038562cb7337f",
+      "sha256": "83aaeeb3a4108cf363338968beeee6b1451b71e1d2884d1069c2e0f631426c1f",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "R2-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/R2-answer.svg",
+      "blobSha1": "22d2692656fbc4a969ee58596d42379af27c893c",
+      "sha256": "8fbf1802826eac6dfce1633f17ab80a441a0fca5c023ad02246f7b7f95896946",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "R2-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/R2-givens.svg",
+      "blobSha1": "6e5da76172e12272d6128f2c56493a5484e12683",
+      "sha256": "6590fcb8682017bb8280d74c9ecdb5ff4491e32a95323dbe58cfab01f5920153",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "R3-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/R3-givens.svg",
+      "blobSha1": "c664156e06f69e90175bef18781f431b00c90e72",
+      "sha256": "68d0e61d2a2cc56b6b2bd44d7ec231149a0bad134a83eb2f0e91120108498500",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "S2-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/S2-answer.svg",
+      "blobSha1": "04098cd222849587ec00210f7b5e464cfbf2678f",
+      "sha256": "89a0cbe3d165339837ee1ff61c0fb2c84e7a774ac5e51e6ce066c1e16fac59a2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "S2-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/S2-givens.svg",
+      "blobSha1": "6776d8d0c44f8b0e286a2784db76645fb673e4db",
+      "sha256": "7f1402db5b82df2e6c01c671048c466d6d110023a284578ab2ac9bf84f5e9462",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "S3-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/S3-answer.svg",
+      "blobSha1": "0b38b21cf8d12e56f331fadb90ac66a72e99e33c",
+      "sha256": "1aa9671d69851640a279a8622b87589e4559197f654ec72ff7dfc7e765319eb4",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "S3-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/S3-givens.svg",
+      "blobSha1": "bdea2b0fcfcbd96cf8c2cc8fdc90c8a19d911f8d",
+      "sha256": "bb7cd6dc7cbd0ab09f63b5058deffafa341f1768c601c2e953bab75942e2b888",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "T3-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/T3-answer.svg",
+      "blobSha1": "0fdbca39899ea623cbc94292279c57dba1e328ad",
+      "sha256": "db929038b465af2780e4053470422a5e9688e3325a34e9cdc846c63177a26b88",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "T3-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/T3-givens.svg",
+      "blobSha1": "5212551fc5a57058098bda408b8de5d44b0a20fa",
+      "sha256": "96abeba58442ce79a37d285244a006f6a6bdf1c61a2f179800eb1c7b011fea9e",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V031-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V031-answer.svg",
+      "blobSha1": "d6e11977af3af445d91eb86d2d38ae2265adefcf",
+      "sha256": "0e90138bba107731ada825a3b22de74fe141cf268f4e496c9829f0a4599fe23a",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V031-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V031-givens.svg",
+      "blobSha1": "ef3c7ee0bbfe760ba6ff432082966fb118a9d286",
+      "sha256": "04b34515bef8cabeef460abb2e54d49a0a006c4ee87652bbe45694887b56b009",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V032-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V032-answer.svg",
+      "blobSha1": "4a47ae54a2069324d55673fd94e0a29fd59c946c",
+      "sha256": "b85bc53f8621ee2f7a0c9e21913d083481bf9f3075fbb1dc2bd65041cdf70ea2",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V032-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V032-givens.svg",
+      "blobSha1": "77d16765b74cba635d280a0e86dec301195526f4",
+      "sha256": "d640d92a3c4c86be22691e01dc7e6c1a1468f042fb71951bb7277b177773b827",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V049-answer.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V049-answer.svg",
+      "blobSha1": "d7fd7283dacd3f7d3f760339633d78097ec64240",
+      "sha256": "f58c232fc2dc8fcd41d4a6cc1d64f22a4017c15d035928635949f346842e1cff",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    },
+    {
+      "topicId": "M08",
+      "file": "V049-givens.svg",
+      "path": "topics/M08-mechanism-synthesis/assets/V049-givens.svg",
+      "blobSha1": "59eabd11c4163686d57e9e1955ab8315014ef557",
+      "sha256": "3d7ab5f0cd3462ce2d6e580f0a4b2d7fc05c4496ea375d48a22fb7aea2e97668",
+      "runtimeReferenced": true,
+      "roles": [
+        "runtime-referenced"
+      ],
+      "checkOriginalSvg": "pass",
+      "reason": null
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // E1/E2 candidate adapter. Compact notebook records, re-solve and regrade on import.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,validateRecord} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {entries} from './lesson';
 import {metadata} from './topic';
 import {activityCases,activityFields,problemFields,completeFields,objectiveOf} from './tasks';
@@ -43,6 +43,10 @@ export function poseData(observation:Observation,appCommit:string){
  if(observation.status!=='valid'||!observation.pose)throw Error('Only a valid paused position can be saved as a pose.');
  return immutableJson({...common(appCommit),observation});
 }
+const poseDiagram=(o:Observation,label:string):PlanarEvidenceDiagram|null=>{
+ if(o.status!=='valid'||!o.pose||!o.pose.O||!o.pose.A||!o.pose.B)return null;
+ return {frame:'xy',unit:'m',label,origin:o.pose.O,originLabel:'O',anchors:[o.pose.A,o.pose.B],anchorLabels:['A','B'],edges:[[0,1],[1,2]]};
+};
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data as Record<string,unknown>;
  if(record.topic!==metadata.title||d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.topicId!==metadata.id||d.modelVersion!==metadata.modelApiVersion||d.contentVersion!==metadata.contentVersion||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit))throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
@@ -56,15 +60,16 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  }
  if(record.kind==='observation'&&exact(d,[...baseKeys,'observation'])){
   const checked=await resolveObservation(d.observation);if(!checked||checked.observation.status!=='valid'||record.note!=='Paused position')throw Error('Saved position does not match the re-solved model.');
-  rows.push(...rowsFor(checked.observation));return {historical:false,summary:'Paused position',rows,csvText:gridCsv(checked.run)};
+  const diagram=poseDiagram(checked.observation,'Single-slider crank inversion pose');
+  rows.push(...rowsFor(checked.observation));return {historical:false,summary:'Paused position',rows,csvText:gridCsv(checked.run),...(diagram?{diagrams:[diagram]}:{})};
  }
  if(record.kind==='observation'&&exact(d,[...baseKeys,'activityId','objectiveId','assistance','predictions','captures','responses','correct'])&&typeof d.activityId==='string'&&known(d.activityId,true)&&d.objectiveId===known(d.activityId,true)!.objective&&flags(d.assistance)){
-  const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true);
+  const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true),diagrams:PlanarEvidenceDiagram[]=[];
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
-  for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));}
+  for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));const diag=poseDiagram(checked.observation,cases[i]!.label);if(diag)diagrams.push(diag);}
   const correct=completeFields(fields,values);if(d.correct!==correct||record.note!=='Formative investigation: '+(correct?'Correct':'Try again'))throw Error('Saved investigation correctness differs from regrading.');
   rows.push(['Investigation',known(id,true)!.heading],...d.predictions.map((p,i):[string,string]=>['Prediction '+(i+1),p]));fields.forEach((f,i)=>rows.push([f.label,values[i]!]));
-  return {historical:false,summary:correct?'Completed formative investigation':'Investigation needs another try',objective:known(id,true)!.objective??'',rows};
+  return {historical:false,summary:correct?'Completed formative investigation':'Investigation needs another try',objective:known(id,true)!.objective??'',rows,...(diagrams.length?{diagrams}:{})};
  }
  throw Error('Unsupported M04 notebook record type.');
 }

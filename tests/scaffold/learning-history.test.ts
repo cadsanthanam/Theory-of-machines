@@ -26,7 +26,7 @@ describe('descriptive learning provenance, fail closed',()=>{
  });
  it('rejects corrupt identities, extra fields and bounded attempts',()=>{
   expect(()=>reduceLearningHistory({...k,itemId:'../bad'},undefined,attempt(1))).toThrow();
-  expect(()=>reduceLearningHistory(k,undefined,{...attempt(1),independent:true})).toThrow();
+  expect(()=>reduceLearningHistory(k,undefined,{...attempt(1),independent:true} as unknown as Parameters<typeof reduceLearningHistory>[2])).toThrow();
   let a=reduceLearningHistory(k,undefined,attempt(1));
   for(let i=2;i<=128;i++)a=reduceLearningHistory(k,a,attempt(i));
   expect(()=>reduceLearningHistory(k,a,attempt(129))).toThrow();

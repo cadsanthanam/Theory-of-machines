@@ -66,7 +66,7 @@ test('P2-R assessment stays formative after reveal, retry, remount and notebook 
  await page.reload();await expect(page.getByText('independent mastery is not awarded')).toBeVisible();
 });
 test('P2-R storage failure never announces a saved observation',async({page})=>{
- await page.addInitScript(()=>{Object.defineProperty(window.indexedDB,'open',{value:()=>{throw Error('Notebook storage blocked');}});});
+ await page.addInitScript(()=>{IDBFactory.prototype.open=()=>{throw Error('Notebook storage blocked');};});
  await page.goto('/#/lab/M05/experiment');await page.getByRole('button',{name:'Explore',exact:true}).click();
  await page.getByRole('textbox',{name:'Your observation'}).fill('Paused observation');
  await page.getByRole('button',{name:'Save observation'}).click();
@@ -97,5 +97,5 @@ test('P2-R P009 two typed designs, notebook formative-only, and stale edit',asyn
  await page.getByRole('button',{name:'Check response'}).click();await expect(page.getByText('Independent credit is unavailable; this is formative practice.',{exact:false})).toBeVisible();await expect(page.getByText('Response saved in the notebook.')).toBeVisible();
  await page.getByRole('button',{name:'Open design experiment'}).click();await page.getByRole('textbox',{name:'Pivot separation d (mm)'}).fill('75.5');await page.getByRole('button',{name:'Commit design'}).click();await page.getByRole('link',{name:'Return to design question'}).click();
  await page.getByRole('button',{name:'Check response'}).click();await expect(page.getByText('Return to a valid paused design before checking.')).toBeVisible();
- await page.goto('/#/notebook');await expect(page.getByText('Validated assessment responses: 0 correct.',{exact:false})).toBeVisible();
+ await page.goto('/#/notebook');await expect(page.getByText('Validated formative responses: 0 correct.',{exact:false})).toBeVisible();
 });

@@ -30,7 +30,7 @@ export function validateScope(raw){
     for(const f of t.files){
       if(!exact(f,['path','blob'])||!safePath(f.path)||!f.path.startsWith(base)||!hex(f.blob))fail('Invalid scoped file');
       const rel=f.path.slice(base.length);
-      if(!/^(?:assets\/[A-Za-z0-9_.\/-]+\.svg|[A-Za-z0-9_.\/-]+\.(?:ts|tsx|css))$/.test(rel)||rel.split('/').some(x=>['tests','draft','reference','archive'].includes(x)))fail('Non-runtime scoped file '+f.path);
+      if(!/^(?:assets\/[A-Za-z0-9_./-]+\.svg|[A-Za-z0-9_./-]+\.(?:ts|tsx|css))$/.test(rel)||rel.split('/').some(x=>['tests','draft','reference','archive'].includes(x)))fail('Non-runtime scoped file '+f.path);
     }
     unique(t.files.map(f=>f.path),'scoped file');
     if(!t.files.some(f=>f.path===base+'topic.ts'))fail('Manifest not pinned '+t.id);

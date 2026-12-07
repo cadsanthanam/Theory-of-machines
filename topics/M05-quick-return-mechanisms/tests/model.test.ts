@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {solve,query,snapshot,grid,phaseAt,targetDimension,designAccept,TAU} from '../model';
 import type {Mode,Parameters,MechanismRun} from '../model';
 import type {Snapshot} from '../../../src/shared/scientific-run';
-type RefValue=number|string|null|number[];
+type RefValue=number|string|null|readonly number[];
 type RefCase={id:string;snapshot:Snapshot<Parameters>;expected:Record<string,RefValue>;queries:(Record<string,RefValue>&{theta:number;phase:string})[]};
 type BadCase={id:string;snapshot:Snapshot<Parameters>;expectedStatus:string};
 const f=JSON.parse(readFileSync(new URL('../draft/fixtures.json',import.meta.url),'utf8')) as {

@@ -1,7 +1,7 @@
 // Topic-owned re-solve/regrade adapter, shared notebook format and storage only.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import {csv,exact,plain,validateRecord,utf8Size} from '../../src/shared/notebook-codec';
-import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
+import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {query,readSnapshot} from './model';
 import type {MechanismRun,Mode,Pose} from './model';
 import {buildRun} from './run';
@@ -93,6 +93,11 @@ export function observationData(id:string,answers:Answers,captures:Captures,pred
 const baseKeys=['schemaVersion','topicId','modelVersion','contentVersion','appCommit','buildId'];
 function poseRows(p:Pose):[string,string][]{return [['Driver angle (rad)',String(p.theta.valueSI)],['Elapsed (s)',String(p.elapsed.valueSI)],['Ram x (m)',String(p.ramX.valueSI)],['Ram displacement (m)',String(p.displacement.valueSI)],['Phase',p.phase],['Direction',String(p.direction)],['Slot distance (m)',String(p.slotDistance.valueSI)],['Slot bearing (rad)',String(p.slotAngle.valueSI)],...(['O','C','B','P','R'] as const).map(k=>[k+' (x, y) (m)',p[k].join(', ')] as [string,string])];}
 function cycleRows(c:Capture):[string,string][]{const r=c.run;if(r.result.status!=='valid')throw Error('Invalid saved cycle.');const d=r.result.data,p=r.input.parametersSI;return [['Mechanism',modeName(r.input.modelId as Mode)],['Run identity',r.runId],['Pivot separation (m)',String(p.d)],['Crank radius (m)',String(p.r)],['Output arm (m)',String(p.L)],['Connecting rod (m)',String(p.rodLength)],['Driver angular speed (rad/s)',String(p.omega)],['Guide height (m)',String(d.h.valueSI)],['Stroke (m)',String(d.stroke.valueSI)],['Cutting time (s)',d.cutTime.status==='valid'?String(d.cutTime.valueSI):d.cutTime.reason],['Return time (s)',d.returnTime.status==='valid'?String(d.returnTime.valueSI):d.returnTime.reason],['Time ratio',d.ratio.status==='valid'?String(d.ratio.valueSI):d.ratio.reason],...poseRows(c.pose)];}
+function poseDiagram(c:Capture,label:string):PlanarEvidenceDiagram|null{
+ if(c.run.result.status!=='valid')return null;
+ const p=c.pose;
+ return {frame:'xy',unit:'m',label,origin:p.O,originLabel:'O',anchors:[p.C,p.B,p.P,p.R],anchorLabels:['C','B','P','R'],edges:[[0,1],[1,2],[0,3],[3,4]]};
+}
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data;
  assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.schemaVersion===2&&d.modelVersion==='0.1.0'&&d.contentVersion===contentVersion&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit)&&typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
@@ -100,7 +105,8 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  if(record.kind==='observation'&&exact(d,[...baseKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;
   assert(cycle.status==='valid','Invalid saved run.');
-  return {historical:false,summary:modeName(c.run.input.modelId as Mode)+' — saved paused observation',rows:[...cycleRows(c),['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)],['Observation',record.note]],csvText:sampleCsv(c.run)};
+  const diag=poseDiagram(c,modeName(c.run.input.modelId as Mode)+' paused pose');
+  return {historical:false,summary:modeName(c.run.input.modelId as Mode)+' — saved paused observation',rows:[...cycleRows(c),['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)],['Observation',record.note]],csvText:sampleCsv(c.run),...(diag?{diagrams:[diag]}:{})};
  }
  assert(record.kind==='attempt'||record.kind==='observation','Unsupported M05 record type.');
  const attempt=record.kind==='attempt';
@@ -115,12 +121,13 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  assert(grade.complete&&grade.correct===d.correct&&d.independent===false,'Saved assessment does not match its recomputed result.');
  rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'No assistance reported (history unverified)']);
  for(const group of Object.values(groups))for(const c of group)rows.push(...cycleRows(c));
+ const diagrams=Object.values(groups).flatMap((gs,gi)=>gs.map((c,ci)=>poseDiagram(c,`${modeName(c.run.input.modelId as Mode)} capture ${gi+1}.${ci+1}`))).filter((x):x is PlanarEvidenceDiagram=>x!==null);
  rows.push(['Credit','Formative only — independent history not established']);
  const answerFields=attempt?problemFields(id,groups):activityFields(id,groups);
  for(const field of answerFields)rows.push(['Response: '+field.label+(field.unit?' ('+field.unit+')':''),answers[field.key]??'']);
  rows.push(['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)]);
  if(!attempt){for(const [key,value] of Object.entries(strings(d.predictions)))rows.push(['Prediction: '+key,value]);rows.push(['Observation',String(d.observation)]);}
- return {historical:false,summary:grade.correct?'Correct formative response':'Formative response to review',objective:item.objective,rows};
+ return {historical:false,summary:grade.correct?'Correct formative response':'Formative response to review',objective:item.objective,rows,...(diagrams.length?{diagrams}:{})};
 }
 export function freeObservationData(c:Capture,appCommit:string,buildId:string){
  return immutableJson({...recordProvenance(appCommit,buildId),scientific:c});

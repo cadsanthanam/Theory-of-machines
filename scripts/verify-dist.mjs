@@ -47,7 +47,7 @@ function walk(dir){
     const name=relative(root,p).split(sep).join('/');
     const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2))$/.test(name);
     const review=mode==='preview'&&(name==='.nojekyll'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
-    const candidate=scope&&(/^(?:assets\/[A-Za-z0-9_.-]+\.svg|\.vite\/manifest\.json)$/.test(name));
+    const candidate=scope&&(/^(?:assets\/(?:[A-Za-z0-9_.-]+\.svg|KaTeX_[A-Za-z0-9_.-]+\.(?:woff|ttf))|\.vite\/manifest\.json)$/.test(name));
     if(!common&&!review&&!candidate)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
     if(name.endsWith('.svg')&&(!allowedAssets||!allowedAssets.has(sha(bytes))))throw Error('Unapproved emitted SVG '+name);
