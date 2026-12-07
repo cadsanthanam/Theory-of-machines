@@ -75,3 +75,22 @@ test('M03 keyboard navigation and narrow viewport accessibility',async({page})=>
  const axe=await new AxeBuilder({page}).analyze();expect(axe.violations).toEqual([]);
  await page.screenshot({path:test.info().outputPath('m03-narrow.png'),fullPage:true});
 });
+
+test('M03 protected reveal and guided case fail closed on learning history storage failure',async({page})=>{
+ await page.addInitScript(()=>{
+   const open=IDBFactory.prototype.open;
+   IDBFactory.prototype.open=function(name:string,version?:number){
+     if(name==='tomm-local-learning-history-v1')throw new DOMException('Test storage denial','QuotaExceededError');
+     return open.call(this,name,version);
+   };
+ });
+ await page.goto(route('assessment'));
+ await page.getByRole('button',{name:'Reveal solution step'}).click();
+ await expect(page.getByRole('alert').filter({hasText:'Learning history could not be saved'})).toBeVisible();
+ await expect(page.getByText('J and M are fixed; JM is frame',{exact:false})).toHaveCount(0);
+ await page.goto(route('experiment'));
+ await page.getByLabel('My prediction').fill('The selected input may rock.');
+ await page.getByRole('button',{name:'Commit prediction and inspect'}).click();
+ await expect(page.getByRole('alert').filter({hasText:'Learning history could not be saved'})).toBeVisible();
+ await expect(page.getByRole('img',{name:'Current four-bar configuration and sampled coupler path'})).toHaveCount(0);
+});

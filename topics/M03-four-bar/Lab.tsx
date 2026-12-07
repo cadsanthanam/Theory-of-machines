@@ -4,6 +4,8 @@ import {immutableJson} from '../../src/shared/scientific-run';
 import type {SectionId} from '../../src/shared/catalogue';
 import {Workspace} from '../../src/shared/ui/Workspace';
 import {addRecord,downloadText} from '../../src/shared/review-notebook';
+import {recordExposure,recordFormativeAttempt} from '../../src/shared/learning-history-store';
+import type {Exposure} from '../../src/shared/learning-history';
 import {blocks,cases,problems,activities,contentVersion} from './lesson';
 import type {Case,Role} from './lesson';
 import {FourBarSession,degree,good} from './session';
@@ -36,15 +38,32 @@ function ItemBlocks({id,variant,role,limit}:{id:string;variant?:Variant|undefine
 function Fields({id,variant,answers,onChange,disabled=false}:{id:string;variant:Variant;answers:Answers;onChange:(next:Answers)=>void;disabled?:boolean}){
   return <div className="m03-fields">{fieldsFor(id,variant).map(f=><label key={f.id}>{f.label}{f.options?<select disabled={disabled} value={answers[f.id]??''} onChange={e=>onChange({...answers,[f.id]:e.target.value})}><option value="">Choose…</option>{f.options.map(x=><option key={x}>{x}</option>)}</select>:<input disabled={disabled} inputMode="decimal" value={answers[f.id]??''} onChange={e=>onChange({...answers,[f.id]:e.target.value})}/>}</label>)}</div>;
 }
+// Topic-local protection: storage must commit before a reveal or protected case opens.
+// A route/variant unmount invalidates callbacks. Failed storage never establishes unseen credit.
+const learningIdentity=(id:string,variant:string)=>({topicId:'M03',contentVersion,itemId:id,variantId:variant});
+function useProtectedAction(id:string,variant:string){
+  const generation=useRef(0),pending=useRef(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  useEffect(()=>{generation.current++;return()=>{generation.current++;};},[id,variant]);
+  const run=async(exposure:Exposure,action:(current:()=>boolean)=>void|Promise<void>)=>{
+    if(pending.current)return;pending.current=true;setBusy(true);setError('');
+    const g=generation.current,current=()=>generation.current===g;
+    try{await recordExposure(learningIdentity(id,variant),exposure);if(current())await action(current);}
+    catch{if(current())setError('Learning history could not be saved. The protected material remains closed.');}
+    finally{pending.current=false;if(current())setBusy(false);}
+  };
+  return {run,busy,error};
+}
 function Reveals({id,variant,notify}:{id:string;variant?:Variant|undefined;notify?:(kind:'hint'|'solution')=>void}){
   const [hint,setHint]=useState(0),[solution,setSolution]=useState(0);
+  const protect=useProtectedAction(id,variant??'primary');
   const hints=blocks.filter(b=>b.id.startsWith(id+'.')&&b.role==='hint').flatMap(b=>b.nodes).length;
   const solutions=blocks.filter(b=>b.id.startsWith(id+'.')&&b.role==='solution'&&(!b.id.includes('.primary.')&&!b.id.includes('.alternate.')||b.id.includes('.'+variant+'.'))).length;
   return <div className="m03-reveal">
-    {hints>0&&<button type="button" onClick={()=>{setHint(n=>n+1);notify?.('hint');}} disabled={hint>=hints}>Next hint</button>}
+    {hints>0&&<button type="button" onClick={()=>void protect.run('hint',()=>{setHint(n=>n+1);notify?.('hint');})} disabled={protect.busy||hint>=hints}>Next hint</button>}
     {hint>0&&<div className="m03-revealed"><ItemBlocks id={id} variant={variant} role="hint" limit={hint}/></div>}
-    {solutions>0&&<button type="button" onClick={()=>{setSolution(n=>n+1);notify?.('solution');}}> {solution?'Next solution step':'Reveal solution step'} </button>}
+    {solutions>0&&<button type="button" disabled={protect.busy} onClick={()=>void protect.run('solution',()=>{setSolution(n=>n+1);notify?.('solution');})}> {solution?'Next solution step':'Reveal solution step'} </button>}
     {solution>0&&<div className="m03-revealed"><ItemBlocks id={id} variant={variant} role="solution" limit={solution}/><ItemBlocks id={id} variant={variant} role="feedback"/></div>}
+    {protect.error&&<p role="alert">{protect.error}</p>}
   </div>;
 }
 const roleName=(i:number,p:FourBarParameters)=>i===p.groundIndex?'frame':i===p.inputIndex?'input':i===((p.groundIndex+1)%4+1)?'coupler':'output';
@@ -137,6 +156,7 @@ function Guided({id,session,state}:{id:string;session:FourBarSession;state:Sessi
   const steps=id==='M03-A004'?[...(activities[id]??[]),'A004-0']:activities[id]??[];
   const [step,setStep]=useState(0),[prediction,setPrediction]=useState(''),[response,setResponse]=useState(''),[opened,setOpened]=useState(false),[saved,setSaved]=useState(false),[note,setNote]=useState('');
   const caseId=steps[step]!;
+  const protect=useProtectedAction(id,'primary');
   const instructions:Readonly<Record<string,readonly string[]>>={
     'M03-A001':['Fix Link 1 and inspect the selected input.','Fix Link 2, drive Link 3, and select 90°.','Fix Link 3, drive Link 2, and select 60°.','Fix Link 4, drive Link 1, and select 90°.','Select the upper exact event in the first half-turn.'],
     'M03-A002':['Inspect the 100, 20, 30, 40 mm set.','Inspect the 90, 20, 30, 40 mm set.','Inspect the 50, 20, 40, 30 mm set at 90°.'],
@@ -149,16 +169,16 @@ function Guided({id,session,state}:{id:string;session:FourBarSession;state:Sessi
     if(id==='M03-A002')start=['R01','A002-impossible','A002-degenerate'][step]!;
     if(id==='M03-A003'&&step>0)start=['R05','R05','R05','R05-upper','R06','R08'][step]!;
     if(id==='M03-A004'&&step>0)start=step===3?'A004-P=A':'A004-0';
-    const accepted=await session.apply(caseFor(start),{entry:true,...(id==='M03-A002'?{resetCase:caseFor('R01')}:{})});
-    if(accepted)setOpened(true);else setNote('Could not load the case.');
+    await protect.run('case',async current=>{const accepted=await session.apply(caseFor(start),{entry:true,...(id==='M03-A002'?{resetCase:caseFor('R01')}:{})});
+    if(current()){if(accepted)setOpened(true);else setNote('Could not load the case.');}});
   };
   const capture=async()=>{try{if(!response.trim())throw Error('Explain your observation first.');const o=await revalidateObservation(snapshot(session.get()));if(!await checkGuidedObservation(id,caseId,o))throw Error('Return to the requested case and cursor before recording.');await addRecord({topic,kind:'observation',note:'Guided investigation '+(step+1),data:observationRecord(o,id,caseId,prediction,response)});setSaved(true);setNote('Observation saved.');}catch(e){setNote(e instanceof Error?e.message:'Observation not saved.');}};
   const next=()=>{session.pause();setStep(x=>x+1);setOpened(false);setSaved(false);setPrediction('');setResponse('');setNote('');};
-  return <section><ItemBlocks id={id} role="question"/><p>Observation {step+1} of {steps.length}: {instructions[id]?.[step]}</p><label>My prediction<textarea value={prediction} disabled={opened} onChange={e=>setPrediction(e.target.value)} maxLength={2000}/></label><button disabled={opened||!prediction.trim()||state.pending} onClick={()=>void open()}>Commit prediction and inspect</button>
+  return <section><ItemBlocks id={id} role="question"/><p>Observation {step+1} of {steps.length}: {instructions[id]?.[step]}</p><label>My prediction<textarea value={prediction} disabled={opened} onChange={e=>setPrediction(e.target.value)} maxLength={2000}/></label><button disabled={protect.busy||opened||!prediction.trim()||state.pending} onClick={()=>void open()}>Commit prediction and inspect</button>
     {opened&&<><WorkspaceView session={session} state={state} allowExport={false} focus={id==='M03-A001'?'roles':id==='M03-A002'?'lengths':id==='M03-A004'?'point':'none'}/><label>What did you observe, and why?<textarea value={response} onChange={e=>setResponse(e.target.value)} maxLength={2000}/></label><div className="m03-actions"><button disabled={saved||state.pending||state.editing||state.playing} onClick={()=>void capture()}>Record observation</button><button onClick={()=>{setOpened(false);setSaved(false);setNote('Reopen the step to restore its starting configuration.');}}>Restart observation</button>{step+1<steps.length&&<button disabled={!saved} onClick={next}>Next observation</button>}</div></>}
-    <p role="status">{note}</p><Reveals id={id}/></section>;
+    <p role="status">{note}</p>{protect.error&&<p role="alert">{protect.error}</p>}<Reveals id={id}/></section>;
 }
-function ConceptCheck({id}:{id:string}){const [revealed,setRevealed]=useState(false);return <section><Blocks prefix={id} role="question"/><button onClick={()=>setRevealed(x=>!x)}>{revealed?'Hide explanation':'Check your idea'}</button>{revealed&&<Blocks prefix={id} role="solution"/>}</section>;}
+function ConceptCheck({id}:{id:string}){const [revealed,setRevealed]=useState(false),protect=useProtectedAction(id,'primary');return <section><Blocks prefix={id} role="question"/><button disabled={protect.busy} onClick={()=>{if(revealed)setRevealed(false);else void protect.run('solution',()=>setRevealed(true));}}>{revealed?'Hide explanation':'Check your idea'}</button>{revealed&&<Blocks prefix={id} role="solution"/>}{protect.error&&<p role="alert">{protect.error}</p>}</section>;}
 function Solve({session,state}:{session:FourBarSession;state:SessionState}){
   const ids=Object.keys(problems).slice(0,6);
   const [id,setId]=useState(ids[0]!);
@@ -166,11 +186,11 @@ function Solve({session,state}:{session:FourBarSession;state:SessionState}){
 }
 function SolveItem({id,session,state}:{id:string;session:FourBarSession;state:SessionState}){
   const [answers,setAnswers]=useState<Answers>({}),[attempted,setAttempted]=useState(false),[feedback,setFeedback]=useState(''),[opened,setOpened]=useState(false),[busy,setBusy]=useState(false);
-  const fields=fieldsFor(id,'primary');
-  const check=async()=>{setBusy(true);try{setAttempted(true);setFeedback(await checkReasoning(id,'primary',answers)?'Correct. Check the reasoning in the solution.':'Recheck the quantities, units and sign.');}catch{setFeedback('The answer could not be checked.');}finally{setBusy(false);}};
+  const fields=fieldsFor(id,'primary'),protect=useProtectedAction(id,'primary');
+  const check=async()=>{setBusy(true);try{const correct=await checkReasoning(id,'primary',answers);setAttempted(true);const feedback=correct?'Correct. Check the reasoning in the solution.':'Recheck the quantities, units and sign.';setFeedback(feedback);try{await recordFormativeAttempt(learningIdentity(id,'primary'),correct);}catch{setFeedback(feedback+' Learning history could not be saved.');}}catch{setFeedback('The answer could not be checked.');}finally{setBusy(false);}};
   return <section><ItemBlocks id={id} role="question"/>{fields.length>0&&<><Fields id={id} variant="primary" answers={answers} onChange={setAnswers}/><button disabled={busy} onClick={()=>void check()}>Check answer</button><p role="status">{feedback}</p></>}
-    <Reveals id={id}/>{(fields.length===0||attempted)&&<div className="m03-actions">{problems[id]?.cases?.map((x,i)=><button key={x} onClick={()=>void entry(session,x).then(ok=>setOpened(ok))}>Open lab case {i+1}</button>)}</div>}
-    {opened&&<WorkspaceView session={session} state={state}/>}</section>;
+    <Reveals id={id}/>{(fields.length===0||attempted)&&<div className="m03-actions">{problems[id]?.cases?.map((x,i)=><button key={x} disabled={protect.busy} onClick={()=>void protect.run('case',async current=>{const ok=await entry(session,x);if(current())setOpened(ok);})}>Open lab case {i+1}</button>)}</div>}
+    {protect.error&&<p role="alert">{protect.error}</p>}{opened&&<WorkspaceView session={session} state={state}/>}</section>;
 }
 function Assessment({session,state}:{session:FourBarSession;state:SessionState}){
   const ids=Object.keys(problems).slice(6);
@@ -183,13 +203,13 @@ function AssessmentItem({id,variant,session,state}:{id:string;variant:Variant;se
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;revision.current++;};},[]);
   const ids=problems[id]?.[variant]??[],needsLab=id!=='M03-P007';
   const ready=fieldsFor(id,variant).every(f=>{const v=answers[f.id]??'';if(id==='M03-P008'&&/^G[123]$/.test(f.id)&&['cannot close','flat-only'].includes(answers['class'+f.id.slice(1)]??''))return v.trim()==='';return v.trim()!==''&&(f.options?f.options.includes(v):Number.isFinite(Number(v)));});
-  const commit=async()=>{if(committed||!ready)return;const rev=++revision.current;setCommitted({...answers});setFeedback('Reasoning recorded.');if(needsLab){const start=id==='M03-P010'?ids[1]:ids[0];if(start){const accepted=await entry(session,start);if(alive.current&&rev===revision.current)setOpened(accepted);}}};
+  const commit=async()=>{if(committed||!ready||busy)return;const rev=++revision.current;setBusy(true);try{if(needsLab){await recordExposure(learningIdentity(id,variant),'case');if(!alive.current||rev!==revision.current)return;}setCommitted({...answers});setFeedback('Reasoning recorded.');if(needsLab){const start=id==='M03-P010'?ids[1]:ids[0];if(start){const accepted=await entry(session,start);if(alive.current&&rev===revision.current)setOpened(accepted);}}}catch{if(alive.current&&rev===revision.current)setFeedback('Learning history could not be saved. The protected case remains closed.');}finally{if(alive.current&&rev===revision.current)setBusy(false);}};
   const capture=async()=>{const rev=revision.current;try{const o=await revalidateObservation(snapshot(session.get()));if(!alive.current||rev!==revision.current)return;if(o.query?.status!=='valid'&&!(id==='M03-P009'&&o.query?.status==='infeasible'))throw Error('Use a regular pose or the requested unreachable-angle diagnostic.');if(observations.length>=12)throw Error('Observation limit reached. Try again to start a new attempt.');setObservations(x=>[...x,o]);setFeedback('Observation recorded.');}catch(e){setFeedback(e instanceof Error?e.message:'Capture failed.');}};
   const check=async()=>{if(!committed||(needsLab&&(state.pending||state.editing||state.playing)))return;
     if(id==='M03-P008'&&!observations.some(o=>o.run.runId===state.run?.runId&&o.cursorRad===state.cursorRad&&o.query?.status==='valid'&&state.query?.status==='valid')){setFeedback('Capture the current regular build before checking.');return;}
     const rev=++revision.current;setBusy(true);
     const a:Attempt={attemptSchemaVersion:1,attemptId,objectiveId:objectiveFor(id),problemId:id,taskId:problems[id]?.activity??null,variant,contentVersion,answers:committed,observations,hints,revealed};
-    try{const r=await checkAttempt(a);if(!alive.current||rev!==revision.current)return;setFeedback((r.reasoning?'Reasoning correct. ':'Review the reasoning. ')+(r.observations?'Required observations correct.':'The required observations are incomplete or do not match the case.')+' Practice only.');await addRecord({topic,kind:'attempt',note:'Formative four-bar response',data:attemptRecord(a)});}catch(e){if(alive.current&&rev===revision.current)setFeedback(e instanceof Error?e.message:'Check failed.');}finally{if(alive.current&&rev===revision.current)setBusy(false);}
+    try{const r=await checkAttempt(a);if(!alive.current||rev!==revision.current)return;setFeedback((r.reasoning?'Reasoning correct. ':'Review the reasoning. ')+(r.observations?'Required observations correct.':'The required observations are incomplete or do not match the case.')+' Practice only.');try{await recordFormativeAttempt(learningIdentity(id,variant),r.correct);}catch{if(alive.current&&rev===revision.current)setFeedback(x=>x+' Learning history could not be saved.');}if(!alive.current||rev!==revision.current)return;await addRecord({topic,kind:'attempt',note:'Formative four-bar response',data:attemptRecord(a)});}catch(e){if(alive.current&&rev===revision.current)setFeedback(e instanceof Error?e.message:'Check failed.');}finally{if(alive.current&&rev===revision.current)setBusy(false);}
   };
   const again=()=>{revision.current++;session.cancelPending();setAnswers({});setCommitted(null);setObservations([]);setAttemptId(crypto.randomUUID());setOpened(false);setBusy(false);setFeedback('Try again. Earlier reveals remain practice only.');};
   return <section><ItemBlocks id={id} variant={variant} role="question"/><Fields id={id} variant={variant} answers={answers} onChange={setAnswers} disabled={!!committed}/><button disabled={!!committed||busy||!ready} onClick={()=>void commit()}>Commit reasoning</button>
