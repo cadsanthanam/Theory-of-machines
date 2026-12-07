@@ -1,0 +1,171 @@
+{
+  "schema": "tomm-r3c-semantic-index-v1",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "status": "PARTIAL_STRUCTURED_INVENTORY_NOT_EXHAUSTIVE_SEMANTIC_ATTESTATION",
+  "statistics": [
+    {
+      "topic": "K01",
+      "sourceLines": 251,
+      "rows": 1068,
+      "counts": {
+        "scope-or-source": 43,
+        "objective-trace": 24,
+        "scientific-contract": 199,
+        "formula-or-predicate": 44,
+        "input-contract": 39,
+        "classification": 22,
+        "output-contract": 12,
+        "pedagogical-claim": 63,
+        "learning-activity": 12,
+        "assessment-or-practice": 56,
+        "gui-graphical-evidence": 113,
+        "fixture-or-verification": 95,
+        "fixture": 78,
+        "named-fixture-field": 164,
+        "unresolved-field": 47,
+        "approval-gate": 57
+      },
+      "chars": 179506
+    },
+    {
+      "topic": "K02",
+      "sourceLines": 305,
+      "rows": 1456,
+      "counts": {
+        "scope-or-source": 73,
+        "scientific-contract": 228,
+        "formula-or-predicate": 54,
+        "input-contract": 56,
+        "output-contract": 33,
+        "classification": 18,
+        "pedagogical-claim": 108,
+        "learning-activity": 26,
+        "assessment-or-practice": 33,
+        "gui-graphical-evidence": 183,
+        "fixture-or-verification": 78,
+        "fixture": 225,
+        "named-fixture-field": 242,
+        "unresolved-field": 29,
+        "objective-trace": 15,
+        "approval-gate": 55
+      },
+      "chars": 239948
+    },
+    {
+      "topic": "K03",
+      "sourceLines": 234,
+      "rows": 1180,
+      "counts": {
+        "scope-or-source": 66,
+        "objective-trace": 24,
+        "scientific-contract": 242,
+        "formula-or-predicate": 55,
+        "input-contract": 56,
+        "output-contract": 18,
+        "pedagogical-claim": 44,
+        "learning-activity": 30,
+        "assessment-or-practice": 92,
+        "gui-graphical-evidence": 146,
+        "fixture-or-verification": 73,
+        "fixture": 77,
+        "named-fixture-field": 182,
+        "unresolved-field": 21,
+        "table-obligation": 9,
+        "approval-gate": 45
+      },
+      "chars": 192516
+    },
+    {
+      "topic": "K04",
+      "sourceLines": 237,
+      "rows": 891,
+      "counts": {
+        "scope-or-source": 63,
+        "objective-trace": 24,
+        "scientific-contract": 242,
+        "formula-or-predicate": 43,
+        "input-contract": 18,
+        "output-contract": 14,
+        "pedagogical-claim": 101,
+        "learning-activity": 8,
+        "assessment-or-practice": 71,
+        "gui-graphical-evidence": 136,
+        "fixture-or-verification": 57,
+        "fixture": 72,
+        "approval-gate": 42
+      },
+      "chars": 179883
+    },
+    {
+      "topic": "K05",
+      "sourceLines": 267,
+      "rows": 1185,
+      "counts": {
+        "scope-or-source": 70,
+        "scientific-contract": 170,
+        "formula-or-predicate": 47,
+        "table-obligation": 39,
+        "classification": 22,
+        "pedagogical-claim": 60,
+        "learning-activity": 41,
+        "assessment-or-practice": 124,
+        "gui-graphical-evidence": 180,
+        "fixture-or-verification": 68,
+        "fixture": 117,
+        "named-fixture-field": 173,
+        "unresolved-field": 11,
+        "objective-trace": 15,
+        "approval-gate": 48
+      },
+      "chars": 196398
+    },
+    {
+      "topic": "K06",
+      "sourceLines": 277,
+      "rows": 1351,
+      "counts": {
+        "scope-or-source": 63,
+        "scientific-contract": 205,
+        "formula-or-predicate": 54,
+        "input-contract": 48,
+        "output-contract": 32,
+        "pedagogical-claim": 60,
+        "learning-activity": 12,
+        "assessment-or-practice": 113,
+        "gui-graphical-evidence": 155,
+        "fixture-or-verification": 102,
+        "fixture": 152,
+        "named-fixture-field": 252,
+        "unresolved-field": 6,
+        "table-obligation": 24,
+        "objective-trace": 24,
+        "approval-gate": 49
+      },
+      "chars": 208068
+    },
+    {
+      "topic": "K07",
+      "sourceLines": 282,
+      "rows": 1247,
+      "counts": {
+        "scope-or-source": 72,
+        "objective-trace": 18,
+        "scientific-contract": 236,
+        "formula-or-predicate": 70,
+        "table-obligation": 39,
+        "input-contract": 24,
+        "output-contract": 96,
+        "pedagogical-claim": 65,
+        "learning-activity": 36,
+        "assessment-or-practice": 120,
+        "gui-graphical-evidence": 189,
+        "fixture-or-verification": 103,
+        "named-fixture-field": 92,
+        "fixture": 46,
+        "approval-gate": 41
+      },
+      "chars": 213192
+    }
+  ],
+  "method": "Named table categories, fixture quantities/components and source-based prose clause candidates. Raw composite claims, units, inherited values and atomicity require manual review. No scientific PASS assigned by indexing."
+}
