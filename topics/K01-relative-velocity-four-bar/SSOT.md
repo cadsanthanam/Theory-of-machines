@@ -61,13 +61,13 @@ vB=vA+omega3 Jr=omega4 Jq
 [ -r_y   q_y ] [omega3] = [-vA_x]
 [  r_x  -q_x ] [omega4]   [-vA_y]
 Delta = -cross(r,q)
-omega3 = -cross(vA,q)/cross(r,q)
-omega4 = -cross(vA,r)/cross(r,q)
+omega3 = -dot(vA,q)/cross(r,q)
+omega4 = -dot(vA,r)/cross(r,q)
 vBA = omega3 Jr
 vB = omega4 Jq
 ```
 
-The determinant has m² units and each numerator m²/s, so rates rad/s. Equivalent implementation solves the column-normalized system [Jr/b, −Jq/c] times [b omega3, c omega4] = −vA, then divides by positive b,c. A negative signed result means CW; do not infer it from speed or arrow location alone. From a vector diagram recover omega3=cross(r,vB−vA)/b², omega4=cross(q,vB)/c². Relative angular rates between links are omega3−omega2 and omega4−omega3, if displayed as derived signed quantities; not absolute rates.
+Cramer's rule gives the dot-product numerators above (not cross products): det(−vA,−Jq)=dot(vA,q), det(Jr,−vA)=dot(vA,r). The determinant has m² units and each numerator m²/s, so rates rad/s. Equivalent implementation solves the column-normalized system [Jr/b, −Jq/c] times [b omega3, c omega4] = −vA, then divides by positive b,c. A negative signed result means CW; do not infer it from speed or arrow location alone. From a vector diagram recover omega3=cross(r,vB−vA)/b², omega4=cross(q,vB)/c². Relative angular rates between links are omega3−omega2 and omega4−omega3, if displayed as derived signed quantities; not absolute rates.
 
 Owner point P=A+u r+v Jr, where u,v dimensionless fixed coupler coordinates (local perpendicular distance v b). Differentiate at fixed u,v:
 ```text
@@ -80,7 +80,7 @@ Checks: vector closure Rv=|vA+omega3 Jr−omega4 Jq|; three length rates E2=dot(
 
 ### 2.4 Conditioning and events
 
-Use chi=|cross(r,q)|/(bc), dimensionless, C=|dot(r,q)|/(bc). Column-normalized matrix singular values sqrt(1+C), sqrt(1−C); kappa2=(1+C)/chi (stable evaluation, infinity at chi=0). A proposed deliberately conservative derivative guard chi>0.02 implies kappa<100; reject chi≤0.02 including equality. This is an educational numerical policy, not a mechanical safety limit. Verify the owner geometry, finite values and normalized identity chi²+C²≈1 (absolute 1e−8), cross sign matches owner branch. At guard ambiguity (within 1e−9 of 0.02) withhold derivative as unsupported until a certified predicate is accepted; no guard relaxation to match source examples. Independent high-precision boundary tests needed before approval. Conditioning does not depend on drive magnitude: zero input cannot resolve an underdetermined mechanism. At regular output dead point OA parallel AB, omega4=0 from the numerator, but determinant can be nonzero. At regular instant of pure coupler translation, omega3=0. Neither is an event merely because a rate vanishes.
+Use chi=|cross(r,q)|/(bc), dimensionless, C=|dot(r,q)|/(bc). Column-normalized matrix singular values sqrt(1+C), sqrt(1−C); kappa2=(1+C)/chi (stable evaluation, infinity at chi=0). A proposed deliberately conservative derivative guard chi>0.02 implies kappa<100; reject chi≤0.02 including equality. This is an educational numerical policy, not a mechanical safety limit. Verify the owner geometry, finite values and normalized identity chi²+C²≈1 (absolute 1e−8), cross sign matches owner branch. At guard ambiguity (within 1e−9 of 0.02) withhold derivative as unsupported until a certified predicate is accepted; no guard relaxation to match source examples. Independent high-precision boundary tests needed before approval. Conditioning does not depend on drive magnitude: zero input cannot resolve an underdetermined mechanism. At regular output dead point OA parallel AB, dot(vA,r)=0 and omega4=0 from the numerator, but determinant can be nonzero. At regular instant of pure coupler translation, omega3=0. Neither is an event merely because a rate vanishes.
 
 | Dispatch after complete validation | Result / learner text |
 |---|---|
