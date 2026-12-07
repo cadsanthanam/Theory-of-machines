@@ -1,0 +1,324 @@
+{
+  "schema": "r3c-a-repository-readback-v1",
+  "verifiedCheckpointCommit": "ce93c467a93f3da5cddcc5479de3d185efc4be5b",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "mergeBase": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "ahead": 13,
+  "behind": 0,
+  "allChangesAdditionsInScope": true,
+  "files": [
+    {
+      "path": "docs/k2-f1-r3c/AMENDMENT-LINEAGE.json",
+      "blob": "27ed57655cd39cfab0fe99bfb2f7759e2be077ee",
+      "size": 288529
+    },
+    {
+      "path": "docs/k2-f1-r3c/AMENDMENT-REPLAY.json",
+      "blob": "1b04f507675741acf5e6b703fd8629253c7f4468",
+      "size": 6005
+    },
+    {
+      "path": "docs/k2-f1-r3c/ASSESSMENT-REGISTER.json",
+      "blob": "76c044983599171b04da7c4d75b1141b02a417f5",
+      "size": 244670
+    },
+    {
+      "path": "docs/k2-f1-r3c/FIXTURE-REGISTER.json",
+      "blob": "71ef174bd3d78e93e3a496967dc733c8072115d0",
+      "size": 129094
+    },
+    {
+      "path": "docs/k2-f1-r3c/GRAPHICAL-RUBRIC-REGISTER.json",
+      "blob": "2be4e6fe00d00eb3b2f60237e80b6b84a693990d",
+      "size": 99863
+    },
+    {
+      "path": "docs/k2-f1-r3c/R3B-REFERENCE-AUDIT.json",
+      "blob": "6a5e41760a9b03b59f0d83744f3741107c7116ee",
+      "size": 10950
+    },
+    {
+      "path": "docs/k2-f1-r3c/R3C-A-CHECKPOINT.json",
+      "blob": "105daceda3d61d442c632f8e68e569a51e7595f4",
+      "size": 5171
+    },
+    {
+      "path": "docs/k2-f1-r3c/R3C-BASELINE.json",
+      "blob": "a91816e0d0964ee0b9176f43f17ec6698552ad4c",
+      "size": 9920
+    },
+    {
+      "path": "docs/k2-f1-r3c/SEMANTIC-COVERAGE.json",
+      "blob": "09d41b5dd27ecba4290fe3d3ad6ac1b11161cbe7",
+      "size": 4883
+    },
+    {
+      "path": "docs/k2-f1-r3c/TOPIC-WORKLOAD.json",
+      "blob": "948988a1d079e404521d1ac9b79378a77b3fe034",
+      "size": 11576
+    },
+    {
+      "path": "docs/k2-f1-r3c/evidence/HISTORICAL-EXECUTION.json",
+      "blob": "0e173fc2531772fe6d4dea4f691fad97c85c70a6",
+      "size": 1651
+    },
+    {
+      "path": "docs/k2-f1-r3c/evidence/historical-r1-rerun-summary.json",
+      "blob": "c14ea2ca3911e9e534fb69e6d7138b0e071d6036",
+      "size": 362
+    },
+    {
+      "path": "docs/k2-f1-r3c/evidence/historical-r3-public-reference.py",
+      "blob": "3123385781699ed6f8e45bb03fa81210960050c1",
+      "size": 15191
+    },
+    {
+      "path": "docs/k2-f1-r3c/evidence/qualification-results.json",
+      "blob": "57d66a6ce2dc57b01a5031b37fad2ac1a830a09a",
+      "size": 24236
+    },
+    {
+      "path": "docs/k2-f1-r3c/evidence/qualify-reference.mjs",
+      "blob": "cc200a4b0cf5663323df3067c057f1be80e364a0",
+      "size": 12483
+    },
+    {
+      "path": "docs/k2-f1-r3c/inventory.mjs",
+      "blob": "f630bede6f4bf10d994c3122de0ce684f4284847",
+      "size": 7676
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K01.json",
+      "blob": "958dfc6a819b8076a5b3594e334550c568e1b159",
+      "size": 180206
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K02.json",
+      "blob": "cbd31671ec1f93a80dda2b9616a5ca8faf27cec4",
+      "size": 241150
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K03.json",
+      "blob": "ee5ee558b3e62296a18c94b1ec8697a38d59ec1a",
+      "size": 193588
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K04.json",
+      "blob": "42a5e7723bf5d6b390b5cdd725b8f0b1b3e23a0d",
+      "size": 180475
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K05.json",
+      "blob": "e548c15751e9afc7e0aeb027c984043309de217f",
+      "size": 197956
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K06.json",
+      "blob": "7dab39f109b42f8ef24d779bfe8f689f7af72470",
+      "size": 209476
+    },
+    {
+      "path": "docs/k2-f1-r3c/semantic/K07.json",
+      "blob": "a7888a9bda7ce213e39ed7573747b063e91775e6",
+      "size": 214853
+    }
+  ],
+  "protectedRefs": [
+    {
+      "branch": "development",
+      "expected": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+      "actual": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+      "match": true
+    },
+    {
+      "branch": "integration/mechanisms-p3b",
+      "expected": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "actual": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "match": true
+    },
+    {
+      "branch": "main",
+      "expected": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "actual": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "match": true
+    },
+    {
+      "branch": "release-candidate",
+      "expected": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "actual": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1",
+      "expected": "5dc691b6ee6c2f03a163b98cb0b2e4985ff34562",
+      "actual": "5dc691b6ee6c2f03a163b98cb0b2e4985ff34562",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1-r2",
+      "expected": "2d24cc386f4a779504de11fe6803491d68a361f4",
+      "actual": "2d24cc386f4a779504de11fe6803491d68a361f4",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1-r3",
+      "expected": "86ee37f70a41b59019736dabb33674e077ce1b3e",
+      "actual": "86ee37f70a41b59019736dabb33674e077ce1b3e",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "expected": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "actual": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "match": true
+    },
+    {
+      "branch": "content/k01",
+      "expected": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "actual": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "expected": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "actual": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "match": true
+    },
+    {
+      "branch": "content/k02",
+      "expected": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "actual": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "expected": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "actual": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k03",
+      "expected": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+      "actual": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+      "match": true
+    },
+    {
+      "branch": "content/k03",
+      "expected": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "actual": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "expected": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "actual": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "match": true
+    },
+    {
+      "branch": "content/k04",
+      "expected": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "actual": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k05",
+      "expected": "38184195304bfa9f975be0e560525e4332423fb6",
+      "actual": "38184195304bfa9f975be0e560525e4332423fb6",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k05",
+      "expected": "634605561e6830406b63aa81bf90e86ccd90cff2",
+      "actual": "634605561e6830406b63aa81bf90e86ccd90cff2",
+      "match": true
+    },
+    {
+      "branch": "content/k05",
+      "expected": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "actual": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "expected": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "actual": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "match": true
+    },
+    {
+      "branch": "content/k06",
+      "expected": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "actual": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k07",
+      "expected": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "actual": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k07",
+      "expected": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+      "actual": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+      "match": true
+    },
+    {
+      "branch": "content/k07",
+      "expected": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "actual": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "match": true
+    }
+  ],
+  "pinnedCandidates": [
+    {
+      "id": "K01",
+      "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "refMatch": true
+    },
+    {
+      "id": "K02",
+      "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "refMatch": true
+    },
+    {
+      "id": "K03",
+      "commit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "refMatch": true
+    },
+    {
+      "id": "K04",
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "refMatch": true
+    },
+    {
+      "id": "K05",
+      "commit": "3454c1dcdb0266f348472d3809ecdf28dc255022",
+      "blob": "9fbb28edc758e1889c50b1896125d8677b052703",
+      "branch": "repair/kinematics-k2-f1-r3b-k05",
+      "refMatch": true
+    },
+    {
+      "id": "K06",
+      "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "refMatch": true
+    },
+    {
+      "id": "K07",
+      "commit": "990f72d898133577c8b94fbede94d5bbf6915c7a",
+      "blob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+      "branch": "repair/kinematics-k2-f1-r3b-k07",
+      "refMatch": true
+    }
+  ],
+  "note": "All seven exact candidate blobs independently fetched and matched in immediately preceding readback. No CI dispatch or deployment performed by this checkpoint. This record describes the prior manifest commit, not itself."
+}
