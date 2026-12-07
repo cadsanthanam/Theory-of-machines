@@ -1,0 +1,231 @@
+{
+  "schema": "tomm-r3b-closure-v1",
+  "status": "PARTIAL_EXECUTION_COMMITTED_RESIDUAL_GATES_BLOCKED",
+  "baseline": {
+    "commit": "86ee37f70a41b59019736dabb33674e077ce1b3e",
+    "manifestBlob": "bb238c46ab4d1cd7bcbd55e03c0f1ddd062bd36d"
+  },
+  "workPackages": [
+    {
+      "id": "WP1",
+      "scope": "Remaining published fixture and answer-key comparison",
+      "status": "PARTIAL",
+      "evidence": "1286 fresh primary checks plus 73 supplementary checks; not every semantic field checked"
+    },
+    {
+      "id": "WP2",
+      "scope": "Distinct K05 LO1 reserve",
+      "status": "REPAIRED_APPROVAL_PENDING",
+      "evidence": "P006/F22 exact rational and trajectory calculation; new K05 pin"
+    },
+    {
+      "id": "WP3",
+      "scope": "K07 static cardinal bearing",
+      "status": "REPAIRED_APPROVAL_PENDING",
+      "evidence": "v2 static semantic proposal and binary64 proxy; native acceptance not performed"
+    },
+    {
+      "id": "WP4",
+      "scope": "M03/M04/M05 owner certification",
+      "status": "REQUIREMENTS_PREPARED_QUALIFICATION_BLOCKED",
+      "evidence": "UPSTREAM-CERTIFICATION-REQUESTS.md"
+    },
+    {
+      "id": "WP5",
+      "scope": "Final SSOT acceptance matrix",
+      "status": "MATRIX_PREPARED_ACCEPTANCE_BLOCKED",
+      "evidence": "this register and REPOSITORY-VERIFICATION.json"
+    },
+    {
+      "id": "WP6",
+      "scope": "Coverage inventory and evidence mapping (explicit user request)",
+      "status": "PARTIAL_SEMANTIC_COVERAGE",
+      "evidence": "COVERAGE-INDEX.json, coverage/K01..K07.json, COVERAGE-EVIDENCE.json"
+    },
+    {
+      "id": "WP7",
+      "scope": "Surgical isolated SSOT repairs (explicit user request)",
+      "status": "COMMITTED_FOR_IDENTIFIED_REPAIRS",
+      "evidence": "K05 and K07 each one SSOT only, one commit ahead of exact baseline"
+    },
+    {
+      "id": "WP8",
+      "scope": "Repository evidence and protected identity verification (explicit user request)",
+      "status": "VERIFIED_WITHIN_SCOPE",
+      "evidence": "REPOSITORY-VERIFICATION.json; no CI dispatch or production modification"
+    }
+  ],
+  "mappingLimitation": "Exact headings for preceding audit WP6–WP8 were not recoverable in full; these three rows map explicit current user instructions, not fabricated quotations.",
+  "checks": {
+    "primary": 1286,
+    "supplementary": 73,
+    "total": 1359,
+    "finalFailed": 0,
+    "initialCheckerFailed": 11,
+    "initialFailuresRetained": true,
+    "comparisonScope": "Selected fields, properties and exact cases only; no S4 or native certification",
+    "coverage": [
+      {
+        "topic": "K01",
+        "lineCount": 251,
+        "linesWithEvidence": 15,
+        "linesWithoutEvidence": 236,
+        "checkCount": 172
+      },
+      {
+        "topic": "K02",
+        "lineCount": 305,
+        "linesWithEvidence": 41,
+        "linesWithoutEvidence": 264,
+        "checkCount": 233
+      },
+      {
+        "topic": "K03",
+        "lineCount": 234,
+        "linesWithEvidence": 13,
+        "linesWithoutEvidence": 221,
+        "checkCount": 121
+      },
+      {
+        "topic": "K04",
+        "lineCount": 237,
+        "linesWithEvidence": 8,
+        "linesWithoutEvidence": 229,
+        "checkCount": 55
+      },
+      {
+        "topic": "K05",
+        "lineCount": 261,
+        "linesWithEvidence": 18,
+        "linesWithoutEvidence": 243,
+        "checkCount": 252
+      },
+      {
+        "topic": "K06",
+        "lineCount": 277,
+        "linesWithEvidence": 40,
+        "linesWithoutEvidence": 237,
+        "checkCount": 267
+      },
+      {
+        "topic": "K07",
+        "lineCount": 280,
+        "linesWithEvidence": 26,
+        "linesWithoutEvidence": 254,
+        "checkCount": 259
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "K01",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "baselineCommit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "baselineBlob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "verified": true,
+      "status": "RETAINED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K02",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "baselineCommit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "baselineBlob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "verified": true,
+      "status": "RETAINED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K03",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "baselineCommit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "baselineBlob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "commit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "verified": true,
+      "status": "RETAINED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K04",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "baselineCommit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "baselineBlob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "verified": true,
+      "status": "RETAINED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K05",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "baselineCommit": "38184195304bfa9f975be0e560525e4332423fb6",
+      "baselineBlob": "5c66da536d2cb7dfdb78e31c824fd35fd74636fd",
+      "branch": "repair/kinematics-k2-f1-r3b-k05",
+      "commit": "3454c1dcdb0266f348472d3809ecdf28dc255022",
+      "blob": "9fbb28edc758e1889c50b1896125d8677b052703",
+      "verified": true,
+      "status": "REPAIRED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K06",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "baselineCommit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "baselineBlob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "verified": true,
+      "status": "RETAINED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "K07",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "baselineCommit": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "baselineBlob": "43b0f3bdb063d82d0386373164c23efc4ed58ead",
+      "branch": "repair/kinematics-k2-f1-r3b-k07",
+      "commit": "990f72d898133577c8b94fbede94d5bbf6915c7a",
+      "blob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+      "verified": true,
+      "status": "REPAIRED_CANDIDATE_APPROVAL_PENDING",
+      "scientificClosure": "BLOCKED_PENDING_EXHAUSTIVE_FIELD_AND_PEDAGOGICAL_REVIEW_AND_OWNER_CERTIFICATION",
+      "approval": "PENDING"
+    }
+  ],
+  "remaining": [
+    "Exhaustive semantic fixture-field, intermediate, assessment-answer and graphical-construction crosswalk; lexical inventory and partial evidence overlay do not close this.",
+    "Earlier R1–R3 raw reference artifacts inaccessible for rerun; historical manifest counts not credited. Original A01–A24 final-anchor verification retained from R3; several original after strings differ due to intervening refinements, independent complete amendment-lineage re-audit not finished.",
+    "M03/M05 approved versioned public outward component/equality certification and M04 native qualification; exact owner event and failure predicates; downstream interval propagation and independent native boundary tests.",
+    "Explicit coordinator acceptance of K05 P006/F22 reserve and K07 static-only betaPolicy v2; named faculty signoff on assessment equivalence, visibility/exposure, complete keys and source rights.",
+    "Official syllabus coverage, private source reconciliation and publication permission; actual graphical learner/device calibration, browser evidence and S4 qualification not established.",
+    "All governance and Phase B gates remain blocked; do not advance K2-F4."
+  ],
+  "prohibitions": {
+    "runtimeModified": false,
+    "masterModified": false,
+    "originalAuthoringModified": false,
+    "p3bModified": false,
+    "developmentModified": false,
+    "workflowModified": false,
+    "ciDispatched": false,
+    "phaseBApproved": false,
+    "k2f4Started": false
+  }
+}
