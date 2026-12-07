@@ -1,0 +1,522 @@
+{
+  "schema": "tomm-k2-f1-r3-review-manifest-v1",
+  "status": "PARTIAL_CUMULATIVE_SPECIFICATION_REVIEW_COMPLETED_NEW_REPAIRS_COMMITTED_FULL_SCIENTIFIC_CLOSURE_BLOCKED",
+  "r2CoordinatorCommit": "2d24cc386f4a779504de11fe6803491d68a361f4",
+  "r2ManifestBlob": "19f7074e184da4db5550ca38dac3996da84bd018",
+  "amendmentRegisterBlob": "9c9fa74ed9b249991fc8391c189d1c67c8b8a6bc",
+  "masterBlob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
+  "upstreamP3B": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+  "topics": [
+    {
+      "id": "K01",
+      "originalCommit": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "originalBlob": "39cab077f11b8a6cf2ba789864e769212a71e70d",
+      "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "lines": 251,
+      "modifiedLines": 4,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "ownerCandidatePins": [],
+      "status": "R2_CANDIDATE_RETAINED_NO_FURTHER_CHANGE_IN_THIS_REVIEW_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+        "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+        "branch": "repair/kinematics-k2-f1-r1-k01"
+      },
+      "r3ModifiedLines": [],
+      "r3Findings": [],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A01",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A02",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A03",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "originalCommit": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "originalBlob": "76cb0ae48158720b95b037ac67e187dbdbbf82df",
+      "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "lines": 305,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A04",
+        "A05"
+      ],
+      "ownerCandidatePins": [],
+      "status": "R2_CANDIDATE_RETAINED_NO_FURTHER_CHANGE_IN_THIS_REVIEW_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+        "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+        "branch": "repair/kinematics-k2-f1-r1-k02"
+      },
+      "r3ModifiedLines": [],
+      "r3Findings": [],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A04",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A05",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "originalCommit": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "originalBlob": "5a27d5a3e9414fc7fbe75d61e62191576959e439",
+      "commit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "lines": 234,
+      "modifiedLines": 6,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "R3_SURGICALLY_REPAIRED_DRAFT_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+        "blob": "52737cbdda9c03a03e2508c822e682144ad5ab5b",
+        "branch": "repair/kinematics-k2-f1-r2-k03"
+      },
+      "r3ModifiedLines": [
+        3,
+        127,
+        190
+      ],
+      "r3Findings": [
+        "R3-01: preserve actual live run versus static authored case evidence distinction in A002",
+        "R3-02: compare actual represented owner coordinates separately from mathematical cardinals in planned acceptance",
+        "R3-RV03: draft document revision"
+      ],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A06",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A07",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A08",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A09",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "originalCommit": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "originalBlob": "e5e0df732a66bbef6cb5cf8b1ee06e064747f789",
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "lines": 237,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "R2_CANDIDATE_RETAINED_NO_FURTHER_CHANGE_IN_THIS_REVIEW_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "branch": "repair/kinematics-k2-f1-r2-k04"
+      },
+      "r3ModifiedLines": [],
+      "r3Findings": [],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A10",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A11",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A12",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "originalCommit": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "originalBlob": "55000fd022e30085a9d3e000ffb9ec24b2de7a12",
+      "commit": "38184195304bfa9f975be0e560525e4332423fb6",
+      "blob": "5c66da536d2cb7dfdb78e31c824fd35fd74636fd",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r3-k05",
+      "lines": 261,
+      "modifiedLines": 9,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "R3_SURGICALLY_REPAIRED_DRAFT_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "634605561e6830406b63aa81bf90e86ccd90cff2",
+        "blob": "a619ba1acc2d9d3674100078f75144e13bf00415",
+        "branch": "repair/kinematics-k2-f1-r2-k05"
+      },
+      "r3ModifiedLines": [
+        3,
+        154,
+        177,
+        220,
+        221,
+        238
+      ],
+      "r3Findings": [
+        "R3-03: F09 exact compatible rank-one status underdetermined under K01, witnesses (1.5,0),(0,6/7) rad/s; no acceleration",
+        "R3-04: F10 inherited K01 guard and missing-certificate status precedence",
+        "R3-05: F02b is sign-equivalent to exposed F02 at zero speed",
+        "R3-06: exposure rule includes reviewed answer-equivalence and no independent LO1 mastery from an exposed equivalent",
+        "R3-07: traceability mapping explicitly conditions independent mastery on an unexposed reserve",
+        "R3-RV05: draft document revision"
+      ],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A13",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A14",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A15",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A16",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A17",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A18",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A19",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A20",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "originalCommit": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "originalBlob": "16a95fa3957503f67a4810ab229f95af9f6ef1c1",
+      "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "lines": 277,
+      "modifiedLines": 9,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A21",
+        "A22"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K02",
+          "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+          "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e"
+        }
+      ],
+      "status": "R2_CANDIDATE_RETAINED_NO_FURTHER_CHANGE_IN_THIS_REVIEW_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+        "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+        "branch": "repair/kinematics-k2-f1-r2-k06"
+      },
+      "r3ModifiedLines": [],
+      "r3Findings": [],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A21",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A22",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    },
+    {
+      "id": "K07",
+      "originalCommit": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "originalBlob": "6658dcbbea0081de04803a18b597f7cd2281e3cd",
+      "commit": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "blob": "43b0f3bdb063d82d0386373164c23efc4ed58ead",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r3-k07",
+      "lines": 280,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A23",
+        "A24"
+      ],
+      "ownerCandidatePins": [],
+      "status": "R3_SURGICALLY_REPAIRED_DRAFT_NOT_APPROVED",
+      "r2Candidate": {
+        "commit": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+        "blob": "9a47c4c9cf6203249a32f9a2a6f4dcfbc0ac3d90",
+        "branch": "repair/kinematics-k2-f1-r2-k07"
+      },
+      "r3ModifiedLines": [
+        3,
+        40,
+        111,
+        227,
+        228
+      ],
+      "r3Findings": [
+        "R3-08: proposed explicit exact-axis semantics for the K07-owned static RADIAL model only",
+        "R3-09: proposed static betaPolicy config key identifies semantic policy; approval required, no M05 contract change",
+        "R3-10: F-WB ideal quadrature is not a live exact-zero certificate",
+        "R3-11: F-CB ideal quadrature is not a live exact-zero certificate",
+        "R3-RV07: draft document revision"
+      ],
+      "priorAmendmentsVerified": [
+        {
+          "id": "A23",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        },
+        {
+          "id": "A24",
+          "exactFinalAnchorCount": 1,
+          "oldAnchorOutsideReplacement": false
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "M03",
+      "M04",
+      "M05",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07"
+    ],
+    "edges": [
+      [
+        "M03",
+        "K01"
+      ],
+      [
+        "M03",
+        "K03"
+      ],
+      [
+        "M03",
+        "K04"
+      ],
+      [
+        "M03",
+        "K05"
+      ],
+      [
+        "K01",
+        "K03"
+      ],
+      [
+        "K01",
+        "K04"
+      ],
+      [
+        "K01",
+        "K05"
+      ],
+      [
+        "M04",
+        "K02"
+      ],
+      [
+        "M04",
+        "K06"
+      ],
+      [
+        "K02",
+        "K06"
+      ],
+      [
+        "M05",
+        "K07"
+      ]
+    ],
+    "topologicalOrder": [
+      "M03",
+      "M04",
+      "M05",
+      "K01",
+      "K02",
+      "K07",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+    ]
+  },
+  "counts": {
+    "originalAmendmentsVerified": 24,
+    "newTechnicalAndClarifyingReplacements": 11,
+    "revisionUpdates": 3,
+    "topicLinesChangedFromR2": 14,
+    "totalTopicLines": 1845,
+    "topicBranchesNew": 3
+  },
+  "reference": {
+    "r1": {
+      "assertions": 2449,
+      "failures": 0,
+      "rerunByteIdentical": true,
+      "resultSha256": "af1ea199ae19f7ae69675b9caf423a94d5843b5e269e78a9ba21aefe2eccfb39"
+    },
+    "r2": {
+      "assertions": 3512,
+      "failures": 0,
+      "rerunByteIdentical": true,
+      "resultSha256": "e2163cb81ef7e0efc93b1bc4fc9b83d1928ce0a9f165a35273b13c5a3ceac0c0"
+    },
+    "r3": {
+      "checks": 580,
+      "failures": 0,
+      "counts": {
+        "K01": 90,
+        "K02": 126,
+        "K03": 48,
+        "K04": 32,
+        "K05": 109,
+        "K06": 136,
+        "K07": 39
+      },
+      "scriptSha256": "d41d789f002d4bbc8de9506f250e7e631f9ef79f6d3e0fcd677f78896c461d90",
+      "resultsSha256": "a095006db9ac9f22af136a531d9559d748fc3584beb6ac0f19c8e7455bb529e4",
+      "scope": "Selected published ideal mathematical reference values and properties; 90-digit direct differentiation and exact rational rank checks; rounded-text comparison budget 2e-9 + 1e-10*abs(expected) in respective units, not S4 tolerance; no native qualification.",
+      "artifactLocation": "off-repository files supplied in conversation"
+    }
+  },
+  "verification": [
+    "All seven repaired candidate blobs retrieved; original 24 amendments rechecked against exact final anchors, including prior R1/R2 refinements.",
+    "Exact-anchor replacement reverse reconstruction equals R2 contents; affected topic branch one commit ahead of exact R2 base, only own SSOT modified, headings and detected qualified identifiers preserved; no changes to K01/K02 owner identities or graph.",
+    "All seven original authoring and R1/R2 candidate branches, F1/R2 review branches, development and P3B integration verified unchanged; zero push-triggered runs observed for three new topic commits; no CI dispatch."
+  ],
+  "decisionsRequiringApproval": [
+    "K07-RADIAL proposed new fixed betaPolicy key (static-only exact cardinal aliases); draft API and semantic choice require coordinator acceptance before implementation.",
+    "K05 P003/F02b transfer-only after exposure to F02; independent LO1 mastery requires an unexposed reviewed reserve, not invented here."
+  ],
+  "remaining": [
+    "Exhaustive semantic audit of every historical numerical output, assessment item, rubric and all upstream source lines remains incomplete. R3 reviewed relevant sections and selected published values; do not assert complete certification.",
+    "M03 and M05 component enclosure and exact structural/semantic certificates absent from pinned runtime. M04 public bounds need actual native numerical qualification. No duplicate position/velocity solver or fabricated bound.",
+    "T0 private source ledger, rights, formal faculty/scientific review and Phase A scope/API approval outstanding.",
+    "K05 LO1 new reserve if guided F02 exposed; K07 static bearing-policy acceptance; native browser, evidence, accessibility, interval, security and performance gates remain open.",
+    "No Phase B, K2-F4, runtime, workflow, master or release promotion authorized. Next targeted action: remaining fixture/rubric verification and prerequisite certificate/approval decisions, not another blanket rerun."
+  ]
+}
