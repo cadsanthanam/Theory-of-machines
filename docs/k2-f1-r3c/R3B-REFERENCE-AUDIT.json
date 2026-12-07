@@ -1,0 +1,210 @@
+{
+  "schema": "tomm-r3c-r3b-reference-audit-v1",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "execution": "R3B scripts retrieved from exact Git blobs and executed in isolated JS runtime; normalized parsed JSON comparison, not byte-for-byte output claim.",
+  "sources": {
+    "primaryScript": "a471e418c9c6f762ef01a747f0cd9804d8ae7fd7",
+    "primaryResults": "4d699fef73f8e04f493b81f101d3319a6b2101f4",
+    "supplementScript": "ebb8690c7efd1f6ab413d265206ed28e42888889",
+    "supplementResults": "7e316f75e4a521c45f353bb7a3e757d9cab4446f"
+  },
+  "reproduction": {
+    "primaryMatched": true,
+    "supplementMatched": true,
+    "primaryCount": 1286,
+    "supplementCount": 73,
+    "embeddedR3SourceMatches": [
+      {
+        "topic": "K01",
+        "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K02",
+        "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K03",
+        "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K04",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K05",
+        "blob": "5c66da536d2cb7dfdb78e31c824fd35fd74636fd",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K06",
+        "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+        "exactEmbeddedLines": true
+      },
+      {
+        "topic": "K07",
+        "blob": "43b0f3bdb063d82d0386373164c23efc4ed58ead",
+        "exactEmbeddedLines": true
+      }
+    ]
+  },
+  "mutationResults": [
+    {
+      "topic": "K01",
+      "line": 192,
+      "from": "−.17320508075689",
+      "to": "+.17320508075689",
+      "baselineChecks": 1286,
+      "mutatedChecks": 1286,
+      "mutatedFailures": 1,
+      "rejected": true
+    },
+    {
+      "topic": "K01",
+      "line": 192,
+      "from": "(−.17320508075689,.1)",
+      "to": "same mutated vector",
+      "baselineChecks": 1286,
+      "mutatedChecks": 1284,
+      "mutatedFailures": 0,
+      "rejected": false
+    },
+    {
+      "topic": "K04",
+      "line": 201,
+      "from": "−100 m",
+      "to": "−999 m",
+      "baselineChecks": 1286,
+      "mutatedChecks": 1286,
+      "mutatedFailures": 0,
+      "rejected": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "RA01",
+      "severity": "high",
+      "issue": "Shape checks skip fields silently; mutated text replacing numeric vector with 'same' reduces check coverage and can pass.",
+      "evidence": {
+        "topic": "K01",
+        "line": 192,
+        "from": "(−.17320508075689,.1)",
+        "to": "same mutated vector",
+        "baselineChecks": 1286,
+        "mutatedChecks": 1284,
+        "mutatedFailures": 0,
+        "rejected": false
+      },
+      "repair": "Mandatory expected IDs and explicit typed fixture values; fail on absent or shape-incompatible field."
+    },
+    {
+      "id": "RA02",
+      "severity": "high",
+      "issue": "K04 V04 expected/actual hard-coded from independent of source-row text; mutating published coordinate does not affect check.",
+      "evidence": {
+        "topic": "K04",
+        "line": 201,
+        "from": "−100 m",
+        "to": "−999 m",
+        "baselineChecks": 1286,
+        "mutatedChecks": 1286,
+        "mutatedFailures": 0,
+        "rejected": false
+      },
+      "repair": "Extract exact expected source field, compare separately computed intersection."
+    },
+    {
+      "id": "RA03",
+      "severity": "high",
+      "issue": "K02 near-zero minimum classification uses den<1e-55 instead of structural equality; no certificate.",
+      "repair": "Distinguish exact zero proof, nonzero and unresolved. No epsilon classified zeros."
+    },
+    {
+      "id": "RA04",
+      "severity": "medium",
+      "issue": "Rounded text comparisons use common numerical allowance or special overrides (F30); not field-specific S4 qualification.",
+      "repair": "Explicit unit and source rounding policy; separate reference budget from educational and scientific admission."
+    },
+    {
+      "id": "RA05",
+      "severity": "medium",
+      "issue": "Fixed-point 75-digit internal arithmetic truncated and final many values converted to binary64; no precision escalation or outward proof.",
+      "repair": "Compare at arbitrary precision and document exact/approximate distinction."
+    },
+    {
+      "id": "RA06",
+      "severity": "high",
+      "issue": "Supplement rank rows are simplified witnesses, not fully reconstructed physical matrices; status/compatibility tests incomplete.",
+      "repair": "Use complete coefficient and augmented matrices and source-derived exact inputs."
+    },
+    {
+      "id": "RA07",
+      "severity": "medium",
+      "issue": "Embedded R3 source is historical; K05/K07 later R3B edits not covered except special reserve/policy tests.",
+      "repair": "Bind new evidence to final R3B blob/semantic IDs, never stale row locations."
+    },
+    {
+      "id": "RA08",
+      "severity": "medium",
+      "issue": "Several assertions are simple identities or test proxy output not production behavior (including static bearing policy).",
+      "repair": "Label algebra/proxy/native separately and use deliberate invalid inputs and independently derived expected values."
+    }
+  ],
+  "codeLocations": [
+    {
+      "line": 47,
+      "code": " function findStarts(topic,pattern,from=1){let i=sources[topic].findIndex((l,k)=>k+1>=from&&pattern.test(l));if(i<0)throw Error(topic+\" \"+pattern);return i+1}"
+    },
+    {
+      "line": 49,
+      "code": " for(let [id,_,args] of bcases){let ln=findStarts(\"K01\",new RegExp(\"^\\\\| \"+id.replace(/[+]/g,\"\\\\+\")+\"(?: |\\\\|)\"),183),cells=row(\"K01\",ln),z=bars(...args);B[id]=z;let parts=cells[2].split(\";\");let vv=[z.vA,z.vB,z.vP,[z.w3,z.w4],[z.chi]];for(let i=0;i<5;i++){if(/same|10\\/3/.test(parts[i]))continue;let expected=parse(parts[i]);if(expected.length===vv[i].length)ch(\"K01\",id,[\"vA\",\"vB\",\"vP\",\"omega34\",\"chi\"][i],expected,vv[i],ln)}if(id===\"F20\")ch(\"K01\",id,\"omega34 exact rational\",[10/3,10/3],[z.w3,z.w4],ln);ch(\"K01\",id,\"closure\", [0,0,0],z.posClosure,ln,1e-13)}"
+    },
+    {
+      "line": 50,
+      "code": " let pLine=findStarts(\"K01\",/^F01\\+ pose/);let poses={\"F01+\":[.025,.043301270189222,.14669864858432,.089011651206551,.064537383230264,.085925152313018],\"F01−\":[.097405829027617,-.064668151050421,.075556215858975,.014594667498888],\"F19\":[.04242640687119285,.04242640687119285,.13166934433348092,.08754511821252152,.06909983958784235,.07832247890018193],\"F20\":[.08,0,.08,-.09,.098,-.036],\"F21\":[.01368080573302675,.03758770483143634,.07856303943581203,-.05123963189401747,.02920605662220104,-.03961473415094422]};"
+    },
+    {
+      "line": 52,
+      "code": " let rev=bars(.16,.05,.13,.09,60,-4,0,1),stop=bars(.16,.05,.13,.09,60,0,0,1),double=bars(.16,.05,.13,.09,60,8,0,1);for(let [id,z,k] of [[\"F02\",rev,-1],[\"F03\",stop,0],[\"F13\",double,2]])ch(\"K01\",id,\"velocity scaling\",[...B[\"F01+\"].vA,...B[\"F01+\"].vB,...B[\"F01+\"].vP,B[\"F01+\"].w3,B[\"F01+\"].w4].map(x=>x*k),[...z.vA,...z.vB,...z.vP,z.w3,z.w4],findStarts(\"K01\",new RegExp(\"^\\\\| \"+id+\" \\\\|\"),183));"
+    },
+    {
+      "line": 56,
+      "code": " for(let [key,a] of Object.entries(sInputs)){let id=String(key).padStart(2,\"0\"),ln=findStarts(\"K02\",new RegExp(\"^\\\\| K02-F\"+id+\" \\\\|\"),204),z=slider(...a,key===\"20\"?0:.35,key===\"20\"?0:.012/a[1]),p=row(\"K02\",ln)[2].split(\";\")[0].split(\"/\");SD[id]=z;let actual=[z.p,z.U,z.W];p.forEach((e,i)=>{let n=parse(e);if(n.length===1&&!/same/.test(e))ch(\"K02\",\"F\"+id,[\"p\",\"U\",\"Omega\"][i],n[0],actual[i],ln,Math.max(2e-9+1e-9*Math.abs(n[0]),id===\"30\"?5e-5:0))});"
+    },
+    {
+      "line": 57,
+      "code": " let l2=findStarts(\"K02\",new RegExp(\"^\\\\| \"+id+\"(?: static)? \\\\|\"),204),c=row(\"K02\",l2),w=diff(z.vB,z.vA),den=dotn(w,w),t=den<1e-55?null:Math.max(0,Math.min(1,-dotn(z.vA,w)/den)),sp=t===null?hyp(z.vA):hyp(plus(z.vA,scale(w,t))),rad=key===\"17\"?[0,0,0]:[.008,.006,.005],rub=[rad[0]*Math.abs(a[4]),rad[1]*Math.abs(a[4]-z.W),rad[2]*Math.abs(z.W)];"
+    },
+    {
+      "line": 58,
+      "code": " for(let [field,txt,act] of [[\"vA\",c[1],z.vA],[\"vP\",c[2],z.vP],[\"rubbing\",c[3],rub]]){let nn=parse(txt);if(!/same|negative/.test(txt)&&nn.length===act.length)ch(\"K02\",\"F\"+id,field,nn,act,l2,id===\"30\"?6e-5:null)}"
+    },
+    {
+      "line": 60,
+      "code": " if(c[4].startsWith(\"all/\")){ch(\"K02\",\"F\"+id,\"minimum nonunique\",true,t===null,l2);ch(\"K02\",\"F\"+id,\"minimum speed\",parse(c[4])[0],sp,l2)}else if(!/same/.test(c[4])){let nn=parse(c[4]);if(nn.length===2)ch(\"K02\",\"F\"+id,\"minimum t/speed\",nn,[t,sp],l2,id===\"30\"?2e-8:null)}"
+    },
+    {
+      "line": 65,
+      "code": " for(let [key,args] of Object.entries(compCases)){let id=String(key).padStart(2,\"0\"),ln=findStarts(\"K03\",new RegExp(\"^\\\\| F\"+id+\" \\\\|\"),166),z=compound(...args),c=row(\"K03\",ln);for(let [field,txt,vals] of [[\"A/B/D\",c[2],[...z.pA,...z.pB,...v0(z.D)]],[\"vA/vB/vD\",c[3],[...z.vA,...z.vB,...z.vD]],[\"rates/conditioning\",c[4],[z.w3,z.w4,z.wd,z.chi,z.etaD]]]){let nn=parse(txt.split(\"; valid\")[0]);if(nn.length===vals.length&&!/same|withheld|upstream/.test(txt))ch(\"K03\",\"F\"+id,field,nn,vals,ln)}"
+    },
+    {
+      "line": 76,
+      "code": " for(let [id,ep,x] of [[\"V04a\",.001,-100],[\"V04b\",1e-8,-1e7]])ch(\"K04\",id,\"line intersection\",-0.1/ep,x,201,1e-7);"
+    },
+    {
+      "line": 80,
+      "code": " for(let [id,a] of Object.entries(accelInputs)){let ln=findStarts(\"K05\",new RegExp(\"^\\\\| \"+id+\" \\\\|\"),185),z=bars(...a),c=row(\"K05\",ln);A5[id]=z;for(let [field,txt,act] of [[\"A/B\",c[2],[...z.pA,...z.pB]],[\"omega/alpha\",c[3],[z.w3,z.w4,z.a3,z.a4]],[\"aA/aB/aP\",c[4],[...z.aA,...z.aB,...z.aP]],[\"chi/kappa\",c[5].split(\" valid\")[0],[z.chi,z.kappa]]]){let n=parse(txt);if(n.length===act.length)ch(\"K05\",id,field,n,act,ln)}"
+    },
+    {
+      "line": 81,
+      "code": " let ln2=sources.K05.findIndex((l,k)=>k+1>ln&&l.startsWith(\"| \"+id+\" |\")&&l.split(\"|\").length===5)+1;if(ln2>0){let c2=row(\"K05\",ln2);let nn=parse(c2[1]);if(nn.length===6)ch(\"K05\",id,\"vA/vB/vP\",nn,[...z.vA,...z.vB,...z.vP],ln2);nn=parse(c2[2]);if(nn.length===2)ch(\"K05\",id,\"P\",nn,z.pP,ln2)}"
+    },
+    {
+      "line": 83,
+      "code": " let nline=findStarts(\"K05\",/^Expected normal\\/tangential/);let text=sources.K05[nline-1];for(let id of [\"F01\",\"F06\",\"F07\",\"F08\"]){let p=text.indexOf(id+\" n2=\"),s=text.slice(p).split(/\\. F0|\\. Relative/)[0];for(let k of [\"n2\",\"t2\",\"n3\",\"t3\",\"n4\",\"t4\"]){let re=new RegExp(k+\"=\\\\(([^)]+)\\\\)\"),m=s.match(re);if(m){let nn=parse(m[1].replace(/1\\/3/g,\".3333333333333333\"));if(nn.length===2)ch(\"K05\",id,k,nn,A5[id][k],nline)}}}"
+    }
+  ]
+}
