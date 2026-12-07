@@ -44,7 +44,7 @@ export async function execute(src,d){
  ]);
  l=nn(l);
  const learn=new Function('canonicalJson','getCase','solve','snapshot','query','designAccept','TAU','problems','activities',l+';return {checkProblem,checkActivity,problemFields,activityFields,activitySteps,requiredCoordinates,fixedDesign}')(canonicalJson,getCase,model.solve,model.snapshot,model.query,model.designAccept,model.TAU,problems,activities);
- let codec=strip(cut(src['src/shared/notebook-codec.ts'],'export const NOTEBOOK_CAP','export interface EvidenceDiagram'));
+ let codec=strip(cut(src['src/shared/notebook-codec.ts'],'export const NOTEBOOK_CAP','export interface SpatialEvidenceDiagram'));
  codec=change(codec,[
   ['(value:string)=>new TextEncoder().encode(value).length','(value)=>encodeURIComponent(value).replace(/%[0-9A-F]{2}/g,"x").length'],
   ['(v:unknown):v is Record<string,unknown>','(v)'],['(v:unknown,keys:readonly string[]):v is Record<string,unknown>','(v,keys)'],

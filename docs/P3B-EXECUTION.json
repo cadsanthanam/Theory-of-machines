@@ -82,5 +82,64 @@
     },
     "topologyChecks": 245,
     "failures": 0
-  }
+  },
+  "additionalSourceCommit": "555e823b5afefc2507f3393e198f370be5b215d3",
+  "m02": {
+    "method": "pinned repository isolated replay, not browser",
+    "assertions": 3360,
+    "failures": 0,
+    "script": "9edb23b21d8925b4b2e77ab68215b8a9a87f6e4d"
+  },
+  "m05": {
+    "method": "repository type-erasure replay with canonical-string identity and UTF8 length shims; codec delimiter corrected",
+    "firstAttempt": "SyntaxError before assertions due to old EvidenceDiagram marker",
+    "science": 274747,
+    "admission": 58,
+    "properties": 192,
+    "learningEvidence": 119,
+    "keyAudit": 135,
+    "session": 7,
+    "validCases": 35,
+    "referenceQueries": 241,
+    "gridQueries": 88491,
+    "maxClosure": 6.661338147750939e-16,
+    "maxOracleError": 1.4397271087773018e-16,
+    "failures": 0
+  },
+  "m06": {
+    "status": "NOT RUN",
+    "reason": "Isolated source transform failed at parsing (Missing initializer in const declaration); native model and reference suite remain mandatory. No fresh numerical pass claimed."
+  },
+  "m08": {
+    "method": "pinned source evidence replay with corrected codec delimiter and current evidence and codec blobs",
+    "checks": 46,
+    "failures": 0,
+    "evidenceBlob": "a329321cf9c7d376ed375fa496eb8dace75b9bbd",
+    "codecBlob": "3c795adde95cac71dcfe9c1fb1287c2a50ced7f1",
+    "continuousGuidance": "BLOCKED"
+  },
+  "registry": {
+    "method": "actual selection function with literal manifest metadata, not full AST/Zod registry generation or build",
+    "production": [],
+    "preview": [
+      "M01"
+    ],
+    "emptyCandidate": "rejected",
+    "sectionDeclarations": 42
+  },
+  "planarProjection": {
+    "checks": 5,
+    "failures": 0,
+    "method": "isolated pure function with explicit test-only type erasure"
+  },
+  "environment": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "requiredNode": "24.23.0",
+    "requiredNpm": "11.21.3",
+    "requiredTypescript": "5.9.3",
+    "localGit": "DNS resolution failed; connector read/write available"
+  },
+  "scope": "SOURCE COMPOSED / PARTIALLY REPAIRED / NOT QUALIFIED; local candidate scope empty; rights, prerequisite disposition and runtime wiring still open"
 }

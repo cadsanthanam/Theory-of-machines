@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const paths=["topics/M08-mechanism-synthesis/geometry.ts","topics/M08-mechanism-synthesis/construction.ts","topics/M08-mechanism-synthesis/model.ts","topics/M08-mechanism-synthesis/evidence.ts","topics/M08-mechanism-synthesis/presets.ts","src/shared/scientific-run.ts","src/shared/notebook-codec.ts"];
-const hashes=["5aec3ca12e8c2d1b7324565200ec6bba99b563ed","0fb630d1e5c492b31bb7c52596c2241463bac472","a80aa82b782d0ff331460aec9bdfbcbf00b16e81","269409a59f4b9515b4021042ee22e4e201339bdb","36507faf67c21c9bd4c96dd661c349699c0c0bea","3c860786b9eb09d4a14ef58506115b615a274326","6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92"];
+const hashes=["5aec3ca12e8c2d1b7324565200ec6bba99b563ed","0fb630d1e5c492b31bb7c52596c2241463bac472","a80aa82b782d0ff331460aec9bdfbcbf00b16e81","a329321cf9c7d376ed375fa496eb8dace75b9bbd","36507faf67c21c9bd4c96dd661c349699c0c0bea","3c860786b9eb09d4a14ef58506115b615a274326","3c795adde95cac71dcfe9c1fb1287c2a50ced7f1"];
 const sources=paths.map((p,i)=>{const b=readFileSync(p);const sha=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(sha!==hashes[i])throw Error('Unexpected source blob '+p);return b.toString('utf8');});
 async function probe(sources){
 const [g,c,m,e,pr,s,n]=sources;
@@ -23,7 +23,7 @@ const ps=pr.slice(pr.indexOf("export const presets:"),pr.indexOf("export const p
 const presets=JSON.parse(ps.slice(ps.indexOf("={")+1).trim().replace(/;$/,""));
 const codec0=n.slice(n.indexOf("export const NOTEBOOK_CAP"),n.indexOf("export function mergeRecords"));
 const codec=strip(codec0).replace(/new Set<string>/g,"new Set").replace(/:v is Record<string,unknown>/g,"").replace(/:\s*(?:readonly ReviewRecord\[\]|ReviewRecord\[\]|ReviewRecord|readonly string\[\]|string\[\]|unknown|number|string|void)\s*(?=[,)=;{])/g,"").replace(/ as unknown as ReviewRecord/g,"");
-const csv0=n.slice(n.indexOf("export function csv"),n.indexOf("export interface EvidenceDiagram"));
+const csv0=n.slice(n.indexOf("export function csv"),n.indexOf("export interface SpatialEvidenceDiagram"));
 const csvjs=strip(csv0).replace(/:readonly \(readonly \(string\|number\)\[\]\)\[\]/g,"").replace(/\):string/g,")");
 inequalities(codec0,codec);
 const utf8shim=class{encode(v){return new Uint8Array(unescape(encodeURIComponent(v)).length);}};
