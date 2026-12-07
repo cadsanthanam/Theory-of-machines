@@ -1,0 +1,198 @@
+{
+  "schema": "tomm-k1-intake-v1",
+  "baseline": "e80017572d79aa7cd6e55c9cc180c2998b7f9f22",
+  "development": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+  "mechanisms": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+  "topics": [
+    {
+      "id": "K01",
+      "branch": "content/k01",
+      "head": "9446a1632a76276028209f192dafae66423bb738",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "blob": "5709cf0b47dbbfe83102d9d03604e69947004e33",
+      "lines": 216,
+      "activities": 4,
+      "problems": 6,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K02",
+      "branch": "content/k02",
+      "head": "2a03e4ae5e196edd893ece72b68bb24e2c1c9284",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "blob": "a7e3543f5e9e078ab04a6553ae701031cec29c31",
+      "lines": 292,
+      "activities": 4,
+      "problems": 11,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K03",
+      "branch": "content/k03",
+      "head": "1eb7de63779414f795486679b43d4ec36853d4e2",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "blob": "fec74a47043a786d3d4d804596316859ec51964c",
+      "lines": 210,
+      "activities": 3,
+      "problems": 7,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K04",
+      "branch": "content/k04",
+      "head": "c34cf54832a32a9a8714f510433fdd77f709c362",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "blob": "e6af8733734d88d2a1d724330c35e9de7a41ff43",
+      "lines": 233,
+      "activities": 4,
+      "problems": 10,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K05",
+      "branch": "content/k05",
+      "head": "a6ba6dbb96e1265ff81a29d6b6b3d19e0bf8cf1e",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "blob": "f9cadf655c23220d65ac154a16161e1938efa934",
+      "lines": 246,
+      "activities": 3,
+      "problems": 5,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K06",
+      "branch": "content/k06",
+      "head": "b20427a3eb96073ead434d6c44acb2e0b64f163d",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "blob": "fbf3ff074d3595417605a450f0a5d08253abec26",
+      "lines": 253,
+      "activities": 4,
+      "problems": 9,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    },
+    {
+      "id": "K07",
+      "branch": "content/k07",
+      "head": "8923103674d1468d19dd331925c066e522d66f67",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "blob": "da5b1cf5b7247003b5e2bb52e26d8d68ed26aed7",
+      "lines": 253,
+      "activities": 3,
+      "problems": 10,
+      "status": "SUBMITTED_NOT_ACCEPTED"
+    }
+  ],
+  "scope": "Phase A submitted; not accepted",
+  "counts": {
+    "branches": 7,
+    "commits": 11,
+    "activityIds": 25,
+    "problemIds": 58
+  },
+  "reference": {
+    "method": "independent 70-digit trajectory derivatives and IC intersection; selected original cases only",
+    "assertions": 28,
+    "failures": 0,
+    "comparisonAtol": 2e-9,
+    "maxAbsoluteDifference": 4.714045e-10,
+    "productionSolverInvoked": false
+  },
+  "findings": [
+    {
+      "id": "K1-01",
+      "severity": "HIGH",
+      "location": "K01 §2.4 L83, K03 §2.4 L81, K05 §2.4 L83",
+      "finding": "Four-bar derivative threshold conflicts: .02, .001, .2 with different uncertainty bands. K03 cannot admit a failed K01 subloop. K05 may have a stronger second-derivative policy, not a conflicting common owner rule.",
+      "repair": "K01 proposes one first-derivative admission predicate and certified uncertainty band; K03 inherits exactly, separately owns dyad eligibility; K05 inherits and adds stricter acceleration criteria with rationale and independently tested boundaries. At unresolved numerical guard use unsupported/nonconverged, not proven geometric rank loss. Exact singular/inconsistent/nonunique distinctions must remain explicit. Coordinator review required; no threshold frozen here.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-02",
+      "severity": "HIGH",
+      "location": "K01 §2.3–2.4 L80–83, K05 §2.4 L81–85, K04 §2.6 L94",
+      "finding": "K01 residual and condition cutoff are not certified forward error bounds. M03 pose API provides closure residual, not a certified component enclosure. K05 squared rates and K04 zero/parallel classification depend on actual uncertainty.",
+      "repair": "Specify versioned derivative query, quantity-level validity, exact-zero certificates and defensible bounds with owner provenance; test perturbation and guard neighbors. If upstream cannot certify required quantities, affected function remains blocked; do not fabricate enclosure from closure residual. Distinguish model error budgets, learner grading and numerical conditioning.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-03",
+      "severity": "HIGH",
+      "location": "K01 §2.2 L44,52; K03 §2.2 L49–62",
+      "finding": "K03 continuous speed input conflicts with K01 .1 rad/s lattice, although K03 consumes K01. K05 .5 lattice is a compatible subset.",
+      "repair": "K03 use exact K01-admissible .1 grid within ±20 as proposed narrow repair, or submit jointly reviewed continuous-input proposal; no silent rounding, test .05 off-grid and signed zero.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-04",
+      "severity": "HIGH",
+      "location": "K02 §2.3–2.4 L54–96; K06 §2.4–2.5 L85–103",
+      "finding": "K06 requests x_q (m/rad) and certified error bound but K02 only specifies time velocity U. U/omega invalid at zero; x_q can remain nonzero when all velocities are zero.",
+      "repair": "K02 owns and specifies independent coordinate derivative x_q=−A_y+h*A_x/p, and enclosure, including omega=0. K06 consumes this quantity; no U/omega fallback, no duplicate velocity solver. Add common regular zero-rate/nonzero-alpha fixture and check chain rule.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-05",
+      "severity": "HIGH",
+      "location": "K02 §2.2 L43–54; K06 §2.4 L73–85",
+      "finding": "K02 marker uses fraction λ∈[0,1] and normal distance n∈±.05m; K06 marker uses u∈[−1,2], v∈[−1,1] dimensionless. Passing K06 marker to K02 may violate range. K02 additionally requires three radii and 11 keys; L54 ambiguous ten/eleven wording.",
+      "repair": "Agree canonical dependency projection using fixed valid marker/radii (or explicitly approved derivative-core interface), retain K06 material marker separately. No clipping or extra physics. Publish exact keys/units and conversion n=v*l only where representable; derived owner snapshot/run identity must be deterministic and documented. K02 fix key-count language.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-06",
+      "severity": "HIGH",
+      "location": "K03 §2.1–2.5, §5, K05 §1 L18",
+      "finding": "K03 compound dyad and inclined-guide range/continuous events lack approved ownership and independently executed inclined cases. Both drafts explicitly exclude compound acceleration; source coverage gap remains.",
+      "repair": "Recommend initial horizontal-guide, paused exact-point scope for K03 if coordinator accepts, keep inclined/sweep blocked until independent references and interval proof. Propose compound acceleration extension under K05 with K03 pose/velocity dependency, separate future scope, or explicitly defer with syllabus disposition. No duplicate four-bar or generic solver.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-07",
+      "severity": "HIGH",
+      "location": "K04 §2.2–2.6, §5 L182–202; K01 §2.4",
+      "finding": "IC static examples are defensible; live IC exact-zero/nonunique/infinite classifications and near-parallel intersections depend on certified K01 state. Geometric anchor alone is not a unique centre when relative twist is identically zero.",
+      "repair": "Keep static case study separate, use M03/K01 only after reviewed identity and uncertainty. Require exact proof for zero twist, exact parallel/coincident and structural direct anchors; uncertain class unresolved. Reserve assessment IDs/versions from Explore and prevent imported evidence from claiming independence.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-08",
+      "severity": "HIGH",
+      "location": "K01 §2.5 L110; K05 §2.5 L102; K06 §2.5 L103; K03 §2.5",
+      "finding": "Point validity does not certify a connected interval. Distinct proposed sweep algorithms and caps need owner evidence and performance review.",
+      "repair": "Use manual exact point inspection and disconnected plot markers until certified segments exist; no auto-crossing gaps, branch change, or time axis in instantaneous nonconstant-drive studies. Reuse owner event identities and strict query coordinates. Require boundary/next-representable, seam and cap-failure tests; no duplicate event solver.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-09",
+      "severity": "MEDIUM",
+      "location": "All §4 and §5",
+      "finding": "Graphical construction rubrics are substantive but inconsistent in scale convention and angle/endpoint limits. Several topics need shared generic primitives and exposure ledger. No common construction runtime yet.",
+      "repair": "Adopt explicit physical units per drawing-mm (or exact inverse labelled), calibrate per-method tolerances, record actual tool operations, geometric incidence and signed endpoint, zero-direction applicability and measurement error separately from analytic tolerance. Require keyboard equivalent, undo/reset, no hidden-answer leakage through table/plot/DOM/export; no new shared code.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-10",
+      "severity": "HIGH",
+      "location": "All §1 and §6; K0 private intake",
+      "finding": "All authors explicitly lacked coordinator private ledger. Private per-author intake/evidence not present in Git. Rights, syllabus and missing/conditional source cases unresolved.",
+      "repair": "Reconcile actual private registers with K0 ledger outside Git; re-open ambiguous visual givens, keep source-style static/out-of-domain examples distinct, retain source-rights restrictions. Record provenance, answer disposition, exact independent results, coverage and excluded gaps privately. No clearance or faculty approval inferred.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-11",
+      "severity": "HIGH",
+      "location": "K07 §2.3–2.5 and §5",
+      "finding": "M05 positive constant-speed, two topology-specific rays, right root and owner events; nominal references agree, but no runtime owner admission/derivative qualification. Static arbitrary reversal distinct from swept cases.",
+      "repair": "Keep separate static and live identities, owner query provenance and no mean-velocity substitution. Verify bound margins, zero CSL radius, coaxial WH, exact reversal versus zero slip and d=r singularity; demonstrate sign of slot rate and use owner event identity, not rounded angle. No M05 changes.",
+      "status": "OPEN"
+    },
+    {
+      "id": "K1-12",
+      "severity": "HIGH",
+      "location": "All §6; master Q3/Q4; K0 protocol",
+      "finding": "Phase A submissions are not accepted scope. No actual T1 independent named review, Phase B manuscripts/assets, model/native qualification, or source-rights decisions.",
+      "repair": "Keep all T0/T1 acceptance and Phase B blocked until explicit owner/coordinator scope decision, private intake reconciliation and applicable scientific/faculty review. Later implementation remains sequential; Q3a exception is M02–M08 only.",
+      "status": "OPEN"
+    }
+  ]
+}
