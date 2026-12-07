@@ -4957,7 +4957,7 @@
       "field": "centres/rates/velocity/ratio[2]",
       "sourceLine": 182,
       "expected": -0.066,
-      "actual": -0.06599999999999999,
+      "actual": -0.066,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -4977,7 +4977,7 @@
       "field": "centres/rates/velocity/ratio[4]",
       "sourceLine": 182,
       "expected": -0.8928571428571429,
-      "actual": -0.892857142857143,
+      "actual": -0.8928571428571429,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -4987,7 +4987,7 @@
       "field": "centres/rates/velocity/ratio[5]",
       "sourceLine": 182,
       "expected": 0.39285714285714285,
-      "actual": 0.3928571428571429,
+      "actual": 0.39285714285714285,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5037,7 +5037,7 @@
       "field": "centres/rates/velocity/ratio[10]",
       "sourceLine": 182,
       "expected": 0.19642857142857142,
-      "actual": 0.19642857142857145,
+      "actual": 0.19642857142857142,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5057,7 +5057,7 @@
       "field": "centres/rates/velocity/ratio[1]",
       "sourceLine": 183,
       "expected": 0.22666666666666668,
-      "actual": 0.22666666666666668,
+      "actual": 0.22666666666666666,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5087,7 +5087,7 @@
       "field": "centres/rates/velocity/ratio[4]",
       "sourceLine": 183,
       "expected": -1.08,
-      "actual": -1.0799999999999998,
+      "actual": -1.08,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5097,7 +5097,7 @@
       "field": "centres/rates/velocity/ratio[5]",
       "sourceLine": 183,
       "expected": 0.96,
-      "actual": 0.9599999999999999,
+      "actual": 0.96,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5137,7 +5137,7 @@
       "field": "centres/rates/velocity/ratio[9]",
       "sourceLine": 183,
       "expected": -0.0864,
-      "actual": -0.08639999999999999,
+      "actual": -0.0864,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5147,7 +5147,7 @@
       "field": "centres/rates/velocity/ratio[10]",
       "sourceLine": 183,
       "expected": 0.32,
-      "actual": 0.31999999999999995,
+      "actual": 0.32,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5167,7 +5167,7 @@
       "field": "centres/rates/velocity/ratio[1]",
       "sourceLine": 188,
       "expected": 0.12,
-      "actual": 0.12000000000000001,
+      "actual": 0.12,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5277,7 +5277,7 @@
       "field": "centres/rates/velocity/ratio[1]",
       "sourceLine": 192,
       "expected": -0.22666666666666668,
-      "actual": -0.22666666666666668,
+      "actual": -0.22666666666666666,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5307,7 +5307,7 @@
       "field": "centres/rates/velocity/ratio[4]",
       "sourceLine": 192,
       "expected": 1.08,
-      "actual": 1.0799999999999998,
+      "actual": 1.08,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5317,7 +5317,7 @@
       "field": "centres/rates/velocity/ratio[5]",
       "sourceLine": 192,
       "expected": -0.96,
-      "actual": -0.9599999999999999,
+      "actual": -0.96,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5357,7 +5357,7 @@
       "field": "centres/rates/velocity/ratio[9]",
       "sourceLine": 192,
       "expected": 0.0864,
-      "actual": 0.08639999999999999,
+      "actual": 0.0864,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5367,7 +5367,7 @@
       "field": "centres/rates/velocity/ratio[10]",
       "sourceLine": 192,
       "expected": 0.32,
-      "actual": 0.31999999999999995,
+      "actual": 0.32,
       "tolerance": 1e-12,
       "status": "PASS"
     },
@@ -5414,21 +5414,21 @@
     {
       "topic": "K04",
       "fixture": "F16",
-      "field": "far finite intersection[0]",
+      "field": "far finite intersection exact rational[0]",
       "sourceLine": 197,
-      "expected": -25,
-      "actual": -24.999999999999996,
-      "tolerance": 0,
-      "status": "FAIL"
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
     },
     {
       "topic": "K04",
       "fixture": "F16",
-      "field": "far finite intersection[1]",
+      "field": "far finite intersection exact rational[1]",
       "sourceLine": 197,
-      "expected": 0,
-      "actual": 0,
-      "tolerance": 0,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
       "status": "PASS"
     },
     {
@@ -7606,7 +7606,7 @@
       "fixture": "F22",
       "field": "independent rational vs jet w3",
       "sourceLine": null,
-      "expected": -5.038306451612902,
+      "expected": -5.038306451612903,
       "actual": -5.038306451612904,
       "tolerance": 1e-11,
       "status": "PASS"
@@ -7616,7 +7616,7 @@
       "fixture": "F22",
       "field": "independent rational vs jet w4",
       "sourceLine": null,
-      "expected": -1.3124999999999998,
+      "expected": -1.3125,
       "actual": -1.3125000000000002,
       "tolerance": 1e-11,
       "status": "PASS"
@@ -7626,20 +7626,20 @@
       "fixture": "F22",
       "field": "independent rational vs jet a3",
       "sourceLine": null,
-      "expected": null,
+      "expected": 32.429161111472425,
       "actual": 32.42916111147243,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
       "fixture": "F22",
       "field": "independent rational vs jet a4",
       "sourceLine": null,
-      "expected": null,
+      "expected": 22.045299899193548,
       "actual": 22.04529989919355,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
@@ -7666,40 +7666,40 @@
       "fixture": "F22",
       "field": "independent rational vs jet aB[0]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -2.25960798891129,
       "actual": -2.2596079889112906,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
       "fixture": "F22",
       "field": "independent rational vs jet aB[1]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -2.3058409778225806,
       "actual": -2.3058409778225806,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
       "fixture": "F22",
       "field": "independent rational vs jet aP[0]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -1.254303994455645,
       "actual": -1.254303994455645,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
       "fixture": "F22",
       "field": "independent rational vs jet aP[1]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -1.5189204889112902,
       "actual": -1.5189204889112906,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
@@ -7796,7 +7796,7 @@
       "fixture": "F22",
       "field": "independent rational vs jet n3[1]",
       "sourceLine": null,
-      "expected": -1.5738409778225808,
+      "expected": -1.5738409778225806,
       "actual": -1.5738409778225813,
       "tolerance": 1e-11,
       "status": "PASS"
@@ -7806,10 +7806,10 @@
       "fixture": "F22",
       "field": "independent rational vs jet t3[0]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -2.0106079889112904,
       "actual": -2.010607988911291,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
@@ -7846,20 +7846,20 @@
       "fixture": "F22",
       "field": "independent rational vs jet t4[0]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -2.42498298891129,
       "actual": -2.424982988911291,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
       "fixture": "F22",
       "field": "independent rational vs jet t4[1]",
       "sourceLine": null,
-      "expected": null,
+      "expected": -2.1163487903225806,
       "actual": -2.116348790322581,
       "tolerance": 1e-11,
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "topic": "K05",
@@ -12673,8 +12673,8 @@
     },
     {
       "topic": "K02",
-      "fixture": "interval division",
-      "field": "corner containment",
+      "fixture": "interval division 0.02/-0.000001/-0.00001",
+      "field": "exact rational corner containment",
       "sourceLine": null,
       "expected": true,
       "actual": true,
@@ -12683,8 +12683,8 @@
     },
     {
       "topic": "K02",
-      "fixture": "interval division",
-      "field": "corner containment",
+      "fixture": "interval division 0.02/-0.000001/0.00001",
+      "field": "exact rational corner containment",
       "sourceLine": null,
       "expected": true,
       "actual": true,
@@ -12693,13 +12693,103 @@
     },
     {
       "topic": "K02",
-      "fixture": "interval division",
-      "field": "corner containment",
+      "fixture": "interval division 0.02/0.000001/-0.00001",
+      "field": "exact rational corner containment",
       "sourceLine": null,
       "expected": true,
-      "actual": false,
+      "actual": true,
       "tolerance": null,
-      "status": "FAIL"
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division 0.02/0.000001/0.00001",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division -0.02/-0.000001/-0.00001",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division -0.02/-0.000001/0.00001",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division -0.02/0.000001/-0.00001",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division -0.02/0.000001/0.00001",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division 0.001/-0.0001/-0.00002",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division 0.001/-0.0001/0.00002",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division 0.001/0.0001/-0.00002",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
+    },
+    {
+      "topic": "K02",
+      "fixture": "interval division 0.001/0.0001/0.00002",
+      "field": "exact rational corner containment",
+      "sourceLine": null,
+      "expected": true,
+      "actual": true,
+      "tolerance": null,
+      "status": "PASS"
     },
     {
       "topic": "K06",
@@ -12779,9 +12869,9 @@
       "fail": 0
     },
     "K02": {
-      "checks": 219,
-      "pass": 218,
-      "fail": 1
+      "checks": 228,
+      "pass": 228,
+      "fail": 0
     },
     "K03": {
       "checks": 109,
@@ -12790,13 +12880,13 @@
     },
     "K04": {
       "checks": 52,
-      "pass": 51,
-      "fail": 1
+      "pass": 52,
+      "fail": 0
     },
     "K05": {
       "checks": 249,
-      "pass": 240,
-      "fail": 9
+      "pass": 249,
+      "fail": 0
     },
     "K06": {
       "checks": 260,
@@ -12809,118 +12899,7 @@
       "fail": 0
     }
   },
-  "failures": [
-    {
-      "topic": "K04",
-      "fixture": "F16",
-      "field": "far finite intersection[0]",
-      "sourceLine": 197,
-      "expected": -25,
-      "actual": -24.999999999999996,
-      "tolerance": 0,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet a3",
-      "sourceLine": null,
-      "expected": null,
-      "actual": 32.42916111147243,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet a4",
-      "sourceLine": null,
-      "expected": null,
-      "actual": 22.04529989919355,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet aB[0]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -2.2596079889112906,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet aB[1]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -2.3058409778225806,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet aP[0]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -1.254303994455645,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet aP[1]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -1.5189204889112906,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet t3[0]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -2.010607988911291,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet t4[0]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -2.424982988911291,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K05",
-      "fixture": "F22",
-      "field": "independent rational vs jet t4[1]",
-      "sourceLine": null,
-      "expected": null,
-      "actual": -2.116348790322581,
-      "tolerance": 1e-11,
-      "status": "FAIL"
-    },
-    {
-      "topic": "K02",
-      "fixture": "interval division",
-      "field": "corner containment",
-      "sourceLine": null,
-      "expected": true,
-      "actual": false,
-      "tolerance": null,
-      "status": "FAIL"
-    }
-  ],
+  "failures": [],
   "reserve": {
     "id": "F22",
     "problem": "K05-P006",
@@ -12954,21 +12933,21 @@
       "v": 0
     },
     "key": {
-      "w3": -5.038306451612902,
-      "w4": -1.3124999999999998,
-      "a3": null,
-      "a4": null,
+      "w3": -5.038306451612903,
+      "w4": -1.3125,
+      "a3": 32.429161111472425,
+      "a4": 22.045299899193548,
       "aA": [
         -0.249,
         -0.732
       ],
       "aB": [
-        null,
-        null
+        -2.25960798891129,
+        -2.3058409778225806
       ],
       "aBA": [
-        null,
-        null
+        -2.01060798891129,
+        -1.5738409778225806
       ],
       "vA": [
         -0.168,
@@ -12988,10 +12967,10 @@
       ],
       "n3": [
         0,
-        -1.5738409778225808
+        -1.5738409778225806
       ],
       "t3": [
-        null,
+        -2.0106079889112904,
         0
       ],
       "n4": [
@@ -12999,32 +12978,32 @@
         -0.1894921875
       ],
       "t4": [
-        null,
-        null
+        -2.42498298891129,
+        -2.1163487903225806
       ],
       "aP": [
-        null,
-        null
+        -1.254303994455645,
+        -1.5189204889112902
       ],
       "chi": 0.6575342465753425,
       "kappa": 2.6666666666666665
     },
     "exact": {
       "omega3": [
-        "-119952000000000000000000000000000000000000",
-        "23808000000000000000000000000000000000000"
+        "-2499",
+        "496"
       ],
       "omega4": [
-        "-31248000000000000000000000000000000000000",
-        "23808000000000000000000000000000000000000"
+        "-21",
+        "16"
       ],
       "alpha3": [
-        "318787974595519626354170411656982518824960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "9830287422474903167285612192915062259712000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        "15956185",
+        "492032"
       ],
       "alpha4": [
-        "216711634323729589399114009774291773554688000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "9830287422474903167285612192915062259712000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        "349903",
+        "15872"
       ]
     },
     "approval": "PENDING; static authored givens, no model run/cursor; keep reserved in all routes; no independent mastery until reviewer acceptance"
@@ -13086,7 +13065,15 @@
       "ep": 0.000001,
       "en": 0.00001,
       "bound": 0.0012500625031251563,
-      "maxCornerError": 0.0012500625031250934
+      "maxCornerError": 0.0012500625031251563,
+      "exactBound": [
+        "25",
+        "19999"
+      ],
+      "exactMax": [
+        "25",
+        "19999"
+      ]
     },
     {
       "p": -0.02,
@@ -13094,15 +13081,31 @@
       "ep": 0.000001,
       "en": 0.00001,
       "bound": 0.0012500625031251563,
-      "maxCornerError": 0.0012500625031250934
+      "maxCornerError": 0.0012500625031251563,
+      "exactBound": [
+        "25",
+        "19999"
+      ],
+      "exactMax": [
+        "25",
+        "19999"
+      ]
     },
     {
       "p": 0.001,
       "n": -0.4,
       "ep": 0.0001,
       "en": 0.00002,
-      "bound": 44.466666666666676,
-      "maxCornerError": 44.466666666666754
+      "bound": 44.46666666666667,
+      "maxCornerError": 44.46666666666667,
+      "exactBound": [
+        "667",
+        "15"
+      ],
+      "exactMax": [
+        "667",
+        "15"
+      ]
     }
   ],
   "graph": [
