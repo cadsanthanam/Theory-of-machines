@@ -1,0 +1,398 @@
+{
+  "artifact": "K2-F1 review-only dependency inventory; not a normative SSOT or authorization",
+  "manifestVersion": 1,
+  "baseline": "013b0971e00f07ffc0dfa126e0bf39f98e94adfd",
+  "commonAuthoringBase": "e80017572d79aa7cd6e55c9cc180c2998b7f9f22",
+  "master": {
+    "version": "0.9.1",
+    "blob": "92fafb302df890c631cbe05f70ec4aeeccde919b"
+  },
+  "upstreamCommit": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+  "tupleFormat": [
+    "modelId",
+    "version",
+    "schemaVersion",
+    "convention"
+  ],
+  "topics": [
+    {
+      "id": "K01",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "commit": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "blob": "39cab077f11b8a6cf2ba789864e769212a71e70d",
+      "retrievedLineCount": 251,
+      "aheadOfK0": 4,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K01-relative-velocity-four-bar/SSOT.md"
+      ],
+      "models": [
+        [
+          "K01-planar-four-bar-velocity-exact",
+          "0.2.0-draft",
+          2,
+          "planar-ccw-x-right-y-up"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K02",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "commit": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "blob": "76cb0ae48158720b95b037ac67e187dbdbbf82df",
+      "retrievedLineCount": 305,
+      "aheadOfK0": 3,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K02-slider-crank-velocity/SSOT.md"
+      ],
+      "models": [
+        [
+          "k02-rrrp-velocity",
+          "0.1.0",
+          1,
+          "k02-m04-frame-ccw-v1"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K03",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "commit": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "blob": "5a27d5a3e9414fc7fbe75d61e62191576959e439",
+      "retrievedLineCount": 234,
+      "aheadOfK0": 3,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K03-compound-linkage-velocity/SSOT.md"
+      ],
+      "models": [
+        [
+          "K03-fourbar-horizontal-guide-point",
+          "0.1.0-draft",
+          1,
+          "planar-ccw-x-right-y-up"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K04",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "commit": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "blob": "e5e0df732a66bbef6cb5cf8b1ee06e064747f789",
+      "retrievedLineCount": 237,
+      "aheadOfK0": 3,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K04-instantaneous-centres/SSOT.md"
+      ],
+      "models": [
+        [
+          "K04-ic-static",
+          "0.1.0-draft",
+          1,
+          "planar-ccw-x-right-y-up"
+        ],
+        [
+          "K04-ic-four-bar",
+          "0.2.0-draft",
+          1,
+          "planar-ccw-x-right-y-up"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K05",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "commit": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "blob": "55000fd022e30085a9d3e000ffb9ec24b2de7a12",
+      "retrievedLineCount": 261,
+      "aheadOfK0": 3,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K05-four-bar-acceleration/SSOT.md"
+      ],
+      "models": [
+        [
+          "K05-planar-four-bar-acceleration-exact",
+          "0.2.0-draft",
+          1,
+          "planar-ccw-x-right-y-up"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K06",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "commit": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "blob": "16a95fa3957503f67a4810ab229f95af9f6ef1c1",
+      "retrievedLineCount": 277,
+      "aheadOfK0": 3,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K06-slider-crank-acceleration/SSOT.md"
+      ],
+      "models": [
+        [
+          "k06-frame-acceleration",
+          "0.1.0",
+          1,
+          "m04-planar-ground-v1"
+        ],
+        [
+          "k06-centered-two-term",
+          "0.1.0",
+          1,
+          "m04-planar-ground-v1"
+        ]
+      ],
+      "approval": "not granted"
+    },
+    {
+      "id": "K07",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "commit": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "blob": "6658dcbbea0081de04803a18b597f7cd2281e3cd",
+      "retrievedLineCount": 280,
+      "aheadOfK0": 2,
+      "behindK0": 0,
+      "changedPaths": [
+        "topics/K07-coriolis-acceleration/SSOT.md"
+      ],
+      "models": [
+        [
+          "K07-RADIAL",
+          "0.2.0",
+          1,
+          "K07-xy-ccw-v1"
+        ],
+        [
+          "K07-CSL",
+          "0.2.0",
+          1,
+          "K07-xy-ccw-v1"
+        ],
+        [
+          "K07-WH",
+          "0.2.0",
+          1,
+          "K07-xy-ccw-v1"
+        ]
+      ],
+      "approval": "not granted"
+    }
+  ],
+  "upstream": [
+    {
+      "id": "M03",
+      "model": [
+        "M03-planar-four-bar-exact",
+        "1.3.0-draft",
+        1,
+        "planar-ccw-x-right-y-up"
+      ],
+      "path": "topics/M03-four-bar/",
+      "blobs": {
+        "SSOT.md": "fb01a8dbaa1ad427b377e02f3f9f25982b11f976",
+        "model.ts": "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f",
+        "domain.ts": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b"
+      },
+      "blocker": "Versioned outward position bounds, exact event/coordinate and zero certificates; no native qualification."
+    },
+    {
+      "id": "M04",
+      "model": [
+        "m04-rrrp-position",
+        "0.1.0",
+        1,
+        "m04-planar-ground-v1"
+      ],
+      "path": "topics/M04-single-slider-crank-inversions/",
+      "blobs": {
+        "SSOT.md": "59d1d0be96f8fe5e6839cedc65d0ad6f5dde46fd",
+        "model.ts": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+        "numeric.ts": "e28d5efa740818eb1d2c048077e69bcdb387995a"
+      },
+      "blocker": "Native owner enclosure/event/alias qualification including near-root and exact-zero/sign evidence; consumer propagation qualification."
+    },
+    {
+      "id": "M05",
+      "models": [
+        [
+          "M05-CSL",
+          "0.1.0",
+          1,
+          "M05-xy-ccw-v1"
+        ],
+        [
+          "M05-WH",
+          "0.1.0",
+          1,
+          "M05-xy-ccw-v1"
+        ]
+      ],
+      "path": "topics/M05-quick-return-mechanisms/",
+      "blobs": {
+        "SSOT.md": "0cef2ec241e2c5f671f1a38bf907dc08e6f68fb3",
+        "model.ts": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+        "run.ts": "223b7c37e4098c4795476f3f3e6e5bc839837b02"
+      },
+      "blocker": "Certified owner geometry/coordinate/event semantics and derivative-consumer enclosure qualification; no native qualification."
+    }
+  ],
+  "edges": [
+    {
+      "owner": "M03",
+      "consumer": "K01",
+      "scope": "pose, event semantics and outward coordinate certificates",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M03",
+      "consumer": "K03",
+      "scope": "same projected M03 pose/provenance through K01",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M03",
+      "consumer": "K04",
+      "scope": "same projected M03 pose/provenance through K01",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M03",
+      "consumer": "K05",
+      "scope": "same M03 pose/provenance through K01",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "K01",
+      "consumer": "K03",
+      "scope": "first derivative of four-bar core",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "K01",
+      "consumer": "K04",
+      "scope": "live four-bar first derivative and twist",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "K01",
+      "consumer": "K05",
+      "scope": "first derivative prerequisite for acceleration",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M04",
+      "consumer": "K02",
+      "scope": "frame pose and public certified quantities",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M04",
+      "consumer": "K06",
+      "scope": "same frame geometry/provenance through K02",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "K02",
+      "consumer": "K06",
+      "scope": "x_q and signed velocity, rate and bounds",
+      "status": "proposed; not qualified"
+    },
+    {
+      "owner": "M05",
+      "consumer": "K07",
+      "scope": "mode-specific pose/events for CSL/WH only",
+      "status": "proposed; not qualified"
+    }
+  ],
+  "acyclicity": {
+    "method": "Kahn topological sort of all ten topic nodes and eleven scientific dependency/provenance edges",
+    "passed": true,
+    "order": [
+      "M03",
+      "M04",
+      "M05",
+      "K01",
+      "K02",
+      "K07",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+    ]
+  },
+  "nonRuntimeReferences": [
+    "K02 to K03 pedagogy only",
+    "K02 and K05 to K07 pedagogy only",
+    "K02 document referencing K06 for projection agreement is not a runtime reverse edge",
+    "Future compound acceleration excluded; no K03 to K05 runtime edge"
+  ],
+  "k01": {
+    "proposedQuery": "queryVelocity(verifiedK01Run,thetaRad)",
+    "params": [
+      "ownerParametersSI",
+      "omega2RadPerS"
+    ],
+    "ownerParams": [
+      "lengthsSI",
+      "groundIndex",
+      "inputIndex",
+      "branch",
+      "couplerU",
+      "couplerV"
+    ],
+    "config": [
+      "ownerBinding",
+      "derivativePolicyId",
+      "sampleStepRad"
+    ],
+    "policyId": "K01-first-derivative-admission-v1-draft",
+    "sampleStepRad": 0.017453292519943295,
+    "canonicalRate": "k=round(10*omega), abs(10*omega-k)<=1e-9 and abs(k)<=1000, store k/10 and normalize -0",
+    "conditioning": "Certified regular owner and chiLo>0.020000001; chiHi<0.019999999 ill-conditioned; otherwise unresolved; missing certificate blocks before guard evaluation.",
+    "consumerProjections": {
+      "K03": "[g,r,b,c], roles 1/2, s_B, marker 0,0; rate ±20 in 0.1 steps",
+      "K04": "roles 1/2, marker .5,0; rate ±10 in .5 steps",
+      "K05": "complete identical owner parameters, rate ±20 in .5 steps"
+    },
+    "K05Additional": "sLo>0.2000000001 after successful K01; sHi<=0.1999999999 excluded; otherwise unresolved; graphical s>=.5; no override"
+  },
+  "k02k06": {
+    "ownerProjectionKeys": [
+      "mode",
+      "r",
+      "l",
+      "e",
+      "branch"
+    ],
+    "k02Projection": {
+      "mode": "frame",
+      "r": "r",
+      "l": "l",
+      "e": "e",
+      "branch": "branch",
+      "omega": "w",
+      "pointFraction": 0,
+      "pointNormal": 0,
+      "radiusO": 0,
+      "radiusA": 0,
+      "radiusB": 0
+    },
+    "keyCount": 11,
+    "canonicalization": "signed zero normalized; same stored SI values, no clipping or approximating",
+    "ownerDerivative": "x_q m/rad; U=omega*x_q m/s, no U/omega",
+    "consumerDerivative": "x_qq m/rad^2; a_Bx=x_qq*w^2+x_q*a m/s^2",
+    "identity": "same verified owner pose and exact cursor, K02 projection run ID and version; acceleration, drive, marker do not affect projection",
+    "futureApproval": "not granted"
+  },
+  "certificateState": "missing/unqualified; no generated run IDs or bounds",
+  "scope": "Manual point inspection only, no connected derivative intervals or runtime integration; amendments are separately proposed and not applied."
+}
