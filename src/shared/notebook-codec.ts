@@ -98,6 +98,8 @@ export interface SpatialEvidenceDiagram {
 export interface PlanarEvidenceDiagram {
   frame:'xy'; unit:'m'; label:string; origin:readonly [number,number];
   anchors:readonly (readonly [number,number])[]; anchorLabels:readonly string[];
+  // Owner-defined diagram topology: 0 = origin, 1..N = anchors. Never infer physical links.
+  originLabel?:string; edges?:readonly (readonly [number,number])[];
 }
 export type EvidenceDiagram=SpatialEvidenceDiagram|PlanarEvidenceDiagram;
 export interface NotebookPresentation {

@@ -126,7 +126,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
    assert(exact(d,[...common,'observationKind','capture','explanation'])&&typeof d.explanation==='string'&&d.explanation.trim().length>0&&d.explanation.length<=2000,'Invalid exploration observation.');
    const v=await validateCapture(d.capture);
    rows.push(['Objective','Construct and measure a static pivot'],['Centre (m)',v.result.centerSI.join(', ')],['Radius (m)',String(v.result.radiusSI)],['Run identity',v.run.runId],['Observation',String(d.explanation)],['Assumptions','Ideal planar rigid pin; positional fit only.']);
-   return {historical:false,summary:'Static exploration observation',rows,csvText:staticCsv([v],[])};
+   return {historical:false,summary:'Static exploration observation',rows,csvText:staticCsv([v],[]),diagrams:[{frame:'xy',unit:'m',label:'Re-solved static pivot and target positions',origin:v.result.centerSI,originLabel:'Pivot',anchors:v.run.input.parametersSI.pointsSI,anchorLabels:v.run.input.parametersSI.pointsSI.map((_,i)=>'P'+(i+1))}]};
   }
   assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation','observed']),'Invalid observation record.');
   assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');

@@ -11,3 +11,12 @@ it('rejects invalid recorded coordinates',()=>{
  expect(()=>planarProjection({...diagram,anchors:[[Infinity,1]]})).toThrow();
  expect(()=>planarProjection({...diagram,anchorLabels:[]})).toThrow();
 });
+
+it('preserves explicit owner topology and does not invent a connection to an observation point',()=>{
+ const p=planarProjection({...diagram,edges:[[1,2]]});
+ expect(p.segments).toEqual([[p.anchors[0],p.anchors[1]]]);
+ expect(planarProjection({...diagram,edges:[]}).segments).toEqual([]);
+ expect(()=>planarProjection({...diagram,edges:[[0,3]]})).toThrow();
+ expect(()=>planarProjection({...diagram,edges:[[1,1]]})).toThrow();
+ expect(()=>planarProjection({...diagram,edges:[[0,1.5]]})).toThrow();
+});

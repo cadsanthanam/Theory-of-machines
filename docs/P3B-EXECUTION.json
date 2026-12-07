@@ -35,5 +35,52 @@
     "three build modes",
     "three-browser Playwright",
     "full scientific and source-rights qualification"
-  ]
+  ],
+  "m03": {
+    "sourceCommit": "271a51b7c2fe1f417fdcc5ab919687a8624c3770",
+    "fixture": {
+      "current": 61,
+      "historical": 24,
+      "assertions": 3616,
+      "maxPointErrorM": 2.0816681711721685e-17,
+      "maxAngleErrorRad": 8.881784197001252e-16,
+      "maxResidualM": 2.7755575615628914e-17
+    },
+    "watt": {
+      "assertions": 30168,
+      "geometries": 18,
+      "windows": 72,
+      "poses": 2898,
+      "maxPointErrorM": 1.5265566588595902e-16,
+      "maxClosureM": 1.1102230246251565e-16,
+      "maxSampleMetricErrorM": 6.938893903907228e-17,
+      "maxRefinementM": 0
+    },
+    "sessionChecks": 64,
+    "learningChecks": 89,
+    "failures": 0
+  },
+  "m04": {
+    "sourceCommit": "271a51b7c2fe1f417fdcc5ab919687a8624c3770",
+    "method": "repository isolated type erasure; exact pinned independent reference files, no claim of full-domain proof",
+    "firstHarnessAttempt": "SyntaxError before assertions due to overly broad export removal in invoking harness; corrected to line-anchored export removal",
+    "records": 141,
+    "fields": 2109,
+    "status": 267,
+    "policy": 22,
+    "unavailableRunFields": 33,
+    "conditional": 1,
+    "adjacent": 16,
+    "unadmittedPolicyDeferred": 1,
+    "highPrecision": {
+      "poseCases": 8,
+      "fields": 124,
+      "bounds": 124,
+      "eventEnclosures": 12,
+      "aliases": 12,
+      "runCount": 10
+    },
+    "topologyChecks": 245,
+    "failures": 0
+  }
 }
