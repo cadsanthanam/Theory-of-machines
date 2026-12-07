@@ -1,0 +1,286 @@
+{
+  "schema": "tomm-k2-f1-r2-review-manifest-v1",
+  "status": "ALL_24_IDENTIFIED_SPECIFICATION_AMENDMENTS_IMPLEMENTED_IN_ISOLATED_DRAFTS_NOT_APPROVED_R3_REQUIRED",
+  "reviewBase": "5dc691b6ee6c2f03a163b98cb0b2e4985ff34562",
+  "amendmentRegisterBlob": "9c9fa74ed9b249991fc8391c189d1c67c8b8a6bc",
+  "masterBlob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
+  "upstreamP3B": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+  "topics": [
+    {
+      "id": "K01",
+      "originalCommit": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "originalBlob": "39cab077f11b8a6cf2ba789864e769212a71e70d",
+      "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "lines": 251,
+      "modifiedLines": 4,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "ownerCandidatePins": [],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K02",
+      "originalCommit": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "originalBlob": "76cb0ae48158720b95b037ac67e187dbdbbf82df",
+      "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "lines": 305,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A04",
+        "A05"
+      ],
+      "ownerCandidatePins": [],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K03",
+      "originalCommit": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "originalBlob": "5a27d5a3e9414fc7fbe75d61e62191576959e439",
+      "commit": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+      "blob": "52737cbdda9c03a03e2508c822e682144ad5ab5b",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k03",
+      "lines": 234,
+      "modifiedLines": 6,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K04",
+      "originalCommit": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "originalBlob": "e5e0df732a66bbef6cb5cf8b1ee06e064747f789",
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "lines": 237,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K05",
+      "originalCommit": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "originalBlob": "55000fd022e30085a9d3e000ffb9ec24b2de7a12",
+      "commit": "634605561e6830406b63aa81bf90e86ccd90cff2",
+      "blob": "a619ba1acc2d9d3674100078f75144e13bf00415",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k05",
+      "lines": 261,
+      "modifiedLines": 9,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K01",
+          "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+          "blob": "d857725c7327ee7409dc29144902e923aba02b88"
+        }
+      ],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K06",
+      "originalCommit": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "originalBlob": "16a95fa3957503f67a4810ab229f95af9f6ef1c1",
+      "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "lines": 277,
+      "modifiedLines": 9,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A21",
+        "A22"
+      ],
+      "ownerCandidatePins": [
+        {
+          "id": "K02",
+          "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+          "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e"
+        }
+      ],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "K07",
+      "originalCommit": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "originalBlob": "6658dcbbea0081de04803a18b597f7cd2281e3cd",
+      "commit": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+      "blob": "9a47c4c9cf6203249a32f9a2a6f4dcfbc0ac3d90",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "branch": "repair/kinematics-k2-f1-r2-k07",
+      "lines": 280,
+      "modifiedLines": 5,
+      "ahead": 1,
+      "behind": 0,
+      "amendments": [
+        "A23",
+        "A24"
+      ],
+      "ownerCandidatePins": [],
+      "status": "IMPLEMENTED_IN_ISOLATED_DRAFT_NOT_APPROVED"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "M03",
+      "M04",
+      "M05",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07"
+    ],
+    "edges": [
+      [
+        "M03",
+        "K01"
+      ],
+      [
+        "M03",
+        "K03"
+      ],
+      [
+        "M03",
+        "K04"
+      ],
+      [
+        "M03",
+        "K05"
+      ],
+      [
+        "K01",
+        "K03"
+      ],
+      [
+        "K01",
+        "K04"
+      ],
+      [
+        "K01",
+        "K05"
+      ],
+      [
+        "M04",
+        "K02"
+      ],
+      [
+        "M04",
+        "K06"
+      ],
+      [
+        "K02",
+        "K06"
+      ],
+      [
+        "M05",
+        "K07"
+      ]
+    ],
+    "topologicalOrder": [
+      "M03",
+      "M04",
+      "M05",
+      "K01",
+      "K02",
+      "K07",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+    ]
+  },
+  "notes": [
+    "No normative authority; use the exact topic SSOTs and Master.",
+    "K02 historical K06 cross-reference is NOT a reverse runtime or repinning edge.",
+    "A08/A15 refined to match R1 missing-certificate status, A12 uses consistent induced norm and SI scaling, A22 propagates actual K02 singular status for both compatibility cases. A06/A10/A13 re-pin R1 K01; K06 pins R1 K02.",
+    "K07 actual event records and ordinary represented quadrature are distinct; exact semantic slip-zero points deferred; max initial 363 distinct points, future cap 365.",
+    "R2 additional replacements: 26 including 5 document revision updates; exact anchor and reverse-reconstruction checks before writes.",
+    "No original authoring branches, R1 branches, F1 review branch, P3B, development, production runtime, master or workflow changed. No CI dispatch; push-triggered runs for five R2 commits checked zero."
+  ],
+  "reference": {
+    "r1": {
+      "assertions": 2449,
+      "failures": 0,
+      "rerunByteIdentical": true,
+      "sha256": "af1ea199ae19f7ae69675b9caf423a94d5843b5e269e78a9ba21aefe2eccfb39"
+    },
+    "r2": {
+      "assertions": 3512,
+      "failures": 0,
+      "counts": {
+        "K03": 192,
+        "K04": 389,
+        "K05": 652,
+        "K03/K05": 5,
+        "K06": 1772,
+        "K07": 502
+      },
+      "scriptSha256": "701bed52bdd9663e2067a078e36de0afde8c5b948ff736f85f27c564e6ce4449",
+      "resultsSha256": "e2163cb81ef7e0efc93b1bc4fc9b83d1928ce0a9f165a35273b13c5a3ceac0c0",
+      "artifactLocation": "off-repository supplied in conversation; no native qualification claim"
+    }
+  },
+  "limitations": [
+    "Complete files retrieved and programmatically scanned, affected scientific contracts and sections inspected; not exhaustive line-by-line semantic re-audit of all learner, rubric, fixture and upstream source content.",
+    "Selected independent calculations and approximation sampling, not every published numeric key, certified interval arithmetic or native runtime verification.",
+    "R3 cumulative re-audit, independent faculty/science approval, private coordinator ledger/rights and approved scope remain open.",
+    "M03/M05 missing public approved component enclosures and semantic certificates; M04 candidate outward bounds not natively qualified; P3B native gates open. No Phase B/K2-F4/runtime authorization inferred."
+  ]
+}
