@@ -1,0 +1,120 @@
+{
+  "schema": "r3c-a-checkpoint-v1",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "branch": "review/kinematics-k2-f1-r3c",
+  "scope": "WP01–WP03 only",
+  "disposition": "PARTIAL_CHECKPOINT_NOT_CLOSED",
+  "workPackages": {
+    "WP01": {
+      "status": "TEXTUAL_LINEAGE_RECONCILED_HISTORICAL_R1_R2_EXECUTION_BLOCKED",
+      "patches": 12,
+      "amendments": 24,
+      "replayedTopics": 7,
+      "exact": 17,
+      "refined": 7
+    },
+    "WP02": {
+      "status": "STRUCTURED_AND_MANUAL_CANDIDATE_INVENTORY_PARTIAL",
+      "sourceLines": 1853,
+      "structuredRecords": 8378,
+      "namedFields": 1105,
+      "explicitUnresolvedFields": 114,
+      "distinctProblemIds": 59,
+      "versionRecords": 64,
+      "assessmentTargetGroups": 394,
+      "remaining": "Full retrieval and structured processing are complete; manual semantic atomization of every equation, intermediate, shorthand, case inheritance, rubric, evidence requirement and exact applicability is not complete. Counts are candidates, not atomic coverage. K04 requires dedicated field expansion; source excerpts and target groups are not independently verified answers."
+    },
+    "WP03": {
+      "status": "REPRESENTATIVE_REFERENCE_INFRASTRUCTURE_QUALIFICATION_PASS",
+      "tests": 67,
+      "negativeControls": 18,
+      "precisionDigits": [
+        80,
+        120,
+        160
+      ],
+      "limitations": "No formal outward transcendental enclosure, topic-wide comparison, actual native or faculty qualification. Historical Python reference reproduced separately; new checker uses JavaScript BigInt."
+    }
+  },
+  "remaining": [
+    "R1/R2 original scripts/full result reproduction unavailable; raw transfer failed, R1 summary recovered; R3 actual byte-identical rerun retained.",
+    "WP02 unresolved-field records and additional unatomized prose/groups/inherited values require exact manual expansion. Assessment target mappings are provisional, not all answers decomposed.",
+    "Master and public owner pin reads/targeted interface review performed; complete clause-by-clause independent scientific review of all seven SSOTs, and all relevant governing rules, remains incomplete.",
+    "R3B audit defects cannot be resolved by relying on historical assertions; new qualification tests validate representative checker behavior only.",
+    "Source-rights and independent faculty review pending; no topic SSOT change, runtime admission, Phase B, K2-F4 or CI authorization."
+  ],
+  "approval": "NONE; stop at A",
+  "reviewedMaster": {
+    "commit": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+    "blob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
+    "clauses": [
+      "P1",
+      "P2",
+      "P3",
+      "A3",
+      "L1–L4",
+      "U7",
+      "U10",
+      "S1–S5",
+      "E1–E2",
+      "Q3",
+      "Q3a",
+      "Q4"
+    ],
+    "scope": "Relevant governance and public API excerpts reviewed; no approval expansion."
+  },
+  "ownerPins": {
+    "M03": {
+      "commit": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "files": [
+        [
+          "topics/M03-four-bar/SSOT.md",
+          "fb01a8dbaa1ad427b377e02f3f9f25982b11f976"
+        ],
+        [
+          "topics/M03-four-bar/model.ts",
+          "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f"
+        ],
+        [
+          "topics/M03-four-bar/domain.ts",
+          "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b"
+        ]
+      ],
+      "review": "FourBarQuery coordinates/branch/closure residual; no certified per-coordinate enclosure in query type. Domain exports event kind and feasible sides; nearEvent is not an exact derivative certificate."
+    },
+    "M04": {
+      "commit": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "files": [
+        [
+          "topics/M04-single-slider-crank-inversions/SSOT.md",
+          "59d1d0be96f8fe5e6839cedc65d0ad6f5dde46fd"
+        ],
+        [
+          "topics/M04-single-slider-crank-inversions/model.ts",
+          "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c"
+        ],
+        [
+          "topics/M04-single-slider-crank-inversions/numeric.ts",
+          "e28d5efa740818eb1d2c048077e69bcdb387995a"
+        ]
+      ],
+      "review": "Pose has quantityValidity, errorBounds, locallyDifferentiable, eventId. Event has physicalId, symbolic definition, outward angle enclosure, feasible sides and branch type. Distinguish exact meeting, singular nonunique/incompatible derivative, ordinary coordinate and uncertified enclosure."
+    },
+    "M05": {
+      "commit": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "files": [
+        [
+          "topics/M05-quick-return-mechanisms/SSOT.md",
+          "0cef2ec241e2c5f671f1a38bf907dc08e6f68fb3"
+        ],
+        [
+          "topics/M05-quick-return-mechanisms/model.ts",
+          "33ecd35069aa1d44b2c8219d79d32213e0da9a3d"
+        ]
+      ],
+      "review": "CSL/WH modes, reversal phase, owner geometry and ordinary Math.sin/cos query. Reversal event is not evidence of zero slot-relative velocity. No inferred owner certificate from a static bearing exercise."
+    }
+  },
+  "workload": "TOPIC-WORKLOAD.json",
+  "verification": "Post-commit branch/ref/diff readback required; commit cannot self-contain its own hash."
+}

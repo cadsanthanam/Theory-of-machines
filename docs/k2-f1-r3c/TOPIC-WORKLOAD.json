@@ -1,0 +1,289 @@
+{
+  "schema": "r3c-topic-workload-v1",
+  "baseline": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+  "entryAndCompletion": {
+    "entry": [
+      "Coordinator explicitly accepts finished atomic semantic inventory and the pinned checkpoint prerequisites; do not treat this partial register as that approval.",
+      "Freeze typed effective input records, stable quantity IDs and explicit independent expected-source provenance; expand every composite, inherited, grouped and conditional field before executing its verification."
+    ],
+    "completion": [
+      "Every atomic obligation mapped to exact source blob/range; no unmatched row, unknown required value, omitted subquestion or unresolved applicability; resolve duplicate/grouped records by explicit identity map.",
+      "Independent oracle comparison for each applicable field: exact rational/symbolic when possible, otherwise justified per-field absolute/relative budget, precision escalation and independent method; distinguish reference math from native tests.",
+      "All classification cases include signed branch, coordinate identity, feasibility, rank/compatibility, event and certificate semantics as applicable; rejection of deliberately corrupted answer and missing required fields.",
+      "Each pedagogical construction and problem/version target checked, including directions, scale, measurement tolerance, assessment exposure and source clearance; no invented missing answer.",
+      "Report failures or blocked fields individually; no silent exclusion or blanket pass. Any SSOT change needs separate authorized isolated repair and new pin/review; no runtime code, CI or deployment by this checkpoint.",
+      "Independent faculty, source-rights, owner-admission and native production statuses remain separate; a mathematical reference pass alone cannot approve Phase B."
+    ]
+  },
+  "sequence": [
+    {
+      "checkpoint": "B",
+      "topics": [
+        "K01",
+        "K02"
+      ]
+    },
+    {
+      "checkpoint": "C",
+      "topics": [
+        "K03",
+        "K04",
+        "K05"
+      ],
+      "after": "reviewed K01"
+    },
+    {
+      "checkpoint": "D",
+      "topics": [
+        "K06"
+      ],
+      "after": "reviewed K02"
+    },
+    {
+      "checkpoint": "E",
+      "topics": [
+        "K07"
+      ],
+      "after": "A entry requirements; pinned M05 public contract"
+    }
+  ],
+  "topics": [
+    {
+      "id": "K01",
+      "checkpoint": "B",
+      "pin": {
+        "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+        "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+        "path": "topics/K01-relative-velocity-four-bar/SSOT.md"
+      },
+      "dependencies": [
+        "M03"
+      ],
+      "structuredCandidateRecords": 1068,
+      "namedFixtureFields": 164,
+      "explicitUnresolvedFields": 47,
+      "assessmentRecords": [
+        "K01-P001",
+        "K01-P002",
+        "K01-P003",
+        "K01-P004",
+        "K01-P005",
+        "K01-P006"
+      ],
+      "assessmentTargetGroups": 43,
+      "obligationRegister": "semantic/K01.json",
+      "work": [
+        "Resolve F00–F23, all branch/drive/offset/fixture variants and exact vs rounded givens; velocity closure, independent derivative, determinant and conditioning; all geometric and component answer keys; zero drive, tangent and near-event, offset sign; scale and polygon grading, all six problems."
+      ],
+      "blocker": "M03 position enclosure and proposed K01 derivative interface/admission.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K02",
+      "checkpoint": "B",
+      "pin": {
+        "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+        "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+        "path": "topics/K02-slider-crank-velocity/SSOT.md"
+      },
+      "dependencies": [
+        "M04"
+      ],
+      "structuredCandidateRecords": 1456,
+      "namedFixtureFields": 242,
+      "explicitUnresolvedFields": 29,
+      "assessmentRecords": [
+        "K02-P001",
+        "K02-P002",
+        "K02-P003",
+        "K02-P004",
+        "K02-P005",
+        "K02-P006",
+        "K02-P007",
+        "K02-P008",
+        "K02-P009",
+        "K02-P010",
+        "K02-P011"
+      ],
+      "assessmentTargetGroups": 80,
+      "obligationRegister": "semantic/K02.json",
+      "work": [
+        "Resolve F01–F31 and all branch/mode/boundary variants, all 11 problems; signed piston/rod rates; point velocity and minimum speed including structural all-minimizer classification; rubbing speeds and radii, no diameter substitution; tangent compatibility with full coefficient/augmented matrix; strict frame and event semantics, graphical construction and out-of-domain static exercises."
+      ],
+      "blocker": "Owner error bounds, quantityValidity and local differentiability must be evaluated with exact provenance; no threshold-based zero classification.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K03",
+      "checkpoint": "C",
+      "pin": {
+        "commit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+        "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+        "path": "topics/K03-compound-linkage-velocity/SSOT.md"
+      },
+      "dependencies": [
+        "M03",
+        "K01"
+      ],
+      "structuredCandidateRecords": 1180,
+      "namedFixtureFields": 182,
+      "explicitUnresolvedFields": 21,
+      "assessmentRecords": [
+        "K03-P001",
+        "K03-P002",
+        "K03-P003",
+        "K03-P004",
+        "K03-P005",
+        "K03-P006",
+        "K03-P007"
+      ],
+      "assessmentTargetGroups": 71,
+      "obligationRegister": "semantic/K03.json",
+      "work": [
+        "Resolve F01–F21, S01–S04, guard and branch variants; reconstruct all compound geometry and full closure equations, signed rates, rank and incompatibility; verify all seven problems and polygon stages. Validate K01 certificate precedence and missing vs wide enclosure; freeze dependency on reviewed K01 candidate before consumer verification."
+      ],
+      "blocker": "K01 derivative contract remains proposed; upstream certificate missing cannot be substituted by offline geometry.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K04",
+      "checkpoint": "C",
+      "pin": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md"
+      },
+      "dependencies": [
+        "M03",
+        "K01"
+      ],
+      "structuredCandidateRecords": 891,
+      "namedFixtureFields": 0,
+      "explicitUnresolvedFields": 0,
+      "assessmentRecords": [
+        "K04-P001",
+        "K04-P002",
+        "K04-P003",
+        "K04-P004",
+        "K04-P005",
+        "K04-P006",
+        "K04-P007",
+        "K04-P008",
+        "K04-P009",
+        "K04-P010"
+      ],
+      "assessmentTargetGroups": 62,
+      "obligationRegister": "semantic/K04.json",
+      "work": [
+        "Atomize F01–F16 and V01–V06, classify six unordered pairs with typed finite/infinite/nonunique/undetermined IC; preserve actual anchor versus unique centre distinction; determinant, relative twist, signed velocity ratio and constructed lines/intersections; all ten problems, including protected F11 P007–P009 group and F12 pair reversal."
+      ],
+      "blocker": "No named-fixture-field expansion in first structured extraction; explicit manual expansion required before comparison. K01 owner-dependent admission remains open.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K05",
+      "checkpoint": "C",
+      "pin": {
+        "commit": "3454c1dcdb0266f348472d3809ecdf28dc255022",
+        "blob": "9fbb28edc758e1889c50b1896125d8677b052703",
+        "path": "topics/K05-four-bar-acceleration/SSOT.md"
+      },
+      "dependencies": [
+        "M03",
+        "K01"
+      ],
+      "structuredCandidateRecords": 1185,
+      "namedFixtureFields": 173,
+      "explicitUnresolvedFields": 11,
+      "assessmentRecords": [
+        "K05-P001",
+        "K05-P002",
+        "K05-P003",
+        "K05-P004",
+        "K05-P005",
+        "K05-P006"
+      ],
+      "assessmentTargetGroups": 48,
+      "obligationRegister": "semantic/K05.json",
+      "work": [
+        "Resolve F01–F22 including F02b; exact drive acceleration and velocity closure; component/radial/tangential derivations and every polygon intermediate; signed angular accelerations, offset point; F22 exact rational reserve, independent from earlier assessment exposure; verify six problems and negative-input-acceleration zero-speed misconception."
+      ],
+      "blocker": "K01 derivative and missing/wide conditioning; F22 faculty/science and coordinator approval.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K06",
+      "checkpoint": "D",
+      "pin": {
+        "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+        "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+        "path": "topics/K06-slider-crank-acceleration/SSOT.md"
+      },
+      "dependencies": [
+        "M04",
+        "K02"
+      ],
+      "structuredCandidateRecords": 1351,
+      "namedFixtureFields": 252,
+      "explicitUnresolvedFields": 6,
+      "assessmentRecords": [
+        "K06-P001",
+        "K06-P002",
+        "K06-P003",
+        "K06-P004-v1",
+        "K06-P005-v1",
+        "K06-P006-v1",
+        "K06-P007",
+        "K06-P008-v1",
+        "K06-P009-v1",
+        "K06-P004-v2",
+        "K06-P005-v2",
+        "K06-P006-v2",
+        "K06-P008-v2",
+        "K06-P009-v2"
+      ],
+      "assessmentTargetGroups": 53,
+      "obligationRegister": "semantic/K06.json",
+      "work": [
+        "Resolve F01–F31; exact chain-rule and acceleration closure; signed N/T and offset/midpoint; approximation eligibility, error and uniform bound; singular/incompatible/infeasible distinctions; nine problem IDs, 14 version records, five v1/v2 pairs and exposure groups; graphical coordinates/calibration."
+      ],
+      "blocker": "K02 reviewed derivative/admission and actual M04 owner contract; proposed v2 variants need approval.",
+      "status": "not-authorized-in-R3C-A"
+    },
+    {
+      "id": "K07",
+      "checkpoint": "E",
+      "pin": {
+        "commit": "990f72d898133577c8b94fbede94d5bbf6915c7a",
+        "blob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+        "path": "topics/K07-coriolis-acceleration/SSOT.md"
+      },
+      "dependencies": [
+        "M05"
+      ],
+      "structuredCandidateRecords": 1247,
+      "namedFixtureFields": 92,
+      "explicitUnresolvedFields": 0,
+      "assessmentRecords": [
+        "K07-P001",
+        "K07-P002",
+        "K07-P003",
+        "K07-P004",
+        "K07-P005",
+        "K07-P006",
+        "K07-P007",
+        "K07-P008",
+        "K07-P009",
+        "K07-P010"
+      ],
+      "assessmentTargetGroups": 37,
+      "obligationRegister": "semantic/K07.json",
+      "work": [
+        "Resolve F-SIGN and F-S1/S2/S3 static vector components, all sign/zero variants and semantic-vs-binary64 bearings; CSL/WH exact owner geometry, all rod/ram terms, reversal vs singular, speed scaling and limiting cases; all 10 problem IDs, construction stages and scaling; preserve static vs live admission split."
+      ],
+      "blocker": "M05 owner-dependent coordinate/event certificate and approval of semantic static policy; no zero inference from rounded trigonometry.",
+      "status": "not-authorized-in-R3C-A"
+    }
+  ],
+  "scope": "Specific review workloads only. Not execution authorization; case ranges include grouped references and must be resolved to exact IDs against pinned text."
+}
