@@ -1,0 +1,256 @@
+{
+  "schema": "tomm-k2-f1-review-amendments-v1",
+  "status": "PROPOSED_NOT_APPLIED_NOT_APPROVED",
+  "baseline": "013b0971e00f07ffc0dfa126e0bf39f98e94adfd",
+  "instructions": "Review only. Each replacement must match exactly once in the exact source blob; apply only on the relevant owner branch after coordination and verify resulting diff, preserve all other SSOT content and IDs. Do not apply to coordinator starter copies. K01 and K02 owner approval precedes dependent amendments. No runtime or upstream modifications. This file has no normative authority.",
+  "topics": [
+    {
+      "id": "K01",
+      "ref": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "blob": "39cab077f11b8a6cf2ba789864e769212a71e70d",
+      "path": "topics/K01-relative-velocity-four-bar/SSOT.md",
+      "amendments": [
+        {
+          "id": "A01",
+          "line": 52,
+          "matchCount": 1,
+          "before": "For K01 omega grid canonicalize k=round(10 omega) only if |10 omega−k|≤1e−9 and k within ±1000; normalize −0.",
+          "after": "For K01 omega grid canonicalize k=round(10 omega) only if |10 omega−k|≤1e−9 and k within ±1000; canonical stored rate is k/10 rad/s, normalize −0 to +0 before hashing.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A02",
+          "line": 52,
+          "matchCount": 1,
+          "before": "All use the exact same verified owner snapshot/run and exact cursor as K01; if separately generated, canonical snapshot and run identity must match; no consumer may silently change marker to match another run.",
+          "after": "Within each consumer invocation, use the same complete verified M03 snapshot/run and exact cursor as its projected K01 query. Different consumers or different marker settings need not have identical runs. If independently regenerated for the same complete projected snapshot, canonical snapshot and run identity must match; no consumer may silently change marker to match another run.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A03",
+          "line": 103,
+          "matchCount": 1,
+          "before": "Retain owner status/diagnostics/events separately.",
+          "after": "Retain owner status/diagnostics/events separately. At pinned P3B, M03 events are records (thetaRad,kind,feasibleBefore,feasibleAfter), not native event-ID strings; bind the actual event record to the verified M03 run, exact requested coordinate, branch and version, retaining seam-alias semantics. Any future explicit event-ID or mathematical coordinate-certificate API must be versioned and approved by M03; never synthesize a native ID or treat a rounded ordinary angle as a proved exact event.",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "ref": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "blob": "76cb0ae48158720b95b037ac67e187dbdbbf82df",
+      "path": "topics/K02-slider-crank-velocity/SSOT.md",
+      "amendments": [
+        {
+          "id": "A04",
+          "line": 58,
+          "matchCount": 1,
+          "before": "Against K06 intake b20427a3eb96073ead434d6c44acb2e0b64f163d, blob fbf3ff074d3595417605a450f0a5d08253abec26, map its validated",
+          "after": "Against revised K06 commit 50152bafb0761102c0b8a41b6cc03f1f1cf2f833, blob 16a95fa3957503f67a4810ab229f95af9f6ef1c1 (review-only consumer cross-reference, not a runtime reverse dependency; K06 intake remains historical), map its validated",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A05",
+          "line": 103,
+          "matchCount": 1,
+          "before": "Let E_p,E_h,E_A be owner absolute error bounds,",
+          "after": "Read the owner public errorBounds entries p, h, A.x and A.y with their matching quantityValidity and exact M04 run/query identity. Let E_p,E_h,E_A be those certified absolute error bounds,",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "ref": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "blob": "5a27d5a3e9414fc7fbe75d61e62191576959e439",
+      "path": "topics/K03-compound-linkage-velocity/SSOT.md",
+      "amendments": [
+        {
+          "id": "A06",
+          "line": 38,
+          "matchCount": 1,
+          "before": "K01 intake `9446a1632a76276028209f192dafae66423bb738`, SSOT blob `5709cf0b47dbbfe83102d9d03604e69947004e33`, proposes `K01-planar-four-bar-velocity-exact@0.1.0-draft` (schema 1) but is not an agreed K1-R contract or approved API. Its branch was still at intake when checked.",
+          "after": "K01 revised source `dd0e079cd18b653fbbd7cae3a512a052170aa482`, SSOT blob `39cab077f11b8a6cf2ba789864e769212a71e70d`, proposes `K01-planar-four-bar-velocity-exact@0.2.0-draft`, schemaVersion 2, convention `planar-ccw-x-right-y-up`, derivativePolicyId `K01-first-derivative-admission-v1-draft` and proposed queryVelocity(verifiedK01Run, thetaRad). Intake 0.1.0-draft/schema 1 is historical only. The revised draft is pinned for reconciliation, not an approved or implemented API.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A07",
+          "line": 38,
+          "matchCount": 1,
+          "before": "K1-R revised K01 identity must be pinned at K2, or dependent live use remains BLOCKED.",
+          "after": "The exact revised K01 identity above is the K2 review candidate; dependent live use remains BLOCKED until version, certificate and actual owner admission are approved and qualified.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A08",
+          "line": 81,
+          "matchCount": 1,
+          "before": "The exact intake K01 proposal is chi>0.02 (strict), κ_B<100, with unresolved band |chi−0.02|≤1e−9 withheld; this is a candidate, not a frozen predicate.",
+          "after": "The sole proposed normative first-derivative policy is revised K01 §2.4 at the pinned blob: require certified regular owner query and chiLo>0.020000001; chiHi<0.019999999 is K01_ILL_CONDITIONED, otherwise not admitted is K01_GUARD_UNRESOLVED, including both band edges and missing/wide enclosures. Retain owner certificate and exact quantity status; these conditions summarize the owner proposal and are not independent K03 predicates.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A09",
+          "line": 44,
+          "matchCount": 1,
+          "before": "canonical cardinal q angles use exact owner constants;",
+          "after": "use M03's actual exact seam/π and semantic-event coordinate rules; an ordinary binary64 quadrature is not a proved mathematical π/2 or 3π/2;",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "ref": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "blob": "e5e0df732a66bbef6cb5cf8b1ee06e064747f789",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "amendments": [
+        {
+          "id": "A10",
+          "line": 32,
+          "matchCount": 1,
+          "before": "K1 intake K01 commit 9446a1632a76276028209f192dafae66423bb738, SSOT blob 5709cf0b47dbbfe83102d9d03604e69947004e33, proposes K01-planar-four-bar-velocity-exact 0.1.0-draft with nested ownerParametersSI and omega2RadPerS on the 0.1 rad/s lattice. Its proposed chi guard and residual do not certify component error; K1-01/02 require owner reconciliation. No accepted repaired derivative interface is available to K04; this exact intake is a reviewed reference only, not a frozen dependency.",
+          "after": "Revised K01 commit dd0e079cd18b653fbbd7cae3a512a052170aa482, SSOT blob 39cab077f11b8a6cf2ba789864e769212a71e70d, proposes K01-planar-four-bar-velocity-exact 0.2.0-draft, schemaVersion 2, convention planar-ccw-x-right-y-up, nested ownerParametersSI and omega2RadPerS on the 0.1 rad/s lattice, derivativePolicyId K01-first-derivative-admission-v1-draft. The proposed queryVelocity(verifiedK01Run, thetaRad) and §2.4 admission, enclosure, exact-zero and provenance are inherited by reference, with no weaker local rule. K1 intake 0.1.0-draft is historical; no accepted or implemented repaired derivative interface is available.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A11",
+          "line": 68,
+          "matchCount": 1,
+          "before": "Exact subset of the K01 intake 0.1 rad/s lattice",
+          "after": "Exact subset of the pinned revised K01 0.1 rad/s lattice",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A12",
+          "line": 94,
+          "matchCount": 1,
+          "before": "For finite intersection, bound normalized solution perturbation using ||A^{-1}||*(||δb||+||δA|| ||q||)/(1−||A^{-1}|| ||δA||) when denominator positive, where bounds supplied by owner or arithmetic certification;",
+          "after": "For finite intersection let Ahat,bhat,qhat denote the computed normalized matrix, RHS and solution, E_A,E_b certified perturbation norm bounds, R an outward residual bound ||bhat−Ahat qhat||, and B an upper bound on ||Ahat^{-1}||. Bound ||q−qhat|| by B*(E_b+R+E_A||qhat||)/(1−B E_A) only when the denominator is certified positive, including outward rounding;",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "ref": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "blob": "55000fd022e30085a9d3e000ffb9ec24b2de7a12",
+      "path": "topics/K05-four-bar-acceleration/SSOT.md",
+      "amendments": [
+        {
+          "id": "A13",
+          "line": 34,
+          "matchCount": 1,
+          "before": "inspected K1 intake commit 9446a1632a76276028209f192dafae66423bb738, blob 5709cf0b47dbbfe83102d9d03604e69947004e33. K01 K1-R not yet committed when inspected; exact revised owner contract remains pending. No approved derivative runtime, uncertainty API or model version.",
+          "after": "revised K1-R commit dd0e079cd18b653fbbd7cae3a512a052170aa482, blob 39cab077f11b8a6cf2ba789864e769212a71e70d: K01-planar-four-bar-velocity-exact 0.2.0-draft, schemaVersion 2, convention planar-ccw-x-right-y-up, derivativePolicyId K01-first-derivative-admission-v1-draft, proposed queryVelocity(verifiedK01Run, thetaRad). K1 intake is historical. The exact revised owner proposal is pinned, not approved; no derivative runtime, uncertainty API or approved model version exists.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A14",
+          "line": 66,
+          "matchCount": 1,
+          "before": "K05 .5 grid ±20 is a subset of K01 intake .1 grid ±100.",
+          "after": "K05 .5 grid ±20 is a subset of pinned revised K01 .1 grid ±100.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A15",
+          "line": 87,
+          "matchCount": 1,
+          "before": "K01 intake chi>0.02 with 1e−9 ambiguity band is historical candidate only, not frozen.",
+          "after": "Inherit revised K01 §2.4 at the pinned blob without reinterpretation: certified regular owner query, chiLo>0.020000001; chiHi<0.019999999 means K01_ILL_CONDITIONED, otherwise not admitted means K01_GUARD_UNRESOLVED. No consumer admission on upstream failure. This is the owner's proposed predicate, not a separate K05 velocity policy.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A16",
+          "line": 87,
+          "matchCount": 1,
+          "before": "Exact rank-one tangent with incompatible RHS is inconsistent, compatible RHS nonunique; if compatibility not proved say unresolved. Even zero drive cannot select a unique derivative at rank loss. Retain only labelled owner pose, no minimum-norm or one-sided result.",
+          "after": "At exact rank-one tangent propagate K01's certified first-derivative rank status (underdetermined, singular or unresolved compatibility), preserving owner diagnostics and pose-only context. Since valid first derivatives are a prerequisite, do not classify a second-derivative RHS using unknown or nonunique rates. Even zero drive cannot select a unique derivative at rank loss. No minimum-norm or one-sided result.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A17",
+          "line": 95,
+          "matchCount": 1,
+          "before": "Require owner position residual ≤1e−9 L, velocity residual ≤1e−9 S_v, acceleration residual ≤1e−9 S_a;",
+          "after": "Retain the actual M03 position and K01 velocity acceptance predicates and verified diagnostics; require K05 acceleration residual ≤1e−9 S_a;",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A18",
+          "line": 99,
+          "matchCount": 1,
+          "before": "| malformed input, bad identity, missing velocity | invalid-input; “Check the entered values and units.” For missing approved dependency use unsupported; “Velocity information is unavailable for this case.” No current grade, no outputs invented |",
+          "after": "| malformed input or mismatched provenance; upstream missing/failed velocity | invalid-input for malformed input or mismatched identity; propagate actual K01 failure for missing/failed derivative, unsupported for absent approved dependency/certificate. No current grade or invented outputs |",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A19",
+          "line": 102,
+          "matchCount": 1,
+          "before": "| exact owner tangent | singular derivative, certified rank loss; compatible/nonunique or incompatible only if proved, else unresolved compatibility; show labelled owner pose only |",
+          "after": "| exact owner tangent | propagate K01's certified first-derivative status and diagnostics; acceleration unavailable, no independent second-derivative compatibility claim; show labelled owner pose only |",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A20",
+          "line": 66,
+          "matchCount": 1,
+          "before": "Changing ground/input establishes new role frame and may require new nearest cursor; not a claim of preserving prior physical pose.",
+          "after": "Changing ground/input establishes a new role frame. Retain the explicitly requested cursor and show its actual outcome; a different point requires an explicit request. No automatic nearest-point substitution or claim of preserving prior physical pose.",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "ref": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "blob": "16a95fa3957503f67a4810ab229f95af9f6ef1c1",
+      "path": "topics/K06-slider-crank-acceleration/SSOT.md",
+      "amendments": [
+        {
+          "id": "A21",
+          "line": 105,
+          "matchCount": 1,
+          "before": "On parameter edit retain exact cursor if valid; otherwise select nearest certified grid row in same requested branch only with explicit relocation notice (tie lower q); if none remain paused invalid.",
+          "after": "On parameter edit retain the exact requested cursor and show its actual validity/failure. A new point requires an explicit learner request; no automatic nearest-grid substitution in the initial manual-point profile.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A22",
+          "line": 101,
+          "matchCount": 1,
+          "before": "M04 mathematical tangent pose is position-valid but K06 derivative query is singular at D=0, p=0, branch meeting, or upstream explicitly singular derivative.",
+          "after": "M04 certified mathematical tangent pose is position-valid but K06 has no unique derivative at a proved D=0/p=0 branch meeting. Propagate the actual K02 certified singular/inconsistent or underdetermined/nonunique status; if zero or rank is not proved, do not convert an uncertified numeric zero into singularity.",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "K07",
+      "ref": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "blob": "6658dcbbea0081de04803a18b597f7cd2281e3cd",
+      "path": "topics/K07-coriolis-acceleration/SSOT.md",
+      "amendments": [
+        {
+          "id": "A23",
+          "line": 105,
+          "matchCount": 1,
+          "before": "At a canonical M05 event, certify the associated mathematical identity only with matching owner stored coordinate, kind, exact pose phase and snapshot (WH d=0 minimum also at θ=2π owner seam alias).",
+          "after": "At a canonical M05 event, retain its actual P3B record (coordinateSI,kind), verified M05 run/snapshot/mode, requested coordinate, phase, and WH d=0 minimum seam alias at θ=2π. P3B does not expose native event-ID strings or a certified component enclosure. A matching semantic record and phase are necessary but not sufficient for a numerical derivative certificate; require approved owner geometry/semantic proof, not an invented event ID.",
+          "status": "PROPOSED_EXACT_MATCH"
+        },
+        {
+          "id": "A24",
+          "line": 105,
+          "matchCount": 1,
+          "before": "At K07 quadrature use only the explicitly versioned exact radian constants (π/2, 3π/2) and checked owner query; label it a K07 slip-zero coordinate, not an owner reversal.",
+          "after": "K07 slip-zero quadrature is an exact mathematical coordinate, not an M05 reversal. P3B M05 evaluates ordinary binary64 quadratures using Math.sin/Math.cos and does not certify an exact cardinal alias. Only a separately approved versioned semantic coordinate with matching M05 pose/enclosure at the exact mathematical quadrature may establish u=0 and α=0. Otherwise retain the ordinary represented query and unresolved zero/sign where applicable; do not reinterpret an ordinary floating angle as exact.",
+          "status": "PROPOSED_EXACT_MATCH"
+        }
+      ]
+    }
+  ]
+}
