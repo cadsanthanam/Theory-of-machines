@@ -37,6 +37,7 @@
     "tests/scaffold/**/*.ts",
     "tests/scaffold/**/*.tsx",
     "playwright.candidate.config.ts",
+    "vitest.candidate.config.ts",
     "tests/candidate/**/*.ts"
   ]
 }

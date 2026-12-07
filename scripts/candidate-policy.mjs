@@ -23,9 +23,9 @@ export function assertLocalCandidate(){
   if(process.env.TOMM_PREVIEW_IDS)fail('Preview allowlist is not candidate authority');
 }
 export function validateScope(raw){
-  if(!exact(raw,['schema','version','purpose','topics'])||raw.schema!=='tomm-local-candidate'||raw.version!==1||raw.purpose!=='local-review-only'||!Array.isArray(raw.topics)||raw.topics.length>8)fail('Invalid local candidate scope');
+  if(!exact(raw,['schema','version','purpose','topics'])||raw.schema!=='tomm-local-candidate'||raw.version!==2||raw.purpose!=='local-review-only'||!Array.isArray(raw.topics)||raw.topics.length>8)fail('Invalid local candidate scope');
   for(const t of raw.topics){
-    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!cleared(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||!t.browserSpecs.length)fail('Invalid or incomplete topic scope');
+    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs','unitSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!cleared(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||!t.browserSpecs.length||!Array.isArray(t.unitSpecs)||!t.unitSpecs.length)fail('Invalid or incomplete topic scope');
     const base='topics/'+t.directory+'/';
     for(const f of t.files){
       if(!exact(f,['path','blob'])||!safePath(f.path)||!f.path.startsWith(base)||!hex(f.blob))fail('Invalid scoped file');
@@ -35,10 +35,15 @@ export function validateScope(raw){
     unique(t.files.map(f=>f.path),'scoped file');
     if(!t.files.some(f=>f.path===base+'topic.ts'))fail('Manifest not pinned '+t.id);
     for(const spec of t.browserSpecs){
-      if(!exact(spec,['path','blob','titles'])||!safePath(spec.path)||!spec.path.startsWith(base+'tests/')||!spec.path.endsWith('.spec.ts')||!hex(spec.blob)||!Array.isArray(spec.titles)||!spec.titles.length||spec.titles.some(s=>!nonblank(s)))fail('Invalid candidate browser inventory');
+      if(!exact(spec,['path','blob','titles'])||!safePath(spec.path)||!spec.path.startsWith(base+'tests/')||!spec.path.endsWith('.spec.ts')||spec.path.startsWith(base+'tests/e2e/')||!hex(spec.blob)||!Array.isArray(spec.titles)||!spec.titles.length||spec.titles.some(s=>!nonblank(s)))fail('Invalid candidate browser inventory');
       unique(spec.titles,'browser title');
     }
     unique(t.browserSpecs.map(s=>s.path),'browser spec');
+    for(const spec of t.unitSpecs){
+      if(!exact(spec,['path','blob','titles'])||!safePath(spec.path)||!spec.path.startsWith(base+'tests/')||!/\.test\.(?:ts|tsx|mjs)$/.test(spec.path)||!hex(spec.blob)||!Array.isArray(spec.titles)||!spec.titles.length||spec.titles.some(s=>!nonblank(s)))fail('Invalid candidate unit inventory');
+      unique(spec.titles,'unit title');
+    }
+    unique(t.unitSpecs.map(s=>s.path),'unit spec');
   }
   unique(raw.topics.map(t=>t.id),'candidate topic');
   return raw;
@@ -72,9 +77,11 @@ export function readCandidateScope(root=process.cwd()){
   for(const t of raw.topics){
     const listing=execFileSync('git',['ls-tree','-r','-z',t.commit,'--','topics/'+t.directory],{cwd:root,encoding:'utf8'});
     const pinned=new Map(listing.split('\0').filter(Boolean).map(line=>{const [meta,path]=line.split('\t');return [path,meta.split(' ')[2]];}));
-    for(const f of [...t.files,...t.browserSpecs])if(pinned.get(f.path)!==f.blob)fail('Source commit does not own pinned bytes '+f.path);
+    const unitPaths=[...pinned.keys()].filter(p=>p.startsWith('topics/'+t.directory+'/tests/')&&/\.test\.(?:ts|tsx|mjs)$/.test(p));
+    if(unitPaths.length!==t.unitSpecs.length||unitPaths.some(p=>!t.unitSpecs.some(s=>s.path===p)))fail('Incomplete candidate unit inventory '+t.id);
+    for(const f of [...t.files,...t.browserSpecs,...t.unitSpecs])if(pinned.get(f.path)!==f.blob)fail('Source commit does not own pinned bytes '+f.path);
     for(const f of t.files){const bytes=verifyPinnedFile(root,f.path,f.blob);if(f.path.endsWith('.svg'))checkOriginalSvg(bytes);}
-    for(const f of t.browserSpecs)verifyPinnedFile(root,f.path,f.blob);
+    for(const f of [...t.browserSpecs,...t.unitSpecs])verifyPinnedFile(root,f.path,f.blob);
   }
   return raw;
 }

@@ -73,7 +73,7 @@ describe('named model ownership and separate local candidate scope',()=>{
  const named=(id,apiVersion)=>({topicId:'M03',modelId:id,apiVersion});
  const owner=()=>sample('M03','draft',{modelApiVersion:'1.3.0-draft',ownedModels:[lattice,continuous]});
  const consumer=(deps)=>sample('M07','draft',{modelDependencies:deps});
- const scope=(items)=>({schema:'tomm-local-candidate',version:1,purpose:'local-review-only',topics:items.map(m=>({id:m.metadata.id,directory:m.directory,commit:'a'.repeat(40),scope:'synthetic fixture',rightsDecision:{status:'cleared-for-local-review',approvedBy:'synthetic test',record:'synthetic fixture'},files:[{path:'topics/'+m.directory+'/topic.ts',blob:'b'.repeat(40)}],browserSpecs:[{path:'topics/'+m.directory+'/tests/candidate.spec.ts',blob:'c'.repeat(40),titles:['test fixture']}]}))});
+ const scope=(items)=>({schema:'tomm-local-candidate',version:2,purpose:'local-review-only',topics:items.map(m=>({id:m.metadata.id,directory:m.directory,commit:'a'.repeat(40),scope:'synthetic fixture',rightsDecision:{status:'cleared-for-local-review',approvedBy:'synthetic test',record:'synthetic fixture'},files:[{path:'topics/'+m.directory+'/topic.ts',blob:'b'.repeat(40)}],browserSpecs:[{path:'topics/'+m.directory+'/tests/candidate.spec.ts',blob:'c'.repeat(40),titles:['test fixture']}],unitSpecs:[{path:'topics/'+m.directory+'/tests/model.test.ts',blob:'d'.repeat(40),titles:['model fixture']}]}))});
  it('accepts two exact named owner interfaces and does not alias one to the other',()=>{
   const o=owner(),c=consumer([named(lattice.modelId,lattice.version),named(continuous.modelId,continuous.version)]);
   expect(parseManifest(manifestSource(o))).toEqual(o.metadata);

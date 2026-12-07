@@ -23,6 +23,8 @@ bash scripts/qualify-local.sh
 export TOMM_BUILD_MODE=candidate
 export CI=true
 npm run check
+npm run test -- --config=vitest.candidate.config.ts
+node scripts/verify-candidate-unit-reports.mjs
 if [[ -d dist-candidate ]]; then mv dist-candidate "$out/previous-dist-candidate"; fi
 built=1
 npm run build
