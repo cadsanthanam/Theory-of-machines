@@ -1,0 +1,1722 @@
+{
+  "schema": "r3c-fixture-source-register-v1",
+  "records": [
+    {
+      "topic": "K01",
+      "source": {
+        "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+        "lines": [
+          183,
+          232
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 183,
+          "text": "## 5. Verification and private source disposition"
+        },
+        {
+          "line": 185,
+          "text": "Independent off-repository calculation actually executed in Python mpmath 60 decimal digits on 7 Dec 2026. Independent circle intersection for offline fixture only, then solve two *length-rate* equations r·vB=r·vA and q·vB=0, recover rates by cross products, compute P velocity; cross-check five-point central difference of B and P using same geometric branch with angle step 1e−12 rad multiplied by signed input rate. No production solver called. For listed regular references residual norms below 1e−59 m/s, derivative difference below 1e−46 m/s for nominal cases; near-tangent high-precision diagnostic below 2e−42 m/s (not an admitted result). These are reference arithmetic results, not binary64 production accuracy. Values below rounded for text; retain full effective inputs and method for reproducibility. Proposed strict runtime component tolerance atol 1e−10 m/s, rtol 1e−8; angular rate and relative rate 1e−9 rad/s +1e−8 relative; vector magnitudes use component velocity budget; optional direction 1e−8 rad absolute circular difference, only if the certified nonzero vector admits a bounded direction interval (otherwise unresolved/inapplicable as appropriate); positions 1e−10 m +1e−8 relative; chi/kappa 1e−9 +1e−8 relative. Apply near guard qualification separately; if strict tolerance fails, investigate and narrow supported domain, do not widen silently. Residuals §2.3. Graphical and assessment tolerances separate §3–4."
+        },
+        {
+          "line": 187,
+          "text": "All F cases except F00 have proposed M03 lattice lengths; table values/statuses are mathematical references, not actual admitted K01 live queries. Live validity is conditional on §2.4 and approved owner provenance. F05 mathematical 90° is explicitly static for exact-zero teaching; connected order [g,a,b,c], groundIndex=1,inputIndex=2, u=.4,v=.2 unless specified, theta in degrees denotes ideal mathematical reference angles; future live queries use represented binary64 radians, exact owner-stored event/seam identities and certified comparison against the represented coordinate, not an assumed exact real degree conversion, omega rad/s, positions m, velocities m/s. Rows sharing F01 use identical geometry unless explicitly changed; vBA=vB−vA, vO=vD=0, speed/direction computed from listed vectors, P=A+u r+v Jr. F00 original starter static only, no live case link. F01+ regular uncrossed, F01− crosses ground/coupler at this pose; these labels describe pose not permanent branch meaning."
+        },
+        {
+          "line": 189,
+          "text": "| Fixture | Inputs g/a/b/c (mm); theta; omega; branch | Expected vA; vB; vP; omega3,omega4; chi; status |"
+        },
+        {
+          "line": 190,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 191,
+          "text": "| F00 | 200/100/100sqrt(2)/100; 0; 2; +; supplied A=(.1,0), B=(.2,.1) | (0,.2); (.2,0); (.12,.16); −2,−2; .7071067812; static valid, M03 off-grid rejected |"
+        },
+        {
+          "line": 192,
+          "text": "| F01+ | 160/50/130/90;60;4;+ | (−.17320508075689,.1); (−.12843595090443,−.019192675275984); (−.13145889376071,.061276755860098); −.97940837192943,1.4429116768815; .97782970097029; valid |"
+        },
+        {
+          "line": 193,
+          "text": "| F01− | same, branch − | same vA; (−.13191828164637,.12768751451264); (−.16222786401521,.11933236562716); .38239344655629,−2.0399266022546; same chi; valid |"
+        },
+        {
+          "line": 194,
+          "text": "| F02 | F01+, omega −4 | all F01+ velocities/rates negated; same geometry, chi; valid |"
+        },
+        {
+          "line": 195,
+          "text": "| F03 | F01+, omega 0 | all velocity components and rates zero; direction N/A; valid |"
+        },
+        {
+          "line": 196,
+          "text": "| F04+ | 200/100/75/125;0;2;+ | (0,.2); (.15,.2); (.06,.23); −2,−2; .8; valid |"
+        },
+        {
+          "line": 197,
+          "text": "| F04− | F04+, branch − | (0,.2); (−.15,.2); (−.06,.17); −2,−2; .8; valid |"
+        },
+        {
+          "line": 198,
+          "text": "| F05 | 75/40/60/125;90;3;+ | (−.12,0); (0,0); (−.072,.024); −2,0; .6; valid regular stop |"
+        },
+        {
+          "line": 199,
+          "text": "| F06 | 150/50/100/100;180;3;+ | exact outer tangent, compatible rank one; no K01 derivative; underdetermined (owner event-limited pose) |"
+        },
+        {
+          "line": 200,
+          "text": "| F07 | 100/100/100/100;0;3;+ | coincident; underdetermined; no derivative |"
+        },
+        {
+          "line": 201,
+          "text": "| F08 | 200/50/30/40;0;3;+ | chain impossible; infeasible |"
+        },
+        {
+          "line": 202,
+          "text": "| F09 | F06, theta=179.999999° | chi=1.5114994701952e−8, kappa=1.3231893490123e8; derivative unsupported / K01_ILL_CONDITIONED despite finite high-precision static solution; retain any owner guard diagnostic separately |"
+        },
+        {
+          "line": 203,
+          "text": "| F10 | 300/10/300/100;60;100;+ | (−.86602540378444,.5); (−.68701695626238,−.062851558182358); (−.68185171313914,.31066106623147); −1.9687726036306,6.8988594460097; .97661404863948; valid boundary |"
+        },
+        {
+          "line": 204,
+          "text": "| F11 | 150/50/150/50;0;3;+ | inner tangent compatible rank one, underdetermined; no derivative |"
+        },
+        {
+          "line": 205,
+          "text": "| F12 | F01+, theta=300°, branch −, omega −4, v=−.2 | reflect every F01+ vector across x axis, negate all rates; valid |"
+        },
+        {
+          "line": 206,
+          "text": "| F13 | F01+, omega 8 | exactly twice all velocities/rates, same chi; valid |"
+        },
+        {
+          "line": 207,
+          "text": "| F14a/b | F01+, u=v=0 / u=1,v=0 | vP=vA / vP=vB, other outputs same; valid |"
+        },
+        {
+          "line": 208,
+          "text": "| F15 | F01+, permanent inputIndex=4 (role order g/a/b/c=160/90/130/50) | (−.3117691453624,.18); (−.33486346998305,.080237030599153); (−.30105428133049,.13547594731553); −.78770124293904,6.8868432422542; .99997041376351; valid |"
+        },
+        {
+          "line": 209,
+          "text": "| F16 planned | F01 with length 50.5 mm, or inputIndex=3, branch=0, nonfinite rate, rate 100.1, off-grid rate 4.05, cursor outside range, bad version/unknown keys, each individually | invalid-input; no scientific result; native validation not executed |"
+        },
+        {
+          "line": 210,
+          "text": "| F17 planned | F06 exact event with zero drive; F05 zero drive; F06 near event within owner guard; F01 seam 0 vs 360 if regular | underdetermined; full-rank zero-drive mathematical reference; owner singular/K01 unsupported; exact seam parity conditional on owner; runtime not executed |"
+        },
+        {
+          "line": 211,
+          "text": "| F18 reference + planned | F06 family, chi targets .019999998/.019999999/.02/.020000001/.020000002 and represented neighbors around both band edges and center | mathematical conditioning below/band/above per §2.4; executed probes below; native owner physical side, certification, branch/seam/refinement/cap tests pending |"
+        },
+        {
+          "line": 212,
+          "text": "| F19 reserved P003 | 180/60/100/100;45;−3;+ | (.127279220613579,−.127279220613579); (.0491986576346773,.0271608906349784); (.0651589731723067,−.0811192887099360); +1.73055835722373,−.561980595140032; .999340041172350; static regular |"
+        },
+        {
+          "line": 213,
+          "text": "| F20 reserved P004 | 200/80/90/150;0;−5;− | (0,−.4); (.3,−.4); (.12,−.34); +10/3,+10/3; .8; static regular |"
+        },
+        {
+          "line": 214,
+          "text": "| F21 reserved P005 | 140/40/110/80;70;3;−; u=.65,v=−.30 | (−.112763114494309,.0410424171990802); (−.0639604560719000,.0766893881182544); (−.0703472952439909,.0495721507698208); +.549410352955280,−1.24826142787665; .997934472138169; static regular; reversal negates all velocities/rates |"
+        },
+        {
+          "line": 215,
+          "text": "| F22 reserved P006 | 150/50/80/80; exact outer event theta=acos(−.04)≈1.6108070011488855 rad;3 then 0;+ | rank one, dot(r,vA)=−.0112409963971171 m²/s for 3, incompatible singular; zero drive compatible underdetermined; no unique rates; no artificial zeros |"
+        },
+        {
+          "line": 216,
+          "text": "| F23 reserved P006 | 180/60/100/100;55;0;− | zero drive, full rank chi=.983568111318244; all rates/vectors exactly zero by homogeneous system; direction N/A; static regular |"
+        },
+        {
+          "line": 218,
+          "text": "F01+ pose A=(.025,.043301270189222), B=(.14669864858432,.089011651206551), P=(.064537383230264,.085925152313018); F01− B=(.097405829027617,−.064668151050421), P=(.075556215858975,.014594667498888). F04+ P=(.085,.03), F04− P=(.115,−.03), B=(.1,−.075). F00 P=(.12,.06); starter confirmed but 141.421... mm coupler is not lattice. F01+ kappa=1.2368224325786; F04 kappa=2; F05 kappa=3. Reserved reference poses (m, rounded text, ideal static geometry): F19 A=(.04242640687119285,.04242640687119285), B=(.13166934433348092,.08754511821252152), P=(.06909983958784235,.07832247890018193); F20 A=(.08,0), B=(.08,−.09), P=(.098,−.036); F21 A=(.01368080573302675,.03758770483143634), B=(.07856303943581203,−.05123963189401747), P=(.02920605662220104,−.03961473415094422); F22 A=(−.002,.04995998398718719), B=(.074,.02497999199359359) at exact tangent; F23 A=(.03441458618106277,.04914912265733951), B=(.08673292787806485,−.03607288812670462), P=(.07238632501667242,.02552398668312227). Immutable authored static givens must retain exact defining lengths, branch, angle convention, rate and marker rather than treat rounded display coordinates as exact closure. Independent length-rate calculation includes zero, reversal, reflection, alternate driver, two point endpoints and 2× speed; F06/F07/F08/F11 classified by exact lengths. P006 F23 zero-drive reference follows homogeneous full-rank equations; F22 zero-drive rank-one case does not. Native checks planned. No source problem converted by rescaling or rounding. Static source-style cases outside owner domain remain private for rights disposition and are not executable fixtures."
+        },
+        {
+          "line": 220,
+          "text": "K1-R fresh independent evidence (7 Dec 2026): reran the previous off-repository script, 27 rows byte-identical (cmp exit 0). New 80-decimal mpmath script executed 55 assertions, zero failures (44 initial plus 11 supplementary); independent length-rate solve and five-point geometric differentiation for F19/F20/F21/F21 reversal/F23; max residual 5.28e−82 m/s, max finite-difference error 1.29e−56 m/s. New guard family F06 [150,50,100,100] mm: near outer tangent, true chi=.019999998 at theta=3.1184969769214124 rad (below), .02 at 3.1184969746115108 (band), .020000002 at 3.1184969723016092 (above conditioning threshold only). At lower boundary .019999999, three adjacent represented coordinates around nearest float produce .019999999000000215 / .019999998999999830 / .019999998999999446; band/below/below. At upper .020000001, .020000001000000216 / .020000000999999831 / .020000000999999447; above/band/band. At threshold .02 all three in band. Reproducible binary64 angle hex triples (ascending angle): lower band edge 0x1.8f2ae8adcbc1fp+1 / 0x1.8f2ae8adcbc20p+1 / 0x1.8f2ae8adcbc21p+1; center 0x1.8f2ae8ab50d11p+1 / 0x1.8f2ae8ab50d12p+1 / 0x1.8f2ae8ab50d13p+1; upper edge 0x1.8f2ae8a8d5e03p+1 / 0x1.8f2ae8a8d5e04p+1 / 0x1.8f2ae8a8d5e05p+1. These are high-precision represented-coordinate probes, not directed certified bounds; no runtime status proof. Both branches same chi by geometry. Twelve independent perturbation checks of §2.4 normalized rate bound (chi=.9 and .02000001; both branches; p,r,q component perturbations 1e−12,1e−9,1e−6 m): observed norm error <= calculated bound in all 12, max error/bound .656663; near threshold branch + with 1e−9 m perturbation observed 3.93989728e−7 m/s, bound 5.99987963e−7 m/s. Deliberate perturbations need not be physically closed poses; demonstrate sensitivity and bound, not owner error estimates. F22 rank compatibility and F05 represented π/2 checked: ideal exact omega4=0, represented π/2 gives −1.6328623988631377e−16 rad/s in 80-digit reference; no automatic zero proof. Supplementary exact Fraction checks of F06/F11 rank-one compatibility and nonzero null vectors (six assertions), ideal semantic seam parity at 0 and 2π for F01+ (one), and F21 reversed independent differentiation/closure/conditioning plus explicit reversal identity (four) all passed. No proof of owner binary64 seam execution. Eight independent lattice proxy checks include ±.05 rejection, signed zero, endpoints, 4.05 rejection; not native validation. Reproducible script/results retained privately outside Git. No production solver, directed interval implementation, or graphical runtime invoked. Native boundary/next-representable owner event, seam, cap-failure and certification tests remain BLOCKED. The owner component enclosure request is not resolved by these experiments."
+        },
+        {
+          "line": 222,
+          "text": "Graphical planned checks: exact F04+ construction, reserved F20 construction and its scale, perturb a,b,p within/outside 1 drawing mm, rotate each constraint by 1° and 3°, reverse arrows despite correct magnitude, wrong anchor, parallel learner lines, small relative vector at coarse scale, zero output pole F05, undo/reveal persistence, zoom independence; F01− guided transfer key a=(−86.6025404,50), b=(−65.9591408,63.8437573) drawing mm at .002 m/s per drawing mm; reserved F20 key §3. Require actual user geometry, not reference overlay. No browser or scoring test executed."
+        },
+        {
+          "line": 224,
+          "text": "| LO | Activity / worked / unseen | Fixture and later acceptance |"
+        },
+        {
+          "line": 225,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 226,
+          "text": "| 1 | A001/P001/P003 | F00,F01±,F04±,F10,F15,F19; signed solver and units |"
+        },
+        {
+          "line": 227,
+          "text": "| 2 | A002/P001/P004 | F04+,F01−,F05,F20; actual graphical grading, keyboard equivalent |"
+        },
+        {
+          "line": 228,
+          "text": "| 3 | A003/P002/P005 | F01±,F02,F03,F05,F12–F14,F21; offset, reversal and zero |"
+        },
+        {
+          "line": 229,
+          "text": "| 4 | A004/P002/P006 | F05–F09,F11,F16–F18,F22–F23; event and invalid statuses |"
+        },
+        {
+          "line": 231,
+          "text": "Future T3 browser: first paused F01+, guided task, actual keyboard-only construction and assessment, mobile 320–390 and desktop U2 sizes, invalid edit then recovery, branch change with stale geometry, no answer leakage via help/export/alt text/scale, exact cursor/plot/table/export identity, share/re-import tampered owner/run/score, save failure and migration, reveal/undo, zero/singular state, accessible diagnostics, both themes, reduced motion, actual browsers/devices per master. Q2 budgets and security applicable; no 3D tests (NA because 2d-only proposed), no acceleration qualification. Private source discrepancy review provisional: printed/graphically measured rates may differ through rounding; missing dimensions cannot be inferred from an uncalibrated figure; partial velocity calculations within compound/acceleration topics handed to their respective owners, not claimed K01 scope. Source-specific details withheld from public branch. Coordinator ledger and publication clearance still required; actual source reinspection/rerun and private addendum do not substitute for missing original coordinator ledger."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K02",
+      "source": {
+        "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+        "lines": [
+          204,
+          284
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 204,
+          "text": "## 5. Verification, independent reference and approval"
+        },
+        {
+          "line": 206,
+          "text": "All cases original except the explicitly identified user-specified starter F01; no source-specific problems or notes in this table. Inputs SI, q degrees mapped to canonical owner radian coordinate, b shown ±, ω signed rad/s. Defaults λ=.35,n=.012 m,R=(.008,.006,.005) m, mode frame; exceptions explicit. Each row refers proposed K02 0.1.0 and M04 owner candidate for in-domain future live tests, but values computed off-repository independently without invoking M04 or future K02 code. F23 is direct static study, no owner run. Full precision reference inputs, outputs, status and residuals retained privately, rounded table for readable expectations; S4 tolerances §2.4, exact status predicates. All finite valid rows check velocity vector components, not just magnitude. vA and vB are absolute, vP material point, c triplet pin rubbing, t/G finite-segment minimum. Owner geometry independently checked via constraint; actual production owner results and bounds not exercised here. For failure rows no missing numeric answer is invented."
+        },
+        {
+          "line": 208,
+          "text": "| Fixture | r,l,e,b,q,ω (and override) | Mathematical reference p / U / Ω | Expected status, interpretation |"
+        },
+        {
+          "line": 209,
+          "text": "|---|---|---|---|"
+        },
+        {
+          "line": 210,
+          "text": "| K02-F01 | .05,.15,0,+,90,10 | .1414213562 / −.5 / 0 | regular valid, all rod points same velocity |"
+        },
+        {
+          "line": 211,
+          "text": "| K02-F02 | .06,.18,.02,+,45,12 | .1785974700 / −.5730464687 / −2.850638828 | regular valid offset interior min |"
+        },
+        {
+          "line": 212,
+          "text": "| K02-F03 | .06,.18,.02,−,45,12 | −.1785974700 / −.4451872963 / +2.850638828 | regular valid other root, minimum B |"
+        },
+        {
+          "line": 213,
+          "text": "| K02-F04 | F02 ω=−12 | same p / +.5730464687 / +2.850638828 | regular valid signed reversal |"
+        },
+        {
+          "line": 214,
+          "text": "| K02-F05 | .06,.18,0,+,0,12 | .18 / 0 / −4 | regular valid stationary slider |"
+        },
+        {
+          "line": 215,
+          "text": "| K02-F06 | F02 ω=0 | same p / 0 / 0 | valid stationary all, no unique min |"
+        },
+        {
+          "line": 216,
+          "text": "| K02-F07 | .10,.05,0,+,90,10 | D=−.0075 | infeasible query, position run event-limited |"
+        },
+        {
+          "line": 217,
+          "text": "| K02-F08 | .0625,.0625,0,+,90,10 | D=p=0; vA=(-.625,0) | owner valid tangent, K02 singular compatible rank-deficient; cO=.08 |"
+        },
+        {
+          "line": 218,
+          "text": "| K02-F09 | .0625,.0625,0,+,89.999999,10 | 1.090830777e−9 / −1.25 / −10 | ordinary regular query in event-limited geometry; κ≈57295779.81; runtime admit only if bounds certify |"
+        },
+        {
+          "line": 219,
+          "text": "| K02-F10 | .0625,.0625,.0625,+,0,10 | D=p=0; vA=(0,.625) | tangent, singular incompatible prescribed velocity; cO=.08 |"
+        },
+        {
+          "line": 220,
+          "text": "| K02-F11 | .01,.15,0,+,45,10 | — | invalid-input domain, local reference validation only |"
+        },
+        {
+          "line": 221,
+          "text": "| K02-F12 | .06,.18,.02,branch=0,45,12 | — | invalid-input branch, local validation only |"
+        },
+        {
+          "line": 222,
+          "text": "| K02-F13 | .06,.18,0,+,315,12 | .1749285568 / .6325958638 / −2.910427500 | regular valid centered |"
+        },
+        {
+          "line": 223,
+          "text": "| K02-F14 | .06,.18,0,−,45,12 | −.1749285568 / −.3856379012 / +2.910427500 | regular valid negative root |"
+        },
+        {
+          "line": 224,
+          "text": "| K02-F15 | .08,.04,.08,+,270,10 | D=−.024 | infeasible query, event-limited geometry |"
+        },
+        {
+          "line": 225,
+          "text": "| K02-F16 | .02,.30,−.08,−,180,10 | −.2891366459 / −.05533715711 / −.6917144639 | regular valid bound/negative offset |"
+        },
+        {
+          "line": 226,
+          "text": "| K02-F17 | F02 radii=(0,0,0) | same U,Ω | valid, all pin rubbing zero |"
+        },
+        {
+          "line": 227,
+          "text": "| K02-F18 | F02 mode=crank | — | unsupported chart; reference validation only |"
+        },
+        {
+          "line": 228,
+          "text": "| K02-F19 | F05 q=360 | same p/U/Ω | valid exact seam equality |"
+        },
+        {
+          "line": 229,
+          "text": "| K02-F20 | .06,.18,0,+,45,12; λ=n=0 | .1749285568 / −.6325958638 / −2.910427500 | valid P=A |"
+        },
+        {
+          "line": 230,
+          "text": "| K02-F21 | .02,.04,.08,+,90,10 | D=−.002 | no assembly globally, \\|e\\|>r+l |"
+        },
+        {
+          "line": 231,
+          "text": "| K02-F22 | .0625,.0625,0,−,45,10 | −.04419417382 / 0 / +10 | event-limited geometry, regular query, cA=0 equal rates, B stationary |"
+        },
+        {
+          "line": 232,
+          "text": "| K02-F23 | .24,.72,0,+,30,14 | .7099295740 / −2.171853637 / −4.098780306 | valid static mathematics only; live r,l invalid |"
+        },
+        {
+          "line": 233,
+          "text": "| K02-F24 | .04,.12,−.02,+,60,8 | .1068380052 / −.3589582099 / −1.497594416 | valid negative offset drawing |"
+        },
+        {
+          "line": 234,
+          "text": "| K02-F25 | .08,.24,.03,−,120,−15 | −.2367634303 / +1.138778034 / +2.534175143 | valid unseen graphical |"
+        },
+        {
+          "line": 235,
+          "text": "| K02-F26 | .03125,.046875,.078125,+,90,10 | D=p=0; vA=(−.3125,0) | isolated tangent, singular nonunique instantaneous linear constraint; no play |"
+        },
+        {
+          "line": 236,
+          "text": "| K02-F27 | .08,.20,.04,+,30,12 | .2 / −.48 / −4.156921938 | valid almost horizontal rod, B min |"
+        },
+        {
+          "line": 237,
+          "text": "| K02-F28 | .08,.20,.04,−,150,−12 | −.2 / +.48 / +4.156921938 | valid negative root/opposite angular senses |"
+        },
+        {
+          "line": 238,
+          "text": "| K02-F29 | .06,.18,0,−,180,12 | −.18 / 0 / −4 | regular valid negative-root dead centre |"
+        },
+        {
+          "line": 239,
+          "text": "| K02-F30 | .0625,.0625,.0625,+,.000001,10 | 1.167706498e−5 / 3345.232674 / −53523.72372 | distinct roots, κ≈5352.37; mathematical finite values, future numerical admission conditional on bound, no graphical grade |"
+        },
+        {
+          "line": 241,
+          "text": "Additional expected valid-row outputs (vB=(U,0), vBA=vB−vA; speed = norm; G/t distances per §2; no nonunique t value for all). Numerical values rounded to at least 9 significant digits unless exact zero. Full output records off-repository; t boundary/all classifications exact algebra where applicable."
+        },
+        {
+          "line": 243,
+          "text": "| F | vA (m/s) | vP (m/s) | cO,cA,cB (m/s) | min t / speed (m/s) |"
+        },
+        {
+          "line": 244,
+          "text": "|---|---|---|---|---|"
+        },
+        {
+          "line": 245,
+          "text": "| 01 | (−.5,0) | (−.5,0) | .08,.06,0 | all/.5 |"
+        },
+        {
+          "line": 246,
+          "text": "| 02 | (−.5091168825,.5091168825) | (−.4975511121,.3266640012) | .096,.08910383297,.01425319414 | .8608566897/.5685813859 |"
+        },
+        {
+          "line": 247,
+          "text": "| 03 | same F02 | (−.4528004018,.3351879460) | .096,.05489616703,.01425319414 | 1/.4451872963 |"
+        },
+        {
+          "line": 248,
+          "text": "| 04 | negative F02 | negative F02 | same F02 | same F02 |"
+        },
+        {
+          "line": 249,
+          "text": "| 05 | (0,.72) | (.048,.468) | .096,.096,.02 | 1/0 |"
+        },
+        {
+          "line": 250,
+          "text": "| 06 | (0,0) | (0,0) | 0,0,0 | all/0 |"
+        },
+        {
+          "line": 251,
+          "text": "| 09 | (−.625,1.090830777e−8) | (−.8437499979,−.1199999929) | .08,.12,.05 | 0/.625 |"
+        },
+        {
+          "line": 252,
+          "text": "| 13 | (.5091168825,.5091168825) | (.5862756514,.3391579057) | .096,.08946256500,.01455213750 | .7153830208/.6147726751 |"
+        },
+        {
+          "line": 253,
+          "text": "| 14 | (−.5091168825,.5091168825) | (−.4319581135,.3391579057) | .096,.05453743500,.01455213750 | 1/.3856379012 |"
+        },
+        {
+          "line": 254,
+          "text": "| 16 | (0,−.2) | (−.02736800499,−.1322134863) | .08,.06415028678,.003458572319 | .9288888889/.05333333333 |"
+        },
+        {
+          "line": 255,
+          "text": "| 17 | same F02 | same F02 | 0,0,0 | same F02 |"
+        },
+        {
+          "line": 256,
+          "text": "| 19 | same F05 | same F05 | same F05 | same F05 |"
+        },
+        {
+          "line": 257,
+          "text": "| 20 | (−.5091168825,.5091168825) | same vA | .096,.08946256500,.01455213750 | .7153830208/.6147726751 |"
+        },
+        {
+          "line": 258,
+          "text": "| 22 | (−.4419417382,.4419417382) | (−.2024093161,.3721149436) | .08,0,.05 | 1/0 |"
+        },
+        {
+          "line": 259,
+          "text": "| 23 static | (−1.68,2.909845357) | (−1.803651350,1.883201921) | .112,.1085926818,.02049390153 | .8773430485/2.141476565 |"
+        },
+        {
+          "line": 260,
+          "text": "| 24 | (−.2771281292,.16) | (−.2897686574,.09581699193) | .064,.05698556650,.007487972080 | .09049319297/.3195864924 |"
+        },
+        {
+          "line": 261,
+          "text": "| 25 | (1.039230485,.6) | (1.104072127,.3949773775) | .12,.1052050509,.01267087572 | .6935399135/1.123420807 |"
+        },
+        {
+          "line": 262,
+          "text": "| 27 | (−.48,.8313843876) | (−.4301169367,.5403998520) | .096,.09694153163,.02078460969 | 1/.48 |"
+        },
+        {
+          "line": 263,
+          "text": "| 28 | (.48,.8313843876) | (.5298830633,.5403998520) | same F27 | 1/.48 |"
+        },
+        {
+          "line": 264,
+          "text": "| 29 | (0,−.72) | (−.048,−.468) | .096,.096,.02 | 1/0 |"
+        },
+        {
+          "line": 265,
+          "text": "| 30 | (−1.090830782e−8,.625) | (1170.951436,642.6909234) | .08,321.2023423,267.6186186 | 3.490984559e−8/.6249999891 |"
+        },
+        {
+          "line": 267,
+          "text": "Executed independent reference, 2026-12-07: Python 3 with mpmath 80 decimal digits, explicit circle/guide intersection from independent mathematical givens, solve 2×2 velocity constraint by LU, compare U to independently differentiated position, Ω to derivative of local angle via differentiated rod vector, vP to independently differentiated material-point coordinates. In-domain inputs additionally represented as exact stored binary64 numbers, ordinary degree cursor converted to binary64 rad, canonical cardinals interpreted mathematically exact. F23 uses decimal physical givens. Arbitrary-precision residuals measured, not certified outward intervals: max cross-method discrepancy ≤2.07e−66 across all valid reference rows (mixed quantities separately dimensioned in private records; threshold 1e−45 applied to m/s and rad/s comparisons), max absolute rod length closure ≤2.64e−82 m; exact zero recognized analytically, tiny arbitrary-precision residual not real speed. 30 original reference cases including 3 local validation-only rejects, mathematical singular/invalid cases and one static case; four restricted source-case recomputations additionally private. Speed-reversal property checked all signed vA/vB/vP and Ω negate, pin rubbing and t/min invariant; opposite p sign and opposite Ω across F02/F03 within 1e−60 reference tolerance. Exact F08/F10/F26 statuses from algebra. Independent grid refinement for F02 geometry ω=12 both roots, 2/1/.5/.25 degree, 181/361/721/1441 samples per root; derivative via high precision position differentiation. Sample extrema (m/s) on positive root: 2° −.737211746724/+ .792458863554, 1° same, .5° −.737228728408/+ .792465933725, .25° −.737228728408/+ .792473022298; negative root same sample extrema on full periodic grid by reflection. Difference last two grids in max ≈7.09e−6 m/s. This demonstrates sampling variation only, not a certified extrema error or runtime convergence. No grid bridging singular arcs; future owner-event and interval certification tests required. An initial exact-equality property assertion on arbitrary-precision solved rates was too strict for rounding, replaced with explicit 1e−60 reference comparison and rerun successfully; scientific S4 tolerances not altered. No production solver, tests or CI invoked. Private source comparison records not committed."
+        },
+        {
+          "line": 269,
+          "text": "Planned additional acceptance cases (not executed runtime): strict nonfinite/unknown/missing schema keys, radius<0 or >.025, λ outside [0,1], |n|>.05, |ω|>60, q outside domain and unsupported versions; exact boundary values and adjacent binary64 inputs around both crossing/touch/isolated events (M04 F32–F35 and owner certified aliases), opposite roots, seam/event IDs, no snap and preserved gap, offset regular stroke-event zero U (use symbolic event identity not rounded angle); owner error-bound propagation near singularity, true positive p underflow fails closed; perturbation of E_p/E_h to fail certification, zero-radius at invalid derivative, exact nonunique/uncertain min; P=A/B for λ=0/1,n=0, velocity image, distance and cross-product identities, sign reversal at both roots, min KKT and endpoints, unit conversions, finite bound checks and sampling nested convergence. No unexecuted tests labeled PASS. No loosening to fit source estimates. Future independent reviewer must verify reference script itself, refine per-quantity near-zero sign/rounding proof and owner dependency, and review original problem answers and drawing rubric."
+        },
+        {
+          "line": 271,
+          "text": "| LO | Guided / worked and practice / unseen | Reference fixtures / planned checks |"
+        },
+        {
+          "line": 272,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 273,
+          "text": "| LO1 | A001,A002 / P001,P002 / P007 | F01,F02,F03,F04,F05,F24,F25; geometry scale, signs, branch, perpendicular/parallel/closure |"
+        },
+        {
+          "line": 274,
+          "text": "| LO2 | A003 / P003,P004 / P008 | F02,F03,F06,F13,F16,F20,F27; point/minimum and off-axis, boundary/all |"
+        },
+        {
+          "line": 275,
+          "text": "| LO3 | A003 / P003,P004 / P009 | F02,F03,F04,F06,F17,F22,F28; radius, signed differences/reversal |"
+        },
+        {
+          "line": 276,
+          "text": "| LO4 | A004 / P005,P006 / P010 | F05,F07–F12,F15,F18,F19,F21,F26,F29,F30; status, condition and singular events |"
+        },
+        {
+          "line": 277,
+          "text": "| optional transfer | P011 static worked | F23 direct independent reference only; no live attempt or owner admission |"
+        },
+        {
+          "line": 279,
+          "text": "Future browser/learning acceptance: paused home and exact U/Ω values; A001 actual two constructions with zero vector behavior, A002 exact changed fields, branch and reversal; A003 genuine marker/projection and pin values, no fake minimum; A004 owner tangent/invalid/conditioning labels and no derivative leakage, exact event selection, stale request suppression; all six routes; scale/zoom invariance, wrong tool/order/branch/direction/endpoint and retry, undo/redo/reset, keyboard-only construction with same score as touch; hidden answer not exposed via accessible labels, help, plot/table, export or solved-case shortcut; reveal persists in attempt; numeric feedback and observation identity at exact cursor, save distinct captures, reload, import revalidation/re-solve and CSV gaps/full precision, unsupported version and storage failure; shared U2/U6 widths/both themes, screen reader, reduced motion, actual mobile and Q1/Q2/U10 evidence. No browser/UX, performance, privacy/security/export or device test executed in this phase."
+        },
+        {
+          "line": 281,
+          "text": "**K1-R independent reference addendum (executed 7 December 2026).** Recovered and hash-verified original source document and prior private Phase A package, reran its reference.py (30 original cases, four restricted source cases, both-root grid/property checks; exit 0). Fresh 100-digit mpmath trajectory differentiation, independent minimum-speed candidate comparison and point/rubbing recheck: 25 mathematically valid rows (21 original including static F23, four private source cases), 350 assertions, zero failures; maximum absolute numeric comparison discrepancy 1.13578728086215e−16 against retained reference values, using 2e−9 absolute comparison cutoff per quantity SI unit. This is a regression of private reference arithmetic, not proof of all rounded public keys or runtime tolerance. The fresh reference uses symbolic quadrantal values for original cardinal inputs; the historical script's tiny numerical zero cutoffs are not runtime predicates. Exact rational arithmetic perturbation/denominator guard checks: 66 assertions, zero failures, both signs of p, ordinary and small denominator, including intervals touching zero (reject); corner checks support the bound algebra but do not qualify actual owner enclosures or interval implementation. No production solver invoked."
+        },
+        {
+          "line": 283,
+          "text": "**K02-F31 (new common original reference; K1-04/05).** Frame r=.06 m,l=.20 m,e=.025 m, b=+1, q=.7 rad (stored binary64, not degrees), ω=0 rad/s, pointFraction=0, pointNormal=0 m, radiusO/A/B=0 m, owner projection §2.2. Expected regular geometry and x_q=−.04179311751334204442673971330410685 m/rad, local β_q=−.2299891742374098606864544850627084 rad/rad (reference only), vA=vB=vP=0, Ω=0, rubbing=0, minimum all with speed zero, direction inapplicable. K06-only consumer input a=7 rad/s² gives a_Bx=−.29255182259339431098717799312874798 m/s² from direct second derivative of x(q+ωt+a t²/2), agreeing with x_q a; no K02 acceleration API or duplicate acceleration solver. Same stored coordinate/rate projection independent of K06 marker and drive/alpha; verify canonical identity, signed-zero normalization, unsupported mode and no parameter clipping during future native tests. Apply §2.4 x_q tolerance independently of ω. F31 extends LO4/K06 prerequisite cross-check; existing IDs and expected cases unchanged. Native boundary, next-representable, owner bounds, seam, exposure, and cap-failure tests remain planned. Private scripts, exact inputs, full results, logs and amended source register retained outside public Git; coordinator ledger bytes missing, source rights and named independent faculty review blocked."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K03",
+      "source": {
+        "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+        "lines": [
+          166,
+          215
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 166,
+          "text": "## 5. Independent references and qualification plan"
+        },
+        {
+          "line": 168,
+          "text": "Executed privately outside repository on 7 Dec 2026: Python 3.13.5, mpmath 1.3.0, 60-digit arithmetic. Independently constructed two circles and circle–guide intersection, solved differentiated squared-length constraints for Cartesian velocities, checked vector closures and cross-derived angular rates, compared centered finite-difference position derivatives at q±1e−6 rad and half-step for well-conditioned original cases. No production solver called. This reference implementation is not a runtime algorithm or owner. All input values are original decimal givens; exact cardinal/tangent classifications are symbolic (tiny cancellation in square root is not a different assembly). Near-tangent separate small-step derivative check demonstrates sensitivity, not a permitted numerical answer. For well-conditioned original valid compound fixtures F01/F02/F03/F04/F08/F10/F12 max finite-difference velocity discrepancy ≤3.06e−13 m/s, half-step ≤7.64e−14; closure residuals at high precision ≤1e−59 m or m/s (rounded display table not used as full-precision oracle). Near guard raw independent velocity is finite but outside candidate domain. Full private reproducible inputs, results and logs retained outside Git; source ledger not public. The following tables specify original fixture expectations in SI, rounded here to at least 9 decimal places for nonterminating values; retain independent full-precision data for later reviewed tests."
+        },
+        {
+          "line": 170,
+          "text": "Default vector input F01: (g,r,b,c,L,h)=(.18,.06,.1,.1,.1,.02), β=q=0, ω=5, s_B=s_D=+1. Every variant inherits all F01 settings except explicitly listed changes; β=0 throughout. O=(0,0),C=(g,0),F=(0,h). All fixture values are proposed future live-domain mathematics, not proof of upstream admission or certified sweep. Candidate status is mathematical point-reference status, not actual admitted owner/runtime status; static model uses one point per run."
+        },
+        {
+          "line": 172,
+          "text": "| Fixture | Overrides | A; B; D (m) | vA; vB; vD (m/s) | ωAB,ωCB,ωBD (rad/s); η_B,η_D; query |"
+        },
+        {
+          "line": 173,
+          "text": "|---|---|---|---|---|"
+        },
+        {
+          "line": 174,
+          "text": "| F01 | none | (.06,0);(.12,.08);(.20,.02) | (0,.30);(.20,.15);(.0875,0) | −2.5,−2.5,−1.875; .96,.8; valid |"
+        },
+        {
+          "line": 175,
+          "text": "| F02 | s_D=−1 | same A,B;(.04,.02) | same A,B velocities;(.3125,0) | −2.5,−2.5,+1.875; .96,.8; valid |"
+        },
+        {
+          "line": 176,
+          "text": "| F03 | ω=−5 | same F01 | (0,−.30);(−.20,−.15);(−.0875,0) | +2.5,+2.5,+1.875; .96,.8; valid |"
+        },
+        {
+          "line": 177,
+          "text": "| F04 | ω=0 | same F01 | (0,0);(0,0);(0,0) | 0,0,0; .96,.8; valid, no directions |"
+        },
+        {
+          "line": 178,
+          "text": "| F05 | s_B=−1 | (.06,0);(.12,−.08);(.12,.02) | (0,.30);(−.20,.15);undefined | −2.5,−2.5,undefined; .96,0; singular, inconsistent |"
+        },
+        {
+          "line": 179,
+          "text": "| F06 | s_B=−1,s_D=−1,ω=0 | F05 pose | (0,0);(0,0);undefined | 0,0,undefined; .96,0; underdetermined |"
+        },
+        {
+          "line": 180,
+          "text": "| F07 | s_B=−1,L=.09 | same A,B as F05; no D | valid owner A,B only | abs(z)=.10>L; infeasible D, no D derivative |"
+        },
+        {
+          "line": 181,
+          "text": "| F08 | q=π/6 | (.051961524,.03);(.133168437,.088356124);(.206157753,.02) | (−.15,.259807621);(.026577446,.014086894);(.013384756,0) | −3.025859719,−.300799143,−.192999396; .990803663,.729893160; valid |"
+        },
+        {
+          "line": 182,
+          "text": "| F09 | g=.14,q=π,h=0 | (−.06,0);(.04,0);(.14,0) | (0,−.30);undefined;undefined | undefined rates; 0,1; underdetermined, radial RHS=0 |"
+        },
+        {
+          "line": 183,
+          "text": "| F10 | s_B=−1,h=.01 | (.06,0);(.12,−.08);(.163588989,.01) | (0,.30);(−.20,.15);(.109711241,0) | −2.5,−2.5,−3.441236008; .96,.435889894; valid |"
+        },
+        {
+          "line": 184,
+          "text": "| F11 | g=.08,b=.04,c=.06,q=π/2,h=0 | (0,.06);(.032,.036);(.125295230,0) | (−.30,0);undefined;undefined | undefined; 0,.932952303; singular, incompatible −.24 m/s row RHS |"
+        },
+        {
+          "line": 185,
+          "text": "| F12 | ω=10 | F01 pose | (0,.60);(.40,.30);(.175,0) | −5,−5,−3.75; .96,.8; valid |"
+        },
+        {
+          "line": 186,
+          "text": "| F13 | q=0.00001° (π/180×1e−5), s_B=−1 | (.059999999999999,.000000010471976);(.119999993019,−.079999994764);(.120032353453,.02) | valid subloop (−.000000052360,.299999999999995);(−.200000026180,.150000046906); D derivative withheld | upstream rates −2.499999509,−2.500000491; η_D=.000323604340<.001; unsupported numerical guard, not exact rank loss |"
+        },
+        {
+          "line": 188,
+          "text": "For F13 independent unrestricted mathematical result U≈463.329133 m/s, ωBD≈−4635.291572 rad/s (original offline reference, not a learner/run output); demonstrates why guard is needed. F05/F06 exact D meeting from z=.1=L. F09/F11 exact B tangent owner event; F09 full velocity nonunique even though U=0 invariant; use certified semantic event coordinates when tested rather than forcing approximate equality. F01 relative vBA=(.2,−.15), vBC=(.2,.15), vDB=(−.1125,−.15); F02 vDB=(.1125,−.15); |vBA|=|vBC|=.25, |vDB|=.1875 both roots. F03 signs negate, F04 zero, F12 doubles. At F01 κ_B=(1+.28)/.96=1.333333333, dyad normal gain .75. Preserve original starter rod check F14: r=(.2,0),vA=(.1,0),ω=3 ⇒ vB=(.1,.6); dot=0 and ω recovered 3 (direct multiplication independent hand arithmetic; not executed as runtime). Static S01,S02,S03 complete inputs/outputs P003/P004/P007; independently computed radial residuals zero, zero, .006 m/s respectively, relative velocities (−.4,.3),(.32,.24),(.33,.24); first two angular rates +2.5,+2, third undefined. Missing givens P006 conceptual rule; no invented data."
+        },
+        {
+          "line": 190,
+          "text": "Planned runtime acceptance (not executed): reject negative/out-of-range/off-grid/NaN/infinity, missing speed, extra keys, wrong model/version/config, invalid branch, wrong owner identity, missing exact q, invalid case link; examples F15 g=.1805 (off-lattice), F16 bBranch=0, F17 missing ω, F18 q=2π+.001; expected invalid-input/no current result. Assembly beyond circle reach (F19 g=.300,r=.010,b=c=.010,q=0, L=.1,h=.02, remaining F01) infeasible M03 chain. Coincident B-centres F20 g=r=.06,b=c=.10,q=0 underdetermined M03 pose, not derivative. Verify F01–F13 owner transform/pose/velocity/residual agreement at the actual represented owner coordinate or proved semantic event; separately verify the exact mathematical cardinal reference cases without treating ordinary M03 quadrature as a certified cardinal alias; verify branch signs, rotation invariance of static coordinates using proper rotation (F01 rotated β/ground frame by 90°, velocities rotate, scalar rates/U unchanged), sign and scale linearity, zero input, no angle at zero vector, near-guard and exact rank loss, paired root and both B branches. For general inclined guide compare original independently solved fixtures before approval; K1-R executed additional inclined point references below; **nonhorizontal guide live range and continuous event/interval certification remain blocked** pending scope approval, independent event proofs, owner contracts and native tests. No claim of full sweep event proof. For certified domain implement independent event oracle via circle/guide inversion and high-precision one-sided/neighbor tests at both roots, touching vs crossing, branch coalescence, coincident inverse, overlapping events, near guard, seams, cap exhaustion. For deferred sweep only require grid refinement, exact cursor/row equality, no inter-event lines or wrong playback; initial static model requires deterministic point snapshot/run identity and no connected plot/playback. No production acceptance from this independent point study. Static exact givens that exceed current owner bounds remain content-only pending rights/approval, not silently rescaled into live cases."
+        },
+        {
+          "line": 192,
+          "text": "### K1-R executed independent reference supplement (outside Git)"
+        },
+        {
+          "line": 194,
+          "text": "Recovered previous Phase A source/reference ZIP and executed its original calculation with only output path redirected; comparison of JSON bytes with retained prior output returned exit 0. New Python 3.13.5/mpmath 1.3.0 reference at 80 digits differentiated independently constructed position functions directly (not the squared-length velocity solve, not a production model). 144 assertions passed, 0 failed; includes eight original regular mathematical point cases F01/F02/F03/F04/F08/F10/F12/F13 compared to retained results at absolute 2e−9 SI per component/rate (rounded output comparison only), length/guide residual <1e−70 m, radial constraints <1e−65 m/s, direct dyad equation agreement <1e−65 for independently differentiated values; exact rational rank checks F05/F06/F09/F11 give (rank,augmented rank)=(2,3),(2,2),(2,2),(2,3). Actual F13 unrestricted point calculation remains withheld by numerical guard. Previous private source-only conditional results reproduced, no rights inference. Static S04 below is original exact rational hand calculation, separate from P007. Neither 80-digit arithmetic nor neighboring samples constitute a certified owner enclosure or interval proof."
+        },
+        {
+          "line": 196,
+          "text": "| K1-R offline reference | Complete effective input (inherit F01 except changes) | Independent expected point result / disposition |"
+        },
+        {
+          "line": 197,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 198,
+          "text": "| I+ | β=π/6, s_D=+1 | D=(.200744697120,.138994015688) m; U=.251428730809 m/s; ωBD=−.300770644533 rad/s; η_D=.994239667708; vB and AB/CB rates unchanged; deferred |"
+        },
+        {
+          "line": 199,
+          "text": "| I− | β=π/6, s_D=−1 | D=(.028537335183,.039570048917) m; U=.244981430705; ωBD=+.300770644533; same η_D; deferred |"
+        },
+        {
+          "line": 200,
+          "text": "| B-guard below/band−/equal/band+/above | q mathematically generated by d²=b²+c²+2bc sqrt(1−chi²), cos q=(g²+r²−d²)/(2gr), positive q; chi=.019999998/.0199999995/.020000000/.0200000005/.020000002 respectively; all other F01 inputs | q≈1.756868170315955/1.756868170287684/1.756868170278260/1.756868170268836/1.756868170240565 rad. The pinned K01 guard rejects/withholds the first four mathematical probes; the last is only conditionally regular if certified by K01. Missing owner enclosure is a separate failure, not a guard classification. No K03 B-boundary solver. Exact symbolic target and unrounded reference, not rounded display used as event input. |"
+        },
+        {
+          "line": 201,
+          "text": "| D-guard below/equal/above | s_B=−1, q positive near 0 solving η_D=.000999/.001/.001001, q≈.000001663332936522479/.000001666664594914574/.000001669999586615141 rad | independent unrestricted U≈149.950522443397/149.800372665660/149.650522888224 m/s; ωBD≈−1501.50597618137/−1500.00447915902/−1498.50598213966. First two excluded (equality strict); last only conditional on certified forward budget and owner admission. All are mathematical point studies, not learner display or proof of certified runtime guard. |"
+        },
+        {
+          "line": 202,
+          "text": "| D-guard represented neighbors | F01 except s_B=−1; exact binary64 q=0x1.bf6451a09bdf1p−20, 0x1.bf6451a09bdf2p−20, 0x1.bf6451a09bdf3p−20 (hexadecimal float notation) | 80-digit η_D respectively .000999999999999999938501…, .001000000000000000002029…, .001000000000000000065557…; below/above/above mathematical guard. Runtime must use certified predicate; if enclosure unresolved withhold; this reference is not interval certification. |"
+        },
+        {
+          "line": 203,
+          "text": "| F21 rate lattice | F01 with ω=.05 or −.05; −0; ±20; 20.1; .1 rad/s | independent validation-predicate check: .05/−.05/20.1 reject; −0 canonical +0; ±20/.1 valid. Tests of candidate arithmetic, no actual runtime validator. |"
+        },
+        {
+          "line": 204,
+          "text": "| S04 formative rigid pair | O=(0,0), A=(.06,.08), B=(.18,.24), vA=(−.4,.3), vB=(−.78,.6) | r=(.12,.16), dv=(−.38,.3), dot=.0024 m²/s, radial mismatch .012 m/s; incompatible exact givens; no ωAB. Hand rational arithmetic, not part of 144 assertions. A003 may show this, P007 S03 remains reserved. |"
+        },
+        {
+          "line": 206,
+          "text": "Reference script/data/log and private K1 addendum delivered outside public Git; do not publish private source locators/values. Additional independent source-wide image inspection, coordinator ledger reconciliation, final K01 binding/forward enclosure, rigorous guard-neighbor certification (including B), certified event/seam/interval and cap-failure tests, perturbation/forward bound tests and performance are still BLOCKED. Initial point-only model deliberately avoids pretending these were performed."
+        },
+        {
+          "line": 208,
+          "text": "| Objective | Activity | Worked/practice/unseen | Independent fixtures and future tests |"
+        },
+        {
+          "line": 209,
+          "text": "|---|---|---|---|"
+        },
+        {
+          "line": 210,
+          "text": "| LO1 | A001 | P001/P002/P005 | F01,F02,F08,F10,F07; branch and position incidence, invalid geometry |"
+        },
+        {
+          "line": 211,
+          "text": "| LO2 | A001,A002 | P001/P002/P005 | F01–F04,F08,F10,F12; vector, sign, scale, actual learner construction |"
+        },
+        {
+          "line": 212,
+          "text": "| LO3 | A003 | P003/P004/P006,P007 | F05,F06,F09,F11,F13,S01–S04,F14,F17,F20,F21; rank, radial compatibility, zero/missing/near guard |"
+        },
+        {
+          "line": 214,
+          "text": "Browser acceptance planned after T2: actual first-run paused, two space/velocity diagrams and controls visible at mandatory desktop sizes, 320–1920 responsive/reflow and both themes, keyboard-only construction including circle/root selection and undo/redo, no hidden answer in visual/text/DOM/export or contextual rail before reveal, stale state/parameter undo/reset, exact disconnected marker/table/diagram identity, exact manual point/owner event and seam identity, current q and owner query in saved observation, branch comparison, graded unseen and reveal ineligibility, storage quota/transaction, JSON re-import malicious/changed results/scores and version mismatch, CSV/print exact units and injection protections. Manual screen reader, real devices, all master Q1/Q2/U10, security/performance budgets. Tests and screenshots not executed; no runtime files."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K04",
+      "source": {
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "lines": [
+          174,
+          221
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 174,
+          "text": "## 5. Verification, source approval and traceability"
+        },
+        {
+          "line": 176,
+          "text": "### Independent original reference execution (actual, offline; no production solver)"
+        },
+        {
+          "line": 178,
+          "text": "Python standard-library Fraction arithmetic executed on original static coordinates/twists in mm and mm/s, converted exactly by /1000 for SI. The independently differentiated joint constraints solve the 2×2 linear velocity system via cross products of J(B−A),J(B−D); this is an offline oracle only, not a K04 runtime method. Compute absolute fields at O and subtract pairwise, then separately intersect two lines by exact rational cross products. Assert pin/loop equality, centre relative velocity zero and incidence/independent equality for finite intersections. Four-bar closure lengths are stated below; nominal exact integer-coordinate distances agree by Pythagorean triples. All asserted rational residuals zero; exact class comparisons, no numeric tolerance needed for rational equality. Candidate runtime tolerances §2.6 are not tested. Additional offline checks: rate reversal, reflected branches (F01 and F02), all-zero rates, singular determinant, prescribed static field classification, line near-parallel sensitivity and moving-pair relative example with swapped reference. Supplemental exact assertions executed for F11–F16, squared-length closure for five coordinate cases and nonclosing/degenerate length margins; exit 0. These are independent analytic checks, not executed runtime validation. Private original reference script SHA-256 4d49cb8746b33c34185cce5a7c5cd6f3107be21dca8376b56fcf9c0dc14623f0; result SHA-256 df6d306636d2e02a4d2be4e843e501960d5d8ff86a8447530654d24fb42e3f6d; command python reference_checks.py, exit 0. These identify original off-repository checks only, not the private source ledger, runtime tests or actual K01 owner run. Reference script inputs use exact coordinate data, not owner pose or a reconstructed off-lattice model. No full sweep, live dependency comparison or production admission executed."
+        },
+        {
+          "line": 180,
+          "text": "| Fixture / applicability | Complete effective static inputs (m, rad/s unless specified) | Expected signed results / status |"
+        },
+        {
+          "line": 181,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 182,
+          "text": "| F01 nominal static / future lattice candidate | O=(0,0), A=(.03,.04), B=(.15,.09), D=(.27,0), w2=2; g,a,b,c=.27,.05,.13,.15; branch+, theta=atan2(4,3); live fixed roles 1/2,u=.5,v=0 | All finite; 12=O,23=A,34=B,14=D; 13=(.0972,.1296),24=(−.066,0). w3=−25/28,w4=11/28; v_A=(−.08,.06), v_B=(−495/14000,−330/7000); ratio 11/56; sin line angles 1,5/13. exact residual 0; valid static. |"
+        },
+        {
+          "line": 183,
+          "text": "| F02 unseen practice / future lattice candidate | O=(0,0), A=(0,.06), B=(.08,.12), D=(.17,0), w2=3; g,a,b,c=.17,.06,.10,.15, branch+, theta=pi/2; same other live constants | Direct anchors as above; 13=(0,.68/3),24=(−.08,0); w3=−1.08,w4=.96; v_A=(−.18,0),v_B=(−.1152,−.0864); ratio .32; sin=.6 both; valid, rational residual 0. |"
+        },
+        {
+          "line": 184,
+          "text": "| F03 parallel / future lattice candidate | O=(0,0), A=(.03,.04), B=(.15,.04), D=(.12,0), w2=2; lengths .12,.05,.12,.05; branch+, theta=atan2(4,3) | 13 infinity along (.6,.8); 24 infinity along (1,0); other four finite direct; w3=0,w4=2,v_A=v_B=(−.08,.06); ratio 1 from equal rates, not division at infinity. Distinct parallel lines; zero determinant for both intersections, velocity closure residual 0. |"
+        },
+        {
+          "line": 185,
+          "text": "| F04 static prescribed translation | horizontal fixed guide, u=(.3,0), w=0, two bodies, O=(0,0); point r=(.05,.02) | I12 infinite along (0,1), v(r)=(.3,0); valid; no finite zero, J u perpendicular to u. |"
+        },
+        {
+          "line": 186,
+          "text": "| F05 coincident construction / singular static | two lines y=0 via (0,0),(.04,0) and (.10,0),(.15,0). Collinear four-bar O=(0,0), A=(.04,0), B=(.10,0), D=(.15,0), w2=2, lengths .15,.04,.06,.05 | All four direct anchors structural only, both Kennedy line pairs coincident; h=0; line intersection underdetermined. Differentiated closure matrix determinant 0, no unique rates; no twist-based current IC claim. Static explanation valid; the static differentiated rank-one system is compatible and admits infinitely many rates (e.g. w3=0,w4=−1.6 or w3=−4/3,w4=0 rad/s); length closure margin zero, so this is outside admitted live owner domain. Do not infer actual owner status from the static tangent alone. |"
+        },
+        {
+          "line": 187,
+          "text": "| F06 zero twist | same guide and r as F04, u=(0,0),w=0 | All spatial points have zero relative velocity; nonunique, no direction; valid classification, no finite coordinate. |"
+        },
+        {
+          "line": 188,
+          "text": "| F07 stationary link / future lattice candidate | O=(0,0),A=(.03,.04),B=(.09,.12),D=(.18,0),w2=2; lengths .18,.05,.10,.15, branch+, theta=atan2(4,3) | w3=−1,w4=0,v_A=(−.08,.06),v_B=(0,0). I14 nonunique; 12=O,23=A,34=B,13=B,24=O finite. Sin 13=.96,24=.8; exact twist and velocity closure residual 0. Structural D not unique; lines through it can be treated only as known equal-velocity locus if independently justified. |"
+        },
+        {
+          "line": 189,
+          "text": "| F08 starter magnitude | prescribed relative field u=(0,−.3),w=2,r=(0,0); no four-bar | finite I=(.15,0),v=(0,−.3),speed .3; valid, exact residual 0. |"
+        },
+        {
+          "line": 190,
+          "text": "| F09 moving pair | fields at O u2=(.1,0),w2=1; u3=(.1,−.2),w3=3; r=(.1,.05) | I23=(.1,0),w32=2,u32=(0,−.2),v32(r)=(−.1,0); both absolute velocities at centre (.1,.1); valid. |"
+        },
+        {
+          "line": 191,
+          "text": "| F10 reversed translation | F04 guide, u=(−.4,0),w=0, same r | infinity along y (unoriented); v=(−.4,0); valid. |"
+        },
+        {
+          "line": 192,
+          "text": "| F11 reserved reflected F02 | O,D as F02, A=(0,−.06), B=(.08,−.12),w2=−3, branch−, theta=3pi/2, same lengths | I13=(0,−.68/3),I24=(−.08,0); w3=+1.08,w4=−.96,v_A=(−.18,0),v_B=(−.1152,+.0864), ratio .32. Reflection property derived from J R=−R J. Supplemental exact F11 reference executed; residual 0. |"
+        },
+        {
+          "line": 193,
+          "text": "| F12 reserved swapped F09 | same physical fields and r, evaluate 2 relative to 3 | I unchanged, relative u=(0,+.2),w=−2,v=(+.1,0); supplemental direct swapped computation executed; exact centre/velocity residual 0. |"
+        },
+        {
+          "line": 194,
+          "text": "| F13 reserved vertical translation | vertical fixed guide, u=(0,.25) m/s,w=0,r=(.02,.05) | infinity along (1,0) up to sign, v=(0,.25); exact perpendicularity, valid. |"
+        },
+        {
+          "line": 195,
+          "text": "| F14 reserved equal moving fields | u2=u3=(.12,−.08), w2=w3=4 rad/s at common O; r=(.05,.02) | u32=0,w32=0,v32=0 everywhere; nonunique despite absolute motion; valid, exact equality. |"
+        },
+        {
+          "line": 196,
+          "text": "| F15 reserved coincident lines | first through (.04,0),(.04,.06); second through (.04,.02),(.04,.09) m | x=.04 both; homogeneous cross product zero, underdetermined construction; no specified physical pair twist, classification of twist not applicable. |"
+        },
+        {
+          "line": 197,
+          "text": "| F16 reserved finite far centre construction | first through (0,0),(.1,0), second through (0,.05),(.5,.051) m | exact line intersection (−25,0) m; |sin|=.001999996; finite geometric intersection, not certified physical IC without twist. Off-viewport test, no graphical placement grade; zero incidence residual. |"
+        },
+        {
+          "line": 198,
+          "text": "| V01 reversal property (executed) | F01 with w2=−2 | identical six centres, w3=+25/28,w4=−11/28, v_A/v_B reverse; residual 0. |"
+        },
+        {
+          "line": 199,
+          "text": "| V02 reflection property (executed) | F01 A=(.03,−.04),B=(.15,−.09),w2=−2, branch−, theta=2pi−atan2(4,3) | mirror finite ICs, w3=+25/28,w4=−11/28,v_A=(−.08,−.06),v_B=(−495/14000,+330/7000), ratio unchanged; exact residual 0. |"
+        },
+        {
+          "line": 200,
+          "text": "| V03 all stop (executed) | F01 geometry,w2=0 | all signed rates/velocities 0; all six pair centres nonunique; structural anchors remain. No rate ratio; rational residual 0. |"
+        },
+        {
+          "line": 201,
+          "text": "| V04 near-parallel sensitivity (executed) | line y=0, second y=.1+epsilon*x, eps=0,.001,1e−8 | eps=0 distinct parallel, infinity horizontal. .001 gives x=−100 m, y=0 and |sin|=.0009999995; 1e−8 gives x=−1e7 m, |sin|≈1e−8. Exact static class finite for nonzero eps; warning/no graphical grade; do not round to parallel. Input offset perturbation amplified by 1/eps. |"
+        },
+        {
+          "line": 202,
+          "text": "| V05 invalid and boundary (partly checked offline; runtime planned) | F01 live lengths .009,.05,.13,.15; off-grid .2705; NaN cursor; branch 0; lengths .300,.01,.01,.01; missing owner; incorrect cursor identity | invalid-input for bad ranges/grid/nonfinite/branch, infeasible for nonclosing chain, unsupported for missing API, invalid-input for provenance mismatch; no fabricated centre. Exact nonclosure margin −.270 m and F05 degenerate margin 0 m checked off-repository; schema and owner runtime tests not executed. |"
+        },
+        {
+          "line": 203,
+          "text": "| V06 boundary/events (planned) | owner-selected exact tangency, coincident-circle event and near-event regularity exclusion; inspect both branches, exact cursor and adjacent admitted regular points | preserve exact owner status, do not classify relative centre if twist unavailable, no interpolation. Concrete owner-certified event inputs still needed before T1 acceptance. |"
+        },
+        {
+          "line": 205,
+          "text": "Static input coordinates are exact authored data; static line examples independent of mechanism geometry are pedagogical diagnostics. F11–F16 are reserved original assessment cases with supplemental exact arithmetic executed, not formal faculty-approved fixtures. F01–F03,F07 are length-lattice-compatible by arithmetic only; no claim actual P3B M03 admitted run, no owner import. F05 is singular teaching case, not a derivative fixture. Static original examples outside eventual admitted owner domain must remain static; no covert domain change. For direct pair at stationary link, do not assert I14 unique from pin. Verify K01 signed velocities on the exact future owner query rather than treat offline comparison as owner execution. F01 w3/w4 and v_B comparison was executed by independent loop-constraint algebra, not K01 runtime."
+        },
+        {
+          "line": 207,
+          "text": "### K1-R independent verification (executed, off repository)"
+        },
+        {
+          "line": 209,
+          "text": "Both retained independent scripts reran with exit 0 and byte-identical results to Phase A. Fresh original rational-interval/geometry script (SHA-256 a886bc1729f07f11b1349f9b26798334b11c40b6aa2d0751d7ffa08f8bd7dbc4; output SHA-256 5165f2b0b791cc6193db5fbbaffb556b0b543af1a9d471a1df86b323c49a36f8) executed 22 assertions, 0 failures. Synthetic enclosures only, not M03/K01 enclosures: six exact-zero/nonzero/unresolved twist cases; for u_y=−0.3±1e−8 m/s,w=2±1e−8 rad/s, I_x interval [0.14999999425000002,0.15000000575000003] m, maximum deviation 5.75e−9 m (exceeds proposed 2.5e−9 coordinate budget at .15 m, so withhold coordinate even though finite); for w∈[1e−8,2e−8] and same u_y interval, I_x∈[14999999.5,30000001] m (finite class, not infinity; uncertified precise coordinate). Exact lines y=0 and y=.1+s*x give distinct parallel at s=0, x=−100 m at s=.001, −1e7 m at s=1e−8, +100 m at s=−.001; exact incidence residual zero. Binary64 nextafter neighbors around 1e−8 and 1e−3 remain positive (warning boundaries, no zero proof). Exact ratio error bounds and F05 rank-one alternative solutions checked, plus moving-pair equal nonzero absolute velocities. Graphical direction rounding bound at speed .01/.05/.1 m/s is 10.1821°/2.0261°/1.0129°; revised .06 m/s angular grading floor separates rounding and learner tolerances. No production solver, live owner admission, native schema, event or browser execution. The 22 assertions are selected algebraic checks, not complete independent qualification. K1 coordinator separately reported 4 selected K04 F01 comparisons within 2e−9 SI; do not combine that historical evidence with this run as a new test total."
+        },
+        {
+          "line": 211,
+          "text": "### Planned acceptance and objective mapping"
+        },
+        {
+          "line": 213,
+          "text": "| LO | Activity | Worked / unseen / assessment | Independent reference / future test |"
+        },
+        {
+          "line": 214,
+          "text": "|---|---|---|---|"
+        },
+        {
+          "line": 215,
+          "text": "| LO1 | A001 | P001/P002/P007 | F01/F02/F11; exact pair inventory and anchor/zero distinction |"
+        },
+        {
+          "line": 216,
+          "text": "| LO2 | A002 | P001/P002/P008 | F01/F02/F03/F05/V04; actual line construction, finite/infinite/nonunique classification |"
+        },
+        {
+          "line": 217,
+          "text": "| LO3 | A003 | P001/P002/P005/P006/P009 | F01/F02/F08/F09/F11/F12/V01/V02; signed field equality and future owner comparison |"
+        },
+        {
+          "line": 218,
+          "text": "| LO4 | A004 | P003/P004/P005/P006/P010 | F03/F04/F05/F06/F07/F10/F13–F16/V03/V04; stationary/translation/underdetermined status |"
+        },
+        {
+          "line": 220,
+          "text": "Before T1 approval independently verify reference execution and every answer/figure, complete owner-admitted invalid/domain boundary predicates and source coverage disposition. All currently specified original reserved cases now have supplemental independent checks, but no live owner results. Future T3 tests: exact point output vs owner provenance and independent fixtures including branch/sign/reversal, pin equality, Kennedy determinant, centre residual, finite offviewport and zero-vector semantics, near-parallel perturbation and exact-zero certificates; unknown owner/invalid/stale state must block grade/export. For initial exact-point scope test strict owner event identity, adjacent representable coordinates, seam and no automatic traversal; deferred batch requires coarse/fine shared grid nodes, cap failure and event inclusion, no interpolation, no cross-branch; establish complete owner fixture inputs and uncertainty bounds. Browser scenarios first-run guided and actual construction history grading, line/anchor selection and offscreen finite fit, infinity and nonunique captions, coincident/undefined lines, invalid edit/recovery/undo/reset, answer leakage via all visual/nonvisual/export paths and reveal persistence, keyboard-only and touch/mobile, U2 viewports/reflow/themes, exact table/diagram/query parity, save/reload and import tamper rejection, no false mastery. Actual production-build browsers/device, storage failure, privacy/rights/performance checks per master; none executed. No approved learning gain, source clearance or certification."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K05",
+      "source": {
+        "blob": "9fbb28edc758e1889c50b1896125d8677b052703",
+        "lines": [
+          189,
+          249
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 189,
+          "text": "## 5. Verification cases and source approval"
+        },
+        {
+          "line": 191,
+          "text": "K1-R actual execution: previous reference.py, extra.py and close_reference.py reran successfully. Fresh Python/mpmath 1.3.0 at 80 digits: 62 assertions, 0 failures; four independent trajectory derivative/closure checks, 12 deliberately perturbed supplied pose/rate trials (four original poses × three perturbations 1e−12/1e−9/1e−6 in respective SI units; positive denominator, solution error bound, RHS bound and aB propagation), nine guard-neighbor monotonic checks and one rational graph bound. Max observed normalized solution error/bound ratio .5843144995; max absolute normalized solution error 2.7996726900e−5 m/s². Family [.16,.06,.08,.14] m near outer tangent, thresholds .02/.2/.5 each at threshold and ±1e−10 in s, nearest binary64 angle and both adjacent floats: 27 probes at represented radians, mathematical s at high precision, not native certified predicate. .02 historical K01 candidate only; eventual K01 guard not fixed. Deliberately known perturbations, not actual certified owner outputs. Private scripts and results outside Git. No production solver, runtime/interval/CI/browser qualification. All valid labels in reference tables denote independent mathematical fixture results or candidate expected outcomes only, not admitted live queries."
+        },
+        {
+          "line": 193,
+          "text": "Independent references executed privately with Python/mpmath 1.3.0, 65 decimal digits: independently build complex circle intersection for exact four lengths and selected branch (offline only), use θ(t)=θ+ωt+αt²/2, differentiate A(t),B(t),P(t) at t=0 to first/second order using mpmath.diff; recover ω3,ω4 and α3,α4 as imaginary parts of respective relative derivative divided by r; check velocity and acceleration vector closure and offset image against derivatives. This is not a call to a production model or production test. Private full SI inputs/outputs/residuals and source-only comparisons retained outside Git for coordinator. Reported maximum closure across original regular cases below <4e−64 m/s and <4e−65 m/s² (computed at reference precision before float export; values rounded below for reading). Analytic fixture targets per component: positions atol 1e−9 m, velocity atol 1e−9 m/s, acceleration atol 1e−9 m/s², angular velocity atol 1e−9 rad/s, angular acceleration atol 1e−9 rad/s²; rtol 1e−8 for each; normalized closure 1e−9 per §2.4. Near-zero absolute tolerance dominates. Condition s,κ atol 1e−9 and rtol 1e−8 in well-conditioned domain, branch/status exact categorical comparison. Printed decimals not oracle rounding; retain full reference precision privately and use approved rounded double fixture values after scope review. Tests of guards are planned runtime acceptance, not executed status of production."
+        },
+        {
+          "line": 195,
+          "text": "All original regular fixtures F01–F08: lengths [g,a,b,c]=[.16,.04,.09,.15] m, groundIndex=1,inputIndex=2, θ degrees here converted to radians; default u=.5,v=.25 unless noted; exact fixed model config per §2.2. F01–F08 including F02b independently executed. No reference output for unsupported cases is a learner result."
+        },
+        {
+          "line": 197,
+          "text": "| ID | θ / branch / ω2 / α2 | A; B (m) | ω3,ω4; α3,α4 (SI signed) | aA; aB; aP (m/s²) | s,κ / status |"
+        },
+        {
+          "line": 198,
+          "text": "|---|---|---|---|---|---|"
+        },
+        {
+          "line": 199,
+          "text": "| F01 | 0,+,5,−3 | (.04,0);(.04,.09) | −1.666666667,−1.666666667;−13.814814815,+1 | (−1,−.12);(.243333333,−.37);(−.315833333,.065833333) | .8,2 valid |"
+        },
+        {
+          "line": 200,
+          "text": "| F02 | 0,+,0,6 | same F01 | 0,0;−2,−2 | (0,.24);(.18,.24);(.09,.285) | .8,2 valid |"
+        },
+        {
+          "line": 201,
+          "text": "| F02b | 0,+,0,−6 | same | 0,0;+2,+2 | (0,−.24);(−.18,−.24);(−.09,−.285) | .8,2 valid; independently executed |"
+        },
+        {
+          "line": 202,
+          "text": "| F03 | 0,+,0,0 | same | 0,0;0,0 | (0,0);(0,0);(0,0) | .8,2 valid, collapsed image |"
+        },
+        {
+          "line": 203,
+          "text": "| F04 | 0,+,−5,−3 | same | +1.666666667,+1.666666667;−13.814814815,+1 | identical F01 | .8,2 valid; reversal |"
+        },
+        {
+          "line": 204,
+          "text": "| F05 | 0,−,−5,+3; v=−.25 | (.04,0);(.04,−.09) | +1.666666667,+1.666666667;+13.814814815,−1 | (−1,.12);(.243333333,.37);(−.315833333,−.065833333) | .8,2 valid; mirror |"
+        },
+        {
+          "line": 205,
+          "text": "| F06 | 60,−,−3,+8 | (.02,.034641016);(.020588394,−.055357060) | −.887697463,.434126812;5.764186919,.630445110 | (−.457128129,−.151769145);(.061173948,−.077458437);(−.216554768,.014961728) | .931803567,1.462714902 valid |"
+        },
+        {
+          "line": 206,
+          "text": "| F07 | 90,+,4,+2; u=1.25,v=−.4 | (0,.04);(.057341964,.109367854) | −1.226450821,.685061791;4.015701610,4.507647541 | (−.08,−.64);(−.444813332,−.514073636);(−.485646119,−.336666712) | .992039647,1.134960613 valid |"
+        },
+        {
+          "line": 207,
+          "text": "| F08 | 120,+,−2,−4; u=−.25,v=.4 | (−.02,.034641016);(.045260655,.096617197) | .304454605,−.521781842;1.823989565,−.706214546 | (.218564065,−.058564065);(.099470978,.054725955);(.203021328,−.134523804) | .993807990,1.118033989 valid |"
+        },
+        {
+          "line": 209,
+          "text": "Additional independently executed reference velocities (vA;vB;vP m/s) and marked point P coordinates (m):"
+        },
+        {
+          "line": 210,
+          "text": "| ID | vA; vB; vP (m/s) | P (m) |"
+        },
+        {
+          "line": 211,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 212,
+          "text": "| F01 | (0,.2);(.15,.2);(.075,.2375) | (.0175,.045) |"
+        },
+        {
+          "line": 213,
+          "text": "| F02/F02b/F03 | all zero | (.0175,.045) |"
+        },
+        {
+          "line": 214,
+          "text": "| F04 | all negatives of F01 | (.0175,.045) |"
+        },
+        {
+          "line": 215,
+          "text": "| F05 | (0,−.2);(.15,−.2);(.075,−.2375) | (.0175,−.045) |"
+        },
+        {
+          "line": 216,
+          "text": "| F06 | (.103923048,−.06);(.024031984,−.060522316);(.064108095,−.080233924) | (.042793716,−.010210924) |"
+        },
+        {
+          "line": 217,
+          "text": "| F07 | (−.16,0);(−.074923738,−.070327098);(−.081785512,−.121939378) | (.099424596,.103773032) |"
+        },
+        {
+          "line": 218,
+          "text": "| F08 | (.069282032,.04);(.050413099,.059868907);(.066051703,.027485200) | (−.061105636,.045251233) |"
+        },
+        {
+          "line": 220,
+          "text": "Expected normal/tangential vectors are determined by the separately recorded offline reference outputs (not production-generated): F01 n2=(-1,0), t2=(0,−.12), n3=(0,−.25), t3=(1.243333333,0), n4=(.333333333,−.25), t4=(−.09,−.12). F02 all normals zero; t2=(0,.24), t3=(.18,0), t4=(.18,.24). F02b all normals zero; t2=(0,−.24), t3=(−.18,0), t4=(−.18,−.24). F03 all zero. F04 acceleration components identical F01; F05 reflected across x axis with all signs mirrored appropriately. F06 n2=(−.18,−.311769145), t2=(−.277128129,.16), n3=(−.000463659,.070919095), t3=(.518765736,.003391614), n4=(.026274360,.010432929), t4=(.034899588,−.087891365). F07 n2=(0,−.64), t2=(−.08,0), n3=(−.086252727,−.104341851), t3=(−.278560605,.230268215), n4=(.048178408,−.051327390), t4=(−.492991740,−.462746245). F08 n2=(.08,−.138564065), t2=(.138564065,.08), n3=(−.006049180,−.005744734), t3=(−.113043906,.119034753), n4=(.031238509,−.026304640), t4=(.068232470,.081030595). Relative acceleration expected difference of stated aB/aA; absolute output equals relative to fixed D. F01 graphical demonstration in P001 independently executed with rational drawing coordinates; its actual measured-coordinate error retained, not student learning evidence."
+        },
+        {
+          "line": 222,
+          "text": "| Additional fixture | Complete changed inputs (otherwise default indices/offsets; θ degrees, ω=2, α=0, branch + unless noted) | Expected / disposition |"
+        },
+        {
+          "line": 223,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 224,
+          "text": "| F09 | lengths [.16,.06,.08,.14], θ=180 | outer tangent A=(-.06,0), B=(.02,0), s=0; first-order rank one with compatible RHS (0,.12) m/s at omega2=2. Distinct rate witnesses (omega3,omega4)=(1.5,0) and (0,6/7) rad/s satisfy the same constraint; K01 mathematical reference status underdetermined / K01_RANK_NONUNIQUE, no acceleration. Actual certified K01 outcome and diagnostics must be propagated, runtime pending |"
+        },
+        {
+          "line": 225,
+          "text": "| F10 | same lengths θ=179.9 | s=.00161586017, κ=1237.730054; mathematically regular high precision derivative exists, but a certified K01 chi enclosure at this value would first fail the inherited K01 guard (K01_ILL_CONDITIONED); absent owner certificate is the distinct K01_OWNER_ENCLOSURE_MISSING outcome. Do not apply the K05 additional cutoff to bypass or replace the upstream failure; never expose diagnostic reference as valid runtime acceleration; reference executed |"
+        },
+        {
+          "line": 226,
+          "text": "| F11 | same lengths θ=150 | s=.465277954, κ=4.051695584; analytic valid under proposal, graph ineligible; aB=(.169269293,−.105133871), α3=.264100401,α4=.338913193, aP=(.184841163,−.122211137); reference executed |"
+        },
+        {
+          "line": 227,
+          "text": "| F12 | [.10,.10,.08,.08], θ=0, ω=0, α=0 | centers coincide, B not unique; underdetermined, not zero acceleration; rational geometry classification |"
+        },
+        {
+          "line": 228,
+          "text": "| F13 | [.30,.01,.01,.01], θ=0 | closure margin −.27 m; infeasible; rational check |"
+        },
+        {
+          "line": 229,
+          "text": "| F14 | [.16,.0405,.09,.15], θ=0 | off-grid invalid-input, not rounded; lattice arithmetic check |"
+        },
+        {
+          "line": 230,
+          "text": "| F15 | F01 with branch=0, nonadjacent input=3, missing α, ω=NaN, α=101, separately malformed cursor or forged owner identity | each invalid-input; reject before science; planned runtime tests, no fabricated results |"
+        },
+        {
+          "line": 231,
+          "text": "| F16 | lengths [.301,.040,.150,.190] | outside M03 bounds; invalid live input, independent static study only; generic classification, no source case adopted |"
+        },
+        {
+          "line": 232,
+          "text": "| F17 | F01 pose, same w and α, u/v change to (.5,0) | aA,aB and angular accelerations invariant; aP=(-.378333333,−.245); independently executed; P=(.04,.045), vP=(.075,.2) |"
+        },
+        {
+          "line": 233,
+          "text": "| F18 | F09 family at exact analytic s=.2 threshold and neighbouring represented coordinates on both sides; both branches; inner event, seam, separate feasible intervals and unreachable angle | at θ=167.5351343825044° high-precision s=.2, κ=9.898979486; at θ±.00001° s=.200000158187 (lower angle), .199999841813 (higher). At graph cutoff θ=147.5325235626091°, s=.5; θ±.00001° gives .500000139098 and .499999860902. Six independent high-precision probes executed; threshold guard unsupported, other status by certified owner/K01 eligibility. Exact-event precedence, binary64 nextafter, outward certification and additional event families remain planned runtime tests |"
+        },
+        {
+          "line": 234,
+          "text": "| F19 | F01 reindexed cyclic roles, same physical geometry represented in owner frame; alternate adjacent input allowed but not assumed same physical motion | identity/role correspondence, no branch swap; planned runtime/property coverage |"
+        },
+        {
+          "line": 235,
+          "text": "| F20 | simple link r=(.1,0), ω=4, α=3 | a=(-1.6,.3); independently executed rational arithmetic; not four-bar/live fixture |"
+        },
+        {
+          "line": 236,
+          "text": "| F21 | F01 lengths, θ=0°, branch+, ω=20, α=−100, u=2,v=1 | s=.8, κ=2, aA=(−16,−4), aB=(2.333333333,−8), aP=(24.666666667,6.333333333), α3=−203.703703704,α4=33.333333333, ω3=ω4=−6.666666667; vA=(0,.8),vB=(.6,.8),vP=(1.2,1.4), P=(−.05,.18); independently executed; valid proposed rate/offset extrema |"
+        },
+        {
+          "line": 238,
+          "text": "| F22 (P006, approval-pending reserve) | exact rational static O,D,A,B, [132,60,62,146] mm, omega2=3.5, alpha2=−4, u=.5,v=0; see §3 P006 | exact complete answer key in P006; independently cross-checked rational constraints and 75-decimal trajectory derivatives in R3B; no live run, no release or formal acceptance |"
+        },
+        {
+          "line": 240,
+          "text": "Reversal property: fixed pose α unchanged, ω2→−ω2 reverses all velocities, leaves normals and angular accelerations invariant (F01/F04). Reflect y→−y, θ→−θ modulo 2π, branch flips, ω and α signs reverse and offset coefficient v reverses; accelerations reflect (F01/F05). At zero input speed with nonzero α, all ω=0 in regular geometry; solve still yields tangential acceleration (F02). Scaling α at zero speed is linear; F02b independently executed and agrees with linear property. Verify sign preservation, relative/absolute identity and image collapse, no zero substitution for singular input. Independent tests for different geometry, all lattice endpoints, α/ω maxima, residual failure, conditional threshold bracketing and grid refinement 1/.5/.25 degree must be executed at formal scientific qualification; no runtime test executed here. Academic source discrepancies private, incomplete source/rights/faculty review BLOCKED."
+        },
+        {
+          "line": 242,
+          "text": "| LO | Learning activity | Worked/practice | Independent unseen assessment | Reference and acceptance |"
+        },
+        {
+          "line": 243,
+          "text": "|---|---|---|---|---|"
+        },
+        {
+          "line": 244,
+          "text": "| LO1 | A001 predict/reverse/stop | P001/P002 | P003 F02b (transfer if F02 exposed); P006/F22 approval-pending genuinely distinct reserve, no independent credit until reviewed and unexposed | F01–F04,F20; signed components, zero direction |"
+        },
+        {
+          "line": 245,
+          "text": "| LO2 | A002 learner polygon | P001/P002 analytic + graphic | P004 | F01,F06,F07,F09–F11,F18; actual graph and exact result |"
+        },
+        {
+          "line": 246,
+          "text": "| LO3 | A003 offset image | P001/P002 | P005 | F01,F03,F05,F06,F08,F17; relative/absolute, handedness |"
+        },
+        {
+          "line": 248,
+          "text": "Future browser/UX checks (not executed): first paused guided prediction without answer leakage (including accessible names, plots, Help, CSV, print and case links); actual learner wrong anchor, wrong radial sense, zero component, parallel lines, incorrect offset, valid intersection, measured error and independent check; reveal/undo/redo/reset and assisted-state persistence; Explore commit/invalid recovery and exact owner run/cursor synchronization; threshold and event gaps, branch/role reset, scan stop and no interpolation; keyboard-only full construction and assessment, mobile/touch with 320 px, 200% zoom, both themes and U2 widths, accessible full data; notebook save/reload/delete, JSON reparse and independent recomputation, forged owner IDs/output and grade, unknown version/overcap/invalid schema/quota failure; root/subpath and production exclusion of draft; all applicable Q1/Q2 and physical-device/manual checks. No mockup or code-test claim. No additional 3D test scope if U7 2d-only approved."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K06",
+      "source": {
+        "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+        "lines": [
+          171,
+          261
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 171,
+          "text": "## 5. Verification and source approval"
+        },
+        {
+          "line": 173,
+          "text": "Independent private execution 2026-12-07: Python mpmath 70 decimal digits, local time law q(t)=q0+wt+at²/2, direct differentiation of independent analytic circle/line intersection and material point; W and H derived from cross products of differentiated d, compare vector constraint independently. No production solver invoked. Cardinal mathematical zero identified exactly; nominal values below rounded for readability. Reference numeric target vs model tolerance §2.5, normalized residual ≤1e−9, exact status/branch/event identity. Original examples only; private source numbers/locators not published. Source rounding disposition retained privately. Input table order (r,l,e,q in degrees,w,a,b,u,v); drive constant for a=0, instantaneous otherwise; all frame, exact unless explicitly comparison, all SI. Unless stated u=.5,v=0. Every valid row has a_By=0. Output pairs are x,y; acceleration in m/s²; H rad/s². Intermediate V_Bx and W from reference, expected normal/tangent in next table. Fixture precision is not learner display."
+        },
+        {
+          "line": 175,
+          "text": "| ID | r,l,e,q,w,a,b,u,v | V_Bx; W | a_A; H; a_Bx; a_P |"
+        },
+        {
+          "line": 176,
+          "text": "|---|---|---|---|"
+        },
+        {
+          "line": 177,
+          "text": "| F01 | .05,.15,0,0,10,0,+,.5,0 | 0; −3.333333333 | (−5,0); 0; −6.6666666667; (−5.8333333333,0) |"
+        },
+        {
+          "line": 178,
+          "text": "| F02 | .04,.16,0,60,8,0,+,.5,0 | −.312610750217; −1.02429503946 | (−1.28,−2.21702503369); 13.9603754777; −.960285613912; (−1.12014280696,−1.10851251684) |"
+        },
+        {
+          "line": 179,
+          "text": "| F03 | .06,.20,.025,40,−12,7,+,.4,.2 | .500308702676; 2.76412725572 | (−6.88859478462,−5.23194628158); 25.7006373931; −8.06446755631; (−8.40533314961,−3.37434232329) |"
+        },
+        {
+          "line": 180,
+          "text": "| F04 | .06,.20,.025,140,12,−7,−,.4,−.2 | −.500308702676; −2.76412725572 | (6.88859478462,−5.23194628158); −25.7006373931; 8.06446755631; (8.40533314961,−3.37434232329) |"
+        },
+        {
+          "line": 181,
+          "text": "| F05 | .05,.15,0,180,10,0,+,.5,0 | 0; 3.33333333333 | (5,0); 0; 3.33333333333; (4.16666666667,0) |"
+        },
+        {
+          "line": 182,
+          "text": "| F06 | .05,.15,0,90,0,15,+,.5,0 | 0; 0 | (−.75,0); 0; −.75; (−.75,0) |"
+        },
+        {
+          "line": 183,
+          "text": "| F07 | .05,.15,0,90,0,0,+,.5,0 | 0; 0 | (0,0); 0; 0; (0,0) |"
+        },
+        {
+          "line": 184,
+          "text": "| F08 | .05,.15,0,60,−10,0,+,.5,0 | .508390538037; 1.74077655956 | (−2.5,−4.33012701892); 29.2374637166; −1.66917482385; (−2.08458741192,−2.16506350946) |"
+        },
+        {
+          "line": 185,
+          "text": "| F09 | .05,.15,0,60,10,0,+,.5,0 | −.508390538037; −1.74077655956 | (−2.5,−4.33012701892); 29.2374637166; −1.66917482385; (−2.08458741192,−2.16506350946) |"
+        },
+        {
+          "line": 186,
+          "text": "| F10 | .02,.30,0,90,10,0,+,.5,0 | −.2; 0 | (0,−2); 6.68153104781; .133630620956; (.0668153104781,−1) |"
+        },
+        {
+          "line": 187,
+          "text": "| F11 | .05,.15,0,0,10,0,−,.5,0 | 0; 3.33333333333 | (−5,0); 0; −3.33333333333; (−4.16666666667,0) |"
+        },
+        {
+          "line": 188,
+          "text": "| F12 | .04,.20,0,90,10,0,+,.5,0 | −.4; 0 | (0,−4); 20.4124145232; .816496580928; (.408248290464,−2) |"
+        },
+        {
+          "line": 189,
+          "text": "| F13 | .04,.16,0,30,8,0,+,.5,0 | −.194914862438; −1.74574312189 | (−2.21702503369,−1.28); 7.67927818177; −2.54723399550; (−2.38212951460,−.64) |"
+        },
+        {
+          "line": 190,
+          "text": "| F14 | .0625,.0625,0,60,10,0,+,.5,0 | −1.08253175473; −10 | (−3.125,−5.41265877365); 0; −6.25; (−4.6875,−2.70632938683) |"
+        },
+        {
+          "line": 191,
+          "text": "| F15 | .0625,.0625,0,120,10,0,+,.5,0 | 0; 10 | (3.125,−5.41265877365); 0; 0; (1.5625,−2.70632938683) |"
+        },
+        {
+          "line": 192,
+          "text": "| F23 static only | .18,.72,0,35,18,0,+,.5,0 | −2.24293722914; −3.72467624955 | (−47.7729472229,−33.4509777680); 44.9347247789; −53.0192041194; (−50.3960756712,−16.7254888840) |"
+        },
+        {
+          "line": 194,
+          "text": "F01–F13 valid regular mathematical queries, F14/15 valid regular queries within event-limited run, F23 static independent only/live invalid-input (r,l exceed M04), not a preset. No runtime run status claimed. F03/F04 reflection check x sign reverses, y same, W and H change sign; F08/F09 constant speed reversal changes velocity sign but same acceleration. F06 zero w nonzero a and F07 true zero; F10/12 W=0 yet H nonzero. F14/F15 nontrivial rotating vs stationary slider on equality chart; D=0 at intervening root is excluded. F11 same q with other root is not a negative acceleration sign convention. At F07 all acceleration directions inapplicable. For other nonzero vectors use signed components and atan2. Full independent output including pose, V_A, p,h, W, N,T,a_A,a_B,a_P and residual in private reference record; below key intermediate checks for all live numeric rows. Midpoint derived from independent endpoint results, verified as u=.5,v=0 for F01/02/05–15, F03/04 midpoint computed from their endpoint results; offset point independently differentiated. No public source-derived evidence."
+        },
+        {
+          "line": 196,
+          "text": "| ID | p,h (m) | N; T (m/s²) |"
+        },
+        {
+          "line": 197,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 198,
+          "text": "| F01 | .15,0 | (−1.66666666667,0); (0,0) |"
+        },
+        {
+          "line": 199,
+          "text": "| F02 | .156204993518,−.0346410161514 | (−.163887206314,.0363446726834); (.483601592402,2.18068036100) |"
+        },
+        {
+          "line": 200,
+          "text": "| F03 | .199539293245,−.0135672565812 | (−1.52455991351,.103659260206); (.348687141812,5.12828702138) |"
+        },
+        {
+          "line": 201,
+          "text": "| F04 | −.199539293245,−.0135672565812 | (1.52455991351,.103659260206); (−.348687141812,5.12828702138) |"
+        },
+        {
+          "line": 202,
+          "text": "| F05 | .15,0 | (−1.66666666667,0); (0,0) |"
+        },
+        {
+          "line": 203,
+          "text": "| F06/07 | .141421356237,−.05 | (0,0); (0,0) |"
+        },
+        {
+          "line": 204,
+          "text": "| F08/09 | .143614066163,−.0433012701892 | (−.435194139889,.131215970270); (1.26601931604,4.19891104865) |"
+        },
+        {
+          "line": 205,
+          "text": "| F10 | .299332590942,−.02 | (0,0); (.133630620956,2) |"
+        },
+        {
+          "line": 206,
+          "text": "| F11 | −.15,0 | (1.66666666667,0); (0,0) |"
+        },
+        {
+          "line": 207,
+          "text": "| F12 | .195959179423,−.04 | (0,0); (.816496580928,4) |"
+        },
+        {
+          "line": 208,
+          "text": "| F13 | .158745078664,−.02 | (−.483794525452,.0609523809524); (.153585563635,1.21904761905) |"
+        },
+        {
+          "line": 209,
+          "text": "| F14/15 | .03125,−.0541265877365 | (−3.125,5.41265877365); (0,0) |"
+        },
+        {
+          "line": 210,
+          "text": "| F23 static | .712559279163,−.103243758543 | (−9.88548677179,1.43232267012); (4.63922987528,32.0186550979) |"
+        },
+        {
+          "line": 212,
+          "text": "Boundary checks independently evaluated using exact rational cardinal arithmetic: all constant drive w=10,a=0,u=.5,v=0,b=+ unless given."
+        },
+        {
+          "line": 213,
+          "text": "| ID | r,l,e,q | Expected |"
+        },
+        {
+          "line": 214,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 215,
+          "text": "| F16 | .0625,.0625,0,90° | exact D=0, M04 tangent position, K06 singular; event-limited run containing valid F14/15 |"
+        },
+        {
+          "line": 216,
+          "text": "| F17 | .10,.06,0,90° | D≈−.0064 m², infeasible query; partial geometry |"
+        },
+        {
+          "line": 217,
+          "text": "| F18 | .03125,.046875,.078125,90° | exact D=0 isolated tangent, no derivative at any angle; singular run |"
+        },
+        {
+          "line": 218,
+          "text": "| F19 | .02,.04,.08,90° | D≈−.002 m², no assembly anywhere; infeasible run |"
+        },
+        {
+          "line": 219,
+          "text": "| F20 | .01,.15,0,0° | invalid-input r below M04 limit |"
+        },
+        {
+          "line": 220,
+          "text": "| F21 | .05,.15,0,0°, b=0 | invalid-input root |"
+        },
+        {
+          "line": 221,
+          "text": "| F22 | .0625,.0625,0,π/2−10^-6 rad | p≈6.25e−8, κ≈10^6; mathematical regular query, acceptance only with certified propagated bounds, otherwise nonconverged, not singular |"
+        },
+        {
+          "line": 223,
+          "text": "**K1-R additional independent fixtures (original, all frame; point results mathematical, runtime admission pending).** F24 shared coordinator zero-rate case (K02-F31) uses the canonical stored binary64 q=.7 rad (not degrees; independent nominal dimensions as stated), r=.06,l=.20,e=.025,b=+,w=0,a=7,drive=instantaneous,u=.5,v=0. V_A=V_B=(0,0), W=0, p=.199533440603157,h=−.0136530612342615, x_q=−.04179311751334205 m/rad, x_qq=−.0538494387461702 m/rad², a_A=(−.270571428639830,.321233718659485), H=−1.60992421966187, N=0,T=(−.0219803939535641,−.321233718659485), a_B=(−.292551822593394,0), a_P=(−.281561625616612,.160616859329743). Chain rule w² term=0, x_q a nonzero; no U/w."
+        },
+        {
+          "line": 225,
+          "text": "| ID | r,l,e,q degrees,w,a,b,u,v | V_Bx; W | a_A; H; a_Bx; a_P |"
+        },
+        {
+          "line": 226,
+          "text": "|---|---|---|---|"
+        },
+        {
+          "line": 227,
+          "text": "| F25 | .035,.14,0,180,9,0,+,.5,0 | 0; 2.25 | (2.835,0); 0; 2.12625; (2.480625,0) |"
+        },
+        {
+          "line": 228,
+          "text": "| F26 | .045,.18,0,45,7,0,+,.5,0 | −.262743676079; −1.25723711419 | (−1.55917045252,−1.55917045252); 8.51676754772; −1.56820384865; (−1.56368715058,−.779585226258) |"
+        },
+        {
+          "line": 229,
+          "text": "| F27 | .055,.19,.015,125,−9,11,−,1.2,.4 | .450962099960; 1.51336936538 | (2.05969603715,−3.99633610130); −20.9346264463; 1.86021645980; (.221786103811,.719475389320) |"
+        },
+        {
+          "line": 230,
+          "text": "| F28 | .025,.25,0,90,6,0,+,.5,0 | −.15; 0 | (0,−.9); 3.61813613493; .0904534033733; (.0452267016867,−.45) |"
+        },
+        {
+          "line": 231,
+          "text": "| F29 | .09375,.09375,0,270,10,0,+,.5,0 | undefined | D=0 exactly, singular derivative; no numeric acceleration |"
+        },
+        {
+          "line": 232,
+          "text": "| F30 | .09375,.0625,0,270,10,0,+,.5,0 | undefined | D=−.0048828125 m², infeasible query; no numeric acceleration |"
+        },
+        {
+          "line": 233,
+          "text": "| F31 | .03,.12,0,0,10,0,+,.5,0 | 0; −2.5 | (−3,0); 0; −3.75; (−3.375,0) |"
+        },
+        {
+          "line": 235,
+          "text": "All additional valid rows have a_By=0; F25/26/28/31 constant, F27 instantaneous; F29/30 constant. Normal and tangent for F25/26/27 given §3; F28 N=0,T=(.0904534033733,.9); F31 N=(−.75,0),T=0. Exact cardinal zero replaces mathematical high-precision roundoff only. K1-R actual reference execution: recovered prior archive checksum and original source SHA match; reran 20 old cases (16 original including static F23, 4 private source-context) and six new regular cases F24–28/F31, two exact-rational boundary checks F29/30, two ordinary binary64 neighbors of the canonical F16 touch, two seam comparisons, three projection-domain/key checks, one F26 incidence check, and 2,888 new direct second-differentiation sweep samples (eight ratios×361). Reran after aligning the fixed K02 marker A and F24 stored binary64 q. Python script reported 3,198 assertions, zero failures; maximum high-precision arithmetic cross-method difference 1.8546031e−68 (not runtime accuracy). An additional private Node.js canonical JSON/SHA-256 projection-only reference executed 12 assertions with no failures: exact eleven keys, marker/radii zero, u/v/a/drive invariance, signed-zero normalization, w/branch/geometry sensitivity, M04 identity independence of w, and rejection of other grounding. For F24 candidate projected K02 runId 0fd4402120b672fe75bfc688538ff78bc3857b858c92997880321dc5f9690218 and M04 runId 5d14ad3d2eecdb39138446133cbb1dc959edadd68fe305ba39eaedc020804c43 are independent reference hashes of the stated candidate snapshots, not actual owner runs or admission. Prior stored rounded acceleration/velocity-reference comparisons used 2e−9 absolute for the selected aA/aB/aP/N/T/W/H fields and also passed. At nextafter(π/2,−∞)=1.5707963267948963 and nextafter(π/2,+∞)=1.5707963267948968, treating stored binary64 numbers as ordinary radians, F16 D≈3.13460263679319e−34 and 1.01017908453242e−34 m² respectively, both mathematically positive, unlike exact owner canonical event; no assertion of certified downstream numerical admission. No snap, no crossing or interval proof. Both roots at ordinary centered regular seam have equal mathematical 0/2π acceleration; runtime event identities still must be verified. For F28 exact error and bound confirmed §3; at k=.25 the rerun normalized maximum .00819888974716113 ≤ bound .01250220457628048. K1-R script/log/full outputs private, no source locator or result published. The recovered supplementary intake and notes were rechecked, but coordinator K0 private ledger still absent; K1-10 remains BLOCKED."
+        },
+        {
+          "line": 237,
+          "text": "Additional planned tests (not executed against runtime): other branch at F16/18, exact event aliases and adjacent representable values at crossing/touch/seam; offset dead centre from owner exact event; mirrored branch, constant-drive speed factor doubling → acceleration quadruples; simultaneous w sign reversal and a retained → same acceleration (at equal pose); F03 with a=0 vs 7 isolates x_q a; material u=0,v=0 and u=1,v=0 recover A and B, u=.5 exact midpoint; invalid unknown keys/nonfinite, drive constant with nonzero a, wrong owner/version/cursor/branch, unproved intervals and future segment cap exhaustion must leave markers disconnected and playback disabled, next-representable boundary/crossing/seam aliases and exact cursor rejection, near-root bound failure not classification change; wrong projection key, clipped marker or forged owner hash rejected. Test exposure before matching Explore plot/table/CSV/accessible name/reveal, version isolation, v1 practice cannot earn independent v2 mastery, imported untrusted evidence cannot earn mastery. All must use independent expected values/analytic invariants and actual runtime outputs after implementation, not this draft as test execution."
+        },
+        {
+          "line": 239,
+          "text": "Approximation sweep: independently computed 70-digit values for eight ratios at 2°,1°,.5°,.25° inclusive (181/361/721/1441 samples, 21,632 evaluations total); all grid maxima at those resolutions matched at shown precision and below analytic bound. Forty additional angle/ratio checks via direct second differentiation agreed with exact centered formula within 1e−60 dimensionless. Values normalized by rw²; ratio values beyond .25 sensitivity reference only, not admitted approximation. Not a certified location of maximum; bound is uniform by derivation."
+        },
+        {
+          "line": 240,
+          "text": "| k | max sampled normalized absolute error | uniform bound |"
+        },
+        {
+          "line": 241,
+          "text": "|---|---:|---:|"
+        },
+        {
+          "line": 242,
+          "text": "| .0666666666667 | .000148643811439 | .000223214470455 |"
+        },
+        {
+          "line": 243,
+          "text": "| .10 | .000503781525921 | .000757578954017 |"
+        },
+        {
+          "line": 244,
+          "text": "| .15 | .00171652122725 | .00258957026245 |"
+        },
+        {
+          "line": 245,
+          "text": "| .20 | .00412414523193 | .00625043841143 |"
+        },
+        {
+          "line": 246,
+          "text": "| .25 | .00819888974716 | .0125022045763 |"
+        },
+        {
+          "line": 247,
+          "text": "| 1/3 (outside) | .0202200572599 | .0312686007160 |"
+        },
+        {
+          "line": 248,
+          "text": "| .50 (outside) | .0773502691896 | .125462791622 |"
+        },
+        {
+          "line": 249,
+          "text": "| .75 (outside) | .383893419028 | .748359160858 |"
+        },
+        {
+          "line": 251,
+          "text": "Independent execution summary: 16 original regular numerical point cases including F23 (not a live fixture), plus four private source-context cases; direct differentiation and vector constraint agreement <1e−55 in private high-precision arithmetic; six exact cardinal/domain status assertions, one near-root conditioning evaluation, 21,632 sweep evaluations, 40 direct formula cross-checks, completed without assertion failure. Source context computations remain private. This is reference evidence only, not actual binary64 runtime qualification, K02 owner test, event certificate, browser/device/CI or independent faculty acceptance. The private full reproduction script/results and intake record retained off-repository for coordinator; no source material added here. Pending independent reviewer checks every source disposition, external reference and original solution."
+        },
+        {
+          "line": 253,
+          "text": "| LO | Concepts | Activity | Worked | Unseen | Fixture and planned test |"
+        },
+        {
+          "line": 254,
+          "text": "|---|---|---|---|---|---|"
+        },
+        {
+          "line": 255,
+          "text": "| LO1 | C01/C02 | A001 | P001 | P004 | F01/F05/F06/F07/F08/F09/F11/F24/F25; signed closure, reversal, zero-rate x_q |"
+        },
+        {
+          "line": 256,
+          "text": "| LO2 | C02 | A002 | P002 | P005 | F02/F13/F26; actual geometry, scale, line intersection, zero vector |"
+        },
+        {
+          "line": 257,
+          "text": "| LO3 | C02 | A003 | P003 | P006 | F03/F04/F27; midpoint/offset, reflection and angular acceleration |"
+        },
+        {
+          "line": 258,
+          "text": "| LO4 | C03/C04 | A004 | P007 | P008/P009 | F10/F12/F14–F22/F28–F31; error sweep, classification, bounds |"
+        },
+        {
+          "line": 260,
+          "text": "Browser scenarios planned under U2/U4/U6/U10/Q1: all six routes, valid initial F01 and actual guided A001; F02 construction with keyboard-only, wrong normal, wrong perpendicular, zero vector and reveal/undo/reset; F03 offset point and instantaneous no-play, no stale grade; constant drive also manual-only, disconnected plot markers, no inert playback/time control; F24 zero-rate x_q and F27 projected K02 inputs; reserved variant exposure and imported historical records never independent; F04 negative root, F16 tangent vs F17 gap, partial invalid recovery and same-branch cursor; exact plot/table/query/evidence identity, invalid input disables grade/export, compare domain rejection; small screen 320–390 and desktop required dimensions, 200% reflow, both themes, reduced motion, screen reader; saved observation/attempt roundtrip, JSON re-solve, CSV reparse, unsupported historical record and quota failure; actual 3-engine and physical device evidence where applicable. No native implementation, tests, screenshots or CI undertaken."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    },
+    {
+      "topic": "K07",
+      "source": {
+        "blob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+        "lines": [
+          179,
+          266
+        ]
+      },
+      "caseRows": [
+        {
+          "line": 179,
+          "text": "## 5. Independent verification and source approval"
+        },
+        {
+          "line": 181,
+          "text": "Reference execution off repository: Python 3 with mpmath 60 decimal digits, independently differentiated explicit Cartesian trajectories for pin, normalized slot ray, signed arm and right-hand rod intersection (reference only, never runtime fallback). For static study directly differentiated prescribed ρ(t)=ρ+ut+wt²/2, β(t)=β+Ωt+αt²/2 at t=0. Compared Cartesian derivative results with transport/projection, arm and rod closure independently. Executed 148 assertions including 10 complete mechanism cases, three complete prescribed static cases, nine sign/zero combinations and two rotated sign tasks, speed scaling, seam and limit cases; max absolute comparison error 2.49e−60 in the 60-digit calculation (mixed dimensional residuals recorded individually in private script, not a binary64 production error claim). Each asserted comparison threshold 1e−45 in its own SI unit; exact reference displayed below rounded only. No production solver called, no runtime test executed. Independent NumPy five-point direct position differentiation with phase step .0002 rad separately executed on both nominal geometries, grid 360/720/1440 plus exact events; midpoint chord errors below, grid contraction observed. Raw scripts/results retained privately for reproducibility; only original independent numerical fixtures here. Planned production assertions use §2.4 binary64 tolerances, not high-precision calculation threshold."
+        },
+        {
+          "line": 183,
+          "text": "### 5.1 Full nominal mechanism fixture table"
+        },
+        {
+          "line": 185,
+          "text": "Tuple inputs order d,r,L,ℓ,ω,θ SI. F-C K07-CSL/M05-CSL (.24,.18,.15,.30,4,0); F-W K07-WH/M05-WH (.09,.12,.08,.16,5,0). O=(0,0), status expected valid, both cutting, no exact reversal. C guide .15, WH guide 0; right branch, same/opposite ray respectively; elapsed=0; owner geometry/phase from actual independent geometric construction. Owner full-cycle stroke .225/.16 m, ramMin .183170343879/.08 m, ramMax .408170343879/.24 m. M05 cycle values remain M05 owned. All rates signed."
+        },
+        {
+          "line": 187,
+          "text": "| Quantity (SI) | F-C | F-W |"
+        },
+        {
+          "line": 188,
+          "text": "|---|---|---|"
+        },
+        {
+          "line": 189,
+          "text": "| C,B | (0,.24);(.18,.24) | (0,−.09);(.12,−.09) |"
+        },
+        {
+          "line": 190,
+          "text": "| P,R | (.09,.12);(.388496231132,.15) | (−.064,.048);(.088630272227,0) |"
+        },
+        {
+          "line": 191,
+          "text": "| ρ, e | .3;(.6,.8) | .15;(.8,−.6) |"
+        },
+        {
+          "line": 192,
+          "text": "| n | (−.8,.6) | (.6,.8) |"
+        },
+        {
+          "line": 193,
+          "text": "| v_B | (0,.72) | (0,.6) |"
+        },
+        {
+          "line": 194,
+          "text": "| v_s | (−.3456,.2592) | (.288,.384) |"
+        },
+        {
+          "line": 195,
+          "text": "| v_rel | (.3456,.4608) | (−.288,.216) |"
+        },
+        {
+          "line": 196,
+          "text": "| u,Ω | .576,1.44 | −.36,3.2 |"
+        },
+        {
+          "line": 197,
+          "text": "| a_B | (−2.88,0) | (−3,0) |"
+        },
+        {
+          "line": 198,
+          "text": "| a_rad | (−.373248,−.497664) | (−1.2288,.9216) |"
+        },
+        {
+          "line": 199,
+          "text": "| a_tan | (−.516096,.387072) | (.3024,.4032) |"
+        },
+        {
+          "line": 200,
+          "text": "| a_cor | (−1.327104,.995328) | (−1.3824,−1.8432) |"
+        },
+        {
+          "line": 201,
+          "text": "| a_rel | (−.663552,−.884736) | (−.6912,.5184) |"
+        },
+        {
+          "line": 202,
+          "text": "| a_s | (−.889344,−.110592) | (−.9264,1.3248) |"
+        },
+        {
+          "line": 203,
+          "text": "| w,α | −1.10592,2.1504 | −.864,3.36 |"
+        },
+        {
+          "line": 204,
+          "text": "| v_P | (−.1728,.1296) | (−.1536,−.2048) |"
+        },
+        {
+          "line": 205,
+          "text": "| a_P | (−.444672,−.055296) | (.49408,−.70656) |"
+        },
+        {
+          "line": 206,
+          "text": "| v_R | (−.159774709914,0) | (−.089193379632,0) |"
+        },
+        {
+          "line": 207,
+          "text": "| a_R | (−.507067086568,0) | (.414303081767,0) |"
+        },
+        {
+          "line": 208,
+          "text": "| ω_PR,α_PR | −.434176336192,.204194446597 | 1.341804591004,4.063013791771 |"
+        },
+        {
+          "line": 209,
+          "text": "| rod normal acceleration | (−.056269253170,−.005655272727) | (−.274801580238,.086421098901) |"
+        },
+        {
+          "line": 210,
+          "text": "| rod tangential acceleration | (−.006125833398,.060951272727) | (.195024662005,.620138901099) |"
+        },
+        {
+          "line": 212,
+          "text": "Both normalized closure expected ≤1e−9; all values tested against independent derivatives. Full-precision intermediate values/inputs in private reference result; derived norm and bearing computed from exact vectors, not display rounding. Nominal a_cor magnitudes 1.65888,2.304 m/s². Do not use reference M05 construction as actual runtime position implementation. Fixture owner admission predictions based on mathematical bounds and inspected source, not executed production guard."
+        },
+        {
+          "line": 214,
+          "text": "### 5.2 Other independently executed fixtures and planned admission checks"
+        },
+        {
+          "line": 216,
+          "text": "| ID / complete effective input or inherited exact base with explicit override | Reference expected (SI) / purpose |"
+        },
+        {
+          "line": 217,
+          "text": "|---|---|"
+        },
+        {
+          "line": 218,
+          "text": "| F-SIGN / F-Z: static ρ=.4,β=0,α=w=0, Ω∈{−3,0,3},u∈{−.2,0,.2}, all nine combinations | a_cor=(0,2Ωu), v=(u,.4Ω), a=(−.4Ω²,2Ωu); four sign quadrants and zero terms, valid |"
+        },
+        {
+          "line": 219,
+          "text": "| F-SIGN-P/R: ρ=.4,α=w=0; (β,Ω,u)=(π/2,−3,.2),(3π/2,−2,−.3) | both a_cor=(1.2,0), independent rotated sign cases, valid |"
+        },
+        {
+          "line": 220,
+          "text": "| F-S1/F-S2/F-S3: exact P003/P004/P008 six static inputs | complete signed component tables and totals in §3; direct independent Cartesian derivatives, valid |"
+        },
+        {
+          "line": 221,
+          "text": "| F-C2: F-C with ω=8 | all v/rates×2, all accelerations/angular accelerations×4; same geometry and phase; P006 |"
+        },
+        {
+          "line": 222,
+          "text": "| F-SEAM: F-C with θ=2π | same pose/rates as F-C, elapsed=2π/4, no wrapped derivative, valid |"
+        },
+        {
+          "line": 223,
+          "text": "| F-C0: F-C with r=0 | ρ=.24, B=C,P=(0,.15),R=(.30,.15); u,Ω,α,w, all v/a terms and rod rates zero, phase stationary, timing underdetermined, valid stationary |"
+        },
+        {
+          "line": 224,
+          "text": "| F-W0: F-W with d=0 | ρ=.12, B=(.12,0),P=(−.08,0),R=(.08,0), Ω=5,u=w=α=0,a_cor=0, v_R=0,a_R=(1,0), regular reversal at seam; equal stroke times; valid |"
+        },
+        {
+          "line": 225,
+          "text": "| F-CR: F-C θ=π+asin(.75) exact owner min | ρ=.158745078664,u=−.72,Ω=0,w=0,α=−18.142294704443,a_cor=0,V=0,A=2.150563474773, valid regular reversal |"
+        },
+        {
+          "line": 226,
+          "text": "| F-WR: F-W θ=asin(.75) exact owner min | ρ=.079372539332,u=−.45,Ω=5,w=0,α=28.347335475692,a_cor=(0,−4.5),V=0,A=1, valid regular reversal |"
+        },
+        {
+          "line": 227,
+          "text": "| F-WB: WH (.08,.10,.06,.12,π/3,π/2) | at .8 ratio and min ω; ρ=.02,u=0,Ω=5.235987755983,w=.438649084493,α=0,a_cor=0,V=.314159265359,A=.949703126294, ideal mathematical quadrature reference; live exact-zero/point admission conditional on separately approved M05 semantic/geometry certification |"
+        },
+        {
+          "line": 228,
+          "text": "| F-CB: CSL (.10,.001,.06,.12,4π,π/2) | at .01 ratio and max ω; ρ=.101,u=0,Ω=.124419511033,w=−.156350168730,α=0,a_cor=0,V=−.007465170662,A=0, ideal mathematical quadrature reference; live exact-zero/point admission conditional on separately approved M05 semantic/geometry certification |"
+        },
+        {
+          "line": 230,
+          "text": "Exact zeros above are mathematical results (high-precision residual below reference threshold); no epsilon band for event identification. Additional planned invalid/admission fixtures, expected from pinned owner status precedence, not actual production test: F-C with r=d=.24 → singular; F-W with d=r=.12 → singular; F-C with d=.10,r=.18 → unsupported topology; F-W with d=.14 → unsupported topology; F-W with rodLength=.06 → infeasible, .08 → singular reach, .084 → unsupported ratio; F-C with r=.205 or .001 → unsupported ratio; F-C omega=0 or −4 → invalid-input; F-C r<0, missing/unknown key, numeric string, NaN/infinity → invalid-input. Static ρ=0 or negative or β=2π, nonfinite → invalid-input. Valid owner geometry with tampered inconsistent anchors/ray, X≤0 or derivative residual failure → block nonconverged, provenance mismatch invalid-input; no fabricated current output. Query θ<0, >2π, NaN/∞ or wrong owner run/version → invalid-input. Test endpoint inclusion and adjacent representable θ around each owner event (do not collapse to reversal); test owner ratio equality/slack and reach order. Additional planned properties: at exact π/2 and 3π/2 sliding zeros, invariance under rigid rotation of independent static frame, arbitrary input Ω/u sign reversal only in static (CSL Ω and both modes u can change sign naturally during positive-driver motion), reversing both signs preserves Coriolis, vector orthogonality and transport residual across admitted grid, branch ray and rod closure, no fixed guide Coriolis, no difference of averaged velocities used as instant. No energy conservation test (pure kinematics)."
+        },
+        {
+          "line": 232,
+          "text": "Executed independent nominal grid refinement (five-point derivative from Cartesian position, midpoint chord deviation; not runtime acceptance):"
+        },
+        {
+          "line": 234,
+          "text": "| Grid interval | CSL max V midpoint error m/s | CSL max A error m/s² | WH max V error m/s | WH max A error m/s² |"
+        },
+        {
+          "line": 235,
+          "text": "|---|---:|---:|---:|---:|"
+        },
+        {
+          "line": 236,
+          "text": "| 1° (363 incl events) | .0025397014 | .0982205336 | .0027745854 | .1528782873 |"
+        },
+        {
+          "line": 237,
+          "text": "| .5° (723) | .0006357382 | .0246305985 | .0006933339 | .0384862678 |"
+        },
+        {
+          "line": 238,
+          "text": "| .25° (1443) | .0001590051 | .0061577706 | .0001735896 | .0096291233 |"
+        },
+        {
+          "line": 240,
+          "text": "Numerical finite-difference max reversal V error 6.65e−13 m/s; max seam V difference 1.81e−12 m/s across these two cases. Chord errors reduced about fourfold per halving. This supports the retained future finer-grid proposal and exact query policy; not proof of uniform error or certified connected segments. Current proposed view is manual point markers only. Planned runtime grid midpoint/cap checks, certified segment tests and full-domain numerical error qualification not executed."
+        },
+        {
+          "line": 242,
+          "text": "### 5.3 Planned acceptance and source disposition"
+        },
+        {
+          "line": 244,
+          "text": "Source comparison status: private provisional intake only; source rights, ledger reconciliation, independent faculty approval all BLOCKED. Source directional coverage retained conceptually; absent worked polygon replaced by independently authored P003/P005; all source material not cleared remains private; no source numerical Coriolis answer asserted or copied. Original reference examples and formulas reviewed against independent computations, not formal second faculty approval. Every objective maps to activity, worked and unseen assessment and fixture in §1. Scientific tests planned for analytic/reference, zeros, invalid/cross-field/branch/events, sign/scaling, seam, grid refinement, exact/graphical grade, output applicability, consistency of M05 owner provenance. Browser scenarios (all planned): first paused guided task, four sign predictions and zeros, static no cursor, full mechanism exact cursor plot/table/diagram agreement, exact event jumps and near-event labels, stale asynchronous owner response rejection, invalid edit and valid recovery, parameter undo/reset and separate construction undo/redo, actual learner geometry and keyboard equivalence, unseen assessment no leakage (including contextual reference rail and reset/reload), narrow mobile workflow and no page overflow, screen-reader quantity table, reduced motion, both themes, save/export/import/regrade tampered identity and hint/reveal history, local storage failure, version mismatch and draft isolation. Q1/Q2/U6/U10 full required browser/device/security/performance checks later; no actual runtime or screenshot evidence."
+        },
+        {
+          "line": 246,
+          "text": "K1-10: reopened actual original visual material and provisional private K07 intake; conditional source stroke/ratio interpretation recorded privately and referred to M05, not a new K07 example. The distinct coordinator private source ledger has not been retrieved. T0 and source/rights/faculty dispositions remain BLOCKED; no clearance or full independent source-answer certification inferred."
+        },
+        {
+          "line": 248,
+          "text": "### 5.4 K1-R executed evidence and outstanding qualification"
+        },
+        {
+          "line": 250,
+          "text": "The supplied Phase A private reference archive and original document hash matched their recorded identities. Actual off-repository rerun of reference.py, grid_check.py and supplemental_checks.py reproduced 148 high-precision comparisons (maximum mixed-unit absolute error 2.48920611114446e−60 against 1e−45 per comparison), 21 independent line-intersection/polygon checks, 14 mathematical admission classifications, six nominal grid experiments and fixed-guide check, all passing within their declared reference criteria. These are the same previous fixture families, not new independent counts. No production solver invoked."
+        },
+        {
+          "line": 252,
+          "text": "New private k1r_checks.py: 80-decimal direct Cartesian trajectory differentiation and independent mathematical checks; 251 assertions, zero failures, threshold 1e−65 in each respective SI unit for exact-event/closure comparisons (other predicates use exact category, inequality or explicitly stated rounding tolerance). Full input/outputs, check labels, units by quantity, tolerances and individual outcomes in private handoff. New checks: both min/max owner mathematical reversal identities, quadrature zero-slip identities and nearby nonzero values, exact versus next-representable coordinates, signs at separated 64-ulp reference offsets (not a guarantee of sign at every nearest neighbor), seam equality, conservative ideal domain margins, extremal admitted mathematical cases at .020/.016 m main/small radius separation and ℓ=1.1L (L=.020, ℓ=.022), CSL max and WH min driver speed, all-angle CSL stationary and WH coaxial limit samples, d=r pivot coincidence without dividing by zero, synthetic graphical error/sign calibration, open WH default and original private source direction checks. Actual margin calculations: conservative ρ lower .00399999999999996 m; WH X/ℓ lower .4165977904505255. No binary64 owner guard, derivative runtime, certified component enclosure or interval qualification executed."
+        },
+        {
+          "line": 254,
+          "text": "Reference event and slip-zero summaries (exact analytic coordinates, ideal geometry; all four nominal events regular; signs of u and Ω verified independently):"
+        },
+        {
+          "line": 255,
+          "text": "| Nominal case / exact coordinate | Ω rad/s | u m/s | w m/s² | V m/s | 2Ωu m/s² |"
+        },
+        {
+          "line": 256,
+          "text": "|---|---:|---:|---:|---:|---:|"
+        },
+        {
+          "line": 257,
+          "text": "| F-C min π+asin(.75) | 0 | −.72 | 0 | 0 | 0 |"
+        },
+        {
+          "line": 258,
+          "text": "| F-C max 2π−asin(.75) | 0 | +.72 | 0 | 0 | 0 |"
+        },
+        {
+          "line": 259,
+          "text": "| F-W min asin(.75) | 5 | −.45 | 0 | 0 | −4.5 |"
+        },
+        {
+          "line": 260,
+          "text": "| F-W max π−asin(.75) | 5 | +.45 | 0 | 0 | +4.5 |"
+        },
+        {
+          "line": 261,
+          "text": "At π/2 and 3π/2 for both nominal cases, u=0, a_cor=0, Ω≠0 and V≠0; those points are not ram reversals. F-Wopen (.060,.120,.080,.160,5,0) was checked independently for transport closure and positive Ω; it is not P009 and no runtime default admission claimed. The independent reference code is not an owner event solver for production."
+        },
+        {
+          "line": 263,
+          "text": "Still planned: verify actual M05 status/diagnostic priority, exact runtime owner event/canonical angle bits and pose provenance (including WH d=0 seam alias), next-representable event/query classification without epsilon snapping, policy-slack guard neighbours, independently bounded point derivative accuracy/quantity validity and forward error, manual markers without false lines/cap failure, exposure across Explore/assessment/help/DOM/export/history, import cannot create independent mastery, and no playback until certified segments. Formal K1 finding resolution is reserved for K2; no actual runtime implementation or tests in K1-R."
+        },
+        {
+          "line": 265,
+          "text": "**R3B static bearing reference (executed, approval pending):** the four exact stored axes use bases (1,0),(0,1),(−1,0),(0,−1); ±0 canonicalizes to +0. Independent binary64 proxy checked next-representable neighbors of each axis, upper-bound neighbors, nonfinite/nonnumeric and negative inputs, degree neighbors of 0/90/180/270/360, exact-axis IDs and preserved ordinary bits. A positive Number.MIN_VALUE degree converts to +0 by ordinary binary64 multiplication/division and is rejected by the proposed conversion-alias rule; the same stored positive radian is valid ordinary bearing but rho=.05 may underflow its y component, not a true axis or structural zero. Mathematical inequality 0<sin(x)<x for x=2^-1074 proves the latter positive product is below half min-subnormal. This is a static policy proposal and offline proxy evidence only, not executable owner qualification; M05 semantic events, ordinary query coordinates and slip-zero certification remain separate and unchanged. Approve the revised fixed betaPolicy before any native implementation or assessment activation."
+        }
+      ],
+      "requiredChecks": [
+        "resolve each case ID and variant",
+        "resolve full effective givens and units",
+        "separate expected fields and intermediate quantities",
+        "resolve inherited values and exact coordinate semantics",
+        "define applicability and classification",
+        "freeze per-field comparison budget",
+        "link actual evidence by semantic ID"
+      ],
+      "status": {
+        "referenceMath": "pending",
+        "nativeQualification": "not-executed-or-not-applicable",
+        "specificationCompleteness": "pending-atomic-field-review",
+        "facultyApproval": "pending",
+        "sourceRights": "pending-review-no-source-note-copied"
+      }
+    }
+  ],
+  "note": "Source excerpts are a complete section capture, not an assertion that every compound fixture has been atomized."
+}
