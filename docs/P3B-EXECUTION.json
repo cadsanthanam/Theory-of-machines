@@ -1,0 +1,39 @@
+{
+  "schema": "tomm-p3b-partial-execution",
+  "version": 1,
+  "sourceComposition": "d60b536337e272e5c7d5d6dd9643060c052c0fbf",
+  "sourceInventoryCommit": "730537833363d77e6711eba9c74f7c9767dfe5de",
+  "method": "Exact retrieved M03, M07 and shared code with repository test-only type erasure and SHA-256/UTF-8/AbortController shims; no native compiler or browser execution. Prior P2 run option not executed.",
+  "firstAttempt": {
+    "status": "FAIL",
+    "reason": "P3A split EvidenceDiagram interface into SpatialEvidenceDiagram and PlanarEvidenceDiagram; old test transformer codec slice marker missing, causing SyntaxError before workflow assertions."
+  },
+  "corrected": {
+    "status": "PASS",
+    "determinismAssertions": 2065,
+    "windows": 72,
+    "ownerGeometries": 18,
+    "adversarialMutations": 13,
+    "comparisonAssertions": 22,
+    "comparisons": 2,
+    "failures": 0
+  },
+  "sourceBlobs": {
+    "m03Model": "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f",
+    "m03Domain": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b",
+    "m07Model": "7b821ec24489b853165307e6a298b11104203295",
+    "scientificRun": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "notebookCodec": "e3492f4585bf20a9daebad9cd818069effb2ad88",
+    "determinism": "e1e44f5fbd1ff1d25e4603c5b2cfe4e5cd7ef8fe",
+    "m03TransformerBefore": "9372bea6402e2e1fc9d0f48b1e2cf3260e6f9795",
+    "m03TransformerAfter": "9b412e4b425acf7f17993fc8a458cbe0d33d8553"
+  },
+  "notRun": [
+    "locked npm ci",
+    "project lint and typecheck",
+    "native Vitest",
+    "three build modes",
+    "three-browser Playwright",
+    "full scientific and source-rights qualification"
+  ]
+}

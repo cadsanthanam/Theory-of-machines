@@ -11,7 +11,7 @@ function loadWorkflows(src,env,host){
  const learning=instantiate(type(l),{...env,...session},['grade','targetMatches','CONTENT_VERSION']);
  const parse=(a,b)=>{const i=src.lesson.indexOf(a),j=b?src.lesson.indexOf(b,i):src.lesson.length;return JSON.parse(src.lesson.slice(i+a.length,j).trim().replace(/;$/,''));};
  const lesson={content:parse('export const content:ContentBlock[]=','export const problems:Problem[]='),problems:parse('export const problems:Problem[]=','export const activities:Activity[]='),activities:parse('export const activities:Activity[]=')};
- let c=basic(src.codec.slice(src.codec.indexOf('export const NOTEBOOK_CAP'),src.codec.indexOf('export interface EvidenceDiagram')))
+ let c=basic(src.codec.slice(src.codec.indexOf('export const NOTEBOOK_CAP'),src.codec.indexOf(src.codec.includes('export interface SpatialEvidenceDiagram')?'export interface SpatialEvidenceDiagram':'export interface EvidenceDiagram')))
   .replace(/\(v:unknown\):v is Record<string,unknown>/g,'(v)').replace(/\(v:unknown,keys:readonly string\[\]\):v is Record<string,unknown>/g,'(v,keys)')
   .replace(/:\s*readonly ReviewRecord\[\]/g,'').replace(/:\s*\{records:ReviewRecord\[\];added:number\}/g,'').replace(/:\s*readonly \(readonly \(string\|number\)\[\]\)\[\]/g,'')
   .replace(/new Set<string>/g,'new Set').replace(/new Map<string,ReviewRecord>/g,'new Map');

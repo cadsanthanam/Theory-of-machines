@@ -88,6 +88,11 @@ describe('named model ownership and separate local candidate scope',()=>{
   expect(()=>parseManifest(manifestSource(sample('M08','draft',{modelApiVersion:'0.4-draft'})))).toThrow();
   expect(()=>parseManifest(manifestSource(sample('M08','draft',{ownedModels:[{modelId:'M08-dyad2-exact',version:'0.4-draft'},{modelId:'M08-dyad2-exact',version:'0.4.0-draft'}]})))).toThrow(/Duplicate/);
  });
+ it('retains exact M08 editorial content identity without a semver alias',()=>{
+  const m=sample('M08','draft',{contentVersion:'0.4-b04-revised-draft',ownedModels:[{modelId:'M08-dyad2-exact',version:'0.4-draft'}]});
+  expect(parseManifest(manifestSource(m)).contentVersion).toBe('0.4-b04-revised-draft');
+  expect(()=>parseManifest(manifestSource(sample('M08','draft',{contentVersion:'draft'})))).toThrow();
+ });
  it('keeps candidate scope out of ordinary modes and requires exact draft selection',()=>{
   const o=owner(),s=scope([o]);
   expect(selectRegistry(cat,[o])).toEqual([]);

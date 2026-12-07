@@ -7,7 +7,7 @@ const source={scientific:read('src/shared/scientific-run.ts'),domain:read(owner+
 const required={scientific:'3c860786b9eb09d4a14ef58506115b615a274326',domain:'0a24cdbd10031ffc6ac44de5081aa5d98fc5430b',model:'f9fdd81fa8ad122f8f1da9c8f91553ed432b587f'};
 for(const [k,v] of Object.entries(required))if(hash(source[k])!==v)throw Error('Pinned owner/shared source mismatch: '+k);
 const orig=read(owner+'tests/p2-isolated-transform.cjs');
-if(hash(orig)!=='9372bea6402e2e1fc9d0f48b1e2cf3260e6f9795')throw Error('Pinned test transformer mismatch');
+if(hash(orig)!=='9b412e4b425acf7f17993fc8a458cbe0d33d8553')throw Error('Pinned test transformer mismatch');
 const transform=orig.slice(0,orig.indexOf(' let a=src.admission'))+'\n return {...scientific,...model};\n}\n'+orig.slice(orig.indexOf('// Test-only SHA-256'));
 const shim={exports:{}};Function('module',transform)(shim);
 const host=shim.exports.isolatedHost(),api=shim.exports.loadIsolated(source,host),env={...api,ownerModelId:api.modelId,ownerVersion:api.modelVersion};

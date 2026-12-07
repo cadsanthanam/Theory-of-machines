@@ -7,7 +7,7 @@ export const metadata = {
   {id:"LO3",title:"Distinguish relative sliding from absolute motion"},
   {id:"LO4",title:"Recognize assembly limits and indeterminate orientations"}
  ],difficulty:"introductory",estimatedMinutes:90,synonyms:["slider crank","RRRP chain","offset slider crank"],
- modelDependencies:[],modelApiVersion:"0.1.0",contentVersion:"0.1.0-editorial-draft",status:"draft",
+ ownedModels:[{"modelId":"m04-rrrp-position","version":"0.1.0"}],modelDependencies:[],modelApiVersion:"0.1.0",contentVersion:"0.1.0-editorial-draft",status:"draft",
  sections:["intro","concepts","experiment","solve","assessment","summary"],workspaceLayout:"simulation-first",visualizationPolicy:"2d-only"
 } as const;
 export const load=()=>import('./Lab');

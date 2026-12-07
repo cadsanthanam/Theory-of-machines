@@ -42,7 +42,8 @@ export const topicMetadataSchema = catalogueEntrySchema.extend({
   modelDependencies:z.array(ownerDependency),
   ownedModels:z.array(namedModel).min(1).optional(),
   modelApiVersion:version.optional(),
-  contentVersion:version,
+  // Content identifiers are exact editorial versions, not package semver aliases.
+  contentVersion:modelVersion,
   status:z.enum(['draft','ready','release-enabled']),
   sections:z.tuple([z.literal('intro'),z.literal('concepts'),z.literal('experiment'),z.literal('solve'),z.literal('assessment'),z.literal('summary')]),
   workspaceLayout:z.enum(['simulation-first','construction-first','plot-first','calculation-first']),
