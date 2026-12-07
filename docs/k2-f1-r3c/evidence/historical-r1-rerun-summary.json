@@ -1,0 +1,8 @@
+{
+  "checks": 2449,
+  "failed": [],
+  "mpmath_dps": 90,
+  "xq_F31": "-0.0417931175133420444267397133041068548646505413844619951563051",
+  "a_F31": "-0.292551822593394310987177993128747984052553789691233966094136",
+  "scope": "offline mathematical reference, not native certification; 2001 lattice grid checks, selected fixture values and perturbation corners"
+}
