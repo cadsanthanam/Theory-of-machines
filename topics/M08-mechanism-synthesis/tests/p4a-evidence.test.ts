@@ -33,6 +33,9 @@ describe('M08 WP03 planar evidence, rejected-diagnostic CSV, and historical chec
   const csvOut=staticCsv([],[collinear]);
   expect(csvOut).toContain('"infeasible"');
 
+  const hist=await inspectNotebookRecord(rec('observation',{...base,contentVersion:'0.3-draft',observationKind:'explore',capture:cap,explanation:'Historical check.'}));
+  expect(hist.historical).toBe(true);
+  expect(hist.diagrams).toBeUndefined();
   await expect(inspectNotebookRecord(rec('observation',{...base,observationKind:'explore',capture:{...cap,runId:'0'.repeat(64)},explanation:'Tampered.'}))).rejects.toThrow();
  });
 });

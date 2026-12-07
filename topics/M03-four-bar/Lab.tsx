@@ -4,7 +4,7 @@ import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
 import type {SectionId} from '../../src/shared/catalogue';
 import {Workspace} from '../../src/shared/ui/Workspace';
 import {addRecord,downloadText} from '../../src/shared/review-notebook';
-import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard} from '../../src/shared/use-learning-history';
+import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard,usePersistedAssistance} from '../../src/shared/use-learning-history';
 import type {LearningGuard} from '../../src/shared/use-learning-history';
 import {blocks,cases,problems,activities,contentVersion} from './lesson';
 import type {Case,Role} from './lesson';
@@ -170,12 +170,12 @@ function Guided({id,session,state}:{id:string;session:FourBarSession;state:Sessi
     <p role="status">{note}</p>{protect.error&&<p role="alert">{protect.error}</p>}<Reveals id={id} guard={protect}/></section>;
 }
 function ConceptCheck({id}:{id:string}){const [revealed,setRevealed]=useState(false),protect=useLearningGuard('M03:concept:'+id);return <section><Blocks prefix={id} role="question"/><button disabled={protect.busy} onClick={()=>{if(revealed)setRevealed(false);else void protect.expose(learningIdentity(id,'primary'),'solution',()=>setRevealed(true));}}>{revealed?'Hide explanation':'Check your idea'}</button>{revealed&&<Blocks prefix={id} role="solution"/>}{protect.error&&<p role="alert">{protect.error}</p>}</section>;}
-function Solve({session,state}:{session:FourBarSession;state:SessionState}){
+function Solve({session,state,history}:{session:FourBarSession;state:SessionState;history:ReturnType<typeof usePersistedAssistance>}){
   const ids=Object.keys(problems).slice(0,6);
   const [id,setId]=useState(ids[0]!);
-  return <><Blocks section="solve"/><nav className="m03-actions" aria-label="Written problems">{ids.map((x,i)=><button key={x} aria-pressed={id===x} onClick={()=>{session.cancelPending();setId(x);}}>{i%2===0?'Worked example ':'Practice '}{Math.floor(i/2)+1}</button>)}</nav><SolveItem key={id} id={id} session={session} state={state}/></>;
+  return <><Blocks section="solve"/><nav className="m03-actions" aria-label="Written problems">{ids.map((x,i)=><button key={x} aria-pressed={id===x} onClick={()=>{session.cancelPending();setId(x);}}>{i%2===0?'Worked example ':'Practice '}{Math.floor(i/2)+1}</button>)}</nav><SolveItem key={id} id={id} session={session} state={state} priorAssisted={history.hasExposure(id,'primary')}/></>;
 }
-function SolveItem({id,session,state}:{id:string;session:FourBarSession;state:SessionState}){
+function SolveItem({id,session,state,priorAssisted}:{id:string;session:FourBarSession;state:SessionState;priorAssisted:boolean}){
   const [answers,setAnswers]=useState<Answers>({}),[attempted,setAttempted]=useState(false),[feedback,setFeedback]=useState(''),[opened,setOpened]=useState(false);
   const lastChecked=useRef('');
   const fields=fieldsFor(id,'primary'),protect=useLearningGuard('M03:solve:'+id);
@@ -194,16 +194,16 @@ function SolveItem({id,session,state}:{id:string;session:FourBarSession;state:Se
     });
     if(res.current&&res.error)setFeedback('The answer could not be checked.');
   };
-  return <section><ItemBlocks id={id} role="question"/>{fields.length>0&&<><Fields id={id} variant="primary" answers={answers} disabled={protect.busy} onChange={setAnswers}/><button disabled={protect.busy} onClick={()=>void check()}>Check answer</button><p role="status">{feedback}</p></>}
+  return <section><ItemBlocks id={id} role="question"/>{priorAssisted&&<p className="muted">Prior study assistance recorded in this browser.</p>}{fields.length>0&&<><Fields id={id} variant="primary" answers={answers} disabled={protect.busy} onChange={setAnswers}/><button disabled={protect.busy} onClick={()=>void check()}>Check answer</button><p role="status">{feedback}</p></>}
     <Reveals id={id} guard={protect}/>{(fields.length===0||attempted)&&<div className="m03-actions">{problems[id]?.cases?.map((x,i)=><button key={x} disabled={protect.busy} onClick={()=>void protect.expose(learningIdentity(id,'primary'),'case',()=>{},async current=>{const ok=await entry(session,x);if(current())setOpened(ok);})}>Open lab case {i+1}</button>)}</div>}
     {protect.error&&<p role="alert">{protect.error}</p>}{opened&&<WorkspaceView session={session} state={state}/>}</section>;
 }
-function Assessment({session,state}:{session:FourBarSession;state:SessionState}){
+function Assessment({session,state,history}:{session:FourBarSession;state:SessionState;history:ReturnType<typeof usePersistedAssistance>}){
   const ids=Object.keys(problems).slice(6);
   const [id,setId]=useState(ids[0]!),[variant,setVariant]=useState<Variant>('primary');
-  return <><Blocks section="assessment"/><nav className="m03-actions" aria-label="Check understanding">{ids.map((x,i)=><button key={x} aria-pressed={id===x} onClick={()=>{session.cancelPending();setId(x);}}>{['Identify links','Build a mechanism','Reach and assemble','Angle and path'][i]}</button>)}</nav><label>Question version<select aria-label="Question version" value={variant} onChange={e=>{session.cancelPending();setVariant(e.target.value as Variant);}}><option value="primary">First question</option><option value="alternate">Alternate practice</option></select></label><p>These are formative self-study checks. Independent mastery is not awarded by this draft.</p><AssessmentItem key={id+variant} id={id} variant={variant} session={session} state={state}/></>;
+  return <><Blocks section="assessment"/><nav className="m03-actions" aria-label="Check understanding">{ids.map((x,i)=><button key={x} aria-pressed={id===x} onClick={()=>{session.cancelPending();setId(x);}}>{['Identify links','Build a mechanism','Reach and assemble','Angle and path'][i]}</button>)}</nav><label>Question version<select aria-label="Question version" value={variant} onChange={e=>{session.cancelPending();setVariant(e.target.value as Variant);}}><option value="primary">First question</option><option value="alternate">Alternate practice</option></select></label><p>These are formative self-study checks. Independent mastery is not awarded by this draft.</p><AssessmentItem key={id+variant} id={id} variant={variant} session={session} state={state} priorAssisted={history.hasExposure(id,variant)}/></>;
 }
-function AssessmentItem({id,variant,session,state}:{id:string;variant:Variant;session:FourBarSession;state:SessionState}){
+function AssessmentItem({id,variant,session,state,priorAssisted}:{id:string;variant:Variant;session:FourBarSession;state:SessionState;priorAssisted:boolean}){
   const [answers,setAnswers]=useState<Answers>({}),[committed,setCommitted]=useState<Answers|null>(null),[observations,setObservations]=useState<Observation[]>([]),[hints,setHints]=useState(0),[revealed,setRevealed]=useState(false),[attemptId,setAttemptId]=useState(()=>crypto.randomUUID()),[feedback,setFeedback]=useState(''),[opened,setOpened]=useState(false),[resetSeq,setResetSeq]=useState(0);
   const lastSubmitted=useRef('');
   const guard=useLearningGuard('M03:assess:'+id+':'+variant+':'+resetSeq);
@@ -252,13 +252,14 @@ function AssessmentItem({id,variant,session,state}:{id:string;variant:Variant;se
     if(res.current&&res.error)setFeedback(res.error instanceof Error?res.error.message:'Check failed.');
   };
   const again=()=>{guard.cancel();session.cancelPending();lastSubmitted.current='';setResetSeq(n=>n+1);setAnswers({});setCommitted(null);setObservations([]);setAttemptId(crypto.randomUUID());setOpened(false);setFeedback('Try again. Earlier reveals remain practice only.');};
-  return <section><ItemBlocks id={id} variant={variant} role="question"/><Fields id={id} variant={variant} answers={answers} onChange={setAnswers} disabled={!!committed||guard.busy}/><button disabled={!!committed||guard.busy||!ready} onClick={()=>void commit()}>Commit reasoning</button>
+  return <section><ItemBlocks id={id} variant={variant} role="question"/>{priorAssisted&&<p className="muted">Prior study assistance recorded in this browser.</p>}<Fields id={id} variant={variant} answers={answers} onChange={setAnswers} disabled={!!committed||guard.busy}/><button disabled={!!committed||guard.busy||!ready} onClick={()=>void commit()}>Commit reasoning</button>
     {opened&&<><WorkspaceView session={session} state={state} allowExport={false} focus={id==='M03-P008'?'roles':id==='M03-P009'?'branch':'point'}/><button disabled={!committed||state.playing||state.pending||state.editing||guard.busy} onClick={()=>void capture()}>Capture observation</button><p>{observations.length} observations recorded.</p></>}
     <div className="m03-actions"><button disabled={!committed||guard.busy||(needsLab&&(state.pending||state.editing||state.playing))} onClick={()=>void check()}>Check understanding</button><button disabled={guard.busy} onClick={again}>Try again</button></div><p role="status">{feedback}</p>{guard.error&&<p role="alert">{guard.error}</p>}<Reveals id={id} variant={variant} guard={guard} notify={kind=>kind==='hint'?setHints(n=>n+1):setRevealed(true)}/></section>;
 }
 export default function Lab({section}:{section:SectionId}){
   const [session]=useState(()=>new FourBarSession()),state=useSyncExternalStore(session.subscribe,session.get,session.get);
   const [mode,setMode]=useState<'guided'|'explore'>('guided'),[activity,setActivity]=useState('M03-A001');
+  const history=usePersistedAssistance('M03',contentVersion);
   useEffect(()=>()=>session.dispose(),[session]);
   useEffect(()=>{session.cancelPending();},[session,section]);
   useEffect(()=>{if(!state.playing)return;let frame=0,last=performance.now();const tick=(now:number)=>{session.tick((now-last)/1000);last=now;if(session.get().playing)frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[state.playing,session]);
@@ -268,8 +269,8 @@ export default function Lab({section}:{section:SectionId}){
     {section==='intro'&&<><Blocks section="intro"/><a href="#/lab/M03/experiment">Start experiment</a> · <a href="#/lab/M03/concepts">Concepts</a></>}
     {section==='concepts'&&<>{blocks.filter(b=>b.section==='concepts'&&(b.role==='learner'||b.role==='question')).map(b=>b.role==='question'?<ConceptCheck key={b.id} id={b.id}/>:<LessonNodes key={b.id} nodes={b.nodes}/>)}<a href="#/lab/M03/experiment">Try in lab</a></>}
     {section==='experiment'&&<><Blocks prefix="M03.experiment" role="learner"/><div className="m03-actions"><button aria-pressed={mode==='guided'} onClick={()=>changeMode('guided')}>Guided</button><button aria-pressed={mode==='explore'} onClick={()=>changeMode('explore')}>Explore all parameters</button></div>{mode==='guided'?<><label>Investigation<select aria-label="Investigation" value={activity} onChange={e=>{session.cancelPending();setActivity(e.target.value);}}>{Object.keys(activities).map(id=><option key={id} value={id}>{nameFor(id)}</option>)}</select></label><Guided key={activity} id={activity} session={session} state={state}/></>:<Explore session={session} state={state}/>}</>}
-    {section==='solve'&&<Solve session={session} state={state}/>}
-    {section==='assessment'&&<Assessment session={session} state={state}/>}
+    {section==='solve'&&<Solve session={session} state={state} history={history}/>}
+    {section==='assessment'&&<Assessment session={session} state={state} history={history}/>}
     {section==='summary'&&<><Blocks section="summary"/><p><a href="#/lab/M04/intro">Next: Single-slider crank inversions</a>. The course navigation shows its availability.</p><button onClick={()=>window.print()}>Print summary</button></>}
   </div></div>;
 }

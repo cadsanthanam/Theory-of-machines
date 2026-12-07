@@ -25,7 +25,8 @@ export function assertLocalCandidate(){
 export function validateScope(raw){
   if(!exact(raw,['schema','version','purpose','topics'])||raw.schema!=='tomm-local-candidate'||raw.version!==2||raw.purpose!=='local-review-only'||!Array.isArray(raw.topics)||raw.topics.length>8)fail('Invalid local candidate scope');
   for(const t of raw.topics){
-    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs','unitSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!cleared(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||!t.browserSpecs.length||!Array.isArray(t.unitSpecs)||!t.unitSpecs.length)fail('Invalid or incomplete topic scope');
+    const prereqM01=t.id==='M01'&&raw.topics.some(other=>other.id!=='M01');
+    if(!exact(t,['id','directory','commit','scope','rightsDecision','files','browserSpecs','unitSpecs'])||!/^M0[1-8]$/.test(t.id)||!safePath(t.directory)||!t.directory.startsWith(t.id+'-')||t.directory.includes('/')||!hex(t.commit)||!nonblank(t.scope)||!cleared(t.rightsDecision)||!Array.isArray(t.files)||!t.files.length||!Array.isArray(t.browserSpecs)||(!prereqM01&&!t.browserSpecs.length)||!Array.isArray(t.unitSpecs)||!t.unitSpecs.length)fail('Invalid or incomplete topic scope');
     const base='topics/'+t.directory+'/';
     for(const f of t.files){
       if(!exact(f,['path','blob'])||!safePath(f.path)||!f.path.startsWith(base)||!hex(f.blob))fail('Invalid scoped file');
@@ -59,15 +60,66 @@ export function verifyPinnedFile(root,path,blob){
 // Conservative lexical rejection, in addition to exact byte/rights review.
 // Not a general sanitizer. Reject active content and external references;
 // source files must be independently reviewed before inclusion.
+const ENTITY_RE=/&(amp|lt|gt|quot|apos|#([0-9]{1,7})|#x([0-9a-fA-F]{1,6}));/g;
+const M01_MANDATORY_E2E=['topics/M01-links-joints/tests/e2e/learning.spec.ts','topics/M01-links-joints/tests/e2e/notebook.spec.ts','topics/M01-links-joints/tests/e2e/session.spec.ts'];
+function checkMarkupContext(s){
+  let inTag=false,quote=null;
+  for(let i=0;i<s.length;i++){
+    const ch=s[i];
+    if(quote){
+      if(ch===quote)quote=null;
+      else if(ch==='<')fail('Unsafe markup in SVG attribute');
+      continue;
+    }
+    if(inTag){
+      if(ch==='"'||ch==="'")quote=ch;
+      else if(ch==='&')fail('Entity reference forbidden in SVG markup name');
+      else if(ch==='>')inTag=false;
+    }else if(ch==='<'){
+      inTag=true;
+    }
+  }
+  if(inTag||quote)fail('Malformed SVG markup');
+}
+function decodeSafeEntities(s){
+  let out='';
+  for(let i=0;i<s.length;i++){
+    if(s[i]!=='&'){out+=s[i];continue;}
+    ENTITY_RE.lastIndex=i;
+    const m=ENTITY_RE.exec(s);
+    if(!m||m.index!==i)fail('SVG references, escapes or unreviewed entities forbidden');
+    if(m[1]==='amp'||m[1]==='lt'||m[1]==='gt'||m[1]==='quot'||m[1]==='apos'){
+      out+=m[0];
+    }else{
+      const cp=m[2]!==undefined?Number.parseInt(m[2],10):Number.parseInt(m[3],16);
+      if(!Number.isInteger(cp)||cp<0x20||(cp>=0x7f&&cp<=0x9f)||(cp>=0xd800&&cp<=0xdfff)||cp===0xfffe||cp===0xffff||cp>0x10ffff||cp===0x22||cp===0x26||cp===0x27||cp===0x3c||cp===0x3e||cp===0x5c){
+        fail('Unsafe or disallowed numeric character reference in SVG');
+      }
+      out+=String.fromCodePoint(cp);
+    }
+    i=ENTITY_RE.lastIndex-1;
+  }
+  return out;
+}
+function checkUnsafeSvgText(s){
+  if(!/<svg(?:\s|>)/i.test(s)||!/<\/svg\s*>/i.test(s)||/<!\s*(?:DOCTYPE|ENTITY)|<!\[CDATA\[|<\?(?!xml\s)|<\s*(?:script|foreignObject|iframe|object|embed|image|use|animate\w*|set|audio|video|a)(?:\s|\/?>)|\bon[a-z]+\s*=|@import|javascript\s*:|data\s*:/i.test(s))fail('Unsafe SVG content');
+  if(/(?:href|src)\s*=/i.test(s)||/<\s*\/?\s*[A-Za-z0-9_.-]+:/i.test(s)||/\\/.test(s))fail('SVG references, escapes or unreviewed entities forbidden');
+  const cssClean=s.replace(/\/\*[\s\S]*?\*\//g,'');
+  if(/\bon[a-z]+\s*=|@\s*import|javascript\s*:|data\s*:|(?:href|src)\s*=/i.test(cssClean))fail('Unsafe SVG content');
+  for(const text of [s,cssClean]){
+    if(/url\s*\(/i.test(text)){
+      const stripped=text.replace(/url\s*\(\s*#[A-Za-z0-9_.:-]+\s*\)/gi,'');
+      if(/url\s*\(/i.test(stripped))fail('External or unreviewed SVG URL');
+    }
+  }
+}
 export function checkOriginalSvg(bytes){
   if(bytes.length>1024*1024)fail('SVG exceeds local asset cap');
   const s=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-  if(!/<svg(?:\s|>)/i.test(s)||!/<\/svg\s*>/i.test(s)||/<!\s*(?:DOCTYPE|ENTITY)|<\?(?!xml\s)|<\s*(?:script|foreignObject|iframe|object|embed|image|use|animate\w*|set|audio|video|a)(?:\s|\/?>)|\bon[a-z]+\s*=|@import|javascript\s*:|data\s*:/i.test(s))fail('Unsafe SVG content');
-  if(/(?:href|src)\s*=/i.test(s)||/<\s*\/?\s*[A-Za-z0-9_.-]+:/i.test(s)||/\\|&(?!amp;|lt;|gt;|quot;|apos;)/i.test(s))fail('SVG references, escapes or unreviewed entities forbidden');
-  if(/url\s*\(/i.test(s)){
-    const stripped=s.replace(/url\s*\(\s*#[A-Za-z0-9_.:-]+\s*\)/gi,'');
-    if(/url\s*\(/i.test(stripped))fail('External or unreviewed SVG URL');
-  }
+  checkMarkupContext(s);
+  checkUnsafeSvgText(s);
+  const decoded=decodeSafeEntities(s);
+  checkUnsafeSvgText(decoded);
   return true;
 }
 export function readCandidateScope(root=process.cwd()){
@@ -82,6 +134,9 @@ export function readCandidateScope(root=process.cwd()){
     for(const f of [...t.files,...t.browserSpecs,...t.unitSpecs])if(pinned.get(f.path)!==f.blob)fail('Source commit does not own pinned bytes '+f.path);
     for(const f of t.files){const bytes=verifyPinnedFile(root,f.path,f.blob);if(f.path.endsWith('.svg'))checkOriginalSvg(bytes);}
     for(const f of [...t.browserSpecs,...t.unitSpecs])verifyPinnedFile(root,f.path,f.blob);
+    if(t.id==='M01'&&!t.browserSpecs.length){
+      for(const p of M01_MANDATORY_E2E){const b=pinned.get(p);if(!b)fail('Missing mandatory M01 browser spec '+p);verifyPinnedFile(root,p,b);}
+    }
   }
   return raw;
 }

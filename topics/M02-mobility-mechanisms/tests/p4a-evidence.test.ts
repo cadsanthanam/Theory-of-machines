@@ -39,6 +39,10 @@ describe('M02 WP03 planar evidence, adversarial, and CSV checks',()=>{
 
   const runF08=await runCase('M02-F08');
   expect(()=>resultCSV(runF08)).toThrow(/Protected/);
+  const hist=await inspectNotebookRecord(rec({schemaVersion:1,topicId:'M02',modelVersion:'0.1.0-draft',contentVersion:'0.4.0-editorial-draft',appCommit:commit,recordType:'explore'}));
+  expect(hist.historical).toBe(true);
+  expect(hist.diagrams).toBeUndefined();
+  expect(hist.correctQuestion).toBeUndefined();
   await expect(inspectNotebookRecord(rec({...dataF05,formative:false}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...dataF05,modelVersion:'9.9.9'}))).rejects.toThrow();
  });

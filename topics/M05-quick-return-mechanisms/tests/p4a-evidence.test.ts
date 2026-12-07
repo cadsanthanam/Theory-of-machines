@@ -34,6 +34,11 @@ describe('M05 WP03 planar evidence and export checks',()=>{
 
   const tampered=JSON.parse(JSON.stringify(data));
   tampered.scientific.pose.P[0]+=0.1;
+  const {buildId:_,...legacyData}=data;void _;
+  const hist=await inspectNotebookRecord(rec({...legacyData,schemaVersion:1}));
+  expect(hist.historical).toBe(true);
+  expect(hist.diagrams).toBeUndefined();
+  expect(hist.correctQuestion).toBeUndefined();
   await expect(inspectNotebookRecord(rec(tampered))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...data,contentVersion:'0.0.0-old'}))).rejects.toThrow();
  });

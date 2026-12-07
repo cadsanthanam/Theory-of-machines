@@ -72,10 +72,13 @@ function present(c:Capture,summary:string,rows:[string,string][],objective:strin
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
  record=validateRecord(record);const d=record.data;if(record.topic!==TOPIC||!plain(d)||d.topicId!=='M07')throw Error('Invalid M07 record.');
- if(typeof d.contentVersion!=='string'||!d.contentVersion.trim()||typeof d.modelVersion!=='string'||!d.modelVersion.trim()||typeof d.appCommit!=='string'||typeof d.buildId!=='string'||!Number.isInteger(d.schemaVersion))throw Error('Invalid evidence version metadata.');
+ if(d.schemaVersion!==1||typeof d.contentVersion!=='string'||!d.contentVersion.trim()||typeof d.modelVersion!=='string'||!d.modelVersion.trim()||typeof d.appCommit!=='string'||typeof d.buildId!=='string'||d.correctQuestion!==undefined)throw Error('Invalid evidence version metadata.');
  common(d.appCommit,d.buildId);
- if(d.contentVersion!==CONTENT_VERSION||d.modelVersion!==VERSION||d.appCommit==='edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5')return {historical:true,summary:'Historical M07 record — ungraded',rows:[['Content version',String(d.contentVersion)],['Model version',String(d.modelVersion)],['Original note',record.note]]};
- if(d.schemaVersion!==1||typeof d.appCommit!=='string'||typeof d.buildId!=='string')throw Error('Invalid evidence identity.');common(d.appCommit,d.buildId);
+ const historicalContent=new Set(['0.1.0-old','0.1.0-draft','0.2.0-editorial-draft','0.3.0-editorial-draft',CONTENT_VERSION]);
+ if(d.contentVersion!==CONTENT_VERSION||d.modelVersion!==VERSION||d.appCommit==='edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5'){
+  if(!historicalContent.has(d.contentVersion)||d.modelVersion!==VERSION)throw Error('Unsupported historical M07 record version.');
+  return {historical:true,summary:'Historical M07 record — ungraded',rows:[['Content version',String(d.contentVersion)],['Model version',String(d.modelVersion)],['Original note',record.note]]};
+ }
  if(record.kind==='observation'){
   if(!exact(d,[...keys,'activityId','investigationId','targetIndex','caseId','prediction','diagnosticOnly','equalComparison','scientific'])||typeof d.targetIndex!=='number'||!Number.isInteger(d.targetIndex)||typeof d.prediction!=='string'||typeof d.investigationId!=='string'||typeof d.equalComparison!=='boolean')throw Error('Invalid observation shape.');
   const c=await revalidateCapture(d.scientific),expected=observationData(String(d.activityId),d.targetIndex,d.prediction,c,d.equalComparison,d.appCommit,d.buildId,d.investigationId);

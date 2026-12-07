@@ -102,7 +102,8 @@ export async function validateActivity(id:StaticActivity,raw:unknown,predictions
 const common=['schemaVersion','topicId','modelVersion','contentVersion','appCommit','assistance'];
 export function recordBase(assistance:Assistance){return {schemaVersion:2,topicId:'M08',modelVersion:MODEL_VERSION,contentVersion:CONTENT_VERSION,appCommit:__TOMM_BUILD_INFO__.commit,assistance};}
 function checkBase(d:Record<string,unknown>){
- assert((d.schemaVersion===1||d.schemaVersion===2)&&d.topicId==='M08'&&d.modelVersion===MODEL_VERSION&&d.contentVersion===CONTENT_VERSION&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported record version.');
+ const historicalContent=new Set(['0.2-draft','0.3-draft','0.4-draft','0.4-b04-draft',CONTENT_VERSION]);
+ assert((d.schemaVersion===1||d.schemaVersion===2)&&d.topicId==='M08'&&d.modelVersion===MODEL_VERSION&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit)&&d.correctQuestion===undefined,'Unsupported record version.');
  assert(exact(d.assistance,['hints','revealed'])&&typeof d.assistance.hints==='number'&&Number.isInteger(d.assistance.hints)&&d.assistance.hints>=0&&d.assistance.hints<=3&&typeof d.assistance.revealed==='boolean','Invalid assistance history.');
 }
 function dyadDiagram(v:{run:DyadRun;result:{centerSI:readonly [number,number]}},label:string):PlanarEvidenceDiagram{
@@ -110,7 +111,7 @@ function dyadDiagram(v:{run:DyadRun;result:{centerSI:readonly [number,number]}},
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
  if(record.topic!==TOPIC_TITLE||!plain(record.data))throw Error('Not a mechanism synthesis record.');
- const d=record.data;checkBase(d);const legacy=d.schemaVersion===1;
+ const d=record.data;checkBase(d);const legacy=d.schemaVersion===1||d.contentVersion!==CONTENT_VERSION;
  const rows:[string,string][]=[['Version',CONTENT_VERSION],['Assessment status','Practice only — independent exposure history is not available.']];
  if(record.kind==='attempt'){
   assert(exact(d,[...common,'problemId','activityId','variant','response','captures']),'Invalid attempt record.');
@@ -125,9 +126,10 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   return {historical:false,summary:'Saved formative attempt',rows,...(entries.length?{csvText:staticCsv(entries,[]),diagrams:entries.map((e,i)=>dyadDiagram(e,'Pivot construction '+(i+1)))}:{})};
  }
  if(record.kind==='observation'){
-  if(!legacy&&d.observationKind==='explore'){
+  if(d.observationKind==='explore'){
    assert(exact(d,[...common,'observationKind','capture','explanation'])&&typeof d.explanation==='string'&&d.explanation.trim().length>0&&d.explanation.length<=2000,'Invalid exploration observation.');
-   const v=await validateCapture(d.capture);
+   const v=await validateCapture(d.capture,undefined,false,d.schemaVersion===1);
+   if(legacy)return {historical:true,summary:'Earlier static draft observation — retained without credit.',rows:[]};
    rows.push(['Objective','Construct and measure a static pivot'],['Centre (m)',v.result.centerSI.join(', ')],['Radius (m)',String(v.result.radiusSI)],['Run identity',v.run.runId],['Observation',String(d.explanation)],['Assumptions','Ideal planar rigid pin; positional fit only.']);
    return {historical:false,summary:'Static exploration observation',rows,csvText:staticCsv([v],[]),diagrams:[dyadDiagram(v,'Re-solved static pivot and target positions')]};
   }

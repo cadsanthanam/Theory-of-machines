@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {learningKey} from './learning-history';
 import type {Exposure,LearningKey} from './learning-history';
-import {recordFormativeAttempt,revealAfterExposure} from './learning-history-store';
+import {listLearningHistory,recordFormativeAttempt,revealAfterExposure} from './learning-history-store';
 
 export const LEARNING_STORAGE_BLOCKED='Learning history could not be saved. The protected material remains closed.';
 export const LEARNING_ATTEMPT_NOT_SAVED='Learning history could not be saved.';
@@ -114,4 +114,51 @@ export function topicLearningKey(topicId:string,contentVersion:string,itemId:str
   const key={topicId,contentVersion,itemId,variantId};
   learningKey(key);
   return key;
+}
+
+export type PersistedAssistanceState={
+  status:'pending'|'ready'|'failed';
+  hasExposure:(itemId:string,variantId?:string)=>boolean;
+};
+
+/** Hydrates persisted exposure keys for a topic/content version without auto-revealing protected content. */
+export function usePersistedAssistance(topicId:string,contentVersion:string):PersistedAssistanceState{
+  const epoch=useRef(0);
+  const [status,setStatus]=useState<'pending'|'ready'|'failed'>('pending');
+  const [keys,setKeys]=useState<readonly string[]>([]);
+
+  useEffect(()=>{
+    let active=true;
+    const myEpoch=++epoch.current;
+    const load=()=>{
+      void listLearningHistory().then(rows=>{
+        if(!active||epoch.current!==myEpoch)return;
+        const matched=rows
+          .filter(r=>r.key.topicId===topicId&&r.key.contentVersion===contentVersion&&r.exposures.length>0)
+          .map(r=>`${r.key.itemId}\0${r.key.variantId}`);
+        setKeys(matched);
+        setStatus('ready');
+      }).catch(()=>{
+        if(!active||epoch.current!==myEpoch)return;
+        setStatus('failed');
+      });
+    };
+    setStatus('pending');
+    setKeys([]);
+    load();
+    if(typeof window!=='undefined'){
+      const onUpdate=()=>{if(active&&epoch.current===myEpoch)load();};
+      window.addEventListener('tomm-learning-history-changed',onUpdate);
+      window.addEventListener('storage',onUpdate);
+      return()=>{active=false;epoch.current++;window.removeEventListener('tomm-learning-history-changed',onUpdate);window.removeEventListener('storage',onUpdate);};
+    }
+    return()=>{active=false;epoch.current++;};
+  },[topicId,contentVersion]);
+
+  const hasExposure=useCallback(
+    (itemId:string,variantId='primary')=>keys.includes(`${itemId}\0${variantId}`),
+    [keys]
+  );
+
+  return {status,hasExposure};
 }

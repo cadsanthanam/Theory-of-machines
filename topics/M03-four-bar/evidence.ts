@@ -31,6 +31,10 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   const d=record.data;
   if(d.topicId!=='M03')throw Error('Incorrect topic identity');
   if(d.modelId!==modelId||d.modelVersion!==modelVersion||d.contentVersion!==contentVersion||d.schemaVersion!==1||d.assumptionsId!==assumptionsId){
+    const historicalContent=new Set(['0.1.0','0.6.0-draft','0.7.0-draft','0.8.0-draft','0.9.0-draft']);
+    const historicalModel=new Set(['0.6.0-draft','1.0.0-draft','1.1.0-draft','1.2.0-draft','1.3.0-draft']);
+    const validShape=(d.schemaVersion===0||d.schemaVersion===1)&&d.modelId===modelId&&d.assumptionsId===assumptionsId&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&typeof d.modelVersion==='string'&&historicalModel.has(d.modelVersion)&&d.kind===record.kind&&d.correctQuestion===undefined&&(record.kind==='attempt'?plain(d.attempt):record.kind==='observation'?plain(d.observation):false);
+    if(validShape)return {historical:true,summary:'Earlier M03 record — retained without assessment credit.',rows:[['Model version',String(d.modelVersion)],['Content version',String(d.contentVersion)],['Original note',record.note]]};
     // No inference or regrading for historical formats; do not accept arbitrary unsupported imports.
     throw Error('Unsupported or historical M03 record version; retain original backup for review.');
   }

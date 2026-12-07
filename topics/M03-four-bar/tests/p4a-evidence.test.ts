@@ -31,6 +31,10 @@ describe('M03 WP03 planar evidence and export checks',()=>{
 
   const tampered=JSON.parse(JSON.stringify(obs));
   tampered.query.data.A[0]+=0.05;
+  const hist=await inspectNotebookRecord(rec({topicId:'M03',modelId:'M03-planar-four-bar-exact',modelVersion:'1.2.0-draft',contentVersion:'0.8.0-draft',schemaVersion:1,assumptionsId:'ideal-planar-rigid-four-pin-v1',kind:'observation',observation:{observationId:id,run,cursorRad:Math.PI/3,query:q}}));
+  expect(hist.historical).toBe(true);
+  expect(hist.diagrams).toBeUndefined();
+  expect(hist.correctQuestion).toBeUndefined();
   await expect(inspectNotebookRecord(rec(observationRecord(tampered)))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({contentVersion,bad:true}))).rejects.toThrow();
  });

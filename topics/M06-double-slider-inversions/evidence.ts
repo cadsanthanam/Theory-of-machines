@@ -95,7 +95,13 @@ function doubleSliderDiagram(c:Capture,label:string):PlanarEvidenceDiagram|null{
 // Assistance notes are append-only in the notebook; imported history cannot prove independent mastery.
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
   const record=validateRecord(raw),d=record.data;
-  if(record.topic!==title||!plain(d)||d.topicId!=='M06'||d.modelVersion!==modelVersion||d.contentVersion!==contentVersion||d.schemaVersion!==schemaVersion||typeof d.appCommit!=='string'||!/^[0-9a-f]{40}$/.test(d.appCommit))throw Error('Unsupported mechanism record version.');
+  if(record.topic!==title||!plain(d)||d.topicId!=='M06'||d.modelVersion!==modelVersion||d.schemaVersion!==schemaVersion||typeof d.appCommit!=='string'||!/^[0-9a-f]{40}$/.test(d.appCommit)||d.correctQuestion!==undefined)throw Error('Unsupported mechanism record version.');
+  const historicalContent=new Set(['0.1.0-draft','0.1.0-editorial-draft','0.2.0-editorial-draft','0.3.0-editorial-draft']);
+  const validHistoricalShape=(record.kind==='note'&&typeof d.problemId==='string')||(record.kind==='attempt'&&typeof d.problemId==='string'&&Array.isArray(d.response))||(record.kind==='observation'&&typeof d.activityId==='string'&&Array.isArray(d.captures));
+  if(typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&validHistoricalShape){
+    return {historical:true,summary:'Earlier M06 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',d.contentVersion],['Original note',record.note]]};
+  }
+  if(d.contentVersion!==contentVersion)throw Error('Unsupported mechanism record version.');
   if(record.kind==='note'){
     if(!exact(d,[...base,'problemId','assisted'])||d.assisted!==true)throw Error('Unsupported mechanism note.');
     problemId(d.problemId);return {historical:false,summary:'Guided practice assistance recorded',rows:[]};

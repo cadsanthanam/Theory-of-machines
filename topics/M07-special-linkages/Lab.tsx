@@ -16,7 +16,7 @@ import {LatestRunAdmission} from '../../src/shared/run-admission';
 import type {Domain} from './model';
 import {CONTENT_VERSION,grade,targetMatches} from './learning';
 import type {Check} from './learning';
-import {LEARNING_ATTEMPT_NOT_SAVED,LEARNING_STORAGE_BLOCKED,topicLearningKey,useLearningGuard} from '../../src/shared/use-learning-history';
+import {LEARNING_ATTEMPT_NOT_SAVED,LEARNING_STORAGE_BLOCKED,topicLearningKey,useLearningGuard,usePersistedAssistance} from '../../src/shared/use-learning-history';
 import {recordExposure} from '../../src/shared/learning-history-store';
 import {attemptData,observationData,runCSV,restoreActivity,comparisonData} from './evidence';
 import {Mechanism,Plot,SampleTable,format} from './Figures';
@@ -154,6 +154,7 @@ function Experiment({session,guided,setGuided,activityIndex,setActivityIndex}:{s
 }
 export default function Lab({section}:{section:SectionId}){
  const navigate=useNavigate(),[session]=useState(()=>new SpecialSession(defaults.W)),[guided,setGuided]=useState(true),[activity,setActivity]=useState(0),[concept,setConcept]=useState(0),[solveIndex,setSolveIndex]=useState(0),[question,setQuestion]=useState(0),[assisted,setAssisted]=useState<string[]>([]),[problemDrafts,setProblemDrafts]=useState<Record<string,ProblemDraft>>({});
+ const history=usePersistedAssistance('M07',CONTENT_VERSION);
  const state=useSyncExternalStore(session.subscribe,session.getSnapshot,session.getSnapshot);
  useEffect(()=>{void session.start();return()=>session.stop();},[session]);useLayoutEffect(()=>{session.pause();},[section,session]);
  useEffect(()=>{const hide=()=>{if(document.hidden)session.pause();};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide);},[session]);
@@ -164,7 +165,7 @@ export default function Lab({section}:{section:SectionId}){
  {section==='intro'&&<><Reading id="M07-intro"/><div className="actions"><Link to="/lab/M07/concepts">Read the concepts</Link><Link to="/lab/M07/experiment">Start the experiment</Link></div></>}
  {section==='concepts'&&<><Reading id="M07-concepts"/><label>Mechanism<select aria-label="Mechanism" value={concept} onChange={e=>setConcept(Number(e.target.value))}>{modes.map((m,i)=><option key={m} value={i}>{names[m]}</option>)}</select></label><Reading id={['M07-W01','M07-E01','M07-T01','M07-S01'][concept]!}/></>}
  {section==='experiment'&&<Experiment session={session} guided={guided} setGuided={setGuided} activityIndex={activity} setActivityIndex={setActivity}/>}
- {(section==='solve'||section==='assessment')&&p&&<><Reading id={section==='solve'?'M07-solve':'M07-assessment'}/><label>{section==='solve'?'Example or practice':'Question'}<select aria-label={section==='solve'?'Example or practice':'Question'} value={section==='solve'?solveIndex:question} onChange={e=>section==='solve'?setSolveIndex(Number(e.target.value)):setQuestion(Number(e.target.value))}>{(section==='solve'?solve:assessment).map((q,i)=><option key={q.id} value={i}>{section==='solve'?(q.kind==='worked'?'Worked example ':'Practice ')+(Math.floor(i/2)+1):'Question '+(i+1)} — {names[modeOf(q.case.parameters)]}</option>)}</select></label><ProblemCard key={p.id} problem={p} onCase={openCase} assisted={assisted.includes(p.id)} draft={problemDrafts[p.id]??{values:Array(p.fields.length+p.choices.length).fill(''),hint:0,revealed:false}} onDraft={d=>setProblemDrafts(old=>({...old,[p.id]:d}))} onAssistance={()=>setAssisted(old=>old.includes(p.id)?old:[...old,p.id])}/></>}
+ {(section==='solve'||section==='assessment')&&p&&<><Reading id={section==='solve'?'M07-solve':'M07-assessment'}/><label>{section==='solve'?'Example or practice':'Question'}<select aria-label={section==='solve'?'Example or practice':'Question'} value={section==='solve'?solveIndex:question} onChange={e=>section==='solve'?setSolveIndex(Number(e.target.value)):setQuestion(Number(e.target.value))}>{(section==='solve'?solve:assessment).map((q,i)=><option key={q.id} value={i}>{section==='solve'?(q.kind==='worked'?'Worked example ':'Practice ')+(Math.floor(i/2)+1):'Question '+(i+1)} — {names[modeOf(q.case.parameters)]}</option>)}</select></label><ProblemCard key={p.id} problem={p} onCase={openCase} assisted={assisted.includes(p.id)||history.hasExposure(p.id,p.variant)} draft={problemDrafts[p.id]??{values:Array(p.fields.length+p.choices.length).fill(''),hint:0,revealed:false}} onDraft={d=>setProblemDrafts(old=>({...old,[p.id]:d}))} onAssistance={()=>setAssisted(old=>old.includes(p.id)?old:[...old,p.id])}/></>}
  {section==='summary'&&<><Reading id="M07-summary"/><Button onClick={()=>window.print()}>Print summary</Button></>}
  </div>;
 }

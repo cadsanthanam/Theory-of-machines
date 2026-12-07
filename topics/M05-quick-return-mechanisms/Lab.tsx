@@ -7,8 +7,9 @@ import {Button} from '../../src/shared/ui/Button';
 import {Workspace} from '../../src/shared/ui/Workspace';
 import {Playback} from '../../src/shared/ui/Playback';
 import {addRecord,downloadText} from '../../src/shared/review-notebook';
-import {recordExposure,recordFormativeAttempt} from '../../src/shared/learning-history-store';
-import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard} from '../../src/shared/use-learning-history';
+import {recordExposure} from '../../src/shared/learning-history-store';
+import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard,usePersistedAssistance} from '../../src/shared/use-learning-history';
+import type {LearningGuard} from '../../src/shared/use-learning-history';
 import {QuickReturnSession,defaults} from './run';
 import type {SessionState} from './run';
 import {bounds,query,TAU,STEP,snapshot} from './model';
@@ -90,15 +91,16 @@ function Results({state,reference}:{state:SessionState;reference:MechanismRun|nu
  return <div className="m05-table-scroll" tabIndex={0} aria-label="Scientific results table"><table><thead><tr><th scope="col">Quantity</th><th scope="col">{modeName(state.mode)} — current</th>{ref&&<th scope="col">{modeName(reference!.input.modelId as Mode)} — reference</th>}</tr></thead><tbody>{entries.map(([k,v,w])=><tr key={k}><th scope="row">{k}</th><td>{v}</td>{ref&&<td>{w??'—'}</td>}</tr>)}</tbody></table><details><summary>Full precision SI values</summary><table><thead><tr><th>Quantity (SI)</th><th>Current</th>{ref&&<th>Reference</th>}</tr></thead><tbody>{(['ramMin','ramMax','stroke','thetaMin','thetaMax','cutAngle','returnAngle','cutTime','returnTime','period','ratio','meanCutVelocity','meanReturnVelocity','slotDistanceMin','slotDistanceMax','h','k'] as const).map(key=>{const a=d[key],b=ref?.[key];return <tr key={key}><th scope="row">{key} ({a?.unitSI??'rad'})</th><td>{a?.status==='valid'?String(a.valueSI):'Not defined'}</td>{ref&&<td>{b?.status==='valid'?String(b.valueSI):'Not defined'}</td>}</tr>;})}<tr><th scope="row">Driver angle (rad)</th><td>{p.theta.valueSI}</td>{ref&&<td>{p.theta.valueSI}</td>}</tr><tr><th scope="row">Current elapsed (s)</th><td>{p.elapsed.valueSI}</td>{ref&&<td>{referencePose?.status==='valid'?String(referencePose.data.elapsed.valueSI):'—'}</td>}</tr></tbody></table></details></div>;
 }
 const m05Key=(id:string)=>topicLearningKey('M05',contentVersion,id,'primary');
-function ProblemPanel({p,draft,captures,update,onCase,onDesign,onCheck,saving}:{p:Problem;draft:ProblemDraft;captures:Captures;update:(patch:Partial<ProblemDraft>)=>void;onCase:(id:string,problem:string)=>void;onDesign:()=>void;onCheck:()=>void;saving:boolean}){
+function ProblemPanel({p,draft,captures,priorAssisted,update,onCase,onDesign,onCheck,saving}:{p:Problem;draft:ProblemDraft;captures:Captures;priorAssisted:boolean;update:(patch:Partial<ProblemDraft>)=>void;onCase:(id:string,problem:string)=>void;onDesign:()=>void;onCheck:(guard:LearningGuard)=>void;saving:boolean}){
  const isWorked=p.kind==='worked',visible=p.id==='M05-P009'?captures:{};
  const caseList=p.cases.filter(x=>!['F-T1','F-P009outsideC','F-P009outsideW','F-P009insideC'].includes(x));
  const guard=useLearningGuard('M05:problem:'+p.id);
  const key=m05Key(p.id);
  return <article className="m05-panel m05-problem" data-testid="m05-problem"><Content id={p.question}/>
+ {priorAssisted&&<p className="muted">Prior study assistance recorded in this browser.</p>}
  {!isWorked&&<><AnswerInputs rules={problemFields(p.id,visible)} values={draft.answers} onChange={(k,v)=>update({answers:{...draft.answers,[k]:v},checked:false,message:''})}/>
  {p.id==='M05-P009'&&<><Button onClick={onDesign}>Open design experiment</Button><p>Rocking design: {captures.csl?.length?'recorded':'not recorded'} · Whitworth design: {captures.wh?.length?'recorded':'not recorded'}</p></>}
- <div className="m05-actions"><Button tone="primary" disabled={saving||guard.busy} onClick={onCheck}>Check response</Button><Button disabled={saving||guard.busy} onClick={()=>update({answers:{},message:'',checked:false})}>Retry</Button>{draft.help.hints<p.hints.length&&<Button disabled={saving||guard.busy} onClick={()=>void guard.expose(key,'hint',()=>update({help:{...draft.help,hints:draft.help.hints+1}}))}>Show next hint</Button>}<Button onClick={()=>void guard.expose(key,'solution',()=>update({help:{...draft.help,revealed:true}}))} disabled={saving||guard.busy||draft.help.revealed}>Reveal solution</Button></div>
+ <div className="m05-actions"><Button tone="primary" disabled={saving||guard.busy} onClick={()=>onCheck(guard)}>Check response</Button><Button disabled={saving} onClick={()=>{guard.cancel();update({answers:{},message:'',checked:false});}}>Retry</Button>{draft.help.hints<p.hints.length&&<Button disabled={saving||guard.busy} onClick={()=>void guard.expose(key,'hint',()=>update({help:{...draft.help,hints:draft.help.hints+1}}))}>Show next hint</Button>}<Button onClick={()=>void guard.expose(key,'solution',()=>update({help:{...draft.help,revealed:true}}))} disabled={saving||guard.busy||draft.help.revealed}>Reveal solution</Button></div>
  <p role="status" className="m05-feedback">{draft.message}</p>{guard.error&&<p role="alert">{guard.error}</p>}{p.hints.slice(0,draft.help.hints).map(id=><Content key={id} id={id}/>)}</>}
  {isWorked&&<Button onClick={()=>void guard.expose(key,'solution',()=>update({steps:Math.min(draft.steps+1,p.solutions.length)}))} disabled={guard.busy||draft.steps===p.solutions.length}>{draft.steps===0?'Show first step':'Show next step'}</Button>}
  {(isWorked?p.solutions.slice(0,draft.steps):draft.help.revealed?p.solutions:[]).map(id=><Content key={id} id={id}/>)}
@@ -116,6 +118,7 @@ export default function Lab({section}:{section:SectionId}){
  const active=activities[taskIndex]!,steps=activitySteps[active.id]!,step=steps[stepIndex]!,task=tasks[active.id]??freshTask(),predicted=Boolean(task.predictions[step.key]);
  const taskGuard=useLearningGuard('M05:task:'+active.id+':'+stepIndex);
  const conceptGuard=useLearningGuard('M05:concept:M05-C04-prediction');
+ const history=usePersistedAssistance('M05',contentVersion);
  const guided=view==='guided',design=view==='design',unlocked=!guided||predicted,ready=state.status==='ready'&&!!state.pose&&state.run?.result.status==='valid',paused=ready&&!state.playing&&editing===null;
  const visibleRun=ready&&angleDraft===null&&state.run?.result.status==='valid'?state.run:null;
  const visiblePose=ready&&angleDraft===null?state.pose:null;
@@ -165,15 +168,14 @@ export default function Lab({section}:{section:SectionId}){
   });
  };
  const saveTask=async()=>{if(saveLock.current)return;saveLock.current=true;setSaving(true);try{if(!paused||angleDraft!==null||!unlocked)throw Error('Pause at a current valid position before saving.');const data=observationData(active.id,task.answers,task.captures,task.predictions,task.observation,task.help,__TOMM_BUILD_INFO__.commit,__TOMM_BUILD_INFO__.buildId);await addRecord({topic:topicTitle,kind:'observation',note:task.observation.trim(),data});if(mounted.current)setMessage('Investigation saved in the notebook.');}catch(e){if(mounted.current)setMessage(e instanceof Error?e.message:'Notebook unavailable.');}finally{saveLock.current=false;if(mounted.current)setSaving(false);}};
- const checkResponse=async(p:Problem)=>{if(saveLock.current)return;if(p.id==='M05-P009'&&(!paused||angleDraft!==null||view!=='design'||!designCaptures[designMode==='M05-CSL'?'csl':'wh']?.some(c=>c.run.runId===state.run?.runId&&c.cursorSI===state.cursor))){updateProblem(p.id,{checked:false,message:'Return to a valid paused design before checking.'});return;}const draft=problemDrafts[p.id]??freshProblem(),caps=p.id==='M05-P009'?designCaptures:{};const g=checkProblem(p.id,draft.answers,caps,draft.help);
+ const checkResponse=async(p:Problem,problemGuard:LearningGuard)=>{if(saveLock.current||problemGuard.busy)return;if(p.id==='M05-P009'&&(!paused||angleDraft!==null||view!=='design'||!designCaptures[designMode==='M05-CSL'?'csl':'wh']?.some(c=>c.run.runId===state.run?.runId&&c.cursorSI===state.cursor))){updateProblem(p.id,{checked:false,message:'Return to a valid paused design before checking.'});return;}const draft=problemDrafts[p.id]??freshProblem(),caps=p.id==='M05-P009'?designCaptures:{};
+  await problemGuard.run(async isCurrent=>{
+   const g=checkProblem(p.id,draft.answers,caps,draft.help);
    let histErr='';
-   if(g.complete){
-    saveLock.current=true;setSaving(true);
-    try{await recordFormativeAttempt(m05Key(p.id),g.correct);}catch{histErr=' '+LEARNING_ATTEMPT_NOT_SAVED;}finally{saveLock.current=false;if(mounted.current)setSaving(false);}
-    if(!mounted.current)return;
-   }
+   if(g.complete){const saved=await problemGuard.attempt(m05Key(p.id),g.correct);if(!isCurrent())return;if(!saved)histErr=' '+LEARNING_ATTEMPT_NOT_SAVED;}
    updateProblem(p.id,{checked:g.complete,message:g.message+(g.correct&&p.kind==='assessment'&&!g.independent?' Independent credit is unavailable; this is formative practice.':'')+histErr});
-   if(g.complete&&p.kind==='assessment'&&!saveLock.current){saveLock.current=true;setSaving(true);try{await addRecord({topic:topicTitle,kind:'attempt',note:g.correct?'Correct response':'Response to review',data:attemptData(p.id,draft.answers,caps,draft.help,__TOMM_BUILD_INFO__.commit,__TOMM_BUILD_INFO__.buildId)});if(mounted.current)setMessage('Response saved in the notebook.');}catch{if(mounted.current)setMessage('Notebook unavailable. Your response remains visible here.');}finally{saveLock.current=false;if(mounted.current)setSaving(false);}}
+   if(g.complete&&p.kind==='assessment'&&!saveLock.current){saveLock.current=true;setSaving(true);try{await addRecord({topic:topicTitle,kind:'attempt',note:g.correct?'Correct response':'Response to review',data:attemptData(p.id,draft.answers,caps,draft.help,__TOMM_BUILD_INFO__.commit,__TOMM_BUILD_INFO__.buildId)});if(isCurrent()&&mounted.current)setMessage('Response saved in the notebook.');}catch{if(isCurrent()&&mounted.current)setMessage('Notebook unavailable. Your response remains visible here.');}finally{saveLock.current=false;if(mounted.current)setSaving(false);}}
+  });
  };
  const reset=()=>{setEditing(null);setAngleDraft(null);if(guided){const c=getCase(step.start);updateTask({parameters:{...task.parameters,[step.key]:c.parameters},captures:removeGroup(task.captures,step.key),checked:false});load(c.mode,c.parameters);}
   else if(design){setDesignParams(old=>Object.fromEntries(Object.entries(old).filter(([k])=>k!==designMode)));setDesignCaptures(old=>removeGroup(old,designMode==='M05-CSL'?'csl':'wh'));setDesignText('');updateProblem('M05-P009',{checked:false,message:''});session.invalidate('Choose the missing dimension and commit your design.');}
@@ -195,7 +197,7 @@ export default function Lab({section}:{section:SectionId}){
  {(section==='solve'||section==='assessment')&&<><h2>{section==='solve'?'Worked examples and practice':'Assessment practice'}</h2>
  {section==='assessment'&&<><p role="note">Check your understanding. Responses are recorded as formative practice; independent mastery is not awarded.</p><Content id="M05-AS01"/></>}
  <div className="m05-actions" role="group" aria-label={section==='solve'?'Problem navigator':'Question navigator'}>{(section==='assessment'?assessment:solveProblems).map((p,i)=><Button key={p.id} onClick={()=>section==='assessment'?setQuestion(i):setSolveIndex(i)} tone={(section==='assessment'?question:solveIndex)===i?'primary':'quiet'}>{section==='assessment'?'Question '+(i+1):(p.kind==='worked'?'Worked ':'Practice ')+(Math.floor(i/2)+1)}</Button>)}</div>
- <ProblemPanel key={currentProblem.id} p={currentProblem} draft={currentDraft} captures={designCaptures} update={p=>updateProblem(currentProblem.id,p)} onCase={openCase} onDesign={openDesign} onCheck={()=>void checkResponse(currentProblem)} saving={saving}/><p role="status">{message}</p></>}
+ <ProblemPanel key={currentProblem.id} p={currentProblem} draft={currentDraft} captures={designCaptures} priorAssisted={history.hasExposure(currentProblem.id)} update={p=>updateProblem(currentProblem.id,p)} onCase={openCase} onDesign={openDesign} onCheck={guard=>void checkResponse(currentProblem,guard)} saving={saving}/><p role="status">{message}</p></>}
  {section==='experiment'&&<>
  <div className="m05-actions"><Button tone={guided?'primary':'quiet'} onClick={()=>chooseTask(taskIndex)}>Guided investigations</Button><Button tone={view==='explore'?'primary':'quiet'} onClick={openExplore}>Explore</Button>{design&&<Link to="/lab/M05/assessment">Return to design question</Link>}</div>
  {guided&&<><div className="m05-actions" role="group" aria-label="Investigation selection">{activities.map((a,i)=><Button key={a.id} tone={taskIndex===i?'primary':'quiet'} onClick={()=>chooseTask(i)}>Investigation {i+1}</Button>)}</div><details><summary>Investigation instructions</summary><Content id={active.question}/></details>

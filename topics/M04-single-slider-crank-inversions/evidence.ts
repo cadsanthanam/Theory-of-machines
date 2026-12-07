@@ -1,6 +1,6 @@
 // E1/E2 candidate adapter. Compact notebook records, re-solve and regrade on import.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
-import {csv,exact,validateRecord} from '../../src/shared/notebook-codec';
+import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {entries} from './lesson';
 import {metadata} from './topic';
@@ -49,7 +49,14 @@ const poseDiagram=(o:Observation,label:string):PlanarEvidenceDiagram|null=>{
 };
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data as Record<string,unknown>;
- if(record.topic!==metadata.title||d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.topicId!==metadata.id||d.modelVersion!==metadata.modelApiVersion||d.contentVersion!==metadata.contentVersion||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit))throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
+ if(record.topic!==metadata.title||d.topicId!==metadata.id||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit)||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||d.correctQuestion!==undefined)throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
+ const historicalContent=new Set(['0.1.0-draft','0.1.0','0.1.0-editorial-draft']),historicalEv=new Set(['m04-formative-v0',evidenceVersion]);
+ const hasHistoricalPayload=(record.kind==='attempt'&&typeof d.problemId==='string'&&Array.isArray(d.responses))||(record.kind==='observation'&&(plain(d.observation)||(typeof d.activityId==='string'&&Array.isArray(d.captures))));
+ const isRecognizedHistorical=d.modelVersion===metadata.modelApiVersion&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&typeof d.evidenceVersion==='string'&&historicalEv.has(d.evidenceVersion)&&(d.schemaVersion===0||(d.schemaVersion===1&&(d.contentVersion!==metadata.contentVersion||d.evidenceVersion!==evidenceVersion)));
+ if(isRecognizedHistorical&&hasHistoricalPayload){
+  return {historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',String(d.contentVersion)],['Original note',record.note]]};
+ }
+ if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||d.contentVersion!==metadata.contentVersion)throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
  const rows:[string,string][]=[['Model',metadata.modelApiVersion],['Content',metadata.contentVersion],['Application commit',d.appCommit],['Assessment credit','Formative only; independence is not established'],['Assumptions','Ideal rigid planar links and bilateral joints; no collision, velocity or forces.']];
  if(record.kind==='attempt'){
   if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');

@@ -41,8 +41,11 @@ async function apply(key:LearningKey,event:LearningEvent):Promise<LearningHistor
   }catch(error){fail(error);}};
  });
 }
-export function recordExposure(key:LearningKey,exposure:Exposure):Promise<LearningHistory>{return apply(key,{kind:'exposure',exposure});}
-export function recordFormativeAttempt(key:LearningKey,correct:boolean):Promise<LearningHistory>{return apply(key,{kind:'attempt',id:crypto.randomUUID(),correct});}
+function notifyLearningHistoryChanged():void{
+ if(typeof window!=='undefined'&&typeof Event==='function')window.dispatchEvent(new Event('tomm-learning-history-changed'));
+}
+export async function recordExposure(key:LearningKey,exposure:Exposure):Promise<LearningHistory>{const next=await apply(key,{kind:'exposure',exposure});notifyLearningHistoryChanged();return next;}
+export async function recordFormativeAttempt(key:LearningKey,correct:boolean):Promise<LearningHistory>{const next=await apply(key,{kind:'attempt',id:crypto.randomUUID(),correct});notifyLearningHistoryChanged();return next;}
 // The protected reveal callback must not be executed elsewhere or before transaction completion.
 // Caller owns request/route cancellation and displays storage failure; this is not a security boundary.
 export async function revealAfterExposure<T>(key:LearningKey,exposure:Exposure,reveal:()=>T):Promise<T>{
@@ -51,6 +54,7 @@ export async function revealAfterExposure<T>(key:LearningKey,exposure:Exposure,r
 export function listLearningHistory():Promise<LearningHistory[]>{
  return transact('readonly',(store,done,fail)=>{const req=store.getAll();req.onsuccess=()=>{try{done(rows(req.result));}catch(error){fail(error);}};});
 }
-export function clearLearningHistory():Promise<void>{
- return transact('readwrite',(store,done)=>{store.clear();done();});
+export async function clearLearningHistory():Promise<void>{
+ await transact<void>('readwrite',(store,done)=>{store.clear();done();});
+ notifyLearningHistoryChanged();
 }

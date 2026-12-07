@@ -17,7 +17,7 @@ import {attemptData,guidedData,poseData,inspectNotebookRecord,gridCsv,gridJson} 
 import type {Assistance} from './evidence';
 import {addRecord,downloadText} from '../../src/shared/review-notebook';
 import type {ReviewRecord} from '../../src/shared/notebook-codec';
-import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard} from '../../src/shared/use-learning-history';
+import {LEARNING_ATTEMPT_NOT_SAVED,topicLearningKey,useLearningGuard,usePersistedAssistance} from '../../src/shared/use-learning-history';
 import {metadata} from './topic';
 import type {} from '../../src/app/build-info';
 import './lesson.css';
@@ -253,7 +253,7 @@ function Guided({entry}:{entry:Entry}){
 }
 type ResponseState={values:string[];hint:number;reveal:boolean;revealStep:number;caseOpened:boolean;checks:boolean[]|null};
 const newResponse=(entry:Entry):ResponseState=>({values:problemFields[entry.id]!.map(()=>''),hint:0,reveal:false,revealStep:0,caseOpened:false,checks:null});
-function Exercise({entry,index,state,onState}:{entry:Entry;index:number;state:ResponseState;onState:(v:ResponseState)=>void}){
+function Exercise({entry,index,state,priorAssisted,onState}:{entry:Entry;index:number;state:ResponseState;priorAssisted:boolean;onState:(v:ResponseState)=>void}){
  const [notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
  const guard=useLearningGuard('M04:exercise:'+entry.id);
  const key=m04Key(entry.id);
@@ -271,6 +271,7 @@ function Exercise({entry,index,state,onState}:{entry:Entry;index:number;state:Re
  return <article className="m04-card">
   <h3>{entry.heading||(entry.kind==='worked'?'Worked example ':entry.kind==='practice'?'Practice ':'Question ')+(index+1)}</h3>
   <Blocks blocks={entry.prompt}/>
+  {priorAssisted&&<p className="muted">Prior study assistance recorded in this browser.</p>}
   <ResponseFields fields={fields} values={state.values} checks={state.checks} disabled={saving||guard.busy} onChange={(i,v)=>onState({...state,values:state.values.map((x,k)=>k===i?v:x),checks:null})}/>
   <Button disabled={saving||guard.busy||state.values.some(v=>!v.trim())} onClick={()=>void checkResponse()}>Check response</Button>
   {state.checks&&<p role="status">{completeFields(fields,state.values)?'Correct response (formative).':'Review the indicated fields, request a hint if needed, and try again.'}</p>}
@@ -285,9 +286,10 @@ function Exercise({entry,index,state,onState}:{entry:Entry;index:number;state:Re
 }
 export default function Lab({section}:{section:SectionId}){
  const [question,setQuestion]=useState(0),[responses,setResponses]=useState<Record<string,ResponseState>>({}),[freeExplore,setFreeExplore]=useState(false);
+ const history=usePersistedAssistance('M04',metadata.contentVersion);
  useEffect(()=>{setQuestion(0);setFreeExplore(false);},[section]);
  const routeEntries=entries.filter(e=>e.route===section),selected=routeEntries[Math.min(question,Math.max(0,routeEntries.length-1))];
- const exercise=(e:Entry,i:number)=><Exercise key={e.id} entry={e} index={i} state={responses[e.id]??newResponse(e)} onState={v=>setResponses(old=>({...old,[e.id]:v}))}/>;
+ const exercise=(e:Entry,i:number)=><Exercise key={e.id} entry={e} index={i} state={responses[e.id]??newResponse(e)} priorAssisted={history.hasExposure(e.id)} onState={v=>setResponses(old=>({...old,[e.id]:v}))}/>;
  return <div className="m04-lesson" data-testid="lesson-content" key={section}>
   <Blocks blocks={sectionBlocks[section]}/>
   {section==='intro'&&<Link to="/lab/M04/experiment">Start experiment</Link>}

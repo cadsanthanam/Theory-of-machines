@@ -144,6 +144,10 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const record=validateRecord(raw),d=record.data;
  if(record.topic!==title||record.kind!=='observation'||d===null||typeof d!=='object'||Array.isArray(d))throw Error('Unsupported mobility record.');
  const data=d as Record<string,unknown>;
+ const historicalContent=['0.1.0-draft','0.1.0-editorial-draft','0.2.0-editorial-draft','0.3.0-editorial-draft','0.4.0-editorial-draft'];
+ if(data.schemaVersion===legacyVersion&&data.topicId==='M02'&&(data.modelVersion==='0.1.0-draft'||data.modelVersion===modelVersion)&&typeof data.contentVersion==='string'&&historicalContent.includes(data.contentVersion)&&typeof data.appCommit==='string'&&commit.test(data.appCommit)&&typeof data.recordType==='string'&&['explore','guided','diagnostic','activity','explore-diagnostic'].includes(data.recordType)&&data.formative!==false&&data.correctQuestion===undefined){
+  return {historical:true,summary:'Earlier M02 record — retained without assessment credit.',rows:[['Content version',data.contentVersion],['Model version',String(data.modelVersion)],['Original note',record.note]]};
+ }
  requireThat((data.schemaVersion===version||data.schemaVersion===legacyVersion)&&data.topicId==='M02'&&data.modelVersion===modelVersion&&data.contentVersion===contentVersion&&typeof data.appCommit==='string'&&commit.test(data.appCommit),'Unsupported mobility evidence version.');
  if(data.schemaVersion===version)return inspectV2(record,data);
  if(data.recordType==='explore'){

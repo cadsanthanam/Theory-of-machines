@@ -100,7 +100,14 @@ function poseDiagram(c:Capture,label:string):PlanarEvidenceDiagram|null{
 }
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data;
- assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.schemaVersion===2&&d.modelVersion==='0.1.0'&&d.contentVersion===contentVersion&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit)&&typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
+ assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.modelVersion==='0.1.0'&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
+ const historicalContent=new Set([contentVersion,'0.1.0-draft','0.1.0']);
+ const validHistoricalBuild=d.buildId===undefined||(typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId));
+ const validHistoricalPayload=(record.kind==='attempt'&&typeof d.problemId==='string'&&plain(d.answers))||(record.kind==='observation'&&(plain(d.scientific)||(typeof d.activityId==='string'&&plain(d.answers))));
+ if(d.schemaVersion===1&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&validHistoricalBuild&&d.independent!==true&&d.correctQuestion===undefined&&validHistoricalPayload){
+  return {historical:true,summary:'Earlier M05 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',d.contentVersion],['Original note',record.note]]};
+ }
+ assert(d.schemaVersion===2&&d.contentVersion===contentVersion&&typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
  const rows:[string,string][]=[];
  if(record.kind==='observation'&&exact(d,[...baseKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;

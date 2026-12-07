@@ -1,8 +1,8 @@
 {
   "schema": "tomm-p4a-d1-d6-rights-register",
-  "version": 1,
+  "version": 2,
   "committedLocalCandidateScopeStatus": "empty-fail-closed",
-  "technicalFindingsBlockingUnmodifiedCandidateAdmission": [
+  "technicalFindings": [
     {
       "id": "TECH-BLK-M01-PREREQ",
       "affectedTopics": [
@@ -12,16 +12,18 @@
         "M05",
         "M06"
       ],
-      "mechanism": "scripts/generate-catalogue.mjs:121 + scripts/candidate-policy.mjs:38",
-      "detail": "M02, M04, M05, and M06 require M01 prerequisite without refresherPrerequisites fallback, while M01 tests are under tests/e2e/ which candidate-policy.mjs rejects for candidate browserSpecs. Topics M03, M07, M08 pass unmodified prerequisite check when scoped alone."
+      "disposition": "RESOLVED_IN_P4A_R1",
+      "mechanism": "scripts/candidate-policy.mjs:28-29,137-139",
+      "detail": "Resolved cleanly in candidate-policy.mjs: when M01 is admitted strictly as a prerequisite alongside M02-M08, M01 retains mandatory tests/e2e/{learning,notebook,session}.spec.ts verification + all 5 mandatory unitSpecs with browserSpecs: [] (preserving preview tests/e2e isolation and avoiding fabricated disposable smoke tests). Candidate runtime admission remains subject to D2 rightsDecision and D6 owner authorization."
     },
     {
       "id": "TECH-BLK-M06-SVG-ENTITIES",
       "affectedTopics": [
         "M06"
       ],
-      "mechanism": "scripts/candidate-policy.mjs:66 (checkOriginalSvg)",
-      "detail": "21 of 22 frozen SVGs under topics/M06-double-slider-inversions/assets/*.svg contain decimal XML character references (&#176;, &#183;, &#8226;, &#952;, &#969;, &#8722;, &#178;, &#8594;) with zero external URLs or backslashes; rejected by &(?!(?:amp|lt|gt|quot|apos);)."
+      "disposition": "RESOLVED_IN_P4A_R1",
+      "mechanism": "scripts/candidate-policy.mjs:63-124 (checkOriginalSvg)",
+      "detail": "21 of 22 frozen SVGs under topics/M06-double-slider-inversions/assets/*.svg contain ordinary decimal XML character references (&#176;, &#183;, &#8226;, &#952;, &#969;, &#8722;, &#178;, &#8594;) in markup text/attributes. Repaired checkOriginalSvg to validate tag/attribute context and decode safe numeric references before security inspection, preserving all 188 original SHA1/SHA256 asset hashes untouched and blocking encoded XSS/entity/CSS-comment bypasses."
     },
     {
       "id": "TECH-FIX-KATEX-WOFF-TTF",
@@ -36,6 +38,30 @@
       ],
       "disposition": "RESOLVED_IN_P4A",
       "detail": "scripts/verify-dist.mjs and scripts/serve-build.mjs updated strictly for candidate mode to admit and serve locked KaTeX font fallbacks (KaTeX_*.woff, KaTeX_*.ttf) alongside .woff2 without altering production or preview checks."
+    },
+    {
+      "id": "TECH-OBS-M04-UNAVAILABLE-AND-DEFERRED",
+      "affectedTopics": [
+        "M04"
+      ],
+      "disposition": "CLASSIFIED_IN_P4A_R1",
+      "detail": "All 33 unavailableRunFields in runReferences originate from 3 infeasible mechanism configurations (F19/F19/0, F25/F25/0, F28/F28/0, 11 expected fields each) where the model withholds outputs without coercion. The 1 unadmittedPolicyDeferred case (F21-unadmitted-run) is deferred in pure model.query probe because the WeakSet admission barrier resides in topics/M04-single-slider-crank-inversions/run.ts queryPosition, which rejects unadmitted runs with invalid-input/unadmitted-run."
+    },
+    {
+      "id": "TECH-OBS-M04-INTERVAL-LATENCY",
+      "affectedTopics": [
+        "M04"
+      ],
+      "disposition": "CLASSIFIED_UNDER_D4_OPEN",
+      "detail": "Worst-case cold solve() latency (~220-499 ms warm profiled across 361-sample 224-bit Taylor/Machin BigInt interval sweeps, ~537 ms cold near-singular equal case; 1 escalation to 2304-bit observed on F35-underflow). All 124/124 high-precision pose bounds and 12/12 event aliases pass without tolerance relaxation; D4 remains OPEN for latency budget and formal proof certification."
+    },
+    {
+      "id": "TECH-OBS-M07-PEAUCELLIER-GUARD-ROWS",
+      "affectedTopics": [
+        "M07"
+      ],
+      "disposition": "CLASSIFIED_UNDER_D4_OPEN",
+      "detail": "All 102 Peaucellier diagnosticExtraRows are exactly +2 excluded-side guard boundary samples per grid across 61-84 mm (72 rows: 24 crank values x 3 grids at +/-B collapse guard) and 121-130 mm (30 rows: 10 crank values x 3 grids at +/-A tangent guard). regularCount matches reference regularRows on all 210 grids; D4 remains OPEN for boundary presentation sign-off."
     }
   ],
   "openHumanDecisions": [
@@ -59,19 +85,19 @@
     },
     {
       "decision": "D4",
-      "scope": "Numerical method certification (M04 interval bounds/worst-case latency & formal proof scope, M07 Peaucellier guard boundary presentation)",
+      "scope": "Numerical method certification (M04 224/2304-bit interval bounds, 361-sample solve latency & formal proof scope; M07 Peaucellier +2 excluded-side guard boundary presentation)",
       "status": "OPEN",
       "requiredApprover": "Owner + technical/kinematics reviewer"
     },
     {
       "decision": "D5",
-      "scope": "M08 continuous four-bar guidance extension (whether to build on M03 owner or retain static synthesis scope)",
+      "scope": "M08 continuous four-bar guidance extension (whether to build on M03 owner or retain static dyad synthesis scope)",
       "status": "OPEN",
       "requiredApprover": "Owner + kinematics reviewer"
     },
     {
       "decision": "D6",
-      "scope": "M01 F05/Q4 closure, formal candidate promotion, CI dispatch, and public Pages release eligibility",
+      "scope": "M01 F05/Q4 closure (including review of surgical Figures.tsx aria-label fix), formal candidate promotion, CI dispatch, and public Pages release eligibility",
       "status": "OPEN",
       "requiredApprover": "Repository owner"
     }
