@@ -1,0 +1,195 @@
+{
+  "scope": "Supplemental reference groups including historical P011",
+  "sourceBlobs": [
+    "16a0ddf790fcadfc7550d25b54e607b29068bf59",
+    "3c860786b9eb09d4a14ef58506115b615a274326",
+    "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "c8fcf84e32a8d3a3196b843f5aa4d31c415b9d72",
+    "eab2e86dfc7cd8b9cff184e1473fa2f9e569f2f1"
+  ],
+  "method": "Syntax-only erasure of fetched model/numeric/shared canonicalJson/immutableJson; independent pinned fixture values.",
+  "records": 21,
+  "runCount": 14,
+  "counts": {
+    "fields": 314,
+    "status": 36,
+    "policy": 0,
+    "unavailableRunFields": 0,
+    "conditional": 0,
+    "adjacent": 0,
+    "unadmittedPolicyDeferred": 0
+  },
+  "elapsedMs": 7496,
+  "failures": [],
+  "rows": [
+    {
+      "id": "P002/P002/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "historical-P011/P011/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P014/P014/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "A004plus/A004plus/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "A004minus/A004minus/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P012-extra/P012-extra/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "A003-crank-180/A003-crank-180/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "A003-rod-180/A003-rod-180/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "A003-slider-180/A003-slider-180/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "A001/A001-frame/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "A001/A001-crank/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 5.235987755982989,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "A001/A001-rod/2",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 4.481632976514967,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "A001/A001-slider/3",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.0471975511965976,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P006-both-roots/P006-1/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.5235987755982988,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P006-both-roots/P006--1/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.5235987755982988,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P011-current/P011-panel-1/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 5.497787143782138,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P011-current/P011-panel-2/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.7853981633974483,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P011-current/P011-panel-3/2",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 4.16493194181745,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "P011-current/P011-panel-4/3",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.7853981633974483,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "A002-extrema/A002-outer/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 0.15056827277668602,
+      "eventId": "stroke-outer",
+      "passed": true
+    },
+    {
+      "id": "A002-extrema/A002-inner/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 3.4462853076051907,
+      "eventId": "stroke-inner",
+      "passed": true
+    }
+  ]
+}

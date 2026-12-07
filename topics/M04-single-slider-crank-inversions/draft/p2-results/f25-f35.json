@@ -1,0 +1,535 @@
+{
+  "scope": "F25–F35",
+  "sourceBlobs": [
+    "16a0ddf790fcadfc7550d25b54e607b29068bf59",
+    "3c860786b9eb09d4a14ef58506115b615a274326",
+    "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "c8fcf84e32a8d3a3196b843f5aa4d31c415b9d72",
+    "eab2e86dfc7cd8b9cff184e1473fa2f9e569f2f1"
+  ],
+  "method": "Syntax-only erasure of fetched model/numeric/shared canonicalJson/immutableJson; independent pinned fixture values.",
+  "records": 64,
+  "runCount": 17,
+  "counts": {
+    "fields": 1198,
+    "status": 125,
+    "policy": 0,
+    "unavailableRunFields": 22,
+    "conditional": 1,
+    "adjacent": 0,
+    "unadmittedPolicyDeferred": 0
+  },
+  "elapsedMs": 7871,
+  "failures": [],
+  "rows": [
+    {
+      "id": "F25/F25/0",
+      "runStatus": "infeasible",
+      "query": "not admitted",
+      "passed": true
+    },
+    {
+      "id": "F26/F26a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F26/F26b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F27/F27a/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F27/F27b/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F28/F28/0",
+      "runStatus": "infeasible",
+      "query": "not admitted",
+      "passed": true
+    },
+    {
+      "id": "F29/F29/0",
+      "runStatus": "event-limited",
+      "queryStatus": "underdetermined",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F30/F30-outer/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 2.9529762674143893,
+      "eventId": "stroke-outer",
+      "passed": true
+    },
+    {
+      "id": "F30/F30-inner/1",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 5.898788532683947,
+      "eventId": "stroke-inner",
+      "passed": true
+    },
+    {
+      "id": "F31/F31/0",
+      "runStatus": "valid",
+      "queryStatus": "valid",
+      "qRad": 2.6179938779914944,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/1",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/2",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/3",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/4",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/5",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/6",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/7",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/8",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/9",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/10",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/11",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/12",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/13",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/14",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/15",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/16",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/17",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/18",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/19",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/20",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/21",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/22",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/23",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/24",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/25",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/26",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/27",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F32/F32/28",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F32/F32/29",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/1",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/2",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/3",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 4.71238898038469,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F33/F33/4",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/5",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/6",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 1.5707963267948966,
+      "eventId": "cardinal-1",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/7",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "F33/F33/8",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 4.71238898038469,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F33/F33/9",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/0",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/1",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F34/F34/2",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/3",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/4",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/5",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 0,
+      "eventId": "cardinal-0",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/6",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 1.5707963267948966,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F34/F34/7",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 3.141592653589793,
+      "eventId": "cardinal-2",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/8",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 4.71238898038469,
+      "eventId": "cardinal-3",
+      "passed": true
+    },
+    {
+      "id": "F34/F34/9",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179586,
+      "eventId": "cardinal-4",
+      "passed": true
+    },
+    {
+      "id": "F35/F35-positive-underflow/0",
+      "runStatus": "event-limited",
+      "queryStatus": "nonconverged",
+      "qRad": 5e-324,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F35/F35-negative-underflow/1",
+      "runStatus": "event-limited",
+      "queryStatus": "infeasible",
+      "qRad": 5e-324,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F35/F35-rod-smallest/2",
+      "runStatus": "event-limited",
+      "queryStatus": "nonconverged",
+      "qRad": 5e-324,
+      "eventId": null,
+      "passed": true
+    },
+    {
+      "id": "F35/F35-rod-near-seam/3",
+      "runStatus": "event-limited",
+      "queryStatus": "valid",
+      "qRad": 6.283185307179585,
+      "eventId": null,
+      "passed": true
+    }
+  ]
+}

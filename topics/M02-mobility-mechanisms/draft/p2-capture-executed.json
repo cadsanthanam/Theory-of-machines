@@ -1,0 +1,310 @@
+{
+  "scope": "Exact-source syntax-erased capture predicates; actual owner solve; synthetic unhashed run envelope; no persistence, hashing, async admission, codec round trip or browser.",
+  "sourceBlobs": {
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "topics/M02-mobility-mechanisms/model.ts": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59",
+    "topics/M02-mobility-mechanisms/catalogue.ts": "e87fad74950f4519ab60d38de2650a405d629412",
+    "topics/M02-mobility-mechanisms/answers.ts": "3ff0e4fc67ec1f3332059c873e5b3db4409f08d3",
+    "topics/M02-mobility-mechanisms/lesson.ts": "0b82162f739f2798d2fa04d7727630ce95677d62",
+    "topics/M02-mobility-mechanisms/draft/fixtures.json": "90d69357e49ffefaa8a214c6a988597093049acb",
+    "topics/M02-mobility-mechanisms/tests/p2-isolated-science.mjs": "9edb23b21d8925b4b2e77ab68215b8a9a87f6e4d",
+    "topics/M02-mobility-mechanisms/evidence.ts": "a26c45d59dcf9910df85e085ea899d14d9ec1d12",
+    "src/shared/notebook-codec.ts": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92"
+  },
+  "checks": 73,
+  "passed": 73,
+  "results": [
+    {
+      "id": "M02-A001/M02-F01/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F01/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A001/M02-F02/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/duplicate star",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/wrong observation star",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F03/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/duplicate star",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/wrong observation star",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A002/M02-F10/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F04/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A003/M02-F06/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F07/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F05/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/valid capture",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/wrong observation",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/wrong case run",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F14/diagnostic result rejected",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/bounded prediction",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/extra field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/missing field",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/diagnostic",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/wrong reason",
+      "pass": true
+    },
+    {
+      "id": "M02-A004/M02-F15/no run envelope",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,785 @@
+{
+  "scope": "V8 execution of explicitly erased committed model.ts, answers.ts and shared canonical/immutable code; literal catalogue/lesson data parsed directly; no TypeScript compiler, async run identity, session, IndexedDB or browser executed. Connector-returned blob IDs pinned; local script additionally verifies actual Git blob hashes.",
+  "sourceCommit": "044246d7bdf8dabb94c0310c5cf2137b0f672c6c",
+  "sourceBlobs": {
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "topics/M02-mobility-mechanisms/model.ts": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59",
+    "topics/M02-mobility-mechanisms/catalogue.ts": "e87fad74950f4519ab60d38de2650a405d629412",
+    "topics/M02-mobility-mechanisms/answers.ts": "00c206a3a54fae2a83de7f571324448e6ed16d5f",
+    "topics/M02-mobility-mechanisms/lesson.ts": "aec0e7e2cd6de6d05d0a07c438f8579c17986814",
+    "topics/M02-mobility-mechanisms/draft/fixtures.json": "90d69357e49ffefaa8a214c6a988597093049acb"
+  },
+  "counts": {
+    "scientific": {
+      "total": 23,
+      "pass": 23
+    },
+    "catalogue": {
+      "total": 23,
+      "pass": 23
+    },
+    "invariance": {
+      "total": 23,
+      "pass": 23
+    },
+    "problem": {
+      "total": 16,
+      "pass": 16
+    },
+    "answer adversary": {
+      "total": 24,
+      "pass": 24
+    },
+    "activity": {
+      "total": 10,
+      "pass": 10
+    },
+    "invalid": {
+      "total": 12,
+      "pass": 12
+    },
+    "integer": {
+      "total": 8,
+      "pass": 8
+    },
+    "star": {
+      "total": 7,
+      "pass": 7
+    }
+  },
+  "total": 146,
+  "passed": 146,
+  "results": [
+    {
+      "category": "scientific",
+      "id": "M02-F01",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F01",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F01",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F02",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F02",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F02",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F03",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F03",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F03",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F04",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F04",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F04",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F05",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F05",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F05",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F06",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F06",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F06",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F07",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F07",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F07",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F08",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F08",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F08",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F09",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F09",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F09",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F10",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F10",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F10",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F11",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F11",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F11",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F12",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F12",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F12",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F13",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F13",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F13",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F14",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F14",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F14",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F15",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F15",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F15",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F16",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F16",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F16",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F17",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F17",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F17",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F18",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F18",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F18",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F19",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F19",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F19",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F20",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F20",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F20",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F21",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F21",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F21",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F22",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F22",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F22",
+      "pass": true
+    },
+    {
+      "category": "scientific",
+      "id": "M02-F23",
+      "pass": true
+    },
+    {
+      "category": "catalogue",
+      "id": "M02-F23",
+      "pass": true
+    },
+    {
+      "category": "invariance",
+      "id": "M02-F23",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P001",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P002",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P003",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P004",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P005",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P005/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P005/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P006",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P006/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P006/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P007",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P007/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P007/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P008",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P008/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P008/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P009",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P009/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P009/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P010",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P010/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P010/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P011",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P011/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P011/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P012",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P012/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P012/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P013",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P013/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P013/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P014",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P014/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P014/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P015",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P015/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P015/wrong",
+      "pass": true
+    },
+    {
+      "category": "problem",
+      "id": "M02-P016",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P016/extra",
+      "pass": true
+    },
+    {
+      "category": "answer adversary",
+      "id": "M02-P016/wrong",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A001/M02-F01",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A001/M02-F02",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A002/M02-F03",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A002/M02-F10",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A003/M02-F04",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A003/M02-F06",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A004/M02-F07",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A004/M02-F05",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A004/M02-F14",
+      "pass": true
+    },
+    {
+      "category": "activity",
+      "id": "M02-A004/M02-F15",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-119",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-120",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-121",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-122",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-123",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-124",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-125",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-126",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-127",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-128",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-129",
+      "pass": true
+    },
+    {
+      "category": "invalid",
+      "id": "snapshot-130",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"-1\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"−1\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"0\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"  +12 \"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"1e0\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"1.0\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"121\"",
+      "pass": true
+    },
+    {
+      "category": "integer",
+      "id": "\"\"",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F03/1",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F03/2",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F03/3",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F10/0",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F10/1",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F10/2",
+      "pass": true
+    },
+    {
+      "category": "star",
+      "id": "M02-F10/3",
+      "pass": true
+    }
+  ],
+  "harnessCorrection": "Initial diagnostic erasure mistakenly matched ]! inside ]!== and omitted activity reason mapping. Fixed harness only; reran comparisons. No solver equation or expected answer changed."
+}

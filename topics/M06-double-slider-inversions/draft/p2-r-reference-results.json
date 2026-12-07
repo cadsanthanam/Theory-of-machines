@@ -1,0 +1,6877 @@
+{
+  "schema": "m06-p2-r-execution-v1",
+  "p2": "e457ec934f9278c38f0f017e6de1f9ff1112594c",
+  "baseline": "3c78424d175988f17dcec2646707905bd18ee35e",
+  "p0": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "fixtureBlob": "26a39fb41f6e20c579c4fd408f3e2c5ad17b5508",
+  "method": {
+    "local": "Actual strict tsc 5.8.3 CommonJS output with exact hash-verified shared scientific-run, run-admission and notebook-codec. Node 22 Web Crypto and AbortController exercised; not pinned toolchain/Vitest.",
+    "direct": "Exact B06 JSON fetched via GitHub connector; actual compiled CommonJS scientific-run, model and oracle module code evaluated in V8 with require mapping only; verifier export keyword removed for module loading. Direct query envelopes constructed from actual validateSnapshot and solve, no admission/hash claim for this phase. No scientific or validation shim.",
+    "compiledHashes": {
+      "src/shared/scientific-run.js": "e1318b5b131007a056d190782335a4d34d611234",
+      "topics/M06-double-slider-inversions/model.js": "8ee15629bb88fcc45fbdc61a2e7180bd0149be05",
+      "topics/M06-double-slider-inversions/tests/oracle.js": "d1913e0d5e9db4f81fbd75517054b9eeb8ae0342"
+    },
+    "projectionMatchedExactPinnedFixtures": true
+  },
+  "workflowTriggers": [
+    {
+      "path": ".github/workflows/pages-preview.yml",
+      "sha": "d8d397c224d63d9b563fe75af177e2cd16b37345",
+      "trigger": "name: Retired legacy preview publisher\non:\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/pages-scaffold.yml",
+      "sha": "07e54935404be621578295ccb3e15c5955a156de",
+      "trigger": "name: Promote verified W2 scaffold preview\non:\n  push:\n    branches: [main]\n    paths:\n      - 'deployment/w2-preview-promotion.json'\n      - '.github/workflows/pages-scaffold.yml'\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/platform-ci.yml",
+      "sha": "f97b4f84820e79e2850a9b1b5ed4dda4943203f0",
+      "trigger": "name: Production platform CI (no deployment)\non:\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/ui-v2-import-lock.yml",
+      "sha": "8f2842e82d600743a5816d90c4d862411aa56f06",
+      "trigger": "name: Import verified modernization lock (branch only)\non:\n  push:\n    branches: [ui-v2-modernization]\n    paths: ['.github/workflows/ui-v2-import-lock.yml']"
+    },
+    {
+      "path": ".github/workflows/ui-v2-resolve.yml",
+      "sha": "43c0803c39629b3b2b29ff551104d86ad9859118",
+      "trigger": "name: Resolve modernization dependencies (no deployment)\non:\n  push:\n    branches: [ui-v2-modernization]\n    paths: ['.github/workflows/ui-v2-resolve.yml']"
+    },
+    {
+      "path": ".github/workflows/w1-resolve.yml",
+      "sha": "7a86b9645e7e54584f79c2c739e702b2caaa77f1",
+      "trigger": "name: W1 resolve production toolchain\non:\n  push:\n    branches: [w1-production-bootstrap]\n    paths:\n      - '.github/workflows/w1-resolve.yml'\n      - 'scripts/w1-resolve.mjs'\n      - '.node-version'"
+    }
+  ],
+  "local": {
+    "environment": {
+      "node": "v22.16.0",
+      "npm": "10.9.2",
+      "typescript": "5.8.3",
+      "network": "git ls-remote exit 128: Could not resolve host: github.com"
+    },
+    "sharedSourceHashes": {
+      "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+      "src/shared/run-admission.ts": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+      "src/shared/notebook-codec.ts": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92"
+    },
+    "sourceHashes": {
+      "model.ts": "32e06e821ac0c8f577cb4b4ba9c76bb8ee30638a",
+      "session.ts": "345fac017086d4b5fe961b190c497d8d1e0ee021",
+      "evidence.ts": "8e9a21296213e76bfb95a38c49dfe9479ded3df0",
+      "learning.ts": "34749ec4cfdf1b21f871e0fee625537500cad760",
+      "tests/oracle.ts": "961a04d9f590e112bfff6bc8d000e3ab908371e9",
+      "tests/isolated-check.mjs": "7e414fe9da221a0927dce6d9ae9d86c1cd7e08c2",
+      "tests/p2-session-check.mjs": "9991c851a024274472161d296ebccfe0f142e2b9"
+    },
+    "core": {
+      "method": "Isolated TypeScript CommonJS core, independent vector oracle and finite differences; actual run and grading functions",
+      "node": "v22.16.0",
+      "counts": {
+        "case-status": 62,
+        "independent-vector": 750,
+        "finite-difference": 500,
+        "closure": 137,
+        "hand-answer": 77,
+        "wrong-answer": 10,
+        "activity-answer": 88,
+        "activity-no-capture": 4,
+        "activity-distinct-endpoint": 1,
+        "grid": 3,
+        "query-domain": 12,
+        "boundary-grid": 32490,
+        "adversary": 15,
+        "session": 8,
+        "evidence": 5
+      },
+      "failures": [],
+      "maxAbsVectorSI": [
+        2.7755575615628914e-17,
+        7.979727989493313e-17,
+        1.7763568394002505e-15
+      ],
+      "maxAbsFiniteDifferenceSI": [
+        8.315237387535035e-12,
+        7.458997308695814e-10
+      ],
+      "maxClosureResidual": 1.3877787807814457e-16,
+      "inputs": [
+        [
+          "T1",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          1.0471975511965976
+        ],
+        [
+          "T2",
+          "T",
+          [
+            0.05,
+            0.02,
+            -3
+          ],
+          1.5707963267948966
+        ],
+        [
+          "T3",
+          "T",
+          [
+            0.08,
+            0.03,
+            1
+          ],
+          0.5235987755982988
+        ],
+        [
+          "T4",
+          "T",
+          [
+            0,
+            0.04,
+            0
+          ],
+          0.7853981633974483
+        ],
+        [
+          "T5",
+          "T",
+          [
+            0.04,
+            0.04,
+            2
+          ],
+          0.7853981633974483
+        ],
+        [
+          "T6",
+          "T",
+          [
+            0.06,
+            0,
+            2
+          ],
+          1.5707963267948966
+        ],
+        [
+          "T8",
+          "T",
+          [
+            0.12,
+            0.12,
+            2
+          ],
+          0.7853981633974483
+        ],
+        [
+          "Y1",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          1.0471975511965976
+        ],
+        [
+          "Y2",
+          "Y",
+          [
+            -2,
+            0.045
+          ],
+          3.141592653589793
+        ],
+        [
+          "Y3",
+          "Y",
+          [
+            -6,
+            0.025
+          ],
+          1.5707963267948966
+        ],
+        [
+          "Y4",
+          "Y",
+          [
+            0,
+            0.03
+          ],
+          0
+        ],
+        [
+          "Y6",
+          "Y",
+          [
+            4,
+            0.06
+          ],
+          1.5707963267948966
+        ],
+        [
+          "O1",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "O2",
+          "O",
+          [
+            0.03,
+            -4
+          ],
+          1.5707963267948966
+        ],
+        [
+          "O3",
+          "O",
+          [
+            0.012,
+            -8
+          ],
+          0.5235987755982988
+        ],
+        [
+          "O4",
+          "O",
+          [
+            0,
+            5
+          ],
+          2.0943951023931953
+        ],
+        [
+          "O6",
+          "O",
+          [
+            0.02,
+            0
+          ],
+          0.7853981633974483
+        ],
+        [
+          "O7",
+          "O",
+          [
+            0.04,
+            -10
+          ],
+          2.3911010752322315
+        ],
+        [
+          "T7-0",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          0
+        ],
+        [
+          "T7-90",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          1.5707963267948966
+        ],
+        [
+          "T7-180",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          3.141592653589793
+        ],
+        [
+          "T7-270",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          4.71238898038469
+        ],
+        [
+          "T7-360",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          6.283185307179586
+        ],
+        [
+          "Y5-0",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          0
+        ],
+        [
+          "Y5-90",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          1.5707963267948966
+        ],
+        [
+          "Y5-180",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          3.141592653589793
+        ],
+        [
+          "Y5-270",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          4.71238898038469
+        ],
+        [
+          "Y5-360",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          6.283185307179586
+        ],
+        [
+          "O5-0",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0
+        ],
+        [
+          "O5-45",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "O5-90",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          1.5707963267948966
+        ],
+        [
+          "O5-180",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          3.141592653589793
+        ],
+        [
+          "O5-360",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          6.283185307179586
+        ],
+        [
+          "Y7-0.005",
+          "Y",
+          [
+            -10,
+            0.005
+          ],
+          2.3911010752322315
+        ],
+        [
+          "Y7-0.12",
+          "Y",
+          [
+            -10,
+            0.12
+          ],
+          2.3911010752322315
+        ],
+        [
+          "M06-A001-1",
+          "T",
+          [
+            0.02,
+            0.01,
+            2
+          ],
+          0
+        ],
+        [
+          "M06-A001-2",
+          "T",
+          [
+            0.02,
+            0.01,
+            2
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A001-3",
+          "Y",
+          [
+            2,
+            0.03
+          ],
+          0
+        ],
+        [
+          "M06-A001-4",
+          "Y",
+          [
+            2,
+            0.03
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A001-5",
+          "O",
+          [
+            0.03,
+            2
+          ],
+          0
+        ],
+        [
+          "M06-A001-6",
+          "O",
+          [
+            0.03,
+            2
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A002-7",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          0
+        ],
+        [
+          "M06-A002-8",
+          "T",
+          [
+            0.06,
+            0.04,
+            2
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A002-9",
+          "T",
+          [
+            0.04,
+            0.04,
+            2
+          ],
+          0.7853981633974483
+        ],
+        [
+          "M06-A002-10",
+          "T",
+          [
+            0,
+            0.04,
+            2
+          ],
+          0.7853981633974483
+        ],
+        [
+          "M06-A002-11",
+          "T",
+          [
+            0.04,
+            0,
+            2
+          ],
+          0.7853981633974483
+        ],
+        [
+          "M06-A003-12",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          0
+        ],
+        [
+          "M06-A003-13",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A003-14",
+          "Y",
+          [
+            4,
+            0.03
+          ],
+          3.141592653589793
+        ],
+        [
+          "M06-A003-15",
+          "Y",
+          [
+            4,
+            0.06
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A004-16",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0
+        ],
+        [
+          "M06-A004-17",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "M06-A004-18",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          1.5707963267948966
+        ],
+        [
+          "M06-A004-19",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          3.141592653589793
+        ],
+        [
+          "M06-A004-20",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          6.283185307179586
+        ],
+        [
+          "M06-A004-21",
+          "O",
+          [
+            0,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-0",
+          "O",
+          [
+            0,
+            0
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-1",
+          "O",
+          [
+            0,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-2",
+          "O",
+          [
+            0,
+            -5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-3",
+          "O",
+          [
+            0.02,
+            0
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-4",
+          "O",
+          [
+            0.02,
+            5
+          ],
+          0.7853981633974483
+        ],
+        [
+          "zero-5",
+          "O",
+          [
+            0.02,
+            -5
+          ],
+          0.7853981633974483
+        ]
+      ],
+      "records": [
+        {
+          "id": "T1",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.0471975511965976,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 2.0943951023931957,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.05000000000000002,
+                0,
+                0,
+                0.08660254037844387,
+                0.030000000000000006,
+                0.034641016151377546
+              ],
+              [
+                -0.17320508075688773,
+                0,
+                0,
+                0.10000000000000003,
+                -0.10392304845413262,
+                0.04000000000000001
+              ],
+              [
+                -0.20000000000000007,
+                0,
+                0,
+                -0.34641016151377546,
+                -0.12000000000000002,
+                -0.13856406460551018
+              ]
+            ],
+            "thetaRad": 1.0471975511965976
+          },
+          "validity": {}
+        },
+        {
+          "id": "T2",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.05,
+              "b": 0.02,
+              "omega": -3
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "L": 0.07,
+            "height": 0.04,
+            "locus": "ellipse",
+            "period": 2.0943951023931953,
+            "width": 0.1
+          },
+          "query": {
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 3,
+            "quantityValidity": {},
+            "rows": [
+              [
+                4.286263797015737e-18,
+                0,
+                0,
+                0.07,
+                3.061616997868383e-18,
+                0.02
+              ],
+              [
+                0.21000000000000002,
+                0,
+                0,
+                -1.285879139104721e-17,
+                0.15000000000000002,
+                -3.673940397442059e-18
+              ],
+              [
+                -3.857637417314163e-17,
+                0,
+                0,
+                -0.6300000000000001,
+                -2.755455298081545e-17,
+                -0.18
+              ]
+            ],
+            "thetaRad": 1.5707963267948966
+          },
+          "validity": {}
+        },
+        {
+          "id": "T3",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.08,
+              "b": 0.03,
+              "omega": 1
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.5235987755982988,
+          "run": {
+            "L": 0.11,
+            "height": 0.06,
+            "locus": "ellipse",
+            "period": 6.283185307179586,
+            "width": 0.16
+          },
+          "query": {
+            "bodyAngle_rad": 2.6179938779914944,
+            "bodyRate_rad_s": -1,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.09526279441628825,
+                0,
+                0,
+                0.05499999999999999,
+                0.06928203230275509,
+                0.014999999999999998
+              ],
+              [
+                -0.05499999999999999,
+                0,
+                0,
+                0.09526279441628825,
+                -0.039999999999999994,
+                0.02598076211353316
+              ],
+              [
+                -0.09526279441628825,
+                0,
+                0,
+                -0.05499999999999999,
+                -0.06928203230275509,
+                -0.014999999999999998
+              ]
+            ],
+            "thetaRad": 0.5235987755982988
+          },
+          "validity": {}
+        },
+        {
+          "id": "T4",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0,
+              "b": 0.04,
+              "omega": 0
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.04,
+            "height": 0.08,
+            "locus": "y-segment",
+            "period": null,
+            "width": 0
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": 0,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.028284271247461905,
+                0,
+                0,
+                0.028284271247461898,
+                0,
+                0.028284271247461898
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {
+            "period": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "T5",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.04,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.08,
+            "height": 0.08,
+            "locus": "circle",
+            "period": 3.141592653589793,
+            "width": 0.08
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.05656854249492381,
+                0,
+                0,
+                0.056568542494923796,
+                0.028284271247461905,
+                0.028284271247461898
+              ],
+              [
+                -0.11313708498984759,
+                0,
+                0,
+                0.11313708498984762,
+                -0.056568542494923796,
+                0.05656854249492381
+              ],
+              [
+                -0.22627416997969524,
+                0,
+                0,
+                -0.22627416997969518,
+                -0.11313708498984762,
+                -0.11313708498984759
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {}
+        },
+        {
+          "id": "T6",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "L": 0.06,
+            "height": 0,
+            "locus": "x-segment",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                3.673940397442059e-18,
+                0,
+                0,
+                0.06,
+                3.673940397442059e-18,
+                0
+              ],
+              [
+                -0.12,
+                0,
+                0,
+                7.347880794884118e-18,
+                -0.12,
+                0
+              ],
+              [
+                -1.4695761589768237e-17,
+                0,
+                0,
+                -0.24,
+                -1.4695761589768237e-17,
+                0
+              ]
+            ],
+            "thetaRad": 1.5707963267948966
+          },
+          "validity": {}
+        },
+        {
+          "id": "T8",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.12,
+              "b": 0.12,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.24,
+            "height": 0.24,
+            "locus": "circle",
+            "period": 3.141592653589793,
+            "width": 0.24
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.16970562748477142,
+                0,
+                0,
+                0.1697056274847714,
+                0.08485281374238571,
+                0.0848528137423857
+              ],
+              [
+                -0.3394112549695428,
+                0,
+                0,
+                0.33941125496954283,
+                -0.1697056274847714,
+                0.16970562748477142
+              ],
+              [
+                -0.6788225099390857,
+                0,
+                0,
+                -0.6788225099390855,
+                -0.33941125496954283,
+                -0.3394112549695428
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y1",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.0471975511965976,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.015000000000000003,
+              0.025980762113533156
+            ],
+            "Qacceleration_m_s2": [
+              -0.24000000000000005,
+              -0.4156921938165305
+            ],
+            "Qvelocity_m_s": [
+              -0.10392304845413262,
+              0.06000000000000001
+            ],
+            "bodyAngle_rad": 1.0471975511965976,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.015000000000000003,
+                0.025980762113533156
+              ],
+              [
+                -0.10392304845413262,
+                0.06000000000000001
+              ],
+              [
+                -0.24000000000000005,
+                -0.4156921938165305
+              ]
+            ],
+            "thetaRad": 1.0471975511965976,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y2",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": -2,
+              "r": 0.045
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "amplitude": 0.045,
+            "halfTime": 1.5707963267948966,
+            "maxAcceleration": 0.18,
+            "maxSpeed": 0.09,
+            "period": 3.141592653589793,
+            "stroke": 0.09
+          },
+          "query": {
+            "Q_m": [
+              -0.045,
+              5.5109105961630896e-18
+            ],
+            "Qacceleration_m_s2": [
+              0.18,
+              -2.2043642384652358e-17
+            ],
+            "Qvelocity_m_s": [
+              1.1021821192326179e-17,
+              0.09
+            ],
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.045,
+                5.5109105961630896e-18
+              ],
+              [
+                1.1021821192326179e-17,
+                0.09
+              ],
+              [
+                0.18,
+                -2.2043642384652358e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y3",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": -6,
+              "r": 0.025
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.025,
+            "halfTime": 0.5235987755982988,
+            "maxAcceleration": 0.9000000000000001,
+            "maxSpeed": 0.15000000000000002,
+            "period": 1.0471975511965976,
+            "stroke": 0.05
+          },
+          "query": {
+            "Q_m": [
+              1.5308084989341916e-18,
+              0.025
+            ],
+            "Qacceleration_m_s2": [
+              -5.51091059616309e-17,
+              -0.9000000000000001
+            ],
+            "Qvelocity_m_s": [
+              0.15000000000000002,
+              -9.18485099360515e-18
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -6,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.5308084989341916e-18,
+                0.025
+              ],
+              [
+                0.15000000000000002,
+                -9.18485099360515e-18
+              ],
+              [
+                -5.51091059616309e-17,
+                -0.9000000000000001
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y4",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 0,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": null,
+            "maxAcceleration": 0,
+            "maxSpeed": 0,
+            "period": null,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.03,
+              0
+            ],
+            "Qacceleration_m_s2": [
+              0,
+              0
+            ],
+            "Qvelocity_m_s": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 0,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {
+            "halfTime": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "period": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "Y6",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.06
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.06,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.96,
+            "maxSpeed": 0.24,
+            "period": 1.5707963267948966,
+            "stroke": 0.12
+          },
+          "query": {
+            "Q_m": [
+              3.673940397442059e-18,
+              0.06
+            ],
+            "Qacceleration_m_s2": [
+              -5.878304635907295e-17,
+              -0.96
+            ],
+            "Qvelocity_m_s": [
+              -0.24,
+              1.4695761589768237e-17
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                3.673940397442059e-18,
+                0.06
+              ],
+              [
+                -0.24,
+                1.4695761589768237e-17
+              ],
+              [
+                -5.878304635907295e-17,
+                -0.96
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "O1",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                -0.1,
+                6.123233995736766e-18,
+                -0.07071067811865475,
+                0.07071067811865477
+              ],
+              [
+                -6.123233995736766e-17,
+                -1,
+                -0.3535533905932738,
+                -0.35355339059327373
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O2",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.03,
+              "omega": -4
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "centreSpeed": 0.12,
+            "diameter": 0.03,
+            "maxSlotSpeed": 0.12,
+            "offset": 0.03,
+            "orbitPeriod": 0.7853981633974483,
+            "orbitTurns": 2,
+            "period": 1.5707963267948966,
+            "radius": 0.015,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.03,
+              0
+            ],
+            "M_m": [
+              0.015,
+              0
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -4,
+            "flangeDiscAngles_rad": [
+              1.5707963267948966,
+              1.5707963267948966,
+              1.5707963267948966
+            ],
+            "flangeDiscRates_rad_s": [
+              -4,
+              -4,
+              -4
+            ],
+            "orbitPhase_rad": 3.141592653589793,
+            "orbitRate_rad_s": -8,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.124819836996393e-34,
+                1.8369701987210296e-18,
+                1.8369701987210296e-18,
+                0.03
+              ],
+              [
+                1.4695761589768237e-17,
+                0.12,
+                0.12,
+                -7.347880794884118e-18
+              ],
+              [
+                0.96,
+                -1.175660927181459e-16,
+                -2.9391523179536474e-17,
+                -0.48
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "u": [
+              6.123233995736766e-17,
+              1
+            ],
+            "v": [
+              -1,
+              6.123233995736766e-17
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O3",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.012,
+              "omega": -8
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.5235987755982988,
+          "run": {
+            "centreSpeed": 0.096,
+            "diameter": 0.012,
+            "maxSlotSpeed": 0.096,
+            "offset": 0.012,
+            "orbitPeriod": 0.39269908169872414,
+            "orbitTurns": 2,
+            "period": 0.7853981633974483,
+            "radius": 0.006,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.012,
+              0
+            ],
+            "M_m": [
+              0.006,
+              0
+            ],
+            "bodyAngle_rad": 0.5235987755982988,
+            "bodyRate_rad_s": -8,
+            "flangeDiscAngles_rad": [
+              0.5235987755982988,
+              0.5235987755982988,
+              0.5235987755982988
+            ],
+            "flangeDiscRates_rad_s": [
+              -8,
+              -8,
+              -8
+            ],
+            "orbitPhase_rad": 1.0471975511965976,
+            "orbitRate_rad_s": -16,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.009000000000000001,
+                0.005196152422706632,
+                0.010392304845413265,
+                0.005999999999999999
+              ],
+              [
+                0.08313843876330611,
+                -0.048000000000000015,
+                0.047999999999999994,
+                -0.08313843876330612
+              ],
+              [
+                -0.7680000000000002,
+                -1.3302150202128977,
+                -0.665107510106449,
+                -0.38399999999999995
+              ]
+            ],
+            "thetaRad": 0.5235987755982988,
+            "u": [
+              0.8660254037844387,
+              0.49999999999999994
+            ],
+            "v": [
+              -0.49999999999999994,
+              0.8660254037844387
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O4",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 2.0943951023931953,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0,
+            "maxSlotSpeed": 0,
+            "offset": 0,
+            "orbitPeriod": null,
+            "orbitTurns": null,
+            "period": 1.2566370614359172,
+            "radius": 0,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0,
+              0
+            ],
+            "M_m": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 2.0943951023931953,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              2.0943951023931953,
+              2.0943951023931953,
+              2.0943951023931953
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": null,
+            "orbitRate_rad_s": null,
+            "quantityValidity": {
+              "orbitPhase_rad": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              },
+              "orbitRate_rad_s": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              }
+            },
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 2.0943951023931953,
+            "u": [
+              -0.4999999999999998,
+              0.8660254037844387
+            ],
+            "v": [
+              -0.8660254037844387,
+              -0.4999999999999998
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitTurns": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitPhase_rad": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitRate_rad_s": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "O6",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 0
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0,
+            "offset": 0.02,
+            "orbitPeriod": null,
+            "orbitTurns": 2,
+            "period": null,
+            "radius": 0.01,
+            "ratio": null
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 0,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              0,
+              0,
+              0
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 0,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "period": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "ratio": {
+              "reason": "Input angular rate is zero",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "O7",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.04,
+              "omega": -10
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 2.3911010752322315,
+          "run": {
+            "centreSpeed": 0.4,
+            "diameter": 0.04,
+            "maxSlotSpeed": 0.4,
+            "offset": 0.04,
+            "orbitPeriod": 0.3141592653589793,
+            "orbitTurns": 2,
+            "period": 0.6283185307179586,
+            "radius": 0.02,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.04,
+              0
+            ],
+            "M_m": [
+              0.02,
+              0
+            ],
+            "bodyAngle_rad": 2.3911010752322315,
+            "bodyRate_rad_s": -10,
+            "flangeDiscAngles_rad": [
+              2.3911010752322315,
+              2.3911010752322315,
+              2.3911010752322315
+            ],
+            "flangeDiscRates_rad_s": [
+              -10,
+              -10,
+              -10
+            ],
+            "orbitPhase_rad": 4.782202150464463,
+            "orbitRate_rad_s": -20,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.021395129474882504,
+                -0.019951281005196487,
+                -0.029254148064766818,
+                0.027279934402499945
+              ],
+              [
+                -0.3990256201039297,
+                -0.02790258949765009,
+                0.27279934402499945,
+                0.2925414806476682
+              ],
+              [
+                -0.5580517899530018,
+                7.9805124020785945,
+                2.925414806476682,
+                -2.7279934402499944
+              ]
+            ],
+            "thetaRad": 2.3911010752322315,
+            "u": [
+              -0.7313537016191705,
+              0.6819983600624986
+            ],
+            "v": [
+              -0.6819983600624986,
+              -0.7313537016191705
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "T7-0",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.1,
+                0,
+                0,
+                0,
+                0.06,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0.08
+              ],
+              [
+                -0.4,
+                0,
+                0,
+                0,
+                -0.24,
+                0
+              ]
+            ],
+            "thetaRad": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "T7-90",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                6.123233995736766e-18,
+                0,
+                0,
+                0.1,
+                3.673940397442059e-18,
+                0.04
+              ],
+              [
+                -0.2,
+                0,
+                0,
+                1.2246467991473533e-17,
+                -0.12,
+                4.898587196589413e-18
+              ],
+              [
+                -2.4492935982947065e-17,
+                0,
+                0,
+                -0.4,
+                -1.4695761589768237e-17,
+                -0.16
+              ]
+            ],
+            "thetaRad": 1.5707963267948966
+          },
+          "validity": {}
+        },
+        {
+          "id": "T7-180",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.1,
+                0,
+                0,
+                1.2246467991473533e-17,
+                -0.06,
+                4.898587196589413e-18
+              ],
+              [
+                -2.4492935982947065e-17,
+                0,
+                0,
+                -0.2,
+                -1.4695761589768237e-17,
+                -0.08
+              ],
+              [
+                0.4,
+                0,
+                0,
+                -4.898587196589413e-17,
+                0.24,
+                -1.959434878635765e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793
+          },
+          "validity": {}
+        },
+        {
+          "id": "T7-270",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 4.71238898038469,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": -1.5707963267948966,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -1.8369701987210297e-17,
+                0,
+                0,
+                -0.1,
+                -1.1021821192326178e-17,
+                -0.04
+              ],
+              [
+                0.2,
+                0,
+                0,
+                -3.6739403974420595e-17,
+                0.12,
+                -1.4695761589768237e-17
+              ],
+              [
+                7.347880794884119e-17,
+                0,
+                0,
+                0.4,
+                4.408728476930471e-17,
+                0.16
+              ]
+            ],
+            "thetaRad": 4.71238898038469
+          },
+          "validity": {}
+        },
+        {
+          "id": "T7-360",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 6.283185307179586,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": -3.141592653589793,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.1,
+                0,
+                0,
+                -2.4492935982947065e-17,
+                0.06,
+                -9.797174393178826e-18
+              ],
+              [
+                4.898587196589413e-17,
+                0,
+                0,
+                0.2,
+                2.9391523179536474e-17,
+                0.08
+              ],
+              [
+                -0.4,
+                0,
+                0,
+                9.797174393178826e-17,
+                -0.24,
+                3.91886975727153e-17
+              ]
+            ],
+            "thetaRad": 6.283185307179586
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y5-0",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.03,
+              0
+            ],
+            "Qacceleration_m_s2": [
+              -0.48,
+              0
+            ],
+            "Qvelocity_m_s": [
+              0,
+              0.12
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0
+              ],
+              [
+                0,
+                0.12
+              ],
+              [
+                -0.48,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y5-90",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              1.8369701987210296e-18,
+              0.03
+            ],
+            "Qacceleration_m_s2": [
+              -2.9391523179536474e-17,
+              -0.48
+            ],
+            "Qvelocity_m_s": [
+              -0.12,
+              7.347880794884118e-18
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.8369701987210296e-18,
+                0.03
+              ],
+              [
+                -0.12,
+                7.347880794884118e-18
+              ],
+              [
+                -2.9391523179536474e-17,
+                -0.48
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y5-180",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              -0.03,
+              3.673940397442059e-18
+            ],
+            "Qacceleration_m_s2": [
+              0.48,
+              -5.878304635907295e-17
+            ],
+            "Qvelocity_m_s": [
+              -1.4695761589768237e-17,
+              -0.12
+            ],
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.03,
+                3.673940397442059e-18
+              ],
+              [
+                -1.4695761589768237e-17,
+                -0.12
+              ],
+              [
+                0.48,
+                -5.878304635907295e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y5-270",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 4.71238898038469,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              -5.510910596163089e-18,
+              -0.03
+            ],
+            "Qacceleration_m_s2": [
+              8.817456953860942e-17,
+              0.48
+            ],
+            "Qvelocity_m_s": [
+              0.12,
+              -2.2043642384652355e-17
+            ],
+            "bodyAngle_rad": 4.71238898038469,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -5.510910596163089e-18,
+                -0.03
+              ],
+              [
+                0.12,
+                -2.2043642384652355e-17
+              ],
+              [
+                8.817456953860942e-17,
+                0.48
+              ]
+            ],
+            "thetaRad": 4.71238898038469,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y5-360",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 6.283185307179586,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.03,
+              -7.347880794884118e-18
+            ],
+            "Qacceleration_m_s2": [
+              -0.48,
+              1.175660927181459e-16
+            ],
+            "Qvelocity_m_s": [
+              2.9391523179536474e-17,
+              0.12
+            ],
+            "bodyAngle_rad": 6.283185307179586,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                -7.347880794884118e-18
+              ],
+              [
+                2.9391523179536474e-17,
+                0.12
+              ],
+              [
+                -0.48,
+                1.175660927181459e-16
+              ]
+            ],
+            "thetaRad": 6.283185307179586,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "O5-0",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0,
+              0,
+              0
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 0,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                0,
+                0.02,
+                0
+              ],
+              [
+                0,
+                0.1,
+                0,
+                0.1
+              ],
+              [
+                -1,
+                0,
+                -0.5,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "u": [
+              1,
+              0
+            ],
+            "v": [
+              0,
+              1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O5-45",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                -0.1,
+                6.123233995736766e-18,
+                -0.07071067811865475,
+                0.07071067811865477
+              ],
+              [
+                -6.123233995736766e-17,
+                -1,
+                -0.3535533905932738,
+                -0.35355339059327373
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O5-90",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              1.5707963267948966,
+              1.5707963267948966,
+              1.5707963267948966
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 3.141592653589793,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                7.498798913309288e-35,
+                1.2246467991473532e-18,
+                1.2246467991473532e-18,
+                0.02
+              ],
+              [
+                -1.2246467991473533e-17,
+                -0.1,
+                -0.1,
+                6.123233995736766e-18
+              ],
+              [
+                1,
+                -1.2246467991473532e-16,
+                -3.061616997868383e-17,
+                -0.5
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "u": [
+              6.123233995736766e-17,
+              1
+            ],
+            "v": [
+              -1,
+              6.123233995736766e-17
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O5-180",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              3.141592653589793,
+              3.141592653589793,
+              3.141592653589793
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 6.283185307179586,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                -2.4492935982947064e-18,
+                -0.02,
+                2.4492935982947064e-18
+              ],
+              [
+                2.4492935982947065e-17,
+                0.1,
+                -1.2246467991473533e-17,
+                -0.1
+              ],
+              [
+                -1,
+                2.4492935982947064e-16,
+                0.5,
+                -6.123233995736766e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793,
+            "u": [
+              -1,
+              1.2246467991473532e-16
+            ],
+            "v": [
+              -1.2246467991473532e-16,
+              -1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "O5-360",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 6.283185307179586,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 6.283185307179586,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              6.283185307179586,
+              6.283185307179586,
+              6.283185307179586
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 12.566370614359172,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                -4.898587196589413e-18,
+                0.02,
+                -4.898587196589413e-18
+              ],
+              [
+                4.898587196589413e-17,
+                0.1,
+                2.4492935982947065e-17,
+                0.1
+              ],
+              [
+                -1,
+                4.898587196589413e-16,
+                -0.5,
+                1.2246467991473532e-16
+              ]
+            ],
+            "thetaRad": 6.283185307179586,
+            "u": [
+              1,
+              -2.4492935982947064e-16
+            ],
+            "v": [
+              2.4492935982947064e-16,
+              1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y7-0.005",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": -10,
+              "r": 0.005
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 2.3911010752322315,
+          "run": {
+            "amplitude": 0.005,
+            "halfTime": 0.3141592653589793,
+            "maxAcceleration": 0.5,
+            "maxSpeed": 0.05,
+            "period": 0.6283185307179586,
+            "stroke": 0.01
+          },
+          "query": {
+            "Q_m": [
+              -0.003656768508095852,
+              0.003409991800312493
+            ],
+            "Qacceleration_m_s2": [
+              0.36567685080958523,
+              -0.3409991800312493
+            ],
+            "Qvelocity_m_s": [
+              0.03409991800312493,
+              0.03656768508095853
+            ],
+            "bodyAngle_rad": 2.3911010752322315,
+            "bodyRate_rad_s": -10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.003656768508095852,
+                0.003409991800312493
+              ],
+              [
+                0.03409991800312493,
+                0.03656768508095853
+              ],
+              [
+                0.36567685080958523,
+                -0.3409991800312493
+              ]
+            ],
+            "thetaRad": 2.3911010752322315,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "Y7-0.12",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": -10,
+              "r": 0.12
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 2.3911010752322315,
+          "run": {
+            "amplitude": 0.12,
+            "halfTime": 0.3141592653589793,
+            "maxAcceleration": 12,
+            "maxSpeed": 1.2,
+            "period": 0.6283185307179586,
+            "stroke": 0.24
+          },
+          "query": {
+            "Q_m": [
+              -0.08776244419430045,
+              0.08183980320749983
+            ],
+            "Qacceleration_m_s2": [
+              8.776244419430046,
+              -8.183980320749983
+            ],
+            "Qvelocity_m_s": [
+              0.8183980320749983,
+              0.8776244419430045
+            ],
+            "bodyAngle_rad": 2.3911010752322315,
+            "bodyRate_rad_s": -10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.08776244419430045,
+                0.08183980320749983
+              ],
+              [
+                0.8183980320749983,
+                0.8776244419430045
+              ],
+              [
+                8.776244419430046,
+                -8.183980320749983
+              ]
+            ],
+            "thetaRad": 2.3911010752322315,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-1",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.02,
+              "b": 0.01,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "L": 0.03,
+            "height": 0.02,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.04
+          },
+          "query": {
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0,
+                0,
+                0,
+                0.02,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0.06,
+                0,
+                0.02
+              ],
+              [
+                -0.12,
+                0,
+                0,
+                0,
+                -0.08,
+                0
+              ]
+            ],
+            "thetaRad": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-2",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.02,
+              "b": 0.01,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "L": 0.03,
+            "height": 0.02,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.04
+          },
+          "query": {
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.8369701987210296e-18,
+                0,
+                0,
+                0.03,
+                1.2246467991473532e-18,
+                0.01
+              ],
+              [
+                -0.06,
+                0,
+                0,
+                3.673940397442059e-18,
+                -0.04,
+                1.2246467991473532e-18
+              ],
+              [
+                -7.347880794884118e-18,
+                0,
+                0,
+                -0.12,
+                -4.898587196589413e-18,
+                -0.04
+              ]
+            ],
+            "thetaRad": 1.5707963267948966
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-3",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 2,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 1.5707963267948966,
+            "maxAcceleration": 0.12,
+            "maxSpeed": 0.06,
+            "period": 3.141592653589793,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.03,
+              0
+            ],
+            "Qacceleration_m_s2": [
+              -0.12,
+              0
+            ],
+            "Qvelocity_m_s": [
+              0,
+              0.06
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0
+              ],
+              [
+                0,
+                0.06
+              ],
+              [
+                -0.12,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-4",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 2,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 1.5707963267948966,
+            "maxAcceleration": 0.12,
+            "maxSpeed": 0.06,
+            "period": 3.141592653589793,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              1.8369701987210296e-18,
+              0.03
+            ],
+            "Qacceleration_m_s2": [
+              -7.347880794884118e-18,
+              -0.12
+            ],
+            "Qvelocity_m_s": [
+              -0.06,
+              3.673940397442059e-18
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.8369701987210296e-18,
+                0.03
+              ],
+              [
+                -0.06,
+                3.673940397442059e-18
+              ],
+              [
+                -7.347880794884118e-18,
+                -0.12
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-5",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.03,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "centreSpeed": 0.06,
+            "diameter": 0.03,
+            "maxSlotSpeed": 0.06,
+            "offset": 0.03,
+            "orbitPeriod": 1.5707963267948966,
+            "orbitTurns": 2,
+            "period": 3.141592653589793,
+            "radius": 0.015,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.03,
+              0
+            ],
+            "M_m": [
+              0.015,
+              0
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 2,
+            "flangeDiscAngles_rad": [
+              0,
+              0,
+              0
+            ],
+            "flangeDiscRates_rad_s": [
+              2,
+              2,
+              2
+            ],
+            "orbitPhase_rad": 0,
+            "orbitRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0,
+                0.03,
+                0
+              ],
+              [
+                0,
+                0.06,
+                0,
+                0.06
+              ],
+              [
+                -0.24,
+                0,
+                -0.12,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "u": [
+              1,
+              0
+            ],
+            "v": [
+              0,
+              1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A001-6",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.03,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "centreSpeed": 0.06,
+            "diameter": 0.03,
+            "maxSlotSpeed": 0.06,
+            "offset": 0.03,
+            "orbitPeriod": 1.5707963267948966,
+            "orbitTurns": 2,
+            "period": 3.141592653589793,
+            "radius": 0.015,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.03,
+              0
+            ],
+            "M_m": [
+              0.015,
+              0
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 2,
+            "flangeDiscAngles_rad": [
+              1.5707963267948966,
+              1.5707963267948966,
+              1.5707963267948966
+            ],
+            "flangeDiscRates_rad_s": [
+              2,
+              2,
+              2
+            ],
+            "orbitPhase_rad": 3.141592653589793,
+            "orbitRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.124819836996393e-34,
+                1.8369701987210296e-18,
+                1.8369701987210296e-18,
+                0.03
+              ],
+              [
+                -7.347880794884118e-18,
+                -0.06,
+                -0.06,
+                3.673940397442059e-18
+              ],
+              [
+                0.24,
+                -2.9391523179536474e-17,
+                -7.347880794884118e-18,
+                -0.12
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "u": [
+              6.123233995736766e-17,
+              1
+            ],
+            "v": [
+              -1,
+              6.123233995736766e-17
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A002-7",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.1,
+                0,
+                0,
+                0,
+                0.06,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0.08
+              ],
+              [
+                -0.4,
+                0,
+                0,
+                0,
+                -0.24,
+                0
+              ]
+            ],
+            "thetaRad": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A002-8",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.06,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "L": 0.1,
+            "height": 0.08,
+            "locus": "ellipse",
+            "period": 3.141592653589793,
+            "width": 0.12
+          },
+          "query": {
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                6.123233995736766e-18,
+                0,
+                0,
+                0.1,
+                3.673940397442059e-18,
+                0.04
+              ],
+              [
+                -0.2,
+                0,
+                0,
+                1.2246467991473533e-17,
+                -0.12,
+                4.898587196589413e-18
+              ],
+              [
+                -2.4492935982947065e-17,
+                0,
+                0,
+                -0.4,
+                -1.4695761589768237e-17,
+                -0.16
+              ]
+            ],
+            "thetaRad": 1.5707963267948966
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A002-9",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.04,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.08,
+            "height": 0.08,
+            "locus": "circle",
+            "period": 3.141592653589793,
+            "width": 0.08
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.05656854249492381,
+                0,
+                0,
+                0.056568542494923796,
+                0.028284271247461905,
+                0.028284271247461898
+              ],
+              [
+                -0.11313708498984759,
+                0,
+                0,
+                0.11313708498984762,
+                -0.056568542494923796,
+                0.05656854249492381
+              ],
+              [
+                -0.22627416997969524,
+                0,
+                0,
+                -0.22627416997969518,
+                -0.11313708498984762,
+                -0.11313708498984759
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A002-10",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0,
+              "b": 0.04,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.04,
+            "height": 0.08,
+            "locus": "y-segment",
+            "period": 3.141592653589793,
+            "width": 0
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.028284271247461905,
+                0,
+                0,
+                0.028284271247461898,
+                0,
+                0.028284271247461898
+              ],
+              [
+                -0.056568542494923796,
+                0,
+                0,
+                0.05656854249492381,
+                0,
+                0.05656854249492381
+              ],
+              [
+                -0.11313708498984762,
+                0,
+                0,
+                -0.11313708498984759,
+                0,
+                -0.11313708498984759
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A002-11",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-trammel",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "a": 0.04,
+              "b": 0,
+              "omega": 2
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "L": 0.04,
+            "height": 0,
+            "locus": "x-segment",
+            "period": 3.141592653589793,
+            "width": 0.08
+          },
+          "query": {
+            "bodyAngle_rad": 2.356194490192345,
+            "bodyRate_rad_s": -2,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.028284271247461905,
+                0,
+                0,
+                0.028284271247461898,
+                0.028284271247461905,
+                0
+              ],
+              [
+                -0.056568542494923796,
+                0,
+                0,
+                0.05656854249492381,
+                -0.056568542494923796,
+                0
+              ],
+              [
+                -0.11313708498984762,
+                0,
+                0,
+                -0.11313708498984759,
+                -0.11313708498984762,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A003-12",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              0.03,
+              0
+            ],
+            "Qacceleration_m_s2": [
+              -0.48,
+              0
+            ],
+            "Qvelocity_m_s": [
+              0,
+              0.12
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.03,
+                0
+              ],
+              [
+                0,
+                0.12
+              ],
+              [
+                -0.48,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A003-13",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              1.8369701987210296e-18,
+              0.03
+            ],
+            "Qacceleration_m_s2": [
+              -2.9391523179536474e-17,
+              -0.48
+            ],
+            "Qvelocity_m_s": [
+              -0.12,
+              7.347880794884118e-18
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                1.8369701987210296e-18,
+                0.03
+              ],
+              [
+                -0.12,
+                7.347880794884118e-18
+              ],
+              [
+                -2.9391523179536474e-17,
+                -0.48
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A003-14",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.03
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "amplitude": 0.03,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.48,
+            "maxSpeed": 0.12,
+            "period": 1.5707963267948966,
+            "stroke": 0.06
+          },
+          "query": {
+            "Q_m": [
+              -0.03,
+              3.673940397442059e-18
+            ],
+            "Qacceleration_m_s2": [
+              0.48,
+              -5.878304635907295e-17
+            ],
+            "Qvelocity_m_s": [
+              -1.4695761589768237e-17,
+              -0.12
+            ],
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                -0.03,
+                3.673940397442059e-18
+              ],
+              [
+                -1.4695761589768237e-17,
+                -0.12
+              ],
+              [
+                0.48,
+                -5.878304635907295e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A003-15",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-yoke",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "omega": 4,
+              "r": 0.06
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "amplitude": 0.06,
+            "halfTime": 0.7853981633974483,
+            "maxAcceleration": 0.96,
+            "maxSpeed": 0.24,
+            "period": 1.5707963267948966,
+            "stroke": 0.12
+          },
+          "query": {
+            "Q_m": [
+              3.673940397442059e-18,
+              0.06
+            ],
+            "Qacceleration_m_s2": [
+              -5.878304635907295e-17,
+              -0.96
+            ],
+            "Qvelocity_m_s": [
+              -0.24,
+              1.4695761589768237e-17
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 4,
+            "quantityValidity": {},
+            "rows": [
+              [
+                3.673940397442059e-18,
+                0.06
+              ],
+              [
+                -0.24,
+                1.4695761589768237e-17
+              ],
+              [
+                -5.878304635907295e-17,
+                -0.96
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "yokeAngle_rad": 0,
+            "yokeRate_rad_s": 0
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-16",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0,
+              0,
+              0
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 0,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                0,
+                0.02,
+                0
+              ],
+              [
+                0,
+                0.1,
+                0,
+                0.1
+              ],
+              [
+                -1,
+                0,
+                -0.5,
+                0
+              ]
+            ],
+            "thetaRad": 0,
+            "u": [
+              1,
+              0
+            ],
+            "v": [
+              0,
+              1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-17",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                -0.1,
+                6.123233995736766e-18,
+                -0.07071067811865475,
+                0.07071067811865477
+              ],
+              [
+                -6.123233995736766e-17,
+                -1,
+                -0.3535533905932738,
+                -0.35355339059327373
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-18",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 1.5707963267948966,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 1.5707963267948966,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              1.5707963267948966,
+              1.5707963267948966,
+              1.5707963267948966
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 3.141592653589793,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                7.498798913309288e-35,
+                1.2246467991473532e-18,
+                1.2246467991473532e-18,
+                0.02
+              ],
+              [
+                -1.2246467991473533e-17,
+                -0.1,
+                -0.1,
+                6.123233995736766e-18
+              ],
+              [
+                1,
+                -1.2246467991473532e-16,
+                -3.061616997868383e-17,
+                -0.5
+              ]
+            ],
+            "thetaRad": 1.5707963267948966,
+            "u": [
+              6.123233995736766e-17,
+              1
+            ],
+            "v": [
+              -1,
+              6.123233995736766e-17
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-19",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 3.141592653589793,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 3.141592653589793,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              3.141592653589793,
+              3.141592653589793,
+              3.141592653589793
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 6.283185307179586,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                -2.4492935982947064e-18,
+                -0.02,
+                2.4492935982947064e-18
+              ],
+              [
+                2.4492935982947065e-17,
+                0.1,
+                -1.2246467991473533e-17,
+                -0.1
+              ],
+              [
+                -1,
+                2.4492935982947064e-16,
+                0.5,
+                -6.123233995736766e-17
+              ]
+            ],
+            "thetaRad": 3.141592653589793,
+            "u": [
+              -1,
+              1.2246467991473532e-16
+            ],
+            "v": [
+              -1.2246467991473532e-16,
+              -1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-20",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 6.283185307179586,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 6.283185307179586,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              6.283185307179586,
+              6.283185307179586,
+              6.283185307179586
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 12.566370614359172,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.02,
+                -4.898587196589413e-18,
+                0.02,
+                -4.898587196589413e-18
+              ],
+              [
+                4.898587196589413e-17,
+                0.1,
+                2.4492935982947065e-17,
+                0.1
+              ],
+              [
+                -1,
+                4.898587196589413e-16,
+                -0.5,
+                1.2246467991473532e-16
+              ]
+            ],
+            "thetaRad": 6.283185307179586,
+            "u": [
+              1,
+              -2.4492935982947064e-16
+            ],
+            "v": [
+              2.4492935982947064e-16,
+              1
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "M06-A004-21",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0,
+            "maxSlotSpeed": 0,
+            "offset": 0,
+            "orbitPeriod": null,
+            "orbitTurns": null,
+            "period": 1.2566370614359172,
+            "radius": 0,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0,
+              0
+            ],
+            "M_m": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": null,
+            "orbitRate_rad_s": null,
+            "quantityValidity": {
+              "orbitPhase_rad": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              },
+              "orbitRate_rad_s": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              }
+            },
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitTurns": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitPhase_rad": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitRate_rad_s": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "zero-0",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0,
+              "omega": 0
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0,
+            "maxSlotSpeed": 0,
+            "offset": 0,
+            "orbitPeriod": null,
+            "orbitTurns": null,
+            "period": null,
+            "radius": 0,
+            "ratio": null
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0,
+              0
+            ],
+            "M_m": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 0,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              0,
+              0,
+              0
+            ],
+            "orbitPhase_rad": null,
+            "orbitRate_rad_s": null,
+            "quantityValidity": {
+              "orbitPhase_rad": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              },
+              "orbitRate_rad_s": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              }
+            },
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitTurns": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "period": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "ratio": {
+              "reason": "Input angular rate is zero",
+              "status": "underdetermined"
+            },
+            "orbitPhase_rad": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitRate_rad_s": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "zero-1",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0,
+            "maxSlotSpeed": 0,
+            "offset": 0,
+            "orbitPeriod": null,
+            "orbitTurns": null,
+            "period": 1.2566370614359172,
+            "radius": 0,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0,
+              0
+            ],
+            "M_m": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": null,
+            "orbitRate_rad_s": null,
+            "quantityValidity": {
+              "orbitPhase_rad": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              },
+              "orbitRate_rad_s": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              }
+            },
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitTurns": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitPhase_rad": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitRate_rad_s": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "zero-2",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0,
+              "omega": -5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0,
+            "maxSlotSpeed": 0,
+            "offset": 0,
+            "orbitPeriod": null,
+            "orbitTurns": null,
+            "period": 1.2566370614359172,
+            "radius": 0,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0,
+              0
+            ],
+            "M_m": [
+              0,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": -5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              -5,
+              -5,
+              -5
+            ],
+            "orbitPhase_rad": null,
+            "orbitRate_rad_s": null,
+            "quantityValidity": {
+              "orbitPhase_rad": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              },
+              "orbitRate_rad_s": {
+                "reason": "No nonzero-radius orbit",
+                "status": "underdetermined"
+              }
+            },
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitTurns": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitPhase_rad": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            },
+            "orbitRate_rad_s": {
+              "reason": "No nonzero-radius orbit",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "zero-3",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 0
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0,
+            "offset": 0.02,
+            "orbitPeriod": null,
+            "orbitTurns": 2,
+            "period": null,
+            "radius": 0.01,
+            "ratio": null
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 0,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              0,
+              0,
+              0
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 0,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {
+            "orbitPeriod": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "period": {
+              "reason": "No finite temporal period at zero rate",
+              "status": "underdetermined"
+            },
+            "ratio": {
+              "reason": "Input angular rate is zero",
+              "status": "underdetermined"
+            }
+          }
+        },
+        {
+          "id": "zero-4",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": 5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": 5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              5,
+              5,
+              5
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": 10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                -0.1,
+                6.123233995736766e-18,
+                -0.07071067811865475,
+                0.07071067811865477
+              ],
+              [
+                -6.123233995736766e-17,
+                -1,
+                -0.3535533905932738,
+                -0.35355339059327373
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {}
+        },
+        {
+          "id": "zero-5",
+          "input": {
+            "conventionId": "m06-xy-phase-v1",
+            "modelId": "m06-oldham",
+            "modelVersion": "0.1.0",
+            "parametersSI": {
+              "e": 0.02,
+              "omega": -5
+            },
+            "schemaVersion": 1,
+            "solverConfig": {},
+            "topicId": "M06"
+          },
+          "cursor": 0.7853981633974483,
+          "run": {
+            "centreSpeed": 0.1,
+            "diameter": 0.02,
+            "maxSlotSpeed": 0.1,
+            "offset": 0.02,
+            "orbitPeriod": 0.6283185307179586,
+            "orbitTurns": 2,
+            "period": 1.2566370614359172,
+            "radius": 0.01,
+            "ratio": 1
+          },
+          "query": {
+            "A_m": [
+              0,
+              0
+            ],
+            "B_m": [
+              0.02,
+              0
+            ],
+            "M_m": [
+              0.01,
+              0
+            ],
+            "bodyAngle_rad": 0.7853981633974483,
+            "bodyRate_rad_s": -5,
+            "flangeDiscAngles_rad": [
+              0.7853981633974483,
+              0.7853981633974483,
+              0.7853981633974483
+            ],
+            "flangeDiscRates_rad_s": [
+              -5,
+              -5,
+              -5
+            ],
+            "orbitPhase_rad": 1.5707963267948966,
+            "orbitRate_rad_s": -10,
+            "quantityValidity": {},
+            "rows": [
+              [
+                0.010000000000000002,
+                0.01,
+                0.014142135623730952,
+                0.014142135623730949
+              ],
+              [
+                0.1,
+                -6.123233995736766e-18,
+                0.07071067811865475,
+                -0.07071067811865477
+              ],
+              [
+                -6.123233995736766e-17,
+                -1,
+                -0.3535533905932738,
+                -0.35355339059327373
+              ]
+            ],
+            "thetaRad": 0.7853981633974483,
+            "u": [
+              0.7071067811865476,
+              0.7071067811865475
+            ],
+            "v": [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          },
+          "validity": {}
+        }
+      ]
+    },
+    "repair": {
+      "node": "v22.16.0",
+      "checks": [
+        {
+          "id": "view does not change run identity",
+          "pass": true
+        },
+        {
+          "id": "comparison frozen",
+          "pass": true
+        },
+        {
+          "id": "draft angle masks run and current",
+          "pass": true
+        },
+        {
+          "id": "no capture during edit",
+          "pass": true
+        },
+        {
+          "id": "seam exact identity",
+          "pass": true
+        },
+        {
+          "id": "comparison stays original phase",
+          "pass": true
+        },
+        {
+          "id": "step clamps at upper seam",
+          "pass": true
+        },
+        {
+          "id": "step moves back",
+          "pass": true
+        },
+        {
+          "id": "zero-rate play disabled",
+          "pass": true
+        },
+        {
+          "id": "zero-rate step allowed",
+          "pass": true
+        },
+        {
+          "id": "view retained across modes",
+          "pass": true
+        },
+        {
+          "id": "angle cannot recover invalid parameter draft",
+          "pass": true
+        },
+        {
+          "id": "reset recovers valid case",
+          "pass": true
+        },
+        {
+          "id": "negative rate wraps backward",
+          "pass": true
+        },
+        {
+          "id": "elapsed overflow does not corrupt cursor",
+          "pass": true
+        },
+        {
+          "id": "zero offset null orbit",
+          "pass": true
+        },
+        {
+          "id": "exact run backup round trip",
+          "pass": true
+        },
+        {
+          "id": "backup rejects invalid date",
+          "pass": true
+        },
+        {
+          "id": "backup rejects unsupported content",
+          "pass": true
+        },
+        {
+          "id": "backup rejects unknown keys",
+          "pass": true
+        },
+        {
+          "id": "backup caps bytes",
+          "pass": true
+        },
+        {
+          "id": "capture cursor exact even within numeric tolerance",
+          "pass": true
+        },
+        {
+          "id": "backup rejects forged coordinate",
+          "pass": true
+        },
+        {
+          "id": "backup rejects bad commit",
+          "pass": true
+        },
+        {
+          "id": "CSV status and reasons",
+          "pass": true
+        },
+        {
+          "id": "CSV all samples",
+          "pass": true
+        },
+        {
+          "id": "table preserves null with reason",
+          "pass": true
+        },
+        {
+          "id": "table explicit shaft body and slot vectors",
+          "pass": true
+        },
+        {
+          "id": "import does not establish independent credit",
+          "pass": true
+        },
+        {
+          "id": "import rejects forged correct flag",
+          "pass": true
+        },
+        {
+          "id": "observation re-solve and CSV",
+          "pass": true
+        },
+        {
+          "id": "wrong endpoint cannot pass even as incorrect stored observation",
+          "pass": true
+        },
+        {
+          "id": "partial captures cannot import as completed observation",
+          "pass": true
+        },
+        {
+          "id": "stop masks current",
+          "pass": true
+        },
+        {
+          "id": "late result cannot displace current mode",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    "commands": [
+      "tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --noUnusedParameters --target es2022 --module commonjs --lib es2022,dom --outDir out topics/M06-double-slider-inversions/{model,session,learning,evidence}.ts topics/M06-double-slider-inversions/tests/oracle.ts",
+      "node topics/M06-double-slider-inversions/tests/isolated-check.mjs out inputs.json p2-core.json",
+      "node topics/M06-double-slider-inversions/tests/p2-session-check.mjs out p2-session.json"
+    ],
+    "exitCodes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "direct": {
+    "counts": {
+      "inventory": 7,
+      "fixture-status": 62,
+      "fixture-run": 428,
+      "fixture-query": 1009,
+      "quantity-validity": 155,
+      "fixture-rows": 936,
+      "independent-vector": 936,
+      "finite-difference": 624,
+      "closure": 137,
+      "domain": 46,
+      "frame": 2190,
+      "frame-oracle": 1533,
+      "refinement": 72,
+      "event-free-endpoints": 3,
+      "seam": 48
+    },
+    "failures": [],
+    "maxAbsVectorSI": [
+      2.7755575615628914e-17,
+      7.979727989493313e-17,
+      1.7763568394002505e-15
+    ],
+    "maxAbsFiniteDifferenceSI": [
+      8.315237387535035e-12,
+      7.458997308695814e-10
+    ],
+    "domains": [
+      {
+        "index": 0,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 1,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 2,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 3,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 4,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 5,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 6,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 7,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 8,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 9,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 10,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 11,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 12,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 13,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 14,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 15,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 16,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 17,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 18,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 19,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 20,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 21,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 22,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 23,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 24,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 25,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 26,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 27,
+        "expected": "unsupported",
+        "actual": "unsupported"
+      },
+      {
+        "index": 28,
+        "expected": "unsupported",
+        "actual": "unsupported"
+      },
+      {
+        "index": 29,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 30,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 31,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 32,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 33,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 34,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 35,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 36,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 37,
+        "expected": "valid",
+        "actual": "valid"
+      },
+      {
+        "index": 38,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 39,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 40,
+        "expected": "unsupported",
+        "actual": "unsupported"
+      },
+      {
+        "index": 41,
+        "expected": "unsupported",
+        "actual": "unsupported"
+      },
+      {
+        "index": 42,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 43,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 44,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      },
+      {
+        "index": 45,
+        "expected": "invalid-input",
+        "actual": "invalid-input"
+      }
+    ],
+    "frameResiduals": [
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0,
+        "maxAbsM": 9.184850993605148e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.08726646259971647,
+        "maxAbsM": 3.7947076036992655e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.17453292519943295,
+        "maxAbsM": 3.2526065174565133e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.2617993877991494,
+        "maxAbsM": 1.5178830414797062e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.3490658503988659,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.4363323129985824,
+        "maxAbsM": 2.6020852139652106e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.5235987755982988,
+        "maxAbsM": 2.6020852139652106e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.6108652381980153,
+        "maxAbsM": 1.734723475976807e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.6981317007977318,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.7853981633974483,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.8726646259971648,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 0.9599310885968813,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.0471975511965976,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.1344640137963142,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.2217304763960306,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.3089969389957472,
+        "maxAbsM": 1.951563910473908e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.3962634015954636,
+        "maxAbsM": 1.951563910473908e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.4835298641951802,
+        "maxAbsM": 9.75781955236954e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.5707963267948966,
+        "maxAbsM": 9.184850993605148e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.6580627893946132,
+        "maxAbsM": 6.505213034913027e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.7453292519943295,
+        "maxAbsM": 5.421010862427522e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.8325957145940461,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 1.9198621771937625,
+        "maxAbsM": 6.505213034913027e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.007128639793479,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.0943951023931953,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.1816615649929116,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.2689280275926285,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.356194490192345,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.443460952792061,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.5307274153917776,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.6179938779914944,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.705260340591211,
+        "maxAbsM": 6.505213034913027e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.792526803190927,
+        "maxAbsM": 6.505213034913027e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.8797932657906435,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 2.9670597283903604,
+        "maxAbsM": 9.75781955236954e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.0543261909900763,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.141592653589793,
+        "maxAbsM": 9.184850993605148e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.2288591161895095,
+        "maxAbsM": 9.75781955236954e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.3161255787892263,
+        "maxAbsM": 7.589415207398531e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.4033920413889422,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.490658503988659,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.5779249665883754,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.6651914291880923,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.752457891787808,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.839724354387525,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 3.9269908169872414,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.014257279586958,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.101523742186674,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.1887902047863905,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.276056667386107,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.363323129985823,
+        "maxAbsM": 1.0842021724855044e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.4505895925855405,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.537856055185257,
+        "maxAbsM": 9.75781955236954e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.625122517784973,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.71238898038469,
+        "maxAbsM": 9.184850993605148e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.799655442984406,
+        "maxAbsM": 9.215718466126788e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.886921905584122,
+        "maxAbsM": 7.589415207398531e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 4.97418836818384,
+        "maxAbsM": 1.0842021724855044e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.061454830783555,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.1487212933832724,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.235987755982989,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.323254218582705,
+        "maxAbsM": 1.3010426069826053e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.410520681182422,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.497787143782138,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.585053606381854,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.672320068981571,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.759586531581287,
+        "maxAbsM": 4.336808689942018e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.8468529941810035,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 5.934119456780721,
+        "maxAbsM": 1.0842021724855044e-18
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 6.021385919380437,
+        "maxAbsM": 8.673617379884035e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 6.108652381980153,
+        "maxAbsM": 9.75781955236954e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 6.19591884457987,
+        "maxAbsM": 9.215718466126788e-19
+      },
+      {
+        "lengthM": 0.005,
+        "phaseRad": 6.283185307179586,
+        "maxAbsM": 9.184850993605148e-19
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0,
+        "maxAbsM": 5.510910596163089e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.08726646259971647,
+        "maxAbsM": 2.6020852139652106e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.17453292519943295,
+        "maxAbsM": 1.734723475976807e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.2617993877991494,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.3490658503988659,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.4363323129985824,
+        "maxAbsM": 1.3877787807814457e-17
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.5235987755982988,
+        "maxAbsM": 1.5612511283791264e-17
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.6108652381980153,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.6981317007977318,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.7853981633974483,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.8726646259971648,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 0.9599310885968813,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.0471975511965976,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.1344640137963142,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.2217304763960306,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.3089969389957472,
+        "maxAbsM": 1.214306433183765e-17
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.3962634015954636,
+        "maxAbsM": 1.214306433183765e-17
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.4835298641951802,
+        "maxAbsM": 5.637851296924623e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.5707963267948966,
+        "maxAbsM": 5.510910596163089e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.6580627893946132,
+        "maxAbsM": 3.903127820947816e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.7453292519943295,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.8325957145940461,
+        "maxAbsM": 4.336808689942018e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 1.9198621771937625,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.007128639793479,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.0943951023931953,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.1816615649929116,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.2689280275926285,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.356194490192345,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.443460952792061,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.5307274153917776,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.6179938779914944,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.705260340591211,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.792526803190927,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.8797932657906435,
+        "maxAbsM": 4.336808689942018e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 2.9670597283903604,
+        "maxAbsM": 6.071532165918825e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.0543261909900763,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.141592653589793,
+        "maxAbsM": 5.510910596163089e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.2288591161895095,
+        "maxAbsM": 5.637851296924623e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.3161255787892263,
+        "maxAbsM": 4.336808689942018e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.4033920413889422,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.490658503988659,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.5779249665883754,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.6651914291880923,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.752457891787808,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.839724354387525,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 3.9269908169872414,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.014257279586958,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.101523742186674,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.1887902047863905,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.276056667386107,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.363323129985823,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.4505895925855405,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.537856055185257,
+        "maxAbsM": 6.071532165918825e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.625122517784973,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.71238898038469,
+        "maxAbsM": 5.510910596163089e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.799655442984406,
+        "maxAbsM": 5.637851296924623e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.886921905584122,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 4.97418836818384,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.061454830783555,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.1487212933832724,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.235987755982989,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.323254218582705,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.410520681182422,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.497787143782138,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.585053606381854,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.672320068981571,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.759586531581287,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.8468529941810035,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 5.934119456780721,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 6.021385919380437,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 6.108652381980153,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 6.19591884457987,
+        "maxAbsM": 5.637851296924623e-18
+      },
+      {
+        "lengthM": 0.03,
+        "phaseRad": 6.283185307179586,
+        "maxAbsM": 5.510910596163089e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0,
+        "maxAbsM": 7.347880794884118e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.08726646259971647,
+        "maxAbsM": 3.0357660829594124e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.17453292519943295,
+        "maxAbsM": 2.6020852139652106e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.2617993877991494,
+        "maxAbsM": 1.214306433183765e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.3490658503988659,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.4363323129985824,
+        "maxAbsM": 2.0816681711721685e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.5235987755982988,
+        "maxAbsM": 2.0816681711721685e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.6108652381980153,
+        "maxAbsM": 1.3877787807814457e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.6981317007977318,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.7853981633974483,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.8726646259971648,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 0.9599310885968813,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.0471975511965976,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.1344640137963142,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.2217304763960306,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.3089969389957472,
+        "maxAbsM": 1.5612511283791264e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.3962634015954636,
+        "maxAbsM": 1.5612511283791264e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.4835298641951802,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.5707963267948966,
+        "maxAbsM": 7.347880794884118e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.6580627893946132,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.7453292519943295,
+        "maxAbsM": 4.336808689942018e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.8325957145940461,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 1.9198621771937625,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.007128639793479,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.0943951023931953,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.1816615649929116,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.2689280275926285,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.356194490192345,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.443460952792061,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.5307274153917776,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.6179938779914944,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.705260340591211,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.792526803190927,
+        "maxAbsM": 5.204170427930421e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.8797932657906435,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 2.9670597283903604,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.0543261909900763,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.141592653589793,
+        "maxAbsM": 7.347880794884118e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.2288591161895095,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.3161255787892263,
+        "maxAbsM": 6.071532165918825e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.4033920413889422,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.490658503988659,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.5779249665883754,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.6651914291880923,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.752457891787808,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.839724354387525,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 3.9269908169872414,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.014257279586958,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.101523742186674,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.1887902047863905,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.276056667386107,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.363323129985823,
+        "maxAbsM": 8.673617379884035e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.4505895925855405,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.537856055185257,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.625122517784973,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.71238898038469,
+        "maxAbsM": 7.347880794884118e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.799655442984406,
+        "maxAbsM": 7.37257477290143e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.886921905584122,
+        "maxAbsM": 6.071532165918825e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 4.97418836818384,
+        "maxAbsM": 8.673617379884035e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.061454830783555,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.1487212933832724,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.235987755982989,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.323254218582705,
+        "maxAbsM": 1.0408340855860843e-17
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.410520681182422,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.497787143782138,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.585053606381854,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.672320068981571,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.759586531581287,
+        "maxAbsM": 3.469446951953614e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.8468529941810035,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 5.934119456780721,
+        "maxAbsM": 8.673617379884035e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 6.021385919380437,
+        "maxAbsM": 6.938893903907228e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 6.108652381980153,
+        "maxAbsM": 7.806255641895632e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 6.19591884457987,
+        "maxAbsM": 7.37257477290143e-18
+      },
+      {
+        "lengthM": 0.04,
+        "phaseRad": 6.283185307179586,
+        "maxAbsM": 7.347880794884118e-18
+      }
+    ],
+    "refinement": [
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.06,
+          "b": 0.04,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.000057076515406667195,
+        "maxSampledChordM": 0.000057076515406667195,
+        "rigorousBoundM": 0.00005711576621000785
+      },
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.06,
+          "b": 0.04,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.000014276487601607965,
+        "maxSampledChordM": 0.000014276487601607965,
+        "rigorousBoundM": 0.000014278941552501963
+      },
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.06,
+          "b": 0.04,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.0000022845678216984386,
+        "maxSampledChordM": 0.0000022845678216984386,
+        "rigorousBoundM": 0.000002284630648400314
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.03,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.000028526176079551185,
+        "maxSampledChordM": 0.000028526176079551185,
+        "rigorousBoundM": 0.000028557883105003927
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.03,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.000007137488669407832,
+        "maxSampledChordM": 0.000007137488669407832,
+        "rigorousBoundM": 0.000007139470776250982
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.03,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.000001142264579270802,
+        "maxSampledChordM": 0.000001142264579270802,
+        "rigorousBoundM": 0.000001142315324200157
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.02,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.0000380530190825465,
+        "maxSampledChordM": 0.0000380530190825465,
+        "rigorousBoundM": 0.00003807717747333857
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.02,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.000009517784181426324,
+        "maxSampledChordM": 0.000009517784181426324,
+        "rigorousBoundM": 0.000009519294368334643
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.02,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.0000015230484360936446,
+        "maxSampledChordM": 0.0000015230484360936446,
+        "rigorousBoundM": 0.0000015230870989335428
+      },
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.12,
+          "b": 0.12,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.00011421341017708278,
+        "maxSampledChordM": 0.00011421341017708278,
+        "rigorousBoundM": 0.0001142315324200157
+      },
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.12,
+          "b": 0.12,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.000028556750410930127,
+        "maxSampledChordM": 0.000028556750410930127,
+        "rigorousBoundM": 0.000028557883105003927
+      },
+      {
+        "model": "T",
+        "parametersSI": {
+          "a": 0.12,
+          "b": 0.12,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.00000456923229947243,
+        "maxSampledChordM": 0.00000456923229947243,
+        "rigorousBoundM": 0.000004569261296800628
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.12,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.00011410470431820474,
+        "maxSampledChordM": 0.00011410470431820474,
+        "rigorousBoundM": 0.0001142315324200157
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.12,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.00002854995467763133,
+        "maxSampledChordM": 0.00002854995467763133,
+        "rigorousBoundM": 0.000028557883105003927
+      },
+      {
+        "model": "Y",
+        "parametersSI": {
+          "r": 0.12,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.000004569058317083208,
+        "maxSampledChordM": 0.000004569058317083208,
+        "rigorousBoundM": 0.000004569261296800628
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.04,
+          "omega": 0
+        },
+        "intervals": 72,
+        "midpointM": 0.000076106038165093,
+        "maxSampledChordM": 0.000076106038165093,
+        "rigorousBoundM": 0.00007615435494667714
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.04,
+          "omega": 0
+        },
+        "intervals": 144,
+        "midpointM": 0.00001903556836285265,
+        "maxSampledChordM": 0.00001903556836285265,
+        "rigorousBoundM": 0.000019038588736669286
+      },
+      {
+        "model": "O",
+        "parametersSI": {
+          "e": 0.04,
+          "omega": 0
+        },
+        "intervals": 360,
+        "midpointM": 0.000003046096872187289,
+        "maxSampledChordM": 0.000003046096872187289,
+        "rigorousBoundM": 0.0000030461741978670857
+      }
+    ]
+  }
+}

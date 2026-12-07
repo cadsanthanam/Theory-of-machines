@@ -1,0 +1,183 @@
+{
+  "method": "Actual fetched numeric/model syntax-only erasure; exact shared canonical JSON and immutability syntax-only erasure. No admission, SHA or browser tested in this probe.",
+  "source": {
+    "numeric": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "model": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "shared": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "reference": "f90f44220cfda61171eceb000080868a31dac10a",
+    "harness": "16a0ddf790fcadfc7550d25b54e607b29068bf59",
+    "probe": "c8fcf84e32a8d3a3196b843f5aa4d31c415b9d72"
+  },
+  "poseCases": 8,
+  "fields": 124,
+  "bounds": 124,
+  "eventEnclosures": 12,
+  "aliases": 12,
+  "runCount": 10,
+  "elapsedMs": 5377,
+  "failures": [],
+  "poseRows": [
+    {
+      "pose": 0,
+      "mode": "frame",
+      "branch": 1,
+      "qRad": 0.6457718232379019,
+      "checked": 19,
+      "status": "valid"
+    },
+    {
+      "pose": 1,
+      "mode": "frame",
+      "branch": -1,
+      "qRad": 3.6826447217080354,
+      "checked": 19,
+      "status": "valid"
+    },
+    {
+      "pose": 2,
+      "mode": "crank",
+      "branch": 1,
+      "qRad": 0.6457718232379019,
+      "checked": 15,
+      "status": "valid"
+    },
+    {
+      "pose": 3,
+      "mode": "crank",
+      "branch": -1,
+      "qRad": 3.6826447217080354,
+      "checked": 15,
+      "status": "valid"
+    },
+    {
+      "pose": 4,
+      "mode": "rod",
+      "branch": 1,
+      "qRad": 0.6457718232379019,
+      "checked": 13,
+      "status": "valid"
+    },
+    {
+      "pose": 5,
+      "mode": "rod",
+      "branch": 1,
+      "qRad": 5.358160803622591,
+      "checked": 13,
+      "status": "valid"
+    },
+    {
+      "pose": 6,
+      "mode": "slider",
+      "branch": 1,
+      "qRad": 1.413716694115407,
+      "checked": 15,
+      "status": "valid"
+    },
+    {
+      "pose": 7,
+      "mode": "slider",
+      "branch": -1,
+      "qRad": 2.426007660272118,
+      "checked": 15,
+      "status": "valid"
+    }
+  ],
+  "eventRows": [
+    {
+      "eventSet": 0,
+      "index": 0,
+      "id": "root-h-1-c1",
+      "qRad": 0.6435011087932844,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 0,
+      "index": 1,
+      "id": "root-h-1-c-1",
+      "qRad": 2.498091544796509,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 0,
+      "index": 2,
+      "id": "root-h1-c-1",
+      "qRad": 3.7850937623830774,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 0,
+      "index": 3,
+      "id": "root-h1-c1",
+      "qRad": 5.639684198386302,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 1,
+      "index": 0,
+      "id": "stroke-outer",
+      "qRad": 0.1886163861754041,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 1,
+      "index": 1,
+      "id": "stroke-inner",
+      "qRad": 3.5259894280854325,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 2,
+      "index": 0,
+      "id": "stroke-outer",
+      "qRad": 2.9529762674143893,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 2,
+      "index": 1,
+      "id": "stroke-inner",
+      "qRad": 5.898788532683947,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 3,
+      "index": 0,
+      "id": "stroke-outer",
+      "qRad": 0.15056827277668602,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 3,
+      "index": 1,
+      "id": "stroke-inner",
+      "qRad": 3.4462853076051907,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 4,
+      "index": 0,
+      "id": "swing-1",
+      "qRad": 1.2309594173407747,
+      "enclosed": true,
+      "alias": true
+    },
+    {
+      "eventSet": 4,
+      "index": 1,
+      "id": "swing--1",
+      "qRad": 5.0522258898388115,
+      "enclosed": true,
+      "alias": true
+    }
+  ]
+}

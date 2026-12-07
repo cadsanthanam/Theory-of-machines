@@ -1,0 +1,11 @@
+import {describe,it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
+import * as model from '../model';
+import * as session from '../session';
+import * as learning from '../learning';
+import * as lesson from '../lesson';
+import * as evidence from '../evidence';
+import * as codec from '../../../src/shared/notebook-codec';
+import {workflows} from './p2-workflows.mjs';
+const j=JSON.parse(readFileSync(new URL('../draft/fixtures.json',import.meta.url),'utf8'));
+describe('M07 P2-R lesson, session and notebook workflows',()=>{it('checks all pinned cases and restored observations without independent credit',async()=>{const result=await workflows(model,{...session,...learning,...lesson,...evidence,...codec},j);expect(result.failures).toEqual([]);expect(result.problemCount).toBe(12);expect(result.activityCount).toBe(4);expect(result.observations).toBe(20);expect(result.attempts).toBe(8);},120000);});

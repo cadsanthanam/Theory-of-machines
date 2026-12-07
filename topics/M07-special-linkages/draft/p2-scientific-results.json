@@ -1,0 +1,642 @@
+{
+  "method": "explicit type erasure in V8; genuine pinned M03 owner code; test-only host shim",
+  "model": "639ee87e2646225bce332fe4fd15976252b4105d",
+  "owner": "1febdfe20c8246d0a249a614ef75d9e773cfe5f0",
+  "ownerModel": "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f",
+  "replay": "4110fb86a4980c33fff98128a25b68a60b207f32",
+  "transform": "bfb2e311689111f7f6a06f66ae0d07086ab92638",
+  "result": {
+    "assertions": 159134,
+    "cases": 38,
+    "fields": 499,
+    "wattWindows": 72,
+    "wattRows": 12816,
+    "peaucellierGrids": 210,
+    "eventSides": 630,
+    "stress": 36,
+    "nearestGuards": 70,
+    "tinyAngles": 17,
+    "diagnosticExtraRows": [
+      {
+        "mm": 61,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 61,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 61,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 62,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 62,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 62,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 63,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 63,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 63,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 64,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 64,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 64,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 65,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 65,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 65,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 66,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 66,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 66,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 67,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 67,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 67,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 68,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 68,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 68,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 69,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 69,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 69,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 70,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 70,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 70,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 71,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 71,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 71,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 72,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 72,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 72,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 73,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 73,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 73,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 74,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 74,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 74,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 75,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 75,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 75,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 76,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 76,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 76,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 77,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 77,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 77,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 78,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 78,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 78,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 79,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 79,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 79,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 80,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 80,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 80,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 81,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 81,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 81,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 82,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 82,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 82,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 83,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 83,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 83,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 84,
+        "step": 1,
+        "reference": 185,
+        "actual": 187
+      },
+      {
+        "mm": 84,
+        "step": 0.5,
+        "reference": 365,
+        "actual": 367
+      },
+      {
+        "mm": 84,
+        "step": 0.25,
+        "reference": 725,
+        "actual": 727
+      },
+      {
+        "mm": 121,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 121,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 121,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 122,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 122,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 122,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 123,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 123,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 123,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 124,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 124,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 124,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 125,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 125,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 125,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 126,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 126,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 126,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 127,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 127,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 127,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 128,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 128,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 128,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 129,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 129,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 129,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      },
+      {
+        "mm": 130,
+        "step": 1,
+        "reference": 187,
+        "actual": 189
+      },
+      {
+        "mm": 130,
+        "step": 0.5,
+        "reference": 367,
+        "actual": 369
+      },
+      {
+        "mm": 130,
+        "step": 0.25,
+        "reference": 727,
+        "actual": 729
+      }
+    ],
+    "failures": [],
+    "maxAbs": {
+      "1": 2.121566811119635e-15,
+      "m": 4.656612873077393e-10,
+      "rad": 2.7755575615628914e-17,
+      "m²": 5.204170427930421e-18,
+      "m/rad": 1.3877787807814457e-17
+    }
+  }
+}

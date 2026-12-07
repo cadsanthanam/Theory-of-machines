@@ -1,0 +1,333 @@
+{
+  "baseline": "e465c58fd0a5d62e8af22e34c3a39551336017c4",
+  "sourceBlobs": {
+    "geometry": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+    "construction": "0fb630d1e5c492b31bb7c52596c2241463bac472",
+    "drawingFrame": "3d005302b3109c83d27aedebc9ed8812e9133afc",
+    "model": "a80aa82b782d0ff331460aec9bdfbcbf00b16e81",
+    "scientificRun": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "fixtures": "623286a67bf551da7dd7df7e194f4a0e42e96049"
+  },
+  "method": "Fetched exact source, executed syntax-erased bodies in V8, actual canonicalJson and immutableJson; constructed run envelope without hashing or admission; no TS compiler, Vitest, Playwright. Independent reference fixture keys and known dyadic quarter-turn circle coordinates. Prior harness incorrectly stripped !== after indexed expression; 25 false construction failures, corrected non-null removal with negative lookahead and strict inequality count verification. Initial syntax failure due multiline type declaration removal. No source changed for either harness repair.",
+  "checks": 1396,
+  "groups": {
+    "fixture": 331,
+    "construction": 179,
+    "view": 66,
+    "schema": 14,
+    "boundary": 6,
+    "known-circle": 800
+  },
+  "staticRecords": 51,
+  "validConstructionCases": 25,
+  "knownCircleCases": 160,
+  "failures": [],
+  "results": [
+    {
+      "id": "V001",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V002",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V003-zero",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V003-negative",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V004",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V005",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V006",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V007",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V008",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V009-three",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V009-two",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V021-two",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V021-three",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V022",
+      "status": "singular",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V023-below",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V023-above",
+      "status": "unsupported",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V033-two",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V033-three",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V033-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V034-two",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V034-three",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V034-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V035-radius",
+      "status": "unsupported",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V036-repeat-first",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V036-repeat-last",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V038-primary",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V038-alternate",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V041-large-translation",
+      "status": "valid",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "id": "V041-reverse-chord",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-below",
+      "status": "singular",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-equal",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-above",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-equal",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-below",
+      "status": "unsupported",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-above",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V043-near-duplicate",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V043-ratio-below",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V043-center-bounds",
+      "status": "unsupported",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-primary-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-primary-near",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-alternate-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-alternate-near",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V048-two",
+      "status": "valid",
+      "checks": 15,
+      "passed": true
+    },
+    {
+      "id": "V048-three",
+      "status": "valid",
+      "checks": 17,
+      "passed": true
+    },
+    {
+      "id": "V048-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V048-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V048-near",
+      "status": "singular",
+      "checks": 7,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-below",
+      "status": "valid",
+      "checks": 14,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-equal",
+      "status": "valid",
+      "checks": 14,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-above",
+      "status": "unsupported",
+      "checks": 4,
+      "passed": true
+    },
+    {
+      "id": "V051-dyad2-center-equality",
+      "status": "valid",
+      "checks": 13,
+      "passed": true
+    }
+  ]
+}

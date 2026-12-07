@@ -1,0 +1,416 @@
+{
+  "scope": "Isolated V8 execution from exact fetched TypeScript bodies, stripping only TS type syntax; actual shared canonicalJson/immutableJson and static parameter/snapshot validation executed. No Web Crypto run admission, React, locked toolchain or test-runner execution.",
+  "source": {
+    "geometry": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed",
+    "model": "c7ac0ed02ce79935ca414ca6d76ea5428db99bf3",
+    "shared": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "fixtures": "623286a67bf551da7dd7df7e194f4a0e42e96049",
+    "commit": "107d1afb8c3427e01affbf1e29cd64ad6b269251"
+  },
+  "staticRecords": 51,
+  "staticChecks": 418,
+  "staticFails": 0,
+  "maxCentreErrorM": 6.938893903907228e-18,
+  "maxRadiusErrorM": 4.440892098500626e-16,
+  "maxResidualM": 4.440892098500626e-16,
+  "schemaCases": 14,
+  "subnormalChecks": 2,
+  "propertyCases": 100,
+  "propertyChecks": 1000,
+  "totalChecks": 1434,
+  "failures": [],
+  "records": [
+    {
+      "id": "V001",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V002",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V003-zero",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V003-negative",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V004",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V005",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V006",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V007",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V008",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V009-three",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V009-two",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V021-two",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V021-three",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V022",
+      "status": "singular",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V023-below",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V023-above",
+      "status": "unsupported",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V033-two",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V033-three",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V033-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V034-two",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V034-three",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V034-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V035-radius",
+      "status": "unsupported",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V036-repeat-first",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V036-repeat-last",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V038-primary",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V038-alternate",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V041-large-translation",
+      "status": "valid",
+      "checks": 12,
+      "passed": true
+    },
+    {
+      "id": "V041-reverse-chord",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-below",
+      "status": "singular",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-equal",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V042-chord-above",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-equal",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-below",
+      "status": "unsupported",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V042-radius-above",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V043-near-duplicate",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V043-ratio-below",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V043-center-bounds",
+      "status": "unsupported",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-primary-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-primary-near",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-alternate-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V044-P010-alternate-near",
+      "status": "singular",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V048-two",
+      "status": "valid",
+      "checks": 9,
+      "passed": true
+    },
+    {
+      "id": "V048-three",
+      "status": "valid",
+      "checks": 11,
+      "passed": true
+    },
+    {
+      "id": "V048-collinear",
+      "status": "infeasible",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V048-duplicate",
+      "status": "underdetermined",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "id": "V048-near",
+      "status": "singular",
+      "checks": 7,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-below",
+      "status": "valid",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-equal",
+      "status": "valid",
+      "checks": 8,
+      "passed": true
+    },
+    {
+      "id": "V051-center-bound-above",
+      "status": "unsupported",
+      "checks": 4,
+      "passed": true
+    },
+    {
+      "id": "V051-dyad2-center-equality",
+      "status": "valid",
+      "checks": 7,
+      "passed": true
+    }
+  ],
+  "schema": [
+    {
+      "mode": "dyad2",
+      "case": "valid nominal",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "mode": "dyad2",
+      "case": "coordinate >2",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "missing offset",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "extra key",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "numeric string",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "NaN",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "Infinity",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "sparse outer array",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "sparse point",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "extra point component",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "wrong target count",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad2",
+      "case": "offset lower outside",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "mode": "dyad3",
+      "case": "valid nominal",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "mode": "dyad3",
+      "case": "unexpected offset",
+      "expected": false,
+      "actual": false
+    }
+  ]
+}

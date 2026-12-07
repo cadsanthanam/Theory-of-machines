@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFileSync} from 'node:fs';
+const require=createRequire(import.meta.url),{SpecialSession,defaults,buildRun}=require(process.argv[2]),{DEG}=require(process.argv[3]);
+let n=0; const check=(condition,message)=>{assert.ok(condition,message);n++;};
+const s=new SpecialSession(defaults.T);await s.start();let id=s.getSnapshot().run.runId;s.setCursor(0);check(s.getSnapshot().run.runId===id,'cursor is not run identity');check(s.capture().query.status==='event-limited','aligned finite geometry');
+await s.commit({parameters:{linkSI:.12},q:20*DEG});check(s.getSnapshot().run.runId!==id,'parameter identity');await s.undo();check(s.getSnapshot().run.runId===id,'undo exact input');s.invalidate();check(!s.getSnapshot().run,'invalid withdraws run');assert.throws(()=>s.capture());n++;await s.reset();check(s.capture().query.status==='valid','reset restores current case');s.stop();
+await s.open({parameters:{crankSI:.12},q:0});assert.throws(()=>s.capture());n++;check(s.capture(true).query.status==='underdetermined','diagnostic-only capture');s.stop();
+const race=new SpecialSession(defaults.P,async(input,signal)=>{const r=await buildRun(input,signal);await new Promise(resolve=>setTimeout(resolve,'crankSI' in input.parametersSI?30:0));return r;});const old=race.start();await race.open(defaults.S);await old;check(race.getSnapshot().run.input.modelId==='M07-ideal-steering','obsolete request rejected');race.stop();
+await s.open({parameters:{linkSI:.1},q:.5*DEG});s.step(-1);check(s.getSnapshot().current.q===0,'step stops at exact alignment');s.setCursor(20*DEG);s.play();assert.throws(()=>s.capture());n++;s.pause();check(s.capture().query.status==='valid','paused capture');s.stop();
+const result={status:'isolated session checks executed',checks:n,failures:0,node:process.version};console.log(JSON.stringify(result));if(process.env.M07_SESSION_RESULTS)writeFileSync(process.env.M07_SESSION_RESULTS,JSON.stringify(result,null,2)+'\n');

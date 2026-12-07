@@ -1,0 +1,476 @@
+{
+  "method": "Explicit TS syntax erasure of fetched source; actual canonical JSON/immutable and notebook codec; canonical string identity shim and equivalent UTF-8 length substitute. No Web Crypto, full compiler, Vitest, browser or IndexedDB. Session probe uses actual transformed shared LatestRunAdmission and topic session with AbortController/identity substitutes.",
+  "counts": {
+    "science": 274747,
+    "admission": 58,
+    "properties": 192,
+    "learning/evidence": 119,
+    "key audit": 135,
+    "session": 7
+  },
+  "failures": [],
+  "caseResults": [
+    {
+      "id": "F-C1",
+      "stroke": 0.16000000000000003,
+      "ratio": 1.7099527817214106,
+      "failures": 0
+    },
+    {
+      "id": "F-C2",
+      "stroke": 0.18,
+      "ratio": 2.0000000000000004,
+      "failures": 0
+    },
+    {
+      "id": "F-C3",
+      "stroke": 0.24,
+      "ratio": 2.387909904636574,
+      "failures": 0
+    },
+    {
+      "id": "F-C4",
+      "stroke": 0.1388427965176186,
+      "ratio": 1.8,
+      "failures": 0
+    },
+    {
+      "id": "F-C5",
+      "stroke": 0.18704694055762003,
+      "ratio": 2.5,
+      "failures": 0
+    },
+    {
+      "id": "F-C0",
+      "stroke": 0,
+      "ratio": null,
+      "failures": 0
+    },
+    {
+      "id": "F-C8",
+      "stroke": 0.288,
+      "ratio": 3.8820314536536173,
+      "failures": 0
+    },
+    {
+      "id": "F-W1",
+      "stroke": 0.12,
+      "ratio": 2.7352391826323035,
+      "failures": 0
+    },
+    {
+      "id": "F-W2",
+      "stroke": 0.1,
+      "ratio": 2.0000000000000004,
+      "failures": 0
+    },
+    {
+      "id": "F-W3",
+      "stroke": 0.14,
+      "ratio": 2.387909904636574,
+      "failures": 0
+    },
+    {
+      "id": "F-W4",
+      "stroke": 0.16,
+      "ratio": 1.8,
+      "failures": 0
+    },
+    {
+      "id": "F-W5",
+      "stroke": 0.16,
+      "ratio": 2.5,
+      "failures": 0
+    },
+    {
+      "id": "F-W0",
+      "stroke": 0.16,
+      "ratio": 1,
+      "failures": 0
+    },
+    {
+      "id": "F-W8",
+      "stroke": 0.16,
+      "ratio": 3.8820314536536173,
+      "failures": 0
+    },
+    {
+      "id": "F-C1R",
+      "stroke": 0.2,
+      "ratio": 2.0000000000000004,
+      "failures": 0
+    },
+    {
+      "id": "F-C1N",
+      "stroke": 0.16000000000000003,
+      "ratio": 1.7099527817214106,
+      "failures": 0
+    },
+    {
+      "id": "F-C4typed",
+      "stroke": 0.13884288,
+      "ratio": 1.8000007226057257,
+      "failures": 0
+    },
+    {
+      "id": "F-W4typed",
+      "stroke": 0.16,
+      "ratio": 1.7999896432502003,
+      "failures": 0
+    },
+    {
+      "id": "F-C5typed",
+      "stroke": 0.1870475,
+      "ratio": 2.5000093005522452,
+      "failures": 0
+    },
+    {
+      "id": "F-W5typed",
+      "stroke": 0.16,
+      "ratio": 2.5000093005522452,
+      "failures": 0
+    },
+    {
+      "id": "F-Cscale",
+      "stroke": 0.23999999999999996,
+      "ratio": 1.7099527817214106,
+      "failures": 0
+    },
+    {
+      "id": "F-Wscale",
+      "stroke": 0.18,
+      "ratio": 2.735239182632303,
+      "failures": 0
+    },
+    {
+      "id": "F-A003Cstart",
+      "stroke": 0.216,
+      "ratio": 2.387909904636574,
+      "failures": 0
+    },
+    {
+      "id": "F-A003Wstart",
+      "stroke": 0.1,
+      "ratio": 2.507554025941026,
+      "failures": 0
+    },
+    {
+      "id": "F-Clower",
+      "stroke": 0.0004,
+      "ratio": 1.012814186669185,
+      "failures": 0
+    },
+    {
+      "id": "F-Wnearzero",
+      "stroke": 0.6,
+      "ratio": 1.000000002546479,
+      "failures": 0
+    },
+    {
+      "id": "F-Csmall",
+      "stroke": 0.032,
+      "ratio": 3.8820314536536187,
+      "failures": 0
+    },
+    {
+      "id": "F-Wlarge",
+      "stroke": 0.6,
+      "ratio": 3.8820314536536187,
+      "failures": 0
+    },
+    {
+      "id": "F-A008C",
+      "stroke": 0.08,
+      "ratio": 1.3833960613578387,
+      "failures": 0
+    },
+    {
+      "id": "F-A008W",
+      "stroke": 0.1,
+      "ratio": 1.3833960613578387,
+      "failures": 0
+    },
+    {
+      "id": "F-P009outsideC",
+      "stroke": 0.18766999999999998,
+      "ratio": 2.5103999463113658,
+      "failures": 0
+    },
+    {
+      "id": "F-P009insideC",
+      "stroke": 0.18764,
+      "ratio": 2.509897269128572,
+      "failures": 0
+    },
+    {
+      "id": "F-P009outsideW",
+      "stroke": 0.16,
+      "ratio": 2.5103999463113658,
+      "failures": 0
+    },
+    {
+      "id": "F-A003outside",
+      "stroke": 0.18112679999999998,
+      "ratio": 2.0104007384060014,
+      "failures": 0
+    },
+    {
+      "id": "F-Wtiny",
+      "stroke": 0.16,
+      "ratio": 1.0000000000127325,
+      "failures": 0
+    }
+  ],
+  "learning": [
+    {
+      "id": "M05-P002",
+      "fields": [
+        "stroke",
+        "cutAngle",
+        "returnAngle",
+        "cutTime",
+        "returnTime",
+        "ratio"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-P004",
+      "fields": [
+        "min",
+        "max",
+        "stroke",
+        "cutAngle",
+        "returnAngle",
+        "cutTime",
+        "returnTime"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-P006",
+      "fields": [
+        "r",
+        "d",
+        "c-stroke",
+        "c-cutTime",
+        "c-returnTime",
+        "w-stroke",
+        "w-cutTime",
+        "w-returnTime",
+        "ratios"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-P007",
+      "fields": [
+        "first-centre",
+        "first-pivot",
+        "first-block",
+        "first-pin",
+        "first-ram",
+        "first-crank",
+        "first-slot",
+        "first-rod",
+        "first-inside",
+        "first-motion",
+        "first-event",
+        "first-reason",
+        "second-centre",
+        "second-pivot",
+        "second-block",
+        "second-pin",
+        "second-ram",
+        "second-crank",
+        "second-slot",
+        "second-rod",
+        "second-inside",
+        "second-motion",
+        "second-event",
+        "second-reason"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-P008",
+      "fields": [
+        "sum",
+        "q",
+        "tc",
+        "tr",
+        "vc",
+        "vr",
+        "c-stroke",
+        "c-cutAngle",
+        "c-returnAngle",
+        "c-cutTime",
+        "c-returnTime",
+        "c-ratio",
+        "c-cutDir",
+        "c-retDir",
+        "w-stroke",
+        "w-cutAngle",
+        "w-returnAngle",
+        "w-cutTime",
+        "w-returnTime",
+        "w-ratio",
+        "w-cutDir",
+        "w-retDir"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-P009",
+      "fields": [
+        "c-stroke",
+        "w-stroke",
+        "strokeReason"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-A001",
+      "fields": [
+        "csl-centre",
+        "csl-pivot",
+        "csl-block",
+        "csl-pin",
+        "csl-ram",
+        "csl-crank",
+        "csl-slot",
+        "csl-rod",
+        "csl-inside",
+        "csl-motion",
+        "csl-event",
+        "csl-reason",
+        "wh-centre",
+        "wh-pivot",
+        "wh-block",
+        "wh-pin",
+        "wh-ram",
+        "wh-crank",
+        "wh-slot",
+        "wh-rod",
+        "wh-inside",
+        "wh-motion",
+        "wh-event",
+        "wh-reason"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-A002",
+      "fields": [
+        "base-min",
+        "base-max",
+        "base-stroke",
+        "base-cutAngle",
+        "base-returnAngle",
+        "base-cutTime",
+        "base-returnTime",
+        "base-ratio",
+        "base-thetaMin",
+        "base-thetaMax",
+        "base-tMin",
+        "base-tMax",
+        "base-period",
+        "base-cutSpeed",
+        "base-returnSpeed",
+        "base-cutDir",
+        "base-retDir",
+        "radius-min",
+        "radius-max",
+        "radius-stroke",
+        "radius-cutAngle",
+        "radius-returnAngle",
+        "radius-cutTime",
+        "radius-returnTime",
+        "radius-ratio",
+        "radius-thetaMin",
+        "radius-thetaMax",
+        "radius-tMin",
+        "radius-tMax",
+        "radius-period",
+        "radius-cutSpeed",
+        "radius-returnSpeed",
+        "radius-cutDir",
+        "radius-retDir",
+        "speed-min",
+        "speed-max",
+        "speed-stroke",
+        "speed-cutAngle",
+        "speed-returnAngle",
+        "speed-cutTime",
+        "speed-returnTime",
+        "speed-ratio",
+        "speed-thetaMin",
+        "speed-thetaMax",
+        "speed-tMin",
+        "speed-tMax",
+        "speed-period",
+        "speed-cutSpeed",
+        "speed-returnSpeed",
+        "speed-cutDir",
+        "speed-retDir",
+        "wh-min",
+        "wh-max",
+        "wh-stroke",
+        "wh-cutAngle",
+        "wh-returnAngle",
+        "wh-cutTime",
+        "wh-returnTime",
+        "wh-ratio",
+        "wh-thetaMin",
+        "wh-thetaMax",
+        "wh-tMin",
+        "wh-tMax",
+        "wh-period",
+        "wh-cutSpeed",
+        "wh-returnSpeed",
+        "wh-cutDir",
+        "wh-retDir",
+        "distanceReason",
+        "timeReason",
+        "speedReason"
+      ],
+      "failures": 0
+    },
+    {
+      "id": "M05-A003",
+      "fields": [
+        "csl-dimension",
+        "csl-ratio",
+        "csl-stroke",
+        "csl-cutTime",
+        "csl-returnTime",
+        "wh-dimension",
+        "wh-ratio",
+        "wh-stroke",
+        "wh-cutTime",
+        "wh-returnTime",
+        "strokeReason"
+      ],
+      "failures": 0
+    }
+  ],
+  "validCases": 35,
+  "referenceQueries": 241,
+  "gridQueries": 88491,
+  "maxClosure": 6.661338147750939e-16,
+  "maxOracleError": 1.4397271087773018e-16,
+  "sourceCommit": "313481335887ebe19c28af4652b92d622b28668b",
+  "sourceBlobs": {
+    "topics/M05-quick-return-mechanisms/model.ts": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+    "topics/M05-quick-return-mechanisms/learning.ts": "5908c74327ecd47c7f1be5ac824580b7154bc734",
+    "topics/M05-quick-return-mechanisms/evidence.ts": "7204412ea9dc0232d3affd0cad593d841c01297e",
+    "topics/M05-quick-return-mechanisms/lesson.ts": "8d885f07406c4033e50314db9d7fa131bdfed86f",
+    "topics/M05-quick-return-mechanisms/cases.ts": "60a3f0bd5e8d980b1816e2211f21e56e7119cfa3",
+    "topics/M05-quick-return-mechanisms/draft/fixtures.json": "4b6576b45c03d5d06975bc877fccd54e783115a8",
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "src/shared/notebook-codec.ts": "6eb76b0bdabc6c36e5dfd3b81358a6e7c5a17b92",
+    "topics/M05-quick-return-mechanisms/run.ts": "223b7c37e4098c4795476f3f3e6e5bc839837b02",
+    "src/shared/run-admission.ts": "4d0ab15928c22ca8f0611470f1696540d93bde58"
+  },
+  "harnessCommit": "65860586259bdaf7c3add53b0fa4e167dfcc9bdb"
+}

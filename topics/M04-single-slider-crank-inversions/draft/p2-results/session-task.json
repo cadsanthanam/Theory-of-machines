@@ -1,0 +1,1126 @@
+{
+  "method": "Executed actual exact fetched model, task, session, run and shared admission sources after explicit syntax erasure; isolated canonical identity/cached solve and AbortController shims, not Web Crypto, browser, storage or pinned compilation. Correct-key exercise checks are self-consistency tests, not independent academic-key verification.",
+  "sourceBlobs": {
+    "harness": "6b5f1786ec1f6fd9b0e81cd95afef0fbd2465524",
+    "shared": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "numeric": "e28d5efa740818eb1d2c048077e69bcdb387995a",
+    "model": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c",
+    "tasks": "d0e20509064240660620b4815141056b13a28f58",
+    "session": "7723231bd32c0872214332ee6ed44e8c097d4dc5",
+    "admission": "4d0ab15928c22ca8f0611470f1696540d93bde58",
+    "run": "16679ef28ade467a9160632af678328e2f8a63b6"
+  },
+  "elapsedMs": 6126,
+  "uniqueSolved": 8,
+  "checks": 248,
+  "failures": [],
+  "rows": [
+    {
+      "name": "M04-P001 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P001 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P002 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P003 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P004 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P005 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P006 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P007 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P008 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P009 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P010 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 6",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 7",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 8",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 wrong field 9",
+      "pass": true
+    },
+    {
+      "name": "M04-P011 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P012 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P013 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P014 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P015 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P016 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P017 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P018 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 6",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 7",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 8",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 9",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 10",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 11",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 12",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 wrong field 13",
+      "pass": true
+    },
+    {
+      "name": "M04-P019 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P020 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 correct and incomplete",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 0",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 1",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 2",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 3",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 4",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 wrong field 5",
+      "pass": true
+    },
+    {
+      "name": "M04-P021 objective and case",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 capture 1",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.0471975511965976,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A001 re-solve 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 forged capture 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 stale after invalidation 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 capture 2",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 5.235987755982989,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A001 re-solve 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 forged capture 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 stale after invalidation 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 capture 3",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 4.481632976514967,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A001 re-solve 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 forged capture 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 stale after invalidation 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 capture 4",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.0471975511965976,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A001 re-solve 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 forged capture 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 stale after invalidation 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A001 required captures and response",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 1",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 0,
+        "eventId": "cardinal-0"
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 2",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": "cardinal-2"
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 3",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 4",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 4.71238898038469,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 5",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 6",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 4.71238898038469,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 7",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 0.15056827277668602,
+        "eventId": "stroke-outer"
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 7",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 7",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 7",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 capture 8",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.4462853076051907,
+        "eventId": "stroke-inner"
+      }
+    },
+    {
+      "name": "M04-A002 re-solve 8",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 forged capture 8",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 stale after invalidation 8",
+      "pass": true
+    },
+    {
+      "name": "M04-A002 required captures and response",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 1",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 2",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": "cardinal-2"
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 3",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 4",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": "cardinal-2"
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 5",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 capture 6",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": "cardinal-2"
+      }
+    },
+    {
+      "name": "M04-A003 re-solve 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 forged capture 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 stale after invalidation 6",
+      "pass": true
+    },
+    {
+      "name": "M04-A003 required captures and response",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 capture 1",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 0.6435011087932844,
+        "eventId": "root-h-1-c1"
+      }
+    },
+    {
+      "name": "M04-A004 re-solve 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged capture 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 stale after invalidation 1",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 capture 2",
+      "pass": true,
+      "detail": {
+        "status": "infeasible",
+        "qRad": 1.5707963267948966,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A004 re-solve 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 diagnostic not standalone pose 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged capture 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 stale after invalidation 2",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 capture 3",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A004 re-solve 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged capture 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 stale after invalidation 3",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 capture 4",
+      "pass": true,
+      "detail": {
+        "status": "valid",
+        "qRad": 3.141592653589793,
+        "eventId": null
+      }
+    },
+    {
+      "name": "M04-A004 re-solve 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged capture 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 stale after invalidation 4",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 capture 5",
+      "pass": true,
+      "detail": {
+        "status": "underdetermined",
+        "qRad": 0,
+        "eventId": "cardinal-0"
+      }
+    },
+    {
+      "name": "M04-A004 re-solve 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 diagnostic not standalone pose 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 forged capture 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 stale after invalidation 5",
+      "pass": true
+    },
+    {
+      "name": "M04-A004 required captures and response",
+      "pass": true
+    },
+    {
+      "name": "F21 unadmitted run",
+      "pass": true
+    },
+    {
+      "name": "uncommitted angle suppressed",
+      "pass": true
+    },
+    {
+      "name": "paused record",
+      "pass": true
+    },
+    {
+      "name": "playing capture refused",
+      "pass": true
+    },
+    {
+      "name": "first symbolic branch meeting pause",
+      "pass": true
+    },
+    {
+      "name": "infeasible capture refusal",
+      "pass": true
+    },
+    {
+      "name": "superseded request suppressed",
+      "pass": true
+    },
+    {
+      "name": "undo restores previous accepted dimensions",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "scope": "Isolated compilation and execution; not locked project qualification",
+  "base": "bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c",
+  "sourceCommit": "19e6d637c9888edb5ca9d3bd4b6133ed6b551aa8",
+  "fixtureBlob": "4b6576b45c03d5d06975bc877fccd54e783115a8",
+  "sources": {
+    "topics/M05-quick-return-mechanisms/model.ts": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d",
+    "topics/M05-quick-return-mechanisms/run.ts": "51a613e769f6bc882845688322df9c275fc431c0",
+    "src/shared/scientific-run.ts": "3c860786b9eb09d4a14ef58506115b615a274326",
+    "src/shared/run-admission.ts": "4d0ab15928c22ca8f0611470f1696540d93bde58"
+  },
+  "actualToolchain": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3"
+  },
+  "requiredToolchain": {
+    "node": "24.23.0",
+    "npm": "11.21.3",
+    "typescript": "5.9.3"
+  },
+  "compile": {
+    "command": "tsc --target es2022 --module commonjs --moduleResolution node --lib ES2022,DOM --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --noUnusedParameters --skipLibCheck --outDir out topics/M05-quick-return-mechanisms/model.ts topics/M05-quick-return-mechanisms/run.ts",
+    "exit": 0,
+    "diagnostics": "",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution": {
+    "command": "node check.cjs",
+    "exit": 0,
+    "runnerSha256": "45803b382d423e5b146b347f0cd92621c682a91d4cea57385108596bfb934616",
+    "rawResultSha256": "378b195a21e1a84cbb5028d8ba5c26d8b37e206786080315a044e4510cea6a3e",
+    "status": "PASS",
+    "assertions": 355231,
+    "validCases": 35,
+    "admissionCases": 28,
+    "designDecisions": 6,
+    "gridQueries": 88491,
+    "oracleQueries": 241,
+    "maxClosure": 6.661338147750939e-16,
+    "maxOracleError": 1.4397271087773018e-16,
+    "session": "actual Web Crypto hashes; immutable inputs; cursor seam, playing/editing/pending capture rejection; undo; rapid obsolete request; invalid geometry; stopped session"
+  },
+  "caseColumns": [
+    "id",
+    "stroke_m",
+    "ratio"
+  ],
+  "cases": [
+    [
+      "F-C1",
+      0.16000000000000003,
+      1.7099527817214106
+    ],
+    [
+      "F-C2",
+      0.18,
+      2.0000000000000004
+    ],
+    [
+      "F-C3",
+      0.24,
+      2.387909904636574
+    ],
+    [
+      "F-C4",
+      0.1388427965176186,
+      1.8
+    ],
+    [
+      "F-C5",
+      0.18704694055762003,
+      2.5
+    ],
+    [
+      "F-C0",
+      0,
+      null
+    ],
+    [
+      "F-C8",
+      0.288,
+      3.8820314536536173
+    ],
+    [
+      "F-W1",
+      0.12,
+      2.7352391826323035
+    ],
+    [
+      "F-W2",
+      0.1,
+      2.0000000000000004
+    ],
+    [
+      "F-W3",
+      0.14,
+      2.387909904636574
+    ],
+    [
+      "F-W4",
+      0.16,
+      1.8
+    ],
+    [
+      "F-W5",
+      0.16,
+      2.5
+    ],
+    [
+      "F-W0",
+      0.16,
+      1
+    ],
+    [
+      "F-W8",
+      0.16,
+      3.8820314536536173
+    ],
+    [
+      "F-C1R",
+      0.2,
+      2.0000000000000004
+    ],
+    [
+      "F-C1N",
+      0.16000000000000003,
+      1.7099527817214106
+    ],
+    [
+      "F-C4typed",
+      0.13884288,
+      1.8000007226057257
+    ],
+    [
+      "F-W4typed",
+      0.16,
+      1.7999896432502003
+    ],
+    [
+      "F-C5typed",
+      0.1870475,
+      2.5000093005522452
+    ],
+    [
+      "F-W5typed",
+      0.16,
+      2.5000093005522452
+    ],
+    [
+      "F-Cscale",
+      0.23999999999999996,
+      1.7099527817214106
+    ],
+    [
+      "F-Wscale",
+      0.18,
+      2.735239182632303
+    ],
+    [
+      "F-A003Cstart",
+      0.216,
+      2.387909904636574
+    ],
+    [
+      "F-A003Wstart",
+      0.1,
+      2.507554025941026
+    ],
+    [
+      "F-Clower",
+      0.0004,
+      1.012814186669185
+    ],
+    [
+      "F-Wnearzero",
+      0.6,
+      1.000000002546479
+    ],
+    [
+      "F-Csmall",
+      0.032,
+      3.8820314536536187
+    ],
+    [
+      "F-Wlarge",
+      0.6,
+      3.8820314536536187
+    ],
+    [
+      "F-A008C",
+      0.08,
+      1.3833960613578387
+    ],
+    [
+      "F-A008W",
+      0.1,
+      1.3833960613578387
+    ],
+    [
+      "F-P009outsideC",
+      0.18766999999999998,
+      2.5103999463113658
+    ],
+    [
+      "F-P009insideC",
+      0.18764,
+      2.509897269128572
+    ],
+    [
+      "F-P009outsideW",
+      0.16,
+      2.5103999463113658
+    ],
+    [
+      "F-A003outside",
+      0.18112679999999998,
+      2.0104007384060014
+    ],
+    [
+      "F-Wtiny",
+      0.16,
+      1.0000000000127325
+    ]
+  ],
+  "admissionColumns": [
+    "id",
+    "expected",
+    "actual"
+  ],
+  "admissions": [
+    [
+      "F-I1",
+      "singular",
+      "singular"
+    ],
+    [
+      "F-I2",
+      "singular",
+      "singular"
+    ],
+    [
+      "F-I3C",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I3W",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I4C",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I4W",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I5",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I6",
+      "infeasible",
+      "infeasible"
+    ],
+    [
+      "F-I7",
+      "singular",
+      "singular"
+    ],
+    [
+      "F-I8W",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I8C",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-I9",
+      "infeasible",
+      "infeasible"
+    ],
+    [
+      "F-I10",
+      "singular",
+      "singular"
+    ],
+    [
+      "F-I10below",
+      "infeasible",
+      "infeasible"
+    ],
+    [
+      "F-I10above",
+      "unsupported",
+      "unsupported"
+    ],
+    [
+      "F-W8",
+      "valid",
+      "valid"
+    ],
+    [
+      "F-C8",
+      "valid",
+      "valid"
+    ],
+    [
+      "F-C0",
+      "valid",
+      "valid"
+    ],
+    [
+      "F-W0",
+      "valid",
+      "valid"
+    ],
+    [
+      "F-Clower",
+      "valid",
+      "valid"
+    ],
+    [
+      "computed equality",
+      "singular",
+      "singular"
+    ],
+    [
+      "next below",
+      "singular",
+      "singular"
+    ],
+    [
+      "next above",
+      "singular",
+      "singular"
+    ],
+    [
+      "decimal equality",
+      "singular",
+      "singular"
+    ],
+    [
+      "decimal next below",
+      "singular",
+      "singular"
+    ],
+    [
+      "decimal next above",
+      "singular",
+      "singular"
+    ],
+    [
+      "clear below",
+      "infeasible",
+      "infeasible"
+    ],
+    [
+      "clear above",
+      "unsupported",
+      "unsupported"
+    ]
+  ],
+  "limitations": [
+    "Source blobs reconstructed and git hash-object verified locally; manually transcribed pinned case inputs and selected expected quantities; independent bisection oracle checks positions; named exact event coordinates used for event categories. Earlier isolated JS reference comparisons are separately retained in implementation-reference.json; counts overlap and must not be summed.",
+    "No complete locked project, React/KaTeX compilation, Vitest, Playwright, IndexedDB, full browser or screenshot execution. GitHub DNS prevented local clone; no npm ci or Actions."
+  ]
+}
