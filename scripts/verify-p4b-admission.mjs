@@ -22,6 +22,17 @@ const baseline='af6e7acb92492aa6110e42be168d52fe910831b8';
 git('merge-base','--is-ancestor',baseline,'HEAD');
 for(const p of ['SSOT.md','package.json','package-lock.json','TOPICS.md','preview','.github/workflows','docs/MECHANISMS_B06_DECISIONS.md'])if(git('rev-parse','HEAD:'+p)!==git('rev-parse',baseline+':'+p))reject('Frozen artifact changed: '+p);
 const scope=readCandidateScope();
+const proposal=JSON.parse(readFileSync('docs/P4B-CANDIDATE-SCOPE-PROPOSAL.json','utf8'));
+if(proposal.schema!=='tomm-p4b-candidate-scope-proposal'||proposal.version!==1||proposal.topics.length!==8)reject('Invalid pinned P4B proposal');
+git('merge-base','--is-ancestor',proposal.pinnedSourceCommit,'HEAD');
+if(git('rev-parse',proposal.pinnedSourceCommit+'^{tree}')!==proposal.pinnedSourceTree)reject('Proposal source tree mismatch');
+const normalize=v=>Array.isArray(v)?v.map(normalize):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,normalize(v[k])])):v;
+const canonical=v=>JSON.stringify(normalize(v));
+for(const t of scope.topics){
+ const expectedTopic=proposal.topics.find(x=>x.id===t.id);
+ if(!expectedTopic||t.commit!==proposal.pinnedSourceCommit)reject('Unpinned candidate topic '+t.id);
+ for(const key of ['id','directory','commit','scope','files','browserSpecs','unitSpecs'])if(canonical(t[key])!==canonical(expectedTopic[key]))reject('Candidate composition differs from proposal '+t.id+' '+key);
+}
 const identity={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),scopeSha256:digest(readFileSync('config/local-candidate-scope.json')),decisionRegisterBlob:git('rev-parse','HEAD:docs/MECHANISMS_B06_DECISIONS.md')};
 const approval=JSON.parse(bytes.toString('utf8'));
 const result=validateFormalAdmission(approval,scope,identity);

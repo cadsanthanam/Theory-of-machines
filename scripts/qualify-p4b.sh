@@ -38,6 +38,7 @@ ALL_STEPS=(
   "npm-audit"
   "formal-admission"
   "locked-install"
+  "admission-regression"
   "check-production"
   "vitest-list-production"
   "vitest-production"
@@ -177,7 +178,8 @@ unset TOMM_PREVIEW_IDS GITHUB_SHA
 export CI=true
 export PLAYWRIGHT_HTML_OPEN=never
 run_step "formal-admission" "Verify externally authorized exact scope" fatal bash -c 'node scripts/verify-p4b-admission.mjs > "$EVID_DIR/source/formal-admission.json"' || exit 1
-run_step "locked-install" "Install pinned dependencies without changing lock" fatal npm ci --no-audit --no-fund || exit 1
+run_step "admission-regression" "Execute native formal admission adversarial tests" fatal node --test scripts/p4b-admission.test.mjs || exit 1
+run_step "locked-install" "Install pinned dependencies without changing lock" fatal bash -c 'test "$(node -v)" = v24.23.0 && test "$(npm -v)" = 11.21.3 && npm ci --no-audit --no-fund' || exit 1
 
 run_step "env-capture" "Capture Git commit, tree, clean status, and OS/container metadata" fatal node -e '
   const { execFileSync } = require("child_process");

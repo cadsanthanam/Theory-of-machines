@@ -1,0 +1,3133 @@
+{
+  "schema": "tomm-p4b-candidate-scope-proposal",
+  "version": 1,
+  "pinnedSourceCommit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+  "pinnedSourceTree": "50e71836c473637378e444cd8305ead594699f65",
+  "note": "Approval-ready local-only scope; all rights pending. R1 test titles retained, not newly native-discovered; verify after R2. M08 static only; no production permission.",
+  "m01PrerequisiteTreatment": {
+    "topicId": "M01",
+    "technicalResolution": "RESOLVED_IN_P4A_R1 (TECH-BLK-M01-PREREQ)",
+    "policyMechanism": "scripts/candidate-policy.mjs permits M01 with browserSpecs: [] strictly when included as a prerequisite alongside M02-M08, while verifying M01 mandatory 5 unitSpecs and 3 tests/e2e/*.spec.ts files without fabricating disposable smoke tests.",
+    "authorizedRuntimeException": "topics/M01-links-joints/Figures.tsx aria-label=\"View\" (WP02); all other M01 files/tests preserved at P3B baseline blobs.",
+    "releaseGateStatus": "Subject to M01 F05/Q4 closure and D6 owner authorization."
+  },
+  "m06AssetTreatment": {
+    "technicalResolution": "RESOLVED_IN_P4A_R1 (TECH-BLK-M06-SVG-ENTITIES)",
+    "policyMechanism": "scripts/candidate-policy.mjs checkOriginalSvg safely verifies XML context & decodes valid numeric character references while preserving all 22 M06 SVGs (and all 188 SVGs repo-wide) byte-for-byte untouched.",
+    "rightsGateStatus": "Subject to D2 owner/rights sign-off."
+  },
+  "topics": [
+    {
+      "id": "M01",
+      "directory": "M01-links-joints",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 10,
+      "svgPassCount": 0,
+      "svgBlockedCount": 0,
+      "prerequisiteMandatoryE2eSpecs": [
+        {
+          "path": "topics/M01-links-joints/tests/e2e/learning.spec.ts",
+          "blob": "413ae4bb329deb7a99da712733d828155bb6ed8a"
+        },
+        {
+          "path": "topics/M01-links-joints/tests/e2e/notebook.spec.ts",
+          "blob": "9b50b6d9dc4ddf711ffe64e61b06a3ce07619ea6"
+        },
+        {
+          "path": "topics/M01-links-joints/tests/e2e/session.spec.ts",
+          "blob": "a75b7a3344a8669d967f9203113df2c1df3cb7e2"
+        }
+      ],
+      "files": [
+        {
+          "path": "topics/M01-links-joints/evidence.ts",
+          "blob": "beb1127f5098ee4deda4b6fcb299c888e3b84cf6"
+        },
+        {
+          "path": "topics/M01-links-joints/Figures.tsx",
+          "blob": "2341e8cddd0d777f293d65207fcb16b5137c3fcc"
+        },
+        {
+          "path": "topics/M01-links-joints/Lab.tsx",
+          "blob": "d434fc39e31be5e4d3bc1e7be7c14c4ba7ba879d"
+        },
+        {
+          "path": "topics/M01-links-joints/lesson.css",
+          "blob": "f42206c2f12dc22f95acc4ca456de1e5227de31a"
+        },
+        {
+          "path": "topics/M01-links-joints/lesson.ts",
+          "blob": "61dc8a31d86678b94b65f84215d34c49c4b8d870"
+        },
+        {
+          "path": "topics/M01-links-joints/model.ts",
+          "blob": "cfc795db50c1537efa74924b621fa3d250cdcbf9"
+        },
+        {
+          "path": "topics/M01-links-joints/ReferenceRail.tsx",
+          "blob": "a610d919f7fcf7ea886abbbc6527eb7d5024860b"
+        },
+        {
+          "path": "topics/M01-links-joints/run.ts",
+          "blob": "5f8c0f912c08fe0dd9af03105ab5a0754df4be7a"
+        },
+        {
+          "path": "topics/M01-links-joints/session.ts",
+          "blob": "f4b7c2dbfede880c143b53cbb61a90238117ffd9"
+        },
+        {
+          "path": "topics/M01-links-joints/topic.ts",
+          "blob": "f3d585c602e33619b61920bbdfc810b1bf7588d4"
+        }
+      ],
+      "browserSpecs": [],
+      "unitSpecs": [
+        {
+          "path": "topics/M01-links-joints/tests/evidence.test.ts",
+          "blob": "a313a6d89af5e1dd85622c961d2b1f16fee0f736",
+          "titles": [
+            "re-solves scientific captures and rejects altered run identity, cursor and calculated quantities",
+            "regrades conceptual and model-dependent answers using the live answer rules",
+            "requires three independent comparison captures and rejects visit-only or duplicate joint evidence",
+            "requires the actual screw observation case and preserves recognized historical records ungraded"
+          ]
+        },
+        {
+          "path": "topics/M01-links-joints/tests/learning.test.ts",
+          "blob": "e47a86a1d177dbc9304936d7d3baccddda7a1996",
+          "titles": [
+            "maps all four objectives to distinct stable tasks, practice and assessment identifiers",
+            "requires non-home target poses for independent-motion comparisons",
+            "grades numerical response against the admitted pose rather than a duplicated answer constant",
+            "retains pre-F04 evidence without awarding current-version progress"
+          ]
+        },
+        {
+          "path": "topics/M01-links-joints/tests/model.test.ts",
+          "blob": "3274ecf18a1c75a2c14df7d2822c26883e1aa120",
+          "titles": [
+            "matches signed screw, cylindrical, planar and local freedom benchmarks",
+            "rejects invalid inputs and preserves cylindrical pose on drive switch",
+            "compares 600 boundary and seeded poses against quaternion sandwich oracle",
+            "preserves orthogonality, handedness and rigid distance across joint limits"
+          ]
+        },
+        {
+          "path": "topics/M01-links-joints/tests/run.test.ts",
+          "blob": "d289847c0c696e199389b390aec52217f8b11c0a",
+          "titles": [
+            "uses UTF-16 canonical key order including integer keys and UTF-8 SHA-256",
+            "rejects invalid JSON shapes without invoking accessors or silently dropping keys",
+            "keeps cursor separate from run identity and changes identity on physical configuration change",
+            "matches the existing pose model at all six closed sweep boundaries and rejects invalid queries",
+            "rejects unknown snapshot metadata, solver fields and invalid model parameters"
+          ]
+        },
+        {
+          "path": "topics/M01-links-joints/tests/session.test.ts",
+          "blob": "563202651fb7b11ef16dabc350935f582cd8e4bb",
+          "titles": [
+            "admits only latest physical request even when obsolete computation ignores abort",
+            "rejects returned identity or input mismatch and permits explicit recovery",
+            "uses one admitted run across cursor edits, playback frames and saved captures",
+            "suppresses every current query during invalid drafts and restores only after all are resolved",
+            "caps undo history at 30 committed cases, excludes rejected drafts and restores exact cursor",
+            "cancels work on disposal and supports a clean effect restart without stale admission",
+            "preserves exact pose through all joint boundary commits and a cylindrical drive switch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "directory": "M02-mobility-mechanisms",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M02 (Mobility and mechanisms) — P4A-R2 evaluation candidate scope",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 70,
+      "svgPassCount": 53,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "planar-mobility-count",
+          "version": "0.2.0-draft"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [
+        "M01"
+      ],
+      "files": [
+        {
+          "path": "topics/M02-mobility-mechanisms/answers.ts",
+          "blob": "3ff0e4fc67ec1f3332059c873e5b3db4409f08d3"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/artwork.ts",
+          "blob": "c0e38b011237627fd0146661ddb891f6c293b408"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d00.svg",
+          "blob": "439d88e4f261b2bdf3d7401e3e1c2a75b8659975"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-binary.svg",
+          "blob": "71061aa5414e3701a66ca1c6208ded4e12865d86"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-quaternary-solution.svg",
+          "blob": "bb535b15828277459409cdbe21fb0d1cf6ee548c"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d02-ternary-solution.svg",
+          "blob": "f1a1292654ba8ff70a798991c942a2a520224e3e"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d03-pairs.svg",
+          "blob": "8f1a7da9df7968166c60ddbb18151f209b675dec"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d04-circle-solution.svg",
+          "blob": "a57ba40850b927bcfd5b49186a46a10df6d7601d"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-d04-tangent-solution.svg",
+          "blob": "a92615d906c61876db1ba6cfcd24583baa02bd85"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f01-incidence.svg",
+          "blob": "42371b89d47089c6a04ef8006aed745c4a60a28e"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f01.svg",
+          "blob": "1c3e275d70fe15c889aaa01c3a9a0eb1e2de44f6"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f02-incidence.svg",
+          "blob": "0efac7f9187ac97a14fa2802ade3be57202a6014"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f02.svg",
+          "blob": "2690d1c5fd83b736f7f0bbb093e5a3407a8c0ac7"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f03-incidence.svg",
+          "blob": "54f7805b837c8816a816f9f5c318ac70e849671b"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f03.svg",
+          "blob": "38d79c7a149eb1285629d56257cf3f47ceb07db0"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f04-incidence.svg",
+          "blob": "a7b9df98bc784259392e85fc61226e334f9e2353"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f04.svg",
+          "blob": "ea9a9ccf46b0f0036940722d780847d74a80b8cc"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f05-incidence.svg",
+          "blob": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f05.svg",
+          "blob": "51f9cb70464fd86684b5e5ebcd14108d22c0ac11"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f06-incidence.svg",
+          "blob": "f405d66828ee385d2c042b61b509778fc37b7896"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f06.svg",
+          "blob": "105a8f1e43cac184f55d8eaa4e794d66d4d08edf"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f07-incidence.svg",
+          "blob": "8651c321c00c339f67f8099c762a0de8c1a8d706"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f07.svg",
+          "blob": "4f31a5a69e83275d34760d8719ed88db0b037511"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f08-incidence.svg",
+          "blob": "25cc9a41b19fd454c320875fdabf78f24ad783fc"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f08.svg",
+          "blob": "661a4456fd9d95ae0ee2db26e72d41102f21e280"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f09-incidence.svg",
+          "blob": "a847842d78a39743f87918dc0f0535d5c1a392f8"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f09.svg",
+          "blob": "b2ccb055ed0229df95afb4cbad9ca7acdc488cc7"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f10-incidence.svg",
+          "blob": "e95c4d1c82f3fa325b2f6c9fb79a3043fcba8081"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f10.svg",
+          "blob": "b10b710b6938b646faf26364416acecc6a9bf057"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f11-incidence.svg",
+          "blob": "bbaf5e8dd2bb140c8a21fb90abe9cd6cbeb880c3"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f11.svg",
+          "blob": "d5498edb0c1bd1c18190da118079e950424ba4fd"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f12-incidence.svg",
+          "blob": "2405bc76410b720b505a5d2ce32d0f7b5b2085d2"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f12.svg",
+          "blob": "b6f0967e4db27ed7df9c586654bfc736cd5b66a3"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f13-incidence.svg",
+          "blob": "fcd43f87f619991c2fb342d102ea5a2d9d77771d"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f13.svg",
+          "blob": "b1deb649468d020725a5b991c0bff69d5a8042f6"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f14-incidence.svg",
+          "blob": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f14.svg",
+          "blob": "0b7ff74da7a10380c7e516cde0c224bcdd251c00"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f15-incidence.svg",
+          "blob": "8651c321c00c339f67f8099c762a0de8c1a8d706"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f15.svg",
+          "blob": "e344b6f4fa4f872a88053f91f3ef1cc55c7d6d84"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f16-incidence.svg",
+          "blob": "6fde50ce85e725437d2629bfce860e60895cf4fd"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f16.svg",
+          "blob": "652e12a5dff577d07581bec9d301e4225b5416e6"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f17-incidence.svg",
+          "blob": "69c77c7000c06b26bba9eb6f3b8a3b39c38dcc8d"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f17.svg",
+          "blob": "46c8b1b4c4f127e00d6ddf1499ddf7e500cc4494"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f18-incidence.svg",
+          "blob": "4a2ea26f935d54d9f2d6bf88c41467b3c3184ed4"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f18.svg",
+          "blob": "c14930510654bd55ce560974273922d2bde52316"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f19-incidence.svg",
+          "blob": "167d0492393f6417e4dd43ad75187069725694aa"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f19.svg",
+          "blob": "0484fbfe67a3299986491efafe06fa9a7940646d"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f20-incidence.svg",
+          "blob": "43ff208617b418b3db33cf59cb6ec01b1abf746e"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f20.svg",
+          "blob": "736d7b02692669a1629f7597518ee7a188dd65da"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f21-incidence.svg",
+          "blob": "70b92c5d36a9b4b383ba45196fda309713439e98"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f21.svg",
+          "blob": "71bbb9fc746a859193a18bfc4f374726e536717f"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f22-incidence.svg",
+          "blob": "217e24e85ecdd631ba222c415450de42b18c10cc"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f22.svg",
+          "blob": "44e01db0389c5178da140337a1e8f69b339c671a"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f23-incidence.svg",
+          "blob": "4e62440b763b2601b1d63c64ce196d8fc81ffdeb"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/assets/m02-f23.svg",
+          "blob": "2d8d9eaf17c78ddbc0db1b9a729cdefc15d2a816"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/catalogue.ts",
+          "blob": "e87fad74950f4519ab60d38de2650a405d629412"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/evidence.ts",
+          "blob": "88f529988b5a0536823c5ac55024cbe5d22a4849"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/Figures.tsx",
+          "blob": "84a1ffb3ae56c3069be55da25237bd3f3da8f77b"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/Lab.tsx",
+          "blob": "f7f09cab90cd60ecb387b77a809f4ced1927c0a5"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/label-anchors-a.ts",
+          "blob": "3e42ab84ea096fa2217c321cb950384dd16c435b"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/label-anchors-b.ts",
+          "blob": "2d42cd93d7674507987cd1ee371adff423634f07"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/label-anchors-c.ts",
+          "blob": "0bad758a802d8f947d34271ac86e47afe9d751e5"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.css",
+          "blob": "f3d5d768e4f324b1f33b0f15fc21994f41266921"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/lesson.ts",
+          "blob": "0b82162f739f2798d2fa04d7727630ce95677d62"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/model.ts",
+          "blob": "c7b3566da0b3f6ff4fb9ddf07041ac87745e7d59"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/presentation.ts",
+          "blob": "2cb2826acb064b392699cdda54a3485c721c72a2"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/run.ts",
+          "blob": "d538528de8501f7a5604170eddc4d3a17952a89f"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/session.ts",
+          "blob": "4967fa628ddda63d211bee246f3c75d24072d3d2"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/share.ts",
+          "blob": "15ff1006f744f9b6d083bccee0e57d01867d7796"
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/topic.ts",
+          "blob": "6470d0d3eb48c06b4dbd0811a1e7cecd5e324d05"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/candidate/learning.spec.ts",
+          "blob": "eac4965e7046e5deb7ca696b74981dda45892801",
+          "titles": [
+            "M02 neutral prediction and static diagnostic admission",
+            "M02 protected study and retry do not grant independent credit",
+            "M02 six sections and narrow keyboard-accessible diagram controls"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/candidate/p2.spec.ts",
+          "blob": "04cafbdcacce6f103ac62da408f6ee779a5be973",
+          "titles": [
+            "M02-A001 full prediction, correction, saved record and completion",
+            "M02-A002 full prediction, correction, saved record and completion",
+            "M02-A003 full prediction, correction, saved record and completion",
+            "M02-A004 full prediction, correction, saved record and completion",
+            "M02-P001 permissible worked or formative response workflow",
+            "M02-P002 permissible worked or formative response workflow",
+            "M02-P003 permissible worked or formative response workflow",
+            "M02-P004 permissible worked or formative response workflow",
+            "M02-P005 permissible worked or formative response workflow",
+            "M02-P006 permissible worked or formative response workflow",
+            "M02-P007 permissible worked or formative response workflow",
+            "M02-P008 permissible worked or formative response workflow",
+            "M02-P009 permissible worked or formative response workflow",
+            "M02-P010 permissible worked or formative response workflow",
+            "M02-P011 permissible worked or formative response workflow",
+            "M02-P012 permissible worked or formative response workflow",
+            "M02-P013 permissible worked or formative response workflow",
+            "M02-P014 permissible worked or formative response workflow",
+            "M02-P015 permissible worked or formative response workflow",
+            "M02-P016 permissible worked or formative response workflow",
+            "keyboard diagram/list/response synchronization and zoom focus at narrow viewport",
+            "Explore case link invalid recovery, reset and undo, no stale result",
+            "actual browser storage failure reports unsaved and does not award completion",
+            "marker contrast, keyboard target sizes and responsive stage in both actual shell themes"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/p4a-browser.spec.ts",
+          "blob": "ef75a37a3bfbe54b8cf3fb6f543b387336a606bc",
+          "titles": [
+            "M02 protected reveals fail closed when learning history storage errors",
+            "M02 triangle explore observation saves into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/evidence.test.ts",
+          "blob": "b7280d43dfe9a332ad6fdeb5f210da3effe280a7",
+          "titles": [
+            "M02 evidence and links M02-F01 canonical share round trip",
+            "M02 evidence and links M02-F02 canonical share round trip",
+            "M02 evidence and links M02-F03 canonical share round trip",
+            "M02 evidence and links M02-F04 canonical share round trip",
+            "M02 evidence and links M02-F05 canonical share round trip",
+            "M02 evidence and links M02-F06 canonical share round trip",
+            "M02 evidence and links M02-F07 canonical share round trip",
+            "M02 evidence and links M02-F08 canonical share round trip",
+            "M02 evidence and links M02-F09 canonical share round trip",
+            "M02 evidence and links M02-F10 canonical share round trip",
+            "M02 evidence and links M02-F11 canonical share round trip",
+            "M02 evidence and links M02-F12 canonical share round trip",
+            "M02 evidence and links M02-F13 canonical share round trip",
+            "M02 evidence and links M02-F14 canonical share round trip",
+            "M02 evidence and links M02-F15 canonical share round trip",
+            "M02 evidence and links M02-F16 canonical share round trip",
+            "M02 evidence and links M02-F17 canonical share round trip",
+            "M02 evidence and links M02-F18 canonical share round trip",
+            "M02 evidence and links M02-F19 canonical share round trip",
+            "M02 evidence and links M02-F20 canonical share round trip",
+            "M02 evidence and links M02-F21 canonical share round trip",
+            "M02 evidence and links M02-F22 canonical share round trip",
+            "M02 evidence and links M02-F23 canonical share round trip",
+            "M02 evidence and links rejects invalid or oversized links",
+            "M02 evidence and links valid exact run round trip; invalid, protected and altered records blocked",
+            "M02 evidence and links guided prediction and observation are separate; wrong prediction not penalized",
+            "M02 evidence and links re-solve imported record and reject unsupported versions or changed result"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/learning.test.ts",
+          "blob": "1a06c27189beb20898ed85790b18b437f5db4999",
+          "titles": [
+            "M02 exact learning contracts six-section pinned content and all assets mapped by role",
+            "M02 exact learning contracts M02-P001 exact answer contract",
+            "M02 exact learning contracts M02-P002 exact answer contract",
+            "M02 exact learning contracts M02-P003 exact answer contract",
+            "M02 exact learning contracts M02-P004 exact answer contract",
+            "M02 exact learning contracts M02-P005 exact answer contract",
+            "M02 exact learning contracts M02-P006 exact answer contract",
+            "M02 exact learning contracts M02-P007 exact answer contract",
+            "M02 exact learning contracts M02-P008 exact answer contract",
+            "M02 exact learning contracts M02-P009 exact answer contract",
+            "M02 exact learning contracts M02-P010 exact answer contract",
+            "M02 exact learning contracts M02-P011 exact answer contract",
+            "M02 exact learning contracts M02-P012 exact answer contract",
+            "M02 exact learning contracts M02-P013 exact answer contract",
+            "M02 exact learning contracts M02-P014 exact answer contract",
+            "M02 exact learning contracts M02-P015 exact answer contract",
+            "M02 exact learning contracts M02-P016 exact answer contract",
+            "M02 exact learning contracts exact bounded signed integers",
+            "M02 exact learning contracts all seven possible anchors in the ternary and quaternary guided cases"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/model.test.ts",
+          "blob": "080ddbcc91dc3015a0f2376ead3894bf34ac4691",
+          "titles": [
+            "M02 independent fixture comparison M02-F01 exact reference fields",
+            "M02 independent fixture comparison M02-F02 exact reference fields",
+            "M02 independent fixture comparison M02-F03 exact reference fields",
+            "M02 independent fixture comparison M02-F04 exact reference fields",
+            "M02 independent fixture comparison M02-F05 exact reference fields",
+            "M02 independent fixture comparison M02-F06 exact reference fields",
+            "M02 independent fixture comparison M02-F07 exact reference fields",
+            "M02 independent fixture comparison M02-F08 exact reference fields",
+            "M02 independent fixture comparison M02-F09 exact reference fields",
+            "M02 independent fixture comparison M02-F10 exact reference fields",
+            "M02 independent fixture comparison M02-F11 exact reference fields",
+            "M02 independent fixture comparison M02-F12 exact reference fields",
+            "M02 independent fixture comparison M02-F13 exact reference fields",
+            "M02 independent fixture comparison M02-F14 exact reference fields",
+            "M02 independent fixture comparison M02-F15 exact reference fields",
+            "M02 independent fixture comparison M02-F16 exact reference fields",
+            "M02 independent fixture comparison M02-F17 exact reference fields",
+            "M02 independent fixture comparison M02-F18 exact reference fields",
+            "M02 independent fixture comparison M02-F19 exact reference fields",
+            "M02 independent fixture comparison M02-F20 exact reference fields",
+            "M02 independent fixture comparison M02-F21 exact reference fields",
+            "M02 independent fixture comparison M02-F22 exact reference fields",
+            "M02 independent fixture comparison M02-F23 exact reference fields",
+            "M02 independent fixture comparison M02-F01 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F02 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F03 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F04 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F05 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F06 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F07 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F08 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F09 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F10 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F11 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F12 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F13 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F14 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F15 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F16 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F17 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F18 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F19 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F20 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F21 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F22 independent incidence and relabel invariance",
+            "M02 independent fixture comparison M02-F23 independent incidence and relabel invariance",
+            "M02 independent fixture comparison strict snapshot and no arbitrary topology admission",
+            "M02 independent fixture comparison rejects malformed incidence records",
+            "M02 independent fixture comparison immutable static identity, no cursor/query",
+            "M02 independent fixture comparison latest request wins and diagnostics cannot be saved as runs"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/p2-evidence.test.ts",
+          "blob": "e607b2e413bf0adb31080196ba4fb86b903b04c7",
+          "titles": [
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) M02-A001 all required captures, exact completion and backup",
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) M02-A002 all required captures, exact completion and backup",
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) M02-A003 all required captures, exact completion and backup",
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) M02-A004 all required captures, exact completion and backup",
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) Explore valid observation, separate diagnostic, no protected or invalid capture",
+            "M02 P2 formative evidence (mocked shared transaction, real re-solve and codec) failed shared transaction rejects without success/credit"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/p2.test.ts",
+          "blob": "5f110e249abd686bd04525be098a8b5cd0ee9eab",
+          "titles": [
+            "M02 P2 scientific and response regression independent topology 0",
+            "M02 P2 scientific and response regression independent topology 1",
+            "M02 P2 scientific and response regression independent topology 2",
+            "M02 P2 scientific and response regression independent topology 3",
+            "M02 P2 scientific and response regression independent topology 4",
+            "M02 P2 scientific and response regression independent topology 5",
+            "M02 P2 scientific and response regression independent topology 6",
+            "M02 P2 scientific and response regression independent topology 7",
+            "M02 P2 scientific and response regression independent topology 8",
+            "M02 P2 scientific and response regression independent topology 9",
+            "M02 P2 scientific and response regression independent topology 10",
+            "M02 P2 scientific and response regression independent topology 11",
+            "M02 P2 scientific and response regression independent topology 12",
+            "M02 P2 scientific and response regression independent topology 13",
+            "M02 P2 scientific and response regression independent topology 14",
+            "M02 P2 scientific and response regression independent topology 15",
+            "M02 P2 scientific and response regression independent topology 16",
+            "M02 P2 scientific and response regression independent topology 17",
+            "M02 P2 scientific and response regression independent topology 18",
+            "M02 P2 scientific and response regression independent topology 19",
+            "M02 P2 scientific and response regression independent topology 20",
+            "M02 P2 scientific and response regression independent topology 21",
+            "M02 P2 scientific and response regression independent topology 22",
+            "M02 P2 scientific and response regression independent topology 23",
+            "M02 P2 scientific and response regression independent topology 24",
+            "M02 P2 scientific and response regression independent topology 25",
+            "M02 P2 scientific and response regression independent topology 26",
+            "M02 P2 scientific and response regression independent topology 27",
+            "M02 P2 scientific and response regression independent topology 28",
+            "M02 P2 scientific and response regression independent topology 29",
+            "M02 P2 scientific and response regression independent topology 30",
+            "M02 P2 scientific and response regression independent topology 31",
+            "M02 P2 scientific and response regression independent topology 32",
+            "M02 P2 scientific and response regression independent topology 33",
+            "M02 P2 scientific and response regression independent topology 34",
+            "M02 P2 scientific and response regression independent topology 35",
+            "M02 P2 scientific and response regression independent topology 36",
+            "M02 P2 scientific and response regression independent topology 37",
+            "M02 P2 scientific and response regression independent topology 38",
+            "M02 P2 scientific and response regression independent topology 39",
+            "M02 P2 scientific and response regression independent topology 40",
+            "M02 P2 scientific and response regression independent topology 41",
+            "M02 P2 scientific and response regression independent topology 42",
+            "M02 P2 scientific and response regression independent topology 43",
+            "M02 P2 scientific and response regression independent topology 44",
+            "M02 P2 scientific and response regression independent topology 45",
+            "M02 P2 scientific and response regression independent topology 46",
+            "M02 P2 scientific and response regression independent topology 47",
+            "M02 P2 scientific and response regression independent topology 48",
+            "M02 P2 scientific and response regression independent topology 49",
+            "M02 P2 scientific and response regression independent topology 50",
+            "M02 P2 scientific and response regression independent topology 51",
+            "M02 P2 scientific and response regression independent topology 52",
+            "M02 P2 scientific and response regression independent topology 53",
+            "M02 P2 scientific and response regression independent topology 54",
+            "M02 P2 scientific and response regression independent topology 55",
+            "M02 P2 scientific and response regression independent topology 56",
+            "M02 P2 scientific and response regression independent topology 57",
+            "M02 P2 scientific and response regression independent topology 58",
+            "M02 P2 scientific and response regression independent topology 59",
+            "M02 P2 scientific and response regression independent topology 60",
+            "M02 P2 scientific and response regression independent topology 61",
+            "M02 P2 scientific and response regression independent topology 62",
+            "M02 P2 scientific and response regression independent topology 63",
+            "M02 P2 scientific and response regression independent topology 64",
+            "M02 P2 scientific and response regression independent topology 65",
+            "M02 P2 scientific and response regression independent topology 66",
+            "M02 P2 scientific and response regression independent topology 67",
+            "M02 P2 scientific and response regression independent topology 68",
+            "M02 P2 scientific and response regression independent topology 69",
+            "M02 P2 scientific and response regression independent topology 70",
+            "M02 P2 scientific and response regression independent topology 71",
+            "M02 P2 scientific and response regression independent topology 72",
+            "M02 P2 scientific and response regression independent topology 73",
+            "M02 P2 scientific and response regression independent topology 74",
+            "M02 P2 scientific and response regression independent topology 75",
+            "M02 P2 scientific and response regression independent topology 76",
+            "M02 P2 scientific and response regression independent topology 77",
+            "M02 P2 scientific and response regression independent topology 78",
+            "M02 P2 scientific and response regression independent topology 79",
+            "M02 P2 scientific and response regression independent topology 80",
+            "M02 P2 scientific and response regression independent topology 81",
+            "M02 P2 scientific and response regression independent topology 82",
+            "M02 P2 scientific and response regression independent topology 83",
+            "M02 P2 scientific and response regression independent topology 84",
+            "M02 P2 scientific and response regression independent topology 85",
+            "M02 P2 scientific and response regression independent topology 86",
+            "M02 P2 scientific and response regression independent topology 87",
+            "M02 P2 scientific and response regression independent topology 88",
+            "M02 P2 scientific and response regression independent topology 89",
+            "M02 P2 scientific and response regression independent topology 90",
+            "M02 P2 scientific and response regression independent topology 91",
+            "M02 P2 scientific and response regression independent topology 92",
+            "M02 P2 scientific and response regression independent topology 93",
+            "M02 P2 scientific and response regression independent topology 94",
+            "M02 P2 scientific and response regression independent topology 95",
+            "M02 P2 scientific and response regression independent topology 96",
+            "M02 P2 scientific and response regression independent topology 97",
+            "M02 P2 scientific and response regression independent topology 98",
+            "M02 P2 scientific and response regression independent topology 99",
+            "M02 P2 scientific and response regression independent topology 100",
+            "M02 P2 scientific and response regression independent topology 101",
+            "M02 P2 scientific and response regression independent topology 102",
+            "M02 P2 scientific and response regression independent topology 103",
+            "M02 P2 scientific and response regression independent topology 104",
+            "M02 P2 scientific and response regression independent topology 105",
+            "M02 P2 scientific and response regression independent topology 106",
+            "M02 P2 scientific and response regression independent topology 107",
+            "M02 P2 scientific and response regression independent topology 108",
+            "M02 P2 scientific and response regression independent topology 109",
+            "M02 P2 scientific and response regression independent topology 110",
+            "M02 P2 scientific and response regression independent topology 111",
+            "M02 P2 scientific and response regression independent topology 112",
+            "M02 P2 scientific and response regression independent topology 113",
+            "M02 P2 scientific and response regression independent topology 114",
+            "M02 P2 scientific and response regression independent topology 115",
+            "M02 P2 scientific and response regression independent topology 116",
+            "M02 P2 scientific and response regression independent topology 117",
+            "M02 P2 scientific and response regression independent topology 118",
+            "M02 P2 scientific and response regression independent topology 119",
+            "M02 P2 scientific and response regression independent topology 120",
+            "M02 P2 scientific and response regression independent topology 121",
+            "M02 P2 scientific and response regression independent topology 122",
+            "M02 P2 scientific and response regression independent topology 123",
+            "M02 P2 scientific and response regression independent topology 124",
+            "M02 P2 scientific and response regression independent topology 125",
+            "M02 P2 scientific and response regression independent topology 126",
+            "M02 P2 scientific and response regression independent topology 127",
+            "M02 P2 scientific and response regression independent topology 128",
+            "M02 P2 scientific and response regression independent topology 129",
+            "M02 P2 scientific and response regression independent topology 130",
+            "M02 P2 scientific and response regression independent topology 131",
+            "M02 P2 scientific and response regression independent topology 132",
+            "M02 P2 scientific and response regression independent topology 133",
+            "M02 P2 scientific and response regression independent topology 134",
+            "M02 P2 scientific and response regression independent topology 135",
+            "M02 P2 scientific and response regression independent topology 136",
+            "M02 P2 scientific and response regression independent topology 137",
+            "M02 P2 scientific and response regression independent topology 138",
+            "M02 P2 scientific and response regression independent topology 139",
+            "M02 P2 scientific and response regression independent topology 140",
+            "M02 P2 scientific and response regression independent topology 141",
+            "M02 P2 scientific and response regression independent topology 142",
+            "M02 P2 scientific and response regression independent topology 143",
+            "M02 P2 scientific and response regression independent topology 144",
+            "M02 P2 scientific and response regression independent topology 145",
+            "M02 P2 scientific and response regression independent topology 146",
+            "M02 P2 scientific and response regression independent topology 147",
+            "M02 P2 scientific and response regression independent topology 148",
+            "M02 P2 scientific and response regression independent topology 149",
+            "M02 P2 scientific and response regression independent topology 150",
+            "M02 P2 scientific and response regression independent topology 151",
+            "M02 P2 scientific and response regression independent topology 152",
+            "M02 P2 scientific and response regression independent topology 153",
+            "M02 P2 scientific and response regression independent topology 154",
+            "M02 P2 scientific and response regression independent topology 155",
+            "M02 P2 scientific and response regression independent topology 156",
+            "M02 P2 scientific and response regression independent topology 157",
+            "M02 P2 scientific and response regression independent topology 158",
+            "M02 P2 scientific and response regression independent topology 159",
+            "M02 P2 scientific and response regression independent topology 160",
+            "M02 P2 scientific and response regression independent topology 161",
+            "M02 P2 scientific and response regression independent topology 162",
+            "M02 P2 scientific and response regression independent topology 163",
+            "M02 P2 scientific and response regression independent topology 164",
+            "M02 P2 scientific and response regression independent topology 165",
+            "M02 P2 scientific and response regression independent topology 166",
+            "M02 P2 scientific and response regression independent topology 167",
+            "M02 P2 scientific and response regression independent topology 168",
+            "M02 P2 scientific and response regression independent topology 169",
+            "M02 P2 scientific and response regression independent topology 170",
+            "M02 P2 scientific and response regression independent topology 171",
+            "M02 P2 scientific and response regression independent topology 172",
+            "M02 P2 scientific and response regression independent topology 173",
+            "M02 P2 scientific and response regression independent topology 174",
+            "M02 P2 scientific and response regression independent topology 175",
+            "M02 P2 scientific and response regression independent topology 176",
+            "M02 P2 scientific and response regression independent topology 177",
+            "M02 P2 scientific and response regression independent topology 178",
+            "M02 P2 scientific and response regression independent topology 179",
+            "M02 P2 scientific and response regression independent topology 180",
+            "M02 P2 scientific and response regression independent topology 181",
+            "M02 P2 scientific and response regression independent topology 182",
+            "M02 P2 scientific and response regression independent topology 183",
+            "M02 P2 scientific and response regression independent topology 184",
+            "M02 P2 scientific and response regression independent topology 185",
+            "M02 P2 scientific and response regression independent topology 186",
+            "M02 P2 scientific and response regression independent topology 187",
+            "M02 P2 scientific and response regression independent topology 188",
+            "M02 P2 scientific and response regression independent topology 189",
+            "M02 P2 scientific and response regression independent topology 190",
+            "M02 P2 scientific and response regression independent topology 191",
+            "M02 P2 scientific and response regression independent topology 192",
+            "M02 P2 scientific and response regression independent topology 193",
+            "M02 P2 scientific and response regression independent topology 194",
+            "M02 P2 scientific and response regression independent topology 195",
+            "M02 P2 scientific and response regression independent topology 196",
+            "M02 P2 scientific and response regression independent topology 197",
+            "M02 P2 scientific and response regression independent topology 198",
+            "M02 P2 scientific and response regression independent topology 199",
+            "M02 P2 scientific and response regression M02-F05 independent rank and finite feasibility",
+            "M02 P2 scientific and response regression M02-F14 independent rank and finite feasibility",
+            "M02 P2 scientific and response regression M02-F23 independent rank and finite feasibility",
+            "M02 P2 scientific and response regression M02-F07 independent rank and finite feasibility",
+            "M02 P2 scientific and response regression inconsistent guide has larger augmented rank; detached cases never have assembly mobility",
+            "M02 P2 scientific and response regression M02-P001 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P002 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P003 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P004 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P005 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P006 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P007 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P008 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P009 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P010 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P011 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P012 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P013 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P014 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P015 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression M02-P016 exact independent answer mapping and tamper rejection",
+            "M02 P2 scientific and response regression no protected case is in initial Explore; neutral guided names and prompts",
+            "M02 P2 scientific and response regression synchronized selection, toggle and illegal IDs are separate from science",
+            "M02 P2 scientific and response regression M02-F01 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F02 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F03 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F04 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F05 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F06 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F07 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F08 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F09 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F10 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F11 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F12 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F13 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F14 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F15 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F16 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F17 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F18 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F19 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F20 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F21 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F22 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression M02-F23 exact original labels and role allowlist",
+            "M02 P2 scientific and response regression all 53 assets explicitly mapped, seven instructional figures excluded from prompt routing",
+            "M02 P2 scientific and response regression all alternative common-pin stars reject extra, duplicate, self and nonmember connections",
+            "M02 P2 scientific and response regression deferred stale admission, invalid recovery, undo and reset"
+          ]
+        },
+        {
+          "path": "topics/M02-mobility-mechanisms/tests/p4a-evidence.test.ts",
+          "blob": "9c56a48aafe8889a4f0f52bfa926b652110195f7",
+          "titles": [
+            "M02 WP03 planar evidence, adversarial, and CSV checks projects exact triangle geometry on metric cases, omits non-triangle/infeasible diagrams, and rejects tampered/protected records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "directory": "M03-four-bar",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M03 (Four-bar linkage) — P4A-R2 evaluation candidate scope",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 25,
+      "svgPassCount": 14,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "M03-planar-four-bar-exact",
+          "version": "1.3.0-draft"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "files": [
+        {
+          "path": "topics/M03-four-bar/assessment.ts",
+          "blob": "f0b5af43a4317617f45c8ab517d3043b73b3a88f"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/anatomy.svg",
+          "blob": "c0d3c243bf32164f13712d47e2d2e70ed441ac2f"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/assessment-roles-alternate.svg",
+          "blob": "948bdf91c65a28547f3ba2bd2249c99948464c8a"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/assessment-roles-primary.svg",
+          "blob": "787f54f1f7b425f420486bd3af8a9d5ec29dcba2"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/branches.svg",
+          "blob": "4eb8d56cc366c6747a44b0dd53a90cc1c02cec94"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/circle-construction.svg",
+          "blob": "a39c30610f73f8ec2512bfbf3a8d07ed761aa191"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/closure.svg",
+          "blob": "b83d291e70cf5226d243e9edf8839a270b018056"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/events.svg",
+          "blob": "ff662aaaff40f586bc559306643ec34219687368"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/inversions.svg",
+          "blob": "34f93362478177ab6ca0b13e9a9848c5bf408f43"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/loci.svg",
+          "blob": "5261bdcdb7c36ed5281f8309c20d8e065f381400"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/practice-centres.svg",
+          "blob": "2f42a716a30827322be3e9001e6a07e9c884efb9"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/reachable-range.svg",
+          "blob": "2ab4c2b4277bb249ba85b5fd0e34c0f9b6254ce0"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/special-cases.svg",
+          "blob": "e5a00eafb29ecd8389b5fd7d5e1bd75cd1d8246e"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/transmission.svg",
+          "blob": "3c8458877fd04ef05524ec6d640ad937444d49fe"
+        },
+        {
+          "path": "topics/M03-four-bar/assets/vector-loop.svg",
+          "blob": "e0c0835a35d1a124290c08759897d858fa4a285d"
+        },
+        {
+          "path": "topics/M03-four-bar/domain.ts",
+          "blob": "0a24cdbd10031ffc6ac44de5081aa5d98fc5430b"
+        },
+        {
+          "path": "topics/M03-four-bar/evidence.ts",
+          "blob": "ff379f468b051e5252eb5b7262002a7fff009197"
+        },
+        {
+          "path": "topics/M03-four-bar/Figures.tsx",
+          "blob": "0d70f88e7a7bd3100bfeb790f5070ef746597b84"
+        },
+        {
+          "path": "topics/M03-four-bar/Lab.tsx",
+          "blob": "05979ff6311f65f27ac166615219ba94a9718a79"
+        },
+        {
+          "path": "topics/M03-four-bar/lesson.css",
+          "blob": "a10749292c779037af4c09fb97a36874333abd17"
+        },
+        {
+          "path": "topics/M03-four-bar/lesson.ts",
+          "blob": "60d30ab6dce54941b33309f1a3a784a512c5d51f"
+        },
+        {
+          "path": "topics/M03-four-bar/model.ts",
+          "blob": "f9fdd81fa8ad122f8f1da9c8f91553ed432b587f"
+        },
+        {
+          "path": "topics/M03-four-bar/sampling.ts",
+          "blob": "a344c262f2c035299211e5e5395d45a4117c3148"
+        },
+        {
+          "path": "topics/M03-four-bar/session.ts",
+          "blob": "813e0c142ae2e23f0246f4a7ae86328736c4a4e4"
+        },
+        {
+          "path": "topics/M03-four-bar/topic.ts",
+          "blob": "459a82b4d3a016cde25ff64a3cfa5fbd4d5618f1"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M03-four-bar/tests/candidate-browser/m03.spec.ts",
+          "blob": "7e31264098150fdc6fad8bc75a7ff8f9a8a1124a",
+          "titles": [
+            "M03 candidate intro renders the native lesson",
+            "M03 candidate concepts renders the native lesson",
+            "M03 candidate experiment renders the native lesson",
+            "M03 candidate solve renders the native lesson",
+            "M03 candidate assessment renders the native lesson",
+            "M03 candidate summary renders the native lesson",
+            "M03 guided prediction masks computed outputs until explicit commit",
+            "M03 stale edits, exact event stop, seam and invalid cursor",
+            "M03 primary/alternate assessment reveals no initial answers and uses formative check",
+            "M03 keyboard navigation and narrow viewport accessibility",
+            "M03 protected reveal and guided case fail closed on learning history storage failure"
+          ]
+        },
+        {
+          "path": "topics/M03-four-bar/tests/p4a-browser.spec.ts",
+          "blob": "b5d842b48b158fe1dc905aef61fc882f2b3ac01b",
+          "titles": [
+            "M03 protected reveals fail closed when learning history storage errors",
+            "M03 explore run saves into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M03-four-bar/tests/lattice-owner.test.mjs",
+          "blob": "3c1d03661db1970e94fc104e64baffc6fbc7cc8b",
+          "titles": [
+            "M03 lattice current and historical scientific records retains exact fixture inventories",
+            "M03 lattice current and historical scientific records R01",
+            "M03 lattice current and historical scientific records R02",
+            "M03 lattice current and historical scientific records R03",
+            "M03 lattice current and historical scientific records R04",
+            "M03 lattice current and historical scientific records R05",
+            "M03 lattice current and historical scientific records R06",
+            "M03 lattice current and historical scientific records R07",
+            "M03 lattice current and historical scientific records R08",
+            "M03 lattice current and historical scientific records R09",
+            "M03 lattice current and historical scientific records P002",
+            "M03 lattice current and historical scientific records P003+",
+            "M03 lattice current and historical scientific records P003-",
+            "M03 lattice current and historical scientific records P003-offset-",
+            "M03 lattice current and historical scientific records P004",
+            "M03 lattice current and historical scientific records P006",
+            "M03 lattice current and historical scientific records A004-0",
+            "M03 lattice current and historical scientific records A004-180",
+            "M03 lattice current and historical scientific records A004-P=A",
+            "M03 lattice current and historical scientific records A005/P007",
+            "M03 lattice current and historical scientific records A005/P007-alt",
+            "M03 lattice current and historical scientific records A006/P008-start",
+            "M03 lattice current and historical scientific records A006/P008-i1",
+            "M03 lattice current and historical scientific records A006/P008-i3",
+            "M03 lattice current and historical scientific records A006/P008-alt-start",
+            "M03 lattice current and historical scientific records A006/P008-alt-i1",
+            "M03 lattice current and historical scientific records A006/P008-alt-i3",
+            "M03 lattice current and historical scientific records A007/P009+",
+            "M03 lattice current and historical scientific records A007/P009-",
+            "M03 lattice current and historical scientific records A007/P009-invalid",
+            "M03 lattice current and historical scientific records A007/P009-alt+",
+            "M03 lattice current and historical scientific records A007/P009-alt-",
+            "M03 lattice current and historical scientific records A007/P009-alt-invalid",
+            "M03 lattice current and historical scientific records A008/P010-A",
+            "M03 lattice current and historical scientific records A008/P010-mid",
+            "M03 lattice current and historical scientific records A008/P010-alt-A",
+            "M03 lattice current and historical scientific records A008/P010-alt-mid",
+            "M03 lattice current and historical scientific records R01-rocker",
+            "M03 lattice current and historical scientific records G=0",
+            "M03 lattice current and historical scientific records G=-5",
+            "M03 lattice current and historical scientific records A002-impossible",
+            "M03 lattice current and historical scientific records A002-degenerate",
+            "M03 lattice current and historical scientific records Concept-impossible",
+            "M03 lattice current and historical scientific records Concept-strict",
+            "M03 lattice current and historical scientific records R08-coincidence",
+            "M03 lattice current and historical scientific records A003-reverse",
+            "M03 lattice current and historical scientific records R04-upper",
+            "M03 lattice current and historical scientific records R05-upper",
+            "M03 lattice current and historical scientific records R06-pi",
+            "M03 lattice current and historical scientific records R07-zero",
+            "M03 lattice current and historical scientific records R07-pi",
+            "M03 lattice current and historical scientific records A003-R05-180",
+            "M03 lattice current and historical scientific records A001-R04-lower",
+            "M03 lattice current and historical scientific records R09-offset-minus",
+            "M03 lattice current and historical scientific records P010-primary-B",
+            "M03 lattice current and historical scientific records P010-alternate-B",
+            "M03 lattice current and historical scientific records P008-new-primary-impossible",
+            "M03 lattice current and historical scientific records P008-new-primary-change",
+            "M03 lattice current and historical scientific records P008-new-primary-nonGrashof",
+            "M03 lattice current and historical scientific records P008-new-alt-degenerate",
+            "M03 lattice current and historical scientific records P008-new-alt-change",
+            "M03 lattice current and historical scientific records P008-new-alt-nonGrashof",
+            "M03 lattice current and historical scientific records M03-V001",
+            "M03 lattice current and historical scientific records M03-V002",
+            "M03 lattice current and historical scientific records M03-V003",
+            "M03 lattice current and historical scientific records M03-V004",
+            "M03 lattice current and historical scientific records M03-V005",
+            "M03 lattice current and historical scientific records M03-V006",
+            "M03 lattice current and historical scientific records M03-V007",
+            "M03 lattice current and historical scientific records M03-V008",
+            "M03 lattice current and historical scientific records M03-V009",
+            "M03 lattice current and historical scientific records M03-V010",
+            "M03 lattice current and historical scientific records M03-V011",
+            "M03 lattice current and historical scientific records M03-V012",
+            "M03 lattice current and historical scientific records M03-V013",
+            "M03 lattice current and historical scientific records M03-V014",
+            "M03 lattice current and historical scientific records M03-V015",
+            "M03 lattice current and historical scientific records M03-V016",
+            "M03 lattice current and historical scientific records M03-V017",
+            "M03 lattice current and historical scientific records M03-V018",
+            "M03 lattice current and historical scientific records M03-V019",
+            "M03 lattice current and historical scientific records M03-V020",
+            "M03 lattice current and historical scientific records M03-V021",
+            "M03 lattice current and historical scientific records M03-V022",
+            "M03 lattice current and historical scientific records M03-V023",
+            "M03 lattice current and historical scientific records M03-V024",
+            "M03 owner identity and adversaries rejects an off-grid length and unknown field",
+            "M03 owner identity and adversaries requires regenerated immutable admission for cloned records",
+            "M03 owner identity and adversaries keeps cursor separate and checks the seam",
+            "M03 owner identity and adversaries does not supply a pose at coincident centres"
+          ]
+        },
+        {
+          "path": "topics/M03-four-bar/tests/p2-repair.test.mjs",
+          "blob": "0a215b8277706c728a6da8553d6bede05e1ef137",
+          "titles": [
+            "M03 P2-R owner and runtime contracts compares every current and historical scientific reference record",
+            "M03 P2-R owner and runtime contracts verifies 18 Watt geometries and 72 windows against independent bearings",
+            "M03 P2-R owner and runtime contracts uses real shared admission, masks stale edits and respects events, seam and sampling",
+            "M03 P2-R owner and runtime contracts checks all primary and alternate answers and re-solves formative evidence without independence claims"
+          ]
+        },
+        {
+          "path": "topics/M03-four-bar/tests/p4a-evidence.test.ts",
+          "blob": "52ea69ed939395d672873e4350ee2645d887f993",
+          "titles": [
+            "M03 WP03 planar evidence and export checks projects valid four-bar planar diagram, preserves CSV/JSON run identity, and rejects tampered/malformed records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "directory": "M04-single-slider-crank-inversions",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M04 (Single-slider crank inversions) — P4A-R2 evaluation candidate scope",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 27,
+      "svgPassCount": 16,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "m04-rrrp-position",
+          "version": "0.1.0"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "files": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-chain.svg",
+          "blob": "57fe12ff082f763c3fb4a5910b67752524d71d1f"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-crank.svg",
+          "blob": "832665f0052fb6b93fccc5888c9120500adde7e5"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-frame.svg",
+          "blob": "1c002a2c76a9ed2e089034257c5c50f4b5b364b9"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-rod.svg",
+          "blob": "15a8c74c886e0f758b6316b7378436cc34e38066"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f01-slider.svg",
+          "blob": "15ce890e7472fb8fb6d220aee82a329ebf45f177"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f02-centered.svg",
+          "blob": "3c5add465f3e8764b631676bf3d810bd573ba6ad"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f02-offset-roots.svg",
+          "blob": "bd336f894c2dc0eab83d1a53e4a0e4132911c59a"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-crank-projection.svg",
+          "blob": "b50ee6dc9ca060129b2e9a894f38efc974603367"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-rod-projection.svg",
+          "blob": "ebe4bf2e521f2ac585f08a220172dadb69a00ff2"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f03-slider-projection.svg",
+          "blob": "4430609ff1a327df59e8642eb1b1bdcf8d8d56ae"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-centered-stroke.svg",
+          "blob": "8ef5bde5b708b0cce44ccb6265a9fdbc6b489066"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-coincidence.svg",
+          "blob": "eeea88c091825ff4ce2434e684c6216df2b34cda"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-feasibility.svg",
+          "blob": "94f290c6d17a9bd71e428e68464c920c6bfdd3f9"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/f04-offset-stroke.svg",
+          "blob": "a72868e5ac81ea31fc1bbda6d4129d25e00f08c3"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/p005-offset.svg",
+          "blob": "5673829e55ab5eb7d0acd28dcf2f0f94f3807311"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/assets/p011-neutral.svg",
+          "blob": "ff60e3ba37987338ceb675d6d62314c3b1abd552"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/evidence.ts",
+          "blob": "8ca5ea3b0094ddb0e3dc99dcdc519bd6d23a4a03"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/figures.ts",
+          "blob": "0bc7e19bb13cf8928f50c378a9ae34c345f70884"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/Lab.tsx",
+          "blob": "a851687d9b4ad8094d293c217221353a86553b94"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.css",
+          "blob": "e8f17f4153aeb0ba64cf904490f0a9ebf7c16ffc"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/lesson.ts",
+          "blob": "5402a93a62074e2cd48e465cff620fec6322625c"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/model.ts",
+          "blob": "6c5329c79f6db88af5aa4b17c39f0cb88c326b0c"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/numeric.ts",
+          "blob": "e28d5efa740818eb1d2c048077e69bcdb387995a"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/run.ts",
+          "blob": "16679ef28ade467a9160632af678328e2f8a63b6"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/session.ts",
+          "blob": "7723231bd32c0872214332ee6ed44e8c097d4dc5"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tasks.ts",
+          "blob": "d0e20509064240660620b4815141056b13a28f58"
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/topic.ts",
+          "blob": "abdfea61166450236f78e4c9c732c92118c3b3c4"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/candidate-browser.spec.ts",
+          "blob": "45dddbf5bb2d9680fb009945407d1102e738895f",
+          "titles": [
+            "candidate exact cursor, pose capture and stale dimension invalidation",
+            "candidate assessment reveals only on explicit request",
+            "guided prediction gate and four matched-frame observations",
+            "assessment response is formative and persists across question navigation",
+            "paused export is disabled on dirty edits and grid download is explicit"
+          ]
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/p4a-browser.spec.ts",
+          "blob": "d2f296bba3b9e0e6c7134983600d9139d032d7f1",
+          "titles": [
+            "M04 protected reveals fail closed when learning history storage errors",
+            "M04 experiment saves paused position into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/lesson.test.ts",
+          "blob": "47458ed212a1f9922e4b277f3ad84855e92ed059",
+          "titles": [
+            "M04 B06 content identity and role separation keeps all six routes, 21 problems, four activities and sixteen asset references",
+            "M04 B06 content identity and role separation keeps the neutral assessment artwork in the question and the solutions separate"
+          ]
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/model.test.ts",
+          "blob": "b8665abc8be144dd126841d8f739b505380a4178",
+          "titles": [
+            "Pinned reference status and signed travel projection preserves the 35 groups and 120 original grouped records",
+            "Pinned reference status and signed travel projection F01 F01a row 0",
+            "Pinned reference status and signed travel projection F01 F01b row 1",
+            "Pinned reference status and signed travel projection F02 F02a row 0",
+            "Pinned reference status and signed travel projection F02 F02b row 1",
+            "Pinned reference status and signed travel projection F03 F03a row 0",
+            "Pinned reference status and signed travel projection F03 F03b row 1",
+            "Pinned reference status and signed travel projection F04 F04 row 0",
+            "Pinned reference status and signed travel projection F05 F05 row 0",
+            "Pinned reference status and signed travel projection F06 F06-event-1--1 row 0",
+            "Pinned reference status and signed travel projection F06 F06-event-1-1 row 1",
+            "Pinned reference status and signed travel projection F06 F06-event-2--1 row 2",
+            "Pinned reference status and signed travel projection F06 F06-event-2-1 row 3",
+            "Pinned reference status and signed travel projection F06 F06-event-3--1 row 4",
+            "Pinned reference status and signed travel projection F06 F06-event-3-1 row 5",
+            "Pinned reference status and signed travel projection F06 F06-event-4--1 row 6",
+            "Pinned reference status and signed travel projection F06 F06-event-4-1 row 7",
+            "Pinned reference status and signed travel projection F07 F07 row 0",
+            "Pinned reference status and signed travel projection F08 F08-replacement row 0",
+            "Pinned reference status and signed travel projection F09 F09 row 0",
+            "Pinned reference status and signed travel projection F10 F10 row 0",
+            "Pinned reference status and signed travel projection F11 F11 row 0",
+            "Pinned reference status and signed travel projection F12 F12 row 0",
+            "Pinned reference status and signed travel projection F13 F13 row 0",
+            "Pinned reference status and signed travel projection F14 F14 row 0",
+            "Pinned reference status and signed travel projection F15 F15 row 0",
+            "Pinned reference status and signed travel projection F16 F16 row 0",
+            "Pinned reference status and signed travel projection F17 F17 row 0",
+            "Pinned reference status and signed travel projection F18 F18a row 0",
+            "Pinned reference status and signed travel projection F18 F18b row 1",
+            "Pinned reference status and signed travel projection F19 F19 row 0",
+            "Pinned reference status and signed travel projection F22 F22 row 0",
+            "Pinned reference status and signed travel projection F23 F23-swing row 0",
+            "Pinned reference status and signed travel projection F24 F24-outer row 0",
+            "Pinned reference status and signed travel projection F24 F24-inner row 1",
+            "Pinned reference status and signed travel projection F25 F25 row 0",
+            "Pinned reference status and signed travel projection F26 F26a row 0",
+            "Pinned reference status and signed travel projection F26 F26b row 1",
+            "Pinned reference status and signed travel projection F27 F27a row 0",
+            "Pinned reference status and signed travel projection F27 F27b row 1",
+            "Pinned reference status and signed travel projection F28 F28 row 0",
+            "Pinned reference status and signed travel projection F29 F29 row 0",
+            "Pinned reference status and signed travel projection F30 F30-outer row 0",
+            "Pinned reference status and signed travel projection F30 F30-inner row 1",
+            "Pinned reference status and signed travel projection F31 F31 row 0",
+            "Pinned reference status and signed travel projection F32 F32 row 0",
+            "Pinned reference status and signed travel projection F32 F32 row 1",
+            "Pinned reference status and signed travel projection F32 F32 row 2",
+            "Pinned reference status and signed travel projection F32 F32 row 3",
+            "Pinned reference status and signed travel projection F32 F32 row 4",
+            "Pinned reference status and signed travel projection F32 F32 row 5",
+            "Pinned reference status and signed travel projection F32 F32 row 6",
+            "Pinned reference status and signed travel projection F32 F32 row 7",
+            "Pinned reference status and signed travel projection F32 F32 row 8",
+            "Pinned reference status and signed travel projection F32 F32 row 9",
+            "Pinned reference status and signed travel projection F32 F32 row 10",
+            "Pinned reference status and signed travel projection F32 F32 row 11",
+            "Pinned reference status and signed travel projection F32 F32 row 12",
+            "Pinned reference status and signed travel projection F32 F32 row 13",
+            "Pinned reference status and signed travel projection F32 F32 row 14",
+            "Pinned reference status and signed travel projection F32 F32 row 15",
+            "Pinned reference status and signed travel projection F32 F32 row 16",
+            "Pinned reference status and signed travel projection F32 F32 row 17",
+            "Pinned reference status and signed travel projection F32 F32 row 18",
+            "Pinned reference status and signed travel projection F32 F32 row 19",
+            "Pinned reference status and signed travel projection F32 F32 row 20",
+            "Pinned reference status and signed travel projection F32 F32 row 21",
+            "Pinned reference status and signed travel projection F32 F32 row 22",
+            "Pinned reference status and signed travel projection F32 F32 row 23",
+            "Pinned reference status and signed travel projection F32 F32 row 24",
+            "Pinned reference status and signed travel projection F32 F32 row 25",
+            "Pinned reference status and signed travel projection F32 F32 row 26",
+            "Pinned reference status and signed travel projection F32 F32 row 27",
+            "Pinned reference status and signed travel projection F32 F32 row 28",
+            "Pinned reference status and signed travel projection F32 F32 row 29",
+            "Pinned reference status and signed travel projection F33 F33 row 0",
+            "Pinned reference status and signed travel projection F33 F33 row 1",
+            "Pinned reference status and signed travel projection F33 F33 row 2",
+            "Pinned reference status and signed travel projection F33 F33 row 3",
+            "Pinned reference status and signed travel projection F33 F33 row 4",
+            "Pinned reference status and signed travel projection F33 F33 row 5",
+            "Pinned reference status and signed travel projection F33 F33 row 6",
+            "Pinned reference status and signed travel projection F33 F33 row 7",
+            "Pinned reference status and signed travel projection F33 F33 row 8",
+            "Pinned reference status and signed travel projection F33 F33 row 9",
+            "Pinned reference status and signed travel projection F34 F34 row 0",
+            "Pinned reference status and signed travel projection F34 F34 row 1",
+            "Pinned reference status and signed travel projection F34 F34 row 2",
+            "Pinned reference status and signed travel projection F34 F34 row 3",
+            "Pinned reference status and signed travel projection F34 F34 row 4",
+            "Pinned reference status and signed travel projection F34 F34 row 5",
+            "Pinned reference status and signed travel projection F34 F34 row 6",
+            "Pinned reference status and signed travel projection F34 F34 row 7",
+            "Pinned reference status and signed travel projection F34 F34 row 8",
+            "Pinned reference status and signed travel projection F34 F34 row 9",
+            "Pinned reference status and signed travel projection F35 F35-positive-underflow row 0",
+            "Pinned reference status and signed travel projection F35 F35-negative-underflow row 1",
+            "Pinned reference status and signed travel projection F35 F35-rod-smallest row 2",
+            "Pinned reference status and signed travel projection F35 F35-rod-near-seam row 3",
+            "Independent regular geometry and policy adversaries agrees with independent Cartesian closure in frame",
+            "Independent regular geometry and policy adversaries agrees with independent Cartesian closure in crank",
+            "Independent regular geometry and policy adversaries agrees with independent Cartesian closure in rod",
+            "Independent regular geometry and policy adversaries agrees with independent Cartesian closure in slider",
+            "Independent regular geometry and policy adversaries rejects malformed dimensions, incompatible mode and invalid cursor",
+            "Independent regular geometry and policy adversaries keeps adjacent ordinary queries distinct from an admitted event",
+            "Independent regular geometry and policy adversaries admission is latest-only; captures are immutable and imports recomputed"
+          ]
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/p2-reference.test.mjs",
+          "blob": "8d08ecd313ecfa05419955ad6b8ac5fcc39707cd",
+          "titles": [
+            "M04 P2-R independently derived references replays F01–F24 all available fields and policy cases",
+            "M04 P2-R independently derived references replays F25–F35 including historical nonassembly and underflow",
+            "M04 P2-R independently derived references replays 21 supplemental records",
+            "M04 P2-R independently derived references encloses 120-digit independent reference poses and exact event aliases",
+            "M04 P2-R independently derived references matches independent interval topology and event classes on 15 cases"
+          ]
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/p2-session.test.mjs",
+          "blob": "5941c6110d64943ecf9879d569edf621329e6c5e",
+          "titles": [
+            "M04 P2-R teaching and evidence all 21 problem variants require every field with exact qualitative and numeric tolerance checks",
+            "M04 P2-R teaching and evidence all 23 prescribed activity records, including diagnostic-only observations, and notebook revalidation",
+            "M04 P2-R teaching and evidence suppresses stale, dirty, playing and unadmitted results; pauses at exact event; supports undo",
+            "M04 P2-R teaching and evidence compact pose evidence re-solves, and full-grid CSV/JSON export refuses a forged position"
+          ]
+        },
+        {
+          "path": "topics/M04-single-slider-crank-inversions/tests/p4a-evidence.test.ts",
+          "blob": "b78ec5f6bf840ff46799cd15e3d836b04bce9db8",
+          "titles": [
+            "M04 WP03 planar evidence and adversarial checks projects valid paused pose diagram, skips infeasible diagnostic poses without fabrication, and rejects tampered/historical records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "directory": "M05-quick-return-mechanisms",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M05 (Quick-return mechanisms) — P4A-R2 evaluation candidate scope",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 35,
+      "svgPassCount": 25,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "M05-CSL",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "M05-WH",
+          "version": "0.1.0"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02",
+        "M04"
+      ],
+      "files": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-first.svg",
+          "blob": "daa4e5cafbe27568efa5ad2d59ee36ea4f1a4af5"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p007-second.svg",
+          "blob": "b531d4b8f7d774bd59d6e2ff48e4eabc7cd48d65"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-csl.svg",
+          "blob": "d9b8c59bba511061a79744c3ef573f89b061314d"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/assessment-p008-whitworth.svg",
+          "blob": "22fb7eb91d03d4cc29a7209ef37dd66694752190"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c1.svg",
+          "blob": "cad36849e4066059bd70d8b5476c8c2c7b76f346"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c2.svg",
+          "blob": "714063943df268fe2df35c6ac68e83033483cf2b"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c3.svg",
+          "blob": "7ae56332be37c8307964b1337b9814210bda962e"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c4.svg",
+          "blob": "60f36967e06355010ab233b03bcef8a79a3f7e9b"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-c5.svg",
+          "blob": "775ef848bfe4417ebe375436039b4ed17ec336c6"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-design-start.svg",
+          "blob": "98b6b4c4ef60d2cf6514ea3737f661f9531e9180"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-extrema.svg",
+          "blob": "1c5a6c2f3523136462a32538ed1d8814d215dd12"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-radius-change.svg",
+          "blob": "b6b31a4d0031ceb9d0bf0950c3ca93a83123acb9"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-speed-change.svg",
+          "blob": "5e32fc4a4cffb700bca04c3ff6b145f64d0c666a"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-timing.svg",
+          "blob": "f4099051806c594c3d99c23d07142573acbe8a61"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/csl-zero.svg",
+          "blob": "26308e6a10918a9ccca635b1556ff10befd1ba6a"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/shaper-cycle.svg",
+          "blob": "adf830d656859778c9025b90bd9137278ac247b8"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-coaxial.svg",
+          "blob": "fed55cfda0fdee0cb1fe37d541d6f5e8cfbd2226"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-design-start.svg",
+          "blob": "834bed16dbb91abd1d5514e7bb41e07065e27f03"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-extrema.svg",
+          "blob": "512f24fa96b59f9a81fef3c54e7bbd50daac8e2b"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-timing.svg",
+          "blob": "b79b224c7d4bdbfeea02294c4d161413f6b2e07e"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w1.svg",
+          "blob": "274fabb66fbc5c7c86bad888a930805fcb5a2633"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w2.svg",
+          "blob": "1f517fd1fd10d60a9946c7ceb3939e2dfff516af"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w3.svg",
+          "blob": "4d753f8c642e3f5d3285c2291f03c13f13f50a9f"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w4.svg",
+          "blob": "c2d7e73bef873f15bf4d4261d72fd26a1d37f4d1"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/assets/whitworth-w5.svg",
+          "blob": "bbe83114e5c97752dfdadc5a7b7e030d34d4c108"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/cases.ts",
+          "blob": "60a3f0bd5e8d980b1816e2211f21e56e7119cfa3"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/evidence.ts",
+          "blob": "005bfac06e85c56055e0ea24d1c560e5392c670d"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/Figures.tsx",
+          "blob": "60c2760d7fa5f794171b0e48dca9b816fc1d1dce"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/Lab.tsx",
+          "blob": "3f9b83996da500b2ea17c324f6d240a2aba26e17"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/learning.ts",
+          "blob": "5908c74327ecd47c7f1be5ac824580b7154bc734"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.css",
+          "blob": "508e8e43a7aabcec2f3bb19b60b688370a582fa6"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/lesson.ts",
+          "blob": "8d885f07406c4033e50314db9d7fa131bdfed86f"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/model.ts",
+          "blob": "33ecd35069aa1d44b2c8219d79d32213e0da9a3d"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/run.ts",
+          "blob": "223b7c37e4098c4795476f3f3e6e5bc839837b02"
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/topic.ts",
+          "blob": "ab564e57ab98e20dd7eba00b76c24ca6f7aba944"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/candidate-browser/m05.spec.ts",
+          "blob": "9ad58229aeaa6c1158c36a42d68ca2f6d07bb5bc",
+          "titles": [
+            "six routes, guided predictions, captures, invalid masking and keyboard controls",
+            "mobile overflow, keyboard focus, accessible name and contrast scan",
+            "P2-R invalid angle hides current geometry and export; exact recovery and dimension layers",
+            "P2-R assessment stays formative after reveal, retry, remount and notebook clear",
+            "P2-R storage failure never announces a saved observation",
+            "P2-R A003 retains the other design when a submitted dimension is edited",
+            "P2-R P009 two typed designs, notebook formative-only, and stale edit"
+          ]
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/p4a-browser.spec.ts",
+          "blob": "cb709fd2c42ac728672bb2f55fb2a7e241658237",
+          "titles": [
+            "M05 protected reveals fail closed when learning history storage errors",
+            "M05 explore observation saves into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/learning-evidence.test.ts",
+          "blob": "77736340e573ebafcbd59d1c83f50c98b435b8a3",
+          "titles": [
+            "M05 candidate content inventory and reveal roles exact stable source inventory and draft metadata",
+            "M05 immutable admission and session identity, cursor separation, pending rejection and exact undo",
+            "M05 immutable admission and session rapid requests admit only latest valid inputs",
+            "M05 learning predicates and notebook interchange M05-P002 correct, incomplete, incorrect and assisted checks",
+            "M05 learning predicates and notebook interchange M05-P004 correct, incomplete, incorrect and assisted checks",
+            "M05 learning predicates and notebook interchange M05-P006 correct, incomplete, incorrect and assisted checks",
+            "M05 learning predicates and notebook interchange M05-P007 correct, incomplete, incorrect and assisted checks",
+            "M05 learning predicates and notebook interchange M05-P008 correct, incomplete, incorrect and assisted checks",
+            "M05 learning predicates and notebook interchange P009 actual typed design acceptance and reject outside even if display rounds close",
+            "M05 learning predicates and notebook interchange M05-A001 requires every prediction and exact capture group, and regrades a restored record",
+            "M05 learning predicates and notebook interchange M05-A002 requires every prediction and exact capture group, and regrades a restored record",
+            "M05 learning predicates and notebook interchange M05-A003 requires every prediction and exact capture group, and regrades a restored record",
+            "M05 learning predicates and notebook interchange run JSON and full precision CSV reparse; tamper rejected",
+            "P2-R fail-closed formative credit M05-P007 never claims independence regardless of assistance, new draft or import",
+            "P2-R fail-closed formative credit M05-P008 never claims independence regardless of assistance, new draft or import",
+            "P2-R fail-closed formative credit rejects fabricated pose and cycle at the learning boundary",
+            "P2-R fail-closed formative credit requires A002 endpoint coordinates, event angles, elapsed times and period; A003 actual dimension and Q",
+            "P2-R record conflicts and stale capture checks atomic backup conflict leaves original immutable record and denies legacy independence",
+            "P2-R record conflicts and stale capture checks P009 rejects altered fixed dimension, forged result, and outside both-mode cases",
+            "P2-R record conflicts and stale capture checks does not admit invalid or obsolete runs after rapid preset and cursor changes"
+          ]
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/model.test.ts",
+          "blob": "e9b6647e4289994b870057e03c3f216ac246689f",
+          "titles": [
+            "M05 pinned scientific references preserves the exact reference inventory",
+            "M05 pinned scientific references F-C1 cycle and every reference query",
+            "M05 pinned scientific references F-C2 cycle and every reference query",
+            "M05 pinned scientific references F-C3 cycle and every reference query",
+            "M05 pinned scientific references F-C4 cycle and every reference query",
+            "M05 pinned scientific references F-C5 cycle and every reference query",
+            "M05 pinned scientific references F-C0 cycle and every reference query",
+            "M05 pinned scientific references F-C8 cycle and every reference query",
+            "M05 pinned scientific references F-W1 cycle and every reference query",
+            "M05 pinned scientific references F-W2 cycle and every reference query",
+            "M05 pinned scientific references F-W3 cycle and every reference query",
+            "M05 pinned scientific references F-W4 cycle and every reference query",
+            "M05 pinned scientific references F-W5 cycle and every reference query",
+            "M05 pinned scientific references F-W0 cycle and every reference query",
+            "M05 pinned scientific references F-W8 cycle and every reference query",
+            "M05 pinned scientific references F-C1R cycle and every reference query",
+            "M05 pinned scientific references F-C1N cycle and every reference query",
+            "M05 pinned scientific references F-C4typed cycle and every reference query",
+            "M05 pinned scientific references F-W4typed cycle and every reference query",
+            "M05 pinned scientific references F-C5typed cycle and every reference query",
+            "M05 pinned scientific references F-W5typed cycle and every reference query",
+            "M05 pinned scientific references F-Cscale cycle and every reference query",
+            "M05 pinned scientific references F-Wscale cycle and every reference query",
+            "M05 pinned scientific references F-A003Cstart cycle and every reference query",
+            "M05 pinned scientific references F-A003Wstart cycle and every reference query",
+            "M05 pinned scientific references F-Clower cycle and every reference query",
+            "M05 pinned scientific references F-Wnearzero cycle and every reference query",
+            "M05 pinned scientific references F-Csmall cycle and every reference query",
+            "M05 pinned scientific references F-Wlarge cycle and every reference query",
+            "M05 pinned scientific references F-A008C cycle and every reference query",
+            "M05 pinned scientific references F-A008W cycle and every reference query",
+            "M05 pinned scientific references F-P009outsideC cycle and every reference query",
+            "M05 pinned scientific references F-P009insideC cycle and every reference query",
+            "M05 pinned scientific references F-P009outsideW cycle and every reference query",
+            "M05 pinned scientific references F-A003outside cycle and every reference query",
+            "M05 pinned scientific references F-Wtiny cycle and every reference query",
+            "M05 pinned scientific references F-I1 exact admission classification",
+            "M05 pinned scientific references F-I2 exact admission classification",
+            "M05 pinned scientific references F-I3C exact admission classification",
+            "M05 pinned scientific references F-I3W exact admission classification",
+            "M05 pinned scientific references F-I4C exact admission classification",
+            "M05 pinned scientific references F-I4W exact admission classification",
+            "M05 pinned scientific references F-I5 exact admission classification",
+            "M05 pinned scientific references F-I6 exact admission classification",
+            "M05 pinned scientific references F-I7 exact admission classification",
+            "M05 pinned scientific references F-I8W exact admission classification",
+            "M05 pinned scientific references F-I8C exact admission classification",
+            "M05 pinned scientific references F-I9 exact admission classification",
+            "M05 pinned scientific references F-I10 exact admission classification",
+            "M05 pinned scientific references F-I10below exact admission classification",
+            "M05 pinned scientific references F-I10above exact admission classification",
+            "M05 pinned scientific references F-W8 exact admission classification",
+            "M05 pinned scientific references F-C8 exact admission classification",
+            "M05 pinned scientific references F-C0 exact admission classification",
+            "M05 pinned scientific references F-W0 exact admission classification",
+            "M05 pinned scientific references F-Clower exact admission classification",
+            "M05 pinned scientific references computed equality exact admission classification",
+            "M05 pinned scientific references next below exact admission classification",
+            "M05 pinned scientific references next above exact admission classification",
+            "M05 pinned scientific references decimal equality exact admission classification",
+            "M05 pinned scientific references decimal next below exact admission classification",
+            "M05 pinned scientific references decimal next above exact admission classification",
+            "M05 pinned scientific references clear below exact admission classification",
+            "M05 pinned scientific references clear above exact admission classification",
+            "M05 pinned scientific references scalar valid",
+            "M05 pinned scientific references scalar missing key",
+            "M05 pinned scientific references scalar unknown key",
+            "M05 pinned scientific references scalar numeric string",
+            "M05 pinned scientific references scalar null",
+            "M05 pinned scientific references scalar boolean",
+            "M05 pinned scientific references scalar NaN",
+            "M05 pinned scientific references scalar Infinity",
+            "M05 pinned scientific references scalar negative radius",
+            "M05 pinned scientific references scalar zero omega",
+            "M05 pinned scientific references scalar bounds low",
+            "M05 pinned scientific references scalar bounds high",
+            "M05 pinned scientific references metadata valid",
+            "M05 pinned scientific references metadata wrong topic",
+            "M05 pinned scientific references metadata wrong model",
+            "M05 pinned scientific references metadata unsupported model version",
+            "M05 pinned scientific references metadata wrong schema version",
+            "M05 pinned scientific references metadata wrong convention",
+            "M05 pinned scientific references metadata wrong step",
+            "M05 pinned scientific references metadata wrong policy",
+            "M05 pinned scientific references metadata unknown config key",
+            "M05 pinned scientific references query number -0.01",
+            "M05 pinned scientific references query number 6.293185307179586",
+            "M05 pinned scientific references query number NaN",
+            "M05 pinned scientific references query number Infinity",
+            "M05 pinned scientific references query number 0",
+            "M05 pinned scientific references query number 6.283185307179586",
+            "M05 pinned scientific references query number 1.5707963267948966",
+            "M05 pinned scientific references query string 1",
+            "M05 pinned scientific references query object null",
+            "M05 pinned scientific references rejects accessor, unknown and non-plain input shapes",
+            "M05 exact events, independent geometry and properties F-C1 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C2 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C3 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C4 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C5 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C0 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C8 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W1 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W2 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W3 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W4 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W5 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W0 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W8 refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C1R refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C1N refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C4typed refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W4typed refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-C5typed refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-W5typed refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Cscale refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Wscale refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-A003Cstart refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-A003Wstart refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Clower refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Wnearzero refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Csmall refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Wlarge refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-A008C refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-A008W refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-P009outsideC refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-P009insideC refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-P009outsideW refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-A003outside refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-Wtiny refined grids, closure, monotonicity and seam",
+            "M05 exact events, independent geometry and properties F-P1 speed invariance and radius sensitivity",
+            "M05 exact events, independent geometry and properties F-P2 scaling both mechanisms",
+            "M05 exact events, independent geometry and properties F-P4 ideal and typed inverse solutions remain different snapshots",
+            "M05 exact events, independent geometry and properties F-P009outsideC unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-P009insideC unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-P009outsideW unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-A003outside unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-C5typed unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-W5typed unrounded design acceptance",
+            "M05 exact events, independent geometry and properties F-T1 independent arithmetic",
+            "M05 exact events, independent geometry and properties zero states, excluded rate and original Whitworth replacement",
+            "P2-R exact edge and inverse regression tiny positive Whitworth separation preserves separate zero and reversal grid coordinates",
+            "P2-R exact edge and inverse regression exact quarter-cycle and seam phases in coaxial Whitworth",
+            "P2-R exact edge and inverse regression inverse target domain, fixed dimensions and unrounded P009 acceptance"
+          ]
+        },
+        {
+          "path": "topics/M05-quick-return-mechanisms/tests/p4a-evidence.test.ts",
+          "blob": "e3fa05dfa07f05487856137b6331510aecd4fcd4",
+          "titles": [
+            "M05 WP03 planar evidence and export checks projects CSL planar pose diagram, checks CSV/JSON export fidelity, and rejects tampered or version-mismatched records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "directory": "M06-double-slider-inversions",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M06 (Double-slider inversions) — P4A-R2 evaluation candidate scope (22 original SVGs preserved)",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 32,
+      "svgPassCount": 22,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "m06-trammel",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "m06-yoke",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "m06-oldham",
+          "version": "0.1.0"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "files": [
+        {
+          "path": "topics/M06-double-slider-inversions/assets/chain.svg",
+          "blob": "e51132adefd0de7cae1af1c5a397492d70fd91e4"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-faces.svg",
+          "blob": "644573cd69055c9853c23b51f0916c9c59da752a"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-orbit.svg",
+          "blob": "26101d6927256600e765f0938a8ec13915e8d3d0"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-seam.svg",
+          "blob": "5eb99226f2afb4e76ead6295a36a86b4207b941f"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham-zero.svg",
+          "blob": "e1c8a4c2b7d7710c80f999ef03a5f998e3321b73"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/oldham.svg",
+          "blob": "46ffeb364674107658445cf16ecf710bb6a0820c"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p001-trammel.svg",
+          "blob": "d4d3756328a13802b03944eedc2989cfe4491ed6"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p002-trammel.svg",
+          "blob": "12ec5e7829392fef1b30afe7585d5a232048aa4c"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p003-yoke.svg",
+          "blob": "d7de8580f5efd0562b57777c96bb22d7d028777d"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p004-yoke.svg",
+          "blob": "681add9c750774a0438ea9b19487964efd0d7b4e"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p005-oldham.svg",
+          "blob": "c7443eb0c011a2b1122b8d95720f9efa1a094b45"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p006-oldham.svg",
+          "blob": "7fecf941a864a2c39673468d1f150581be2be86b"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p007-chain.svg",
+          "blob": "fa050b16958551cc954213035181d5dd268877a8"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p008-trammel.svg",
+          "blob": "8a797f7eb912f51eed164bab30d5014e0843597b"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p009-yoke.svg",
+          "blob": "6b94186b3be3d8bcd9686d24e96f69107ad0f156"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/p010-oldham.svg",
+          "blob": "2d152d566b97a11efbc08c4e9082ca4e98b8f374"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/topology.svg",
+          "blob": "8882e7541d152db2a5b0bfdc69a025c62999856a"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/trammel-limits.svg",
+          "blob": "51cae47ddf485d5615ef04c83fec29731dae83dd"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/trammel.svg",
+          "blob": "b605df4f29284f8d40b554ff6c570bfac04480bb"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke-curves.svg",
+          "blob": "940c4c03b4afc119076040f570a7120bf5b2cf7d"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke-radius.svg",
+          "blob": "2e50ef00e8bd276aa3d45a1cfd8026091d50d53a"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/assets/yoke.svg",
+          "blob": "13fbf8c2f7915606e4a4bb877ff178fe04331276"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/evidence.ts",
+          "blob": "cf5af0fcf499a9d6e4de8170c7959736dd055253"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/Figures.tsx",
+          "blob": "906e2f89aab8a1811daa293b938322077d0058f3"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/Lab.tsx",
+          "blob": "650beff61d494f803aa99a522bc8bacc87f5ed48"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/learning.ts",
+          "blob": "34749ec4cfdf1b21f871e0fee625537500cad760"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson-types.ts",
+          "blob": "126ec8a623be43e2900742c94da8cb80d05655bf"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.css",
+          "blob": "e776fc901999d7ba81df68c74d6cc324d2202f4a"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/lesson.ts",
+          "blob": "f4786abfe02d7c85c2a6d9615a25a8c951c67ee0"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/model.ts",
+          "blob": "32e06e821ac0c8f577cb4b4ba9c76bb8ee30638a"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/session.ts",
+          "blob": "345fac017086d4b5fe961b190c497d8d1e0ee021"
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/topic.ts",
+          "blob": "9ee55e8d876ee75a92f3170c54bcc9c9a312db03"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M06-double-slider-inversions/tests/candidate-e2e/m06.spec.ts",
+          "blob": "a9ed4ee27ad7f0f96b7215bef2291289086d4da5",
+          "titles": [
+            "native section intro",
+            "native section concepts",
+            "native section experiment",
+            "native section solve",
+            "native section assessment",
+            "native section summary",
+            "guided activity 1 exact prediction and capture inventory",
+            "guided activity 2 exact prediction and capture inventory",
+            "guided activity 3 exact prediction and capture inventory",
+            "guided activity 4 exact prediction and capture inventory",
+            "zero-rate inspection and invalid draft masking",
+            "phase endpoints are distinct and backup restores only explicitly",
+            "negative rate, zero offset, comparison and keyboard stage",
+            "assessment 1 explicit reveal and preserved answer draft",
+            "assessment 2 explicit reveal and preserved answer draft",
+            "assessment 3 explicit reveal and preserved answer draft",
+            "assessment 4 explicit reveal and preserved answer draft",
+            "mobile width and touch-size controls; no page overflow",
+            "formative assessment backup and restore cannot award independent mastery"
+          ]
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/p4a-browser.spec.ts",
+          "blob": "6cd0a6ebc9a5e5c832bd0dd9a8a5377852a819cd",
+          "titles": [
+            "M06 protected reveals fail closed when learning history storage errors",
+            "M06 guided Scotch yoke observation saves into ReviewNotebook and renders planar diagram SVGs"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M06-double-slider-inversions/tests/p4a-evidence.test.ts",
+          "blob": "9a5951173e7157fcaef304d4bb796b73b696683e",
+          "titles": [
+            "M06 WP03 planar evidence across all three inversions projects valid diagrams for trammel, Scotch yoke, and Oldham captures and rejects tampered/historical records"
+          ]
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/reference.test.ts",
+          "blob": "4d4635ff51a8ebf78d14687e4147e62ac41041f7",
+          "titles": [
+            "B06 reference families preserves the exact inventories",
+            "B06 reference families T1",
+            "B06 reference families T2",
+            "B06 reference families T3",
+            "B06 reference families T4",
+            "B06 reference families T5",
+            "B06 reference families T6",
+            "B06 reference families T8",
+            "B06 reference families Y1",
+            "B06 reference families Y2",
+            "B06 reference families Y3",
+            "B06 reference families Y4",
+            "B06 reference families Y6",
+            "B06 reference families O1",
+            "B06 reference families O2",
+            "B06 reference families O3",
+            "B06 reference families O4",
+            "B06 reference families O6",
+            "B06 reference families O7",
+            "B06 reference families T7-0",
+            "B06 reference families T7-90",
+            "B06 reference families T7-180",
+            "B06 reference families T7-270",
+            "B06 reference families T7-360",
+            "B06 reference families Y5-0",
+            "B06 reference families Y5-90",
+            "B06 reference families Y5-180",
+            "B06 reference families Y5-270",
+            "B06 reference families Y5-360",
+            "B06 reference families O5-0",
+            "B06 reference families O5-45",
+            "B06 reference families O5-90",
+            "B06 reference families O5-180",
+            "B06 reference families O5-360",
+            "B06 reference families Y7-0.005",
+            "B06 reference families Y7-0.12",
+            "B06 reference families M06-A001-1",
+            "B06 reference families M06-A001-2",
+            "B06 reference families M06-A001-3",
+            "B06 reference families M06-A001-4",
+            "B06 reference families M06-A001-5",
+            "B06 reference families M06-A001-6",
+            "B06 reference families M06-A002-7",
+            "B06 reference families M06-A002-8",
+            "B06 reference families M06-A002-9",
+            "B06 reference families M06-A002-10",
+            "B06 reference families M06-A002-11",
+            "B06 reference families M06-A003-12",
+            "B06 reference families M06-A003-13",
+            "B06 reference families M06-A003-14",
+            "B06 reference families M06-A003-15",
+            "B06 reference families M06-A004-16",
+            "B06 reference families M06-A004-17",
+            "B06 reference families M06-A004-18",
+            "B06 reference families M06-A004-19",
+            "B06 reference families M06-A004-20",
+            "B06 reference families M06-A004-21",
+            "B06 reference families zero-0",
+            "B06 reference families zero-1",
+            "B06 reference families zero-2",
+            "B06 reference families zero-3",
+            "B06 reference families zero-4",
+            "B06 reference families zero-5",
+            "B06 reference families domain 0",
+            "B06 reference families domain 1",
+            "B06 reference families domain 2",
+            "B06 reference families domain 3",
+            "B06 reference families domain 4",
+            "B06 reference families domain 5",
+            "B06 reference families domain 6",
+            "B06 reference families domain 7",
+            "B06 reference families domain 8",
+            "B06 reference families domain 9",
+            "B06 reference families domain 10",
+            "B06 reference families domain 11",
+            "B06 reference families domain 12",
+            "B06 reference families domain 13",
+            "B06 reference families domain 14",
+            "B06 reference families domain 15",
+            "B06 reference families domain 16",
+            "B06 reference families domain 17",
+            "B06 reference families domain 18",
+            "B06 reference families domain 19",
+            "B06 reference families domain 20",
+            "B06 reference families domain 21",
+            "B06 reference families domain 22",
+            "B06 reference families domain 23",
+            "B06 reference families domain 24",
+            "B06 reference families domain 25",
+            "B06 reference families domain 26",
+            "B06 reference families domain 27",
+            "B06 reference families domain 28",
+            "B06 reference families domain 29",
+            "B06 reference families domain 30",
+            "B06 reference families domain 31",
+            "B06 reference families domain 32",
+            "B06 reference families domain 33",
+            "B06 reference families domain 34",
+            "B06 reference families domain 35",
+            "B06 reference families domain 36",
+            "B06 reference families domain 37",
+            "B06 reference families domain 38",
+            "B06 reference families domain 39",
+            "B06 reference families domain 40",
+            "B06 reference families domain 41",
+            "B06 reference families domain 42",
+            "B06 reference families domain 43",
+            "B06 reference families domain 44",
+            "B06 reference families domain 45",
+            "B06 reference families inversion frame 0.005/0",
+            "B06 reference families inversion frame 0.005/0.08726646259971647",
+            "B06 reference families inversion frame 0.005/0.17453292519943295",
+            "B06 reference families inversion frame 0.005/0.2617993877991494",
+            "B06 reference families inversion frame 0.005/0.3490658503988659",
+            "B06 reference families inversion frame 0.005/0.4363323129985824",
+            "B06 reference families inversion frame 0.005/0.5235987755982988",
+            "B06 reference families inversion frame 0.005/0.6108652381980153",
+            "B06 reference families inversion frame 0.005/0.6981317007977318",
+            "B06 reference families inversion frame 0.005/0.7853981633974483",
+            "B06 reference families inversion frame 0.005/0.8726646259971648",
+            "B06 reference families inversion frame 0.005/0.9599310885968813",
+            "B06 reference families inversion frame 0.005/1.0471975511965976",
+            "B06 reference families inversion frame 0.005/1.1344640137963142",
+            "B06 reference families inversion frame 0.005/1.2217304763960306",
+            "B06 reference families inversion frame 0.005/1.3089969389957472",
+            "B06 reference families inversion frame 0.005/1.3962634015954636",
+            "B06 reference families inversion frame 0.005/1.4835298641951802",
+            "B06 reference families inversion frame 0.005/1.5707963267948966",
+            "B06 reference families inversion frame 0.005/1.6580627893946132",
+            "B06 reference families inversion frame 0.005/1.7453292519943295",
+            "B06 reference families inversion frame 0.005/1.8325957145940461",
+            "B06 reference families inversion frame 0.005/1.9198621771937625",
+            "B06 reference families inversion frame 0.005/2.007128639793479",
+            "B06 reference families inversion frame 0.005/2.0943951023931953",
+            "B06 reference families inversion frame 0.005/2.1816615649929116",
+            "B06 reference families inversion frame 0.005/2.2689280275926285",
+            "B06 reference families inversion frame 0.005/2.356194490192345",
+            "B06 reference families inversion frame 0.005/2.443460952792061",
+            "B06 reference families inversion frame 0.005/2.5307274153917776",
+            "B06 reference families inversion frame 0.005/2.6179938779914944",
+            "B06 reference families inversion frame 0.005/2.705260340591211",
+            "B06 reference families inversion frame 0.005/2.792526803190927",
+            "B06 reference families inversion frame 0.005/2.8797932657906435",
+            "B06 reference families inversion frame 0.005/2.9670597283903604",
+            "B06 reference families inversion frame 0.005/3.0543261909900763",
+            "B06 reference families inversion frame 0.005/3.141592653589793",
+            "B06 reference families inversion frame 0.005/3.2288591161895095",
+            "B06 reference families inversion frame 0.005/3.3161255787892263",
+            "B06 reference families inversion frame 0.005/3.4033920413889422",
+            "B06 reference families inversion frame 0.005/3.490658503988659",
+            "B06 reference families inversion frame 0.005/3.5779249665883754",
+            "B06 reference families inversion frame 0.005/3.6651914291880923",
+            "B06 reference families inversion frame 0.005/3.752457891787808",
+            "B06 reference families inversion frame 0.005/3.839724354387525",
+            "B06 reference families inversion frame 0.005/3.9269908169872414",
+            "B06 reference families inversion frame 0.005/4.014257279586958",
+            "B06 reference families inversion frame 0.005/4.101523742186674",
+            "B06 reference families inversion frame 0.005/4.1887902047863905",
+            "B06 reference families inversion frame 0.005/4.276056667386107",
+            "B06 reference families inversion frame 0.005/4.363323129985823",
+            "B06 reference families inversion frame 0.005/4.4505895925855405",
+            "B06 reference families inversion frame 0.005/4.537856055185257",
+            "B06 reference families inversion frame 0.005/4.625122517784973",
+            "B06 reference families inversion frame 0.005/4.71238898038469",
+            "B06 reference families inversion frame 0.005/4.799655442984406",
+            "B06 reference families inversion frame 0.005/4.886921905584122",
+            "B06 reference families inversion frame 0.005/4.97418836818384",
+            "B06 reference families inversion frame 0.005/5.061454830783555",
+            "B06 reference families inversion frame 0.005/5.1487212933832724",
+            "B06 reference families inversion frame 0.005/5.235987755982989",
+            "B06 reference families inversion frame 0.005/5.323254218582705",
+            "B06 reference families inversion frame 0.005/5.410520681182422",
+            "B06 reference families inversion frame 0.005/5.497787143782138",
+            "B06 reference families inversion frame 0.005/5.585053606381854",
+            "B06 reference families inversion frame 0.005/5.672320068981571",
+            "B06 reference families inversion frame 0.005/5.759586531581287",
+            "B06 reference families inversion frame 0.005/5.8468529941810035",
+            "B06 reference families inversion frame 0.005/5.934119456780721",
+            "B06 reference families inversion frame 0.005/6.021385919380437",
+            "B06 reference families inversion frame 0.005/6.108652381980153",
+            "B06 reference families inversion frame 0.005/6.19591884457987",
+            "B06 reference families inversion frame 0.005/6.283185307179586",
+            "B06 reference families inversion frame 0.03/0",
+            "B06 reference families inversion frame 0.03/0.08726646259971647",
+            "B06 reference families inversion frame 0.03/0.17453292519943295",
+            "B06 reference families inversion frame 0.03/0.2617993877991494",
+            "B06 reference families inversion frame 0.03/0.3490658503988659",
+            "B06 reference families inversion frame 0.03/0.4363323129985824",
+            "B06 reference families inversion frame 0.03/0.5235987755982988",
+            "B06 reference families inversion frame 0.03/0.6108652381980153",
+            "B06 reference families inversion frame 0.03/0.6981317007977318",
+            "B06 reference families inversion frame 0.03/0.7853981633974483",
+            "B06 reference families inversion frame 0.03/0.8726646259971648",
+            "B06 reference families inversion frame 0.03/0.9599310885968813",
+            "B06 reference families inversion frame 0.03/1.0471975511965976",
+            "B06 reference families inversion frame 0.03/1.1344640137963142",
+            "B06 reference families inversion frame 0.03/1.2217304763960306",
+            "B06 reference families inversion frame 0.03/1.3089969389957472",
+            "B06 reference families inversion frame 0.03/1.3962634015954636",
+            "B06 reference families inversion frame 0.03/1.4835298641951802",
+            "B06 reference families inversion frame 0.03/1.5707963267948966",
+            "B06 reference families inversion frame 0.03/1.6580627893946132",
+            "B06 reference families inversion frame 0.03/1.7453292519943295",
+            "B06 reference families inversion frame 0.03/1.8325957145940461",
+            "B06 reference families inversion frame 0.03/1.9198621771937625",
+            "B06 reference families inversion frame 0.03/2.007128639793479",
+            "B06 reference families inversion frame 0.03/2.0943951023931953",
+            "B06 reference families inversion frame 0.03/2.1816615649929116",
+            "B06 reference families inversion frame 0.03/2.2689280275926285",
+            "B06 reference families inversion frame 0.03/2.356194490192345",
+            "B06 reference families inversion frame 0.03/2.443460952792061",
+            "B06 reference families inversion frame 0.03/2.5307274153917776",
+            "B06 reference families inversion frame 0.03/2.6179938779914944",
+            "B06 reference families inversion frame 0.03/2.705260340591211",
+            "B06 reference families inversion frame 0.03/2.792526803190927",
+            "B06 reference families inversion frame 0.03/2.8797932657906435",
+            "B06 reference families inversion frame 0.03/2.9670597283903604",
+            "B06 reference families inversion frame 0.03/3.0543261909900763",
+            "B06 reference families inversion frame 0.03/3.141592653589793",
+            "B06 reference families inversion frame 0.03/3.2288591161895095",
+            "B06 reference families inversion frame 0.03/3.3161255787892263",
+            "B06 reference families inversion frame 0.03/3.4033920413889422",
+            "B06 reference families inversion frame 0.03/3.490658503988659",
+            "B06 reference families inversion frame 0.03/3.5779249665883754",
+            "B06 reference families inversion frame 0.03/3.6651914291880923",
+            "B06 reference families inversion frame 0.03/3.752457891787808",
+            "B06 reference families inversion frame 0.03/3.839724354387525",
+            "B06 reference families inversion frame 0.03/3.9269908169872414",
+            "B06 reference families inversion frame 0.03/4.014257279586958",
+            "B06 reference families inversion frame 0.03/4.101523742186674",
+            "B06 reference families inversion frame 0.03/4.1887902047863905",
+            "B06 reference families inversion frame 0.03/4.276056667386107",
+            "B06 reference families inversion frame 0.03/4.363323129985823",
+            "B06 reference families inversion frame 0.03/4.4505895925855405",
+            "B06 reference families inversion frame 0.03/4.537856055185257",
+            "B06 reference families inversion frame 0.03/4.625122517784973",
+            "B06 reference families inversion frame 0.03/4.71238898038469",
+            "B06 reference families inversion frame 0.03/4.799655442984406",
+            "B06 reference families inversion frame 0.03/4.886921905584122",
+            "B06 reference families inversion frame 0.03/4.97418836818384",
+            "B06 reference families inversion frame 0.03/5.061454830783555",
+            "B06 reference families inversion frame 0.03/5.1487212933832724",
+            "B06 reference families inversion frame 0.03/5.235987755982989",
+            "B06 reference families inversion frame 0.03/5.323254218582705",
+            "B06 reference families inversion frame 0.03/5.410520681182422",
+            "B06 reference families inversion frame 0.03/5.497787143782138",
+            "B06 reference families inversion frame 0.03/5.585053606381854",
+            "B06 reference families inversion frame 0.03/5.672320068981571",
+            "B06 reference families inversion frame 0.03/5.759586531581287",
+            "B06 reference families inversion frame 0.03/5.8468529941810035",
+            "B06 reference families inversion frame 0.03/5.934119456780721",
+            "B06 reference families inversion frame 0.03/6.021385919380437",
+            "B06 reference families inversion frame 0.03/6.108652381980153",
+            "B06 reference families inversion frame 0.03/6.19591884457987",
+            "B06 reference families inversion frame 0.03/6.283185307179586",
+            "B06 reference families inversion frame 0.04/0",
+            "B06 reference families inversion frame 0.04/0.08726646259971647",
+            "B06 reference families inversion frame 0.04/0.17453292519943295",
+            "B06 reference families inversion frame 0.04/0.2617993877991494",
+            "B06 reference families inversion frame 0.04/0.3490658503988659",
+            "B06 reference families inversion frame 0.04/0.4363323129985824",
+            "B06 reference families inversion frame 0.04/0.5235987755982988",
+            "B06 reference families inversion frame 0.04/0.6108652381980153",
+            "B06 reference families inversion frame 0.04/0.6981317007977318",
+            "B06 reference families inversion frame 0.04/0.7853981633974483",
+            "B06 reference families inversion frame 0.04/0.8726646259971648",
+            "B06 reference families inversion frame 0.04/0.9599310885968813",
+            "B06 reference families inversion frame 0.04/1.0471975511965976",
+            "B06 reference families inversion frame 0.04/1.1344640137963142",
+            "B06 reference families inversion frame 0.04/1.2217304763960306",
+            "B06 reference families inversion frame 0.04/1.3089969389957472",
+            "B06 reference families inversion frame 0.04/1.3962634015954636",
+            "B06 reference families inversion frame 0.04/1.4835298641951802",
+            "B06 reference families inversion frame 0.04/1.5707963267948966",
+            "B06 reference families inversion frame 0.04/1.6580627893946132",
+            "B06 reference families inversion frame 0.04/1.7453292519943295",
+            "B06 reference families inversion frame 0.04/1.8325957145940461",
+            "B06 reference families inversion frame 0.04/1.9198621771937625",
+            "B06 reference families inversion frame 0.04/2.007128639793479",
+            "B06 reference families inversion frame 0.04/2.0943951023931953",
+            "B06 reference families inversion frame 0.04/2.1816615649929116",
+            "B06 reference families inversion frame 0.04/2.2689280275926285",
+            "B06 reference families inversion frame 0.04/2.356194490192345",
+            "B06 reference families inversion frame 0.04/2.443460952792061",
+            "B06 reference families inversion frame 0.04/2.5307274153917776",
+            "B06 reference families inversion frame 0.04/2.6179938779914944",
+            "B06 reference families inversion frame 0.04/2.705260340591211",
+            "B06 reference families inversion frame 0.04/2.792526803190927",
+            "B06 reference families inversion frame 0.04/2.8797932657906435",
+            "B06 reference families inversion frame 0.04/2.9670597283903604",
+            "B06 reference families inversion frame 0.04/3.0543261909900763",
+            "B06 reference families inversion frame 0.04/3.141592653589793",
+            "B06 reference families inversion frame 0.04/3.2288591161895095",
+            "B06 reference families inversion frame 0.04/3.3161255787892263",
+            "B06 reference families inversion frame 0.04/3.4033920413889422",
+            "B06 reference families inversion frame 0.04/3.490658503988659",
+            "B06 reference families inversion frame 0.04/3.5779249665883754",
+            "B06 reference families inversion frame 0.04/3.6651914291880923",
+            "B06 reference families inversion frame 0.04/3.752457891787808",
+            "B06 reference families inversion frame 0.04/3.839724354387525",
+            "B06 reference families inversion frame 0.04/3.9269908169872414",
+            "B06 reference families inversion frame 0.04/4.014257279586958",
+            "B06 reference families inversion frame 0.04/4.101523742186674",
+            "B06 reference families inversion frame 0.04/4.1887902047863905",
+            "B06 reference families inversion frame 0.04/4.276056667386107",
+            "B06 reference families inversion frame 0.04/4.363323129985823",
+            "B06 reference families inversion frame 0.04/4.4505895925855405",
+            "B06 reference families inversion frame 0.04/4.537856055185257",
+            "B06 reference families inversion frame 0.04/4.625122517784973",
+            "B06 reference families inversion frame 0.04/4.71238898038469",
+            "B06 reference families inversion frame 0.04/4.799655442984406",
+            "B06 reference families inversion frame 0.04/4.886921905584122",
+            "B06 reference families inversion frame 0.04/4.97418836818384",
+            "B06 reference families inversion frame 0.04/5.061454830783555",
+            "B06 reference families inversion frame 0.04/5.1487212933832724",
+            "B06 reference families inversion frame 0.04/5.235987755982989",
+            "B06 reference families inversion frame 0.04/5.323254218582705",
+            "B06 reference families inversion frame 0.04/5.410520681182422",
+            "B06 reference families inversion frame 0.04/5.497787143782138",
+            "B06 reference families inversion frame 0.04/5.585053606381854",
+            "B06 reference families inversion frame 0.04/5.672320068981571",
+            "B06 reference families inversion frame 0.04/5.759586531581287",
+            "B06 reference families inversion frame 0.04/5.8468529941810035",
+            "B06 reference families inversion frame 0.04/5.934119456780721",
+            "B06 reference families inversion frame 0.04/6.021385919380437",
+            "B06 reference families inversion frame 0.04/6.108652381980153",
+            "B06 reference families inversion frame 0.04/6.19591884457987",
+            "B06 reference families inversion frame 0.04/6.283185307179586",
+            "B06 reference families refinement T/72/{\"a\":0.06,\"b\":0.04}",
+            "B06 reference families refinement T/144/{\"a\":0.06,\"b\":0.04}",
+            "B06 reference families refinement T/360/{\"a\":0.06,\"b\":0.04}",
+            "B06 reference families refinement Y/72/{\"r\":0.03}",
+            "B06 reference families refinement Y/144/{\"r\":0.03}",
+            "B06 reference families refinement Y/360/{\"r\":0.03}",
+            "B06 reference families refinement O/72/{\"e\":0.02}",
+            "B06 reference families refinement O/144/{\"e\":0.02}",
+            "B06 reference families refinement O/360/{\"e\":0.02}",
+            "B06 reference families refinement T/72/{\"a\":0.12,\"b\":0.12}",
+            "B06 reference families refinement T/144/{\"a\":0.12,\"b\":0.12}",
+            "B06 reference families refinement T/360/{\"a\":0.12,\"b\":0.12}",
+            "B06 reference families refinement Y/72/{\"r\":0.12}",
+            "B06 reference families refinement Y/144/{\"r\":0.12}",
+            "B06 reference families refinement Y/360/{\"r\":0.12}",
+            "B06 reference families refinement O/72/{\"e\":0.04}",
+            "B06 reference families refinement O/144/{\"e\":0.04}",
+            "B06 reference families refinement O/360/{\"e\":0.04}",
+            "B06 reference families keeps inclusive endpoint samples and distinct cursor values"
+          ]
+        },
+        {
+          "path": "topics/M06-double-slider-inversions/tests/session.test.ts",
+          "blob": "625556994c152405db40a02aff4329dc313d9c5e",
+          "titles": [
+            "rejects late admission and stale or playing captures",
+            "keeps 0 and 360 distinct, preserves run identity and reverses physical time",
+            "validates capture and detects tampering, exports 361 samples",
+            "retains exact required capture counts, rejects a visit or wrong endpoint",
+            "checks signed answers and regrades notebook rather than trusting imported score",
+            "masks valid angle drafts, steps at standstill and preserves a comparison and display settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "directory": "M07-special-linkages",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M07 (Special linkages) — P4A-R2 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 24,
+      "svgPassCount": 14,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "M07-watt-path",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-peaucellier-path",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-knee-toggle",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-ideal-steering",
+          "version": "0.1.0-draft"
+        }
+      ],
+      "modelDependencies": [
+        {
+          "topicId": "M03",
+          "modelId": "M03-planar-four-bar-exact",
+          "apiVersion": "1.3.0-draft"
+        }
+      ],
+      "prerequisites": [
+        "M02",
+        "M03"
+      ],
+      "files": [
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F01-watt-centre.svg",
+          "blob": "3a86461cce6bf07213f6e1f49f3dbf7c9425c563"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F02-peaucellier.svg",
+          "blob": "d084a988e3b70283c7e03d1d53111f2f9a07c57d"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F03-toggle.svg",
+          "blob": "bbd4ee752fb59ce2c21532e2ddc1775563766fe8"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F04-steering.svg",
+          "blob": "b0dcb7e6fa88a7ec7c0b0c2ce99e39d5b2c8512d"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F05-watt-error.svg",
+          "blob": "eafde0a84a809d48913057dd3fe310dcf9d564ef"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F06-watt-construction.svg",
+          "blob": "97db1475b4d6549f93659b6ddfeed1464f1e2147"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F07-peaucellier-limits.svg",
+          "blob": "980f5ace401e9fbef457f7d368b6f0703c186921"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F08-toggle-limits.svg",
+          "blob": "e6c33bb34873382e6792e38b5f06e9616f69e7a9"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F09-steering-comparison.svg",
+          "blob": "73616a4907e35dabdebd90f11d5c8df63a147b75"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F10-watt-question.svg",
+          "blob": "d0d1a93841e7d171d9b3fdd19cb8dc2c8ccc5b79"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F11-peaucellier-question.svg",
+          "blob": "1f1ed91e71440a902541a9e70f1f2c5f50d60974"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F12-toggle-question.svg",
+          "blob": "3702fadb765a0c542d9d54c1735e6a4f49666a61"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F13-steering-question.svg",
+          "blob": "b198b6c03aa52e6c205b3f96342f478efe3a4ea7"
+        },
+        {
+          "path": "topics/M07-special-linkages/assets/M07-F14-path-comparison.svg",
+          "blob": "05feb2d40f376b7696c2b59ead4a156fabbf3968"
+        },
+        {
+          "path": "topics/M07-special-linkages/evidence.ts",
+          "blob": "9221114004653257209442b864185b0dc80f21c5"
+        },
+        {
+          "path": "topics/M07-special-linkages/Figures.tsx",
+          "blob": "d23c0a3a1216da883b2c76abeaf19c5c8571cd44"
+        },
+        {
+          "path": "topics/M07-special-linkages/Lab.tsx",
+          "blob": "dcfca02e055edc38c5b0bb5fa0108fffcf718ef7"
+        },
+        {
+          "path": "topics/M07-special-linkages/learning.ts",
+          "blob": "6dd9db14f2cb621638c535027421afe9564776b3"
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson-types.ts",
+          "blob": "12aeffad2c882d5c39a3ebbe43586cd26b6276f7"
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.css",
+          "blob": "97915494e626023e134415ee388704b19afb4b7c"
+        },
+        {
+          "path": "topics/M07-special-linkages/lesson.ts",
+          "blob": "463900da189f579b9681930ac9af254b8320f868"
+        },
+        {
+          "path": "topics/M07-special-linkages/model.ts",
+          "blob": "7b821ec24489b853165307e6a298b11104203295"
+        },
+        {
+          "path": "topics/M07-special-linkages/session.ts",
+          "blob": "8595a2ff84d00efff7ec400aeaf78ae9974c3a2c"
+        },
+        {
+          "path": "topics/M07-special-linkages/topic.ts",
+          "blob": "1e5ef6c2a4bd2d373b93856860a084efbbac8d4c"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M07-special-linkages/tests/integration/m07.preview.spec.ts",
+          "blob": "63cd0bf14237661e02695d11321f1c337829dc00",
+          "titles": [
+            "assessment has neutral artwork and explicit solution reveal",
+            "toggle alignment retains finite geometry and undefined ratio",
+            "steering straight and small viewport",
+            "Watt run, exact case and sampled error",
+            "guided exact target and prediction precede capture"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/p4a-browser.spec.ts",
+          "blob": "bc401314c7e00302859a334427d256e8ebc5bf9f",
+          "titles": [
+            "M07 protected reveals fail closed when learning history storage errors",
+            "M07 guided observation saves into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M07-special-linkages/tests/learning.test.ts",
+          "blob": "f6df134ea149eec08683cc6ff056f809bd78caf2",
+          "titles": [
+            "M07 lesson and evidence contracts exact B06 inventory and role mapping",
+            "M07 lesson and evidence contracts independent known toggle answer, malformed and nonmatching response",
+            "M07 lesson and evidence contracts re-solve and reject altered evidence; CSV keeps undefined ratio",
+            "P2-R Watt learning and restored notebook checks exact Watt P009 and rejects wrong sign or nonmatching case"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/model.test.ts",
+          "blob": "700807fe5bb49f4e9127041e662aa8a2895b6ae8",
+          "titles": [
+            "M07 pinned independent reference cases retains 32 current and six activity records",
+            "M07 pinned independent reference cases W-F01",
+            "M07 pinned independent reference cases W-F02",
+            "M07 pinned independent reference cases W-F03",
+            "M07 pinned independent reference cases W-F04",
+            "M07 pinned independent reference cases W-F05",
+            "M07 pinned independent reference cases W-F06",
+            "M07 pinned independent reference cases W-F07",
+            "M07 pinned independent reference cases P-F01",
+            "M07 pinned independent reference cases P-F02",
+            "M07 pinned independent reference cases P-F03",
+            "M07 pinned independent reference cases P-F04",
+            "M07 pinned independent reference cases P-F05",
+            "M07 pinned independent reference cases P-F07@q=90",
+            "M07 pinned independent reference cases P-F07@q=-90",
+            "M07 pinned independent reference cases P-F06",
+            "M07 pinned independent reference cases P-F08",
+            "M07 pinned independent reference cases P-F08@negative-event",
+            "M07 pinned independent reference cases P-F09",
+            "M07 pinned independent reference cases P-F09@negative-event",
+            "M07 pinned independent reference cases P-F09@gap-zero",
+            "M07 pinned independent reference cases T-F01",
+            "M07 pinned independent reference cases T-F02",
+            "M07 pinned independent reference cases T-F03",
+            "M07 pinned independent reference cases T-F04",
+            "M07 pinned independent reference cases T-F05",
+            "M07 pinned independent reference cases T-F06",
+            "M07 pinned independent reference cases T-F07",
+            "M07 pinned independent reference cases S-F01",
+            "M07 pinned independent reference cases S-F02",
+            "M07 pinned independent reference cases S-F03",
+            "M07 pinned independent reference cases S-F04",
+            "M07 pinned independent reference cases S-F05",
+            "M07 pinned independent reference cases A001@H10-negative",
+            "M07 pinned independent reference cases A001@H20-centre",
+            "M07 pinned independent reference cases A003@negative15",
+            "M07 pinned independent reference cases A004@left-45",
+            "M07 pinned independent reference cases A004@right-45",
+            "M07 pinned independent reference cases A004@right-0",
+            "M07 pinned independent reference cases canonical event sides, exact guard boundaries and geometry separation",
+            "M07 pinned independent reference cases Peaucellier all three grids retain regular counts and sampled spans; excluded-side guard rows are explicitly separate",
+            "M07 pinned independent reference cases toggle and steering tiny-angle validity",
+            "M07 pinned independent reference cases strict SI and snapshot metadata rejection"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/p2-replay.test.mjs",
+          "blob": "02702593a684a60365020807095f0ee0c0badb98",
+          "titles": [
+            "P2-R complete pinned scientific replay all current fixtures, owner windows, exact guard union and adversaries",
+            "P2-R complete pinned scientific replay rejects malformed and out-of-window coordinates",
+            "P2-R complete pinned scientific replay adaptive path respects invalid gaps and bounded vertices"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/p2-workflows.test.mjs",
+          "blob": "02f6df7b8a9f9f4ae3d6e5684524ba57a430e2ab",
+          "titles": [
+            "M07 P2-R lesson, session and notebook workflows checks all pinned cases and restored observations without independent credit"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/p4a-evidence.test.ts",
+          "blob": "7a518a427cc7515c318c1e7cb2829745b2dc6734",
+          "titles": [
+            "M07 WP03 planar evidence, historical retention, and comparison checks projects Watt observation & comparison diagrams, retains historical records ungraded, and respects includeSamples flag"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/r2-owner-contract.test.mjs",
+          "blob": "1a1bbd5d66c6c928e7a0429757ba6100db6034de",
+          "titles": [
+            "R2 deterministic scientific owner contract direct cold solve, all windows, concurrent requests, fresh-module replay and tampered runs",
+            "R2 deterministic scientific owner contract persists exact saved comparison links without trusting a live view"
+          ]
+        },
+        {
+          "path": "topics/M07-special-linkages/tests/session.test.ts",
+          "blob": "ef0cda1640f68a3a2d538da9949ccd7b2a67dc07",
+          "titles": [
+            "M07 admitted session cursor keeps run identity; reset and undo retain exact inputs",
+            "M07 admitted session invalid edit immediately withdraws current result and capture",
+            "M07 admitted session exact tangent is diagnostic only",
+            "M07 admitted session obsolete async request cannot be admitted",
+            "M07 admitted session step stops exactly at toggle alignment and playback cannot capture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "directory": "M08-mechanism-synthesis",
+      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "scope": "M08 (Mechanism synthesis) — P4A-R2 static dyad synthesis candidate scope (D4 continuous owner open)",
+      "rightsDecision": {
+        "status": "pending-owner-and-faculty-approval",
+        "approvedBy": null,
+        "record": null
+      },
+      "filesCount": 57,
+      "svgPassCount": 44,
+      "svgBlockedCount": 0,
+      "ownedModels": [
+        {
+          "modelId": "M08-dyad2-exact",
+          "version": "0.4-draft"
+        },
+        {
+          "modelId": "M08-dyad3-exact",
+          "version": "0.4-draft"
+        }
+      ],
+      "modelDependencies": [],
+      "prerequisites": [],
+      "files": [
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/BDEF-givens.svg",
+          "blob": "cdeaaf7427a63ae77ad562e1447422c73b398c52"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F00-application.svg",
+          "blob": "a56c131a422cb69859675f02300083754b71431d"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F01-four-bar.svg",
+          "blob": "31f4fd66e45093fd04afd192f5d95f84b4c6e89c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02a-chord.svg",
+          "blob": "1d8c3f3a26a65537cf727c520d5a69436c5367d4"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02b-bisector.svg",
+          "blob": "1a0eee1b4bd8022bd375728d4394f3e779476e73"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F02c-result.svg",
+          "blob": "c912b3671073bc36ac8531ffafd3e903d130228e"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F03a-chords.svg",
+          "blob": "c9d429b003aac09dc37bf9659db2ffa72918b1c7"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F03b-result.svg",
+          "blob": "d0208e11b5efe7e574617fa99c5ec472e2c191e5"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04-R3-result.svg",
+          "blob": "5bf37b684049d60180c09b29e84e3a5b47e52fdf"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04a-A-construction.svg",
+          "blob": "9b390e61aa34ccbacaf1199022a70fa07de72c55"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F04b-B-construction.svg",
+          "blob": "5479e41dd3cd182d4a2605515729d9241fbbc85c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F05-generation.svg",
+          "blob": "20ea313c9e97286b6fb6c2c5db4041cb5e40b4b3"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F06-family.svg",
+          "blob": "0e782f6a148dfab46d92aef01b31a05b2bc5f41d"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F07-rank.svg",
+          "blob": "dc23bd6f84a7bdbac8e244fcd430c0b5aa29a86d"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F08-branch.svg",
+          "blob": "7325d5f6ec5a18b03d954a72e1d57c309d8b27c8"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F09-transmission.svg",
+          "blob": "c48da4d16afef135effc131b7516d9be81d7e37b"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/F10-interval.svg",
+          "blob": "c35d6906e4f3f1be0702d73ab71b8b44cff2f069"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P002-answer.svg",
+          "blob": "c6629d7b3d9e96178100bc0e5ff9460a437a9bde"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P002-givens.svg",
+          "blob": "e68520ba9c8cf7d1f08c4d3fb258e5e50e6e91ba"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P004-answer.svg",
+          "blob": "b55731750e1f9e5b4dd24cdf36d75992ca3742af"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P004-givens.svg",
+          "blob": "fa2222b41ec3286ed632282526505a12c649d40e"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-three-answer.svg",
+          "blob": "63c5eb96673c8c65585a40bb35a7c4ee3ec5fe18"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-three-givens.svg",
+          "blob": "a980b72d9c9b602e0ebac57e89beb9424102cdc0"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-two-answer.svg",
+          "blob": "65e0dd380abcdf4ed8f129c7c1e8617e22eaafce"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010a-two-givens.svg",
+          "blob": "421e7364f8c9af3f8b51787a04a2e5a9d327b0cc"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-three-answer.svg",
+          "blob": "05cb04aeedb56069ff9dd2f6a4384da43fc8b437"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-three-givens.svg",
+          "blob": "a6de4e364d2b63ba2bf5ad670fbb211b327a79c5"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-two-answer.svg",
+          "blob": "5d4cc857b596682a85b87a5692f21d999174aad8"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/P010b-two-givens.svg",
+          "blob": "3983da586c5f7111a5c1dd68036038562cb7337f"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R2-answer.svg",
+          "blob": "22d2692656fbc4a969ee58596d42379af27c893c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R2-givens.svg",
+          "blob": "6e5da76172e12272d6128f2c56493a5484e12683"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/R3-givens.svg",
+          "blob": "c664156e06f69e90175bef18781f431b00c90e72"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S2-answer.svg",
+          "blob": "04098cd222849587ec00210f7b5e464cfbf2678f"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S2-givens.svg",
+          "blob": "6776d8d0c44f8b0e286a2784db76645fb673e4db"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S3-answer.svg",
+          "blob": "0b38b21cf8d12e56f331fadb90ac66a72e99e33c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/S3-givens.svg",
+          "blob": "bdea2b0fcfcbd96cf8c2cc8fdc90c8a19d911f8d"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/T3-answer.svg",
+          "blob": "0fdbca39899ea623cbc94292279c57dba1e328ad"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/T3-givens.svg",
+          "blob": "5212551fc5a57058098bda408b8de5d44b0a20fa"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V031-answer.svg",
+          "blob": "d6e11977af3af445d91eb86d2d38ae2265adefcf"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V031-givens.svg",
+          "blob": "ef3c7ee0bbfe760ba6ff432082966fb118a9d286"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V032-answer.svg",
+          "blob": "4a47ae54a2069324d55673fd94e0a29fd59c946c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V032-givens.svg",
+          "blob": "77d16765b74cba635d280a0e86dec301195526f4"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V049-answer.svg",
+          "blob": "d7fd7283dacd3f7d3f760339633d78097ec64240"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/assets/V049-givens.svg",
+          "blob": "59eabd11c4163686d57e9e1955ab8315014ef557"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/case-link.ts",
+          "blob": "31c64535db3ff42beb86ab239f4c58998211ae83"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/construction.ts",
+          "blob": "0fb630d1e5c492b31bb7c52596c2241463bac472"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/drawing-frame.ts",
+          "blob": "3d005302b3109c83d27aedebc9ed8812e9133afc"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/evidence.ts",
+          "blob": "d1445bed82ce3615b5331b6608df2c31415da9d1"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/geometry.ts",
+          "blob": "5aec3ca12e8c2d1b7324565200ec6bba99b563ed"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/Lab.tsx",
+          "blob": "d7642de15d0d8591852e1d192911bb0093f674f0"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.css",
+          "blob": "ba05da5301c3f889fc929c9e63204af67cb1cf78"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/lesson.ts",
+          "blob": "e017170b00d457ca3b9b4e12ac1a300166776d52"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/model.ts",
+          "blob": "a80aa82b782d0ff331460aec9bdfbcbf00b16e81"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/presets.ts",
+          "blob": "36507faf67c21c9bd4c96dd661c349699c0c0bea"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/session.ts",
+          "blob": "3c656dd9a1d31ef5b2af20ca5a4b5f9c97dd208c"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/topic.ts",
+          "blob": "624d528c12ee065e111f80723259a06e1e970fe6"
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/Workbench.tsx",
+          "blob": "9bedae0f69ed89180e95c082c6b3baad1f134852"
+        }
+      ],
+      "browserSpecs": [
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/integration/m08.spec.ts",
+          "blob": "0e9e46a8cba7aa0c40fa134415b646b6b00c8e6d",
+          "titles": [
+            "native intro",
+            "native concepts",
+            "native experiment",
+            "native solve",
+            "native assessment",
+            "native summary",
+            "static exact construction, undo, redo, no model answer before reveal",
+            "P010 role masking for both variants, no hidden solved image",
+            "P009 check and save a formative attempt, never claim independent mastery",
+            "conditional guide has paper study but no simulation or credit",
+            "keyboard and responsive accessibility scan",
+            "preserve the selected attempt in memory while leaving assessment; keep other variant masked",
+            "measurement required and invalidated by changing parent; no initial evidence export",
+            "exact input link restores selected model and givens, never solved overlay",
+            "checked static record can be printed and downloaded only after measured construction and observation",
+            "zoom and pan controls do not reveal model answer or change input",
+            "A001 prediction, all three measured circles, reasoning and notebook save",
+            "A002 original construction, three rejected comparisons and restoration",
+            "P010 primary measured constructions, pre-reveal save block and formative save",
+            "P010 reserve measured constructions, pre-reveal save block and formative save",
+            "static solve problem 1",
+            "static solve problem 2",
+            "static solve problem 3",
+            "static solve problem 4",
+            "keyboard numeric construction equivalent with no pointer"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/p4a-browser.spec.ts",
+          "blob": "d41da8c68c4df1f8cb39beaf2919fc4594dcb38d",
+          "titles": [
+            "M08 protected reveals fail closed when learning history storage errors",
+            "M08 explore construction saves into ReviewNotebook and renders planar diagram SVG"
+          ]
+        }
+      ],
+      "unitSpecs": [
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/construction.test.ts",
+          "blob": "72ca5f1524c3d700bb7b1af924c346079ef8fc86",
+          "titles": [
+            "two-position learner construction is not a solved-centre shortcut",
+            "keyboard line equation, selected parents, distinct bisectors and physical accuracy",
+            "no graphical credit for mathematically rejected target data",
+            "measurement is explicit and depends on the complete learner object graph",
+            "pointer-coordinate equivalents use only learner midpoint and line, no hidden snapping",
+            "angle, midpoint, radius and signed offset checks retain physical units"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/drawing-case.test.ts",
+          "blob": "82aebd7edeedf662bfe91b3fc8dacf2e32fd382a",
+          "titles": [
+            "exact link round trip preserves full SI, omits cursor and rejects extra or oversized payloads",
+            "frame uses visible geometry only and a single equal-aspect transform for comparison"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/evidence.test.ts",
+          "blob": "f96dce238539a03f97472be3363b743e1f01ea27",
+          "titles": [
+            "Static formative keys and evidence P009 primary",
+            "Static formative keys and evidence P010 primary requires both constructions, numerical answers, rank and reasons",
+            "Static formative keys and evidence P009 reserve",
+            "Static formative keys and evidence P010 reserve requires both constructions, numerical answers, rank and reasons",
+            "Static formative keys and evidence M08-P001 practice",
+            "Static formative keys and evidence M08-P002 practice",
+            "Static formative keys and evidence M08-P003 practice",
+            "Static formative keys and evidence M08-P004 practice",
+            "Static formative keys and evidence rejects altered run identity, other-case capture and corrupted construction",
+            "Static formative keys and evidence A001 re-solves all offset captures and checks classifications",
+            "Static formative keys and evidence A002 records rejected comparisons as diagnostics, not valid numeric captures",
+            "Static formative keys and evidence no conditional credit, historical or forged current attempt cannot become mastery",
+            "current P010 notebook evidence requires explicit reveal; historical v1 remains ungraded",
+            "rejects modified scientific output, measurement values and changed parent identity",
+            "exploration backup retains full SI capture and no mastery credit",
+            "diagnostic rows have actual input and reason but empty numeric outputs"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/lesson.test.ts",
+          "blob": "9d33394d30320a7ed1f88a22d4d13510c1c6f41e",
+          "titles": [
+            "Exact pinned learning inventory valid draft manifest, no runtime guide dependency, all six sections",
+            "Exact pinned learning inventory all stable problem and activity identities and mappings",
+            "Exact pinned learning inventory 44 actual figures, 52 role-mapped references in manuscript, no question-only solution asset",
+            "Exact pinned learning inventory static preset inputs equal the exact fixture records, no assessment preset in general exploration",
+            "Exact pinned learning inventory preserves conditional owner-bound reference families and refuses to present them as static practice",
+            "assessment-only solved artwork is never in the corresponding initial question, hint, common help or other variant"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/model.test.ts",
+          "blob": "095870d7f8c3da195c5d18ade90a8cb01e96a001",
+          "titles": [
+            "Pinned static reference cases preserves the full historical/reference inventory",
+            "Pinned static reference cases V001",
+            "Pinned static reference cases V002",
+            "Pinned static reference cases V003-zero",
+            "Pinned static reference cases V003-negative",
+            "Pinned static reference cases V004",
+            "Pinned static reference cases V005",
+            "Pinned static reference cases V006",
+            "Pinned static reference cases V007",
+            "Pinned static reference cases V008",
+            "Pinned static reference cases V009-three",
+            "Pinned static reference cases V009-two",
+            "Pinned static reference cases V021-two",
+            "Pinned static reference cases V021-three",
+            "Pinned static reference cases V022",
+            "Pinned static reference cases V023-below",
+            "Pinned static reference cases V023-above",
+            "Pinned static reference cases V033-two",
+            "Pinned static reference cases V033-three",
+            "Pinned static reference cases V033-collinear",
+            "Pinned static reference cases V034-two",
+            "Pinned static reference cases V034-three",
+            "Pinned static reference cases V034-collinear",
+            "Pinned static reference cases V035-radius",
+            "Pinned static reference cases V036-repeat-first",
+            "Pinned static reference cases V036-repeat-last",
+            "Pinned static reference cases V038-primary",
+            "Pinned static reference cases V038-alternate",
+            "Pinned static reference cases V041-large-translation",
+            "Pinned static reference cases V041-reverse-chord",
+            "Pinned static reference cases V042-chord-below",
+            "Pinned static reference cases V042-chord-equal",
+            "Pinned static reference cases V042-chord-above",
+            "Pinned static reference cases V042-radius-equal",
+            "Pinned static reference cases V042-radius-below",
+            "Pinned static reference cases V042-radius-above",
+            "Pinned static reference cases V043-near-duplicate",
+            "Pinned static reference cases V043-ratio-below",
+            "Pinned static reference cases V043-center-bounds",
+            "Pinned static reference cases V044-P010-primary-duplicate",
+            "Pinned static reference cases V044-P010-primary-near",
+            "Pinned static reference cases V044-P010-alternate-duplicate",
+            "Pinned static reference cases V044-P010-alternate-near",
+            "Pinned static reference cases V048-two",
+            "Pinned static reference cases V048-three",
+            "Pinned static reference cases V048-collinear",
+            "Pinned static reference cases V048-duplicate",
+            "Pinned static reference cases V048-near",
+            "Pinned static reference cases V051-center-bound-below",
+            "Pinned static reference cases V051-center-bound-equal",
+            "Pinned static reference cases V051-center-bound-above",
+            "Pinned static reference cases V051-dyad2-center-equality",
+            "V052 static parameter schema dyad2 valid nominal",
+            "V052 static parameter schema dyad2 coordinate >2",
+            "V052 static parameter schema dyad2 missing offset",
+            "V052 static parameter schema dyad2 extra key",
+            "V052 static parameter schema dyad2 numeric string",
+            "V052 static parameter schema dyad2 NaN",
+            "V052 static parameter schema dyad2 Infinity",
+            "V052 static parameter schema dyad2 sparse outer array",
+            "V052 static parameter schema dyad2 sparse point",
+            "V052 static parameter schema dyad2 extra point component",
+            "V052 static parameter schema dyad2 wrong target count",
+            "V052 static parameter schema dyad2 offset lower outside",
+            "V052 static parameter schema dyad3 valid nominal",
+            "V052 static parameter schema dyad3 unexpected offset",
+            "snapshot identity is canonical and immutable, with no swept query",
+            "independent global oracle, translation, scale and reversal properties",
+            "subnormal distinct points fail the exact short-chord guard without nonfinite diagnostics",
+            "adjacent represented short-chord and minimum-radius boundaries are classified exactly",
+            "exact rank is separate from conditioning and unknown model IDs are refused",
+            "known dyadic circles rotated and translated by exact quarter turns; independent centre and radius oracle"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/p4a-evidence.test.ts",
+          "blob": "47042366b9716c2537f2bf38c2fa75649795479a",
+          "titles": [
+            "M08 WP03 planar evidence, rejected-diagnostic CSV, and historical checks projects static circle exploration diagram, refuses fabricated distances for collinear cases, and preserves historical drafts"
+          ]
+        },
+        {
+          "path": "topics/M08-mechanism-synthesis/tests/session.test.ts",
+          "blob": "33111eef973e5b5758051839910403cce7fc46cc",
+          "titles": [
+            "masks prior results on edit and rejects obsolete async results",
+            "undo, reset, committed rejection and invalid inputs are distinct",
+            "strict static snapshots never carry a cursor",
+            "reset restores the selected exact named case, not the generic dyad default"
+          ]
+        }
+      ]
+    }
+  ]
+}
