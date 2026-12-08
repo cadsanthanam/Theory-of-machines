@@ -1,29 +1,98 @@
 {
-  "baseline": "af6e7acb92492aa6110e42be168d52fe910831b8",
-  "phase": "partial",
-  "admissionPredicate": {
-    "execution": "isolated V8, exact pure core; not native Node",
-    "status": "PASS",
-    "checks": [
-      "valid binding",
-      "empty",
-      "commit",
-      "scope hash",
-      "tree",
-      "register",
-      "missing D5",
-      "duplicate D2",
-      "synthetic rights",
-      "rights mismatch",
-      "role",
-      "independence",
-      "M01 blocked",
-      "purpose",
-      "source",
-      "duplicate topic"
-    ]
+  "wave": "P4A-R2",
+  "status": "PARTIAL_SOURCE_IMPLEMENTED_NATIVE_QUALIFICATION_BLOCKED",
+  "baselineCommit": "af6e7acb92492aa6110e42be168d52fe910831b8",
+  "baselineTree": "301a21be7efbf2b86a17e38bc99dd39540451b39",
+  "sourceCheckpoint": "41dbb155969a295b6a2a68fa0ce73a5ff6203e42",
+  "sourceTree": "87f09dac7af44f4149fcef77deda9314db5b29f2",
+  "operationalScope": "EMPTY_UNCHANGED",
+  "governance": "D1-D6 OPEN",
+  "evidence": [
+    {
+      "id": "R2-ADM",
+      "method": "node --test against exact remote blobs verified using git hash-object",
+      "runtime": "Node 22.16.0 (not pinned Node 24.23.0)",
+      "passed": 16,
+      "failed": 0,
+      "blobs": {
+        "core": "ae9a121b0cd6b8a4f5b5ab130b9a0f0be2757b4d",
+        "test": "0af0bcc3bf9876e46317b08b2f102641c4fc4b32"
+      }
+    },
+    {
+      "id": "R2-M05",
+      "method": "repository isolated source-execution reference harness with documented identity/UTF8 shims; not native Vitest",
+      "harness": "b2eb68b1ed1deacec09901a069bd295195a00789",
+      "evidenceBlob": "46cb015739102a0a82e41dfbd9dd7cd312b1f504",
+      "scienceAssertions": 274747,
+      "otherAssertions": 511,
+      "failed": 0,
+      "referenceQueries": 241,
+      "gridQueries": 88491,
+      "maxClosure": 6.661338147750939e-16,
+      "maxOracleError": 1.4397271087773018e-16
+    },
+    {
+      "id": "R2-M03",
+      "method": "repository test-only isolated transformer; not native compiler/browser",
+      "transformer": "9b412e4b425acf7f17993fc8a458cbe0d33d8553",
+      "checks": "33e8ea243a0272a9c9bc0db0e6bbb8b912595291",
+      "evidenceBlob": "9500f47ac2fc2dd4a7ba4363e3d28dd579bfb7bc",
+      "fixtureAssertions": 3616,
+      "wattAssertions": 30168,
+      "wattPoses": 2898,
+      "wattGeometries": 18,
+      "wattWindows": 72,
+      "sessionAssertions": 64,
+      "learningAssertions": 89,
+      "additionalHistoricalChecks": {
+        "acceptedCompatibleUngraded": 1,
+        "rejected": 4
+      },
+      "failed": 0
+    }
+  ],
+  "inventory": {
+    "proposalPins": 334,
+    "unitFiles": 39,
+    "unitTitles": 1274,
+    "topicBrowserFiles": 15,
+    "topicBrowserTitles": 113,
+    "frameworkBrowserFiles": 2,
+    "frameworkBrowserTitles": 6,
+    "expectedThreeBrowserExecutions": 357,
+    "discovery": "R1 exact title inventory retained; fresh native discovery not executed"
   },
-  "formalAdmission": "BLOCKED: no actual approval or nonempty scope",
-  "nativeQualification": "NOT RUN",
-  "rawR1Evidence": "BLOCKED: external archive absent"
+  "blockers": [
+    {
+      "id": "B-R2-01",
+      "status": "BLOCKED",
+      "reason": "Pinned toolchain and repository checkout unavailable in this runtime; DNS failure prevented local Git clone. Full npm ci, compiler, native tests and browsers not executed."
+    },
+    {
+      "id": "B-R2-02",
+      "status": "BLOCKED",
+      "reason": "Original R1 193-file archive not supplied. Read-only verifier implemented; no archive bytes independently verified."
+    },
+    {
+      "id": "B-R2-03",
+      "status": "OPEN",
+      "reason": "All original D1-D6, M01 F05/Q4, sequential scope and applicable physical-device/manual qualification require actual records."
+    },
+    {
+      "id": "B-R2-04",
+      "status": "OPEN",
+      "reason": "Archived historical owner/learning validators and authentic older backup specimens needed for incompatible legacy records. Unsupported imports deliberately fail atomically; original backups must be preserved."
+    }
+  ],
+  "externalArchive": {
+    "filename": "p4a-r1-evidence.tar.gz",
+    "reportedBytes": 21049902,
+    "reportedSha256": "315a52184a930cb27f2319f76e27abf71c539e9e9d4117c4f9b44368a3b48d67",
+    "reportedManifestSha256": "efc27af055c142703ba0572d6e8c263fe96e393b155e72a259d8d32769fb6969",
+    "reportedChecksumsSha256": "76e8f96d74cda15ad61f2df27737495db44d27acbb84aca474d0688e46c1955b",
+    "status": "NOT_RECEIVED_NOT_VERIFIED"
+  },
+  "deployment": "NOT_PERFORMED",
+  "actions": "NOT_DISPATCHED"
 }
