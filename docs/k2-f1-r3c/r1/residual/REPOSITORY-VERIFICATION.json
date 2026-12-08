@@ -1,0 +1,342 @@
+{
+  "schema": "r3c-a-r1-residual-verification-v1",
+  "baseline": "77300caf412b451be0f61d5375c7d477cd11e598",
+  "verifiedParent": "50aa2373bd68c13b05fb62428df131d63a9338a6",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "treeComparison": {
+    "nonTruncated": true,
+    "added": [
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/assemble-review-view.mjs",
+        "identity": "0f0f8030886eef0a086c17eda34caa0799c2a8a2:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-gap-claims.json",
+        "identity": "b67625840770a905c25c286358ed222e812c7653:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-history-01.json",
+        "identity": "510eb0210fb8e5a2ac9667ce7bc15e4c4b0e73c4:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-history-02.json",
+        "identity": "e6a5f17d33cb379c6b17bdf1926f34df5b95a964:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-history-03.json",
+        "identity": "c809f095b74a387a184b9b2a36eda856eebf8b4d:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-summary.json",
+        "identity": "21fb9b83f1905c932ca1ad31302063c8f9509285:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/migration-tests.json",
+        "identity": "ecc47aab708eb2aecd89218d245684f7cf115d07:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/qualify-residual.mjs",
+        "identity": "07cbeabed77c62407b6975bd7ec2d4a72ed1a9ba:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/reconcile-migration.mjs",
+        "identity": "af384e277e118c169584070175b36b8502e087d1:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/residual-results.json",
+        "identity": "2868e91ab1197e50cc446b47ff6daea360737b32:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-cases.json",
+        "identity": "d7d57861396fdc566c136924ca7b93aff265686d:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-01.json",
+        "identity": "9fd63eeef874f2902c9c29c96d1d71e62d6a3781:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-02.json",
+        "identity": "311d720bb083699ba40c9a4b1755b217c77599ef:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-03.json",
+        "identity": "2d18d982771221ff7196b62971bf684ab3e3815a:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-04.json",
+        "identity": "216bad0dd8b03eb82017261baf214489cb9d9a07:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-05.json",
+        "identity": "5c478ada06618a1f204afcd0163e4c57b36ff534:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-06.json",
+        "identity": "b1eab14119a880721bf54e3fb1276e2ed020ea48:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-07.json",
+        "identity": "e82f657890f1f180d00b56c7fe0121bcce4f0bd5:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-records-08.json",
+        "identity": "222ab9b67c1cbb7cb297edcfdae6164072acd1c4:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-view-index.json",
+        "identity": "02bda159960e39dd7162555d73227d75fa423d46:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/review-view-results.json",
+        "identity": "58ad16a2edbc6be3b19f31d80c6b9983f6bf418a:100644"
+      },
+      {
+        "path": "docs/k2-f1-r3c/r1/residual/verify-residual.mjs",
+        "identity": "388d43fffe30caec8fa82575e0518a6456c746dc:100644"
+      }
+    ],
+    "existingModified": 0,
+    "deleted": 0
+  },
+  "protectedRefs": [
+    {
+      "branch": "development",
+      "expected": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+      "actual": "553a49a2f4c7564d15c1b1cfc318a47d62aead02",
+      "match": true
+    },
+    {
+      "branch": "integration/mechanisms-p3b",
+      "expected": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "actual": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
+      "match": true
+    },
+    {
+      "branch": "main",
+      "expected": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "actual": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "match": true
+    },
+    {
+      "branch": "release-candidate",
+      "expected": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "actual": "d7635ffbcda28aca2d7a58a4852ffee0c9cb7775",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1",
+      "expected": "5dc691b6ee6c2f03a163b98cb0b2e4985ff34562",
+      "actual": "5dc691b6ee6c2f03a163b98cb0b2e4985ff34562",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1-r2",
+      "expected": "2d24cc386f4a779504de11fe6803491d68a361f4",
+      "actual": "2d24cc386f4a779504de11fe6803491d68a361f4",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1-r3",
+      "expected": "86ee37f70a41b59019736dabb33674e077ce1b3e",
+      "actual": "86ee37f70a41b59019736dabb33674e077ce1b3e",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "expected": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "actual": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "match": true
+    },
+    {
+      "branch": "content/k01",
+      "expected": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "actual": "dd0e079cd18b653fbbd7cae3a512a052170aa482",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "expected": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "actual": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "match": true
+    },
+    {
+      "branch": "content/k02",
+      "expected": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "actual": "6d3730954411e8bab343f5495574640d3a1ec80e",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "expected": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "actual": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k03",
+      "expected": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+      "actual": "bd2e3c9613657fe6901e95057435990936ec6cb2",
+      "match": true
+    },
+    {
+      "branch": "content/k03",
+      "expected": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "actual": "5772d9f2a9b061398db85f1fe0c7993fe3e68c93",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "expected": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "actual": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "match": true
+    },
+    {
+      "branch": "content/k04",
+      "expected": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "actual": "a51d097a9adc2cfdd56d02e8221ebea055f1c98f",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k05",
+      "expected": "38184195304bfa9f975be0e560525e4332423fb6",
+      "actual": "38184195304bfa9f975be0e560525e4332423fb6",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k05",
+      "expected": "634605561e6830406b63aa81bf90e86ccd90cff2",
+      "actual": "634605561e6830406b63aa81bf90e86ccd90cff2",
+      "match": true
+    },
+    {
+      "branch": "content/k05",
+      "expected": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "actual": "b8407f0f0a98968809818d0167a5bc91b60222a2",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "expected": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "actual": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "match": true
+    },
+    {
+      "branch": "content/k06",
+      "expected": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "actual": "50152bafb0761102c0b8a41b6cc03f1f1cf2f833",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r3-k07",
+      "expected": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "actual": "b705560513b7d54a9fc064952d4568c6c6f00275",
+      "match": true
+    },
+    {
+      "branch": "repair/kinematics-k2-f1-r2-k07",
+      "expected": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+      "actual": "dcc4f2e2a38afd92da5ad8afa25ecf80cddcbf6f",
+      "match": true
+    },
+    {
+      "branch": "content/k07",
+      "expected": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "actual": "1554509ccb43f1e910408d114d33c1087820fc48",
+      "match": true
+    },
+    {
+      "branch": "review/kinematics-k2-f1-r3b",
+      "expected": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+      "actual": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
+      "match": true
+    }
+  ],
+  "pins": [
+    {
+      "id": "K01",
+      "commit": "5a15f27ea8e11871791531757ea6db66bf866fbd",
+      "blob": "d857725c7327ee7409dc29144902e923aba02b88",
+      "expected": "d857725c7327ee7409dc29144902e923aba02b88",
+      "branch": "repair/kinematics-k2-f1-r1-k01",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K02",
+      "commit": "2e4f2cb924df8b8911741db2092df34888e7d094",
+      "blob": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "expected": "eebbe9438dbfba787c19b1c2d6d16c9df4e1010e",
+      "branch": "repair/kinematics-k2-f1-r1-k02",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K03",
+      "commit": "1816a736a0a6f5879cebab0e8ef3139ecd869139",
+      "blob": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "expected": "742ee6294248cf379d023fe0f5ee13ed6d4da0fb",
+      "branch": "repair/kinematics-k2-f1-r3-k03",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K04",
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "expected": "c867729321f11b188468891e5747bce319fe1ec0",
+      "branch": "repair/kinematics-k2-f1-r2-k04",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K05",
+      "commit": "3454c1dcdb0266f348472d3809ecdf28dc255022",
+      "blob": "9fbb28edc758e1889c50b1896125d8677b052703",
+      "expected": "9fbb28edc758e1889c50b1896125d8677b052703",
+      "branch": "repair/kinematics-k2-f1-r3b-k05",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K06",
+      "commit": "74b85b89530f6fa07b77e57df9770b613ff694c8",
+      "blob": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "expected": "89f06d08c85ef2cd661bb0a4406d17b48a340a04",
+      "branch": "repair/kinematics-k2-f1-r2-k06",
+      "branchMatch": true,
+      "truncated": false
+    },
+    {
+      "id": "K07",
+      "commit": "990f72d898133577c8b94fbede94d5bbf6915c7a",
+      "blob": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+      "expected": "ad26bf168ba83684aebab6beca5dc9f1dde11257",
+      "branch": "repair/kinematics-k2-f1-r3b-k07",
+      "branchMatch": true,
+      "truncated": false
+    }
+  ],
+  "readback": {
+    "residual": "458/458 assertions, exact regenerated JSON",
+    "migration": "1151/1151 locator and relationship assertions; full summary, claims, tests and 891 history records reproduced",
+    "view": "20/20 integrity assertions and all eight record partitions exactly regenerated; metadata counts checked",
+    "standaloneNode": "Not executed; supplied pinned CLI for local reproduction"
+  },
+  "counts": {
+    "baselineDispositions": 1579,
+    "sourceGapClaims": 289,
+    "historicalRecords": 891,
+    "approvedHistoricalEquivalence": 0
+  },
+  "limitations": [
+    "Baseline coverage is not independent exhaustive semantic completeness. 16 shared scientific meaning candidates still need confirmation; 85 gap claims retained distinct; all historical equivalence approvals pending.",
+    "Synthetic policy tests are not actual access-control, persistence, browser, grading or owner implementation.",
+    "Draft review view is not authoritative schema adoption; no acceptance gate may be promoted.",
+    "Native/owner/faculty/rights and source ledger requirements remain blocked."
+  ],
+  "noCIOrDeployment": true
+}

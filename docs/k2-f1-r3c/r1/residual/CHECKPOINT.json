@@ -1,0 +1,23 @@
+{
+  "schema": "r3c-a-r1-residual-checkpoint-v1",
+  "baseline": "77300caf412b451be0f61d5375c7d477cd11e598",
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "reviewView": {
+    "baselineRecords": 1579,
+    "recordsWithDisposition": 1579,
+    "caseCount": 36,
+    "gapClaims": 289,
+    "historicalCandidates": 891,
+    "approvedHistoricalEquivalence": 0,
+    "negativeControls": 12,
+    "passed": 20,
+    "disposition": "PARTIAL_NOT_CLOSED"
+  },
+  "remaining": [
+    "Independently audit complete source atom coverage and reconcile candidate shared meanings with full context; confirm authoritative schema and comparison contracts",
+    "Resolve historical semantic equivalence, including composite result splitting and 13 no-navigation records",
+    "Complete actual native and upstream owner evidence where required; preserve external approval gates",
+    "Execute standalone Node reproduction locally; no false closure"
+  ],
+  "next": "R3C-A-R1 independent closure gate audit and targeted missing-evidence repair; not R3C-A-R2"
+}
