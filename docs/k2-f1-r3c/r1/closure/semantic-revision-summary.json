@@ -1,0 +1,17 @@
+{
+  "patches": 597,
+  "derivedCandidates": 296,
+  "algebraicEnclosureCandidates": 16,
+  "fixtureDispositions": 166,
+  "counts": {
+    "mathematical-static-proof": 121,
+    "static-structural-only": 4,
+    "static-geometric-only": 4,
+    "source-policy-native-blocked": 1,
+    "conditional-joint-locus-proof": 4,
+    "not-applicable": 16,
+    "rigorous-algebraic-enclosure": 16
+  },
+  "checks": 506,
+  "allPass": true
+}
