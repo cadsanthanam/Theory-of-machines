@@ -1,0 +1,3067 @@
+{
+  "scope": "All existing problem answer-rule identities; not native grade/faculty approval or full independent semantic completeness.",
+  "problems": [
+    {
+      "id": "P001",
+      "line": 127,
+      "cases": "F01",
+      "role": "worked",
+      "targets": 26
+    },
+    {
+      "id": "P002",
+      "line": 129,
+      "cases": "F02",
+      "role": "unseen-practice",
+      "targets": 16
+    },
+    {
+      "id": "P003",
+      "line": 131,
+      "cases": "F03/F04/F06",
+      "role": "worked",
+      "targets": 17
+    },
+    {
+      "id": "P004",
+      "line": 133,
+      "cases": "F10/F05",
+      "role": "unseen-practice",
+      "targets": 7
+    },
+    {
+      "id": "P005",
+      "line": 135,
+      "cases": "F08/F07",
+      "role": "worked",
+      "targets": 13
+    },
+    {
+      "id": "P006",
+      "line": 137,
+      "cases": "F09",
+      "role": "unseen-practice",
+      "targets": 12
+    },
+    {
+      "id": "P007",
+      "line": 145,
+      "cases": "F11",
+      "role": "protected-transfer",
+      "targets": 10
+    },
+    {
+      "id": "P008",
+      "line": 146,
+      "cases": "F11",
+      "role": "protected-transfer",
+      "targets": 9
+    },
+    {
+      "id": "P009",
+      "line": 147,
+      "cases": "F11/F12",
+      "role": "protected-transfer",
+      "targets": 12
+    },
+    {
+      "id": "P010",
+      "line": 148,
+      "cases": "F13/F14/F15/F16",
+      "role": "protected-classification",
+      "targets": 12
+    }
+  ],
+  "targets": [
+    {
+      "id": "K04.assessment.P001.F01.anchor12",
+      "sourceLine": 127,
+      "kind": "structural-answer-rule",
+      "pair": "12",
+      "point": "O",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "0/1",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.anchor14",
+      "sourceLine": 127,
+      "kind": "structural-answer-rule",
+      "pair": "14",
+      "point": "D",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "27/100",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.anchor23",
+      "sourceLine": 127,
+      "kind": "structural-answer-rule",
+      "pair": "23",
+      "point": "A",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "3/100",
+        "1/25"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.anchor34",
+      "sourceLine": 127,
+      "kind": "structural-answer-rule",
+      "pair": "34",
+      "point": "B",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "3/20",
+        "9/100"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.common-Q-velocity",
+      "sourceLine": 127,
+      "kind": "concept-proof",
+      "expected": "Equal nonzero absolute velocity at Q; Q not a physical pin",
+      "commonVelocity": [
+        "0/1",
+        "-33/250"
+      ],
+      "unit": "m/s",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.I13-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": ".0972",
+      "referenceValue": "243/2500",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.pair.13.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.I13-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": ".1296",
+      "referenceValue": "81/625",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.pair.13.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.I24-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.066",
+      "referenceValue": "-33/500",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.pair.24.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.I24-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.pair.24.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.instantaneous-not-acceleration",
+      "sourceLine": 127,
+      "kind": "concept-source-rule",
+      "expected": "Moving IC is not a fixed acceleration pivot",
+      "method": "source §2.4, requires explanatory response; no native grade",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.Jlever-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": ".0896",
+      "referenceValue": "56/625",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "exact ninety degree rotation of independent lever arm",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.Jlever-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.0672",
+      "referenceValue": "-42/625",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "exact ninety degree rotation of independent lever arm",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.lever-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.0672",
+      "referenceValue": "-42/625",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.lever.A-minus-I13.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.lever-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.0896",
+      "referenceValue": "-56/625",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.lever.A-minus-I13.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.line-DB",
+      "sourceLine": 127,
+      "kind": "symbolic-proof",
+      "equation": "y=-(3/4)(x-.270)",
+      "method": "exact rise/run from D,B",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.line-OA",
+      "sourceLine": 127,
+      "kind": "symbolic-proof",
+      "equation": "y=(4/3)x",
+      "method": "exact rise/run from O,A",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.pair-labels",
+      "sourceLine": 127,
+      "kind": "set-answer-rule",
+      "expected": [
+        "12",
+        "13",
+        "14",
+        "23",
+        "24",
+        "34"
+      ],
+      "rule": "Require set equality with six entries; canonicalize orientation only, reject reversed duplicates",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.ratio",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "11/56",
+      "referenceValue": "11/56",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.ratio.w4-over-w2",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.rotation-sense",
+      "sourceLine": 127,
+      "kind": "concept-proof",
+      "expected": "coupler CW, output CCW",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.speed",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": ".0589285714",
+      "referenceValue": "33/560",
+      "unit": "m/s",
+      "absoluteError": "1/35000000000",
+      "comparison": "source-rounding-only",
+      "sourceRoundingHalfLastPlace": "1/20000000000",
+      "method": "rocker angular rate times exact rocker length; cross-check squared vector speed",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.vA-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.080",
+      "referenceValue": "-2/25",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.velocity.A.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.vA-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": ".060",
+      "referenceValue": "3/50",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.velocity.A.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.vB-x",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.0353571428571",
+      "referenceValue": "-99/2800",
+      "unit": "m/s",
+      "absoluteError": "3/70000000000000",
+      "comparison": "source-rounding-only",
+      "sourceRoundingHalfLastPlace": "1/20000000000000",
+      "method": "independent static fixture F01.velocity.B.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.vB-y",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-.0471428571429",
+      "referenceValue": "-33/700",
+      "unit": "m/s",
+      "absoluteError": "3/70000000000000",
+      "comparison": "source-rounding-only",
+      "sourceRoundingHalfLastPlace": "1/20000000000000",
+      "method": "independent static fixture F01.velocity.B.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.w3",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "-25/28",
+      "referenceValue": "-25/28",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.absolute.3.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P001.F01.w4",
+      "sourceLine": 127,
+      "kind": "numerical",
+      "sourceToken": "11/28",
+      "referenceValue": "11/28",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F01.absolute.4.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.anchor12",
+      "sourceLine": 129,
+      "kind": "structural-answer-rule",
+      "pair": "12",
+      "point": "O",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "0/1",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.anchor14",
+      "sourceLine": 129,
+      "kind": "structural-answer-rule",
+      "pair": "14",
+      "point": "D",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "17/100",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.anchor23",
+      "sourceLine": 129,
+      "kind": "structural-answer-rule",
+      "pair": "23",
+      "point": "A",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "0/1",
+        "3/50"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.anchor34",
+      "sourceLine": 129,
+      "kind": "structural-answer-rule",
+      "pair": "34",
+      "point": "B",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "2/25",
+        "3/25"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.I13-x",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.pair.13.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.I13-y",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": ".2266666667",
+      "referenceValue": "17/75",
+      "unit": "m",
+      "absoluteError": "1/30000000000",
+      "comparison": "source-rounding-only",
+      "sourceRoundingHalfLastPlace": "1/20000000000",
+      "method": "independent static fixture F02.pair.13.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.I24-x",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "-.080",
+      "referenceValue": "-2/25",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.pair.24.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.I24-y",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.pair.24.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.outside-pivot-sign",
+      "sourceLine": 129,
+      "kind": "concept-proof",
+      "directedDistances": [
+        "-2/25",
+        "-1/4"
+      ],
+      "unit": "m",
+      "expected": "Both directed distances negative; ratio positive",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.ratio",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": ".32",
+      "referenceValue": "8/25",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.ratio.w4-over-w2",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.vA-x",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "-.180",
+      "referenceValue": "-9/50",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.velocity.A.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.vA-y",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.velocity.A.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.vB-x",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "-.1152",
+      "referenceValue": "-72/625",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.velocity.B.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.vB-y",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "-.0864",
+      "referenceValue": "-54/625",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.velocity.B.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.w3",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": "-1.08",
+      "referenceValue": "-27/25",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.absolute.3.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P002.F02.w4",
+      "sourceLine": 129,
+      "kind": "numerical",
+      "sourceToken": ".96",
+      "referenceValue": "24/25",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F02.absolute.4.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.equal-rate-different-field",
+      "sourceLine": 131,
+      "kind": "concept-proof",
+      "expected": "Equal angular rates can coexist with nonzero relative translation",
+      "relativeU": [
+        "0/1",
+        "-6/25"
+      ],
+      "unit": "m/s",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I13-class",
+      "sourceLine": 131,
+      "kind": "classification",
+      "expected": "infinite-direction",
+      "reference": "infinite-direction",
+      "method": "independently derived fixture F03.pair.13.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I13-direction-x",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": ".6",
+      "referenceValue": "3/5",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.pair.13.direction.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I13-direction-y",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": ".8",
+      "referenceValue": "4/5",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.pair.13.direction.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I24-class",
+      "sourceLine": 131,
+      "kind": "classification",
+      "expected": "infinite-direction",
+      "reference": "infinite-direction",
+      "method": "independently derived fixture F03.pair.24.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I24-direction-x",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "1",
+      "referenceValue": "1/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.pair.24.direction.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.I24-direction-y",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.pair.24.direction.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.vA-x",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "-.080",
+      "referenceValue": "-2/25",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.velocity.A.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.vA-y",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": ".060",
+      "referenceValue": "3/50",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.velocity.A.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.vB-x",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "-.080",
+      "referenceValue": "-2/25",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.velocity.B.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.vB-y",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": ".060",
+      "referenceValue": "3/50",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.velocity.B.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.w3",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.absolute.3.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F03.w4",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "2",
+      "referenceValue": "2/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F03.absolute.4.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F04.normal-x",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F04.relative.direction.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F04.normal-y",
+      "sourceLine": 131,
+      "kind": "numerical",
+      "sourceToken": "1",
+      "referenceValue": "1/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F04.relative.direction.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F04.translation-class",
+      "sourceLine": 131,
+      "kind": "classification",
+      "expected": "infinite-direction",
+      "reference": "infinite-direction",
+      "method": "independently derived fixture F04.relative.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P003.F06.stop-nonunique",
+      "sourceLine": 131,
+      "kind": "classification",
+      "expected": "nonunique-zero-twist",
+      "reference": "nonunique-zero-twist",
+      "method": "independently derived fixture F06.relative.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F05.additional-constraint",
+      "sourceLine": 133,
+      "kind": "concept-proof",
+      "expected": "Every point on the coincident line is a geometric candidate; need independent information",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F05.coincident-class",
+      "sourceLine": 133,
+      "kind": "classification",
+      "expected": "coincident-underdetermined",
+      "reference": "coincident-underdetermined",
+      "method": "independently derived fixture F05.construction.13.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F10.normal-x",
+      "sourceLine": 133,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F10.relative.direction.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F10.normal-y",
+      "sourceLine": 133,
+      "kind": "numerical",
+      "sourceToken": "1",
+      "referenceValue": "1/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F10.relative.direction.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F10.unoriented-direction",
+      "sourceLine": 133,
+      "kind": "concept-proof",
+      "expected": "Either sign of y-axis normal; physical translation leftward",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F10.velocity-x",
+      "sourceLine": 133,
+      "kind": "numerical",
+      "sourceToken": "-.400",
+      "referenceValue": "-2/5",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F10.relative.v.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P004.F10.velocity-y",
+      "sourceLine": 133,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F10.relative.v.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.B-zero-direction",
+      "sourceLine": 135,
+      "kind": "concept-proof",
+      "expected": "Zero speed; direction undefined",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.D-structural-anchor",
+      "sourceLine": 135,
+      "kind": "concept-proof",
+      "expected": "Structural D anchor remains but pair 14 has no unique current IC",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.I13-x",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": ".090",
+      "referenceValue": "9/100",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.pair.13.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.I13-y",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": ".120",
+      "referenceValue": "3/25",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.pair.13.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.I14-class",
+      "sourceLine": 135,
+      "kind": "classification",
+      "expected": "nonunique-zero-twist",
+      "reference": "nonunique-zero-twist",
+      "method": "independently derived fixture F07.pair.14.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.I24-x",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.pair.24.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.I24-y",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.pair.24.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.w3",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": "-1",
+      "referenceValue": "-1/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.absolute.3.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F07.w4",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F07.absolute.4.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F08.downward",
+      "sourceLine": 135,
+      "kind": "concept-proof",
+      "expected": "Relative velocity at O is downward",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F08.I-x",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": ".150",
+      "referenceValue": "3/20",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F08.relative.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F08.I-y",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F08.relative.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P005.F08.speed",
+      "sourceLine": 135,
+      "kind": "numerical",
+      "sourceToken": ".300",
+      "referenceValue": "3/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F08.relative.speed",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.abs2-x",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.absolute-at-centre.i.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.abs2-y",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.absolute-at-centre.i.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.abs3-x",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.absolute-at-centre.j.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.abs3-y",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.absolute-at-centre.j.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.I-x",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.I-y",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.swapped-reference",
+      "sourceLine": 137,
+      "kind": "concept-proof",
+      "expected": "Reverse signed relative field and angular rate; centre unchanged",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.u-x",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.u.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.u-y",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "-.200",
+      "referenceValue": "-1/5",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.u.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.v-x",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "-.100",
+      "referenceValue": "-1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.v.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.v-y",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.v.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P006.F09.w",
+      "sourceLine": 137,
+      "kind": "numerical",
+      "sourceToken": "2",
+      "referenceValue": "2/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F09.relative.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.anchor12",
+      "sourceLine": 145,
+      "kind": "structural-answer-rule",
+      "pair": "12",
+      "point": "O",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "0/1",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.anchor14",
+      "sourceLine": 145,
+      "kind": "structural-answer-rule",
+      "pair": "14",
+      "point": "D",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "17/100",
+        "0/1"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.anchor23",
+      "sourceLine": 145,
+      "kind": "structural-answer-rule",
+      "pair": "23",
+      "point": "A",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "0/1",
+        "-3/50"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.anchor34",
+      "sourceLine": 145,
+      "kind": "structural-answer-rule",
+      "pair": "34",
+      "point": "B",
+      "method": "topology map plus independently calculated anchor coordinates",
+      "coordinates": [
+        "2/25",
+        "-3/25"
+      ],
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair12",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "12",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair13",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "13",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair14",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "14",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair23",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "23",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair24",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "24",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P007.F11.pair34",
+      "sourceLine": 145,
+      "kind": "set-answer-rule",
+      "expected": "34",
+      "rule": "All six required as a single set; one element alone is insufficient",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.actual-history",
+      "sourceLine": 146,
+      "kind": "native-grading-requirement",
+      "rule": "Require two distinct independent lines and actual intersection history for each pair; typed centre alone insufficient",
+      "verification": "Mathematical reference geometry verified; native action history and grade not executed",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.I13-x",
+      "sourceLine": 146,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.pair.13.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.I13-y",
+      "sourceLine": 146,
+      "kind": "numerical",
+      "sourceToken": "-.2266666667",
+      "referenceValue": "-17/75",
+      "unit": "m",
+      "absoluteError": "1/30000000000",
+      "comparison": "source-rounding-only",
+      "sourceRoundingHalfLastPlace": "1/20000000000",
+      "method": "independent static fixture F11.pair.13.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.I24-x",
+      "sourceLine": 146,
+      "kind": "numerical",
+      "sourceToken": "-.080",
+      "referenceValue": "-2/25",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.pair.24.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.I24-y",
+      "sourceLine": 146,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.pair.24.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.line123",
+      "sourceLine": 146,
+      "kind": "construction-answer-rule",
+      "triple": "123",
+      "requiredAnchors": [
+        "12",
+        "23"
+      ],
+      "unknownPair": "13",
+      "referencePoints": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "-3/50"
+        ]
+      ],
+      "rule": "Actual learner line and correct triple association required; either endpoint order accepted",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.line124",
+      "sourceLine": 146,
+      "kind": "construction-answer-rule",
+      "triple": "124",
+      "requiredAnchors": [
+        "12",
+        "14"
+      ],
+      "unknownPair": "24",
+      "referencePoints": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "17/100",
+          "0/1"
+        ]
+      ],
+      "rule": "Actual learner line and correct triple association required; either endpoint order accepted",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.line134",
+      "sourceLine": 146,
+      "kind": "construction-answer-rule",
+      "triple": "134",
+      "requiredAnchors": [
+        "14",
+        "34"
+      ],
+      "unknownPair": "13",
+      "referencePoints": [
+        [
+          "17/100",
+          "0/1"
+        ],
+        [
+          "2/25",
+          "-3/25"
+        ]
+      ],
+      "rule": "Actual learner line and correct triple association required; either endpoint order accepted",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P008.F11.line234",
+      "sourceLine": 146,
+      "kind": "construction-answer-rule",
+      "triple": "234",
+      "requiredAnchors": [
+        "23",
+        "34"
+      ],
+      "unknownPair": "24",
+      "referencePoints": [
+        [
+          "0/1",
+          "-3/50"
+        ],
+        [
+          "2/25",
+          "-3/25"
+        ]
+      ],
+      "rule": "Actual learner line and correct triple association required; either endpoint order accepted",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.directed-sign",
+      "sourceLine": 147,
+      "kind": "concept-proof",
+      "directedDistances": [
+        "-2/25",
+        "-1/4"
+      ],
+      "unit": "m",
+      "expected": "Both directed distances negative; ratio positive",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.ratio",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": ".32",
+      "referenceValue": "8/25",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.ratio.w4-over-w2",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.vB-x",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "-.1152",
+      "referenceValue": "-72/625",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.velocity.B.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.vB-y",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": ".0864",
+      "referenceValue": "54/625",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.velocity.B.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.w3",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "1.08",
+      "referenceValue": "27/25",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.absolute.3.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F11.w4",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "-.96",
+      "referenceValue": "-24/25",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F11.absolute.4.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.I-x",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F12.relative.I.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.I-y",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F12.relative.I.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.reference-frame",
+      "sourceLine": 147,
+      "kind": "concept-source-rule",
+      "expected": "2 relative to 3 at common O in world axes; not absolute velocity",
+      "method": "F12 reversed source field and §2.2",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.v-x",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": ".100",
+      "referenceValue": "1/10",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F12.relative.v.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.v-y",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F12.relative.v.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P009.F12.w",
+      "sourceLine": 147,
+      "kind": "numerical",
+      "sourceToken": "-2",
+      "referenceValue": "-2/1",
+      "unit": "rad/s",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F12.relative.w",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F13.class",
+      "sourceLine": 148,
+      "kind": "classification",
+      "expected": "infinite-direction",
+      "reference": "infinite-direction",
+      "method": "independently derived fixture F13.relative.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F13.direction-x",
+      "sourceLine": 148,
+      "kind": "numerical",
+      "sourceToken": "1",
+      "referenceValue": "1/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F13.relative.direction.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F13.direction-y",
+      "sourceLine": 148,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "1",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F13.relative.direction.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F13.explanation",
+      "sourceLine": 148,
+      "kind": "concept-proof",
+      "expected": "Nonzero pure vertical translation, infinite horizontal normal",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F14.class",
+      "sourceLine": 148,
+      "kind": "classification",
+      "expected": "nonunique-zero-twist",
+      "reference": "nonunique-zero-twist",
+      "method": "independently derived fixture F14.relative.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F14.explanation",
+      "sourceLine": 148,
+      "kind": "concept-proof",
+      "expected": "Equal moving fields imply zero relative twist, no unique centre",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F15.construction-class",
+      "sourceLine": 148,
+      "kind": "classification",
+      "expected": "coincident-underdetermined",
+      "reference": "coincident-underdetermined",
+      "method": "independently derived fixture F15.construction.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F15.explanation",
+      "sourceLine": 148,
+      "kind": "concept-proof",
+      "expected": "Coincident vertical lines underdetermine geometry; no physical twist inferred",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F16.class",
+      "sourceLine": 148,
+      "kind": "classification",
+      "expected": "intersect-finite",
+      "reference": "intersect-finite",
+      "method": "independently derived fixture F16.construction.class",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F16.exact-algebra-not-drawing",
+      "sourceLine": 148,
+      "kind": "native-grading-requirement",
+      "expected": "Exact line algebra; no far-offsheet graphical placement grade",
+      "verification": "Exact intersection verified; grading not executed",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F16.x",
+      "sourceLine": 148,
+      "kind": "numerical",
+      "sourceToken": "-25",
+      "referenceValue": "-25/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F16.intersection.x",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    },
+    {
+      "id": "K04.assessment.P010.F16.y",
+      "sourceLine": 148,
+      "kind": "numerical",
+      "sourceToken": "0",
+      "referenceValue": "0/1",
+      "unit": "m",
+      "absoluteError": "0/1",
+      "comparison": "exact-rational",
+      "sourceRoundingHalfLastPlace": "0/1",
+      "method": "independent static fixture F16.intersection.y",
+      "gradeStatus": "blocked-pending-faculty-and-applicable-native-qualification"
+    }
+  ],
+  "tests": [
+    {
+      "id": "P001.F01.I13-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I13-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I13-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I13-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I13-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I13-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.I24-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.ratio.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.ratio.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.ratio.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w4.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w4.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w4.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vA-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.lever-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.Jlever-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w3.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w3.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.w3.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-x.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.vB-y.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.speed.speed-square",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.speed.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.speed.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.speed.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-x.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I13-y.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-x.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.I24-y.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.ratio.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.ratio.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.ratio.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w4.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w4.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w4.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-x.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vA-y.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w3.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w3.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.w3.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-x.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.vB-y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-x.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-direction-y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-x.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-direction-y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w3.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w3.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w3.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w4.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w4.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.w4.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-x.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vA-y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-x.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.vB-y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-x.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.normal-y.source",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-x.source",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.normal-y.source",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-x.source",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.velocity-y.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-x.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.I-y.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.speed.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.speed.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.speed.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w3.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w3.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w3.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w4.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w4.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.w4.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-x.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I13-y.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-x.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I24-y.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-x.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.u-y.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.w.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.w.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.w.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-x.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.I-y.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-x.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.v-y.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-x.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs2-y.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-x.source",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.abs3-y.source",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-x.source",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I13-y.source",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-x.source",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.I24-y.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.ratio.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.ratio.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.ratio.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w3.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w3.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w3.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w4.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w4.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.w4.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-x.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.vB-y.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.w.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.w.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.w.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-x.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.I-y.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-x.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.v-y.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-x.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.direction-y.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.x.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.x.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.x.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.y.source-answer",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.y.register-exact",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.y.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-class.class",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I13-class.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-class.class",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.I24-class.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.translation-class.class",
+      "pass": true
+    },
+    {
+      "id": "P003.F04.translation-class.source",
+      "pass": true
+    },
+    {
+      "id": "P003.F06.stop-nonunique.class",
+      "pass": true
+    },
+    {
+      "id": "P003.F06.stop-nonunique.source",
+      "pass": true
+    },
+    {
+      "id": "P004.F05.coincident-class.class",
+      "pass": true
+    },
+    {
+      "id": "P004.F05.coincident-class.source",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I14-class.class",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.I14-class.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.class.class",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.class.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F14.class.class",
+      "pass": true
+    },
+    {
+      "id": "P010.F14.class.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F15.construction-class.class",
+      "pass": true
+    },
+    {
+      "id": "P010.F15.construction-class.source",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.class.class",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.class.source",
+      "pass": true
+    },
+    {
+      "id": "P001.12.anchor",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.anchor12.source",
+      "pass": true
+    },
+    {
+      "id": "P001.14.anchor",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.anchor14.source",
+      "pass": true
+    },
+    {
+      "id": "P001.23.anchor",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.anchor23.source",
+      "pass": true
+    },
+    {
+      "id": "P001.34.anchor",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.anchor34.source",
+      "pass": true
+    },
+    {
+      "id": "P002.12.anchor",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.anchor12.source",
+      "pass": true
+    },
+    {
+      "id": "P002.14.anchor",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.anchor14.source",
+      "pass": true
+    },
+    {
+      "id": "P002.23.anchor",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.anchor23.source",
+      "pass": true
+    },
+    {
+      "id": "P002.34.anchor",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.anchor34.source",
+      "pass": true
+    },
+    {
+      "id": "P007.12.anchor",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.anchor12.source",
+      "pass": true
+    },
+    {
+      "id": "P007.14.anchor",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.anchor14.source",
+      "pass": true
+    },
+    {
+      "id": "P007.23.anchor",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.anchor23.source",
+      "pass": true
+    },
+    {
+      "id": "P007.34.anchor",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.anchor34.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.pair-labels.source",
+      "pass": true
+    },
+    {
+      "id": "pair-combinatorics",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair12.source",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair13.source",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair14.source",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair23.source",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair24.source",
+      "pass": true
+    },
+    {
+      "id": "P007.F11.pair34.source",
+      "pass": true
+    },
+    {
+      "id": "OA-slope",
+      "pass": true
+    },
+    {
+      "id": "DB-slope",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.line-OA.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.line-DB.source",
+      "pass": true
+    },
+    {
+      "id": "common-Q-velocity",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.common-Q-velocity.source",
+      "pass": true
+    },
+    {
+      "id": "F01-sign",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.rotation-sense.source",
+      "pass": true
+    },
+    {
+      "id": "P001.F01.instantaneous-not-acceleration.source",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.outside-pivot-sign.sign",
+      "pass": true
+    },
+    {
+      "id": "P002.F02.outside-pivot-sign.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.directed-sign.sign",
+      "pass": true
+    },
+    {
+      "id": "P009.F11.directed-sign.source",
+      "pass": true
+    },
+    {
+      "id": "F03-equal-rate",
+      "pass": true
+    },
+    {
+      "id": "P003.F03.equal-rate-different-field.source",
+      "pass": true
+    },
+    {
+      "id": "F10-normal",
+      "pass": true
+    },
+    {
+      "id": "P004.F10.unoriented-direction.source",
+      "pass": true
+    },
+    {
+      "id": "F05-coincidence",
+      "pass": true
+    },
+    {
+      "id": "P004.F05.additional-constraint.source",
+      "pass": true
+    },
+    {
+      "id": "F08-down",
+      "pass": true
+    },
+    {
+      "id": "P005.F08.downward.source",
+      "pass": true
+    },
+    {
+      "id": "F07-anchor",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.D-structural-anchor.source",
+      "pass": true
+    },
+    {
+      "id": "F07-zero-B",
+      "pass": true
+    },
+    {
+      "id": "P005.F07.B-zero-direction.source",
+      "pass": true
+    },
+    {
+      "id": "swap",
+      "pass": true
+    },
+    {
+      "id": "P006.F09.swapped-reference.source",
+      "pass": true
+    },
+    {
+      "id": "F11-123-incidence",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.line123.source",
+      "pass": true
+    },
+    {
+      "id": "F11-124-incidence",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.line124.source",
+      "pass": true
+    },
+    {
+      "id": "F11-134-incidence",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.line134.source",
+      "pass": true
+    },
+    {
+      "id": "F11-234-incidence",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.line234.source",
+      "pass": true
+    },
+    {
+      "id": "F11-independent",
+      "pass": true
+    },
+    {
+      "id": "P008.F11.actual-history.source",
+      "pass": true
+    },
+    {
+      "id": "P009.F12.reference-frame.source",
+      "pass": true
+    },
+    {
+      "id": "F13-normal",
+      "pass": true
+    },
+    {
+      "id": "P010.F13.explanation.source",
+      "pass": true
+    },
+    {
+      "id": "F14-zero",
+      "pass": true
+    },
+    {
+      "id": "P010.F14.explanation.source",
+      "pass": true
+    },
+    {
+      "id": "F15-geometry",
+      "pass": true
+    },
+    {
+      "id": "P010.F15.explanation.source",
+      "pass": true
+    },
+    {
+      "id": "F16-finite",
+      "pass": true
+    },
+    {
+      "id": "P010.F16.exact-algebra-not-drawing.source",
+      "pass": true
+    }
+  ]
+}

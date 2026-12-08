@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {qualification} from './qualify-problems.mjs';
+const pinned=(commit,path,sha)=>{const b=execFileSync('git',['show',commit+':'+path],{maxBuffer:8*1024*1024});if(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==sha)throw Error('blob mismatch '+path);return b.toString('utf8')};
+const head='8222c124813bbdd928199c87662bed6fa2b8f847';
+const source=pinned('accb3955e91e4459550c7617f7d2a3157b7712e9','topics/K04-instantaneous-centres/SSOT.md','c867729321f11b188468891e5747bce319fe1ec0');
+const ref=JSON.parse(pinned(head,'docs/k2-f1-r3c/r1/continuation/static-reference-results.json','53de46900dee218ffc1aac1e59441a21a0516911'));
+const parts=[["docs/k2-f1-r3c/r1/k04-learning-obligations-01.json","7e3686c8a7d309599d9bf35da45bdd4b97973f00"],["docs/k2-f1-r3c/r1/k04-learning-obligations-02.json","61340af8a26ccb1712effac951c61094687ddc91"]];
+const rows=parts.flatMap(([p,b])=>JSON.parse(pinned(head,p,b)));
+const r=qualification(source.split('\n'),ref,rows),stored=JSON.parse(readFileSync(new URL('./problem-qualification.json',import.meta.url),'utf8'));
+if(JSON.stringify(r)!==JSON.stringify(stored))throw Error('evidence mismatch');
+console.log(JSON.stringify({problems:r.problems,targets:r.targets.length,tests:r.tests.length},null,2));

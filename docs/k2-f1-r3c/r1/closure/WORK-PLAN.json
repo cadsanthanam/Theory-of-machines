@@ -1,0 +1,30 @@
+{
+  "schema": "r3c-a-r1-closure-plan-v1",
+  "baseline": "8222c124813bbdd928199c87662bed6fa2b8f847",
+  "gate": "PARTIAL_NOT_CLOSED",
+  "workPackages": [
+    {
+      "id": "C1",
+      "objective": "Independent P001-P010 mathematical and answer-rule reconciliation; keep grade/faculty/native separate"
+    },
+    {
+      "id": "C2",
+      "objective": "Versioned overlay for source-bound static reference targets, applicability and precision; no automatic promotion"
+    },
+    {
+      "id": "C3",
+      "objective": "Remaining semantic and historical migration; distinguish navigation overlap from equivalence"
+    },
+    {
+      "id": "C4",
+      "objective": "Reference/negative controls, exact source and protected identities, final evidence verification"
+    }
+  ],
+  "prohibitions": [
+    "No topic SSOT edits",
+    "No runtime or owner edits",
+    "No branch merge or CI dispatch",
+    "No Phase B or later wave until closure"
+  ],
+  "acceptance": "All original requirements preserved; no closure merely by counting mapped IDs."
+}
