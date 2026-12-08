@@ -33,6 +33,8 @@ describe('M06 WP03 planar evidence across all three inversions',()=>{
   expect(hist.historical).toBe(true);
   expect(hist.diagrams).toBeUndefined();
   expect(hist.correctQuestion).toBeUndefined();
+  await expect(inspectNotebookRecord(rec({...data,contentVersion:'0.2.0-editorial-draft',captures:[]}))).rejects.toThrow();
+  await expect(inspectNotebookRecord(rec({...data,contentVersion:'0.2.0-editorial-draft',unexpected:true}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...data,correct:!correct}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...data,contentVersion:'0.0.1-old'}))).rejects.toThrow();
  });

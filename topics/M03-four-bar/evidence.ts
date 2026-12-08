@@ -1,6 +1,6 @@
 // Topic-owned revalidation and export. Shared notebook is the only persistence.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
-import {csv,exact,plain} from '../../src/shared/notebook-codec';
+import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
 import {modelId,modelVersion,latticeMargins} from './model';
 import {revalidateObservation,checkAttempt,checkGuidedObservation} from './assessment';
@@ -27,19 +27,17 @@ export async function verifiedExport(raw:Observation,build:{commit:string;releas
   return {json:JSON.stringify({...base,observation,build,savedAt:new Date().toISOString(),sampleStepRad:degree},null,2),csv:runCsv(observation)};
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
+  record=validateRecord(record);
   if(record.topic!=='Four-bar chain and inversions'||!plain(record.data))throw Error('Unsupported four-bar record');
   const d=record.data;
   if(d.topicId!=='M03')throw Error('Incorrect topic identity');
-  if(d.modelId!==modelId||d.modelVersion!==modelVersion||d.contentVersion!==contentVersion||d.schemaVersion!==1||d.assumptionsId!==assumptionsId){
-    const historicalContent=new Set(['0.1.0','0.6.0-draft','0.7.0-draft','0.8.0-draft','0.9.0-draft']);
-    const historicalModel=new Set(['0.6.0-draft','1.0.0-draft','1.1.0-draft','1.2.0-draft','1.3.0-draft']);
-    const validShape=(d.schemaVersion===0||d.schemaVersion===1)&&d.modelId===modelId&&d.assumptionsId===assumptionsId&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&typeof d.modelVersion==='string'&&historicalModel.has(d.modelVersion)&&d.kind===record.kind&&d.correctQuestion===undefined&&(record.kind==='attempt'?plain(d.attempt):record.kind==='observation'?plain(d.observation):false);
-    if(validShape)return {historical:true,summary:'Earlier M03 record — retained without assessment credit.',rows:[['Model version',String(d.modelVersion)],['Content version',String(d.contentVersion)],['Original note',record.note]]};
-    // No inference or regrading for historical formats; do not accept arbitrary unsupported imports.
-    throw Error('Unsupported or historical M03 record version; retain original backup for review.');
-  }
+  const historicalContent=new Set(['0.1.0','0.6.0-draft','0.7.0-draft','0.8.0-draft','0.9.0-draft']);
+  const historical=typeof d.contentVersion==='string'&&d.contentVersion!==contentVersion&&historicalContent.has(d.contentVersion);
+  if(d.modelId!==modelId||d.modelVersion!==modelVersion||(!historical&&d.contentVersion!==contentVersion)||d.schemaVersion!==1||d.assumptionsId!==assumptionsId)throw Error('Unsupported or historical M03 record version; retain original backup for review.');
+  const retained:NotebookPresentation={historical:true,summary:'Earlier M03 observation — retained without assessment credit.',rows:[]};
   const common=Object.keys(base);
   if(d.kind==='attempt'&&record.kind==='attempt'&&exact(d,[...common,'kind','attempt'])){
+    if(historical)throw Error('Historical M03 attempt requires its archived learning validator; retain original backup.');
     const a=d.attempt as Attempt,result=await checkAttempt(a);
     return {historical:false,summary:result.correct?'Formative response correct':'Formative response needs review',rows:[['Problem',a.problemId],['Variant',a.variant],['Objective',a.objectiveId??'Practice'],['Reasoning',String(result.reasoning)],['Observation requirements',String(result.observations)],['Credit','Practice only; independent exposure history is not established'],['Hints',String(a.hints)],['Solution viewed',String(a.revealed)]]};
   }
@@ -48,6 +46,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
     if(canonicalJson(d.objectiveIds)!==canonicalJson(typeof d.activityId==='string'?guidedObjectives[d.activityId]??[]:[]))throw Error('Observation objective mismatch');
     const o=await revalidateObservation(d.observation as Observation);
     if(d.activityId!==null||d.caseId!==null){if(typeof d.activityId!=='string'||typeof d.caseId!=='string'||!d.prediction.trim()||!d.response.trim()||!await checkGuidedObservation(d.activityId,d.caseId,o))throw Error('Observation does not match its activity step');}
+    if(historical)return retained;
     const q=o.query,rows:[string,string][]=[['Angle (rad)',String(o.cursorRad)],['Branch',String(o.run.input.parametersSI.branch)],['Lengths (m)',o.run.input.parametersSI.lengthsSI.join(', ')],['Status',q?.status??o.run.result.status],['Prediction',d.prediction],['Explanation',d.response]];
     if(q?.status==='valid'||q?.status==='event-limited'){rows.push(['A (m)',q.data.A.join(', ')],['B (m)',q.data.B.join(', ')],['P (m)',q.data.P.join(', ')],['Included angle (rad)',String(q.data.muRad)]);return {historical:false,summary:'Four-bar observation',rows,csvText:runCsv(o),diagrams:[{frame:'xy',unit:'m',label:'Admitted four-bar pose',origin:q.data.O,originLabel:'O',anchors:[q.data.A,q.data.B,q.data.D,q.data.P],anchorLabels:['A','B','D','P'],edges:[[0,1],[1,2],[2,3],[3,0]]}]};}
     if(o.run.result.status==='infeasible')rows.push(['Closure margin (m)',String(latticeMargins(o.run.input.parametersSI).closureMarginSI)]);

@@ -75,23 +75,25 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
  if(d.schemaVersion!==1||typeof d.contentVersion!=='string'||!d.contentVersion.trim()||typeof d.modelVersion!=='string'||!d.modelVersion.trim()||typeof d.appCommit!=='string'||typeof d.buildId!=='string'||d.correctQuestion!==undefined)throw Error('Invalid evidence version metadata.');
  common(d.appCommit,d.buildId);
  const historicalContent=new Set(['0.1.0-old','0.1.0-draft','0.2.0-editorial-draft','0.3.0-editorial-draft',CONTENT_VERSION]);
- if(d.contentVersion!==CONTENT_VERSION||d.modelVersion!==VERSION||d.appCommit==='edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5'){
-  if(!historicalContent.has(d.contentVersion)||d.modelVersion!==VERSION)throw Error('Unsupported historical M07 record version.');
-  return {historical:true,summary:'Historical M07 record — ungraded',rows:[['Content version',String(d.contentVersion)],['Model version',String(d.modelVersion)],['Original note',record.note]]};
- }
+ const historical=d.contentVersion!==CONTENT_VERSION||d.appCommit==='edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5';
+ if(!historicalContent.has(d.contentVersion)||d.modelVersion!==VERSION)throw Error('Unsupported historical M07 record version.');
+ const retained:NotebookPresentation={historical:true,summary:'Historical M07 record — ungraded',rows:[]};
  if(record.kind==='observation'){
   if(!exact(d,[...keys,'activityId','investigationId','targetIndex','caseId','prediction','diagnosticOnly','equalComparison','scientific'])||typeof d.targetIndex!=='number'||!Number.isInteger(d.targetIndex)||typeof d.prediction!=='string'||typeof d.investigationId!=='string'||typeof d.equalComparison!=='boolean')throw Error('Invalid observation shape.');
   const c=await revalidateCapture(d.scientific),expected=observationData(String(d.activityId),d.targetIndex,d.prediction,c,d.equalComparison,d.appCommit,d.buildId,d.investigationId);
   if(expected.caseId!==d.caseId||expected.diagnosticOnly!==d.diagnosticOnly)throw Error('Incorrect observation case or applicability.');
+  if(historical)return retained;
   const a=activities.find(a=>a.id===d.activityId)!;return present(c,expected.diagnosticOnly?'Diagnostic observation':a.title,[['Investigation identity',d.investigationId],['Prediction',d.prediction],['Observation',record.note],['Equal-angle comparison',d.equalComparison?'Yes':'No']],a.objective);
  }
  if(record.kind==='attempt'){
   if(!exact(d,[...keys,'problemId','variant','response','correct','formative','assisted','scientific'])||!Array.isArray(d.response)||d.response.some(x=>typeof x!=='string')||d.formative!==true||typeof d.assisted!=='boolean')throw Error('Invalid response record.');
+  if(historical)throw Error('Historical M07 attempt requires its archived learning validator; retain original backup.');
   const c=await revalidateCapture(d.scientific),expected=attemptData(String(d.problemId),d.response as string[],c,d.appCommit,d.buildId,d.assisted);
   if(expected.correct!==d.correct||expected.variant!==d.variant)throw Error('The saved score does not match regrading.');
   const p=problems.find(p=>p.id===d.problemId)!;return present(c,expected.correct?'Correct formative response':'Formative response needs another try',[['Status','Practice only; no independent mastery credit']],p.objective);
  }
  if(record.kind==='note'){
+  if(historical)throw Error('Historical M07 comparison requires its archived owner validator; retain original backup.');
   if(!exact(d,[...keys,'comparisonKind','sourceRecordIds','sources'])||(d.comparisonKind!=='watt-window'&&d.comparisonKind!=='watt-peaucellier')||!Array.isArray(d.sources)||d.sources.length!==2)throw Error('Invalid comparison record.');
   const checked=await comparisonData(d.comparisonKind,d.sources[0],d.sources[1],d.appCommit,d.buildId);
   if(!equal(checked.sourceRecordIds,d.sourceRecordIds))throw Error('Comparison source identity mismatch.');

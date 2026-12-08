@@ -34,5 +34,7 @@ describe('M07 WP03 planar evidence, historical retention, and comparison checks'
   const hist=await inspectNotebookRecord({...o0,data:{...(o0.data as object),contentVersion:'0.1.0-old'}});
   expect(hist.historical).toBe(true);
   expect(hist.diagrams).toBeUndefined();
+  await expect(inspectNotebookRecord({...o0,data:{...(o0.data as object),contentVersion:'0.1.0-old',scientific:{}}})).rejects.toThrow();
+  await expect(inspectNotebookRecord({...o0,data:{...(o0.data as object),contentVersion:'0.1.0-old',unexpected:true}})).rejects.toThrow();
  });
 });

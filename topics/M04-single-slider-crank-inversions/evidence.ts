@@ -50,23 +50,24 @@ const poseDiagram=(o:Observation,label:string):PlanarEvidenceDiagram|null=>{
 export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPresentation>{
  const record=validateRecord(raw),d=record.data as Record<string,unknown>;
  if(record.topic!==metadata.title||d.topicId!==metadata.id||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit)||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||d.correctQuestion!==undefined)throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
- const historicalContent=new Set(['0.1.0-draft','0.1.0','0.1.0-editorial-draft']),historicalEv=new Set(['m04-formative-v0',evidenceVersion]);
- const hasHistoricalPayload=(record.kind==='attempt'&&typeof d.problemId==='string'&&Array.isArray(d.responses))||(record.kind==='observation'&&(plain(d.observation)||(typeof d.activityId==='string'&&Array.isArray(d.captures))));
- const isRecognizedHistorical=d.modelVersion===metadata.modelApiVersion&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&typeof d.evidenceVersion==='string'&&historicalEv.has(d.evidenceVersion)&&(d.schemaVersion===0||(d.schemaVersion===1&&(d.contentVersion!==metadata.contentVersion||d.evidenceVersion!==evidenceVersion)));
- if(isRecognizedHistorical&&hasHistoricalPayload){
-  return {historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',String(d.contentVersion)],['Original note',record.note]]};
- }
- if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||d.contentVersion!==metadata.contentVersion)throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
+ const historicalContent=new Set(['0.1.0-draft','0.1.0','0.1.0-editorial-draft']);
+ const historical=d.schemaVersion===schemaVersion&&d.evidenceVersion===evidenceVersion&&d.modelVersion===metadata.modelApiVersion&&typeof d.contentVersion==='string'&&d.contentVersion!==metadata.contentVersion&&historicalContent.has(d.contentVersion);
+ if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||(!historical&&d.contentVersion!==metadata.contentVersion))throw Error('Unsupported M04 evidence version. Retain original historical backup for review.');
+ const retained:NotebookPresentation={historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[]};
  const rows:[string,string][]=[['Model',metadata.modelApiVersion],['Content',metadata.contentVersion],['Application commit',d.appCommit],['Assessment credit','Formative only; independence is not established'],['Assumptions','Ideal rigid planar links and bilateral joints; no collision, velocity or forces.']];
  if(record.kind==='attempt'){
   if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');
-  const id=d.problemId,values=checkedResponses(id,d.responses,false),fields=problemFields[id]!,correct=completeFields(fields,values);
+  const id=d.problemId,values=checkedResponses(id,d.responses,false),fields=problemFields[id]!;
+  if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
+  if(historical)return retained;
+  const correct=completeFields(fields,values);
   if(d.correct!==correct||record.note!=='Formative response: '+(correct?'Correct':'Try again'))throw Error('Saved correctness differs from regrading.');
   rows.push(['Problem',id],['Assistance',Object.entries(d.assistance).filter(([,v])=>v).map(([k])=>k).join(', ')||'None reported']);
   fields.forEach((f,i)=>rows.push([f.label,values[i]!]));return {historical:false,summary:correct?'Correct formative response':'Formative response needs another try',objective:objectiveOf[id]!,rows};
  }
  if(record.kind==='observation'&&exact(d,[...baseKeys,'observation'])){
   const checked=await resolveObservation(d.observation);if(!checked||checked.observation.status!=='valid'||record.note!=='Paused position')throw Error('Saved position does not match the re-solved model.');
+  if(historical)return retained;
   const diagram=poseDiagram(checked.observation,'Single-slider crank inversion pose');
   rows.push(...rowsFor(checked.observation));return {historical:false,summary:'Paused position',rows,csvText:gridCsv(checked.run),...(diagram?{diagrams:[diagram]}:{})};
  }
@@ -74,6 +75,8 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true),diagrams:PlanarEvidenceDiagram[]=[];
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
   for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));const diag=poseDiagram(checked.observation,cases[i]!.label);if(diag)diagrams.push(diag);}
+  if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
+  if(historical)return retained;
   const correct=completeFields(fields,values);if(d.correct!==correct||record.note!=='Formative investigation: '+(correct?'Correct':'Try again'))throw Error('Saved investigation correctness differs from regrading.');
   rows.push(['Investigation',known(id,true)!.heading],...d.predictions.map((p,i):[string,string]=>['Prediction '+(i+1),p]));fields.forEach((f,i)=>rows.push([f.label,values[i]!]));
   return {historical:false,summary:correct?'Completed formative investigation':'Investigation needs another try',objective:known(id,true)!.objective??'',rows,...(diagrams.length?{diagrams}:{})};

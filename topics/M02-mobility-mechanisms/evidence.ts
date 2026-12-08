@@ -145,25 +145,25 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  if(record.topic!==title||record.kind!=='observation'||d===null||typeof d!=='object'||Array.isArray(d))throw Error('Unsupported mobility record.');
  const data=d as Record<string,unknown>;
  const historicalContent=['0.1.0-draft','0.1.0-editorial-draft','0.2.0-editorial-draft','0.3.0-editorial-draft','0.4.0-editorial-draft'];
- if(data.schemaVersion===legacyVersion&&data.topicId==='M02'&&(data.modelVersion==='0.1.0-draft'||data.modelVersion===modelVersion)&&typeof data.contentVersion==='string'&&historicalContent.includes(data.contentVersion)&&typeof data.appCommit==='string'&&commit.test(data.appCommit)&&typeof data.recordType==='string'&&['explore','guided','diagnostic','activity','explore-diagnostic'].includes(data.recordType)&&data.formative!==false&&data.correctQuestion===undefined){
-  return {historical:true,summary:'Earlier M02 record — retained without assessment credit.',rows:[['Content version',data.contentVersion],['Model version',String(data.modelVersion)],['Original note',record.note]]};
- }
- requireThat((data.schemaVersion===version||data.schemaVersion===legacyVersion)&&data.topicId==='M02'&&data.modelVersion===modelVersion&&data.contentVersion===contentVersion&&typeof data.appCommit==='string'&&commit.test(data.appCommit),'Unsupported mobility evidence version.');
+ // Historical envelopes must satisfy the retained schema and exact same-model scientific validation.
+ const historical=data.schemaVersion===legacyVersion&&data.modelVersion===modelVersion&&typeof data.contentVersion==='string'&&historicalContent.includes(data.contentVersion)&&data.contentVersion!==contentVersion;
+ requireThat((data.schemaVersion===version||data.schemaVersion===legacyVersion)&&data.topicId==='M02'&&data.modelVersion===modelVersion&&(data.contentVersion===contentVersion||historical)&&typeof data.appCommit==='string'&&commit.test(data.appCommit),'Unsupported mobility evidence version; retain original backup for review.');
  if(data.schemaVersion===version)return inspectV2(record,data);
+ const retained:NotebookPresentation={historical:true,summary:'Earlier M02 record — retained without assessment credit.',rows:[]};
  if(data.recordType==='explore'){
   requireThat(exact(data,[...baseKeys,'run']),'Invalid observation envelope.');
   const run=await revalidateRun(data.run);requireThat(safeCase(run.input.parametersSI.caseId),'Protected study evidence cannot be imported.');
-  return {historical:false,summary:'Mechanism observation',rows:rowsFor(run),csvText:resultCSV(run)};
+  return historical?retained:{historical:false,summary:'Mechanism observation',rows:rowsFor(run),csvText:resultCSV(run)};
  }
  if(data.recordType==='guided'){
   requireThat(exact(data,[...baseKeys,'activityId','capture'])&&typeof data.activityId==='string','Invalid guided evidence.');
   const activityId=String(data.activityId),capture=await checkedCapture(activityId,data.capture);
   const a=activities.find(x=>x.id===activityId)!;
-  return {historical:false,summary:a.title,objective:a.title,rows:[...rowsFor(capture.run),...responseRows(activityId,capture)],csvText:resultCSV(capture.run)};
+  return historical?retained:{historical:false,summary:a.title,objective:a.title,rows:[...rowsFor(capture.run),...responseRows(activityId,capture)],csvText:resultCSV(capture.run)};
  }
  if(data.recordType==='diagnostic'){
   requireThat(exact(data,[...baseKeys,'activityId','capture'])&&data.activityId==='M02-A004'&&validDiagnostic(data.capture),'Invalid diagnostic acknowledgement.');
-  return {historical:false,summary:'Guide requirements',rows:[['Prediction',data.capture&&typeof data.capture==='object'&&(data.capture as DiagnosticCapture).prediction.feasibility==='conflict'?'Requirements conflict':'Requirements can be satisfied'],['Observation','No assembly satisfies both specified offsets.']]};
+  return historical?retained:{historical:false,summary:'Guide requirements',rows:[['Prediction',data.capture&&typeof data.capture==='object'&&(data.capture as DiagnosticCapture).prediction.feasibility==='conflict'?'Requirements conflict':'Requirements can be satisfied'],['Observation','No assembly satisfies both specified offsets.']]};
  }
  if(data.recordType==='activity'){
   if(!exact(data,[...baseKeys,'activityId','captures','diagnostic','comparison'])||typeof data.activityId!=='string'||!Array.isArray(data.captures)||data.captures.length>3||typeof data.comparison!=='string')throw Error('Invalid investigation completion.');
@@ -172,7 +172,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   requireThat(same(captures.map(c=>c.caseId).sort(),a.observations.filter(o=>!o.diagnostic).map(o=>o.caseId).sort()),'Missing or duplicate investigation cases.');
   requireThat(activityId==='M02-A004'?validDiagnostic(data.diagnostic):data.diagnostic===null,'Invalid diagnostic acknowledgement.');
   requireThat(activityId==='M02-A001'?data.comparison==='one-added':data.comparison==='','Invalid comparison conclusion.');
-  return {historical:false,summary:a.title,objective:a.title,rows:[...captures.flatMap(c=>[...rowsFor(c.run),...responseRows(activityId,c)]),...(activityId==='M02-A004'?[['Guide arrangement B','Incompatible offsets; no assembly.'] as [string,string]]:[]),...(activityId==='M02-A001'?[['Comparison','The frame remains one body; a moving body and a pin were added.'] as [string,string]]:[])]};
+  return historical?retained:{historical:false,summary:a.title,objective:a.title,rows:[...captures.flatMap(c=>[...rowsFor(c.run),...responseRows(activityId,c)]),...(activityId==='M02-A004'?[['Guide arrangement B','Incompatible offsets; no assembly.'] as [string,string]]:[]),...(activityId==='M02-A001'?[['Comparison','The frame remains one body; a moving body and a pin were added.'] as [string,string]]:[])]};
  }
  throw Error('Unknown mobility evidence type.');
 }

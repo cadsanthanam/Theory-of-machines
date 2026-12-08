@@ -102,28 +102,35 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const record=validateRecord(raw),d=record.data;
  assert(record.topic===topicTitle&&plain(d)&&d.topicId==='M05'&&d.modelVersion==='0.1.0'&&typeof d.appCommit==='string'&&/^[a-f0-9]{40}$/.test(d.appCommit),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
  const historicalContent=new Set([contentVersion,'0.1.0-draft','0.1.0']);
- const validHistoricalBuild=d.buildId===undefined||(typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId));
- const validHistoricalPayload=(record.kind==='attempt'&&typeof d.problemId==='string'&&plain(d.answers))||(record.kind==='observation'&&(plain(d.scientific)||(typeof d.activityId==='string'&&plain(d.answers))));
- if(d.schemaVersion===1&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&validHistoricalBuild&&d.independent!==true&&d.correctQuestion===undefined&&validHistoricalPayload){
-  return {historical:true,summary:'Earlier M05 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',d.contentVersion],['Original note',record.note]]};
- }
- assert(d.schemaVersion===2&&d.contentVersion===contentVersion&&typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId),'Unsupported M05 notebook version. Earlier candidate records are retained but cannot establish current assessment credit.');
+ const validBuild=typeof d.buildId==='string'&&/^[a-f0-9]{64}$/.test(d.buildId);
+ const historical=d.schemaVersion===1&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&(d.buildId===undefined||validBuild);
+ assert(historical||d.schemaVersion===2&&d.contentVersion===contentVersion&&validBuild,'Unsupported M05 notebook version. Retain original historical backup for review.');
+ const recordKeys=historical&&d.buildId===undefined?baseKeys.filter(k=>k!=='buildId'):baseKeys;
+ const retained:NotebookPresentation={historical:true,summary:'Earlier M05 record — retained without assessment credit.',rows:[]};
  const rows:[string,string][]=[];
- if(record.kind==='observation'&&exact(d,[...baseKeys,'scientific'])){
+ if(record.kind==='observation'&&exact(d,[...recordKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;
   assert(cycle.status==='valid','Invalid saved run.');
+  if(historical)return retained;
   const diag=poseDiagram(c,modeName(c.run.input.modelId as Mode)+' paused pose');
   return {historical:false,summary:modeName(c.run.input.modelId as Mode)+' — saved paused observation',rows:[...cycleRows(c),['Build commit',String(d.appCommit)],['Build identity',String(d.buildId)],['Observation',record.note]],csvText:sampleCsv(c.run),...(diag?{diagrams:[diag]}:{})};
  }
  assert(record.kind==='attempt'||record.kind==='observation','Unsupported M05 record type.');
  const attempt=record.kind==='attempt';
- assert(exact(d,[...baseKeys,attempt?'problemId':'activityId','answers','captures','assistance','correct','independent',...(attempt?[]:['predictions','observation'])]),'Unexpected evidence fields.');
+ assert(exact(d,[...recordKeys,attempt?'problemId':'activityId','answers','captures','assistance','correct','independent',...(attempt?[]:['predictions','observation'])]),'Unexpected evidence fields.');
  const help=assistance(d.assistance),answers=strings(d.answers),groups=await captureGroups(d.captures);
  const id=attempt?d.problemId:d.activityId;
  assert(typeof id==='string'&&typeof d.correct==='boolean'&&typeof d.independent==='boolean','Invalid saved answer.');
  const item=attempt?problems.find(p=>p.id===id&&p.kind!=='worked'):activities.find(p=>p.id===id);
  assert(item,'Unknown learning item.');
  assert(attempt||typeof d.observation==='string'&&d.observation.length<=2000,'Invalid observation text.');
+ if(historical){
+  assert(d.independent===false,'Historical records cannot claim independent credit.');
+  if(!attempt)strings(d.predictions);
+  const fields=attempt?problemFields(id,groups):activityFields(id,groups);
+  assert(exact(answers,fields.map(f=>f.key)),'Historical answer fields do not match a supported item.');
+  return retained;
+ }
  const grade=attempt?checkProblem(id,answers,groups,help):checkActivity(id,answers,groups,strings(d.predictions),String(d.observation),help);
  assert(grade.complete&&grade.correct===d.correct&&d.independent===false,'Saved assessment does not match its recomputed result.');
  rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'No assistance reported (history unverified)']);

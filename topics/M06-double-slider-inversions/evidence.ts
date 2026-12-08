@@ -97,24 +97,25 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   const record=validateRecord(raw),d=record.data;
   if(record.topic!==title||!plain(d)||d.topicId!=='M06'||d.modelVersion!==modelVersion||d.schemaVersion!==schemaVersion||typeof d.appCommit!=='string'||!/^[0-9a-f]{40}$/.test(d.appCommit)||d.correctQuestion!==undefined)throw Error('Unsupported mechanism record version.');
   const historicalContent=new Set(['0.1.0-draft','0.1.0-editorial-draft','0.2.0-editorial-draft','0.3.0-editorial-draft']);
-  const validHistoricalShape=(record.kind==='note'&&typeof d.problemId==='string')||(record.kind==='attempt'&&typeof d.problemId==='string'&&Array.isArray(d.response))||(record.kind==='observation'&&typeof d.activityId==='string'&&Array.isArray(d.captures));
-  if(typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&validHistoricalShape){
-    return {historical:true,summary:'Earlier M06 record — retained without assessment credit.',rows:[['Model',String(d.modelVersion)],['Content',d.contentVersion],['Original note',record.note]]};
-  }
-  if(d.contentVersion!==contentVersion)throw Error('Unsupported mechanism record version.');
+  const historical=typeof d.contentVersion==='string'&&d.contentVersion!==contentVersion&&historicalContent.has(d.contentVersion);
+  if(!historical&&d.contentVersion!==contentVersion)throw Error('Unsupported mechanism record version.');
+  const retained:NotebookPresentation={historical:true,summary:'Earlier M06 record — retained without assessment credit.',rows:[]};
   if(record.kind==='note'){
     if(!exact(d,[...base,'problemId','assisted'])||d.assisted!==true)throw Error('Unsupported mechanism note.');
-    problemId(d.problemId);return {historical:false,summary:'Guided practice assistance recorded',rows:[]};
+    problemId(d.problemId);return historical?retained:{historical:false,summary:'Guided practice assistance recorded',rows:[]};
   }
   if(record.kind==='attempt'){
     if(!exact(d,[...base,'problemId','response','assisted','correct'])||typeof d.assisted!=='boolean'||typeof d.correct!=='boolean')throw Error('Invalid attempt.');
-    const id=problemId(d.problemId),values=responses(id,d.response),grade=await gradeProblem(id,values),ok=grade.every(Boolean);
+    const id=problemId(d.problemId),values=responses(id,d.response);
+    if(historical)return retained;
+    const grade=await gradeProblem(id,values),ok=grade.every(Boolean);
     assert(ok===d.correct,'Saved assessment score differs from regrading.');
     return {historical:false,summary:ok?'Correct response (self-study)':'Response needs another try',objective:problems.find(x=>x.id===id)!.objective,rows:fieldsFor(id).map((f,i)=>[f.label,values[i]!])};
   }
   if(!exact(d,[...base,'activityId','predictions','captures','response','correct'])||!Array.isArray(d.captures)||d.captures.length>6||!Array.isArray(d.predictions)||d.predictions.length!==d.captures.length||d.predictions.some(v=>typeof v!=='string'||!v.trim()||v.length>2000)||typeof d.correct!=='boolean')throw Error('Invalid observation record.');
   const id=activityId(d.activityId),captures=await Promise.all(d.captures.map(revalidateCapture)),values=responses(id,d.response);
   assert(captures.length===activityCases[id].length&&captures.every((c,i)=>matchesCase(c,activityCases[id][i]!)),'Saved captures do not match the required activity cases.');
+  if(historical)return retained;
   const ok=gradeActivity(id,values,captures).every(Boolean);
   assert(ok===d.correct,'Saved activity result differs from regrading.');
   const rows:[string,string][]=[['Observation',record.note],...d.predictions.map((prediction,i):[string,string]=>['Prediction '+(i+1),String(prediction)]),...fieldsFor(id).map((f,i):[string,string]=>[f.label,values[i]!])];

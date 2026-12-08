@@ -47,6 +47,8 @@ describe('M04 WP03 planar evidence and adversarial checks',()=>{
   expect(hist.historical).toBe(true);
   expect(hist.diagrams).toBeUndefined();
   expect(hist.correctQuestion).toBeUndefined();
+  await expect(inspectNotebookRecord(rec('Paused position',{...data,contentVersion:'0.1.0-draft',observation:{}}))).rejects.toThrow();
+  await expect(inspectNotebookRecord(rec('Paused position',{...data,contentVersion:'0.1.0-draft',unexpected:true}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec('Paused position',{...data,schemaVersion:2}))).rejects.toThrow(/historical/i);
   await expect(inspectNotebookRecord(rec('Paused position',{...data,appCommit:'bad'}))).rejects.toThrow();
  }, 20000);

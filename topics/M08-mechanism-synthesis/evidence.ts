@@ -111,14 +111,14 @@ function dyadDiagram(v:{run:DyadRun;result:{centerSI:readonly [number,number]}},
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
  if(record.topic!==TOPIC_TITLE||!plain(record.data))throw Error('Not a mechanism synthesis record.');
- const d=record.data;checkBase(d);const legacy=d.schemaVersion===1||d.contentVersion!==CONTENT_VERSION;
+ const d=record.data;checkBase(d);const legacy=d.schemaVersion===1||d.contentVersion!==CONTENT_VERSION;const legacyCapture=d.schemaVersion===1;
  const rows:[string,string][]=[['Version',CONTENT_VERSION],['Assessment status','Practice only — independent exposure history is not available.']];
  if(record.kind==='attempt'){
   assert(exact(d,[...common,'problemId','activityId','variant','response','captures']),'Invalid attempt record.');
   assert(d.variant==='primary'||d.variant==='reserve','Invalid variant.');const variant=d.variant as VariantId;
   let correct:boolean;let entries:Awaited<ReturnType<typeof validateCapture>>[]=[];
   if(d.problemId==='M08-P009'&&d.activityId==='M08-A005'){assert(Array.isArray(d.captures)&&d.captures.length===0,'Concept response cannot contain geometry.');correct=checkClassification(variant,d.response);}
-  else if(d.problemId==='M08-P010'&&d.activityId==='M08-A006'){if(!legacy)assert(plain(d.assistance)&&d.assistance.revealed===true,'Solution-bearing evidence may be saved only after explicit reveal.');correct=await checkPivotAssessment(variant,d.response,d.captures,legacy);entries=await Promise.all(assessmentCases[variant].slice(0,2).map((id,i)=>validateCapture((d.captures as unknown[])[i],id,false,legacy)));}
+  else if(d.problemId==='M08-P010'&&d.activityId==='M08-A006'){if(!legacy)assert(plain(d.assistance)&&d.assistance.revealed===true,'Solution-bearing evidence may be saved only after explicit reveal.');correct=await checkPivotAssessment(variant,d.response,d.captures,legacyCapture);entries=await Promise.all(assessmentCases[variant].slice(0,2).map((id,i)=>validateCapture((d.captures as unknown[])[i],id,false,legacyCapture)));}
   else throw Error('Unsupported attempt identity.');
   if(legacy)return {historical:true,summary:'Earlier static draft attempt — retained without credit.',rows:[]};
   rows.push(['Question',d.problemId==='M08-P009'?'Classify design requirements':'Construct the pivot'],['Version of question',variant],['Rechecked response',correct?'Correct':'Try again'],['Assistance',JSON.stringify(d.assistance)],['Response',(d.response as string[]).join('; ')]);
@@ -135,7 +135,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
   }
   assert(exact(d,[...common,'activityId','captures','predictions','diagnoses','explanation','observed']),'Invalid observation record.');
   assert(d.activityId==='M08-A001'||d.activityId==='M08-A002','Unsupported activity identity.');
-  const v=await validateActivity(d.activityId as StaticActivity,d.captures,d.predictions,d.diagnoses,d.explanation,d.observed,legacy);
+  const v=await validateActivity(d.activityId as StaticActivity,d.captures,d.predictions,d.diagnoses,d.explanation,d.observed,legacyCapture);
   if(legacy)return {historical:true,summary:'Earlier static draft observation — retained without credit.',rows:[]};
   for(const [i,e] of v.entries.entries()){const label='Construction '+(i+1);rows.push([label,e.result.centerSI.join(', ')+' m; radius '+e.result.radiusSI+' m'],['Run identity',e.run.runId]);}
   for(const [i,x] of v.diagnostics.entries()){rows.push(['Comparison '+(i+1),x.status]);}
