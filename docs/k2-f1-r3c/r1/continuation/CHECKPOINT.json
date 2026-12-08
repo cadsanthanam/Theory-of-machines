@@ -165,5 +165,14 @@
     "headings": 8,
     "unresolved": "Not a complete second enumeration; no new source/assessment approval."
   },
-  "applicabilityDispositions": 4
+  "applicabilityDispositions": 4,
+  "coverageDiagnostic": {
+    "priorSecondaryIds": 589,
+    "exactReferenceIds": 956,
+    "overlap": 470,
+    "union": 1075,
+    "remainingOutsideBoth": 504,
+    "meaning": "Union is a progress diagnostic, not independently exhaustive semantic reconciliation. No approved statuses promoted."
+  },
+  "correction": "The earlier narrative said 41 unmapped source lines, but the stored list has 43. All 43 reviewed in provisional source-gap review; historical artifact preserved."
 }

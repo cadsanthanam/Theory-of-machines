@@ -5,7 +5,7 @@
     "blob": "c867729321f11b188468891e5747bce319fe1ec0",
     "path": "topics/K04-instantaneous-centres/SSOT.md"
   },
-  "scope": "Manual review of the 41 previously unmapped source-content lines. Claim IDs are provisional and ordinal within named groups; require semantic deduplication and stable identity reconciliation, not new authoritative atom count.",
+  "scope": "Manual review of the 43 previously unmapped source-content lines. Claim IDs are provisional and ordinal within named groups; require semantic deduplication and stable identity reconciliation, not new authoritative atom count.",
   "gaps": [
     {
       "source": {
