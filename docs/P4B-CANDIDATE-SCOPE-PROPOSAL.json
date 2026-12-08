@@ -1,9 +1,9 @@
 {
   "schema": "tomm-p4b-candidate-scope-proposal",
   "version": 1,
-  "pinnedSourceCommit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
-  "pinnedSourceTree": "454f313b15ed130ab0734cd5750358a8a7103d11",
-  "note": "Approval-ready local-only scope; all rights pending. R1 test titles retained, not newly native-discovered; verify after R2. M08 static only; no production permission.",
+  "pinnedSourceCommit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+  "pinnedSourceTree": "c9111e919428b80af6a6f1017362f56c0d00d4ff",
+  "note": "Pending local qualification scope. Native discovery and execution dispositions are recorded separately. M08 static synthesis only. All topic rights decisions are pending.",
   "m01PrerequisiteTreatment": {
     "topicId": "M01",
     "technicalResolution": "RESOLVED_IN_P4A_R1 (TECH-BLK-M01-PREREQ)",
@@ -20,7 +20,7 @@
     {
       "id": "M01",
       "directory": "M01-links-joints",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -142,12 +142,13 @@
             "preserves exact pose through all joint boundary commits and a cylindrical drive switch"
           ]
         }
-      ]
+      ],
+      "topicTree": "8a8ec5b64c81e74e424f14e00680b36734301fd6"
     },
     {
       "id": "M02",
       "directory": "M02-mobility-mechanisms",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M02 (Mobility and mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -887,12 +888,13 @@
             "M02 WP03 planar evidence, adversarial, and CSV checks projects exact triangle geometry on metric cases, omits non-triangle/infeasible diagrams, and rejects tampered/protected records"
           ]
         }
-      ]
+      ],
+      "topicTree": "a3a9c5122030a442df511a12006a3c0737f03818"
     },
     {
       "id": "M03",
       "directory": "M03-four-bar",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M03 (Four-bar linkage) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1156,12 +1158,13 @@
             "M03 WP03 planar evidence and export checks projects valid four-bar planar diagram, preserves CSV/JSON run identity, and rejects tampered/malformed records"
           ]
         }
-      ]
+      ],
+      "topicTree": "76b395ade1cbac09649169ad58dec5673f7bc3c2"
     },
     {
       "id": "M04",
       "directory": "M04-single-slider-crank-inversions",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M04 (Single-slider crank inversions) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1249,7 +1252,7 @@
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/evidence.ts",
-          "blob": "a27258241223a02e50d4fa7a95b62869073a9886"
+          "blob": "ea2e8923f9a0c396dc7a60a69bd1e41ed1a7bc37"
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/figures.ts",
@@ -1462,12 +1465,13 @@
             "M04 WP03 planar evidence and adversarial checks projects valid paused pose diagram, skips infeasible diagnostic poses without fabrication, and rejects tampered/historical records"
           ]
         }
-      ]
+      ],
+      "topicTree": "93645178f177dc00c5776c15ef23ed8f4d0f78e4"
     },
     {
       "id": "M05",
       "directory": "M05-quick-return-mechanisms",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M05 (Quick-return mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1842,12 +1846,13 @@
             "M05 WP03 planar evidence and export checks projects CSL planar pose diagram, checks CSV/JSON export fidelity, and rejects tampered or version-mismatched records"
           ]
         }
-      ]
+      ],
+      "topicTree": "5ec3b21c2f4f2f724cf41dc8b8f41b7f2d6b6117"
     },
     {
       "id": "M06",
       "directory": "M06-double-slider-inversions",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M06 (Double-slider inversions) — P4A-R2 evaluation candidate scope (22 original SVGs preserved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2414,12 +2419,13 @@
             "masks valid angle drafts, steps at standstill and preserves a comparison and display settings"
           ]
         }
-      ]
+      ],
+      "topicTree": "cc13c83b6417cd31442a149a06767e69259b8b9e"
     },
     {
       "id": "M07",
       "directory": "M07-special-linkages",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M07 (Special linkages) — P4A-R2 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2679,12 +2685,13 @@
             "M07 admitted session step stops exactly at toggle alignment and playback cannot capture"
           ]
         }
-      ]
+      ],
+      "topicTree": "b1b37d1cc6ab51ac75bd86804d36cc2324320997"
     },
     {
       "id": "M08",
       "directory": "M08-mechanism-synthesis",
-      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
       "scope": "M08 (Mechanism synthesis) — P4A-R2 static dyad synthesis candidate scope (D4 continuous owner open)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -3127,7 +3134,8 @@
             "reset restores the selected exact named case, not the generic dyad default"
           ]
         }
-      ]
+      ],
+      "topicTree": "cd8bee72ce44bc3ca3a4592a85d067e04eeae08b"
     }
   ]
 }
