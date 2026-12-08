@@ -4,8 +4,8 @@
   "note": "Complete P4A-R1 source ownership and file inventory bound to pinnedSourceCommit (Commit A, before docs inventory/proposal commit B). Zero self-referential hashes.",
   "p3bBaseline": "66454d5b011fceafbea8fbb21c6372f9d06bf74d",
   "p4aBaseline": "c513e26e69a02e1fce23f0eb05d1cde8f5c7b2fe",
-  "pinnedSourceCommit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
-  "pinnedSourceTree": "9821350630bbde998ed0badb7344660ae89a653b",
+  "pinnedSourceCommit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
+  "pinnedSourceTree": "5a19037cdb2703d3e9db99b2d8061ae6a1b0f65e",
   "masterSsot": "92fafb302df890c631cbe05f70ec4aeeccde919b",
   "packageLockSha256": "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3",
   "emptyScopeBlob": "1bd62d5e4c39c896546dac95bc5a6540d9ed0651",
@@ -40,7 +40,7 @@
       "path": "scripts/qualify-p4a.sh",
       "change": "added",
       "p3bBlob": null,
-      "newBlob": "cb957b52b0ea7a4c080c8798b288ecf7b3f86ec2",
+      "newBlob": "c6c4202670255c54ce86f58bbad07e43c7fee403",
       "ownerWp": "WP01 (persistent qualification evidence & source check)"
     },
     {
@@ -82,7 +82,7 @@
       "path": "src/shared/use-learning-history.ts",
       "change": "added",
       "p3bBlob": null,
-      "newBlob": "9b0de600f16ba0509028370a95b381bd4f9db002",
+      "newBlob": "597c711dfe33787324122853988b2cad6bdd04d3",
       "ownerWp": "WP05 (shared learning history wiring, guard & hydration)"
     },
     {
@@ -110,7 +110,7 @@
       "path": "tests/scaffold/use-learning-history.test.ts",
       "change": "added",
       "p3bBlob": null,
-      "newBlob": "db556d69381eb36e2e94cf4d5389aba1aebd879a",
+      "newBlob": "23f6eadea67ea17091c025ce9d7eade52c8c3fe7",
       "ownerWp": "WP05 (shared learning history wiring, guard & hydration)"
     },
     {
@@ -138,7 +138,7 @@
       "path": "topics/M02-mobility-mechanisms/Lab.tsx",
       "change": "modified",
       "p3bBlob": "ae41ccffbeabbab24b9114f75e5422460594d0b6",
-      "newBlob": "81161cb257bc9bd555f1c212bf73cc545e2e4aff",
+      "newBlob": "f7f09cab90cd60ecb387b77a809f4ced1927c0a5",
       "ownerWp": "WP05/WP06 (topic UI hydration & browser checks)"
     },
     {
@@ -1580,7 +1580,7 @@
     {
       "path": "scripts/qualify-p4a.sh",
       "mode": "100644",
-      "blobSha1": "cb957b52b0ea7a4c080c8798b288ecf7b3f86ec2"
+      "blobSha1": "c6c4202670255c54ce86f58bbad07e43c7fee403"
     },
     {
       "path": "scripts/serve-build.mjs",
@@ -1760,7 +1760,7 @@
     {
       "path": "src/shared/use-learning-history.ts",
       "mode": "100644",
-      "blobSha1": "9b0de600f16ba0509028370a95b381bd4f9db002"
+      "blobSha1": "597c711dfe33787324122853988b2cad6bdd04d3"
     },
     {
       "path": "tests/bootstrap/app.test.tsx",
@@ -1855,7 +1855,7 @@
     {
       "path": "tests/scaffold/use-learning-history.test.ts",
       "mode": "100644",
-      "blobSha1": "db556d69381eb36e2e94cf4d5389aba1aebd879a"
+      "blobSha1": "23f6eadea67ea17091c025ce9d7eade52c8c3fe7"
     },
     {
       "path": "tests/template-refinement-results.json",
@@ -3285,7 +3285,7 @@
     {
       "path": "topics/M02-mobility-mechanisms/Lab.tsx",
       "mode": "100644",
-      "blobSha1": "81161cb257bc9bd555f1c212bf73cc545e2e4aff"
+      "blobSha1": "f7f09cab90cd60ecb387b77a809f4ced1927c0a5"
     },
     {
       "path": "topics/M02-mobility-mechanisms/label-anchors-a.ts",

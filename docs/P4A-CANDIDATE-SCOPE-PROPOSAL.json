@@ -1,8 +1,8 @@
 {
   "schema": "tomm-p4a-candidate-scope-proposal",
   "version": 2,
-  "pinnedSourceCommit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
-  "pinnedSourceTree": "9821350630bbde998ed0badb7344660ae89a653b",
+  "pinnedSourceCommit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
+  "pinnedSourceTree": "5a19037cdb2703d3e9db99b2d8061ae6a1b0f65e",
   "note": "Exact pinned candidate-scope proposal from Commit A with zero placeholders. Checked-in config/local-candidate-scope.json intentionally retains topics: [] because D1-D6 human owner/faculty sign-off remains OPEN.",
   "m01PrerequisiteTreatment": {
     "topicId": "M01",
@@ -20,7 +20,7 @@
     {
       "id": "M01",
       "directory": "M01-links-joints",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -147,7 +147,7 @@
     {
       "id": "M02",
       "directory": "M02-mobility-mechanisms",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M02 (Mobility and mechanisms) — P4A-R1 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -402,7 +402,7 @@
         },
         {
           "path": "topics/M02-mobility-mechanisms/Lab.tsx",
-          "blob": "81161cb257bc9bd555f1c212bf73cc545e2e4aff"
+          "blob": "f7f09cab90cd60ecb387b77a809f4ced1927c0a5"
         },
         {
           "path": "topics/M02-mobility-mechanisms/label-anchors-a.ts",
@@ -892,7 +892,7 @@
     {
       "id": "M03",
       "directory": "M03-four-bar",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M03 (Four-bar linkage) — P4A-R1 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1161,7 +1161,7 @@
     {
       "id": "M04",
       "directory": "M04-single-slider-crank-inversions",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M04 (Single-slider crank inversions) — P4A-R1 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1467,7 +1467,7 @@
     {
       "id": "M05",
       "directory": "M05-quick-return-mechanisms",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M05 (Quick-return mechanisms) — P4A-R1 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1847,7 +1847,7 @@
     {
       "id": "M06",
       "directory": "M06-double-slider-inversions",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M06 (Double-slider inversions) — P4A-R1 evaluation candidate scope (22 original SVGs preserved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2419,7 +2419,7 @@
     {
       "id": "M07",
       "directory": "M07-special-linkages",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M07 (Special linkages) — P4A-R1 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2684,7 +2684,7 @@
     {
       "id": "M08",
       "directory": "M08-mechanism-synthesis",
-      "commit": "aa0fa5aef27d3b70bf5c06543e6d206d60072878",
+      "commit": "35ad51f4eb0c8e07aa4724e0de0233c2d59966f1",
       "scope": "M08 (Mechanism synthesis) — P4A-R1 static dyad synthesis candidate scope (D5 continuous open)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
