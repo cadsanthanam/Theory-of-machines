@@ -1,6 +1,6 @@
 {
   "schema": "tomm-p4a-d1-d6-rights-register",
-  "version": 2,
+  "version": 3,
   "committedLocalCandidateScopeStatus": "empty-fail-closed",
   "technicalFindings": [
     {
@@ -67,39 +67,99 @@
   "openHumanDecisions": [
     {
       "decision": "D1",
-      "scope": "Official syllabus unit/outcome mapping, prerequisite/refresher acceptance, M07/M08 enrichment",
+      "scope": "Official syllabus unit/outcome mapping; required vs optional content; M07/M08 enrichment; prerequisite/refresher acceptance",
       "status": "OPEN",
       "requiredApprover": "Owner + curriculum/faculty reviewer"
     },
     {
       "decision": "D2",
+      "scope": "Source completeness, corrections/replacements and publication rights for each manuscript/asset; private L4 register and independent givens/key checks",
+      "status": "OPEN",
+      "requiredApprover": "Owner + source/rights reviewer"
+    },
+    {
+      "decision": "D3",
+      "scope": "U7 policy per topic, learner workload, accessibility and M08 construction scoring; walkthrough, weaker-learner pilot and applicable device evidence",
+      "status": "OPEN",
+      "requiredApprover": "Owner + faculty + UX reviewer"
+    },
+    {
+      "decision": "D4",
+      "scope": "Exact owner IDs, versions, input domains, units, branch/event and applicability semantics, tolerance policy and dependencies; independent science review",
+      "status": "OPEN",
+      "requiredApprover": "Scientific owner + independent faculty"
+    },
+    {
+      "decision": "D5",
+      "scope": "Scientific correctness and learning quality on exact academic artifacts, including all 90 problems and 31 activities; independent calculations and signed disposition",
+      "status": "OPEN",
+      "requiredApprover": "Named independent faculty + owner"
+    },
+    {
+      "decision": "D6",
+      "scope": "Formal scope/editorial acceptance and integration permission; signed topic-specific D1–D5, T1 decision, predecessor Q4 completion and separate T2 authorization",
+      "status": "OPEN",
+      "requiredApprover": "Owner/coordinator"
+    }
+  ],
+  "authority": {
+    "path": "docs/MECHANISMS_B06_DECISIONS.md",
+    "blob": "c0d1ebf2997b66b407eb032bb45c0a6ebdd1f6fc",
+    "note": "Original B06 definitions control. Later findings subordinate; no decisions approved."
+  },
+  "subordinateFindings": [
+    {
+      "decision": "D1",
+      "scope": "Official syllabus unit/outcome mapping, prerequisite/refresher acceptance, M07/M08 enrichment",
+      "status": "OPEN",
+      "requiredApprover": "Owner + curriculum/faculty reviewer",
+      "originalPriorLabel": "D1",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
+    },
+    {
+      "decision": "D2",
       "scope": "Source rights clearance (OER/original status) & local candidate rightsDecision sign-off in config/local-candidate-scope.json",
       "status": "OPEN",
-      "requiredApprover": "Owner + legal/rights reviewer"
+      "requiredApprover": "Owner + legal/rights reviewer",
+      "originalPriorLabel": "D2",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
     },
     {
       "decision": "D3",
       "scope": "Formal assessment independence policy, summative credit threshold, and anti-cheating durability criteria",
       "status": "OPEN",
-      "requiredApprover": "Owner + assessment/faculty reviewer"
+      "requiredApprover": "Owner + assessment/faculty reviewer",
+      "originalPriorLabel": "D3",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
     },
     {
       "decision": "D4",
       "scope": "Numerical method certification (M04 224/2304-bit interval bounds, 361-sample solve latency & formal proof scope; M07 Peaucellier +2 excluded-side guard boundary presentation)",
       "status": "OPEN",
-      "requiredApprover": "Owner + technical/kinematics reviewer"
+      "requiredApprover": "Owner + technical/kinematics reviewer",
+      "originalPriorLabel": "D4",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
     },
     {
-      "decision": "D5",
+      "decision": "D4",
       "scope": "M08 continuous four-bar guidance extension (whether to build on M03 owner or retain static dyad synthesis scope)",
       "status": "OPEN",
-      "requiredApprover": "Owner + kinematics reviewer"
+      "requiredApprover": "Owner + kinematics reviewer",
+      "originalPriorLabel": "D5",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
     },
     {
       "decision": "D6",
       "scope": "M01 F05/Q4 closure (including review of surgical Figures.tsx aria-label fix), formal candidate promotion, CI dispatch, and public Pages release eligibility",
       "status": "OPEN",
-      "requiredApprover": "Repository owner"
+      "requiredApprover": "Repository owner",
+      "originalPriorLabel": "D6",
+      "note": "Earlier P4A wording retained as subordinate finding, not a replacement approval requirement."
     }
+  ],
+  "externalPrerequisites": [
+    "M01 F05/Q4",
+    "Master Q3/Q4 sequential production",
+    "Separate public host, device and release acceptance"
   ]
 }
