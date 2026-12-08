@@ -227,7 +227,7 @@ else
     record_disposition "r1-evidence-verification" "BLOCKED" 2 "Original archive not supplied; technical tests may continue"
   fi
 fi
-run_step "admission-regression" "Execute native formal admission adversarial tests" fatal node --test scripts/p4b-admission.test.mjs || exit 1
+run_step "admission-regression" "Execute native formal admission adversarial tests" fatal node --test scripts/p4b-admission.test.mjs scripts/p4b-dispositions.test.mjs || exit 1
 run_step "locked-install" "Install pinned dependencies without changing lock" fatal bash -euo pipefail -c 'test "$(node -v)" = v24.23.0 && test "$(npm -v)" = 11.21.3 && npm ci --no-audit --no-fund' || exit 1
 
 run_step "verify-toolchain" "Verify pinned Node, npm, TypeScript, and browser binaries" fatal bash -euo pipefail -c '
@@ -420,6 +420,7 @@ if [[ "$MODE_FILTER" == technical ]]; then
   unset TOMM_BUILD_MODE
   git diff --exit-code || OVERALL_RC=1
   [[ -z "$(git status --porcelain)" ]] || OVERALL_RC=1
+  node scripts/verify-p4b-dispositions.mjs technical "$EVID_DIR" > "$EVID_DIR/source/qualification-assessment.json" || OVERALL_RC=1
   if [[ "$OVERALL_RC" -eq 0 ]]; then OVERALL_RC=2; fi
   exit "$OVERALL_RC"
 fi
@@ -458,5 +459,6 @@ run_step "candidate-checkedin-gate" "Revalidate authorized checked-in candidate"
 
 unset TOMM_BUILD_MODE
 git diff --exit-code || OVERALL_RC=1
-  [[ -z "$(git status --porcelain)" ]] || OVERALL_RC=1
+[[ -z "$(git status --porcelain)" ]] || OVERALL_RC=1
+node scripts/verify-p4b-dispositions.mjs all "$EVID_DIR" > "$EVID_DIR/source/qualification-assessment.json" || OVERALL_RC=1
 exit "$OVERALL_RC"

@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {evaluateLedger} from './p4b-dispositions.mjs';
+const [mode,dir]=process.argv.slice(2);
+if(!dir)throw Error('Evidence directory required');
+const archive=Boolean(process.env.TOMM_P4A_R1_ARCHIVE);
+const rows=readFileSync(join(dir,'dispositions.jsonl'),'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const result=evaluateLedger(mode,archive,rows);
+console.log(JSON.stringify(result,null,2));
+if(result.status==='FAIL')process.exitCode=1;

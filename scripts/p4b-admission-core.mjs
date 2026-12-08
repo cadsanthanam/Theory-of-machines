@@ -3,6 +3,8 @@ const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.k
 const hash=(v,n)=>typeof v==='string'&&new RegExp('^[a-f0-9]{'+n+'}$').test(v);
 const real=v=>typeof v==='string'&&v.trim().length>0&&v.length<=2000&&!/synthetic|disposable|evaluation.harness|placeholder|pending|^test$|^unknown$|^tbd$/i.test(v);
 const fail=m=>{throw Error(m);};
+const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+const reviewerIdentity=v=>v.trim().replace(/\s+/g,' ').toLowerCase();
 export const TOPIC_IDS=['M01','M02','M03','M04','M05','M06','M07','M08'];
 export const DECISION_IDS=['D1','D2','D3','D4','D5','D6'];
 const roles={
@@ -19,9 +21,9 @@ export function validateFormalAdmission(approval,scope,identity){
  if(!Array.isArray(scope.topics)||scope.topics.length!==8||!TOPIC_IDS.every(id=>scope.topics.some(t=>t.id===id))||!unique(scope.topics.map(t=>t.id)))fail('Exact eight-topic composition required');
  if(!Array.isArray(approval.topics)||approval.topics.length!==8||!unique(approval.topics.map(t=>t.id)))fail('Missing or duplicate topic approvals');
  const checkDecision=(d,id)=>{
-  if(!exact(d,['id','status','date','record','reviewers'])||d.id!==id||d.status!=='accepted-for-local-qualification'||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Number.isFinite(Date.parse(d.date))||!real(d.record)||!Array.isArray(d.reviewers)||d.reviewers.length!==roles[id].length||!unique(d.reviewers.map(r=>r.role)))fail('Missing or invalid '+id+' decision');
+  if(!exact(d,['id','status','date','record','reviewers'])||d.id!==id||d.status!=='accepted-for-local-qualification'||!validDate(d.date)||!real(d.record)||!Array.isArray(d.reviewers)||d.reviewers.length!==roles[id].length||!unique(d.reviewers.map(r=>r.role)))fail('Missing or invalid '+id+' decision');
   for(const r of d.reviewers)if(!exact(r,['role','name'])||!roles[id].includes(r.role)||!real(r.name))fail('Invalid reviewer for '+id);
-  if(id==='D4'&&d.reviewers[0].name.trim().toLowerCase()===d.reviewers[1].name.trim().toLowerCase())fail('Independent science reviewer required');
+  if((id==='D4'||id==='D5')&&!unique(d.reviewers.map(r=>reviewerIdentity(r.name))))fail('Independent faculty reviewer required for '+id);
  };
  for(const t of scope.topics){
   const p=approval.topics.find(x=>x.id===t.id);

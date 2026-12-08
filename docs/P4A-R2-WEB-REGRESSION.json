@@ -1,0 +1,264 @@
+{
+  "baseline": "5112bf363b217d3464b5b3171579eba5f7a51cc5",
+  "method": "Exact source predicates and test bodies executed in V8 with equivalent synchronous assertion callbacks; not native Node or full browser qualification",
+  "admissionTests": [
+    {
+      "name": "accepts exact synthetic UNIT TEST fixture only in pure predicate",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects empty scope",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects wrong commit",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects wrong scope hash",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects wrong tree",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects wrong register",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects missing D5",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects duplicate D2",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects synthetic rights",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects rights record mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects missing role",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects nonindependent reviewer",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects M01 blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects publication purpose",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects wrong source",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects duplicate topic",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects impossible calendar date",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects nonindependent D5 reviewer",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects nonindependent D4 reviewer with spacing",
+      "status": "PASS"
+    }
+  ],
+  "dispositionTests": [
+    {
+      "name": "complete technical / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects missing step / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects duplicate step / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects failed command / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects false pass / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects unexecuted step / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects missing timestamp / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects unexpected step / archive false",
+      "status": "PASS"
+    },
+    {
+      "name": "complete technical / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects missing step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects duplicate step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects failed command / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects false pass / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects unexecuted step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects missing timestamp / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical rejects unexpected step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "complete all / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects missing step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects duplicate step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects failed command / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects false pass / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects unexecuted step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects missing timestamp / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "all rejects unexpected step / archive true",
+      "status": "PASS"
+    },
+    {
+      "name": "technical cannot claim formal admission",
+      "status": "PASS"
+    },
+    {
+      "name": "formal cannot skip archive",
+      "status": "PASS"
+    }
+  ],
+  "runnerStepInventory": [
+    "env-capture",
+    "verify-toolchain",
+    "lockfile-hash",
+    "npm-ls",
+    "npm-audit",
+    "formal-admission",
+    "r1-evidence-verification",
+    "technical-source",
+    "locked-install",
+    "admission-regression",
+    "check-production",
+    "vitest-list-production",
+    "vitest-production",
+    "build-production",
+    "verify-dist-production",
+    "playwright-list-production",
+    "e2e-production",
+    "verify-reports-production",
+    "visual-capture-production",
+    "check-preview",
+    "vitest-list-preview",
+    "vitest-preview",
+    "build-preview",
+    "verify-dist-preview",
+    "playwright-list-preview",
+    "e2e-preview",
+    "verify-reports-preview",
+    "visual-capture-preview",
+    "numerical-m02",
+    "numerical-m03",
+    "numerical-m04",
+    "numerical-m05",
+    "numerical-m06",
+    "numerical-m07",
+    "numerical-m08",
+    "technical-unit-discovery",
+    "technical-unit",
+    "verify-technical-unit",
+    "candidate-checkedin-gate",
+    "check-candidate",
+    "vitest-list-candidate",
+    "vitest-candidate",
+    "verify-unit-candidate",
+    "build-candidate",
+    "verify-dist-candidate",
+    "playwright-list-candidate",
+    "e2e-candidate",
+    "verify-reports-candidate",
+    "visual-capture-candidate"
+  ],
+  "m02": {
+    "harness": "9edb23b21d8925b4b2e77ab68215b8a9a87f6e4d",
+    "assertions": 3360,
+    "failures": 0
+  },
+  "m07": {
+    "harness": "f26bb1b2459cde966fd544a1e0472fa737db7baa",
+    "evidenceBlob": "57ebba949e2d20ae13d8445830a17b6b7f3ced58",
+    "referenceAssertions": 159134,
+    "learningAssertions": 161,
+    "determinismAssertions": 2209,
+    "comparisonAssertions": 22,
+    "failures": 0,
+    "baselineProbe": {
+      "cold": "unsupported",
+      "warm": "valid",
+      "cleared": "unsupported",
+      "previousRunQueryAfterClear": "unsupported",
+      "validSampleRowsAfterClear": 0
+    },
+    "diagnosticExtraRows": 102,
+    "notes": "Exact repository isolated harness and owner/source pins; documented test-only host shims. Scientific signoff remains OPEN."
+  },
+  "native": "BLOCKED: network DNS and pinned toolchain unavailable",
+  "formalAdmission": "BLOCKED: external authorization absent; operational scope empty"
+}
