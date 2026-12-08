@@ -260,5 +260,57 @@
     "notes": "Exact repository isolated harness and owner/source pins; documented test-only host shims. Scientific signoff remains OPEN."
   },
   "native": "BLOCKED: network DNS and pinned toolchain unavailable",
-  "formalAdmission": "BLOCKED: external authorization absent; operational scope empty"
+  "formalAdmission": "BLOCKED: external authorization absent; operational scope empty",
+  "sourceCheckpoint": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+  "sourceTree": "454f313b15ed130ab0734cd5750358a8a7103d11",
+  "m05": {
+    "harness": "b2eb68b1ed1deacec09901a069bd295195a00789",
+    "evidenceBlob": "649f1ee0b3709e19a07c9b1f484b45c470e83b75",
+    "counts": {
+      "science": 274747,
+      "admission": 58,
+      "properties": 192,
+      "learning/evidence": 143,
+      "key audit": 135,
+      "session": 7
+    },
+    "additionalHistoricalChecks": 24,
+    "failures": 0,
+    "maxClosure": 6.661338147750939e-16,
+    "maxOracleError": 1.4397271087773018e-16,
+    "method": "Exact repository reference harness, with 24 supplementary checks inserted using actual record data; identity and UTF-8 shims; no native compiler/browser claim"
+  },
+  "m08": {
+    "harness": "2754175d41c3b24362f9e0dd3c409f30fef8fee1",
+    "evidenceBlob": "d1445bed82ce3615b5331b6608df2c31415da9d1",
+    "checks": 49,
+    "failures": 0,
+    "method": "Historical repository probe, current evidence blob substituted, type-only dyadDiagram parameter/return annotation removed in test transformation, three extra historical checks. Initial transformation failed before tests, corrected; no production source change.",
+    "historicalChecks": [
+      "Compatible historical schema 2 ungraded",
+      "Tampered identity rejected",
+      "Extra field rejected"
+    ]
+  },
+  "m04M06": {
+    "status": "SOURCE_REPAIRED_NATIVE_NOT_RUN",
+    "changes": "Recompute grading before returning historical ungraded presentation, reject contradictory flag or note; regression assertions added within existing test titles.",
+    "blobs": {
+      "m04": "a27258241223a02e50d4fa7a95b62869073a9886",
+      "m06": "1ba1df0805d787695bfc19201703994da823306f"
+    }
+  },
+  "scope": {
+    "status": "EMPTY_UNCHANGED",
+    "pins": 334,
+    "unitTitles": 1274,
+    "topicBrowserTitles": 113
+  },
+  "release": "BLOCKED: no formal decision records, R1 archive bytes, pinned native cumulative execution, applicable manual or hosted release evidence",
+  "knownLimitations": [
+    "No actual native Git checkout or locked installation in web environment. DNS failed; available Node 22.16.0/npm 10.9.2 differ from pinned versions.",
+    "M04 and M06 new historical correctness regression not executed; incompatible old records may fail closed; preserve original backup.",
+    "P4A-R1 archive only known via reported digests; absent from session.",
+    "No GitHub Actions dispatch; no deployment, manifest promotion or protected branch changes."
+  ]
 }

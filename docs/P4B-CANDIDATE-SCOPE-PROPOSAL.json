@@ -1,8 +1,8 @@
 {
   "schema": "tomm-p4b-candidate-scope-proposal",
   "version": 1,
-  "pinnedSourceCommit": "90605704398c94133a0d258234cc0d492427c100",
-  "pinnedSourceTree": "cefe8f5bd7cdde61a2771bdd5d1b91007bae34d6",
+  "pinnedSourceCommit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
+  "pinnedSourceTree": "454f313b15ed130ab0734cd5750358a8a7103d11",
   "note": "Approval-ready local-only scope; all rights pending. R1 test titles retained, not newly native-discovered; verify after R2. M08 static only; no production permission.",
   "m01PrerequisiteTreatment": {
     "topicId": "M01",
@@ -20,7 +20,7 @@
     {
       "id": "M01",
       "directory": "M01-links-joints",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -147,7 +147,7 @@
     {
       "id": "M02",
       "directory": "M02-mobility-mechanisms",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M02 (Mobility and mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -892,7 +892,7 @@
     {
       "id": "M03",
       "directory": "M03-four-bar",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M03 (Four-bar linkage) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1161,7 +1161,7 @@
     {
       "id": "M04",
       "directory": "M04-single-slider-crank-inversions",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M04 (Single-slider crank inversions) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1249,7 +1249,7 @@
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/evidence.ts",
-          "blob": "79e867fe47ff411e84d0b12a92dd3bd9c0a1d8e6"
+          "blob": "a27258241223a02e50d4fa7a95b62869073a9886"
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/figures.ts",
@@ -1457,7 +1457,7 @@
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/tests/p4a-evidence.test.ts",
-          "blob": "b78ec5f6bf840ff46799cd15e3d836b04bce9db8",
+          "blob": "85fe9131d08d356202f557a5084612c3bb6347c1",
           "titles": [
             "M04 WP03 planar evidence and adversarial checks projects valid paused pose diagram, skips infeasible diagnostic poses without fabrication, and rejects tampered/historical records"
           ]
@@ -1467,7 +1467,7 @@
     {
       "id": "M05",
       "directory": "M05-quick-return-mechanisms",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M05 (Quick-return mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1600,7 +1600,7 @@
         },
         {
           "path": "topics/M05-quick-return-mechanisms/evidence.ts",
-          "blob": "46cb015739102a0a82e41dfbd9dd7cd312b1f504"
+          "blob": "649f1ee0b3709e19a07c9b1f484b45c470e83b75"
         },
         {
           "path": "topics/M05-quick-return-mechanisms/Figures.tsx",
@@ -1837,7 +1837,7 @@
         },
         {
           "path": "topics/M05-quick-return-mechanisms/tests/p4a-evidence.test.ts",
-          "blob": "e3fa05dfa07f05487856137b6331510aecd4fcd4",
+          "blob": "a911df422dd5cfffa90aa71a07c5c0cb3172a7fb",
           "titles": [
             "M05 WP03 planar evidence and export checks projects CSL planar pose diagram, checks CSV/JSON export fidelity, and rejects tampered or version-mismatched records"
           ]
@@ -1847,7 +1847,7 @@
     {
       "id": "M06",
       "directory": "M06-double-slider-inversions",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M06 (Double-slider inversions) — P4A-R2 evaluation candidate scope (22 original SVGs preserved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1967,7 +1967,7 @@
         },
         {
           "path": "topics/M06-double-slider-inversions/evidence.ts",
-          "blob": "f484f6cb177eb60ef4a228d14292efdfd0d99916"
+          "blob": "1ba1df0805d787695bfc19201703994da823306f"
         },
         {
           "path": "topics/M06-double-slider-inversions/Figures.tsx",
@@ -2044,7 +2044,7 @@
       "unitSpecs": [
         {
           "path": "topics/M06-double-slider-inversions/tests/p4a-evidence.test.ts",
-          "blob": "9a5951173e7157fcaef304d4bb796b73b696683e",
+          "blob": "dab7428786b234961670ee41b90b7415ce934584",
           "titles": [
             "M06 WP03 planar evidence across all three inversions projects valid diagrams for trammel, Scotch yoke, and Oldham captures and rejects tampered/historical records"
           ]
@@ -2419,7 +2419,7 @@
     {
       "id": "M07",
       "directory": "M07-special-linkages",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M07 (Special linkages) — P4A-R2 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2684,7 +2684,7 @@
     {
       "id": "M08",
       "directory": "M08-mechanism-synthesis",
-      "commit": "90605704398c94133a0d258234cc0d492427c100",
+      "commit": "6200f08a5ad95f6e2cebdedc81013a4c1769ea01",
       "scope": "M08 (Mechanism synthesis) — P4A-R2 static dyad synthesis candidate scope (D4 continuous owner open)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",

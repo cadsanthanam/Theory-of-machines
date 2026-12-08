@@ -95,3 +95,8 @@ Clean-checkout Linux container qualification (`bash scripts/qualify-p4a.sh /work
 ## P4A-R2 checkpoint
 
 Source checkpoint `41dbb155969a295b6a2a68fa0ce73a5ff6203e42` (tree `87f09dac7af44f4149fcef77deda9314db5b29f2`). Separate formal and empty-scope technical qualification paths implemented, B06 definitions restored, historical record validation repaired, owner/faculty dossier and manual qualification checklist added. See [P4A-R2 audit](P4A-R2-AUDIT-REPORT.md) and [execution record](P4A-R2-EXECUTION.json). Isolated admission/M03/M05 checks passed; pinned native qualification and independent R1 archive verification remain BLOCKED. D1–D6 and M01 F05/Q4 remain OPEN. Operational scope empty; no promotion, deployment or Actions dispatch. Next: local technical qualification and original archive review, then genuine approvals before formal P4B.
+
+
+## P4A-R2 web follow-up
+
+Source checkpoint `6200f08a5ad95f6e2cebdedc81013a4c1769ea01` (tree `454f313b15ed130ab0734cd5750358a8a7103d11`): exact completion-ledger gate, D4/D5 independence/date validation, historical M04/M05/M06 correctness validation. Fresh M02/M07/M05/M08 isolated replays and admission/completion-ledger checks passed. See [web-session report](P4A-R2-WEB-CLOSURE-REPORT.md). Native qualification, archive verification and owner/faculty/manual release gates remain blocked. Candidate proposal repinned; checked-in operational scope empty. No publication or CI dispatch.
