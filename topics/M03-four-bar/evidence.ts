@@ -1,6 +1,6 @@
 // Topic-owned revalidation and export. Shared notebook is the only persistence.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
-import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
+import {csv,exact,plain} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,ReviewRecord} from '../../src/shared/notebook-codec';
 import {modelId,modelVersion,latticeMargins} from './model';
 import {revalidateObservation,checkAttempt,checkGuidedObservation} from './assessment';
@@ -27,14 +27,13 @@ export async function verifiedExport(raw:Observation,build:{commit:string;releas
   return {json:JSON.stringify({...base,observation,build,savedAt:new Date().toISOString(),sampleStepRad:degree},null,2),csv:runCsv(observation)};
 }
 export async function inspectNotebookRecord(record:ReviewRecord):Promise<NotebookPresentation>{
-  record=validateRecord(record);
   if(record.topic!=='Four-bar chain and inversions'||!plain(record.data))throw Error('Unsupported four-bar record');
   const d=record.data;
   if(d.topicId!=='M03')throw Error('Incorrect topic identity');
   const historicalContent=new Set(['0.1.0','0.6.0-draft','0.7.0-draft','0.8.0-draft','0.9.0-draft']);
   const historical=typeof d.contentVersion==='string'&&d.contentVersion!==contentVersion&&historicalContent.has(d.contentVersion);
   if(d.modelId!==modelId||d.modelVersion!==modelVersion||(!historical&&d.contentVersion!==contentVersion)||d.schemaVersion!==1||d.assumptionsId!==assumptionsId)throw Error('Unsupported or historical M03 record version; retain original backup for review.');
-  const retained:NotebookPresentation={historical:true,summary:'Earlier M03 observation — retained without assessment credit.',rows:[]};
+  const retained={historical:true,summary:'Earlier M03 observation — retained without assessment credit.',rows:[]};
   const common=Object.keys(base);
   if(d.kind==='attempt'&&record.kind==='attempt'&&exact(d,[...common,'kind','attempt'])){
     if(historical)throw Error('Historical M03 attempt requires its archived learning validator; retain original backup.');

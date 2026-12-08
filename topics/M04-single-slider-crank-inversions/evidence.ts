@@ -53,7 +53,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const historicalContent=new Set(['0.1.0-draft','0.1.0','0.1.0-editorial-draft']);
  const historical=d.schemaVersion===schemaVersion&&d.evidenceVersion===evidenceVersion&&d.modelVersion===metadata.modelApiVersion&&typeof d.contentVersion==='string'&&d.contentVersion!==metadata.contentVersion&&historicalContent.has(d.contentVersion);
  if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||(!historical&&d.contentVersion!==metadata.contentVersion))throw Error('Unsupported M04 evidence version. Retain original historical backup for review.');
- const retained:NotebookPresentation={historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[]};
+ const retained={historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[]};
  const rows:[string,string][]=[['Model',metadata.modelApiVersion],['Content',metadata.contentVersion],['Application commit',d.appCommit],['Assessment credit','Formative only; independence is not established'],['Assumptions','Ideal rigid planar links and bilateral joints; no collision, velocity or forces.']];
  if(record.kind==='attempt'){
   if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');

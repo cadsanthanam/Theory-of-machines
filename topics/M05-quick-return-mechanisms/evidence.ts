@@ -106,7 +106,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const historical=d.schemaVersion===1&&typeof d.contentVersion==='string'&&historicalContent.has(d.contentVersion)&&(d.buildId===undefined||validBuild);
  assert(historical||d.schemaVersion===2&&d.contentVersion===contentVersion&&validBuild,'Unsupported M05 notebook version. Retain original historical backup for review.');
  const recordKeys=historical&&d.buildId===undefined?baseKeys.filter(k=>k!=='buildId'):baseKeys;
- const retained:NotebookPresentation={historical:true,summary:'Earlier M05 record — retained without assessment credit.',rows:[]};
+ const retained={historical:true,summary:'Earlier M05 record — retained without assessment credit.',rows:[]};
  const rows:[string,string][]=[];
  if(record.kind==='observation'&&exact(d,[...recordKeys,'scientific'])){
   const c=await revalidateCapture(d.scientific),cycle=c.run.result;

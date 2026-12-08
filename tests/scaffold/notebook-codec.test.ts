@@ -92,6 +92,7 @@ it('importNotebook retains mixed current and historical backups atomically, skip
   const badRec=row(12,{topicId:'M01',v:'tampered'});
   const mkFile=(records:ReviewRecord[])=>({size:100,text:async()=>backupParts(records)[0]!} as unknown as File);
   expect((await inspectRecord(histRec)).historical).toBe(true);
+  await expect(inspectRecord({...histRec,created:'2026-02-30T12:00:00.000Z'})).rejects.toThrow();
   expect(await importNotebook(mkFile([currentRec,histRec]))).toBe(2);
   expect(notifyCount).toBe(1);
   expect(await importNotebook(mkFile([currentRec,histRec]))).toBe(0);

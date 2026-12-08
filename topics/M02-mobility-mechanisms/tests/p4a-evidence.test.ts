@@ -40,6 +40,11 @@ describe('M02 WP03 planar evidence, adversarial, and CSV checks',()=>{
   const runF08=await runCase('M02-F08');
   expect(()=>resultCSV(runF08)).toThrow(/Protected/);
   await expect(inspectNotebookRecord(rec({schemaVersion:1,topicId:'M02',modelVersion:'0.1.0-draft',contentVersion:'0.4.0-editorial-draft',appCommit:commit,recordType:'explore'}))).rejects.toThrow();
+  const compatible={schemaVersion:1,topicId:'M02',modelVersion,contentVersion:'0.4.0-editorial-draft',appCommit:commit,recordType:'explore',run:runF05};
+  const hist=await inspectNotebookRecord(rec(compatible));
+  expect(hist.historical).toBe(true);expect(hist.diagrams).toBeUndefined();expect(hist.correctQuestion).toBeUndefined();
+  await expect(inspectNotebookRecord(rec({...compatible,run:{}}))).rejects.toThrow();
+  await expect(inspectNotebookRecord(rec({...compatible,unexpected:true}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...dataF05,formative:false}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...dataF05,modelVersion:'9.9.9'}))).rejects.toThrow();
  });

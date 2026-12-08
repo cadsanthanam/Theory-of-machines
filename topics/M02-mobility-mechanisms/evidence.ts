@@ -149,7 +149,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const historical=data.schemaVersion===legacyVersion&&data.modelVersion===modelVersion&&typeof data.contentVersion==='string'&&historicalContent.includes(data.contentVersion)&&data.contentVersion!==contentVersion;
  requireThat((data.schemaVersion===version||data.schemaVersion===legacyVersion)&&data.topicId==='M02'&&data.modelVersion===modelVersion&&(data.contentVersion===contentVersion||historical)&&typeof data.appCommit==='string'&&commit.test(data.appCommit),'Unsupported mobility evidence version; retain original backup for review.');
  if(data.schemaVersion===version)return inspectV2(record,data);
- const retained:NotebookPresentation={historical:true,summary:'Earlier M02 record — retained without assessment credit.',rows:[]};
+ const retained={historical:true,summary:'Earlier M02 record — retained without assessment credit.',rows:[]};
  if(data.recordType==='explore'){
   requireThat(exact(data,[...baseKeys,'run']),'Invalid observation envelope.');
   const run=await revalidateRun(data.run);requireThat(safeCase(run.input.parametersSI.caseId),'Protected study evidence cannot be imported.');

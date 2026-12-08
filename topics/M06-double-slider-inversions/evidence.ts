@@ -99,7 +99,7 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   const historicalContent=new Set(['0.1.0-draft','0.1.0-editorial-draft','0.2.0-editorial-draft','0.3.0-editorial-draft']);
   const historical=typeof d.contentVersion==='string'&&d.contentVersion!==contentVersion&&historicalContent.has(d.contentVersion);
   if(!historical&&d.contentVersion!==contentVersion)throw Error('Unsupported mechanism record version.');
-  const retained:NotebookPresentation={historical:true,summary:'Earlier M06 record — retained without assessment credit.',rows:[]};
+  const retained={historical:true,summary:'Earlier M06 record — retained without assessment credit.',rows:[]};
   if(record.kind==='note'){
     if(!exact(d,[...base,'problemId','assisted'])||d.assisted!==true)throw Error('Unsupported mechanism note.');
     problemId(d.problemId);return historical?retained:{historical:false,summary:'Guided practice assistance recorded',rows:[]};

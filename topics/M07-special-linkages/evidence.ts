@@ -77,7 +77,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
  const historicalContent=new Set(['0.1.0-old','0.1.0-draft','0.2.0-editorial-draft','0.3.0-editorial-draft',CONTENT_VERSION]);
  const historical=d.contentVersion!==CONTENT_VERSION||d.appCommit==='edbb9d10eb42bdf9088ac4d7bfe2877aab2150a5';
  if(!historicalContent.has(d.contentVersion)||d.modelVersion!==VERSION)throw Error('Unsupported historical M07 record version.');
- const retained:NotebookPresentation={historical:true,summary:'Historical M07 record — ungraded',rows:[]};
+ const retained={historical:true,summary:'Historical M07 record — ungraded',rows:[]};
  if(record.kind==='observation'){
   if(!exact(d,[...keys,'activityId','investigationId','targetIndex','caseId','prediction','diagnosticOnly','equalComparison','scientific'])||typeof d.targetIndex!=='number'||!Number.isInteger(d.targetIndex)||typeof d.prediction!=='string'||typeof d.investigationId!=='string'||typeof d.equalComparison!=='boolean')throw Error('Invalid observation shape.');
   const c=await revalidateCapture(d.scientific),expected=observationData(String(d.activityId),d.targetIndex,d.prediction,c,d.equalComparison,d.appCommit,d.buildId,d.investigationId);
