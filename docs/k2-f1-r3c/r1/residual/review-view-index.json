@@ -1,0 +1,36 @@
+{
+  "schema": "k04-integrated-review-view-v2-draft",
+  "scope": "Complete disposition coverage of baseline identities, not independently exhaustive semantic inventory. Original expectations and status remain immutable. Proposed changes are distinct. No gate promotion.",
+  "historySummary": {
+    "gapClaims": 289,
+    "gapDisposition": {
+      "linked-distinct-context": 140,
+      "retain-distinct-provisional": 85,
+      "candidate-shared-scientific-meaning": 16,
+      "objective-trace-edge": 48
+    },
+    "historical": 891,
+    "historicalDisposition": {
+      "historical-preserved-no-equivalence": 842,
+      "explicit-formula-correspondence-candidate": 5,
+      "historical-composite-givens-to-case-catalogue": 22,
+      "historical-composite-result-split-required": 22
+    },
+    "noNavigation": 13,
+    "approvedEquivalence": 0
+  },
+  "approval": "NONE",
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "partitions": [
+    "review-records-01.json",
+    "review-records-02.json",
+    "review-records-03.json",
+    "review-records-04.json",
+    "review-records-05.json",
+    "review-records-06.json",
+    "review-records-07.json",
+    "review-records-08.json"
+  ],
+  "casePath": "review-cases.json",
+  "gapPath": "migration-gap-claims.json"
+}

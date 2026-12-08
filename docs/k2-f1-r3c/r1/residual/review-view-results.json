@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "baselineRecords": 1579,
+    "recordsWithDisposition": 1579,
+    "caseCount": 36,
+    "gapClaims": 289,
+    "historicalCandidates": 891,
+    "approvedHistoricalEquivalence": 0,
+    "negativeControls": 12,
+    "passed": 20,
+    "disposition": "PARTIAL_NOT_CLOSED"
+  },
+  "tests": [
+    {
+      "id": "baseline-count",
+      "pass": true
+    },
+    {
+      "id": "all-disposed",
+      "pass": true
+    },
+    {
+      "id": "gap-count",
+      "pass": true
+    },
+    {
+      "id": "migration-no-approval",
+      "pass": true
+    },
+    {
+      "id": "relative-only-F08",
+      "pass": true
+    },
+    {
+      "id": "all-cases",
+      "pass": true
+    },
+    {
+      "id": "no-approved",
+      "pass": true
+    },
+    {
+      "id": "valid-regenerated-view",
+      "pass": true
+    },
+    {
+      "id": "negative.gate",
+      "pass": true
+    },
+    {
+      "id": "negative.missing",
+      "pass": true
+    },
+    {
+      "id": "negative.duplicate",
+      "pass": true
+    },
+    {
+      "id": "negative.orphan",
+      "pass": true
+    },
+    {
+      "id": "negative.status",
+      "pass": true
+    },
+    {
+      "id": "negative.source",
+      "pass": true
+    },
+    {
+      "id": "negative.expectation",
+      "pass": true
+    },
+    {
+      "id": "negative.evidence",
+      "pass": true
+    },
+    {
+      "id": "negative.revision",
+      "pass": true
+    },
+    {
+      "id": "negative.case",
+      "pass": true
+    },
+    {
+      "id": "negative.gap",
+      "pass": true
+    },
+    {
+      "id": "negative.migration",
+      "pass": true
+    }
+  ]
+}
