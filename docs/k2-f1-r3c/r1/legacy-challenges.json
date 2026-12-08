@@ -1,0 +1,177 @@
+{
+  "scope": "Eight independently reconstructed shared-corruption challenge shapes; exact earlier audit input literals were not recoverable in this session.",
+  "baseline": "cc200a4b0cf5663323df3067c057f1be80e364a0",
+  "originalReproduction": {
+    "tests": 67,
+    "pass": 67,
+    "failed": 0,
+    "negativeControls": 18,
+    "rejected": 18,
+    "parsedMatch": true
+  },
+  "challenges": [
+    {
+      "id": "joint-missing",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "joint-blank-id",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "joint-missing-case",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "joint-invalid-branch",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "joint-missing-coordinate",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "joint-wrong-unit",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "joint-unknown-category",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "budget-injection",
+      "accepted": true,
+      "detail": [
+        {
+          "id": "a",
+          "pass": true,
+          "error": "0/1"
+        },
+        {
+          "id": "b",
+          "pass": true,
+          "error": null
+        },
+        {
+          "id": "c",
+          "pass": true,
+          "error": "49/1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "schema": "r3c-a-r1-reference-pilot-results-v1",
+  "scope": "Static source-bound representative infrastructure tests; not exhaustive K04, native or outward transcendental certification.",
+  "baseline": [
+    {
+      "id": "K04.F08.I.x",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F08.I.y",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F08.class",
+      "pass": true,
+      "error": null
+    },
+    {
+      "id": "K04.F09.I.x",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F09.w32",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F12.w23",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F14.class",
+      "pass": true,
+      "error": null
+    },
+    {
+      "id": "K04.F15.construction",
+      "pass": true,
+      "error": null
+    },
+    {
+      "id": "K04.F16.x",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F16.y",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.F16.class",
+      "pass": true,
+      "error": null
+    },
+    {
+      "id": "K04.V04.zero.class",
+      "pass": true,
+      "error": null
+    },
+    {
+      "id": "K04.V04.eps001.x",
+      "pass": true,
+      "error": "0/1"
+    },
+    {
+      "id": "K04.V04.eps1e8.x",
+      "pass": true,
+      "error": "0/1"
+    }
+  ],
+  "results": [
+    {
+      "id": "source-to-independent-reference",
+      "pass": true
+    },
+    {
+      "id": "joint-missing",
+      "pass": true
+    },
+    {
+      "id": "joint-blank-id",
+      "pass": true
+    },
+    {
+      "id": "joint-missing-case",
+      "pass": true
+    },
+    {
+      "id": "joint-invalid-branch",
+      "pass": true
+    },
+    {
+      "id": "joint-missing-coordinate",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-unit",
+      "pass": true
+    },
+    {
+      "id": "joint-unknown-category",
+      "pass": true
+    },
+    {
+      "id": "budget-injection",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-dimension",
+      "pass": true
+    },
+    {
+      "id": "joint-unsupported-applicability",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-value",
+      "pass": true
+    },
+    {
+      "id": "wrong-sign",
+      "pass": true
+    },
+    {
+      "id": "wrong-classification",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "pass": true
+    },
+    {
+      "id": "extra",
+      "pass": true
+    },
+    {
+      "id": "invalid-number",
+      "pass": true
+    },
+    {
+      "id": "fake-provenance",
+      "pass": true
+    },
+    {
+      "id": "source-V04-coordinate-mutation",
+      "pass": true
+    },
+    {
+      "id": "source-F09-omitted-rate",
+      "pass": true
+    },
+    {
+      "id": "undefined-line",
+      "pass": true
+    },
+    {
+      "id": "invalid-zero-certificate",
+      "pass": true
+    },
+    {
+      "id": "zero-overlap-unresolved",
+      "pass": true
+    },
+    {
+      "id": "exact-zero-certified",
+      "pass": true
+    },
+    {
+      "id": "tiny-nonzero-certified",
+      "pass": true
+    },
+    {
+      "id": "F05-rank-one-compatible",
+      "pass": true
+    },
+    {
+      "id": "binary64-neighbor",
+      "pass": true
+    },
+    {
+      "id": "exact-negative-interval",
+      "pass": true
+    },
+    {
+      "id": "precision-escalation-truncated-not-outward",
+      "pass": true
+    }
+  ],
+  "negatives": [
+    {
+      "id": "joint-missing",
+      "expectedCode": "MISSING_REQUIRED_FIELD",
+      "actualCode": "MISSING_REQUIRED_FIELD",
+      "pass": true
+    },
+    {
+      "id": "joint-blank-id",
+      "expectedCode": "INVALID_ID",
+      "actualCode": "INVALID_ID",
+      "pass": true
+    },
+    {
+      "id": "joint-missing-case",
+      "expectedCode": "RECORD_SCHEMA",
+      "actualCode": "RECORD_SCHEMA",
+      "pass": true
+    },
+    {
+      "id": "joint-invalid-branch",
+      "expectedCode": "SEMANTIC_METADATA_MISMATCH",
+      "actualCode": "SEMANTIC_METADATA_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "joint-missing-coordinate",
+      "expectedCode": "RECORD_SCHEMA",
+      "actualCode": "RECORD_SCHEMA",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-unit",
+      "expectedCode": "UNIT_DIMENSION_MISMATCH",
+      "actualCode": "UNIT_DIMENSION_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "joint-unknown-category",
+      "expectedCode": "UNKNOWN_CATEGORY",
+      "actualCode": "UNKNOWN_CATEGORY",
+      "pass": true
+    },
+    {
+      "id": "budget-injection",
+      "expectedCode": "RECORD_SCHEMA",
+      "actualCode": "RECORD_SCHEMA",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-dimension",
+      "expectedCode": "UNIT_DIMENSION_MISMATCH",
+      "actualCode": "UNIT_DIMENSION_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "joint-unsupported-applicability",
+      "expectedCode": "APPLICABILITY_MISMATCH",
+      "actualCode": "APPLICABILITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "joint-wrong-value",
+      "expectedCode": "SOURCE_VALUE_MISMATCH",
+      "actualCode": "SOURCE_VALUE_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "wrong-sign",
+      "expectedCode": "NUMERICAL_MISMATCH",
+      "actualCode": "NUMERICAL_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "wrong-classification",
+      "expectedCode": "CLASSIFICATION_MISMATCH",
+      "actualCode": "CLASSIFICATION_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "expectedCode": "DUPLICATE_ID",
+      "actualCode": "DUPLICATE_ID",
+      "pass": true
+    },
+    {
+      "id": "extra",
+      "expectedCode": "UNEXPECTED_FIELD",
+      "actualCode": "UNEXPECTED_FIELD",
+      "pass": true
+    },
+    {
+      "id": "invalid-number",
+      "expectedCode": "INVALID_NUMBER",
+      "actualCode": "INVALID_NUMBER",
+      "pass": true
+    },
+    {
+      "id": "fake-provenance",
+      "expectedCode": "REFERENCE_PROVENANCE",
+      "actualCode": "REFERENCE_PROVENANCE",
+      "pass": true
+    },
+    {
+      "id": "source-V04-coordinate-mutation",
+      "expectedCode": "SOURCE_FIELD_MISSING",
+      "actualCode": "SOURCE_FIELD_MISSING",
+      "pass": true
+    },
+    {
+      "id": "source-F09-omitted-rate",
+      "expectedCode": "SOURCE_FIELD_MISSING",
+      "actualCode": "SOURCE_FIELD_MISSING",
+      "pass": true
+    },
+    {
+      "id": "undefined-line",
+      "expectedCode": "UNDEFINED_LINE",
+      "actualCode": "UNDEFINED_LINE",
+      "pass": true
+    },
+    {
+      "id": "invalid-zero-certificate",
+      "expectedCode": "INCONSISTENT_ZERO_CERTIFICATE",
+      "actualCode": "INCONSISTENT_ZERO_CERTIFICATE",
+      "pass": true
+    }
+  ],
+  "precision": [
+    {
+      "digits": 80,
+      "value": [
+        "0.932327345606034423203812904490",
+        "0.361615431964961978037292469127"
+      ]
+    },
+    {
+      "digits": 120,
+      "value": [
+        "0.932327345606034423203812904490",
+        "0.361615431964961978037292469127"
+      ]
+    },
+    {
+      "digits": 160,
+      "value": [
+        "0.932327345606034423203812904490",
+        "0.361615431964961978037292469127"
+      ]
+    }
+  ],
+  "summary": {
+    "tests": 29,
+    "pass": 29,
+    "failed": 0,
+    "negativeControls": 21,
+    "rejected": 21
+  }
+}

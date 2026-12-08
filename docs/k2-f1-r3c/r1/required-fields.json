@@ -1,0 +1,366 @@
+[
+  {
+    "id": "K04.F08.I.x",
+    "topic": "K04",
+    "caseId": "F08",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 189,
+      "literal": ".15",
+      "pattern": "finite I=\\((\\.15),0\\)"
+    },
+    "referenceMethod": "F08: J u / w"
+  },
+  {
+    "id": "K04.F08.I.y",
+    "topic": "K04",
+    "caseId": "F08",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 189,
+      "literal": "0",
+      "pattern": "finite I=\\(\\.15,(0)\\)"
+    },
+    "referenceMethod": "F08: J u / w"
+  },
+  {
+    "id": "K04.F08.class",
+    "topic": "K04",
+    "caseId": "F08",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "category",
+    "unit": "status",
+    "dimension": "classification",
+    "categorySet": "centre",
+    "budget": {
+      "mode": "category",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 189,
+      "literal": "finite I",
+      "pattern": "(finite I)="
+    },
+    "referenceMethod": "F08: nonzero relative rotation"
+  },
+  {
+    "id": "K04.F09.I.x",
+    "topic": "K04",
+    "caseId": "F09",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 190,
+      "literal": ".1",
+      "pattern": "I23=\\((\\.1),0\\)"
+    },
+    "referenceMethod": "F09: subtract absolute twists, J u / w"
+  },
+  {
+    "id": "K04.F09.w32",
+    "topic": "K04",
+    "caseId": "F09",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "exact",
+    "unit": "rad/s",
+    "dimension": "A/T",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 190,
+      "literal": "2",
+      "pattern": "w32=(2),"
+    },
+    "referenceMethod": "F09: subtract absolute twists"
+  },
+  {
+    "id": "K04.F12.w23",
+    "topic": "K04",
+    "caseId": "F12",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "exact",
+    "unit": "rad/s",
+    "dimension": "A/T",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 193,
+      "literal": "−2",
+      "pattern": "w=(−2),"
+    },
+    "referenceMethod": "F12: swapped relative twist"
+  },
+  {
+    "id": "K04.F14.class",
+    "topic": "K04",
+    "caseId": "F14",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-static",
+    "kind": "category",
+    "unit": "status",
+    "dimension": "classification",
+    "categorySet": "centre",
+    "budget": {
+      "mode": "category",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 195,
+      "literal": "nonunique",
+      "pattern": "; (nonunique) despite"
+    },
+    "referenceMethod": "F14: equal nonzero absolute twists"
+  },
+  {
+    "id": "K04.F15.construction",
+    "topic": "K04",
+    "caseId": "F15",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "category",
+    "unit": "status",
+    "dimension": "classification",
+    "categorySet": "construction",
+    "budget": {
+      "mode": "category",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 196,
+      "literal": "underdetermined construction",
+      "pattern": ", (underdetermined construction);"
+    },
+    "referenceMethod": "F15: exact projective cross product"
+  },
+  {
+    "id": "K04.F16.x",
+    "topic": "K04",
+    "caseId": "F16",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 197,
+      "literal": "−25",
+      "pattern": "intersection \\((−25),0\\)"
+    },
+    "referenceMethod": "F16: exact line intersection"
+  },
+  {
+    "id": "K04.F16.y",
+    "topic": "K04",
+    "caseId": "F16",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 197,
+      "literal": "0",
+      "pattern": "intersection \\(−25,(0)\\)"
+    },
+    "referenceMethod": "F16: exact line intersection"
+  },
+  {
+    "id": "K04.F16.class",
+    "topic": "K04",
+    "caseId": "F16",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "category",
+    "unit": "status",
+    "dimension": "classification",
+    "categorySet": "construction",
+    "budget": {
+      "mode": "category",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 197,
+      "literal": "finite geometric intersection",
+      "pattern": "; (finite geometric intersection),"
+    },
+    "referenceMethod": "F16: exact projective cross product"
+  },
+  {
+    "id": "K04.V04.zero.class",
+    "topic": "K04",
+    "caseId": "V04.zero",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "category",
+    "unit": "status",
+    "dimension": "classification",
+    "categorySet": "construction",
+    "budget": {
+      "mode": "category",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 201,
+      "literal": "distinct parallel",
+      "pattern": "eps=0 (distinct parallel),"
+    },
+    "referenceMethod": "V04: exact projective cross product"
+  },
+  {
+    "id": "K04.V04.eps001.x",
+    "topic": "K04",
+    "caseId": "V04.eps001",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 201,
+      "literal": "−100",
+      "pattern": "\\.001 gives x=(−100) m"
+    },
+    "referenceMethod": "V04: exact line intersection"
+  },
+  {
+    "id": "K04.V04.eps1e8.x",
+    "topic": "K04",
+    "caseId": "V04.eps1e8",
+    "branch": "static-not-applicable",
+    "coordinate": "authored-static-common-O-or-world-line-frame",
+    "applicability": "applicable-construction",
+    "kind": "exact",
+    "unit": "m",
+    "dimension": "L",
+    "categorySet": null,
+    "budget": {
+      "mode": "exact",
+      "absolute": "0",
+      "justification": "Exact authored rational or exact discrete classification; no rounded-display, learner or native S4 tolerance."
+    },
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "line": 201,
+      "literal": "−1e7",
+      "pattern": "1e−8 gives x=(−1e7) m"
+    },
+    "referenceMethod": "V04: exact line intersection"
+  }
+]
