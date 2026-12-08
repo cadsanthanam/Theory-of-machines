@@ -82,6 +82,16 @@
       "id": "INV-04",
       "status": "BLOCKED",
       "issue": "M03/K01 live certificates and event inputs unavailable"
+    },
+    {
+      "id": "INV-05",
+      "status": "PARTIAL",
+      "issue": "Source-target cross-references strengthened; independent answer-rule precision and complete semantic coverage still blocked"
+    },
+    {
+      "id": "RI-RB",
+      "status": "REPRESENTATIVE_PASS",
+      "issue": "Corrected F05 physical rank-one matrix with both exact witness residuals; CLI pins required-field manifest, not executed in native Node."
     }
   ]
 }

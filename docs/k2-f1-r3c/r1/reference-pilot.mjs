@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {rat,ra,eq,fmt,rank,decode64,idiv,interval,context} from './reference-primitives.mjs';
+import {rat,ra,rm,eq,fmt,rank,decode64,idiv,interval,context} from './reference-primitives.mjs';
 import {Rejection,verify,recordMeta,sourceValue,sourceCategory,relativeField,centreFromTwist,lineThrough,intersect,classifyCertifiedZero,number,same} from './reference-checker.mjs';
 
 function run(manifest,sourceText){
@@ -45,7 +45,7 @@ function run(manifest,sourceText){
  check("zero-overlap-unresolved",()=>classifyCertifiedZero("-1e-100","1e-100")==="unresolved"&&classifyCertifiedZero("0","0")==="unresolved");
  check("exact-zero-certified",()=>classifyCertifiedZero("0","0",true)==="zero");
  check("tiny-nonzero-certified",()=>classifyCertifiedZero("1e-100","2e-100")==="nonzero");
- check("F05-rank-one-compatible",()=>rank([[".06","-.05"]])===1&&rank([[".06","-.05","-.08"]])===1);
+ check("F05-rank-one-compatible",()=>rank([["0","0"],[".06",".05"]])===1&&rank([["0","0","0"],[".06",".05","-.08"]])===1&&[["0","-1.6"],["-4/3","0"]].every(([a,b])=>eq(ra(rm(number(".06"),number(a)),rm(number(".05"),number(b))),number("-.08"))));
  check("binary64-neighbor",()=>eq(decode64(1+Number.EPSILON).value,rat((1n<<52n)+1n,1n<<52n)));
  check("exact-negative-interval",()=>{const v=idiv(interval("2","3"),interval("-4","-2"));return eq(v[0],number("-3/2"))&&eq(v[1],number("-1/2"));});
  const precision=[80,120,160].map(p=>{const c=context(p),z=c.trig(c.F(".37"));return {digits:p,value:z.map(x=>c.show(x,30))};});
@@ -53,5 +53,7 @@ function run(manifest,sourceText){
  return {schema:"r3c-a-r1-reference-pilot-results-v1",scope:"Static source-bound representative infrastructure tests; not exhaustive K04, native or outward transcendental certification.",baseline,results,negatives,precision,summary:{tests:results.length,pass:results.filter(r=>r.pass).length,failed:results.filter(r=>!r.pass).length,negativeControls:negatives.length,rejected:negatives.filter(r=>r.pass).length}};
 }
 
-const manifest=JSON.parse(readFileSync(new URL('./required-fields.json',import.meta.url),'utf8'));
+const manifestBytes=readFileSync(new URL('./required-fields.json',import.meta.url));
+const manifestBlob=createHash('sha1').update('blob '+manifestBytes.length+'\0').update(manifestBytes).digest('hex');if(manifestBlob!=='8c508464f8023261c96458633120a3d6ebe06df2')throw Error('required-field manifest pin mismatch');
+const manifest=JSON.parse(manifestBytes.toString('utf8'));
 const pin=manifest[0].source;const raw=execFileSync('git',['show',pin.commit+':'+pin.path],{maxBuffer:2**20});const hash=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');if(hash!==pin.blob)throw Error('source blob mismatch');const r=run(manifest,raw.toString('utf8'));console.log(JSON.stringify(r,null,2));if(r.summary.failed)process.exitCode=1;

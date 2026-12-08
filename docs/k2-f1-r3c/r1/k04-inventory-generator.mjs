@@ -118,7 +118,7 @@ function build(pin,lines,pilot){
  const owners=[
  ["V05.range",202,"lengths",".009,.05,.13,.15","m","invalid-input"],["V05.grid",202,"g",".2705","m","invalid-input"],["V05.nonfinite",202,"cursor","NaN","rad","invalid-input"],["V05.branch",202,"branch","0","count","invalid-input"],["V05.nonclosing",202,"lengths",".300,.01,.01,.01","m","infeasible"],["V05.missing-owner",202,"owner","missing","status","unsupported"],["V05.cursor-identity",202,"cursorIdentity","incorrect","status","invalid-input"],
  ["V06.tangency",203,"event","exact tangency","status",null],["V06.coincident",203,"event","coincident-circle","status",null],["V06.near-event",203,"event","near-event","status",null],["V06.adjacent-before",203,"coordinate","next represented before","status",null],["V06.adjacent-after",203,"coordinate","next represented after","status",null]];
- for(const [id,l,k,val,unit,status] of owners){const givens={...Object.fromEntries(Object.entries(cases.F01.givens).map(([k,x])=>[k,[x.value,x.unit]])),[k]:[val,unit]};c(id,l,"owner",givens,id.startsWith("V06")?"both branches independently":"F01 except explicit invalid branch","Exact owner query required; not certified",["F01 owner baseline where applicable"],id.startsWith("V06")?val:"invalid/boundary case");if(status)cl(id,"status",status,pex);else{const r=pr(id,"status","Preserve actual owner status; exact certified fixture inputs not supplied","classification",pex);r.statuses.mathematical="blocked";r.unresolved=["Concrete owner-certified event/branch/coordinates unavailable"]}pr(id,"withhold","No fabricated centre when owner derivative unavailable");}
+ for(const [id,l,k,val,unit,status] of owners){const givens=id.startsWith("V06")?{}:Object.fromEntries(Object.entries(cases.F01.givens).filter(([k])=>!/^([OABD])\.[xy]$/.test(k)).map(([k,x])=>[k,[x.value,x.unit]]));if(k==="lengths"){for(const [i,key] of ["g","a","b","c"].entries())givens[key]=[val.split(",")[i],"m"];}else givens[k]=[val,unit];c(id,l,"owner",givens,id.startsWith("V06")?"both branches independently; unresolved certified inputs":k==="branch"?"invalid branch 0":"positive","Exact owner query required; not certified",id.startsWith("V06")?["No concrete owner-certified fixture; do not inherit F01 geometry"]:["F01 live inputs; explicit override; no inherited static pose"],id.startsWith("V06")?val:"invalid/boundary case");if(status)cl(id,"status",status,pex);else{const r=pr(id,"status","Preserve actual owner status; exact certified fixture inputs not supplied","classification",pex);r.statuses.mathematical="blocked";r.unresolved=["Concrete owner-certified event/branch/coordinates unavailable"]}pr(id,"withhold","No fabricated centre when owner derivative unavailable");}
  q("V05.nonclosing","closure.margin","-.270","m",pex);
  // Individual general contracts, not automatic text tokenization. Each entry names a separately testable claim.
  const policy=[
@@ -152,11 +152,68 @@ function build(pin,lines,pilot){
   const r=add("assessment."+id+"."+c+"."+k,c,"predicate","Independently verify authored target "+k+" against exact case "+c,null,{type:"grading",line:l,provenance:"explicit",meaning:k});
   r.statuses.mathematical="blocked";r.unresolved=["Exact target/fixture cross-reference and independently reconciled answer rule pending",...(["P007","P008","P009"].includes(id)?["Transfer invariant answers not new independent mastery"]:[])];
  }
- const activities=[["A001","F01",115,"select-frame;four-anchors;six-pairs;feedback-repeat;feedback-frame;save-observation;five-link-transfer"],["A002","F01",116,"predict-I13;line123;line134;place-I13;line124;line234;place-I24;record-coordinates;grade-independence;grade-centre;feedback-triple;offsheet-transfer"],["A002","F03",116,"predict-parallel;explain-infinity"],["A002","F05",116,"predict-coincident;explain-information-lost"],["A003","F01",117,"unaided-check;predict-sense;directed-lengths;ratio;predict-B;submit-w3;submit-w4;submit-vB-x;submit-vB-y;compare-reference;instantaneous-explanation;sign-feedback;frame-feedback"],["A003","F02",117,"unseen-practice"],["A004","F04",118,"predict-motion;classify-infinite;explain-direction"],["A004","F06",118,"predict-zero;classify-nonunique;explain-ambiguity"],["A004","F07",118,"stationary-link;anchor-not-centre"],["A004","F08",118,"finite-centre;signed-velocity"],["A004","F09",118,"moving-pair;absolute-vs-relative"]];
+ const activities=[["A001","F01",116,"select-frame;four-anchors;six-pairs;feedback-repeat;feedback-frame;save-observation;five-link-transfer"],["A002","F01",117,"predict-I13;line123;line134;place-I13;line124;line234;place-I24;record-coordinates;grade-independence;grade-centre;feedback-triple;offsheet-transfer"],["A002","F03",117,"predict-parallel;explain-infinity"],["A002","F05",117,"predict-coincident;explain-information-lost"],["A003","F01",118,"unaided-check;predict-sense;directed-lengths;ratio;predict-B;submit-w3;submit-w4;submit-vB-x;submit-vB-y;compare-reference;instantaneous-explanation;sign-feedback;frame-feedback"],["A003","F02",118,"unseen-practice"],["A004","F04",119,"predict-motion;classify-infinite;explain-direction"],["A004","F06",119,"predict-zero;classify-nonunique;explain-ambiguity"],["A004","F07",119,"stationary-link;anchor-not-centre"],["A004","F08",119,"finite-centre;signed-velocity"],["A004","F09",119,"moving-pair;absolute-vs-relative"]];
  for(const [id,c,l,keys] of activities)for(const k of keys.split(";"))add("activity."+id+"."+c+"."+k,c,"predicate",k.replaceAll("-"," "),null,{type:"grading",line:l,provenance:"explicit"});
  const protectedRules=["F11-F16 immutable reserved cases","F11 P007-P009 collect all responses before answer feedback","F11 atomic group submission","F11 early reveal assists whole group","F02 exposed invariants not new mastery","F09 exposed invariant centre not new mastery","No generated variants","No independent mastery without reviewed reserve","Monotonic exposure by topic family variant target version","Reset undo navigation scale import cannot erase exposure","Protect aliases and identical givens from routes Explore Solve links","Protect saved runs export print","Imported responses practice-only","Conservative OR exposure merge","Missing local ledger blocks independence","No auto-submit on edit","Hints disclosing target count assisted","Prediction alone never mastery","No target in SVG DOM accessible table caption tooltip or live region","Givens remain accessible"];
  const ruleIds=["immutable","collect-all","atomic-submit","group-assisted","F02-invariant","F09-invariant","no-generated","reviewed-reserve","monotonic-key","no-erasure","route-protection","export-protection","import-practice","import-union","ledger-required","no-auto-submit","hint-assisted","prediction-not-grade","no-visible-leak","given-access"];
  protectedRules.forEach((x,i)=>add("protection."+ruleIds[i],"policy","predicate",x,null,{type:"assessment-exposure",line:i<8?141:150,provenance:"explicit"}));
+
+ // Source answer targets linked to authored fixture quantities, not new independent calculations.
+ const fixtureKey=k=>{
+  let m=k.match(/^I(13|24)-(x|y|class|direction-[xy])$/);
+  if(m)return "pair."+m[1]+"."+(m[2]==="class"?"class":m[2].startsWith("direction")?m[2].replace("-","."):"I."+m[2]);
+  m=k.match(/^w([34])$/);if(m)return "absolute."+m[1]+".w";
+  m=k.match(/^v([AB])-([xy])$/);if(m)return "velocity."+m[1]+"."+m[2];
+  m=k.match(/^abs([23])-([xy])$/);if(m)return "absolute-at-centre."+(m[1]==="2"?"i":"j")+"."+m[2];
+  if(k==="ratio")return "ratio.w4-over-w2";
+  if(k==="w")return "relative.w";
+  if(k==="translation-class"||k==="stop-nonunique")return "relative.class";
+  if(k==="I14-class")return "pair.14.class";
+  if(k==="coincident-class")return "construction.13.class";
+  if(k==="construction-class")return "construction.class";
+  if(k==="class")return null;
+  if(k==="x"||k==="y")return "intersection."+k;
+  m=k.match(/^(u|v|velocity|I|normal|direction|lever)-([xy])$/);
+  if(m)return m[1]==="lever"?"lever.A-minus-I13."+m[2]:"relative."+({velocity:"v",normal:"direction"}[m[1]]||m[1])+"."+m[2];
+  return null;
+ };
+ const explicitPred={
+ "pair-labels":"Exactly the six unordered pairs 12,13,14,23,24,34, no duplicate reversals",
+ "anchor12":"Structural pin O for pair 12","anchor23":"Structural pin A for pair 23","anchor34":"Structural pin B for pair 34","anchor14":"Structural pin D for pair 14",
+ "common-Q-velocity":"The two absolute velocities at Q agree and are nonzero; Q is not a physical joint",
+ "rotation-sense":"Output CCW; coupler CW","instantaneous-not-acceleration":"Do not infer acceleration from instantaneous centre",
+ "outside-pivot-sign":"Directed lever arms have the same sign; positive ratio, Q outside pivot interval",
+ "equal-rate-different-field":"Equal angular rates do not imply equal linear fields; relative uniform translation can remain",
+ "unoriented-direction":"Guide normal y is unoriented; both signs equivalent",
+ "additional-constraint":"Coincident lines require additional independent constraint; every point on line is a candidate",
+ "downward":"Signed relative velocity at O is downward",
+ "D-structural-anchor":"D remains an anchor, not a unique current I14",
+ "B-zero-direction":"Zero velocity at B has no direction",
+ "swapped-reference":"Reverse relative velocity and angular rate, preserve IC",
+ "line123":"Construct line from I12 and I23","line134":"Construct line from I14 and I34","line124":"Construct line from I12 and I14","line234":"Construct line from I23 and I34",
+ "actual-history":"Require actual independent line construction and intersections, not typed centres alone",
+ "directed-sign":"Explain signed ratio using directed distances","reference-frame":"F12 velocity of 2 relative to 3, world components at common O",
+ "exact-algebra-not-drawing":"Assess exact line algebra, not distant graphical placement"};
+ for(const r of rows.filter(r=>r.id.startsWith("K04.assessment."))){
+  const k=r.id.split(".").at(-1),id=r.givensRef;
+  let f=fixtureKey(k);
+  if(k==="class")f=id==="F16"?"construction.class":"relative.class";
+  if(k==="speed"&&id==="F08")f="relative.speed";
+  const target=f&&rows.find(x=>x.id==="K04.fixture."+id+"."+f);
+  if(target&&target.expected.kind!=="reference-required"){
+   r.expected=JSON.parse(JSON.stringify(target.expected));r.comparison=JSON.parse(JSON.stringify(target.comparison));
+   r.sourceExpectation.meaning=k+"; authored fixture cross-reference "+target.id;
+   r.unresolved[0]="Independently reconcile assessment rule and source answer precision with "+target.id+"; no independent grade";
+   if((id==="F01"&&["vB-x","vB-y"].includes(k))||(k==="I13-y"&&["F02","F11"].includes(id))){r.comparison={mode:"rounded-budget-blocked",absolute:null,unit:r.expected.unit,justification:"Source assessment decimal display requires independently justified rounding budget"};}
+  }else if(explicitPred[k]||/^pair\d\d$/.test(k)){
+   r.expected.value=explicitPred[k]||"Include unordered pair "+k.slice(4);
+  }else if(id==="F01"&&["Jlever-x","Jlever-y","speed"].includes(k)){
+   r.expected={kind:"quantity",value:{"Jlever-x":".0896","Jlever-y":"-.0672",speed:"33/560"}[k],unit:k==="speed"?"m/s":"m",dimension:k==="speed"?"L/T":"L"};
+   r.comparison={mode:k==="speed"?"rounded-budget-blocked":"exact-rational",absolute:k==="speed"?null:"0",unit:r.expected.unit,justification:k==="speed"?"Source rounded speed .0589285714 requires independent display budget":"Exact authored source component"};
+  }else if(id==="F01"&&["line-OA","line-DB"].includes(k)){r.expected={kind:"symbolic",value:k==="line-OA"?"y=(4/3)x":"y=-(3/4)(x-.270)"};r.comparison={mode:"symbolic-proof",absolute:null,unit:null,justification:"Exact source relation; independent proof pending"};}
+  else if(k==="explanation"){r.expected.value={F13:"Nonzero pure translation gives infinite horizontal normal",F14:"Equal absolute fields give zero relative twist, nonunique",F15:"Coincident vertical lines give underdetermined geometric construction; no twist classification",F16:"Nonzero line determinant gives finite geometric intersection, not infinity; physical IC not established"}[id];}
+ }
+
  const map={"F08.I.x":"fixture.F08.relative.I.x","F08.I.y":"fixture.F08.relative.I.y","F08.class":"fixture.F08.relative.class","F09.I.x":"fixture.F09.relative.I.x","F09.w32":"fixture.F09.relative.w","F12.w23":"fixture.F12.relative.w","F14.class":"fixture.F14.relative.class","F15.construction":"fixture.F15.construction.class","F16.x":"fixture.F16.intersection.x","F16.y":"fixture.F16.intersection.y","F16.class":"fixture.F16.construction.class","V04.zero.class":"fixture.V04.zero.construction.class","V04.eps001.x":"fixture.V04.eps001.intersection.x","V04.eps1e8.x":"fixture.V04.eps1e8.intersection.x"};
  for(const x of pilot.baseline){const r=rows.find(r=>r.id==="K04."+map[x.id.slice(4)]);if(!r||!x.pass)throw Error("pilot mapping");r.statuses.mathematical="representative-reference-pass";r.referenceResult={role:"independent-calculation",status:"executed-representative",evidence:{id:x.id,error:x.error,path:"reference-pilot-results.json"}}}
  const crosswalk=Object.fromEntries(lines.map((t,i)=>[String(i+1),{kind:!t.trim()?"blank":/^#/.test(t)?"heading":/^\|[- :|]+\|$/.test(t)?"table-separator":"content",ids:rows.filter(r=>r.source.start<=i+1&&i+1<=r.source.end).map(r=>r.id)}]));

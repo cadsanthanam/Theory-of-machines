@@ -129,7 +129,6 @@
       108,
       110,
       114,
-      119,
       121,
       125,
       143,
@@ -148,7 +147,7 @@
       236
     ],
     "historicalCandidates": 891,
-    "historicalUnmapped": 195
+    "historicalUnmapped": 193
   },
   "remaining": [
     "Exhaustive independently authored all-atom K04 reconciliation; remaining source lines, exact assessment targets, identity migration",
@@ -157,5 +156,6 @@
     "M03/K01 certified owner contract, native, faculty, source rights and approval gates blocked"
   ],
   "runtime": "Executed exact module bodies in isolated V8 JS; standalone Node CLI not executed; sandbox GitHub DNS unavailable. No Actions dispatch.",
-  "approval": "NONE; stop at A-R1 partial checkpoint"
+  "approval": "NONE; stop at A-R1 partial checkpoint",
+  "readbackRepair": "Activity source ranges corrected; V05 effective input override and V06 unresolved owner inputs; assessment source target links; full rank matrix and two exact witnesses; pinned comparator manifest for Node CLI."
 }

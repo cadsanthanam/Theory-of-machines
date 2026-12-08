@@ -1831,48 +1831,8 @@
         "unit": "count",
         "dimension": "1"
       },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
       "g": {
-        "value": ".27",
+        "value": ".009",
         "unit": "m",
         "dimension": "L"
       },
@@ -1900,20 +1860,15 @@
         "value": "0",
         "unit": "1",
         "dimension": "1"
-      },
-      "lengths": {
-        "value": ".009,.05,.13,.15",
-        "unit": "m",
-        "dimension": "L"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.grid": {
@@ -1941,46 +1896,6 @@
         "value": "2",
         "unit": "count",
         "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
       },
       "g": {
         "value": ".2705",
@@ -2013,13 +1928,13 @@
         "dimension": "1"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.nonfinite": {
@@ -2047,46 +1962,6 @@
         "value": "2",
         "unit": "count",
         "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
       },
       "g": {
         "value": ".27",
@@ -2124,13 +1999,13 @@
         "dimension": "A"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.branch": {
@@ -2158,46 +2033,6 @@
         "value": "2",
         "unit": "count",
         "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
       },
       "g": {
         "value": ".27",
@@ -2235,13 +2070,13 @@
         "dimension": "1"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "invalid branch 0",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.nonclosing": {
@@ -2270,63 +2105,23 @@
         "unit": "count",
         "dimension": "1"
       },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
       "g": {
-        "value": ".27",
+        "value": ".300",
         "unit": "m",
         "dimension": "L"
       },
       "a": {
-        "value": ".05",
+        "value": ".01",
         "unit": "m",
         "dimension": "L"
       },
       "b": {
-        "value": ".13",
+        "value": ".01",
         "unit": "m",
         "dimension": "L"
       },
       "c": {
-        "value": ".15",
+        "value": ".01",
         "unit": "m",
         "dimension": "L"
       },
@@ -2339,20 +2134,15 @@
         "value": "0",
         "unit": "1",
         "dimension": "1"
-      },
-      "lengths": {
-        "value": ".300,.01,.01,.01",
-        "unit": "m",
-        "dimension": "L"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.missing-owner": {
@@ -2380,46 +2170,6 @@
         "value": "2",
         "unit": "count",
         "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
       },
       "g": {
         "value": ".27",
@@ -2457,13 +2207,13 @@
         "dimension": "classification"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V05.cursor-identity": {
@@ -2491,46 +2241,6 @@
         "value": "2",
         "unit": "count",
         "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
       },
       "g": {
         "value": ".27",
@@ -2568,13 +2278,13 @@
         "dimension": "classification"
       }
     },
-    "branch": "F01 except explicit invalid branch",
+    "branch": "positive",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "invalid/boundary case",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "F01 live inputs; explicit override; no inherited static pose"
     ]
   },
   "V06.tangency": {
@@ -2588,104 +2298,19 @@
       "end": 203
     },
     "givens": {
-      "w2": {
-        "value": "2",
-        "unit": "rad/s",
-        "dimension": "A/T"
-      },
-      "groundIndex": {
-        "value": "1",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "inputIndex": {
-        "value": "2",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "g": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "a": {
-        "value": ".05",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "b": {
-        "value": ".13",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "c": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "couplerU": {
-        "value": ".5",
-        "unit": "1",
-        "dimension": "1"
-      },
-      "couplerV": {
-        "value": "0",
-        "unit": "1",
-        "dimension": "1"
-      },
       "event": {
         "value": "exact tangency",
         "unit": "status",
         "dimension": "classification"
       }
     },
-    "branch": "both branches independently",
+    "branch": "both branches independently; unresolved certified inputs",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "exact tangency",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "No concrete owner-certified fixture; do not inherit F01 geometry"
     ]
   },
   "V06.coincident": {
@@ -2699,104 +2324,19 @@
       "end": 203
     },
     "givens": {
-      "w2": {
-        "value": "2",
-        "unit": "rad/s",
-        "dimension": "A/T"
-      },
-      "groundIndex": {
-        "value": "1",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "inputIndex": {
-        "value": "2",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "g": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "a": {
-        "value": ".05",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "b": {
-        "value": ".13",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "c": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "couplerU": {
-        "value": ".5",
-        "unit": "1",
-        "dimension": "1"
-      },
-      "couplerV": {
-        "value": "0",
-        "unit": "1",
-        "dimension": "1"
-      },
       "event": {
         "value": "coincident-circle",
         "unit": "status",
         "dimension": "classification"
       }
     },
-    "branch": "both branches independently",
+    "branch": "both branches independently; unresolved certified inputs",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "coincident-circle",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "No concrete owner-certified fixture; do not inherit F01 geometry"
     ]
   },
   "V06.near-event": {
@@ -2810,104 +2350,19 @@
       "end": 203
     },
     "givens": {
-      "w2": {
-        "value": "2",
-        "unit": "rad/s",
-        "dimension": "A/T"
-      },
-      "groundIndex": {
-        "value": "1",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "inputIndex": {
-        "value": "2",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "g": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "a": {
-        "value": ".05",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "b": {
-        "value": ".13",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "c": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "couplerU": {
-        "value": ".5",
-        "unit": "1",
-        "dimension": "1"
-      },
-      "couplerV": {
-        "value": "0",
-        "unit": "1",
-        "dimension": "1"
-      },
       "event": {
         "value": "near-event",
         "unit": "status",
         "dimension": "classification"
       }
     },
-    "branch": "both branches independently",
+    "branch": "both branches independently; unresolved certified inputs",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "near-event",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "No concrete owner-certified fixture; do not inherit F01 geometry"
     ]
   },
   "V06.adjacent-before": {
@@ -2921,104 +2376,19 @@
       "end": 203
     },
     "givens": {
-      "w2": {
-        "value": "2",
-        "unit": "rad/s",
-        "dimension": "A/T"
-      },
-      "groundIndex": {
-        "value": "1",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "inputIndex": {
-        "value": "2",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "g": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "a": {
-        "value": ".05",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "b": {
-        "value": ".13",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "c": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "couplerU": {
-        "value": ".5",
-        "unit": "1",
-        "dimension": "1"
-      },
-      "couplerV": {
-        "value": "0",
-        "unit": "1",
-        "dimension": "1"
-      },
       "coordinate": {
         "value": "next represented before",
         "unit": "status",
         "dimension": "classification"
       }
     },
-    "branch": "both branches independently",
+    "branch": "both branches independently; unresolved certified inputs",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "next represented before",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "No concrete owner-certified fixture; do not inherit F01 geometry"
     ]
   },
   "V06.adjacent-after": {
@@ -3032,104 +2402,19 @@
       "end": 203
     },
     "givens": {
-      "w2": {
-        "value": "2",
-        "unit": "rad/s",
-        "dimension": "A/T"
-      },
-      "groundIndex": {
-        "value": "1",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "inputIndex": {
-        "value": "2",
-        "unit": "count",
-        "dimension": "1"
-      },
-      "O.x": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "O.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.x": {
-        "value": ".03",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "A.y": {
-        "value": ".04",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.x": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "B.y": {
-        "value": ".09",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.x": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "D.y": {
-        "value": "0",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "g": {
-        "value": ".27",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "a": {
-        "value": ".05",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "b": {
-        "value": ".13",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "c": {
-        "value": ".15",
-        "unit": "m",
-        "dimension": "L"
-      },
-      "couplerU": {
-        "value": ".5",
-        "unit": "1",
-        "dimension": "1"
-      },
-      "couplerV": {
-        "value": "0",
-        "unit": "1",
-        "dimension": "1"
-      },
       "coordinate": {
         "value": "next represented after",
         "unit": "status",
         "dimension": "classification"
       }
     },
-    "branch": "both branches independently",
+    "branch": "both branches independently; unresolved certified inputs",
     "coordinate": "Exact owner query required; not certified",
     "frame": "explicit policy or owner query",
     "event": "next represented after",
     "applicability": "blocked-future-owner",
     "inheritance": [
-      "F01 owner baseline where applicable"
+      "No concrete owner-certified fixture; do not inherit F01 geometry"
     ]
   }
 }
