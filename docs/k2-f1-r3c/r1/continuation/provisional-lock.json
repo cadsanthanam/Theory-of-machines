@@ -1,0 +1,68 @@
+{
+  "schema": "k04-provisional-integrity-lock-v1",
+  "commit": "b2ed8d3289ee8c5739f3f5323b2304eb4f80f611",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "files": [
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-01.json",
+      "blob": "20964882be2afa70f9466f0375a4eda14751a841"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-02.json",
+      "blob": "fd082206fd2ecfc703572a69566866f88e435415"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-03.json",
+      "blob": "6d414d8c859ccc25021cc2a96491605da8c01cae"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-04.json",
+      "blob": "53b6f6d203181a8166d8710ed2f3810a75d7211e"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-05.json",
+      "blob": "1d74fad136e5064cbeed72fb4f236789f751c7ce"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-06.json",
+      "blob": "40c04df94ef3f07994f04cadea4669b5078eae09"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-fixture-obligations-07.json",
+      "blob": "5fac7884369a9ebb4059deceb6d2c61206619034"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-contract-obligations-01.json",
+      "blob": "0facf6aa0d77e3ade04668a97794bb22521e77d1"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-learning-obligations-01.json",
+      "blob": "7e3686c8a7d309599d9bf35da45bdd4b97973f00"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-learning-obligations-02.json",
+      "blob": "61340af8a26ccb1712effac951c61094687ddc91"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-cases.json",
+      "blob": "36f85e79e29aad87358fdd3d00adc1ba6c8425fa"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-secondary-required-ids.json",
+      "blob": "9463441ea66668aa4818f0f6fbd115c423c9d75b"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/reference-pilot-results.json",
+      "blob": "5e343e8ac74976ec07ef3c888322e79ba6588cdb"
+    },
+    {
+      "path": "docs/k2-f1-r3c/r1/k04-register-index.json",
+      "blob": "01e466ad8461c761d1f5f6e6681187167aaa88d5"
+    }
+  ],
+  "meaning": "Frozen previous provisional inventory only; not scientific completeness or approved semantic schema."
+}

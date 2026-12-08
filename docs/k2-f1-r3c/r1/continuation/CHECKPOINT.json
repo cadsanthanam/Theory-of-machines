@@ -1,0 +1,156 @@
+{
+  "schema": "r3c-a-r1-continuation-v1",
+  "parent": "b2ed8d3289ee8c5739f3f5323b2304eb4f80f611",
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "scope": "Additive independent exact-reference and provisional integrity qualification; earlier record statuses retained until semantic reconciliation and review.",
+  "summary": {
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md"
+    },
+    "baseline": "b2ed8d3289ee8c5739f3f5323b2304eb4f80f611",
+    "scope": "Exact static reference and frozen provisional integrity qualification; not exhaustive topic verification, not native acceptance.",
+    "referenceFields": 956,
+    "checks": 177,
+    "comparisons": 660,
+    "matches": 660,
+    "derivedReferenceProposals": 296,
+    "conflicts": 0,
+    "referenceWithoutInventory": 0,
+    "blocked": [
+      {
+        "id": "K04.fixture.F05.pair.12.class",
+        "reason": "Source withholds all current twist-based IC claims; known ground/input field is mathematically finite but not a permitted current output. Separate policy from physical classification."
+      },
+      {
+        "id": "K04.fixture.V03.construction",
+        "reason": "All pair twists zero; ordinary Kennedy constraints not applicable; remove spurious numeric line requirements"
+      },
+      {
+        "id": "K04.fixture.F16.line.abs-sin",
+        "reason": "irrational exact sine; squared rational retained",
+        "squared": "1/250001"
+      },
+      {
+        "id": "K04.fixture.V04.eps001.line.abs-sin",
+        "reason": "irrational exact sine; squared rational retained",
+        "squared": "1/1000001"
+      },
+      {
+        "id": "K04.fixture.V04.eps1e8.line.abs-sin",
+        "reason": "irrational exact sine; squared rational retained",
+        "squared": "1/10000000000000001"
+      },
+      {
+        "id": "K04.fixture.V04.neg001.line.abs-sin",
+        "reason": "irrational exact sine; squared rational retained",
+        "squared": "1/1000001"
+      }
+    ],
+    "integrity": {
+      "records": 1579,
+      "cases": 36,
+      "independentMinimumRequired": 589,
+      "representativeMath": 14,
+      "blockedMath": 467,
+      "pendingMath": 1098
+    },
+    "tests": [
+      {
+        "id": "invented-extra",
+        "oldAccepted": true,
+        "expected": "ORPHAN_OBLIGATION",
+        "actual": "ORPHAN_OBLIGATION",
+        "pass": true
+      },
+      {
+        "id": "nonminimum-deletion",
+        "oldAccepted": true,
+        "expected": "MISSING_OBLIGATION",
+        "actual": "MISSING_OBLIGATION",
+        "pass": true
+      },
+      {
+        "id": "scientific-value",
+        "oldAccepted": true,
+        "expected": "EXPECTED_MUTATION",
+        "actual": "EXPECTED_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "source-range",
+        "oldAccepted": true,
+        "expected": "SOURCE_LOCATOR_MUTATION",
+        "actual": "SOURCE_LOCATOR_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "evidence-alias",
+        "oldAccepted": true,
+        "expected": "EVIDENCE_BINDING_MUTATION",
+        "actual": "EVIDENCE_BINDING_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "comparison-mode",
+        "oldAccepted": true,
+        "expected": "COMPARISON_POLICY_MUTATION",
+        "actual": "COMPARISON_POLICY_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "wrong-type",
+        "oldAccepted": true,
+        "expected": "OBLIGATION_TYPE_MUTATION",
+        "actual": "OBLIGATION_TYPE_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "joint-case-coordinate",
+        "oldAccepted": true,
+        "expected": "SEMANTIC_MUTATION",
+        "actual": "SEMANTIC_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "givens-value",
+        "oldAccepted": true,
+        "expected": "CASE_GIVENS_MUTATION",
+        "actual": "CASE_GIVENS_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "blank-blocker",
+        "oldAccepted": true,
+        "expected": "BLOCKER_MUTATION",
+        "actual": "BLOCKER_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "evidence-method",
+        "oldAccepted": true,
+        "expected": "EVIDENCE_REQUIREMENT_MUTATION",
+        "actual": "EVIDENCE_REQUIREMENT_MUTATION",
+        "pass": true
+      },
+      {
+        "id": "reference-pass-relabel",
+        "oldAccepted": false,
+        "expected": "STATUS_MUTATION",
+        "actual": "STATUS_MUTATION",
+        "pass": true
+      }
+    ],
+    "oldValidatorAccepted": 11,
+    "newValidatorRejected": 12
+  },
+  "remaining": [
+    "Complete second independent semantic enumeration and historical identity migration",
+    "Correct F05 policy/class separation and V03 construction applicability in future reviewed register revision",
+    "Resolve irrational normalized line quantities and justified source precision; exact squared rational targets retained",
+    "Complete assessment rule reconciliation and owner-event fixture inputs; no native admission",
+    "Retain all prior gates and other topic workloads"
+  ],
+  "execution": "Exact module bodies executed in isolated JavaScript; Node CLI supplied but not executed in this environment. No CI dispatch."
+}
