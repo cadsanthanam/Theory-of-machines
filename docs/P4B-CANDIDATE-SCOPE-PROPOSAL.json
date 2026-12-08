@@ -1,8 +1,8 @@
 {
   "schema": "tomm-p4b-candidate-scope-proposal",
   "version": 1,
-  "pinnedSourceCommit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
-  "pinnedSourceTree": "50e71836c473637378e444cd8305ead594699f65",
+  "pinnedSourceCommit": "90605704398c94133a0d258234cc0d492427c100",
+  "pinnedSourceTree": "cefe8f5bd7cdde61a2771bdd5d1b91007bae34d6",
   "note": "Approval-ready local-only scope; all rights pending. R1 test titles retained, not newly native-discovered; verify after R2. M08 static only; no production permission.",
   "m01PrerequisiteTreatment": {
     "topicId": "M01",
@@ -20,7 +20,7 @@
     {
       "id": "M01",
       "directory": "M01-links-joints",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -147,7 +147,7 @@
     {
       "id": "M02",
       "directory": "M02-mobility-mechanisms",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M02 (Mobility and mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -394,7 +394,7 @@
         },
         {
           "path": "topics/M02-mobility-mechanisms/evidence.ts",
-          "blob": "88f529988b5a0536823c5ac55024cbe5d22a4849"
+          "blob": "908bbfc02fc5a51beb0e896e30c37e6de33252e3"
         },
         {
           "path": "topics/M02-mobility-mechanisms/Figures.tsx",
@@ -882,7 +882,7 @@
         },
         {
           "path": "topics/M02-mobility-mechanisms/tests/p4a-evidence.test.ts",
-          "blob": "9c56a48aafe8889a4f0f52bfa926b652110195f7",
+          "blob": "43febf5f39496ef32adb63adf9dbc34348dceed3",
           "titles": [
             "M02 WP03 planar evidence, adversarial, and CSV checks projects exact triangle geometry on metric cases, omits non-triangle/infeasible diagrams, and rejects tampered/protected records"
           ]
@@ -892,7 +892,7 @@
     {
       "id": "M03",
       "directory": "M03-four-bar",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M03 (Four-bar linkage) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -980,7 +980,7 @@
         },
         {
           "path": "topics/M03-four-bar/evidence.ts",
-          "blob": "ff379f468b051e5252eb5b7262002a7fff009197"
+          "blob": "9500f47ac2fc2dd4a7ba4363e3d28dd579bfb7bc"
         },
         {
           "path": "topics/M03-four-bar/Figures.tsx",
@@ -1151,7 +1151,7 @@
         },
         {
           "path": "topics/M03-four-bar/tests/p4a-evidence.test.ts",
-          "blob": "52ea69ed939395d672873e4350ee2645d887f993",
+          "blob": "397fbe6c9f912ebaed4b2983171f7cf136923cf9",
           "titles": [
             "M03 WP03 planar evidence and export checks projects valid four-bar planar diagram, preserves CSV/JSON run identity, and rejects tampered/malformed records"
           ]
@@ -1161,7 +1161,7 @@
     {
       "id": "M04",
       "directory": "M04-single-slider-crank-inversions",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M04 (Single-slider crank inversions) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1249,7 +1249,7 @@
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/evidence.ts",
-          "blob": "8ca5ea3b0094ddb0e3dc99dcdc519bd6d23a4a03"
+          "blob": "79e867fe47ff411e84d0b12a92dd3bd9c0a1d8e6"
         },
         {
           "path": "topics/M04-single-slider-crank-inversions/figures.ts",
@@ -1467,7 +1467,7 @@
     {
       "id": "M05",
       "directory": "M05-quick-return-mechanisms",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M05 (Quick-return mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1600,7 +1600,7 @@
         },
         {
           "path": "topics/M05-quick-return-mechanisms/evidence.ts",
-          "blob": "005bfac06e85c56055e0ea24d1c560e5392c670d"
+          "blob": "46cb015739102a0a82e41dfbd9dd7cd312b1f504"
         },
         {
           "path": "topics/M05-quick-return-mechanisms/Figures.tsx",
@@ -1847,7 +1847,7 @@
     {
       "id": "M06",
       "directory": "M06-double-slider-inversions",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M06 (Double-slider inversions) — P4A-R2 evaluation candidate scope (22 original SVGs preserved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1967,7 +1967,7 @@
         },
         {
           "path": "topics/M06-double-slider-inversions/evidence.ts",
-          "blob": "cf5af0fcf499a9d6e4de8170c7959736dd055253"
+          "blob": "f484f6cb177eb60ef4a228d14292efdfd0d99916"
         },
         {
           "path": "topics/M06-double-slider-inversions/Figures.tsx",
@@ -2419,7 +2419,7 @@
     {
       "id": "M07",
       "directory": "M07-special-linkages",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M07 (Special linkages) — P4A-R2 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2517,7 +2517,7 @@
         },
         {
           "path": "topics/M07-special-linkages/evidence.ts",
-          "blob": "9221114004653257209442b864185b0dc80f21c5"
+          "blob": "57ebba949e2d20ae13d8445830a17b6b7f3ced58"
         },
         {
           "path": "topics/M07-special-linkages/Figures.tsx",
@@ -2684,7 +2684,7 @@
     {
       "id": "M08",
       "directory": "M08-mechanism-synthesis",
-      "commit": "e6eb3ffa1104d584415ee932ba682aeaddf1ba8c",
+      "commit": "90605704398c94133a0d258234cc0d492427c100",
       "scope": "M08 (Mechanism synthesis) — P4A-R2 static dyad synthesis candidate scope (D4 continuous owner open)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",

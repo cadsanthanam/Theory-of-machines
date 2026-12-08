@@ -3,7 +3,7 @@
 # Preserves all evidence on success, test failure, build failure, or interruption.
 # Requires externally authorized nonempty scope; never edits scope or tests.
 set -euo pipefail
-[[ "${2:-all}" == all ]] || { echo 'P4B requires all suites' >&2; exit 1; }
+[[ "${2:-all}" == all || "${2:-all}" == technical ]] || { echo 'Use all (formal) or technical (empty-scope tests only)' >&2; exit 1; }
 [[ "${P4A_EVAL_PROPOSAL:-0}" != 1 ]] || exit 1
 [[ "${TOMM_DISPOSABLE_EVALUATION:-0}" != 1 ]] || exit 1
 [[ "${GITHUB_ACTIONS:-}" != true ]] || exit 1
@@ -37,6 +37,8 @@ ALL_STEPS=(
   "npm-ls"
   "npm-audit"
   "formal-admission"
+  "r1-evidence-verification"
+  "technical-source"
   "locked-install"
   "admission-regression"
   "check-production"
@@ -64,6 +66,9 @@ ALL_STEPS=(
   "numerical-m06"
   "numerical-m07"
   "numerical-m08"
+  "technical-unit-discovery"
+  "technical-unit"
+  "verify-technical-unit"
   "candidate-checkedin-gate"
   "check-candidate"
   "vitest-list-candidate"
@@ -174,10 +179,29 @@ finalize_evidence() {
 trap finalize_evidence EXIT INT TERM
 
 cd "$WORK"
-unset TOMM_PREVIEW_IDS GITHUB_SHA
+unset TOMM_PREVIEW_IDS GITHUB_SHA TOMM_BUILD_MODE
 export CI=true
 export PLAYWRIGHT_HTML_OPEN=never
-run_step "formal-admission" "Verify externally authorized exact scope" fatal bash -c 'node scripts/verify-p4b-admission.mjs > "$EVID_DIR/source/formal-admission.json"' || exit 1
+if [[ "$MODE_FILTER" == all ]]; then
+  if [[ -z "${TOMM_P4B_APPROVAL_FILE:-}" || -z "${TOMM_P4B_APPROVAL_SHA256:-}" ]]; then
+    record_disposition "formal-admission" "BLOCKED" 2 "External owner authorization absent"
+    exit 2
+  fi
+  run_step "formal-admission" "Verify externally authorized exact scope" fatal bash -c 'node scripts/verify-p4b-admission.mjs > "$EVID_DIR/source/formal-admission.json"' || exit 1
+  if [[ -z "${TOMM_P4A_R1_ARCHIVE:-}" ]]; then
+    record_disposition "r1-evidence-verification" "BLOCKED" 2 "Original evidence archive absent"
+    exit 2
+  fi
+  run_step "r1-evidence-verification" "Verify original evidence archive bytes" fatal bash -c 'python3 scripts/verify-p4a-r1-evidence.py "$TOMM_P4A_R1_ARCHIVE" > "$EVID_DIR/source/r1-evidence-verification.json"' || exit 1
+else
+  record_disposition "formal-admission" "BLOCKED" 2 "Technical-only mode: no formal candidate admission"
+  run_step "technical-source" "Verify exact empty-scope source and test pins" fatal bash -c 'node scripts/verify-p4a-r2-technical.mjs > "$EVID_DIR/source/technical-source.json"' || exit 1
+  if [[ -n "${TOMM_P4A_R1_ARCHIVE:-}" ]]; then
+    run_step "r1-evidence-verification" "Verify original evidence archive bytes" fatal bash -c 'python3 scripts/verify-p4a-r1-evidence.py "$TOMM_P4A_R1_ARCHIVE" > "$EVID_DIR/source/r1-evidence-verification.json"' || true
+  else
+    record_disposition "r1-evidence-verification" "BLOCKED" 2 "Original archive not supplied; technical tests may continue"
+  fi
+fi
 run_step "admission-regression" "Execute native formal admission adversarial tests" fatal node --test scripts/p4b-admission.test.mjs || exit 1
 run_step "locked-install" "Install pinned dependencies without changing lock" fatal bash -c 'test "$(node -v)" = v24.23.0 && test "$(npm -v)" = 11.21.3 && npm ci --no-audit --no-fund' || exit 1
 
@@ -278,7 +302,7 @@ NODE
   return "$rc"
 }
 
-if [[ "$MODE_FILTER" == "all" ]]; then
+if [[ "$MODE_FILTER" == "all" || "$MODE_FILTER" == "technical" ]]; then
   for mode in production preview; do
     export TOMM_BUILD_MODE="$mode"
     rm -rf w1-evidence dist
@@ -320,7 +344,7 @@ if [[ "$MODE_FILTER" == "all" ]]; then
 
   run_step "numerical-m02" "Execute M02 standalone science and P4A replay" fatal bash -c '
     node topics/M02-mobility-mechanisms/tests/p2-isolated-science.mjs > "$EVID_DIR/numerical/m02-p2-science.json"
-    node topics/M02-mobility-mechanisms/tests/p4a-replay.mjs > "$EVID_DIR/numerical/m02-p4a-replay.json"
+    node topics/M02-mobility-mechanisms/tests/p4b-replay.mjs > "$EVID_DIR/numerical/m02-p4b-replay.json"
   ' || true
 
   run_step "numerical-m03" "Execute M03 reference, edge, 80-digit Python, and P2 replay" fatal bash -c '
@@ -377,8 +401,23 @@ NODE
   ' || true
 fi
 
+if [[ "$MODE_FILTER" == technical ]]; then
+  export TOMM_BUILD_MODE=production
+  rm -rf candidate-evidence
+  mkdir -p candidate-evidence
+  run_step "technical-unit-discovery" "Discover exact draft unit tests without enabling runtime" fatal bash -c 'npm run generate && npx --no-install vitest list --config=vitest.p4a-r2.config.mjs --json > "$EVID_DIR/candidate/technical-unit-discovery.json"' || true
+  run_step "technical-unit" "Execute draft unit tests without candidate admission" fatal npx --no-install vitest run --config=vitest.p4a-r2.config.mjs || true
+  cp -a candidate-evidence/r2-technical-unit-results.json "$EVID_DIR/candidate/" 2>/dev/null || true
+  run_step "verify-technical-unit" "Verify exact passing draft unit inventory" fatal node scripts/verify-p4a-r2-unit-report.mjs || true
+  record_disposition "candidate-checkedin-gate" "BLOCKED" 2 "Operational candidate remains empty; candidate build and browser suites not executed"
+  unset TOMM_BUILD_MODE
+  git diff --exit-code || OVERALL_RC=1
+  if [[ "$OVERALL_RC" -eq 0 ]]; then OVERALL_RC=2; fi
+  exit "$OVERALL_RC"
+fi
 run_step "candidate-checkedin-gate" "Revalidate authorized checked-in candidate" fatal node scripts/verify-p4b-admission.mjs || exit 1
     export TOMM_BUILD_MODE=candidate
+    rm -rf candidate-evidence
     mkdir -p candidate-evidence
 
     run_step "check-candidate" "Typecheck, lint, and generate 8-topic candidate catalogue" fatal npm run check || true

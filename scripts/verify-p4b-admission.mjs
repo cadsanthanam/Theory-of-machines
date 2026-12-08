@@ -1,7 +1,7 @@
 // The SHA-256 must come from an independently supplied owner authorization, not a generated test record.
 // This verifies binding and completeness, NOT a cryptographic signature or the truth of human decisions.
 import {readFileSync,realpathSync} from 'node:fs';
-import {resolve,relative,isAbsolute} from 'node:path';
+import {relative,isAbsolute} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readCandidateScope} from './candidate-policy.mjs';
