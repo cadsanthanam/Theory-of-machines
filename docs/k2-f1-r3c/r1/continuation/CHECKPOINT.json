@@ -150,7 +150,20 @@
     "Correct F05 policy/class separation and V03 construction applicability in future reviewed register revision",
     "Resolve irrational normalized line quantities and justified source precision; exact squared rational targets retained",
     "Complete assessment rule reconciliation and owner-event fixture inputs; no native admission",
-    "Retain all prior gates and other topic workloads"
+    "Retain all prior gates and other topic workloads",
+    "Gap review claims require deduplication and independent stable identity reconciliation; no exhaustive K04 claim."
   ],
-  "execution": "Exact module bodies executed in isolated JavaScript; Node CLI supplied but not executed in this environment. No CI dispatch."
+  "execution": "Exact module bodies executed in isolated JavaScript; Node CLI supplied but not executed in this environment. No CI dispatch.",
+  "roundedGeometry": {
+    "tests": 37,
+    "passed": 37,
+    "method": "Integer square-root of floor(rational*10^(2p)); prove lower²<=q<=upper² exactly. Positive rational denominator interval division. No transcendental claim."
+  },
+  "sourceGapReview": {
+    "reviewedLines": 43,
+    "provisionalClaims": 289,
+    "headings": 8,
+    "unresolved": "Not a complete second enumeration; no new source/assessment approval."
+  },
+  "applicabilityDispositions": 4
 }

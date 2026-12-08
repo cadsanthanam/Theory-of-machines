@@ -1,0 +1,75 @@
+{
+  "schema": "k04-applicability-disposition-v1",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "items": [
+    {
+      "id": "K04.fixture.F05.pair.12.class",
+      "sourceLines": [
+        186,
+        42,
+        46
+      ],
+      "mathematical": {
+        "class": "finite-unique",
+        "relativeU": [
+          "0",
+          "0"
+        ],
+        "relativeW": "2",
+        "centre": [
+          "0",
+          "0"
+        ]
+      },
+      "permittedStaticOutput": "withheld-by-authored-F05-policy",
+      "disposition": "Separate physical class from source output admission; do not override source policy or grade."
+    },
+    {
+      "id": "K04.fixture.V03.construction",
+      "sourceLines": [
+        48,
+        52,
+        200
+      ],
+      "mathematical": "All six relative twists zero; no defined projective centre for any pair.",
+      "affectedRecords": [
+        "K04.fixture.V03.construction.13.line.123.a",
+        "K04.fixture.V03.construction.13.line.123.b",
+        "K04.fixture.V03.construction.13.line.123.c",
+        "K04.fixture.V03.construction.13.line.134.a",
+        "K04.fixture.V03.construction.13.line.134.b",
+        "K04.fixture.V03.construction.13.line.134.c",
+        "K04.fixture.V03.construction.24.line.124.a",
+        "K04.fixture.V03.construction.24.line.124.b",
+        "K04.fixture.V03.construction.24.line.124.c",
+        "K04.fixture.V03.construction.24.line.234.a",
+        "K04.fixture.V03.construction.24.line.234.b",
+        "K04.fixture.V03.construction.24.line.234.c"
+      ],
+      "disposition": "Twelve numeric line targets not applicable to ordinary Kennedy construction; retain historical IDs but mark not-applicable in reviewed future schema, not reference-required."
+    },
+    {
+      "id": "K04.fixture.F07.construction.13.anchor-proof",
+      "sourceLines": [
+        52,
+        188
+      ],
+      "mathematical": "w3=-1, v_B=0. A nonzero angular rate and zero velocity at B give I13=B directly; DB incidence follows because B is on DB. This is a joint-equality/twist proof, not ordinary theorem using unique I14.",
+      "disposition": "Geometric incidence is verified; ordinary Kennedy independence cannot be inferred."
+    },
+    {
+      "id": "K04.fixture.F07.construction.24.anchor-proof",
+      "sourceLines": [
+        52,
+        188
+      ],
+      "mathematical": "Output 4 has zero field, input 2 rotates about O at w2=2. Relative field 4-2 has w=-2,u=0, so I24=O. O lies on OD and on AB (O,A,B collinear). No unique I14 used.",
+      "disposition": "Proof is independent of ordinary Kennedy triple with nonunique I14; distinguish conditional line semantics."
+    }
+  ],
+  "status": "Proposed explicit correction overlay, frozen register retained for review."
+}

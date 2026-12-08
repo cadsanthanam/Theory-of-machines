@@ -4,7 +4,9 @@ import {createHash} from 'node:crypto';
 import {calculate,reconcile} from './exact-static-reference.mjs';
 import {verifyFrozen,adversarialFrozen} from './frozen-integrity-validator.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
-const lock=read('./provisional-lock.json');
+const lockBytes=readFileSync(new URL('./provisional-lock.json',import.meta.url));
+if(createHash('sha1').update('blob '+lockBytes.length+'\0').update(lockBytes).digest('hex')!=='9a5b898fc5f5e5211aafc926aaea6fc5512a6a81')throw Error('provisional lock blob mismatch');
+const lock=JSON.parse(lockBytes.toString('utf8'));
 if(lock.commit!=='b2ed8d3289ee8c5739f3f5323b2304eb4f80f611'||lock.pin.blob!=='c867729321f11b188468891e5747bce319fe1ec0')throw Error('baseline identity mismatch');
 function pinned(commit,path,blob){const bytes=execFileSync('git',['show',commit+':'+path],{maxBuffer:8*1024*1024});const actual=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');if(actual!==blob)throw Error('blob mismatch '+path);return bytes.toString('utf8')}
 const base=Object.fromEntries(lock.files.map(f=>[f.path.split('/').at(-1),JSON.parse(pinned(lock.commit,f.path,f.blob))]));

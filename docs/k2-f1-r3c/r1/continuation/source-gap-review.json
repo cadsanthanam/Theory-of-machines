@@ -1,0 +1,2054 @@
+{
+  "schema": "k04-source-gap-review-v1",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "scope": "Manual review of the 41 previously unmapped source-content lines. Claim IDs are provisional and ordinal within named groups; require semantic deduplication and stable identity reconciliation, not new authoritative atom count.",
+  "gaps": [
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 3,
+        "end": 3
+      },
+      "group": "metadata",
+      "disposition": "metadata-or-governance-context",
+      "claims": [],
+      "context": "Revision, exact Master reference and pending independent faculty review"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "group": "authority",
+      "disposition": "metadata-or-governance-context",
+      "claims": [],
+      "context": "Candidate proposals not approved contracts; Phase A only; no Q3a permission; P3B read-only; preserve K0/K1 lineage"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 11,
+        "end": 11
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Table column headings; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 13,
+        "end": 13
+      },
+      "group": "LO1",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.LO1.01",
+          "meaning": "Enumerate all unordered pairs including ground",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO1.02",
+          "meaning": "Locate direct anchors",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO1.03",
+          "meaning": "Distinguish structural pin from unique velocity centre",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 14,
+        "end": 14
+      },
+      "group": "LO2",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.LO2.01",
+          "meaning": "Construct I13 using two independent Kennedy constraints",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO2.02",
+          "meaning": "Construct I24 using two independent Kennedy constraints",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO2.03",
+          "meaning": "Classify finite, infinite, unresolved and nonunique relationships",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO2.04",
+          "meaning": "Explain missing information",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 15,
+        "end": 15
+      },
+      "group": "LO3",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.LO3.01",
+          "meaning": "Use finite IC and signed lever arms",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO3.02",
+          "meaning": "Predict point velocity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO3.03",
+          "meaning": "Predict angular-rate ratio",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO3.04",
+          "meaning": "Compare signs and components with vector method",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO3.05",
+          "meaning": "Explain instantaneous applicability",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 16,
+        "end": 16
+      },
+      "group": "LO4",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.LO4.01",
+          "meaning": "Distinguish nonzero translation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO4.02",
+          "meaning": "Distinguish zero relative twist",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO4.03",
+          "meaning": "Distinguish stationary link",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.LO4.04",
+          "meaning": "Explain coincident vs near-parallel construction",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "group": "scope",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.scope.01",
+          "meaning": "Packaging transfer arm application and driving question",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.02",
+          "meaning": "IC is velocity interpretation only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.03",
+          "meaning": "Exclude acceleration",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.04",
+          "meaning": "Exclude rolling/slipping higher pairs",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.05",
+          "meaning": "Exclude general multi-link IC search",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.06",
+          "meaning": "Exclude independent velocity solver",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.07",
+          "meaning": "Exclude synthesis and centrode curvature",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.08",
+          "meaning": "Exclude moving-guide slider simulation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.09",
+          "meaning": "Exclude collision and dynamics",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.scope.10",
+          "meaning": "No CAD/contact/manufacturing inference",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 62,
+        "end": 62
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Input table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 65,
+        "end": 65
+      },
+      "group": "live.roles",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.live.roles.01",
+          "meaning": "Fixed groundIndex=1",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.roles.02",
+          "meaning": "Fixed inputIndex=2",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.roles.03",
+          "meaning": "O/A/B/D role consistency",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.roles.04",
+          "meaning": "Other inversions excluded pending scope",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 67,
+        "end": 67
+      },
+      "group": "live.coupler",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.live.coupler.01",
+          "meaning": "Fixed couplerU=.5",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.coupler.02",
+          "meaning": "Fixed couplerV=0",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.coupler.03",
+          "meaning": "Read-only midpoint metadata",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.live.coupler.04",
+          "meaning": "No initial extra point controls",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 70,
+        "end": 70
+      },
+      "group": "static.menu",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.static.menu.01",
+          "meaning": "Default F01",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.menu.02",
+          "meaning": "F02 unseen",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.menu.03",
+          "meaning": "F03-F10 authorized authored examples",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.menu.04",
+          "meaning": "Protected classification exercises not freely exposed",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 71,
+        "end": 71
+      },
+      "group": "display.layers",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.display.layers.01",
+          "meaning": "Joint anchors initially on",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.02",
+          "meaning": "Construction lines only after action",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.03",
+          "meaning": "Centre labels off for unanswered construction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.04",
+          "meaning": "Velocity overlays off for unanswered construction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.05",
+          "meaning": "Optional coordinate grid",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.06",
+          "meaning": "Exact target table hidden until authorized",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.layers.07",
+          "meaning": "Display-only settings",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 72,
+        "end": 72
+      },
+      "group": "display.tools",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.display.tools.01",
+          "meaning": "Scale/zoom/pan/fit do not change physical inputs",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.tools.02",
+          "meaning": "Construction tools alter attempt only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.display.tools.03",
+          "meaning": "Numeric coordinate entry alters attempt only",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 76,
+        "end": 76
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Output table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 78,
+        "end": 78
+      },
+      "group": "output.pair",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.pair.01",
+          "meaning": "Integer pair count",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.pair.02",
+          "meaning": "Lexicographic physical pair order",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.pair.03",
+          "meaning": "Role aliases",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.pair.04",
+          "meaning": "Structural anchor in metres or guide normal",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.pair.05",
+          "meaning": "Structural anchor distinct from current centre",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 79,
+        "end": 79
+      },
+      "group": "output.twist",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.twist.01",
+          "meaning": "Signed relative u in m/s",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.twist.02",
+          "meaning": "Signed relative w in rad/s",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.twist.03",
+          "meaning": "Common origin",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.twist.04",
+          "meaning": "Owner provenance",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.twist.05",
+          "meaning": "Six decimal display",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.twist.06",
+          "meaning": "Full precision export",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 80,
+        "end": 80
+      },
+      "group": "output.centre",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.centre.01",
+          "meaning": "Finite unique class",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.02",
+          "meaning": "Infinite direction class",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.03",
+          "meaning": "Nonunique zero twist class",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.04",
+          "meaning": "Unresolved class",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.05",
+          "meaning": "Finite xy SI m, displayed mm two decimals",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.06",
+          "meaning": "Infinite unit direction up to sign, four decimals",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.07",
+          "meaning": "Angle modulo 180 degrees",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.08",
+          "meaning": "No finite xy for infinity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.centre.09",
+          "meaning": "No numeric centre for nonunique or unresolved",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 81,
+        "end": 81
+      },
+      "group": "output.construction",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.construction.01",
+          "meaning": "Intersect-finite",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.02",
+          "meaning": "Parallel-distinct",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.03",
+          "meaning": "Coincident-underdetermined",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.04",
+          "meaning": "Undefined-line",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.05",
+          "meaning": "Unresolved-conditioning",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.06",
+          "meaning": "Not-applicable",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.07",
+          "meaning": "Two named source triples",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.08",
+          "meaning": "Normalized line coefficients and directions",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.09",
+          "meaning": "Determinant",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.construction.10",
+          "meaning": "Residuals",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 82,
+        "end": 82
+      },
+      "group": "output.prediction",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.prediction.01",
+          "meaning": "Signed point velocity components",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.02",
+          "meaning": "Signed angular rates",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.03",
+          "meaning": "Dimensionless ratio",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.04",
+          "meaning": "Reference pair and point",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.05",
+          "meaning": "Method applicability",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.06",
+          "meaning": "Six decimal velocity/rate display",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.07",
+          "meaning": "Four decimal ratio display",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.08",
+          "meaning": "True zero explicit",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.prediction.09",
+          "meaning": "Zero vector bearing N/A",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "group": "output.owner",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.owner.01",
+          "meaning": "Signed owner v_A",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.02",
+          "meaning": "Signed owner v_B",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.03",
+          "meaning": "Signed owner w2",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.04",
+          "meaning": "Signed owner w3",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.05",
+          "meaning": "Signed owner w4",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.06",
+          "meaning": "Differences with correct units",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.07",
+          "meaning": "Exact query identity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.owner.08",
+          "meaning": "No owner comparison in static or blocked live case",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 84,
+        "end": 84
+      },
+      "group": "output.diagnostics",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.diagnostics.01",
+          "meaning": "Per-quantity S2 validity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.diagnostics.02",
+          "meaning": "Conditioning indicators",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.diagnostics.03",
+          "meaning": "Upstream event codes",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.diagnostics.04",
+          "meaning": "Exact cursor and branch",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.diagnostics.05",
+          "meaning": "Separate structural geometry from verified twist",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 86,
+        "end": 86
+      },
+      "group": "output.validity",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.output.validity.01",
+          "meaning": "Explicit applicability enum",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.02",
+          "meaning": "No NaN/Infinity JSON",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.03",
+          "meaning": "Failure null and S2 status/reason",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.04",
+          "meaning": "True zero only when valid",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.05",
+          "meaning": "Omit coordinates for infinity/nonunique",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.06",
+          "meaning": "Omit normalized direction for nonunique",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.07",
+          "meaning": "Static nonunique need not be run failure",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.output.validity.08",
+          "meaning": "Missing owner is failure, not physical zero twist",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 104,
+        "end": 104
+      },
+      "group": "intro",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.intro.01",
+          "meaning": "Packaging gripper driving question",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.02",
+          "meaning": "Frame counts as one link",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.03",
+          "meaning": "Pin permits rotation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.04",
+          "meaning": "Straight guide permits translation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.05",
+          "meaning": "Velocity direction and magnitude",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.06",
+          "meaning": "World x right CCW positive",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.07",
+          "meaning": "Permanent shaft axis vs moving coupler IC",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.intro.08",
+          "meaning": "Four-bar entry exercise",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "group": "concepts",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.concepts.01",
+          "meaning": "Six unordered pairs including frame",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.02",
+          "meaning": "Iij=Iji",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.03",
+          "meaning": "Joint uniqueness conditional",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.04",
+          "meaning": "OA and DB construction for I13",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.05",
+          "meaning": "OD and AB construction for I24",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.06",
+          "meaning": "Independent triple groups",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.07",
+          "meaning": "Off-mechanism finite centre",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.08",
+          "meaning": "Infinity represented by direction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.09",
+          "meaning": "Velocity perpendicular to radius",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.10",
+          "meaning": "Instantaneous speed proportional to radius",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.11",
+          "meaning": "Subtract relative fields",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.12",
+          "meaning": "Translation uniform nonzero velocity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.13",
+          "meaning": "Stopped body no unique centre",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.14",
+          "meaning": "Coincident lines underdetermine",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.15",
+          "meaning": "Zero vector has no direction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.16",
+          "meaning": "Near-parallel not parallel",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.17",
+          "meaning": "No acceleration by fixed IC",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.concepts.18",
+          "meaning": "Predict equal angular rates with nonzero relative translation before reveal",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "group": "figures",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.figures.01",
+          "meaning": "D01 equal-aspect F01 diagram with pins, roles, dimensions",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.02",
+          "meaning": "D02 two independent labelled Kennedy layers",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.03",
+          "meaning": "D03 guide/block, translation arrows, normal infinity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.04",
+          "meaning": "D04 parallel, coincident and near-parallel coordinate examples",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.05",
+          "meaning": "D05 stationary rocker and structural anchor distinction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.06",
+          "meaning": "D06 two moving fields at common spatial point",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.figures.07",
+          "meaning": "Original figures deferred Phase B; no existing asset claimed",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 114,
+        "end": 114
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Activity table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 121,
+        "end": 121
+      },
+      "group": "explore",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.explore.01",
+          "meaning": "Explicit Explore entry before outputs",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.explore.02",
+          "meaning": "Return preserves attempt",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.explore.03",
+          "meaning": "Return preserves exposure",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.explore.04",
+          "meaning": "Phase A static previews only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.explore.05",
+          "meaning": "Live blocked pending approved owner APIs",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.explore.06",
+          "meaning": "Conceptual tasks no fabricated measurement",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 125,
+        "end": 125
+      },
+      "group": "solve",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.solve.01",
+          "meaning": "Original authored problems not faculty approved",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.solve.02",
+          "meaning": "SI and display conversion",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.solve.03",
+          "meaning": "Progressive reveal",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.solve.04",
+          "meaning": "Unseen initial answer empty",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.solve.05",
+          "meaning": "Immutable case ID/version",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.solve.06",
+          "meaning": "No live availability claim",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 143,
+        "end": 143
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Assessment table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "group": "summary",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.summary.01",
+          "meaning": "Pair count formula",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.02",
+          "meaning": "Pin anchor zero relative velocity, uniqueness conditional",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.03",
+          "meaning": "Kennedy collinearity of defined centres",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.04",
+          "meaning": "Signed perpendicular finite velocity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.05",
+          "meaning": "Translation infinity direction",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.06",
+          "meaning": "Zero twist nonunique",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.07",
+          "meaning": "Distinct parallel vs coincident",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.08",
+          "meaning": "Far finite conditioning",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.09",
+          "meaning": "K01 signed cross-check only when admitted",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.10",
+          "meaning": "K05/K06 own acceleration",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.11",
+          "meaning": "Exact pair/frame/class/unit table",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.summary.12",
+          "meaning": "Next K05 subject to availability",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "group": "historical",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.historical.01",
+          "meaning": "Preserve reported Fraction reference and script/result identities",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.historical.02",
+          "meaning": "Exact source coordinates, not owner pose",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.historical.03",
+          "meaning": "Independent differentiated loop and line intersections",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.historical.04",
+          "meaning": "Exact residual assertions are historical, not native",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.historical.05",
+          "meaning": "Preserve reversal/reflection/stop/singular/translation/near-parallel/swapped cases",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.historical.06",
+          "meaning": "No live sweep or K01 owner execution claim",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 180,
+        "end": 180
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Fixture table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 205,
+        "end": 205
+      },
+      "group": "static.admission",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.static.admission.01",
+          "meaning": "Exact authored static coordinates",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.02",
+          "meaning": "Geometric diagnostic not physical twist",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.03",
+          "meaning": "F11-F16 reserved and faculty approval pending",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.04",
+          "meaning": "F01-F03/F07 lattice compatibility arithmetic only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.05",
+          "meaning": "F05 singular teaching not derivative fixture",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.06",
+          "meaning": "No covert domain expansion",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.07",
+          "meaning": "I14 stationary anchor not unique",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.08",
+          "meaning": "Future comparison at exact owner query",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.static.admission.09",
+          "meaning": "Offline F01 loop comparison not K01 runtime",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 213,
+        "end": 213
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Objective trace table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 215,
+        "end": 215
+      },
+      "group": "trace.LO1",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.trace.LO1.01",
+          "meaning": "A001",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.02",
+          "meaning": "P001",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.03",
+          "meaning": "P002",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.04",
+          "meaning": "P007",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.05",
+          "meaning": "F01",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.06",
+          "meaning": "F02",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.07",
+          "meaning": "F11",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO1.08",
+          "meaning": "Pair inventory and anchor/zero distinction",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 216,
+        "end": 216
+      },
+      "group": "trace.LO2",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.trace.LO2.01",
+          "meaning": "A002",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.02",
+          "meaning": "P001",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.03",
+          "meaning": "P002",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.04",
+          "meaning": "P008",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.05",
+          "meaning": "F01",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.06",
+          "meaning": "F02",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.07",
+          "meaning": "F03",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.08",
+          "meaning": "F05",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.09",
+          "meaning": "V04",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO2.10",
+          "meaning": "Actual lines and classifications",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 217,
+        "end": 217
+      },
+      "group": "trace.LO3",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.trace.LO3.01",
+          "meaning": "A003",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.02",
+          "meaning": "P001",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.03",
+          "meaning": "P002",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.04",
+          "meaning": "P005",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.05",
+          "meaning": "P006",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.06",
+          "meaning": "P009",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.07",
+          "meaning": "F01",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.08",
+          "meaning": "F02",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.09",
+          "meaning": "F08",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.10",
+          "meaning": "F09",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.11",
+          "meaning": "F11",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.12",
+          "meaning": "F12",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.13",
+          "meaning": "V01",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.14",
+          "meaning": "V02",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO3.15",
+          "meaning": "Signed equality and future owner comparison",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 218,
+        "end": 218
+      },
+      "group": "trace.LO4",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.trace.LO4.01",
+          "meaning": "A004",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.02",
+          "meaning": "P003",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.03",
+          "meaning": "P004",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.04",
+          "meaning": "P005",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.05",
+          "meaning": "P006",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.06",
+          "meaning": "P010",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.07",
+          "meaning": "F03",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.08",
+          "meaning": "F04",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.09",
+          "meaning": "F05",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.10",
+          "meaning": "F06",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.11",
+          "meaning": "F07",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.12",
+          "meaning": "F10",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.13",
+          "meaning": "F13",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.14",
+          "meaning": "F14",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.15",
+          "meaning": "F15",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.16",
+          "meaning": "F16",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.17",
+          "meaning": "V03",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.18",
+          "meaning": "V04",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.trace.LO4.19",
+          "meaning": "Stationary/translation/underdetermined",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "group": "future.tests",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.future.tests.01",
+          "meaning": "Verify every answer and figure before T1",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.02",
+          "meaning": "Complete owner invalid/domain boundary predicates",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.03",
+          "meaning": "Complete source coverage disposition",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.04",
+          "meaning": "Exact point provenance",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.05",
+          "meaning": "Branch/sign/reversal",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.06",
+          "meaning": "Pin equality",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.07",
+          "meaning": "Kennedy determinant",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.08",
+          "meaning": "Centre residual",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.09",
+          "meaning": "Finite offviewport",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.10",
+          "meaning": "Zero vector",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.11",
+          "meaning": "Near-parallel perturbation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.12",
+          "meaning": "Exact zero certificates",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.13",
+          "meaning": "Unknown owner/invalid/stale blocks grade/export",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.14",
+          "meaning": "Exact owner event identity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.15",
+          "meaning": "Adjacent represented coordinates",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.16",
+          "meaning": "Seam",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.17",
+          "meaning": "No automatic traversal",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.18",
+          "meaning": "Deferred shared coarse/fine nodes",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.19",
+          "meaning": "Cap failure",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.20",
+          "meaning": "Event inclusion",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.21",
+          "meaning": "No interpolation",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.22",
+          "meaning": "No cross-branch",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.23",
+          "meaning": "Concrete owner inputs and bounds",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.24",
+          "meaning": "First-run guided scenario",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.25",
+          "meaning": "Actual construction history grade",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.26",
+          "meaning": "Line/anchor selection",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.27",
+          "meaning": "Offscreen fit",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.28",
+          "meaning": "Infinity/nonunique captions",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.29",
+          "meaning": "Coincident/undefined lines",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.30",
+          "meaning": "Invalid edit/recovery",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.31",
+          "meaning": "Undo/reset",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.32",
+          "meaning": "Visual/nonvisual/export leakage",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.33",
+          "meaning": "Reveal persistence",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.34",
+          "meaning": "Keyboard only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.35",
+          "meaning": "Touch/mobile",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.36",
+          "meaning": "U2 viewports/reflow/themes",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.37",
+          "meaning": "Table/diagram/query parity",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.38",
+          "meaning": "Save/reload",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.39",
+          "meaning": "Import tamper rejection",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.40",
+          "meaning": "No false mastery",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.41",
+          "meaning": "Actual production browsers/device",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.42",
+          "meaning": "Storage failure",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.43",
+          "meaning": "Privacy/rights/performance",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.future.tests.44",
+          "meaning": "No learning gain claim",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 226,
+        "end": 226
+      },
+      "group": "heading",
+      "disposition": "non-obligation-heading",
+      "claims": [],
+      "context": "Gate table header; no separate requirement"
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 234,
+        "end": 234
+      },
+      "group": "gate.T4",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.gate.T4.01",
+          "meaning": "Release blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.T4.02",
+          "meaning": "No preview promotion",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.T4.03",
+          "meaning": "No CI dispatch",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.T4.04",
+          "meaning": "No deployment",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    },
+    {
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 236,
+        "end": 236
+      },
+      "group": "gate.K1",
+      "disposition": "provisional-semantic-review",
+      "claims": [
+        {
+          "id": "K04.gap.gate.K1.01",
+          "meaning": "K1-02/07 policy repair draft only; owner certificates/live blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.02",
+          "meaning": "K1-08 exact point policy draft; boundary/seam tests blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.03",
+          "meaning": "K1-09 rubric draft; native assessment blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.04",
+          "meaning": "K1-10 private ledger/rights blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.05",
+          "meaning": "K1-12 T0/T1/Phase B blocked",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.06",
+          "meaning": "No finding closure",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.07",
+          "meaning": "Coordinator review only",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.08",
+          "meaning": "No Phase B/merge/CI/deployment/production acceptance",
+          "status": "pending-independent-atom-reconciliation"
+        },
+        {
+          "id": "K04.gap.gate.K1.09",
+          "meaning": "Future SSOT revisions only with authority",
+          "status": "pending-independent-atom-reconciliation"
+        }
+      ],
+      "context": null
+    }
+  ],
+  "summary": {
+    "reviewedLines": 43,
+    "provisionalClaims": 289,
+    "headings": 8,
+    "unresolved": "Not a complete second enumeration; no new source/assessment approval."
+  }
+}
