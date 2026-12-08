@@ -1,0 +1,3502 @@
+{
+  "scope": "Selected contract arithmetic and fail-closed reference predicates only; source requirements are not certified by transcription.",
+  "results": [
+    {
+      "id": "K04.contract.rubric.ratio-display",
+      "sourceLine": 164,
+      "fixture": "F01",
+      "method": "Exact quotient perturbation and all four rectangle corners",
+      "detail": {
+        "bound": "67/4648",
+        "sourceToken": ".0144148021",
+        "withDisplayAllowance": "168081/11620000"
+      },
+      "disposition": "reference-contract-check-only"
+    },
+    {
+      "id": "K04.contract.rubric.ratio-display",
+      "sourceLine": 164,
+      "fixture": "F02",
+      "method": "Exact quotient perturbation and all four rectangle corners",
+      "detail": {
+        "bound": "22/1025",
+        "sourceToken": ".0214634146",
+        "withDisplayAllowance": "17641/820000"
+      },
+      "disposition": "reference-contract-check-only"
+    },
+    {
+      "id": "K04.contract.rubric.numeric-vel",
+      "sourceLine": 164,
+      "method": "Exact half-display-step; add scientific budget separately",
+      "detail": {
+        "halfStep": "1/2000000",
+        "unit": "m/s or rad/s",
+        "display": "six decimals"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.rubric.numeric-ratio",
+      "sourceLine": 164,
+      "method": "Exact half-display-step; add scientific budget separately",
+      "detail": {
+        "halfStep": "1/20000",
+        "unit": "1",
+        "display": "four decimals"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.rubric.numeric-coord",
+      "sourceLine": 164,
+      "method": "Exact half-display-step; add scientific budget separately",
+      "detail": {
+        "halfStep": "1/200000",
+        "unit": "m",
+        "display": "two decimal mm"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.rubric.scale",
+      "sourceLine": 164,
+      "method": "Exact SI conversion at all three authored scales",
+      "detail": {
+        "physicalMPerDrawingMM": [
+          ".001",
+          ".002",
+          ".005"
+        ],
+        "analyticTolerance": "unchanged"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.drawing.default-scale",
+      "sourceLine": 162,
+      "method": "2 physical mm per drawing mm",
+      "detail": {
+        "metresPerDrawingMM": "1/500"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.drawing.alternate-scale",
+      "sourceLine": 162,
+      "method": "1:1 and 1:5",
+      "detail": {
+        "metresPerDrawingMM": [
+          "1/1000",
+          "1/200"
+        ]
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.drawing.velocity-scale",
+      "sourceLine": 162,
+      "method": "Exact velocity scale; separate from space scale",
+      "detail": {
+        "metresPerSecondPerDrawingMM": "1/200",
+        "componentHalfGrid": "1/800",
+        "euclideanErrorSquared": "1/320000"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.rubric.velocity-component",
+      "sourceLine": 164,
+      "method": "Source declares separate learner component limit",
+      "detail": {
+        "limit": "0.005",
+        "unit": "m/s",
+        "notModelTolerance": true
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.rubric.low-speed",
+      "sourceLine": 164,
+      "method": "Squared quantization bound at declared floor; angle tolerance itself not certified here",
+      "detail": {
+        "floor": "0.06",
+        "unit": "m/s",
+        "angleRule": "independent 2 degree test above floor; no angle grade below floor"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.zero-proof",
+      "sourceLine": 92,
+      "method": "Synthetic exact interval predicates",
+      "detail": {
+        "rule": "Certified singleton zero only"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.nonzero-proof",
+      "sourceLine": 92,
+      "method": "Synthetic exact interval predicates",
+      "detail": {
+        "rule": "Strict interval sign exclusion"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.unresolved",
+      "sourceLine": 92,
+      "method": "Synthetic exact interval predicates",
+      "detail": {
+        "rule": "Zero overlap without certified exact proof"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.no-epsilon-zero",
+      "sourceLine": 92,
+      "method": "Synthetic exact interval predicates",
+      "detail": {
+        "rule": "Arbitrarily small nonzero sign-excluding interval remains nonzero"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.finite-withheld",
+      "sourceLine": 92,
+      "method": "Nonzero w enclosure, but coordinate error exceeds proposed budget",
+      "detail": {
+        "bounds": [
+          "29999999/200000001",
+          "30000001/199999999"
+        ],
+        "budget": "1/400000000",
+        "class": "finite",
+        "coordinate": "withheld"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.prediction-withhold",
+      "sourceLine": 92,
+      "method": "Reject zero-containing denominator in exact interval division",
+      "detail": {
+        "denominator": [
+          "-1e-9",
+          "1e-9"
+        ]
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.coord-atol",
+      "sourceLine": 94,
+      "method": "Source-transcribed proposed numerical budget (not independently admitted)",
+      "detail": {
+        "atol": "1e-9",
+        "unit": "m"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.vel-atol",
+      "sourceLine": 94,
+      "method": "Source-transcribed proposed numerical budget (not independently admitted)",
+      "detail": {
+        "atol": "1e-10",
+        "unit": "m/s"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.rate-atol",
+      "sourceLine": 94,
+      "method": "Source-transcribed proposed numerical budget (not independently admitted)",
+      "detail": {
+        "atol": "1e-10",
+        "unit": "rad/s"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.ratio-atol",
+      "sourceLine": 94,
+      "method": "Source-transcribed proposed numerical budget (not independently admitted)",
+      "detail": {
+        "atol": "1e-9",
+        "unit": "1"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.conditioning.rtol",
+      "sourceLine": 94,
+      "method": "Source-transcribed relative tolerance",
+      "detail": {
+        "rtol": "1e-8"
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.sampling.coarse-cap",
+      "sourceLine": 98,
+      "method": "Integer bound",
+      "detail": {
+        "base": 361,
+        "eventMax": 16,
+        "cursor": 1,
+        "total": 378
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    },
+    {
+      "id": "K04.contract.sampling.fine-cap",
+      "sourceLine": 98,
+      "method": "Integer bound",
+      "detail": {
+        "base": 721,
+        "eventMax": 16,
+        "cursor": 1,
+        "total": 738
+      },
+      "disposition": "reference-contract-check-only; native/faculty approval not established"
+    }
+  ],
+  "tests": [
+    {
+      "id": "source.graphical",
+      "pass": true
+    },
+    {
+      "id": "F01.ratio-rounding",
+      "pass": true
+    },
+    {
+      "id": "F01.denom-safe",
+      "pass": true
+    },
+    {
+      "id": "F01.ratio-corner.-1.-1",
+      "pass": true
+    },
+    {
+      "id": "F01.ratio-corner.-1.1",
+      "pass": true
+    },
+    {
+      "id": "F01.ratio-corner.1.-1",
+      "pass": true
+    },
+    {
+      "id": "F01.ratio-corner.1.1",
+      "pass": true
+    },
+    {
+      "id": "F02.ratio-rounding",
+      "pass": true
+    },
+    {
+      "id": "F02.denom-safe",
+      "pass": true
+    },
+    {
+      "id": "F02.ratio-corner.-1.-1",
+      "pass": true
+    },
+    {
+      "id": "F02.ratio-corner.-1.1",
+      "pass": true
+    },
+    {
+      "id": "F02.ratio-corner.1.-1",
+      "pass": true
+    },
+    {
+      "id": "F02.ratio-corner.1.1",
+      "pass": true
+    },
+    {
+      "id": "numeric-vel.positive",
+      "pass": true
+    },
+    {
+      "id": "numeric-ratio.positive",
+      "pass": true
+    },
+    {
+      "id": "numeric-coord.positive",
+      "pass": true
+    },
+    {
+      "id": "scale.1.attach",
+      "pass": true
+    },
+    {
+      "id": "scale.1.line",
+      "pass": true
+    },
+    {
+      "id": "scale.1.place",
+      "pass": true
+    },
+    {
+      "id": "scale.2.attach",
+      "pass": true
+    },
+    {
+      "id": "scale.2.line",
+      "pass": true
+    },
+    {
+      "id": "scale.2.place",
+      "pass": true
+    },
+    {
+      "id": "scale.5.attach",
+      "pass": true
+    },
+    {
+      "id": "scale.5.line",
+      "pass": true
+    },
+    {
+      "id": "scale.5.place",
+      "pass": true
+    },
+    {
+      "id": "quantization.component",
+      "pass": true
+    },
+    {
+      "id": "quantization.square",
+      "pass": true
+    },
+    {
+      "id": "velocity-low-speed-boundary",
+      "pass": true
+    },
+    {
+      "id": "source.owner",
+      "pass": true
+    },
+    {
+      "id": "zero.exact",
+      "pass": true
+    },
+    {
+      "id": "zero.rounded",
+      "pass": true
+    },
+    {
+      "id": "zero.positive",
+      "pass": true
+    },
+    {
+      "id": "zero.negative",
+      "pass": true
+    },
+    {
+      "id": "zero.overlap",
+      "pass": true
+    },
+    {
+      "id": "zero.invalid-cert",
+      "pass": true
+    },
+    {
+      "id": "finite-withheld",
+      "pass": true
+    },
+    {
+      "id": "prediction-denominator-reject",
+      "pass": true
+    },
+    {
+      "id": "deferred.caps",
+      "pass": true
+    }
+  ],
+  "remainingBefore": 204,
+  "distinctTouched": 23,
+  "remainingAfter": 181,
+  "outstanding": [
+    {
+      "id": "K04.contract.scope.prerequisites",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 9,
+        "end": 9
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Approved prerequisites/refresher required"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.scope.no-live-slider",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 9,
+        "end": 9
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "M04/K02 not dependencies; static translation only"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.scope.source-ledger",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 22,
+        "end": 22
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Private ledger reconciliation and visual coverage blocked"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.scope.rights",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 24,
+        "end": 24
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Reference review, rights, faculty approval pending"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.model.J",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "J(x,y)=(-y,x)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.model.cross",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "cross(a,b)=ax by-ay bx"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.model.world",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "SI x right y up CCW; renderer only inverts y"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.model.owner-pose",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 32,
+        "end": 32
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "M03 sole position owner"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.model.owner-velocity",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 32,
+        "end": 32
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "K01 sole four-bar velocity owner"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.point-field",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 36,
+        "end": 36
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "v_i(r)=v_i(p_i)+w_i J(r-p_i)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.origin",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 36,
+        "end": 36
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "u_i=v_i(p_i)-w_i Jp_i"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.relative-u",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "u_ji=u_j-u_i"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.relative-w",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "w_ji=w_j-w_i"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.relative-v",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "v_ji=u_ji+w_ji Jr"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.common-point",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 40,
+        "end": 40
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Both velocities at same spatial location"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.swap",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 40,
+        "end": 40
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Swapping reference negates relative field, preserves unordered centre"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.finite",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "I=J u/w for nonzero w"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.residual",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "u+w JI=0"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.velocity",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "v=w J(r-I)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.speed",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "speed=abs(w)*distance"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.zero-direction",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Zero vector direction not applicable"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.translation",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Exact w=0, nonzero u: infinite direction normal to u"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.nonunique",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Exact zero u and w: no unique centre"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.twist.unavailable",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Owner invalid/unresolved twist never substituted with zero or infinity"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.pair-count",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 46,
+        "end": 46
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "n(n-1)/2 unordered pairs"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.pin",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 46,
+        "end": 46
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Structural joint equality plus nonzero rate required for unique IC"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.H",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "H=(J u/V,L w/V)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.finite",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "r=L*(Hx/Hw,Hy/Hw)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.zero-H",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Zero H is not projective point"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.telescope",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "H_ij+H_jk+H_ki=0"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.det",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Defined triple centre determinant zero"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.line",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "l=p cross q for distinct points"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.normalize",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Unit normal and canonical first nonzero sign"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.coincident-points",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Reject undefined line through coincident points"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.intersection",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "h=l cross m"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.parallel",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Zero h_w, nonzero xy => parallel distinct"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.coincidence",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Zero h and valid lines => underdetermined"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.geometry-not-twist",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 52,
+        "end": 52
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "Geometric intersection not physical centre without proof"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.kennedy.nonunique-anchor",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 52,
+        "end": 52
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Separate joint-equality locus proof when anchor pair nonunique"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.ratio",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "w4/w2=(Qx-Ox)/(Qx-Dx)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.ratio-denominator",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Q=D or w2=0 prevents geometric ratio"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.w3",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "w3=dot(Js,vA)/dot(s,s)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.vB3",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "vB3=w3 J(B-C)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.vB4",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "vB4=w4 J(B-D)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.zero-arm",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Zero lever cannot determine angular rate"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.infinite-ratio",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "I24 at infinity plus proven translation gives equal angular rates"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.predict.no-acceleration",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "IC not permanent acceleration pivot"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.static.immutable",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 60,
+        "end": 60
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Immutable F01-F16 cases; no arbitrary input"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.static.no-query",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 60,
+        "end": 60
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No fake static cursor/playback or conceptual run"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.lengths",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 64,
+        "end": 64
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Each length .010-.300 m on 1 mm lattice"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.branch",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 66,
+        "end": 66
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Branch +/-1 only, no automatic switch"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.rate",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 68,
+        "end": 68
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "-10..10 rad/s on .5 lattice, K01 subset"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.cursor",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 69,
+        "end": 69
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Exact external cursor, no rounding"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.owner-identity",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Recompute and verify both immutable owner snapshots and queries"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.input-reject",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Unknown metadata/grid/version/branch rejected"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.live.no-override",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Inherit K01 outcome without fallback"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.L",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "L=max lengths or 1 m static line"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.V",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "V=max(point speed,L max abs(w),.001 m/s)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.pin-residual",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "normalized pin residual <=1e-9"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.twist-residual",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "velocity residual <=1e-10+1e-8 V"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.enclosures",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 92,
+        "end": 92
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Certified owner coordinate and twist enclosures required"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.sigma",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "sigma=sqrt(1 plus/minus abs(dot normals))"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.kappa",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "kappa=(1+abs(dot))/abs(det)"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.line-warning",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "abs(det)<1e-3 excludes finite drawing grade"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.bound",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "B*(E_b+R+E_A norm(qhat))/(1-B E_A) requires positive denominator"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.direction",
+      "type": "symbolic",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "symbolic",
+        "value": "abs(cross)<=1e-8, unit norm <=1e-9 error"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.conditioning.budgets",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Reference/model/learner budgets separate"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.algorithm.pairs",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "At most six pair records and four triple determinants"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.algorithm.intersections",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "At most four lines and two intersections"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.algorithm.no-solver",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No duplicate pose/velocity solver"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.algorithm.no-snap",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No nearest-point or cross-gap recovery"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.sampling.cap-failure",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 98,
+        "end": 98
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Unsupported, no truncated current result"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.ui.equal-aspect",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Equal-aspect 2D; no WebGL"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.ui.offscreen",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Exact offscreen xy retained; no clipped substitute"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.ui.infinity",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Direction indicator, no finite dot"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.ui.zero",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Zero vector dot plus direction N/A"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.point-resolution",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "0.5 drawing mm"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.direction-resolution",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "0.5 deg"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.numeric-entry",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "0.1 physical mm or 0.1 deg; same rubric"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.anchor",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Select named given anchors"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.no-auto",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No automatic truth or missing line"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.snap-own",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "After check snap only to learner intersection"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.snap-pin",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Given pin snap within .5 drawing mm"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.parallel",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Direction, no endpoint"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.coincident",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Underdetermined"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.zero",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Nonunique plus explanation"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.drawing.invalid-line",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Coincident anchors rejected"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.labels",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Correct pair labels and triple association"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.independence",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Two distinct independent constraints"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.parallel",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No inaccessible/near-parallel finite grade"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.infinite-direction",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Direction <=1 deg modulo 180"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.directed-length",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "2 drawing mm times physical scale"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.angle-independent",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Direction independent criterion"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.rubric.sign",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Sign unless exact zero or genuine overlap"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.keyboard",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Keyboard selection and numeric equivalent"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.confirm",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Explicit confirm; Escape cancels"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.undo",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "50-action construction undo cap"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.reset",
+      "type": "construction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Reset does not erase exposure"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.param-undo",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Separate 30 committed parameter cases"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.tools.screen-reader",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Announce committed state, not pointer stream"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.identity",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Canonical JSON SHA-256; static no cursor/grid"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.owners",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Exact owner snapshots/runs/commit/blob/query"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.single-query",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No renderer/export/assessment physics recalculation"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.edit",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Edit request identity; stale grade/export blocked"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.cancel",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Cancel pending work and discard late response"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.capture",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Distinct attempt/observation IDs, no overwrite"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.history",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Actual anchor/line/intersection/action/scale data"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.save",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Explicit save, failure visible, work usable"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.migrate",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Transactional migration; unsupported history ungraded"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.storage",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "10 MiB notebook cap"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.privacy",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No personal data"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.json",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Full SI precision and validity/provenance"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.csv",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Undefined blank plus reason; no NaN/Infinity"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.csv-security",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "UTF-8 quoting and spreadsheet injection protection"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.print",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No certified grade"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.import",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "<=5 MiB, strict schema, re-solve, don't trust imported score"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.case-link",
+      "type": "behaviour",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "<=2048 encoded chars, no PII"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.evidence.local-mastery",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Local eligible attempt and intact exposure required"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.gate.phaseB",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 224,
+        "end": 224
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No Phase B without explicit scope acceptance"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.contract.gate.faculty",
+      "type": "governance",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 230,
+        "end": 230
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Faculty/science/rights/syllabus blocked"
+      },
+      "disposition": "OPEN",
+      "reason": "Full contract predicate/semantic identity and applicable native/owner evidence required"
+    },
+    {
+      "id": "K04.activity.A001.F01.select-frame",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "select frame"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.four-anchors",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "four anchors"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.six-pairs",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "six pairs"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.feedback-repeat",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "feedback repeat"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.feedback-frame",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "feedback frame"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.save-observation",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "save observation"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A001.F01.five-link-transfer",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "five link transfer"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.predict-I13",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict I13"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.line123",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "line123"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.line134",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "line134"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.place-I13",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "place I13"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.line124",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "line124"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.line234",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "line234"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.place-I24",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "place I24"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.record-coordinates",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "record coordinates"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.grade-independence",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "grade independence"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.grade-centre",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "grade centre"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.feedback-triple",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "feedback triple"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F01.offsheet-transfer",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "offsheet transfer"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F03.predict-parallel",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict parallel"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F03.explain-infinity",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "explain infinity"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F05.predict-coincident",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict coincident"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A002.F05.explain-information-lost",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "explain information lost"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.unaided-check",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "unaided check"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.predict-sense",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict sense"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.directed-lengths",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "directed lengths"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.ratio",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "ratio"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.predict-B",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict B"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-w3",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "submit w3"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-w4",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "submit w4"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-vB-x",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "submit vB x"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-vB-y",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "submit vB y"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.compare-reference",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "compare reference"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.instantaneous-explanation",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "instantaneous explanation"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.sign-feedback",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "sign feedback"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F01.frame-feedback",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "frame feedback"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A003.F02.unseen-practice",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "unseen practice"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F04.predict-motion",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict motion"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F04.classify-infinite",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "classify infinite"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F04.explain-direction",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "explain direction"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F06.predict-zero",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "predict zero"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F06.classify-nonunique",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "classify nonunique"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F06.explain-ambiguity",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "explain ambiguity"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F07.stationary-link",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "stationary link"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F07.anchor-not-centre",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "anchor not centre"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F08.finite-centre",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "finite centre"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F08.signed-velocity",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "signed velocity"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F09.moving-pair",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "moving pair"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.activity.A004.F09.absolute-vs-relative",
+      "type": "grading",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "absolute vs relative"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent full pedagogical atom/actual learner behaviour reconciliation required"
+    },
+    {
+      "id": "K04.protection.immutable",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "F11-F16 immutable reserved cases"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.no-generated",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No generated variants"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.reviewed-reserve",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No independent mastery without reviewed reserve"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.monotonic-key",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Monotonic exposure by topic family variant target version"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.no-erasure",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Reset undo navigation scale import cannot erase exposure"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.route-protection",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Protect aliases and identical givens from routes Explore Solve links"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.export-protection",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Protect saved runs export print"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.import-practice",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Imported responses practice-only"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.no-auto-submit",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "No auto-submit on edit"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.hint-assisted",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Hints disclosing target count assisted"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.prediction-not-grade",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Prediction alone never mastery"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    },
+    {
+      "id": "K04.protection.given-access",
+      "type": "assessment-exposure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "expected": {
+        "kind": "predicate",
+        "value": "Givens remain accessible"
+      },
+      "disposition": "OPEN",
+      "reason": "Independent exposure/assessment contract and native evidence required"
+    }
+  ]
+}

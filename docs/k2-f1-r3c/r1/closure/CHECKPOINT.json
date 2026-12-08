@@ -1,0 +1,31 @@
+{
+  "schema": "r3c-a-r1-closure-progress-v1",
+  "parent": "cce5b928ceab299e4dc6e6a985d31156b860e351",
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "problemQualification": {
+    "targets": 134,
+    "tests": 342
+  },
+  "revision": {
+    "fixtureDispositions": 166,
+    "tests": 506
+  },
+  "selectedContracts": {
+    "tests": 38,
+    "distinctTouched": 23,
+    "remainingOutsideDiagnostic": 181
+  },
+  "remaining": [
+    "Independent complete semantic enumeration (including newly reviewed source gaps); prior 289 gap claims still provisional",
+    "Historical identity equivalence migration (891 candidates; no false promotion from line overlap)",
+    "Complete non-fixture contracts, activities and protected assessment evidence; selected contract arithmetic is not native or semantic closure",
+    "Authoritative schema adoption and independently reviewed source comparison budgets",
+    "M03/K01 accepted owner capabilities, native tests, faculty, rights and release gates remain blocked"
+  ],
+  "runtime": "Executed pure exact module bodies in isolated JavaScript; Node CLI supplied, not executed; local Git DNS inaccessible as previously reported. No Actions dispatch or deployment."
+}
