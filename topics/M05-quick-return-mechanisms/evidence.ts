@@ -124,15 +124,9 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const item=attempt?problems.find(p=>p.id===id&&p.kind!=='worked'):activities.find(p=>p.id===id);
  assert(item,'Unknown learning item.');
  assert(attempt||typeof d.observation==='string'&&d.observation.length<=2000,'Invalid observation text.');
- if(historical){
-  assert(d.independent===false,'Historical records cannot claim independent credit.');
-  if(!attempt)strings(d.predictions);
-  const fields=attempt?problemFields(id,groups):activityFields(id,groups);
-  assert(exact(answers,fields.map(f=>f.key)),'Historical answer fields do not match a supported item.');
-  return retained;
- }
  const grade=attempt?checkProblem(id,answers,groups,help):checkActivity(id,answers,groups,strings(d.predictions),String(d.observation),help);
  assert(grade.complete&&grade.correct===d.correct&&d.independent===false,'Saved assessment does not match its recomputed result.');
+ if(historical)return retained;
  rows.push(['Result',grade.correct?'Correct':'Try again'],['Assistance',help.revealed?'Solution revealed':help.hints?'Hints used':help.fixedCaseExposed?'Case previously opened':'No assistance reported (history unverified)']);
  for(const group of Object.values(groups))for(const c of group)rows.push(...cycleRows(c));
  const diagrams=Object.values(groups).flatMap((gs,gi)=>gs.map((c,ci)=>poseDiagram(c,`${modeName(c.run.input.modelId as Mode)} capture ${gi+1}.${ci+1}`))).filter((x):x is PlanarEvidenceDiagram=>x!==null);

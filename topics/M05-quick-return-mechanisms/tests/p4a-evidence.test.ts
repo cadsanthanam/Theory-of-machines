@@ -2,7 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {planarProjection} from '../../../src/shared/evidence-projection';
 import {query,snapshot} from '../model';
 import {buildRun,defaults} from '../run';
-import {freeObservationData,inspectNotebookRecord,sampleCsv,scientificExport,parseRunExport,topicTitle} from '../evidence';
+import {attemptData,freeObservationData,inspectNotebookRecord,sampleCsv,scientificExport,parseRunExport,topicTitle} from '../evidence';
+import {problemFields} from '../learning';
 import type {ReviewRecord} from '../../../src/shared/notebook-codec';
 
 const commit='a'.repeat(40),buildId='b'.repeat(64);
@@ -43,5 +44,12 @@ describe('M05 WP03 planar evidence and export checks',()=>{
   await expect(inspectNotebookRecord(rec({...legacyData,schemaVersion:1,scientific:tampered.scientific}))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec(tampered))).rejects.toThrow();
   await expect(inspectNotebookRecord(rec({...data,contentVersion:'0.0.0-old'}))).rejects.toThrow();
+  const id='M05-P008',answers=Object.fromEntries(problemFields(id).map(f=>[f.key,String(f.expected)]));
+  const saved=attemptData(id,answers,{},{hints:0,revealed:false,fixedCaseExposed:false},commit,buildId);
+  const historical={...saved,schemaVersion:1};
+  const attempt=(payload:unknown):ReviewRecord=>({...rec(payload),kind:'attempt'});
+  const oldView=await inspectNotebookRecord(attempt(historical));
+  expect(oldView.historical).toBe(true);expect(oldView.correctQuestion).toBeUndefined();
+  await expect(inspectNotebookRecord(attempt({...historical,correct:!saved.correct}))).rejects.toThrow();
  });
 });

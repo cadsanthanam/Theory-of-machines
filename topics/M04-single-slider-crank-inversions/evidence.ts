@@ -59,9 +59,9 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');
   const id=d.problemId,values=checkedResponses(id,d.responses,false),fields=problemFields[id]!;
   if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
-  if(historical)return retained;
   const correct=completeFields(fields,values);
   if(d.correct!==correct||record.note!=='Formative response: '+(correct?'Correct':'Try again'))throw Error('Saved correctness differs from regrading.');
+  if(historical)return retained;
   rows.push(['Problem',id],['Assistance',Object.entries(d.assistance).filter(([,v])=>v).map(([k])=>k).join(', ')||'None reported']);
   fields.forEach((f,i)=>rows.push([f.label,values[i]!]));return {historical:false,summary:correct?'Correct formative response':'Formative response needs another try',objective:objectiveOf[id]!,rows};
  }
@@ -76,8 +76,8 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
   for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));const diag=poseDiagram(checked.observation,cases[i]!.label);if(diag)diagrams.push(diag);}
   if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
-  if(historical)return retained;
   const correct=completeFields(fields,values);if(d.correct!==correct||record.note!=='Formative investigation: '+(correct?'Correct':'Try again'))throw Error('Saved investigation correctness differs from regrading.');
+  if(historical)return retained;
   rows.push(['Investigation',known(id,true)!.heading],...d.predictions.map((p,i):[string,string]=>['Prediction '+(i+1),p]));fields.forEach((f,i)=>rows.push([f.label,values[i]!]));
   return {historical:false,summary:correct?'Completed formative investigation':'Investigation needs another try',objective:known(id,true)!.objective??'',rows,...(diagrams.length?{diagrams}:{})};
  }

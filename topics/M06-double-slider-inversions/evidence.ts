@@ -107,17 +107,17 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   if(record.kind==='attempt'){
     if(!exact(d,[...base,'problemId','response','assisted','correct'])||typeof d.assisted!=='boolean'||typeof d.correct!=='boolean')throw Error('Invalid attempt.');
     const id=problemId(d.problemId),values=responses(id,d.response);
-    if(historical)return retained;
     const grade=await gradeProblem(id,values),ok=grade.every(Boolean);
     assert(ok===d.correct,'Saved assessment score differs from regrading.');
+    if(historical)return retained;
     return {historical:false,summary:ok?'Correct response (self-study)':'Response needs another try',objective:problems.find(x=>x.id===id)!.objective,rows:fieldsFor(id).map((f,i)=>[f.label,values[i]!])};
   }
   if(!exact(d,[...base,'activityId','predictions','captures','response','correct'])||!Array.isArray(d.captures)||d.captures.length>6||!Array.isArray(d.predictions)||d.predictions.length!==d.captures.length||d.predictions.some(v=>typeof v!=='string'||!v.trim()||v.length>2000)||typeof d.correct!=='boolean')throw Error('Invalid observation record.');
   const id=activityId(d.activityId),captures=await Promise.all(d.captures.map(revalidateCapture)),values=responses(id,d.response);
   assert(captures.length===activityCases[id].length&&captures.every((c,i)=>matchesCase(c,activityCases[id][i]!)),'Saved captures do not match the required activity cases.');
-  if(historical)return retained;
   const ok=gradeActivity(id,values,captures).every(Boolean);
   assert(ok===d.correct,'Saved activity result differs from regrading.');
+  if(historical)return retained;
   const rows:[string,string][]=[['Observation',record.note],...d.predictions.map((prediction,i):[string,string]=>['Prediction '+(i+1),String(prediction)]),...fieldsFor(id).map((f,i):[string,string]=>[f.label,values[i]!])];
   for(const c of captures){const model=c.run.input.modelId;if(!isModelId(model))throw Error('Unknown model.');rows.push(['Mechanism',names[model]],['Run identity',c.run.runId],['Angle (rad)',String(c.cursorSI)],['Inputs (SI)',canonicalJson(c.run.input.parametersSI)],['Assumptions','Ideal rigid mechanisms; prescribed constant rate; no loads or wear.']);}
   // Do not present imported correctQuestion credit: assistance history cannot be established by one record.

@@ -42,6 +42,10 @@ describe('M04 WP03 planar evidence and adversarial checks',()=>{
   const guidedView=await inspectNotebookRecord(rec('Formative investigation: Correct',guided));
   expect(guidedView.diagrams).toHaveLength(obsList.filter(x=>x.status==='valid').length);
   expect(guidedView.diagrams!.length).toBeLessThan(a004Cases.length);
+  const historicalGuided={...guided,contentVersion:'0.1.0-draft'};
+  expect((await inspectNotebookRecord(rec('Formative investigation: Correct',historicalGuided))).historical).toBe(true);
+  await expect(inspectNotebookRecord(rec('Formative investigation: Correct',{...historicalGuided,correct:false}))).rejects.toThrow();
+  await expect(inspectNotebookRecord(rec('Formative investigation: Try again',historicalGuided))).rejects.toThrow();
 
   const hist=await inspectNotebookRecord(rec('Paused position',{...data,contentVersion:'0.1.0-draft'}));
   expect(hist.historical).toBe(true);
