@@ -1,0 +1,5345 @@
+[
+  {
+    "id": "K04.gap.LO1.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 13,
+      "end": 13
+    },
+    "meaning": "Enumerate all unordered pairs including ground",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pair-count"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO1.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 13,
+      "end": 13
+    },
+    "meaning": "Locate direct anchors",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO1.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 13,
+      "end": 13
+    },
+    "meaning": "Distinguish structural pin from unique velocity centre",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO2.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 14,
+      "end": 14
+    },
+    "meaning": "Construct I13 using two independent Kennedy constraints",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.rubric.independence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO2.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 14,
+      "end": 14
+    },
+    "meaning": "Construct I24 using two independent Kennedy constraints",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.rubric.independence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO2.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 14,
+      "end": 14
+    },
+    "meaning": "Classify finite, infinite, unresolved and nonunique relationships",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.conditioning.unresolved"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO2.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 14,
+      "end": 14
+    },
+    "meaning": "Explain missing information",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.coincidence",
+      "K04.contract.kennedy.coincident-points"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO3.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 15,
+      "end": 15
+    },
+    "meaning": "Use finite IC and signed lever arms",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.w3",
+      "K04.contract.predict.ratio"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO3.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 15,
+      "end": 15
+    },
+    "meaning": "Predict point velocity",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO3.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 15,
+      "end": 15
+    },
+    "meaning": "Predict angular-rate ratio",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.ratio"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO3.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 15,
+      "end": 15
+    },
+    "meaning": "Compare signs and components with vector method",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.model.owner-velocity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO3.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 15,
+      "end": 15
+    },
+    "meaning": "Explain instantaneous applicability",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO4.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 16,
+      "end": 16
+    },
+    "meaning": "Distinguish nonzero translation",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.translation"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO4.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 16,
+      "end": 16
+    },
+    "meaning": "Distinguish zero relative twist",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO4.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 16,
+      "end": 16
+    },
+    "meaning": "Distinguish stationary link",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.LO4.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 16,
+      "end": 16
+    },
+    "meaning": "Explain coincident vs near-parallel construction",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.coincidence",
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Packaging transfer arm application and driving question",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "IC is velocity interpretation only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude acceleration",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude rolling/slipping higher pairs",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude general multi-link IC search",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude independent velocity solver",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.algorithm.no-solver"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude synthesis and centrode curvature",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude moving-guide slider simulation",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.scope.no-live-slider"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "Exclude collision and dynamics",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.scope.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 18,
+      "end": 18
+    },
+    "meaning": "No CAD/contact/manufacturing inference",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.roles.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 65,
+      "end": 65
+    },
+    "meaning": "Fixed groundIndex=1",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.roles.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 65,
+      "end": 65
+    },
+    "meaning": "Fixed inputIndex=2",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.roles.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 65,
+      "end": 65
+    },
+    "meaning": "O/A/B/D role consistency",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.roles.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 65,
+      "end": 65
+    },
+    "meaning": "Other inversions excluded pending scope",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.coupler.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 67,
+      "end": 67
+    },
+    "meaning": "Fixed couplerU=.5",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.coupler.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 67,
+      "end": 67
+    },
+    "meaning": "Fixed couplerV=0",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.coupler.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 67,
+      "end": 67
+    },
+    "meaning": "Read-only midpoint metadata",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.live.coupler.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 67,
+      "end": 67
+    },
+    "meaning": "No initial extra point controls",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.menu.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 70,
+      "end": 70
+    },
+    "meaning": "Default F01",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.immutable"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.menu.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 70,
+      "end": 70
+    },
+    "meaning": "F02 unseen",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.menu.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 70,
+      "end": 70
+    },
+    "meaning": "F03-F10 authorized authored examples",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.menu.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 70,
+      "end": 70
+    },
+    "meaning": "Protected classification exercises not freely exposed",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.immutable",
+      "K04.protection.immutable",
+      "K04.protection.route-protection"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Joint anchors initially on",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Construction lines only after action",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Centre labels off for unanswered construction",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-visible-leak"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Velocity overlays off for unanswered construction",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-visible-leak"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Optional coordinate grid",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Exact target table hidden until authorized",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-visible-leak"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.layers.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 71,
+      "end": 71
+    },
+    "meaning": "Display-only settings",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.tools.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 72,
+      "end": 72
+    },
+    "meaning": "Scale/zoom/pan/fit do not change physical inputs",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.scale"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.tools.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 72,
+      "end": 72
+    },
+    "meaning": "Construction tools alter attempt only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.history"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.display.tools.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 72,
+      "end": 72
+    },
+    "meaning": "Numeric coordinate entry alters attempt only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.history"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.pair.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 78,
+      "end": 78
+    },
+    "meaning": "Integer pair count",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pair-count"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.pair.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 78,
+      "end": 78
+    },
+    "meaning": "Lexicographic physical pair order",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.pair.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 78,
+      "end": 78
+    },
+    "meaning": "Role aliases",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.pair.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 78,
+      "end": 78
+    },
+    "meaning": "Structural anchor in metres or guide normal",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.pair.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 78,
+      "end": 78
+    },
+    "meaning": "Structural anchor distinct from current centre",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Signed relative u in m/s",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.relative-u"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Signed relative w in rad/s",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.relative-w"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Common origin",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.common-point"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Owner provenance",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.owners"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Six decimal display",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.numeric-vel"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.twist.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 79,
+      "end": 79
+    },
+    "meaning": "Full precision export",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.json"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Finite unique class",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.finite"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Infinite direction class",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.translation"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Nonunique zero twist class",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Unresolved class",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.unresolved"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Finite xy SI m, displayed mm two decimals",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.numeric-coord"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Infinite unit direction up to sign, four decimals",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "Angle modulo 180 degrees",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.infinite-direction"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "No finite xy for infinity",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.infinity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.centre.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 80,
+      "end": 80
+    },
+    "meaning": "No numeric centre for nonunique or unresolved",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.nonunique",
+      "K04.contract.conditioning.unresolved"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Intersect-finite",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.intersection"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Parallel-distinct",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.parallel"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Coincident-underdetermined",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.coincidence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Undefined-line",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.coincident-points"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Unresolved-conditioning",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.unresolved"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Not-applicable",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Two named source triples",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.labels"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Normalized line coefficients and directions",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.normalize"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Determinant",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.construction.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 81,
+      "end": 81
+    },
+    "meaning": "Residuals",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.bound"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Signed point velocity components",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Signed angular rates",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.w3",
+      "K04.contract.predict.ratio"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Dimensionless ratio",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.ratio"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Reference pair and point",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Method applicability",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.zero-arm"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Six decimal velocity/rate display",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.numeric-vel"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Four decimal ratio display",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.numeric-ratio"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "True zero explicit",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.prediction.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 82,
+      "end": 82
+    },
+    "meaning": "Zero vector bearing N/A",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.zero-direction"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Signed owner v_A",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Signed owner v_B",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Signed owner w2",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Signed owner w3",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Signed owner w4",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Differences with correct units",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "Exact query identity",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.owner-identity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.owner.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 83,
+      "end": 83
+    },
+    "meaning": "No owner comparison in static or blocked live case",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.no-query",
+      "K04.contract.live.no-override"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.diagnostics.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 84,
+      "end": 84
+    },
+    "meaning": "Per-quantity S2 validity",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.diagnostics.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 84,
+      "end": 84
+    },
+    "meaning": "Conditioning indicators",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.diagnostics.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 84,
+      "end": 84
+    },
+    "meaning": "Upstream event codes",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.diagnostics.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 84,
+      "end": 84
+    },
+    "meaning": "Exact cursor and branch",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.cursor",
+      "K04.contract.live.branch"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.diagnostics.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 84,
+      "end": 84
+    },
+    "meaning": "Separate structural geometry from verified twist",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.geometry-not-twist"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Explicit applicability enum",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "No NaN/Infinity JSON",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.csv"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Failure null and S2 status/reason",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "True zero only when valid",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.zero-proof"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Omit coordinates for infinity/nonunique",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.infinity",
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Omit normalized direction for nonunique",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Static nonunique need not be run failure",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.output.validity.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 86,
+      "end": 86
+    },
+    "meaning": "Missing owner is failure, not physical zero twist",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.unavailable"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Packaging gripper driving question",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.gap.scope.01"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Frame counts as one link",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.pair-count"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Pin permits rotation",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Straight guide permits translation",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Velocity direction and magnitude",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "World x right CCW positive",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.model.world"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Permanent shaft axis vs moving coupler IC",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.intro.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 104,
+      "end": 104
+    },
+    "meaning": "Four-bar entry exercise",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Six unordered pairs including frame",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.pair-count"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Iij=Iji",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.swap"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Joint uniqueness conditional",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "OA and DB construction for I13",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.activity.A002.F01.line123",
+      "K04.activity.A002.F01.line134"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "OD and AB construction for I24",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.activity.A002.F01.line124",
+      "K04.activity.A002.F01.line234"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Independent triple groups",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.independence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Off-mechanism finite centre",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.offscreen"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Infinity represented by direction",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.infinity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Velocity perpendicular to radius",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.velocity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Instantaneous speed proportional to radius",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.speed"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.11",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Subtract relative fields",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.twist.relative-u",
+      "K04.contract.twist.relative-w"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.12",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Translation uniform nonzero velocity",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.translation"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.13",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Stopped body no unique centre",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.14",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Coincident lines underdetermine",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.coincidence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.15",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Zero vector has no direction",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.zero-direction"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.16",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Near-parallel not parallel",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.17",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "No acceleration by fixed IC",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.concepts.18",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 108,
+      "end": 108
+    },
+    "meaning": "Predict equal angular rates with nonzero relative translation before reveal",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.assessment.P003.F03.equal-rate-different-field"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D01 equal-aspect F01 diagram with pins, roles, dimensions",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D02 two independent labelled Kennedy layers",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D03 guide/block, translation arrows, normal infinity",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D04 parallel, coincident and near-parallel coordinate examples",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D05 stationary rocker and structural anchor distinction",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "D06 two moving fields at common spatial point",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.figures.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 110,
+      "end": 110
+    },
+    "meaning": "Original figures deferred Phase B; no existing asset claimed",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Explicit Explore entry before outputs",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Return preserves attempt",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Return preserves exposure",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-erasure"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Phase A static previews only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.immutable"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Live blocked pending approved owner APIs",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.owner-identity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.explore.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 121,
+      "end": 121
+    },
+    "meaning": "Conceptual tasks no fabricated measurement",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.no-query"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "Original authored problems not faculty approved",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.scope.rights"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "SI and display conversion",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.model.world",
+      "K04.contract.rubric.scale"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "Progressive reveal",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "Unseen initial answer empty",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-visible-leak"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "Immutable case ID/version",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.immutable"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.solve.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 125,
+      "end": 125
+    },
+    "meaning": "No live availability claim",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.owner-identity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Pair count formula",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.pair-count"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Pin anchor zero relative velocity, uniqueness conditional",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.pin"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Kennedy collinearity of defined centres",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.kennedy.det"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Signed perpendicular finite velocity",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.velocity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Translation infinity direction",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.translation"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Zero twist nonunique",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.twist.nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Distinct parallel vs coincident",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Far finite conditioning",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "K01 signed cross-check only when admitted",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.model.owner-velocity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "K05/K06 own acceleration",
+    "disposition": "candidate-shared-scientific-meaning",
+    "relation": "concept/summary restates science; retain occurrence and require reviewer confirmation before merging",
+    "targets": [
+      "K04.contract.predict.no-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.11",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Exact pair/frame/class/unit table",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.summary.12",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 154,
+      "end": 154
+    },
+    "meaning": "Next K05 subject to availability",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "Preserve reported Fraction reference and script/result identities",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "Exact source coordinates, not owner pose",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "Independent differentiated loop and line intersections",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "Exact residual assertions are historical, not native",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "Preserve reversal/reflection/stop/singular/translation/near-parallel/swapped cases",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.historical.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 178,
+      "end": 178
+    },
+    "meaning": "No live sweep or K01 owner execution claim",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "Exact authored static coordinates",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.static.immutable"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "Geometric diagnostic not physical twist",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.geometry-not-twist"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "F11-F16 reserved and faculty approval pending",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.immutable",
+      "K04.contract.scope.rights"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "F01-F03/F07 lattice compatibility arithmetic only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.lengths"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "F05 singular teaching not derivative fixture",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.fixture.F05.owner.admission"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "No covert domain expansion",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.no-override"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "I14 stationary anchor not unique",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.fixture.F07.pair.14.class"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "Future comparison at exact owner query",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.owner-identity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.static.admission.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 205,
+      "end": 205
+    },
+    "meaning": "Offline F01 loop comparison not K01 runtime",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.model.owner-velocity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "A001",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.activity.A001.F01.select-frame",
+      "K04.activity.A001.F01.four-anchors",
+      "K04.activity.A001.F01.six-pairs",
+      "K04.activity.A001.F01.feedback-repeat",
+      "K04.activity.A001.F01.feedback-frame",
+      "K04.activity.A001.F01.save-observation",
+      "K04.activity.A001.F01.five-link-transfer"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "P001",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P001.F01.pair-labels",
+      "K04.assessment.P001.F01.anchor12",
+      "K04.assessment.P001.F01.anchor23",
+      "K04.assessment.P001.F01.anchor34",
+      "K04.assessment.P001.F01.anchor14",
+      "K04.assessment.P001.F01.line-OA",
+      "K04.assessment.P001.F01.line-DB",
+      "K04.assessment.P001.F01.I13-x",
+      "K04.assessment.P001.F01.I13-y",
+      "K04.assessment.P001.F01.I24-x",
+      "K04.assessment.P001.F01.I24-y",
+      "K04.assessment.P001.F01.ratio",
+      "K04.assessment.P001.F01.w4",
+      "K04.assessment.P001.F01.vA-x",
+      "K04.assessment.P001.F01.vA-y",
+      "K04.assessment.P001.F01.lever-x",
+      "K04.assessment.P001.F01.lever-y",
+      "K04.assessment.P001.F01.Jlever-x",
+      "K04.assessment.P001.F01.Jlever-y",
+      "K04.assessment.P001.F01.w3",
+      "K04.assessment.P001.F01.vB-x",
+      "K04.assessment.P001.F01.vB-y",
+      "K04.assessment.P001.F01.speed",
+      "K04.assessment.P001.F01.common-Q-velocity",
+      "K04.assessment.P001.F01.rotation-sense",
+      "K04.assessment.P001.F01.instantaneous-not-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "P002",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P002.F02.anchor12",
+      "K04.assessment.P002.F02.anchor23",
+      "K04.assessment.P002.F02.anchor34",
+      "K04.assessment.P002.F02.anchor14",
+      "K04.assessment.P002.F02.I13-x",
+      "K04.assessment.P002.F02.I13-y",
+      "K04.assessment.P002.F02.I24-x",
+      "K04.assessment.P002.F02.I24-y",
+      "K04.assessment.P002.F02.ratio",
+      "K04.assessment.P002.F02.w4",
+      "K04.assessment.P002.F02.vA-x",
+      "K04.assessment.P002.F02.vA-y",
+      "K04.assessment.P002.F02.w3",
+      "K04.assessment.P002.F02.vB-x",
+      "K04.assessment.P002.F02.vB-y",
+      "K04.assessment.P002.F02.outside-pivot-sign"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "P007",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P007.F11.pair12",
+      "K04.assessment.P007.F11.pair13",
+      "K04.assessment.P007.F11.pair14",
+      "K04.assessment.P007.F11.pair23",
+      "K04.assessment.P007.F11.pair24",
+      "K04.assessment.P007.F11.pair34",
+      "K04.assessment.P007.F11.anchor12",
+      "K04.assessment.P007.F11.anchor23",
+      "K04.assessment.P007.F11.anchor34",
+      "K04.assessment.P007.F11.anchor14"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "F01",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F01"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "F02",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F02"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "F11",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F11"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO1.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 215,
+      "end": 215
+    },
+    "meaning": "Pair inventory and anchor/zero distinction",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "A002",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.activity.A002.F01.predict-I13",
+      "K04.activity.A002.F01.line123",
+      "K04.activity.A002.F01.line134",
+      "K04.activity.A002.F01.place-I13",
+      "K04.activity.A002.F01.line124",
+      "K04.activity.A002.F01.line234",
+      "K04.activity.A002.F01.place-I24",
+      "K04.activity.A002.F01.record-coordinates",
+      "K04.activity.A002.F01.grade-independence",
+      "K04.activity.A002.F01.grade-centre",
+      "K04.activity.A002.F01.feedback-triple",
+      "K04.activity.A002.F01.offsheet-transfer",
+      "K04.activity.A002.F03.predict-parallel",
+      "K04.activity.A002.F03.explain-infinity",
+      "K04.activity.A002.F05.predict-coincident",
+      "K04.activity.A002.F05.explain-information-lost"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "P001",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P001.F01.pair-labels",
+      "K04.assessment.P001.F01.anchor12",
+      "K04.assessment.P001.F01.anchor23",
+      "K04.assessment.P001.F01.anchor34",
+      "K04.assessment.P001.F01.anchor14",
+      "K04.assessment.P001.F01.line-OA",
+      "K04.assessment.P001.F01.line-DB",
+      "K04.assessment.P001.F01.I13-x",
+      "K04.assessment.P001.F01.I13-y",
+      "K04.assessment.P001.F01.I24-x",
+      "K04.assessment.P001.F01.I24-y",
+      "K04.assessment.P001.F01.ratio",
+      "K04.assessment.P001.F01.w4",
+      "K04.assessment.P001.F01.vA-x",
+      "K04.assessment.P001.F01.vA-y",
+      "K04.assessment.P001.F01.lever-x",
+      "K04.assessment.P001.F01.lever-y",
+      "K04.assessment.P001.F01.Jlever-x",
+      "K04.assessment.P001.F01.Jlever-y",
+      "K04.assessment.P001.F01.w3",
+      "K04.assessment.P001.F01.vB-x",
+      "K04.assessment.P001.F01.vB-y",
+      "K04.assessment.P001.F01.speed",
+      "K04.assessment.P001.F01.common-Q-velocity",
+      "K04.assessment.P001.F01.rotation-sense",
+      "K04.assessment.P001.F01.instantaneous-not-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "P002",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P002.F02.anchor12",
+      "K04.assessment.P002.F02.anchor23",
+      "K04.assessment.P002.F02.anchor34",
+      "K04.assessment.P002.F02.anchor14",
+      "K04.assessment.P002.F02.I13-x",
+      "K04.assessment.P002.F02.I13-y",
+      "K04.assessment.P002.F02.I24-x",
+      "K04.assessment.P002.F02.I24-y",
+      "K04.assessment.P002.F02.ratio",
+      "K04.assessment.P002.F02.w4",
+      "K04.assessment.P002.F02.vA-x",
+      "K04.assessment.P002.F02.vA-y",
+      "K04.assessment.P002.F02.w3",
+      "K04.assessment.P002.F02.vB-x",
+      "K04.assessment.P002.F02.vB-y",
+      "K04.assessment.P002.F02.outside-pivot-sign"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "P008",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P008.F11.line123",
+      "K04.assessment.P008.F11.line134",
+      "K04.assessment.P008.F11.line124",
+      "K04.assessment.P008.F11.line234",
+      "K04.assessment.P008.F11.I13-x",
+      "K04.assessment.P008.F11.I13-y",
+      "K04.assessment.P008.F11.I24-x",
+      "K04.assessment.P008.F11.I24-y",
+      "K04.assessment.P008.F11.actual-history"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "F01",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F01"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "F02",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F02"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "F03",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F03"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "F05",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F05"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "V04",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "V04.zero",
+      "V04.eps001",
+      "V04.eps1e8",
+      "V04.neg001"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO2.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 216,
+      "end": 216
+    },
+    "meaning": "Actual lines and classifications",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "A003",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.activity.A003.F01.unaided-check",
+      "K04.activity.A003.F01.predict-sense",
+      "K04.activity.A003.F01.directed-lengths",
+      "K04.activity.A003.F01.ratio",
+      "K04.activity.A003.F01.predict-B",
+      "K04.activity.A003.F01.submit-w3",
+      "K04.activity.A003.F01.submit-w4",
+      "K04.activity.A003.F01.submit-vB-x",
+      "K04.activity.A003.F01.submit-vB-y",
+      "K04.activity.A003.F01.compare-reference",
+      "K04.activity.A003.F01.instantaneous-explanation",
+      "K04.activity.A003.F01.sign-feedback",
+      "K04.activity.A003.F01.frame-feedback",
+      "K04.activity.A003.F02.unseen-practice"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "P001",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P001.F01.pair-labels",
+      "K04.assessment.P001.F01.anchor12",
+      "K04.assessment.P001.F01.anchor23",
+      "K04.assessment.P001.F01.anchor34",
+      "K04.assessment.P001.F01.anchor14",
+      "K04.assessment.P001.F01.line-OA",
+      "K04.assessment.P001.F01.line-DB",
+      "K04.assessment.P001.F01.I13-x",
+      "K04.assessment.P001.F01.I13-y",
+      "K04.assessment.P001.F01.I24-x",
+      "K04.assessment.P001.F01.I24-y",
+      "K04.assessment.P001.F01.ratio",
+      "K04.assessment.P001.F01.w4",
+      "K04.assessment.P001.F01.vA-x",
+      "K04.assessment.P001.F01.vA-y",
+      "K04.assessment.P001.F01.lever-x",
+      "K04.assessment.P001.F01.lever-y",
+      "K04.assessment.P001.F01.Jlever-x",
+      "K04.assessment.P001.F01.Jlever-y",
+      "K04.assessment.P001.F01.w3",
+      "K04.assessment.P001.F01.vB-x",
+      "K04.assessment.P001.F01.vB-y",
+      "K04.assessment.P001.F01.speed",
+      "K04.assessment.P001.F01.common-Q-velocity",
+      "K04.assessment.P001.F01.rotation-sense",
+      "K04.assessment.P001.F01.instantaneous-not-acceleration"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "P002",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P002.F02.anchor12",
+      "K04.assessment.P002.F02.anchor23",
+      "K04.assessment.P002.F02.anchor34",
+      "K04.assessment.P002.F02.anchor14",
+      "K04.assessment.P002.F02.I13-x",
+      "K04.assessment.P002.F02.I13-y",
+      "K04.assessment.P002.F02.I24-x",
+      "K04.assessment.P002.F02.I24-y",
+      "K04.assessment.P002.F02.ratio",
+      "K04.assessment.P002.F02.w4",
+      "K04.assessment.P002.F02.vA-x",
+      "K04.assessment.P002.F02.vA-y",
+      "K04.assessment.P002.F02.w3",
+      "K04.assessment.P002.F02.vB-x",
+      "K04.assessment.P002.F02.vB-y",
+      "K04.assessment.P002.F02.outside-pivot-sign"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "P005",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P005.F08.I-x",
+      "K04.assessment.P005.F08.I-y",
+      "K04.assessment.P005.F08.speed",
+      "K04.assessment.P005.F08.downward",
+      "K04.assessment.P005.F07.w3",
+      "K04.assessment.P005.F07.w4",
+      "K04.assessment.P005.F07.I13-x",
+      "K04.assessment.P005.F07.I13-y",
+      "K04.assessment.P005.F07.I24-x",
+      "K04.assessment.P005.F07.I24-y",
+      "K04.assessment.P005.F07.I14-class",
+      "K04.assessment.P005.F07.D-structural-anchor",
+      "K04.assessment.P005.F07.B-zero-direction"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "P006",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P006.F09.u-x",
+      "K04.assessment.P006.F09.u-y",
+      "K04.assessment.P006.F09.w",
+      "K04.assessment.P006.F09.I-x",
+      "K04.assessment.P006.F09.I-y",
+      "K04.assessment.P006.F09.v-x",
+      "K04.assessment.P006.F09.v-y",
+      "K04.assessment.P006.F09.abs2-x",
+      "K04.assessment.P006.F09.abs2-y",
+      "K04.assessment.P006.F09.abs3-x",
+      "K04.assessment.P006.F09.abs3-y",
+      "K04.assessment.P006.F09.swapped-reference"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "P009",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P009.F11.ratio",
+      "K04.assessment.P009.F11.w3",
+      "K04.assessment.P009.F11.w4",
+      "K04.assessment.P009.F11.vB-x",
+      "K04.assessment.P009.F11.vB-y",
+      "K04.assessment.P009.F11.directed-sign",
+      "K04.assessment.P009.F12.w",
+      "K04.assessment.P009.F12.I-x",
+      "K04.assessment.P009.F12.I-y",
+      "K04.assessment.P009.F12.v-x",
+      "K04.assessment.P009.F12.v-y",
+      "K04.assessment.P009.F12.reference-frame"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F01",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F01"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F02",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F02"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F08",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F08"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F09",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F09"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.11",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F11",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F11"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.12",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "F12",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F12"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.13",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "V01",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "V01"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.14",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "V02",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "V02"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO3.15",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 217,
+      "end": 217
+    },
+    "meaning": "Signed equality and future owner comparison",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "A004",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.activity.A004.F04.predict-motion",
+      "K04.activity.A004.F04.classify-infinite",
+      "K04.activity.A004.F04.explain-direction",
+      "K04.activity.A004.F06.predict-zero",
+      "K04.activity.A004.F06.classify-nonunique",
+      "K04.activity.A004.F06.explain-ambiguity",
+      "K04.activity.A004.F07.stationary-link",
+      "K04.activity.A004.F07.anchor-not-centre",
+      "K04.activity.A004.F08.finite-centre",
+      "K04.activity.A004.F08.signed-velocity",
+      "K04.activity.A004.F09.moving-pair",
+      "K04.activity.A004.F09.absolute-vs-relative"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "P003",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P003.F03.I13-class",
+      "K04.assessment.P003.F03.I13-direction-x",
+      "K04.assessment.P003.F03.I13-direction-y",
+      "K04.assessment.P003.F03.I24-class",
+      "K04.assessment.P003.F03.I24-direction-x",
+      "K04.assessment.P003.F03.I24-direction-y",
+      "K04.assessment.P003.F03.w3",
+      "K04.assessment.P003.F03.w4",
+      "K04.assessment.P003.F03.vA-x",
+      "K04.assessment.P003.F03.vA-y",
+      "K04.assessment.P003.F03.vB-x",
+      "K04.assessment.P003.F03.vB-y",
+      "K04.assessment.P003.F03.equal-rate-different-field",
+      "K04.assessment.P003.F04.translation-class",
+      "K04.assessment.P003.F04.normal-x",
+      "K04.assessment.P003.F04.normal-y",
+      "K04.assessment.P003.F06.stop-nonunique"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "P004",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P004.F10.normal-x",
+      "K04.assessment.P004.F10.normal-y",
+      "K04.assessment.P004.F10.velocity-x",
+      "K04.assessment.P004.F10.velocity-y",
+      "K04.assessment.P004.F10.unoriented-direction",
+      "K04.assessment.P004.F05.coincident-class",
+      "K04.assessment.P004.F05.additional-constraint"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "P005",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P005.F08.I-x",
+      "K04.assessment.P005.F08.I-y",
+      "K04.assessment.P005.F08.speed",
+      "K04.assessment.P005.F08.downward",
+      "K04.assessment.P005.F07.w3",
+      "K04.assessment.P005.F07.w4",
+      "K04.assessment.P005.F07.I13-x",
+      "K04.assessment.P005.F07.I13-y",
+      "K04.assessment.P005.F07.I24-x",
+      "K04.assessment.P005.F07.I24-y",
+      "K04.assessment.P005.F07.I14-class",
+      "K04.assessment.P005.F07.D-structural-anchor",
+      "K04.assessment.P005.F07.B-zero-direction"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "P006",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P006.F09.u-x",
+      "K04.assessment.P006.F09.u-y",
+      "K04.assessment.P006.F09.w",
+      "K04.assessment.P006.F09.I-x",
+      "K04.assessment.P006.F09.I-y",
+      "K04.assessment.P006.F09.v-x",
+      "K04.assessment.P006.F09.v-y",
+      "K04.assessment.P006.F09.abs2-x",
+      "K04.assessment.P006.F09.abs2-y",
+      "K04.assessment.P006.F09.abs3-x",
+      "K04.assessment.P006.F09.abs3-y",
+      "K04.assessment.P006.F09.swapped-reference"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "P010",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-activity/problem, not duplicate",
+    "targets": [
+      "K04.assessment.P010.F13.class",
+      "K04.assessment.P010.F13.direction-x",
+      "K04.assessment.P010.F13.direction-y",
+      "K04.assessment.P010.F13.explanation",
+      "K04.assessment.P010.F14.class",
+      "K04.assessment.P010.F14.explanation",
+      "K04.assessment.P010.F15.construction-class",
+      "K04.assessment.P010.F15.explanation",
+      "K04.assessment.P010.F16.class",
+      "K04.assessment.P010.F16.x",
+      "K04.assessment.P010.F16.y",
+      "K04.assessment.P010.F16.exact-algebra-not-drawing"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F03",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F03"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F04",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F04"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F05",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F05"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F06",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F06"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.11",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F07",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F07"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.12",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F10",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F10"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.13",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F13",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F13"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.14",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F14",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F14"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.15",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F15",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F15"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.16",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "F16",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "F16"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.17",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "V03",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "V03"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.18",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "V04",
+    "disposition": "objective-trace-edge",
+    "relation": "objective-to-case identity, not duplicate",
+    "targets": [
+      "V04.zero",
+      "V04.eps001",
+      "V04.eps1e8",
+      "V04.neg001"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.trace.LO4.19",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 218,
+      "end": 218
+    },
+    "meaning": "Stationary/translation/underdetermined",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Verify every answer and figure before T1",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Complete owner invalid/domain boundary predicates",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Complete source coverage disposition",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Exact point provenance",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.owner-identity"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Branch/sign/reversal",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Pin equality",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.pin-residual"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Kennedy determinant",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.kennedy.det"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Centre residual",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Finite offviewport",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.offscreen"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.10",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Zero vector",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.zero"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.11",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Near-parallel perturbation",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.line-warning"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.12",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Exact zero certificates",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.zero-proof"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.13",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Unknown owner/invalid/stale blocks grade/export",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.edit",
+      "K04.contract.live.no-override"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.14",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Exact owner event identity",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.15",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Adjacent represented coordinates",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.16",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Seam",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.17",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "No automatic traversal",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.algorithm.no-snap"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.18",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Deferred shared coarse/fine nodes",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.19",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Cap failure",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.sampling.cap-failure"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.20",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Event inclusion",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.21",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "No interpolation",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.algorithm.no-snap"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.22",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "No cross-branch",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.branch"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.23",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Concrete owner inputs and bounds",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.enclosures"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.24",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "First-run guided scenario",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.25",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Actual construction history grade",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.history"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.26",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Line/anchor selection",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.drawing.anchor"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.27",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Offscreen fit",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.offscreen"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.28",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Infinity/nonunique captions",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.ui.infinity",
+      "K04.contract.drawing.zero"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.29",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Coincident/undefined lines",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.drawing.coincident",
+      "K04.contract.drawing.invalid-line"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.30",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Invalid edit/recovery",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.edit"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.31",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Undo/reset",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.tools.undo",
+      "K04.contract.tools.reset"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.32",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Visual/nonvisual/export leakage",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-visible-leak",
+      "K04.protection.export-protection"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.33",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Reveal persistence",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.protection.no-erasure"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.34",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Keyboard only",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.tools.keyboard"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.35",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Touch/mobile",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.36",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "U2 viewports/reflow/themes",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.37",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Table/diagram/query parity",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.single-query"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.38",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Save/reload",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.save"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.39",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Import tamper rejection",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.import"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.40",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "No false mastery",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.local-mastery"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.41",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Actual production browsers/device",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.42",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Storage failure",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.save"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.43",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "Privacy/rights/performance",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.evidence.privacy",
+      "K04.contract.scope.rights"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.future.tests.44",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 220,
+      "end": 220
+    },
+    "meaning": "No learning gain claim",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.T4.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 234,
+      "end": 234
+    },
+    "meaning": "Release blocked",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.T4.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 234,
+      "end": 234
+    },
+    "meaning": "No preview promotion",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.T4.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 234,
+      "end": 234
+    },
+    "meaning": "No CI dispatch",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.T4.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 234,
+      "end": 234
+    },
+    "meaning": "No deployment",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.01",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "K1-02/07 policy repair draft only; owner certificates/live blocked",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.conditioning.enclosures"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.02",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "K1-08 exact point policy draft; boundary/seam tests blocked",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.live.cursor"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.03",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "K1-09 rubric draft; native assessment blocked",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.rubric.history"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.04",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "K1-10 private ledger/rights blocked",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.05",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "K1-12 T0/T1/Phase B blocked",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.gate.phaseB",
+      "K04.contract.gate.faculty"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.06",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "No finding closure",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.07",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "Coordinator review only",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.08",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "No Phase B/merge/CI/deployment/production acceptance",
+    "disposition": "linked-distinct-context",
+    "relation": "related existing obligation; context/output/teaching/test remains separately traceable",
+    "targets": [
+      "K04.contract.gate.phaseB"
+    ],
+    "authority": "draft",
+    "migrationApproved": false
+  },
+  {
+    "id": "K04.gap.gate.K1.09",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 236,
+      "end": 236
+    },
+    "meaning": "Future SSOT revisions only with authority",
+    "disposition": "retain-distinct-provisional",
+    "relation": "no proven equivalence",
+    "targets": [],
+    "authority": "draft",
+    "migrationApproved": false
+  }
+]

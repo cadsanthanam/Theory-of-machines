@@ -1,0 +1,4606 @@
+[
+  {
+    "id": "K04.gap.LO1.01.link.K04.contract.kennedy.pair-count",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO1.02.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO1.03.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.01.link.K04.contract.kennedy.line",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.01.link.K04.contract.kennedy.intersection",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.01.link.K04.contract.rubric.independence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.02.link.K04.contract.kennedy.line",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.02.link.K04.contract.kennedy.intersection",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.02.link.K04.contract.rubric.independence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.03.link.K04.contract.twist.finite",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.03.link.K04.contract.twist.translation",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.03.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.03.link.K04.contract.conditioning.unresolved",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.04.link.K04.contract.kennedy.coincidence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO2.04.link.K04.contract.kennedy.coincident-points",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.01.link.K04.contract.predict.w3",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.01.link.K04.contract.predict.ratio",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.02.link.K04.contract.predict.vB3",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.02.link.K04.contract.predict.vB4",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.03.link.K04.contract.predict.ratio",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.04.link.K04.contract.model.owner-velocity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO3.05.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO4.01.link.K04.contract.twist.translation",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO4.02.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO4.03.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO4.04.link.K04.contract.kennedy.coincidence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.LO4.04.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.scope.02.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.scope.03.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.scope.06.link.K04.contract.algorithm.no-solver",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.scope.08.link.K04.contract.scope.no-live-slider",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.menu.01.link.K04.contract.static.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.menu.04.link.K04.contract.static.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.menu.04.link.K04.protection.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.menu.04.link.K04.protection.route-protection",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.layers.03.link.K04.protection.no-visible-leak",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.layers.04.link.K04.protection.no-visible-leak",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.layers.06.link.K04.protection.no-visible-leak",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.tools.01.link.K04.contract.rubric.scale",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.tools.02.link.K04.contract.evidence.history",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.display.tools.03.link.K04.contract.evidence.history",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.pair.01.link.K04.contract.kennedy.pair-count",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.pair.05.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.01.link.K04.contract.twist.relative-u",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.02.link.K04.contract.twist.relative-w",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.03.link.K04.contract.twist.common-point",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.04.link.K04.contract.evidence.owners",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.05.link.K04.contract.rubric.numeric-vel",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.twist.06.link.K04.contract.evidence.json",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.01.link.K04.contract.twist.finite",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.02.link.K04.contract.twist.translation",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.03.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.04.link.K04.contract.conditioning.unresolved",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.05.link.K04.contract.rubric.numeric-coord",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.07.link.K04.contract.rubric.infinite-direction",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.08.link.K04.contract.ui.infinity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.09.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.centre.09.link.K04.contract.conditioning.unresolved",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.01.link.K04.contract.kennedy.intersection",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.02.link.K04.contract.kennedy.parallel",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.03.link.K04.contract.kennedy.coincidence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.04.link.K04.contract.kennedy.coincident-points",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.05.link.K04.contract.conditioning.unresolved",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.07.link.K04.contract.rubric.labels",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.08.link.K04.contract.kennedy.normalize",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.09.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.construction.10.link.K04.contract.conditioning.bound",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.01.link.K04.contract.predict.vB3",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.01.link.K04.contract.predict.vB4",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.02.link.K04.contract.predict.w3",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.02.link.K04.contract.predict.ratio",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.03.link.K04.contract.predict.ratio",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.05.link.K04.contract.predict.ratio-denominator",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.05.link.K04.contract.predict.zero-arm",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.06.link.K04.contract.rubric.numeric-vel",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.07.link.K04.contract.rubric.numeric-ratio",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.prediction.09.link.K04.contract.twist.zero-direction",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.owner.07.link.K04.contract.live.owner-identity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.owner.08.link.K04.contract.static.no-query",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.owner.08.link.K04.contract.live.no-override",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.diagnostics.02.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.diagnostics.04.link.K04.contract.live.cursor",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.diagnostics.04.link.K04.contract.live.branch",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.diagnostics.05.link.K04.contract.kennedy.geometry-not-twist",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.02.link.K04.contract.evidence.csv",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.04.link.K04.contract.conditioning.zero-proof",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.05.link.K04.contract.ui.infinity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.05.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.06.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.output.validity.08.link.K04.contract.twist.unavailable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.intro.01.link.K04.gap.scope.01",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.intro.02.link.K04.contract.kennedy.pair-count",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.intro.06.link.K04.contract.model.world",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.intro.07.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.01.link.K04.contract.kennedy.pair-count",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.01.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.02.link.K04.contract.twist.swap",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.02.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.03.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.03.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.04.link.K04.activity.A002.F01.line123",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.04.link.K04.activity.A002.F01.line134",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.05.link.K04.activity.A002.F01.line124",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.05.link.K04.activity.A002.F01.line234",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.06.link.K04.contract.rubric.independence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.07.link.K04.contract.ui.offscreen",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.08.link.K04.contract.ui.infinity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.09.link.K04.contract.twist.velocity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.10.link.K04.contract.twist.speed",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.10.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.11.link.K04.contract.twist.relative-u",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.11.link.K04.contract.twist.relative-w",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.12.link.K04.contract.twist.translation",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.12.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.13.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.13.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.14.link.K04.contract.kennedy.coincidence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.14.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.15.link.K04.contract.twist.zero-direction",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.15.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.16.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.17.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.17.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.concepts.18.link.K04.assessment.P003.F03.equal-rate-different-field",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.explore.03.link.K04.protection.no-erasure",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.explore.04.link.K04.contract.static.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.explore.05.link.K04.contract.live.owner-identity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.explore.06.link.K04.contract.static.no-query",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.01.link.K04.contract.scope.rights",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.02.link.K04.contract.model.world",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.02.link.K04.contract.rubric.scale",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.04.link.K04.protection.no-visible-leak",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.05.link.K04.contract.static.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.solve.06.link.K04.contract.live.owner-identity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.01.link.K04.contract.kennedy.pair-count",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.01.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.02.link.K04.contract.kennedy.pin",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.02.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.03.link.K04.contract.kennedy.det",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.03.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.04.link.K04.contract.twist.velocity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.04.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.05.link.K04.contract.twist.translation",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.05.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.06.link.K04.contract.twist.nonunique",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.06.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.07.link.K04.contract.kennedy.parallel",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.07.link.K04.contract.kennedy.coincidence",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.08.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.09.link.K04.contract.model.owner-velocity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.10.link.K04.contract.predict.no-acceleration",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.summary.10.duplicate-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.01.link.K04.contract.static.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.02.link.K04.contract.kennedy.geometry-not-twist",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.03.link.K04.protection.immutable",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.03.link.K04.contract.scope.rights",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.04.link.K04.contract.live.lengths",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.05.link.K04.fixture.F05.owner.admission",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.06.link.K04.contract.live.no-override",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.07.link.K04.fixture.F07.pair.14.class",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.08.link.K04.contract.live.owner-identity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.static.admission.09.link.K04.contract.model.owner-velocity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.01.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.02.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.03.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.04.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.05.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.06.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO1.07.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.01.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.02.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.03.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.04.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.05.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.06.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.07.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.08.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO2.09.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.01.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.02.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.03.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.04.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.05.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.06.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.07.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.08.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.09.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.10.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.11.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.12.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.13.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO3.14.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.01.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.02.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.03.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.04.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.05.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.06.trace-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.07.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.08.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.09.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.10.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.11.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.12.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.13.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.14.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.15.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.16.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.17.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.trace.LO4.18.case-target",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.04.link.K04.contract.live.owner-identity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.06.link.K04.contract.conditioning.pin-residual",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.07.link.K04.contract.kennedy.det",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.08.link.K04.contract.conditioning.twist-residual",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.09.link.K04.contract.ui.offscreen",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.10.link.K04.contract.ui.zero",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.11.link.K04.contract.conditioning.line-warning",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.12.link.K04.contract.conditioning.zero-proof",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.13.link.K04.contract.evidence.edit",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.13.link.K04.contract.live.no-override",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.17.link.K04.contract.algorithm.no-snap",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.19.link.K04.contract.sampling.cap-failure",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.21.link.K04.contract.algorithm.no-snap",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.22.link.K04.contract.live.branch",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.23.link.K04.contract.conditioning.enclosures",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.25.link.K04.contract.rubric.history",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.26.link.K04.contract.drawing.anchor",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.27.link.K04.contract.ui.offscreen",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.28.link.K04.contract.ui.infinity",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.28.link.K04.contract.drawing.zero",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.29.link.K04.contract.drawing.coincident",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.29.link.K04.contract.drawing.invalid-line",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.30.link.K04.contract.evidence.edit",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.31.link.K04.contract.tools.undo",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.31.link.K04.contract.tools.reset",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.32.link.K04.protection.no-visible-leak",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.32.link.K04.protection.export-protection",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.33.link.K04.protection.no-erasure",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.34.link.K04.contract.tools.keyboard",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.37.link.K04.contract.evidence.single-query",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.38.link.K04.contract.evidence.save",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.39.link.K04.contract.evidence.import",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.40.link.K04.contract.evidence.local-mastery",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.42.link.K04.contract.evidence.save",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.43.link.K04.contract.evidence.privacy",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.future.tests.43.link.K04.contract.scope.rights",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.01.link.K04.contract.conditioning.enclosures",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.02.link.K04.contract.live.cursor",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.03.link.K04.contract.rubric.history",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.04.link.K04.contract.scope.source-ledger",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.05.link.K04.contract.gate.phaseB",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.05.link.K04.contract.gate.faculty",
+    "pass": true
+  },
+  {
+    "id": "K04.gap.gate.K1.08.link.K04.contract.gate.phaseB",
+    "pass": true
+  },
+  {
+    "id": "gap-identities-preserved",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.4f212ca1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.d9a9159b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.4ecd72b1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.5e0bc9d5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.58e7fe1e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.167203b2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.d516567a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.7d947260.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.954c941b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.6bb369c2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.78f2ebc5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.4d35cfb5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.claim.c89b6071.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1eeee45b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.9dfe315e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.b2acb677.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.cff13fd0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.a07030fa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.886629f3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1a7f0be6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.ce07aaab.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.8c370a34.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.5415a016.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.b35d708d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1ec4fdb6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.265bba9b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.82329c62.objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.82329c62.observable-success.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.82329c62.objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.82329c62.observable-success.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.82329c62.objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.82329c62.observable-success.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.82329c62.objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.82329c62.observable-success.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.f5f6b5cb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.e1605b3f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.70674a5d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.e64667a7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.04fd1fc3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.8a2fad8c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.46921295.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.061282d5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d168f371.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.c9ad95e6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.2534cffc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.a0afbe61.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.56859319.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.99fe0c3e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.b050bd26.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.fd3b8f87.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.db8a6723.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.81e730d3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.54a3ca1b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.656dae43.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.be33b1ba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.67e4f85d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.189b39d1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.8a956ca0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.dd3a0019.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.de32911a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.df03166d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.a744b207.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.feb13840.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.b19d2c13.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d716c844.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.9d3c86c2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.ef1fd1ff.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.1d8aba35.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.9189cc81.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.1c9d42f7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d076b9a0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.fb991015.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.4a6232dc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.568e732c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.959f5a8a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.5755747f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.17aa77ad.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.17aa77ad.explicit-formula",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.241bf6c8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.241bf6c8.explicit-formula",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.7708e15c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.6aec988b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.73df1d3f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ff4c1497.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.3c8ac4ec.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.4301bb9f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.7e6f3581.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.8b7a51c0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.f6bddd81.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.32a51370.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c357e307.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.98638080.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ea39db85.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.18662e58.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.d5517dab.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.67937949.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.0ebe7974.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.5a88181e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.fb94a9f9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c5185125.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ed8a33ca.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.78d4295b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.977f142b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.feb5d7f2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.63d01144.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c09e1e11.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.635a4d65.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c5df196e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.b659578a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.cb95c39d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.5b810d23.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.fec83053.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.9c476452.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.3e1e34df.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.dc905d66.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.dc905d66.explicit-formula",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.e4fc703c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.e4fc703c.explicit-formula",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a3d5f9f2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a3d5f9f2.explicit-formula",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8c890bd0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8927df8b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.5c88c306.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.559a5932.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.0f394928.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a94af1a4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.aebd2b62.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.c66a4d39.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.38ea8648.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.3b6fe036.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8cfe82cb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.bb38be27.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.731a5649.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.4de5683b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.ee9bfa57.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.08ff33db.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.d4a5f28c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a588832e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.7a71e553.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.48779845.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.2b38463a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.fda51882.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.fae79a94.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.e0a81cba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.570ce171.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.afd1af21.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b5e66d44.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a6336092.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.3735af63.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.24d31d5f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.66187769.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.09f0ae30.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.50d96b8c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.69e570ba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.9ecb83d8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.1112ea72.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.ffd62a16.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b9879d35.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a31a8fb8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.961e565a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.ef6e81fa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.785b39ae.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b7fa49e1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.da8bae39.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.30c8aea1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.9f46eb93.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8066d7d6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.36a9d70e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.76a73bfa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.7c5a9d19.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8e2ce4c4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c8a71bc1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.7d0cca23.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8ff6c545.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.3230b5f0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.11dcb486.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.aa3c0b88.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.665f6f2e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.fc814f2d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.941d1d02.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c2ee1f67.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.643ff71a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.46747b46.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.4726a3a3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.e686c4c1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.6d885cf2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a89743ce.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c63e6c28.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.14a491a1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.11806372.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.1b766905.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.5f4a798e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.fad4e9dc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b8c2de95.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.d3a0c565.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b5458e74.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f3ae25ad.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.eccca82e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.47d06c35.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.1900e832.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f7bdcbac.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f89aa5e9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.df28436a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.a0d647c7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b5de97bd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.93eaa7f5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.33ddbcfa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.8c6c2438.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.e192b5a7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.2847252a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a2002449.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0eaec4a1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0f48d4b5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.699a36ec.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.f124c440.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.953e38c8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.37f5a90b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ae6713e0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.25176960.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.4b805717.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.9ec872c4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ab007fb2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.81507719.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.be3f36ee.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.49dbf130.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a696c154.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lengthssi-g-a-b-c.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lengthssi-g-a-b-c.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.groundindex-inputindex.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.groundindex-inputindex.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.branch.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.branch.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.coupleru-couplerv.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.coupleru-couplerv.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.input-w2.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.input-w2.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.theta-cursor.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.theta-cursor.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.static-preset.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.static-preset.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.display-layers.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.display-layers.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.scale-zoom-pan-fit-tools.4e99a956.live-parameter-control.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.scale-zoom-pan-fit-tools.4e99a956.si-values-display-default-step-effect.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.fc27d30a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ad6ee169.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.6e94214c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0b783e62.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7b628ee9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.28e0986d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.dfb5c7ce.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.85a3cc97.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.f47a439a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.25bac89b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7d7adc0d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.052b8d81.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.9700cf0f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.e0f8326b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.753126cc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.4fdf7509.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7dfd1200.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ae87d22b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a58885a9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.38ac9911.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.b25b5471.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.pair-count-link-roles-anchors.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.pair-count-link-roles-anchors.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.relative-twist.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.relative-twist.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.ic-class.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.ic-class.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.construction-class.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.construction-class.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.predicted-velocity-rate.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.predicted-velocity-rate.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.owner-comparison.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.owner-comparison.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.diagnostics.5f143781.output.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.diagnostics.5f143781.meaning-units-and-display.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.c4b5da79.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.52a06a1f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.6998e932.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.629bbd5d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.1209fdd2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.b55ed5dd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.c859ddd3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4a4b0701.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.33dd443a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dcd7a81c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.745d19a4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.ec527992.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.7c357e24.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dcbafca7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.692a8825.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0f029737.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.10e2e354.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dd57a7bb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.450ba89a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.a60bc44f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.25029665.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.c3571085.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.6d5b0148.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.b156c014.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.5b141911.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.7bc6d6c3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.f4918c29.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.2b62247a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.097d0c53.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.34da75e6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.5be6e83e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.5134bc55.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.27799cc5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0b97dcd0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.2305be2d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4497dbf8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.2d26baea.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.3c84cfbf.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.c494ae25.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.a2fc7721.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4e982765.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.77509c51.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.01c322e7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.12132593.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4a6ed87f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.55d77ac1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.e2c58d69.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0e6db923.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.c1c0c500.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.296f5cec.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.df3dd330.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.bfdf5d05.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.78da8440.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.14966670.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4246a5e8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.8abf153c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.60503f3a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.6eb6c559.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.808c947c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.69d68e11.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.948adb2b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.04bf19d1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.eb63f7ad.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.97a66d79.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.15c0654a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.98cf2836.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.2d26baea.2d26baea.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4564c0bc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.3cb24073.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.520dc78c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.b10b25ce.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.cb8f8d2e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.b91ee3c5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.e59557a0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.cadf64dd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.1f23bd13.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.16e0cc84.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.e2b22acc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0f7246b6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.8c8ef8c6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.015cb822.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.cd9af97d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.58faf408.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.1faaf4e3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.d4c26700.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.cfab7c3e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.9e7ca451.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.17601742.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4932b366.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.21b2ceaa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0cbf94e9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.613b8414.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.09167cfc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.ae695298.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.a799fb0c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.974c90b6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.1e195e25.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.30876dcc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.5eacc5ac.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.871e42db.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.baebe548.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.6a852ab7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.7cb291cb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.ab1616d0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.1f3c8530.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.f3f98472.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.42b8b80f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dd3fcd10.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.8b75bc9f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.229269be.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.b8e7e7b8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.ba96ee54.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.db6c0b0d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.1782d371.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.3c2f71ee.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.530f5e2d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.3ccda39d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.b4977bcf.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.ef5f40b6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.9a5ebdba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.2c68bc2d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.93a8d416.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.introduction-k04-intro-application.bd8bc2e9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.301e9429.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.7d1a70f4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.8c7a1689.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.a2c2db33.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.62b68307.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.ec2be266.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.e21f38d3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.228f61c5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.c565e1af.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.cf246b65.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.adb46839.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.c591ea66.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.d948750b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.dd894392.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.c02c64da.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.4c0b4f95.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.bea9f123.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.1eac2d05.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.7067873e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.b972f9e5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.669a573d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.96bb856e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.3a7afbff.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.4d332119.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.fbc29c45.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.1a8897dd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.ad4ca998.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.6f9a747d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.407fef54.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.concepts-k04-concepts-pairs-k04-concepts-kennedy-k04-concepts-velocity-k04-concepts-.ba1d4cd0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A001.5211ab30.activity-objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A001.5211ab30.starting-state-learner-action-observation-and-feedback.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A002.5211ab30.activity-objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A002.5211ab30.starting-state-learner-action-observation-and-feedback.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A003.5211ab30.activity-objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A003.5211ab30.starting-state-learner-action-observation-and-feedback.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A004.5211ab30.activity-objective.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.A004.5211ab30.starting-state-learner-action-observation-and-feedback.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.experiment-k04-experiment-construction.550b1b4b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.experiment-k04-experiment-construction.e8be03e2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.experiment-k04-experiment-construction.b751563d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.experiment-k04-experiment-construction.f4b1ac1c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.experiment-k04-experiment-construction.63821f89.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.59e11b3a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.5caae2e9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.64e80c6f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.b5dc8696.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.d4fd68a9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.e274865a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.solve-k04-solve-cases.f129e420.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.39af331a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.d7b20cb5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.c0b607fd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.97e07a1a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.9c0f7bcf.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.eb095570.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.b5204bc0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.90684fa4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.20f3b520.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.463ca284.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.e759b36f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.05a49355.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.8a2843cf.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.ec6ee458.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.152d9f6d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.a564df0e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P001.2ea94395.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.5e8398a7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.e436ed92.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.d0aa5ada.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.1ffc038b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.f31d462c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.7938afb9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.197b46a8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.b0511bba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.99288837.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P002.167f4818.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.e6667bed.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.3366f2ad.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.00e2f675.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.dfa462c2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.687396b6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.785869be.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.2f20c667.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.c3220162.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P003.831abc09.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.db613b8e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.85596cfe.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.8a1c99d6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.0415f96c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.f5c61038.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.c3c1fbdc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.4ba2cdc9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P004.bfea701d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.3d03f725.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.c3725b73.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.404884c5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.9310f0f4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.296bcfcf.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.71a7a0d3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.e0bffd95.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P005.a6cac900.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.869a74a3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.6e6bc785.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.0b857962.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.e1148550.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.2c5a7cfc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.37760257.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P006.591094f5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.934fa1f7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.63d4357d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.6b4fdad7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.affc8969.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.e839609e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.3c4693ff.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.0bf0fc44.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.42a87a71.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.7a284a1c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.be45a7bc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.4bb46ed7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.098c147a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.8bc2334d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.907bff16.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.6358671d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.54403c36.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.8d9334c5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.e281e878.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P007.c8e9887e.id-lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P007.c8e9887e.question-and-answer-rule.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P007.c8e9887e.feedback-before-reveal.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P008.c8e9887e.id-lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P008.c8e9887e.question-and-answer-rule.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P008.c8e9887e.feedback-before-reveal.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P009.c8e9887e.id-lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P009.c8e9887e.question-and-answer-rule.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P009.c8e9887e.feedback-before-reveal.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P010.c8e9887e.id-lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P010.c8e9887e.question-and-answer-rule.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.item.P010.c8e9887e.feedback-before-reveal.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.dc93876a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.2a3d6d91.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.823ce317.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.add78f26.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.9018d93a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.50825c65.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.8d179d0d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.47956a2b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.4a484515.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.0ff1dcf9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.d4082db4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.a91e29c2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.29cfd451.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.97bbbf22.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.1fbc5fa7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.09c30f5e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.041c8c1d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.assessment-k04-assessment-check.672b4189.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.4bcbbe16.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.99996cea.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.5ba384e9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.9f9a00af.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.a1c99f18.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.be841ae2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.89b6ab77.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.885f1439.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.d4652616.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.c9db6e15.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.cb68937d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.14d0b127.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.edfdb895.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.summary-k04-summary-conditions.b4f2c019.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.e9debd12.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.943907c1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.d593cf26.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.d1096cb3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.633bb9c4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.2fabff12.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.64aebb8c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.967cc64d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.fc588732.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.d9e167a5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.b0ce28be.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.9a14109f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.62753081.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.50734378.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.6e5a6f03.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.30c65b5d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.0b8066f4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.c1b45403.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.5f7911bd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.7cd7ea58.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.849d8f47.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.4-topic-specific-gui-construction-and-evidence.49d30530.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.1a5decc8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.786d251b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.26b8e448.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.fc92e84f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.0a313094.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.5becd986.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.6e972847.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.12e2ce14.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d329c715.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.506cbf9e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.1a258b4c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d9cbef5e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d5ad0654.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.1d2415e2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.e9a9d27d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.0a8b4895.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.f550dad5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.92214619.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d9f5c6ac.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.4f25e4a5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.a342df30.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.ed4940f5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.52f935f7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.7d558f9e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.4c3d37b0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.c1dd1520.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.4c7dcff5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.38ef03fc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.98426f14.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.2cf41c5a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.733662d8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.3a0ecab2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.20bc0de0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.6259f915.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d723a38c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.56490f51.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.77c60b42.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.b8e9cb03.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.2369b1ac.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.a19f5e8a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.b479fcb3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.6b28fff7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d92fa589.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.c3682441.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.192832de.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.7f58a198.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.5c8c6def.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.78eb5696.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.a06c2417.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.9c91b94a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.9fcbc597.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.641081d2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.c36951fd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.8bfed4d8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.01f348ea.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.f4558692.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.6df1e019.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.0b757328.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.c4501f8e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.33949921.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.eb221ec9.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.35ba54a7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.f74c6360.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.58f45489.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.d976f416.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.learner-construction-and-independent-tolerances.832d5456.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.f29484d8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.7a9d0432.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.4b1146a2.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.95c3e15d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.684cf318.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.20c03ede.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.f914cfc1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.e675156f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.791740b1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.11abbe24.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.f454214b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.3d9d45f4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.c6dbe9a8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.2f4bb162.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.66bf653e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.7ca86d4f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.fce0f73c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.1c3d106e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.40f0aed4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.0c2f3850.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.efd45ef7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.a90e4db7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.ebd7a64e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.b9cd6386.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.7c3b0b77.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.91ea9de3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.2ee4fd00.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.07393fbe.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.88c25afc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.9d6bf19e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.c28da868.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.e799de7e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.9286210e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.8529c388.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.57245333.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.2e5747c3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.702898da.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.b96ff93e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.ac07ff15.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.ed4182be.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.2cdf9ace.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.bf9c11ba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.e1bd94f5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.4b0152fc.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.50b7294c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.dbd0a280.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.699a2c50.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.s2-s3-e1-e2-evidence.3917af1f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.57989271.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.7a6f1ccd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.383d2e89.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.9badb81e.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.102f301f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.7d332f7f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.1e9625c7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.aca79c67.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.98e246e7.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.e22d3f5d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.8ea28a6f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.3da0edb3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.f9df5c49.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.e15536c1.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.6a9360c3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.a4ed6d7f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.33bd0c86.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.75dbe0d5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.15d3fd07.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.1147e943.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F01.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F01.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F01.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F02.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F02.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F02.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F03.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F03.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F03.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F04.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F04.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F04.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F05.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F05.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F05.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F06.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F06.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F06.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F07.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F07.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F07.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F08.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F08.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F08.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F09.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F09.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F09.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F10.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F10.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F10.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F11.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F11.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F11.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F12.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F12.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F12.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F13.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F13.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F13.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F14.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F14.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F14.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F15.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F15.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F15.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F16.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F16.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F16.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F16.c473ac63.extra-3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.F16.c473ac63.extra-4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V01.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V01.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V01.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V02.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V02.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V02.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V03.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V03.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V03.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.extra-3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.extra-4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.extra-5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V04.c473ac63.extra-6.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V05.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V05.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V05.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V06.c473ac63.fixture-applicability.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V06.c473ac63.complete-effective-static-inputs-m-rad-s-unless-specified.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.fixture.V06.c473ac63.expected-signed-results-status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.7fdd7967.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.9ec2e84a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.35ff6571.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.a56f7506.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.bad1fefb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.02e05696.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.4756cf32.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.bda9b557.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.8ee6b532.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.1d0f0510.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.independent-original-reference-execution-actual-offline-no-production-solver.92fce995.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.e626f33a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.688522e3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.974b8eba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.dd3c9691.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.1731351d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.1745e42d.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.30873fb5.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.e1ed6a60.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.3ac540eb.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.125ef636.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.7b87d612.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.b00b0ffd.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.c6391428.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.0c7706a0.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.k1-r-independent-verification-executed-off-repository.a25140fa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.346d2934.lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.346d2934.activity.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.346d2934.worked-unseen-assessment.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo1.346d2934.independent-reference-future-test.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.346d2934.lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.346d2934.activity.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.346d2934.worked-unseen-assessment.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo2.346d2934.independent-reference-future-test.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.346d2934.lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.346d2934.activity.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.346d2934.worked-unseen-assessment.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo3.346d2934.independent-reference-future-test.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.346d2934.lo.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.346d2934.activity.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.346d2934.worked-unseen-assessment.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.lo4.346d2934.independent-reference-future-test.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.3174de22.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.8df80efa.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.1d7529a8.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.85f3b8b3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.51292b00.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.0e5f6b70.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.60c54b6a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.2493ddde.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.70898289.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.16911d0a.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.planned-acceptance-and-objective-mapping.2b3e5c88.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.db165c75.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.65238250.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.8e99691f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.f2f38a84.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.9e05b538.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.c0276381.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.816f1ac3.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.cea8bc75.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.e6ded84b.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.10f3c950.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.b39e8a9c.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.baseline-and-isolated-branch.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.baseline-and-isolated-branch.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.baseline-and-isolated-branch.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t0-private-source-intake-rights.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t0-private-source-intake-rights.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t0-private-source-intake-rights.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.phase-a-scientific-draft.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.phase-a-scientific-draft.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.phase-a-scientific-draft.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t1-faculty-science-rights-syllabus.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t1-faculty-science-rights-syllabus.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t1-faculty-science-rights-syllabus.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t2-and-runtime-owner-integration.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t2-and-runtime-owner-integration.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t2-and-runtime-owner-integration.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t3-tests-browser-accessibility-performance-security-export.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t3-tests-browser-accessibility-performance-security-export.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t3-tests-browser-accessibility-performance-security-export.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t4-candidate-public-release.96065fda.gate.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t4-candidate-public-release.96065fda.status.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.table.t4-candidate-public-release.96065fda.evidence-blocker.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.c3726d85.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.f9fce624.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.85aaaec4.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.3193f334.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.690edb22.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.60e68a6f.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.87969fba.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.47aa2495.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.71621e08.source-range",
+    "pass": true
+  },
+  {
+    "id": "K04.section.6-implementation-and-readiness.b217df66.source-range",
+    "pass": true
+  },
+  {
+    "id": "historical-preserved",
+    "pass": true
+  }
+]

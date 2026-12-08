@@ -1,0 +1,18 @@
+{
+  "gapClaims": 289,
+  "gapDisposition": {
+    "linked-distinct-context": 140,
+    "retain-distinct-provisional": 85,
+    "candidate-shared-scientific-meaning": 16,
+    "objective-trace-edge": 48
+  },
+  "historical": 891,
+  "historicalDisposition": {
+    "historical-preserved-no-equivalence": 842,
+    "explicit-formula-correspondence-candidate": 5,
+    "historical-composite-givens-to-case-catalogue": 22,
+    "historical-composite-result-split-required": 22
+  },
+  "noNavigation": 13,
+  "approvedEquivalence": 0
+}

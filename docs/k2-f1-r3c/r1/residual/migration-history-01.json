@@ -1,0 +1,5327 @@
+[
+  {
+    "id": "K04.section.claim.4f212ca1",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      3
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.d9a9159b",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.4ecd72b1",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.5e0bc9d5",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.58e7fe1e",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.167203b2",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.d516567a",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.7d947260",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.954c941b",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.6bb369c2",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.78f2ebc5",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.4d35cfb5",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.claim.c89b6071",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      5
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1eeee45b",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.9dfe315e",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.b2acb677",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.cff13fd0",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.a07030fa",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.886629f3",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1a7f0be6",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.ce07aaab",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.8c370a34",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.5415a016",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.b35d708d",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.1ec4fdb6",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.265bba9b",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      9
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.prerequisites",
+      "K04.contract.scope.no-live-slider"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo1.82329c62.objective",
+    "kind": "objective-trace",
+    "sourceLines": [
+      13
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO1.01",
+      "K04.gap.LO1.02",
+      "K04.gap.LO1.03"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo1.82329c62.observable-success",
+    "kind": "objective-trace",
+    "sourceLines": [
+      13
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO1.01",
+      "K04.gap.LO1.02",
+      "K04.gap.LO1.03"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo2.82329c62.objective",
+    "kind": "objective-trace",
+    "sourceLines": [
+      14
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO2.01",
+      "K04.gap.LO2.02",
+      "K04.gap.LO2.03",
+      "K04.gap.LO2.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo2.82329c62.observable-success",
+    "kind": "objective-trace",
+    "sourceLines": [
+      14
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO2.01",
+      "K04.gap.LO2.02",
+      "K04.gap.LO2.03",
+      "K04.gap.LO2.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo3.82329c62.objective",
+    "kind": "objective-trace",
+    "sourceLines": [
+      15
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO3.01",
+      "K04.gap.LO3.02",
+      "K04.gap.LO3.03",
+      "K04.gap.LO3.04",
+      "K04.gap.LO3.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo3.82329c62.observable-success",
+    "kind": "objective-trace",
+    "sourceLines": [
+      15
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO3.01",
+      "K04.gap.LO3.02",
+      "K04.gap.LO3.03",
+      "K04.gap.LO3.04",
+      "K04.gap.LO3.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo4.82329c62.objective",
+    "kind": "objective-trace",
+    "sourceLines": [
+      16
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO4.01",
+      "K04.gap.LO4.02",
+      "K04.gap.LO4.03",
+      "K04.gap.LO4.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lo4.82329c62.observable-success",
+    "kind": "objective-trace",
+    "sourceLines": [
+      16
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.LO4.01",
+      "K04.gap.LO4.02",
+      "K04.gap.LO4.03",
+      "K04.gap.LO4.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.f5f6b5cb",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      18
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.scope.01",
+      "K04.gap.scope.02",
+      "K04.gap.scope.03",
+      "K04.gap.scope.04",
+      "K04.gap.scope.05",
+      "K04.gap.scope.06",
+      "K04.gap.scope.07",
+      "K04.gap.scope.08",
+      "K04.gap.scope.09",
+      "K04.gap.scope.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.e1605b3f",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      18
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.scope.01",
+      "K04.gap.scope.02",
+      "K04.gap.scope.03",
+      "K04.gap.scope.04",
+      "K04.gap.scope.05",
+      "K04.gap.scope.06",
+      "K04.gap.scope.07",
+      "K04.gap.scope.08",
+      "K04.gap.scope.09",
+      "K04.gap.scope.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.70674a5d",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      18
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.scope.01",
+      "K04.gap.scope.02",
+      "K04.gap.scope.03",
+      "K04.gap.scope.04",
+      "K04.gap.scope.05",
+      "K04.gap.scope.06",
+      "K04.gap.scope.07",
+      "K04.gap.scope.08",
+      "K04.gap.scope.09",
+      "K04.gap.scope.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.e64667a7",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      18
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.scope.01",
+      "K04.gap.scope.02",
+      "K04.gap.scope.03",
+      "K04.gap.scope.04",
+      "K04.gap.scope.05",
+      "K04.gap.scope.06",
+      "K04.gap.scope.07",
+      "K04.gap.scope.08",
+      "K04.gap.scope.09",
+      "K04.gap.scope.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.1-learning-scope-and-sources.04fd1fc3",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      18
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.scope.01",
+      "K04.gap.scope.02",
+      "K04.gap.scope.03",
+      "K04.gap.scope.04",
+      "K04.gap.scope.05",
+      "K04.gap.scope.06",
+      "K04.gap.scope.07",
+      "K04.gap.scope.08",
+      "K04.gap.scope.09",
+      "K04.gap.scope.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.8a2fad8c",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.46921295",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.061282d5",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d168f371",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.c9ad95e6",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.2534cffc",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.a0afbe61",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.56859319",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.99fe0c3e",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.b050bd26",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.fd3b8f87",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.db8a6723",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.81e730d3",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.54a3ca1b",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.656dae43",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.be33b1ba",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.67e4f85d",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.189b39d1",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.8a956ca0",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.dd3a0019",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      22
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.source-ledger"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.de32911a",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.df03166d",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.a744b207",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.feb13840",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.b19d2c13",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d716c844",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.9d3c86c2",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.ef1fd1ff",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.1d8aba35",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.9189cc81",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.1c9d42f7",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.source-and-rights-disposition-t0-blocked.d076b9a0",
+    "kind": "scope-or-source",
+    "sourceLines": [
+      24
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.scope.rights"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.fb991015",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.4a6232dc",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.568e732c",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.959f5a8a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.5755747f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.17aa77ad",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "explicit-formula-correspondence-candidate",
+    "semanticIds": [
+      "K04.contract.model.J"
+    ],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Exact authored formula text manually mapped; retain old identity; formal equivalence review pending.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.241bf6c8",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "explicit-formula-correspondence-candidate",
+    "semanticIds": [
+      "K04.contract.model.cross"
+    ],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Exact authored formula text manually mapped; retain old identity; formal equivalence review pending.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.7708e15c",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.6aec988b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.73df1d3f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ff4c1497",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.3c8ac4ec",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.4301bb9f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.7e6f3581",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      30
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.J",
+      "K04.contract.model.cross",
+      "K04.contract.model.world"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.8b7a51c0",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.f6bddd81",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.32a51370",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c357e307",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.98638080",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ea39db85",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.18662e58",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.d5517dab",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.67937949",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.0ebe7974",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.5a88181e",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.fb94a9f9",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c5185125",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.ed8a33ca",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.78d4295b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.977f142b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.feb5d7f2",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.63d01144",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c09e1e11",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.635a4d65",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-1-identity-geometry-and-ownership.c5df196e",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      32
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.model.owner-pose",
+      "K04.contract.model.owner-velocity"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.b659578a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.cb95c39d",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.5b810d23",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.fec83053",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.9c476452",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.3e1e34df",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      36
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.point-field",
+      "K04.contract.twist.origin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.dc905d66",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      38
+    ],
+    "disposition": "explicit-formula-correspondence-candidate",
+    "semanticIds": [
+      "K04.contract.twist.relative-u"
+    ],
+    "navigationIds": [
+      "K04.contract.twist.relative-u",
+      "K04.contract.twist.relative-w",
+      "K04.contract.twist.relative-v"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Exact authored formula text manually mapped; retain old identity; formal equivalence review pending.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.e4fc703c",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      38
+    ],
+    "disposition": "explicit-formula-correspondence-candidate",
+    "semanticIds": [
+      "K04.contract.twist.relative-w"
+    ],
+    "navigationIds": [
+      "K04.contract.twist.relative-u",
+      "K04.contract.twist.relative-w",
+      "K04.contract.twist.relative-v"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Exact authored formula text manually mapped; retain old identity; formal equivalence review pending.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a3d5f9f2",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      38
+    ],
+    "disposition": "explicit-formula-correspondence-candidate",
+    "semanticIds": [
+      "K04.contract.twist.relative-v"
+    ],
+    "navigationIds": [
+      "K04.contract.twist.relative-u",
+      "K04.contract.twist.relative-w",
+      "K04.contract.twist.relative-v"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Exact authored formula text manually mapped; retain old identity; formal equivalence review pending.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8c890bd0",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      40
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.common-point",
+      "K04.contract.twist.swap"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8927df8b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      40
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.common-point",
+      "K04.contract.twist.swap"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.5c88c306",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      40
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.common-point",
+      "K04.contract.twist.swap"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.559a5932",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      40
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.common-point",
+      "K04.contract.twist.swap"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.0f394928",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      40
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.common-point",
+      "K04.contract.twist.swap"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a94af1a4",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.aebd2b62",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.c66a4d39",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.38ea8648",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.3b6fe036",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.8cfe82cb",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.bb38be27",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.731a5649",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.4de5683b",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.ee9bfa57",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.08ff33db",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.d4a5f28c",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.a588832e",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.7a71e553",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.48779845",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.2b38463a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-2-derivation-relative-twist-not-merely-absolute-velocity.fda51882",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      42
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.twist.finite",
+      "K04.contract.twist.residual",
+      "K04.contract.twist.velocity",
+      "K04.contract.twist.speed",
+      "K04.contract.twist.zero-direction",
+      "K04.contract.twist.translation",
+      "K04.contract.twist.nonunique",
+      "K04.contract.twist.unavailable"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.fae79a94",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.e0a81cba",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.570ce171",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.afd1af21",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b5e66d44",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a6336092",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.3735af63",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.24d31d5f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      46
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.pair-count",
+      "K04.contract.kennedy.pin"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.66187769",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.09f0ae30",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.50d96b8c",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.69e570ba",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.9ecb83d8",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.1112ea72",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.ffd62a16",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b9879d35",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a31a8fb8",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      48
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.H",
+      "K04.contract.kennedy.finite",
+      "K04.contract.kennedy.zero-H",
+      "K04.contract.kennedy.telescope",
+      "K04.contract.kennedy.det"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.961e565a",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.ef6e81fa",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.785b39ae",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.b7fa49e1",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.da8bae39",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.30c8aea1",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.9f46eb93",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8066d7d6",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.36a9d70e",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.76a73bfa",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.7c5a9d19",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8e2ce4c4",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c8a71bc1",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.7d0cca23",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      50
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.line",
+      "K04.contract.kennedy.normalize",
+      "K04.contract.kennedy.coincident-points",
+      "K04.contract.kennedy.intersection",
+      "K04.contract.kennedy.parallel",
+      "K04.contract.kennedy.coincidence"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.8ff6c545",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.3230b5f0",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.11dcb486",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.aa3c0b88",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.665f6f2e",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.fc814f2d",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.941d1d02",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c2ee1f67",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.643ff71a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.46747b46",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.4726a3a3",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.e686c4c1",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.6d885cf2",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.a89743ce",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.c63e6c28",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.14a491a1",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-3-kennedy-theorem-and-projective-construction.11806372",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      52
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.kennedy.geometry-not-twist",
+      "K04.contract.kennedy.nonunique-anchor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.1b766905",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.5f4a798e",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.fad4e9dc",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b8c2de95",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.d3a0c565",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b5458e74",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f3ae25ad",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.eccca82e",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.47d06c35",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.1900e832",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f7bdcbac",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.f89aa5e9",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.df28436a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.a0d647c7",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.b5de97bd",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.93eaa7f5",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.33ddbcfa",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.8c6c2438",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.e192b5a7",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-4-signed-speed-prediction-and-independent-comparison.2847252a",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      56
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.predict.ratio",
+      "K04.contract.predict.ratio-denominator",
+      "K04.contract.predict.w3",
+      "K04.contract.predict.vB3",
+      "K04.contract.predict.vB4",
+      "K04.contract.predict.zero-arm",
+      "K04.contract.predict.infinite-ratio",
+      "K04.contract.predict.no-acceleration"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a2002449",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0eaec4a1",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0f48d4b5",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.699a36ec",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.f124c440",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.953e38c8",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.37f5a90b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ae6713e0",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.25176960",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.4b805717",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.9ec872c4",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ab007fb2",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.81507719",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.be3f36ee",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.49dbf130",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a696c154",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      60
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.static.immutable",
+      "K04.contract.static.no-query"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lengthssi-g-a-b-c.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      64
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.lengths"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.lengthssi-g-a-b-c.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      64
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.lengths"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.groundindex-inputindex.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      65
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.live.roles.01",
+      "K04.gap.live.roles.02",
+      "K04.gap.live.roles.03",
+      "K04.gap.live.roles.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.groundindex-inputindex.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      65
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.live.roles.01",
+      "K04.gap.live.roles.02",
+      "K04.gap.live.roles.03",
+      "K04.gap.live.roles.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.branch.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      66
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.branch"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.branch.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      66
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.branch"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.coupleru-couplerv.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      67
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.live.coupler.01",
+      "K04.gap.live.coupler.02",
+      "K04.gap.live.coupler.03",
+      "K04.gap.live.coupler.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.coupleru-couplerv.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      67
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.live.coupler.01",
+      "K04.gap.live.coupler.02",
+      "K04.gap.live.coupler.03",
+      "K04.gap.live.coupler.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.input-w2.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      68
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.rate"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.input-w2.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      68
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.rate"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.theta-cursor.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      69
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.cursor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.theta-cursor.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      69
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.cursor"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.static-preset.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      70
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.static.menu.01",
+      "K04.gap.static.menu.02",
+      "K04.gap.static.menu.03",
+      "K04.gap.static.menu.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.static-preset.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      70
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.static.menu.01",
+      "K04.gap.static.menu.02",
+      "K04.gap.static.menu.03",
+      "K04.gap.static.menu.04"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.display-layers.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      71
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.display.layers.01",
+      "K04.gap.display.layers.02",
+      "K04.gap.display.layers.03",
+      "K04.gap.display.layers.04",
+      "K04.gap.display.layers.05",
+      "K04.gap.display.layers.06",
+      "K04.gap.display.layers.07"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.display-layers.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      71
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.display.layers.01",
+      "K04.gap.display.layers.02",
+      "K04.gap.display.layers.03",
+      "K04.gap.display.layers.04",
+      "K04.gap.display.layers.05",
+      "K04.gap.display.layers.06",
+      "K04.gap.display.layers.07"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.scale-zoom-pan-fit-tools.4e99a956.live-parameter-control",
+    "kind": "input-contract",
+    "sourceLines": [
+      72
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.display.tools.01",
+      "K04.gap.display.tools.02",
+      "K04.gap.display.tools.03"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.scale-zoom-pan-fit-tools.4e99a956.si-values-display-default-step-effect",
+    "kind": "input-contract",
+    "sourceLines": [
+      72
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.display.tools.01",
+      "K04.gap.display.tools.02",
+      "K04.gap.display.tools.03"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.fc27d30a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ad6ee169",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.6e94214c",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.0b783e62",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7b628ee9",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.28e0986d",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.dfb5c7ce",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.85a3cc97",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.f47a439a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.25bac89b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7d7adc0d",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.052b8d81",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.9700cf0f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.e0f8326b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.753126cc",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.4fdf7509",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.7dfd1200",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.ae87d22b",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.a58885a9",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.38ac9911",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.b25b5471",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      74
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.live.owner-identity",
+      "K04.contract.live.input-reject",
+      "K04.contract.live.no-override"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.pair-count-link-roles-anchors.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      78
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.pair.01",
+      "K04.gap.output.pair.02",
+      "K04.gap.output.pair.03",
+      "K04.gap.output.pair.04",
+      "K04.gap.output.pair.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.pair-count-link-roles-anchors.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      78
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.pair.01",
+      "K04.gap.output.pair.02",
+      "K04.gap.output.pair.03",
+      "K04.gap.output.pair.04",
+      "K04.gap.output.pair.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.relative-twist.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      79
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.twist.01",
+      "K04.gap.output.twist.02",
+      "K04.gap.output.twist.03",
+      "K04.gap.output.twist.04",
+      "K04.gap.output.twist.05",
+      "K04.gap.output.twist.06"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.relative-twist.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      79
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.twist.01",
+      "K04.gap.output.twist.02",
+      "K04.gap.output.twist.03",
+      "K04.gap.output.twist.04",
+      "K04.gap.output.twist.05",
+      "K04.gap.output.twist.06"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.ic-class.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      80
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.centre.01",
+      "K04.gap.output.centre.02",
+      "K04.gap.output.centre.03",
+      "K04.gap.output.centre.04",
+      "K04.gap.output.centre.05",
+      "K04.gap.output.centre.06",
+      "K04.gap.output.centre.07",
+      "K04.gap.output.centre.08",
+      "K04.gap.output.centre.09"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.ic-class.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      80
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.centre.01",
+      "K04.gap.output.centre.02",
+      "K04.gap.output.centre.03",
+      "K04.gap.output.centre.04",
+      "K04.gap.output.centre.05",
+      "K04.gap.output.centre.06",
+      "K04.gap.output.centre.07",
+      "K04.gap.output.centre.08",
+      "K04.gap.output.centre.09"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.construction-class.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      81
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.construction.01",
+      "K04.gap.output.construction.02",
+      "K04.gap.output.construction.03",
+      "K04.gap.output.construction.04",
+      "K04.gap.output.construction.05",
+      "K04.gap.output.construction.06",
+      "K04.gap.output.construction.07",
+      "K04.gap.output.construction.08",
+      "K04.gap.output.construction.09",
+      "K04.gap.output.construction.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.construction-class.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      81
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.construction.01",
+      "K04.gap.output.construction.02",
+      "K04.gap.output.construction.03",
+      "K04.gap.output.construction.04",
+      "K04.gap.output.construction.05",
+      "K04.gap.output.construction.06",
+      "K04.gap.output.construction.07",
+      "K04.gap.output.construction.08",
+      "K04.gap.output.construction.09",
+      "K04.gap.output.construction.10"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.predicted-velocity-rate.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      82
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.prediction.01",
+      "K04.gap.output.prediction.02",
+      "K04.gap.output.prediction.03",
+      "K04.gap.output.prediction.04",
+      "K04.gap.output.prediction.05",
+      "K04.gap.output.prediction.06",
+      "K04.gap.output.prediction.07",
+      "K04.gap.output.prediction.08",
+      "K04.gap.output.prediction.09"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.predicted-velocity-rate.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      82
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.prediction.01",
+      "K04.gap.output.prediction.02",
+      "K04.gap.output.prediction.03",
+      "K04.gap.output.prediction.04",
+      "K04.gap.output.prediction.05",
+      "K04.gap.output.prediction.06",
+      "K04.gap.output.prediction.07",
+      "K04.gap.output.prediction.08",
+      "K04.gap.output.prediction.09"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.owner-comparison.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      83
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.owner.01",
+      "K04.gap.output.owner.02",
+      "K04.gap.output.owner.03",
+      "K04.gap.output.owner.04",
+      "K04.gap.output.owner.05",
+      "K04.gap.output.owner.06",
+      "K04.gap.output.owner.07",
+      "K04.gap.output.owner.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.owner-comparison.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      83
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.owner.01",
+      "K04.gap.output.owner.02",
+      "K04.gap.output.owner.03",
+      "K04.gap.output.owner.04",
+      "K04.gap.output.owner.05",
+      "K04.gap.output.owner.06",
+      "K04.gap.output.owner.07",
+      "K04.gap.output.owner.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.diagnostics.5f143781.output",
+    "kind": "output-contract",
+    "sourceLines": [
+      84
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.diagnostics.01",
+      "K04.gap.output.diagnostics.02",
+      "K04.gap.output.diagnostics.03",
+      "K04.gap.output.diagnostics.04",
+      "K04.gap.output.diagnostics.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.table.diagnostics.5f143781.meaning-units-and-display",
+    "kind": "output-contract",
+    "sourceLines": [
+      84
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.diagnostics.01",
+      "K04.gap.output.diagnostics.02",
+      "K04.gap.output.diagnostics.03",
+      "K04.gap.output.diagnostics.04",
+      "K04.gap.output.diagnostics.05"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.c4b5da79",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.52a06a1f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.6998e932",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.629bbd5d",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.1209fdd2",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.b55ed5dd",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-5-inputs-controls-domain-and-outputs.c859ddd3",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      86
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [],
+    "gapNavigationIds": [
+      "K04.gap.output.validity.01",
+      "K04.gap.output.validity.02",
+      "K04.gap.output.validity.03",
+      "K04.gap.output.validity.04",
+      "K04.gap.output.validity.05",
+      "K04.gap.output.validity.06",
+      "K04.gap.output.validity.07",
+      "K04.gap.output.validity.08"
+    ],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.4a4b0701",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.33dd443a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dcd7a81c",
+    "kind": "formula-or-predicate",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.745d19a4",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.ec527992",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.7c357e24",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dcbafca7",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.692a8825",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.0f029737",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.10e2e354",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.dd57a7bb",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.450ba89a",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.a60bc44f",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.25029665",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      90
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.L",
+      "K04.contract.conditioning.V",
+      "K04.contract.conditioning.pin-residual",
+      "K04.contract.conditioning.twist-residual"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.c3571085",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      92
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.enclosures",
+      "K04.contract.conditioning.zero-proof",
+      "K04.contract.conditioning.nonzero-proof",
+      "K04.contract.conditioning.unresolved",
+      "K04.contract.conditioning.finite-withheld",
+      "K04.contract.conditioning.no-epsilon-zero",
+      "K04.contract.conditioning.prediction-withhold"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.6d5b0148",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      92
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.enclosures",
+      "K04.contract.conditioning.zero-proof",
+      "K04.contract.conditioning.nonzero-proof",
+      "K04.contract.conditioning.unresolved",
+      "K04.contract.conditioning.finite-withheld",
+      "K04.contract.conditioning.no-epsilon-zero",
+      "K04.contract.conditioning.prediction-withhold"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.b156c014",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      92
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.enclosures",
+      "K04.contract.conditioning.zero-proof",
+      "K04.contract.conditioning.nonzero-proof",
+      "K04.contract.conditioning.unresolved",
+      "K04.contract.conditioning.finite-withheld",
+      "K04.contract.conditioning.no-epsilon-zero",
+      "K04.contract.conditioning.prediction-withhold"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.5b141911",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      92
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.enclosures",
+      "K04.contract.conditioning.zero-proof",
+      "K04.contract.conditioning.nonzero-proof",
+      "K04.contract.conditioning.unresolved",
+      "K04.contract.conditioning.finite-withheld",
+      "K04.contract.conditioning.no-epsilon-zero",
+      "K04.contract.conditioning.prediction-withhold"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  },
+  {
+    "id": "K04.section.2-6-conditioning-bounded-algorithm-sampling-and-errors.7bc6d6c3",
+    "kind": "scientific-contract",
+    "sourceLines": [
+      92
+    ],
+    "disposition": "historical-preserved-no-equivalence",
+    "semanticIds": [],
+    "navigationIds": [
+      "K04.contract.conditioning.enclosures",
+      "K04.contract.conditioning.zero-proof",
+      "K04.contract.conditioning.nonzero-proof",
+      "K04.contract.conditioning.unresolved",
+      "K04.contract.conditioning.finite-withheld",
+      "K04.contract.conditioning.no-epsilon-zero",
+      "K04.contract.conditioning.prediction-withhold"
+    ],
+    "gapNavigationIds": [],
+    "reason": "Composite or lexical historical claim; line overlap is navigation only. No status inherited.",
+    "approvedEquivalence": false
+  }
+]
