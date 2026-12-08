@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import {act,renderHook,waitFor} from '@testing-library/react';
-import {describe,expect,it} from 'vitest';
+import {describe,expect,it,vi} from 'vitest';
+import * as historyStore from '../../src/shared/learning-history-store';
+import type {LearningHistory} from '../../src/shared/learning-history';
 import {clearLearningHistory,listLearningHistory,recordExposure,recordFormativeAttempt,revealAfterExposure} from '../../src/shared/learning-history-store';
 import {LEARNING_ATTEMPT_NOT_SAVED,LEARNING_STORAGE_BLOCKED,topicLearningKey,useLearningGuard,usePersistedAssistance} from '../../src/shared/use-learning-history';
 import {reduceLearningHistory} from '../../src/shared/learning-history';
@@ -202,6 +204,22 @@ describe('Shared learning-history wiring and fail-closed transactions',()=>{
       expect(result.current.error).toBe(LEARNING_STORAGE_BLOCKED);
       expect(result.current.busy).toBe(false);
     }finally{failRestore();}
+  });
+
+  it('keeps the latest hydration when an older read finishes after a refresh',async()=>{
+    const key=topicLearningKey('M05','0.1.0','M05-P009');
+    const row=reduceLearningHistory(key,undefined,{kind:'exposure',exposure:'hint'});
+    let finish!:(rows:LearningHistory[])=>void;
+    const reads=vi.spyOn(historyStore,'listLearningHistory')
+      .mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}))
+      .mockResolvedValueOnce([]);
+    const hook=renderHook(()=>usePersistedAssistance(key.topicId,key.contentVersion));
+    try{
+      await act(async()=>{window.dispatchEvent(new Event('tomm-learning-history-changed'));});
+      expect(hook.result.current.status).toBe('ready');
+      await act(async()=>{finish([row]);});
+      expect(hook.result.current.hasExposure(key.itemId)).toBe(false);
+    }finally{hook.unmount();reads.mockRestore();}
   });
 
   it('usePersistedAssistance hydrates variants cleanly and stays failed when storage errors',async()=>{

@@ -1,8 +1,8 @@
 // A successful exit is not sufficient evidence. Require every mandatory step exactly once.
-const common=['env-capture','verify-toolchain','lockfile-hash','npm-ls','npm-audit','locked-install','admission-regression',
+const common=['env-capture','verify-toolchain','lockfile-hash','npm-ls','npm-audit','locked-install','admission-regression','source-clean',
  ...['production','preview'].flatMap(mode=>['check','vitest-list','vitest','build','verify-dist','playwright-list','e2e','verify-reports','visual-capture'].map(step=>step+'-'+mode)),
  ...['m02','m03','m04','m05','m06','m07','m08'].map(topic=>'numerical-'+topic)];
-const technical=['technical-source','technical-unit-discovery','technical-unit','verify-technical-unit'];
+const technical=['technical-source','technical-unit-discovery','technical-unit','verify-technical-unit','technical-browser-discovery'];
 const candidate=['check-candidate','vitest-list-candidate','vitest-candidate','verify-unit-candidate','build-candidate','verify-dist-candidate','playwright-list-candidate','e2e-candidate','verify-reports-candidate','visual-capture-candidate'];
 export function expectedSteps(mode,archiveSupplied){
  if(mode!=='all'&&mode!=='technical')throw Error('Unknown qualification mode');

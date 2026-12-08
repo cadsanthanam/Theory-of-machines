@@ -41,8 +41,31 @@ async function apply(key:LearningKey,event:LearningEvent):Promise<LearningHistor
   }catch(error){fail(error);}};
  });
 }
+const historyChanged='tomm-learning-history-changed';
+function notificationChannel():BroadcastChannel|undefined{
+ try{return typeof window.BroadcastChannel==='function'?new window.BroadcastChannel(historyChanged):undefined;}
+ catch{return undefined;}
+}
+export function subscribeLearningHistory(refresh:()=>void):()=>void{
+ const channel=notificationChannel();
+ if(channel)channel.onmessage=refresh;
+ window.addEventListener(historyChanged,refresh);
+ window.addEventListener('focus',refresh);
+ window.addEventListener('storage',refresh);
+ return ()=>{
+  channel?.close();
+  window.removeEventListener(historyChanged,refresh);
+  window.removeEventListener('focus',refresh);
+  window.removeEventListener('storage',refresh);
+ };
+}
 function notifyLearningHistoryChanged():void{
- if(typeof window!=='undefined'&&typeof Event==='function')window.dispatchEvent(new Event('tomm-learning-history-changed'));
+ if(typeof window==='undefined')return;
+ window.dispatchEvent(new Event(historyChanged));
+ const channel=notificationChannel();
+ // Notification is best effort. The transaction has already committed.
+ try{channel?.postMessage('refresh');}catch{/* A returning tab also refreshes on focus. */}
+ finally{channel?.close();}
 }
 export async function recordExposure(key:LearningKey,exposure:Exposure):Promise<LearningHistory>{const next=await apply(key,{kind:'exposure',exposure});notifyLearningHistoryChanged();return next;}
 export async function recordFormativeAttempt(key:LearningKey,correct:boolean):Promise<LearningHistory>{const next=await apply(key,{kind:'attempt',id:crypto.randomUUID(),correct});notifyLearningHistoryChanged();return next;}

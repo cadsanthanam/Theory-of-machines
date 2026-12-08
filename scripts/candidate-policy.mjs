@@ -123,6 +123,11 @@ export function checkOriginalSvg(bytes){
   return true;
 }
 export function readCandidateScope(root=process.cwd()){
+  const scope=readPinnedCandidateScope(root);
+  execFileSync(process.execPath,['scripts/verify-p4b-admission.mjs'],{cwd:root,stdio:'pipe'});
+  return scope;
+}
+export function readPinnedCandidateScope(root=process.cwd()){
   assertLocalCandidate();
   const raw=validateScope(JSON.parse(readFileSync(resolve(root,SCOPE_PATH),'utf8')));
   if(!raw.topics.length)fail('Local candidate scope is empty; coordinator approval and exact composition required');

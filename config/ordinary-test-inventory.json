@@ -1,0 +1,250 @@
+{
+  "r1Source": "316ab4d4b89492a0643eac963e56d28e73cf1b7a",
+  "unitSpecs": [
+    {
+      "path": "tests/bootstrap/app.test.tsx",
+      "titles": [
+        "exposes the frozen M03 review link only in preview mode",
+        "provides explicit recovery for unknown route",
+        "renders planned assessment without scientific inputs or grading",
+        "shows honest scaffold state and zero eligible topics"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/candidate-policy.test.mjs",
+      "titles": [
+        "isolated candidate scope and exact ownership accepts numeric XML entities across all frozen topic SVGs and rejects encoded or malformed SVG payloads",
+        "isolated candidate scope and exact ownership admits M01 as prerequisite without fabricated candidate smoke specs while blocking standalone empty browserSpecs and tests/e2e specs",
+        "isolated candidate scope and exact ownership checks exact bytes and refuses an unscoped topic module",
+        "isolated candidate scope and exact ownership rejects absent rights decisions, duplicates, traversal and reference imports",
+        "isolated candidate scope and exact ownership requires pinned draft and excludes all unselected topics",
+        "isolated candidate scope and exact ownership resolves exact named models without a legacy alias"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/candidate-unit-report.test.mjs",
+      "titles": [
+        "accepts exact candidate unit inventory and rejects thirteen report/scope adversaries"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/catalogue.test.mjs",
+      "titles": [
+        "metadata-only catalogue generates deterministic output with no import of draft files",
+        "metadata-only catalogue keeps catalogue identity stable regardless of candidate task text",
+        "metadata-only catalogue never executes manifest code while reading static metadata",
+        "metadata-only catalogue preserves 52 unique IDs, exact counts, order and no candidate content",
+        "metadata-only catalogue rejects cycles, identity and owner API mismatches and unavailable prerequisites",
+        "metadata-only catalogue rejects draft imports and allows only explicitly ready preview entries",
+        "metadata-only catalogue rejects duplicate and unknown rows",
+        "named model ownership and separate local candidate scope accepts exact M08 short model version only as named scientific identity",
+        "named model ownership and separate local candidate scope accepts two exact named owner interfaces and does not alias one to the other",
+        "named model ownership and separate local candidate scope keeps candidate scope out of ordinary modes and requires exact draft selection",
+        "named model ownership and separate local candidate scope rejects unsafe evidence loader without executing manifest code",
+        "named model ownership and separate local candidate scope retains exact M08 editorial content identity without a semver alias"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/legacy-preview.test.mjs",
+      "titles": [
+        "preserves frozen visual preview bytes and verifies 24 retained fixture statuses"
+      ]
+    },
+    {
+      "path": "tests/scaffold/course-view.test.ts",
+      "titles": [
+        "distinguishes only the authorized review from planned routes",
+        "does not silently alias unknown topics or sections",
+        "exposes all canonical topic-section paths exactly once",
+        "searches titles and IDs case-insensitively without using candidate tasks"
+      ]
+    },
+    {
+      "path": "tests/scaffold/evidence-projection.test.ts",
+      "titles": [
+        "preserves explicit owner topology and does not invent a connection to an observation point",
+        "rejects invalid recorded coordinates",
+        "uses equal-scale x-y geometry and does not assume spatial z"
+      ]
+    },
+    {
+      "path": "tests/scaffold/learning-history.test.ts",
+      "titles": [
+        "descriptive learning provenance, fail closed cleared or missing history returns unknown rather than unseen",
+        "descriptive learning provenance, fail closed keeps exposure across attempts and never turns assisted into independent",
+        "descriptive learning provenance, fail closed rejects corrupt identities, extra fields and bounded attempts",
+        "descriptive learning provenance, fail closed separates content and variants; rejects cross-key reuse",
+        "descriptive learning provenance, fail closed unknown prior history never grants independent credit"
+      ]
+    },
+    {
+      "path": "tests/scaffold/notebook-codec.test.ts",
+      "titles": [
+        "importNotebook retains mixed current and historical backups atomically, skips duplicates, and aborts on invalid or storage failures",
+        "merges idempotently and rejects conflicting or duplicate record IDs",
+        "partitions a UTF-8 backup larger than 5 MiB into independently importable parts",
+        "quotes CSV and prevents formula injection without altering negative numeric data",
+        "rejects invalid envelope, timestamps, unsafe keys, nonfinite and oversized data",
+        "round trips exact record identities and Unicode in the existing v2 envelope"
+      ]
+    },
+    {
+      "path": "tests/scaffold/use-learning-history.test.ts",
+      "titles": [
+        "Shared learning-history wiring and fail-closed transactions commits exposure before reveal, downgrades attempts after exposure, and stays formative after clear",
+        "Shared learning-history wiring and fail-closed transactions fails closed without running reveal callback when IndexedDB open or write aborts",
+        "Shared learning-history wiring and fail-closed transactions useLearningGuard serializes concurrent work, cancels on Retry/scope change, and fails closed in React",
+        "Shared learning-history wiring and fail-closed transactions usePersistedAssistance hydrates variants cleanly and stays failed when storage errors",
+        "Shared learning-history wiring and fail-closed transactions validates topic learning keys across M02-M08 and exposes stable UI messages",
+        "Shared learning-history wiring and fail-closed transactions keeps the latest hydration when an older read finishes after a refresh"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/evidence.test.ts",
+      "titles": [
+        "re-solves scientific captures and rejects altered run identity, cursor and calculated quantities",
+        "regrades conceptual and model-dependent answers using the live answer rules",
+        "requires the actual screw observation case and preserves recognized historical records ungraded",
+        "requires three independent comparison captures and rejects visit-only or duplicate joint evidence"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/learning.test.ts",
+      "titles": [
+        "grades numerical response against the admitted pose rather than a duplicated answer constant",
+        "maps all four objectives to distinct stable tasks, practice and assessment identifiers",
+        "requires non-home target poses for independent-motion comparisons",
+        "retains pre-F04 evidence without awarding current-version progress"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/model.test.ts",
+      "titles": [
+        "compares 600 boundary and seeded poses against quaternion sandwich oracle",
+        "matches signed screw, cylindrical, planar and local freedom benchmarks",
+        "preserves orthogonality, handedness and rigid distance across joint limits",
+        "rejects invalid inputs and preserves cylindrical pose on drive switch"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/run.test.ts",
+      "titles": [
+        "keeps cursor separate from run identity and changes identity on physical configuration change",
+        "matches the existing pose model at all six closed sweep boundaries and rejects invalid queries",
+        "rejects invalid JSON shapes without invoking accessors or silently dropping keys",
+        "rejects unknown snapshot metadata, solver fields and invalid model parameters",
+        "uses UTF-16 canonical key order including integer keys and UTF-8 SHA-256"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/session.test.ts",
+      "titles": [
+        "admits only latest physical request even when obsolete computation ignores abort",
+        "cancels work on disposal and supports a clean effect restart without stale admission",
+        "caps undo history at 30 committed cases, excludes rejected drafts and restores exact cursor",
+        "preserves exact pose through all joint boundary commits and a cylindrical drive switch",
+        "rejects returned identity or input mismatch and permits explicit recovery",
+        "suppresses every current query during invalid drafts and restores only after all are resolved",
+        "uses one admitted run across cursor edits, playback frames and saved captures"
+      ]
+    }
+  ],
+  "browserSpecs": [
+    {
+      "path": "tests/bootstrap/e2e/bootstrap.spec.ts",
+      "titles": [
+        "actual build loads with relative assets and identity at /",
+        "actual build loads with relative assets and identity at /Theory-of-machines/",
+        "unknown route recovers and reload retains route"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/first-topic.spec.ts",
+      "titles": [
+        "first topic lesson is isolated from production and functional in preview"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/modern-design.spec.ts",
+      "titles": [
+        "modern design measured shell, stage and learner screens",
+        "modern design preserves assessment draft and guided task validity",
+        "refined global navigation, focus and notebook preserve state"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/scaffold.spec.ts",
+      "titles": [
+        "all 312 canonical section routes at /",
+        "all 312 canonical section routes at /Theory-of-machines/",
+        "catalogue search, history, legacy links, recovery and information pages",
+        "responsive shell, accessible drawer and theme preference",
+        "preview-only exact M03 bytes and real legacy section navigation"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/learning.spec.ts",
+      "titles": [
+        "M01 comparison requires three explicitly captured non-home poses"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/notebook.spec.ts",
+      "titles": [
+        "M01 notebook backup import validates all records atomically and preserves history"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/session.spec.ts",
+      "titles": [
+        "M01 admitted session hides stale results and retains camera and valid cursor"
+      ]
+    },
+    {
+      "path": "topics/M02-mobility-mechanisms/tests/e2e/isolation.spec.ts",
+      "titles": [
+        "M02 draft remains excluded from the baseline registry"
+      ]
+    },
+    {
+      "path": "topics/M04-single-slider-crank-inversions/tests/e2e/draft-isolation.spec.ts",
+      "titles": [
+        "draft M04 remains excluded from the baseline build"
+      ]
+    },
+    {
+      "path": "topics/M05-quick-return-mechanisms/tests/e2e/draft-isolation.spec.ts",
+      "titles": [
+        "M05 remains a catalogue placeholder on every section"
+      ]
+    },
+    {
+      "path": "topics/M06-double-slider-inversions/tests/e2e/isolation.spec.ts",
+      "titles": [
+        "M06 draft is isolated: intro",
+        "M06 draft is isolated: concepts",
+        "M06 draft is isolated: experiment",
+        "M06 draft is isolated: solve",
+        "M06 draft is isolated: assessment",
+        "M06 draft is isolated: summary"
+      ]
+    },
+    {
+      "path": "topics/M07-special-linkages/tests/e2e/draft-isolation.spec.ts",
+      "titles": [
+        "M07 is not exposed by the unchanged authorized build"
+      ]
+    },
+    {
+      "path": "topics/M08-mechanism-synthesis/tests/e2e/draft-isolation.spec.ts",
+      "titles": [
+        "M08 stays excluded from the authorized build: intro",
+        "M08 stays excluded from the authorized build: concepts",
+        "M08 stays excluded from the authorized build: experiment",
+        "M08 stays excluded from the authorized build: solve",
+        "M08 stays excluded from the authorized build: assessment",
+        "M08 stays excluded from the authorized build: summary"
+      ]
+    }
+  ]
+}

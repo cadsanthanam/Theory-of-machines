@@ -2,6 +2,10 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## Final local qualification · 8 December 2026
+
+Isolated from verified R2 `b3e4d412f5cbfdc3c92954182e4e3794ca956ff5`, tree `3ea2902b0158395cfe337fd9c9a1582f9e768b86`. The original R1 archive passed the pinned verifier for all 193 payloads. Native R2 lint/typecheck failed on the unused M04 import. A focused cumulative draft run also timed out in the M04 notebook regression. After the surgical repair, that test passed in 9.25 seconds. The shared history regression passed all six tests. The next checkpoint is a clean pinned dual-mode run with all seven numerical suites, exact discovery and retained distribution bytes. The operational scope is empty. B06 decisions, M01 F05/Q4 and production hosting remain open.
+
 ## Verified baseline (3 December 2026)
 
 | Item | Identity / state |

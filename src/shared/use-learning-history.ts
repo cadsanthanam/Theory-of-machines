@@ -1,7 +1,7 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {learningKey} from './learning-history';
 import type {Exposure,LearningKey} from './learning-history';
-import {listLearningHistory,recordFormativeAttempt,revealAfterExposure} from './learning-history-store';
+import {listLearningHistory,recordFormativeAttempt,revealAfterExposure,subscribeLearningHistory} from './learning-history-store';
 
 export const LEARNING_STORAGE_BLOCKED='Learning history could not be saved. The protected material remains closed.';
 export const LEARNING_ATTEMPT_NOT_SAVED='Learning history could not be saved.';
@@ -25,12 +25,12 @@ export function useLearningGuard(scopeKey:string):LearningGuard{
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
 
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     mounted.current=true;
     return()=>{mounted.current=false;epoch.current++;inFlight.current=0;};
   },[]);
 
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     epoch.current++;
     inFlight.current=0;
     setBusy(false);
@@ -123,48 +123,40 @@ export type PersistedAssistanceState={
 
 /** Hydrates persisted exposure keys for a topic/content version without auto-revealing protected content. */
 export function usePersistedAssistance(topicId:string,contentVersion:string):PersistedAssistanceState{
-  const epoch=useRef(0);
-  const [status,setStatus]=useState<'pending'|'ready'|'failed'>('pending');
-  const [exposuresByKey,setExposuresByKey]=useState<Readonly<Record<string,readonly Exposure[]>>>({});
+  const [snapshot,setSnapshot]=useState<{
+    topicId:string;contentVersion:string;status:'ready'|'failed';exposures:Record<string,readonly Exposure[]>
+  }>();
 
   useEffect(()=>{
-    let active=true;
-    const myEpoch=++epoch.current;
+    let generation=0;
     const load=()=>{
+      const request=++generation;
       void listLearningHistory().then(rows=>{
-        if(!active||epoch.current!==myEpoch)return;
+        if(request!==generation)return;
         const matched:Record<string,readonly Exposure[]>={};
         for(const r of rows){
           if(r.key.topicId===topicId&&r.key.contentVersion===contentVersion&&r.exposures.length>0){
             matched[`${r.key.itemId}\0${r.key.variantId}`]=r.exposures;
           }
         }
-        setExposuresByKey(matched);
-        setStatus('ready');
+        setSnapshot({topicId,contentVersion,status:'ready',exposures:matched});
       }).catch(()=>{
-        if(!active||epoch.current!==myEpoch)return;
-        setStatus('failed');
+        if(request===generation)setSnapshot({topicId,contentVersion,status:'failed',exposures:{}});
       });
     };
-    setStatus('pending');
-    setExposuresByKey({});
+    const unsubscribe=subscribeLearningHistory(load);
     load();
-    if(typeof window!=='undefined'){
-      const onUpdate=()=>{if(active&&epoch.current===myEpoch)load();};
-      window.addEventListener('tomm-learning-history-changed',onUpdate);
-      window.addEventListener('storage',onUpdate);
-      return()=>{active=false;epoch.current++;window.removeEventListener('tomm-learning-history-changed',onUpdate);window.removeEventListener('storage',onUpdate);};
-    }
-    return()=>{active=false;epoch.current++;};
+    return ()=>{generation++;unsubscribe();};
   },[topicId,contentVersion]);
 
+  const current=snapshot?.topicId===topicId&&snapshot.contentVersion===contentVersion?snapshot:undefined;
   const hasExposure=useCallback(
     (itemId:string,variantId='primary',exposure?:Exposure)=>{
-      const list=exposuresByKey[`${itemId}\0${variantId}`];
+      const list=current?.exposures[`${itemId}\0${variantId}`];
       return !!list&&(exposure?list.includes(exposure):list.length>0);
     },
-    [exposuresByKey]
+    [current]
   );
 
-  return {status,hasExposure};
+  return {status:current?.status??'pending',hasExposure};
 }

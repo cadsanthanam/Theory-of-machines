@@ -69,6 +69,8 @@ ALL_STEPS=(
   "technical-unit-discovery"
   "technical-unit"
   "verify-technical-unit"
+  "technical-browser-discovery"
+  "source-clean"
   "candidate-checkedin-gate"
   "check-candidate"
   "vitest-list-candidate"
@@ -117,6 +119,37 @@ run_step() {
     fi
   fi
   return "$rc"
+}
+
+with_report() {
+  local source="$1" destination="$2" rc=0
+  shift 2
+  "$@" || rc=$?
+  cp -a "$source" "$destination" || return 1
+  return "$rc"
+}
+
+browser_run() {
+  local evidence="$1" destination="$2" diagnostics="$3" rc=0
+  shift 3
+  with_report "$evidence/browser-results.json" "$destination" "$@" || rc=$?
+  if [[ -d "$evidence/playwright-results" ]]; then
+    mkdir -p "$diagnostics" && cp -a "$evidence/playwright-results/." "$diagnostics/" || return 1
+  fi
+  return "$rc"
+}
+
+archive_distribution() {
+  local distribution="$1" evidence="$2" destination="$3"
+  node scripts/verify-dist.mjs &&
+    mkdir -p "$destination" &&
+    cp "$evidence/dist-manifest.json" "$distribution/build-info.json" "$destination/" &&
+    tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C "$distribution" -czf "$destination/distribution.tar.gz" . &&
+    (cd "$destination" && sha256sum distribution.tar.gz > distribution.sha256)
+}
+
+check_clean_source() {
+  git diff --exit-code && [[ -z "$(git status --porcelain)" ]]
 }
 
 finalize_evidence() {
@@ -227,11 +260,13 @@ else
     record_disposition "r1-evidence-verification" "BLOCKED" 2 "Original archive not supplied; technical tests may continue"
   fi
 fi
-run_step "admission-regression" "Execute native formal admission adversarial tests" fatal node --test scripts/p4b-admission.test.mjs scripts/p4b-dispositions.test.mjs || exit 1
+run_step "admission-regression" "Exercise admission, ledger and report validation" fatal node --test scripts/p4b-admission.test.mjs scripts/p4b-dispositions.test.mjs scripts/browser-inventory.test.mjs || exit 1
 run_step "locked-install" "Install pinned dependencies without changing lock" fatal bash -euo pipefail -c 'test "$(node -v)" = v24.23.0 && test "$(npm -v)" = 11.21.3 && npm ci --no-audit --no-fund' || exit 1
 
 run_step "verify-toolchain" "Verify pinned Node, npm, TypeScript, and browser binaries" fatal bash -euo pipefail -c '
   node scripts/verify-toolchain.mjs
+  cp w1-evidence/toolchain.json "$EVID_DIR/toolchain/dependency-licences.json"
+  node scripts/verify-native-browsers.mjs > "$EVID_DIR/toolchain/native-browsers.json"
   node -e '\''
     const { execFileSync } = require("child_process");
     const fs = require("fs");
@@ -319,23 +354,16 @@ if [[ "$MODE_FILTER" == "all" || "$MODE_FILTER" == "technical" ]]; then
     run_step "vitest-list-$mode" "Record Vitest test discovery ($mode)" fatal bash -euo pipefail -c '
       npx --no-install vitest list --json > "$EVID_DIR/unit/$1/discovery.json"
     ' _ "$mode" || true
-    run_step "vitest-$mode" "Execute Vitest unit suite ($mode)" fatal npm run test || true
-    cp -a w1-evidence/unit-results.json "$EVID_DIR/unit/$mode/unit-results.json" 2>/dev/null || OVERALL_RC=1
+    run_step "vitest-$mode" "Execute Vitest unit suite ($mode)" fatal with_report w1-evidence/unit-results.json "$EVID_DIR/unit/$mode/" npm run test || true
 
     run_step "build-$mode" "Build distribution ($mode)" fatal npm run build || true
-    run_step "verify-dist-$mode" "Verify build manifest and asset constraints ($mode)" fatal node scripts/verify-dist.mjs || true
-    cp -a w1-evidence/dist-manifest.json "$EVID_DIR/dist/$mode/dist-manifest.json" 2>/dev/null || OVERALL_RC=1
-    cp -a dist/build-info.json "$EVID_DIR/dist/$mode/build-info.json" 2>/dev/null || OVERALL_RC=1
+    run_step "verify-dist-$mode" "Verify and retain exact distribution ($mode)" fatal archive_distribution dist w1-evidence "$EVID_DIR/dist/$mode" || true
 
     run_step "playwright-list-$mode" "Record Playwright browser test discovery ($mode)" fatal bash -euo pipefail -c '
       npx --no-install playwright test --list > "$EVID_DIR/browser/$1/discovery.txt"
     ' _ "$mode" || true
 
-    run_step "e2e-$mode" "Execute 3-browser Playwright suite ($mode)" fatal npx --no-install playwright test --workers="${PLAYWRIGHT_WORKERS:-1}" || true
-    cp -a w1-evidence/browser-results.json "$EVID_DIR/browser/$mode/browser-results.json" 2>/dev/null || OVERALL_RC=1
-    if [[ -d w1-evidence/playwright-results ]]; then
-      cp -a w1-evidence/playwright-results/. "$EVID_DIR/playwright/$mode/" 2>/dev/null || true
-    fi
+    run_step "e2e-$mode" "Execute 3-browser Playwright suite ($mode)" fatal browser_run w1-evidence "$EVID_DIR/browser/$mode/" "$EVID_DIR/playwright/$mode" npx --no-install playwright test --workers="${PLAYWRIGHT_WORKERS:-1}" || true
 
     run_step "verify-reports-$mode" "Verify exact required suite coverage ($mode)" fatal node scripts/verify-test-reports.mjs || true
 
@@ -413,13 +441,15 @@ if [[ "$MODE_FILTER" == technical ]]; then
   rm -rf candidate-evidence
   mkdir -p candidate-evidence
   run_step "technical-unit-discovery" "Discover exact draft unit tests without enabling runtime" fatal bash -euo pipefail -c 'npm run generate && npx --no-install vitest list --config=vitest.p4a-r2.config.mjs --json > "$EVID_DIR/candidate/technical-unit-discovery.json"' || true
-  run_step "technical-unit" "Execute draft unit tests without candidate admission" fatal npx --no-install vitest run --config=vitest.p4a-r2.config.mjs || true
-  cp -a candidate-evidence/r2-technical-unit-results.json "$EVID_DIR/candidate/" 2>/dev/null || OVERALL_RC=1
+  run_step "technical-unit" "Execute draft unit tests without candidate admission" fatal with_report candidate-evidence/r2-technical-unit-results.json "$EVID_DIR/candidate/" npx --no-install vitest run --config=vitest.p4a-r2.config.mjs || true
   run_step "verify-technical-unit" "Verify exact passing draft unit inventory" fatal node scripts/verify-p4a-r2-unit-report.mjs || true
+  run_step "technical-browser-discovery" "Collect draft browser titles without runtime admission and reconcile native discovery" fatal bash -euo pipefail -c '
+    npx --no-install playwright test --config=playwright.discovery.config.mjs --list > "$EVID_DIR/candidate/technical-browser-discovery.json"
+    node scripts/verify-draft-discovery.mjs "$EVID_DIR/candidate/technical-unit-discovery.json" "$EVID_DIR/candidate/technical-browser-discovery.json"
+  ' || true
   record_disposition "candidate-checkedin-gate" "BLOCKED" 2 "Operational candidate remains empty; candidate build and browser suites not executed"
   unset TOMM_BUILD_MODE
-  git diff --exit-code || OVERALL_RC=1
-  [[ -z "$(git status --porcelain)" ]] || OVERALL_RC=1
+  run_step "source-clean" "Verify final checkout cleanliness" fatal check_clean_source || true
   node scripts/verify-p4b-dispositions.mjs technical "$EVID_DIR" > "$EVID_DIR/source/qualification-assessment.json" || OVERALL_RC=1
   if [[ "$OVERALL_RC" -eq 0 ]]; then OVERALL_RC=2; fi
   exit "$OVERALL_RC"
@@ -433,32 +463,24 @@ run_step "candidate-checkedin-gate" "Revalidate authorized checked-in candidate"
     run_step "vitest-list-candidate" "Record Vitest candidate test discovery" fatal bash -euo pipefail -c '
       npx --no-install vitest list --config=vitest.candidate.config.ts --json > "$EVID_DIR/candidate/unit-discovery.json"
     ' || true
-    run_step "vitest-candidate" "Execute 8-topic Vitest candidate suite" fatal npm run test -- --config=vitest.candidate.config.ts || true
-    cp -a candidate-evidence/unit-results.json "$EVID_DIR/candidate/unit-results.json" 2>/dev/null || OVERALL_RC=1
+    run_step "vitest-candidate" "Execute 8-topic Vitest candidate suite" fatal with_report candidate-evidence/unit-results.json "$EVID_DIR/candidate/" npm run test -- --config=vitest.candidate.config.ts || true
 
     run_step "verify-unit-candidate" "Verify exact candidate unit test titles" fatal node scripts/verify-candidate-unit-reports.mjs || true
 
     rm -rf dist-candidate
     run_step "build-candidate" "Build 8-topic local candidate bundle" fatal npm run build || true
-    run_step "verify-dist-candidate" "Verify candidate bundle assets and SVG hashes" fatal node scripts/verify-dist.mjs || true
-    cp -a candidate-evidence/dist-manifest.json "$EVID_DIR/dist/dist-manifest-candidate.json" 2>/dev/null || OVERALL_RC=1
-    cp -a dist-candidate/build-info.json "$EVID_DIR/dist/build-info-candidate.json" 2>/dev/null || OVERALL_RC=1
+    run_step "verify-dist-candidate" "Verify and retain authorized candidate distribution" fatal archive_distribution dist-candidate candidate-evidence "$EVID_DIR/dist/candidate" || true
 
     run_step "playwright-list-candidate" "Record Playwright candidate discovery" fatal bash -euo pipefail -c '
       npx --no-install playwright test --list --config=playwright.candidate.config.ts > "$EVID_DIR/candidate/browser-discovery.txt"
     ' || true
 
-    run_step "e2e-candidate" "Execute 3-browser Playwright candidate suite" fatal npx --no-install playwright test --config=playwright.candidate.config.ts --workers="${PLAYWRIGHT_WORKERS:-1}" || true
-    cp -a candidate-evidence/browser-results.json "$EVID_DIR/candidate/browser-results.json" 2>/dev/null || OVERALL_RC=1
-    if [[ -d candidate-evidence/playwright-results ]]; then
-      cp -a candidate-evidence/playwright-results/. "$EVID_DIR/playwright/candidate/" 2>/dev/null || true
-    fi
+    run_step "e2e-candidate" "Execute 3-browser Playwright candidate suite" fatal browser_run candidate-evidence "$EVID_DIR/candidate/" "$EVID_DIR/playwright/candidate" npx --no-install playwright test --config=playwright.candidate.config.ts --workers="${PLAYWRIGHT_WORKERS:-1}" || true
 
     run_step "verify-reports-candidate" "Verify exact candidate browser report inventory" fatal node scripts/verify-candidate-reports.mjs || true
     run_step "visual-capture-candidate" "Capture candidate route screenshots and trace" fatal capture_visuals "candidate" "/#/lab/M02/intro" "/#/lab/M03/concepts" "/#/lab/M04/solve" "/#/lab/M05/solve" "/#/lab/M06/solve" "/#/lab/M07/solve" "/#/lab/M08/solve" || true
 
 unset TOMM_BUILD_MODE
-git diff --exit-code || OVERALL_RC=1
-[[ -z "$(git status --porcelain)" ]] || OVERALL_RC=1
+run_step "source-clean" "Verify final checkout cleanliness" fatal check_clean_source || true
 node scripts/verify-p4b-dispositions.mjs all "$EVID_DIR" > "$EVID_DIR/source/qualification-assessment.json" || OVERALL_RC=1
 exit "$OVERALL_RC"

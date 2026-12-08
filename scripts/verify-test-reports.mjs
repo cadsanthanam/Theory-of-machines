@@ -1,7 +1,12 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {verifyBrowserInventory} from './browser-inventory.mjs';
+import {verifyCandidateUnitReport} from './candidate-unit-report.mjs';
 const unit=JSON.parse(readFileSync('w1-evidence/unit-results.json'));
 const browser=JSON.parse(readFileSync('w1-evidence/browser-results.json'));
+const inventory=JSON.parse(readFileSync('config/ordinary-test-inventory.json','utf8'));
+verifyCandidateUnitReport({topics:[inventory]},unit,process.cwd());
+verifyBrowserInventory(inventory.browserSpecs,browser);
 assert.equal(unit.success,true);
 assert.ok(unit.numTotalTests>=45);
 assert.equal(unit.numPassedTests,unit.numTotalTests);

@@ -3,11 +3,16 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import type {BuildInfo} from '../../../src/app/build-info';
-const build=JSON.parse(readFileSync('dist-candidate/build-info.json','utf8')) as BuildInfo;
-const manifest=JSON.parse(readFileSync('candidate-evidence/dist-manifest.json','utf8')) as {files:{path:string;sha256:string}[]};
+let build:BuildInfo;
+let manifest:{files:{path:string;sha256:string}[]};
+let selected:Set<string>;
+test.beforeAll(()=>{
+ build=JSON.parse(readFileSync('dist-candidate/build-info.json','utf8')) as BuildInfo;
+ manifest=JSON.parse(readFileSync('candidate-evidence/dist-manifest.json','utf8'));
+ selected=new Set(build.candidateTopics?.map(t=>t.id)??[]);
+});
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
-const selected=new Set(build.candidateTopics?.map(t=>t.id)??[]);
 const origin='http://127.0.0.1:4174';
 for(const base of ['/','/Theory-of-machines/']){
  test('local candidate all 312 routes '+base,async({page},info)=>{

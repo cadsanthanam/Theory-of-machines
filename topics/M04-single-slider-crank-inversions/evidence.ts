@@ -1,6 +1,6 @@
 // E1/E2 candidate adapter. Compact notebook records, re-solve and regrade on import.
 import {canonicalJson,immutableJson} from '../../src/shared/scientific-run';
-import {csv,exact,plain,validateRecord} from '../../src/shared/notebook-codec';
+import {csv,exact,validateRecord} from '../../src/shared/notebook-codec';
 import type {NotebookPresentation,PlanarEvidenceDiagram,ReviewRecord} from '../../src/shared/notebook-codec';
 import {entries} from './lesson';
 import {metadata} from './topic';
@@ -74,9 +74,17 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  if(record.kind==='observation'&&exact(d,[...baseKeys,'activityId','objectiveId','assistance','predictions','captures','responses','correct'])&&typeof d.activityId==='string'&&known(d.activityId,true)&&d.objectiveId===known(d.activityId,true)!.objective&&flags(d.assistance)){
   const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true),diagrams:PlanarEvidenceDiagram[]=[];
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
-  for(let i=0;i<cases.length;i++){const checked=await resolveObservation(d.captures[i]);if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');rows.push(...rowsFor(checked.observation));const diag=poseDiagram(checked.observation,cases[i]!.label);if(diag)diagrams.push(diag);}
   if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
   const correct=completeFields(fields,values);if(d.correct!==correct||record.note!=='Formative investigation: '+(correct?'Correct':'Try again'))throw Error('Saved investigation correctness differs from regrading.');
+  for(let i=0;i<cases.length;i++){
+   const checked=await resolveObservation(d.captures[i]);
+   if(!checked||!matchesCase(checked.run,checked.observation,cases[i]!))throw Error('Observation does not match the prescribed position or diagnostic.');
+   if(!historical){
+    rows.push(...rowsFor(checked.observation));
+    const diagram=poseDiagram(checked.observation,cases[i]!.label);
+    if(diagram)diagrams.push(diagram);
+   }
+  }
   if(historical)return retained;
   rows.push(['Investigation',known(id,true)!.heading],...d.predictions.map((p,i):[string,string]=>['Prediction '+(i+1),p]));fields.forEach((f,i)=>rows.push([f.label,values[i]!]));
   return {historical:false,summary:correct?'Completed formative investigation':'Investigation needs another try',objective:known(id,true)!.objective??'',rows,...(diagrams.length?{diagrams}:{})};
