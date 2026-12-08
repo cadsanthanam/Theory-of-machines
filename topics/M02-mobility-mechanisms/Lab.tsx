@@ -26,7 +26,7 @@ const studyPath=(id:string)=>'/lab/M02/experiment?case='+encodeCase(id);
 const cast=(v:unknown)=>v as Block[];
 const emptyStudy=():StudyText=>({prediction:'',observation:'',conclusion:''});
 const m02Key=(id:string,reserve?:boolean)=>topicLearningKey('M02',contentVersion,id,reserve?'reserve':'primary');
-function StudyProblem({problem,values,setValues,exposed,persistedExposed,onExpose,onStudy}:{problem:Problem;values:Response;setValues:(v:Response)=>void;exposed:boolean;persistedExposed:boolean;onExpose:()=>void;onStudy:()=>Promise<boolean>}){
+function StudyProblem({problem,values,setValues,exposed,studiedInVisit,persistedExposed,onExpose,onStudy}:{problem:Problem;values:Response;setValues:(v:Response)=>void;exposed:boolean;studiedInVisit:boolean;persistedExposed:boolean;onExpose:()=>void;onStudy:()=>Promise<boolean>}){
  const [hint,setHint]=useState(0),[steps,setSteps]=useState(0),[feedback,setFeedback]=useState<'correct'|'incorrect'|'missing'|null>(null),[attemptNote,setAttemptNote]=useState('');
  const worked=problem.kind==='worked-not-scored';
  const solution=problem.solution;
@@ -62,7 +62,7 @@ function StudyProblem({problem,values,setValues,exposed,persistedExposed,onExpos
  return <article className="m02-problem" data-problem-id={problem.id}><h3>{problem.title}</h3><p>{problem.question}</p><CaseFigure key={problem.caseId} caseId={problem.caseId} alt={problem.alt} fields={problem.fields} response={values} onChange={v=>{setValues(v);setFeedback(null);setAttemptNote('');}}/>
  {worked?<div className="m02-actions"><button onClick={()=>{if(steps>0)setSteps(v=>Math.min(v+1,solution.length));else void guard.expose(key,'solution',()=>setSteps(v=>Math.min(v+1,solution.length)));}} disabled={guard.busy||steps===solution.length}>Show next worked step</button></div>:<>
  <Fields caseId={problem.caseId} fields={problem.fields} value={values} onChange={v=>{setValues(v);setFeedback(null);setAttemptNote('');}}/>
- <p className="m02-caption">{persistedExposed?'Prior study exposure recorded in this browser. ':exposed?'Answer studied in this visit. ':' '}Study check only; independent completion is not recorded.</p>
+ <p className="m02-caption">{studiedInVisit?'Answer studied in this visit. ':persistedExposed?'Prior study exposure recorded in this browser. ':' '}Study check only; independent completion is not recorded.</p>
  <div className="m02-actions"><button disabled={guard.busy} onClick={check}>Check response</button><button disabled={guard.busy||hint>=problem.hints.length} onClick={()=>void guard.expose(key,'hint',()=>setHint(h=>h+1))}>Hint</button><button disabled={guard.busy} onClick={()=>{guard.cancel();setValues({});setFeedback(null);setAttemptNote('');setSteps(0);}}>Retry</button><button disabled={guard.busy||exposed&&steps===solution.length} onClick={reveal}>Reveal solution</button></div>
  {hint>0&&problem.hints.slice(0,hint).map((h,i)=><div key={i} className="m02-hint"><Blocks blocks={h} role="prompt"/></div>)}
  <div role="status">{feedback==='missing'?'Complete each requested response first.':feedback==='correct'?(attemptNote===LEARNING_STORAGE_BLOCKED?'Correct reasoning. '+LEARNING_STORAGE_BLOCKED:'Correct reasoning. Study the solution below.'):feedback==='incorrect'?<Blocks blocks={problem.feedback} role="prompt"/>:null}{feedback!=='correct'&&attemptNote?` ${attemptNote}`:''}</div></>}
@@ -86,7 +86,7 @@ export default function Lab({section}:{section:SectionId}){
  const studyGuard=useLearningGuard('M02:study');
  const guidedGuard=useLearningGuard('M02:guided:'+activityId+':'+state.caseId);
  const history=usePersistedAssistance('M02',contentVersion);
- const isExposed=(id:string,reserve?:boolean)=>exposed.includes(id)||history.hasExposure(id,reserve?'reserve':'primary');
+ const isExposed=(id:string,reserve?:boolean)=>exposed.includes(id)||history.hasExposure(id,reserve?'reserve':'primary','solution')||history.hasExposure(id,reserve?'reserve':'primary','case');
  async function displaySaved(record:ReviewRecord,scope:number){const view=await inspectNotebookRecord(record);if(scope===captureScope.current)setSavedRecord({record,view});}
  async function downloadSaved(record:ReviewRecord){try{downloadText(await recordBackup(record),'mobility-observation.json');}catch{setMessage('Unable to export this observation.');}}
  const activity=activities.find(a=>a.id===activityId)!;
@@ -124,7 +124,7 @@ export default function Lab({section}:{section:SectionId}){
    if(p){
     if(history.status==='pending')return;
     processed.current=location.search;
-    if(history.status!=='ready'||(!exposed.includes(p.id)&&!history.hasExposure(p.id,p.reserve?'reserve':'primary'))){setPendingLink(id);return;}
+    if(history.status!=='ready'||!isExposed(p.id,p.reserve)){setPendingLink(id);return;}
    }else{
     processed.current=location.search;
    }
@@ -160,7 +160,7 @@ export default function Lab({section}:{section:SectionId}){
   }catch(error){setMessage(error instanceof Error?error.message:'Unable to save observation.');}finally{saving.current=false;setBusy(false);}
  }
  async function finishActivity(){if(saving.current||busy||guidedGuard.busy)return;const scope=captureScope.current;saving.current=true;setBusy(true);try{const records=activity.cases.flatMap(id=>id==='M02-F15'?(diagnostic?[diagnostic]:[]):captures[id]?[captures[id]!]:[]);await recordExposure(m02Key(activityId),'solution').catch(()=>{throw Error(LEARNING_STORAGE_BLOCKED);});const record=await saveActivity(activityId,records,activityId==='M02-A001'?comparison:'',commit());await displaySaved(record,scope);setSavedActivities(old=>old.includes(activityId)?old:[...old,activityId]);setMessage('Investigation completed and saved.');}catch(error){setMessage(error instanceof Error?error.message:'Unable to save investigation.');}finally{saving.current=false;setBusy(false);}}
- const problemView=(p:Problem)=><StudyProblem key={p.id} problem={p} values={answers[p.id]??{}} setValues={v=>setAnswers(old=>({...old,[p.id]:v}))} exposed={isExposed(p.id,p.reserve)} persistedExposed={history.hasExposure(p.id,p.reserve?'reserve':'primary')} onExpose={()=>expose(p.id)} onStudy={()=>openStudy(p)}/>;
+ const problemView=(p:Problem)=><StudyProblem key={p.id} problem={p} values={answers[p.id]??{}} setValues={v=>setAnswers(old=>({...old,[p.id]:v}))} exposed={isExposed(p.id,p.reserve)} studiedInVisit={exposed.includes(p.id)} persistedExposed={history.hasExposure(p.id,p.reserve?'reserve':'primary')} onExpose={()=>expose(p.id)} onStudy={()=>openStudy(p)}/>;
  const assessment=problems.filter(p=>p.kind==='assessment'&&(!p.reserve||isExposed('M02-P'+String(Number(p.id.slice(-3))-4).padStart(3,'0'))||isExposed(p.id,true)));
  const q=assessment.find(p=>p.id===question)??assessment[0]!;
  const currentName=mode==='guided'?(guidedNames[caseId]??findCase(caseId)?.name):findCase(caseId)?.name;

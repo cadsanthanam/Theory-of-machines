@@ -211,9 +211,11 @@ describe('Shared learning-history wiring and fail-closed transactions',()=>{
       const {result}=renderHook(()=>usePersistedAssistance('M03','0.9.0-draft'));
       await waitFor(()=>expect(result.current.status).toBe('ready'));
       expect(result.current.hasExposure('M03-P009','primary')).toBe(true);
+      expect(result.current.hasExposure('M03-P009','primary','hint')).toBe(true);
+      expect(result.current.hasExposure('M03-P009','primary','solution')).toBe(false);
       expect(result.current.hasExposure('M03-P009','alternate')).toBe(false);
       await act(async()=>{await recordExposure(topicLearningKey('M03','0.9.0-draft','M03-P009','alternate'),'solution');});
-      await waitFor(()=>expect(result.current.hasExposure('M03-P009','alternate')).toBe(true));
+      await waitFor(()=>expect(result.current.hasExposure('M03-P009','alternate','solution')).toBe(true));
     }finally{restore();}
 
     const failRestore=installMemoryIndexedDB({failOpen:true});

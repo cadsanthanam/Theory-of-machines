@@ -291,7 +291,7 @@ if [[ "$MODE_FILTER" == "all" ]]; then
       npx --no-install playwright test --list > "$EVID_DIR/browser/$1/discovery.txt"
     ' _ "$mode" || true
 
-    run_step "e2e-$mode" "Execute 3-browser Playwright suite ($mode)" fatal npx --no-install playwright test || true
+    run_step "e2e-$mode" "Execute 3-browser Playwright suite ($mode)" fatal npx --no-install playwright test --workers="${PLAYWRIGHT_WORKERS:-1}" || true
     cp -a w1-evidence/browser-results.json "$EVID_DIR/browser/$mode/browser-results.json" 2>/dev/null || true
     if [[ -d w1-evidence/playwright-results ]]; then
       cp -a w1-evidence/playwright-results/. "$EVID_DIR/playwright/$mode/" 2>/dev/null || true
@@ -440,7 +440,7 @@ NODE
       npx --no-install playwright test --list --config=playwright.candidate.config.ts > "$EVID_DIR/candidate/browser-discovery.txt"
     ' || true
 
-    run_step "e2e-candidate" "Execute 3-browser Playwright candidate suite" fatal npx --no-install playwright test --config=playwright.candidate.config.ts || true
+    run_step "e2e-candidate" "Execute 3-browser Playwright candidate suite" fatal npx --no-install playwright test --config=playwright.candidate.config.ts --workers="${PLAYWRIGHT_WORKERS:-1}" || true
     cp -a candidate-evidence/browser-results.json "$EVID_DIR/candidate/browser-results.json" 2>/dev/null || true
     if [[ -d candidate-evidence/playwright-results ]]; then
       cp -a candidate-evidence/playwright-results/. "$EVID_DIR/playwright/candidate/" 2>/dev/null || true

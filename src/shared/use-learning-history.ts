@@ -118,14 +118,14 @@ export function topicLearningKey(topicId:string,contentVersion:string,itemId:str
 
 export type PersistedAssistanceState={
   status:'pending'|'ready'|'failed';
-  hasExposure:(itemId:string,variantId?:string)=>boolean;
+  hasExposure:(itemId:string,variantId?:string,exposure?:Exposure)=>boolean;
 };
 
 /** Hydrates persisted exposure keys for a topic/content version without auto-revealing protected content. */
 export function usePersistedAssistance(topicId:string,contentVersion:string):PersistedAssistanceState{
   const epoch=useRef(0);
   const [status,setStatus]=useState<'pending'|'ready'|'failed'>('pending');
-  const [keys,setKeys]=useState<readonly string[]>([]);
+  const [exposuresByKey,setExposuresByKey]=useState<Readonly<Record<string,readonly Exposure[]>>>({});
 
   useEffect(()=>{
     let active=true;
@@ -133,10 +133,13 @@ export function usePersistedAssistance(topicId:string,contentVersion:string):Per
     const load=()=>{
       void listLearningHistory().then(rows=>{
         if(!active||epoch.current!==myEpoch)return;
-        const matched=rows
-          .filter(r=>r.key.topicId===topicId&&r.key.contentVersion===contentVersion&&r.exposures.length>0)
-          .map(r=>`${r.key.itemId}\0${r.key.variantId}`);
-        setKeys(matched);
+        const matched:Record<string,readonly Exposure[]>={};
+        for(const r of rows){
+          if(r.key.topicId===topicId&&r.key.contentVersion===contentVersion&&r.exposures.length>0){
+            matched[`${r.key.itemId}\0${r.key.variantId}`]=r.exposures;
+          }
+        }
+        setExposuresByKey(matched);
         setStatus('ready');
       }).catch(()=>{
         if(!active||epoch.current!==myEpoch)return;
@@ -144,7 +147,7 @@ export function usePersistedAssistance(topicId:string,contentVersion:string):Per
       });
     };
     setStatus('pending');
-    setKeys([]);
+    setExposuresByKey({});
     load();
     if(typeof window!=='undefined'){
       const onUpdate=()=>{if(active&&epoch.current===myEpoch)load();};
@@ -156,8 +159,11 @@ export function usePersistedAssistance(topicId:string,contentVersion:string):Per
   },[topicId,contentVersion]);
 
   const hasExposure=useCallback(
-    (itemId:string,variantId='primary')=>keys.includes(`${itemId}\0${variantId}`),
-    [keys]
+    (itemId:string,variantId='primary',exposure?:Exposure)=>{
+      const list=exposuresByKey[`${itemId}\0${variantId}`];
+      return !!list&&(exposure?list.includes(exposure):list.length>0);
+    },
+    [exposuresByKey]
   );
 
   return {status,hasExposure};
