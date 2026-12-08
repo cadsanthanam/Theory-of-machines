@@ -1,0 +1,4951 @@
+{
+  "scope": "Explicit disposition of every residual baseline identity. Reference algebra, synthetic policy tests and unexecuted native obligations remain distinct. Not exhaustive independent source enumeration.",
+  "results": [
+    {
+      "id": "K04.contract.scope.prerequisites",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 9,
+        "end": 9
+      },
+      "rule": "Require released M02/M03/K01 prerequisites or approved refresher before publication; no claim of approval.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.scope.no-live-slider",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 9,
+        "end": 9
+      },
+      "rule": "Reject M04/K02 live dependencies; only authored static guide translation.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.scope.source-ledger",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 22,
+        "end": 22
+      },
+      "rule": "Private ledger and incidental image coverage must be independently reconciled; no complete source coverage inferred.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.scope.rights",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 24,
+        "end": 24
+      },
+      "rule": "Full reference review and independent science/faculty/license approvals required.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.model.J",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "rule": "J(x,y)=(-y,x), J squared=-identity.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "J2"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.model.cross",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "rule": "cross(a,b)=dot(Ja,b), signed planar scalar.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "rotate-cross"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.model.world",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 30,
+        "end": 30
+      },
+      "rule": "SI world +x right,+y up,CCW; invert y only in renderer.",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.model.owner-pose",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 32,
+        "end": 32
+      },
+      "rule": "Only M03 supplies live positions; inspect actual owner identity.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.model.owner-velocity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 32,
+        "end": 32
+      },
+      "rule": "Only K01 supplies live velocity/derivative; no fallback.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.point-field",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 36,
+        "end": 36
+      },
+      "rule": "Absolute field at shared spatial r from known point and signed angular rate.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "relative"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.origin",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 36,
+        "end": 36
+      },
+      "rule": "u=v(p)-wJp.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "origin"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.relative-u",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "rule": "Subtract absolute origin fields j minus i.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "relative"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.relative-w",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "rule": "Subtract signed angular rates j minus i.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "relative"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.relative-v",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 38,
+        "end": 38
+      },
+      "rule": "Relative field u+wJr.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "relative"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.common-point",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 40,
+        "end": 40
+      },
+      "rule": "Both fields evaluated at same spatial r, not different material positions.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "relative"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.swap",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 40,
+        "end": 40
+      },
+      "rule": "Reverse relative fields; finite IC invariant under pair reversal.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "swap"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.finite",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "I=Ju/w only for nonzero w.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "centre"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.residual",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "u+wJI=0.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "centre"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.velocity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "v=wJ(r-I).",
+      "status": "static-reference-proof",
+      "evidence": [
+        "velocity"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.speed",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "Squared speed equals w squared times squared radius.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "speed-square"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.translation",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "Zero w with nonzero u gives unoriented normal at infinity.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "translation"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.nonunique",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "All-zero relative field has no unique IC.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "zero-twist"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.zero-direction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "For zero vector do not report angle or arbitrary arrow.",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.twist.unavailable",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 42,
+        "end": 42
+      },
+      "rule": "Unavailable owner twist remains unavailable, never physical zero or infinity.",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.pair-count",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 46,
+        "end": 46
+      },
+      "rule": "n(n-1)/2 unordered pairs including ground.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "pair-combinatorics"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.pin",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 46,
+        "end": 46
+      },
+      "rule": "Anchor uniqueness conditional on nonzero relative angular rate.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "pin-not-unique"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.H",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "rule": "Use common positive L,V; H=(Ju/V,Lw/V).",
+      "status": "static-reference-proof",
+      "evidence": [
+        "telescoping"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.finite",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "rule": "Rescale Hx/Hw,Hy/Hw by L; require nonzero Hw.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "centre"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.zero-H",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "rule": "All-zero homogeneous vector not a projective point.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "zero-twist"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.telescope",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "rule": "Oriented H_ij+H_jk+H_ki=0.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "telescoping"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.det",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 48,
+        "end": 48
+      },
+      "rule": "Linear dependence of three defined oriented centres.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "telescoping"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.line",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "Cross product of distinct projective points.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "distinct-line"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.coincident-points",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "Reject projectively coincident point inputs.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "coincident-points"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.intersection",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "Cross product of two valid lines yields projective intersection.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "parallel-infinity"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.parallel",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "h_w zero, xy nonzero => distinct parallel.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "parallel-infinity"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.coincidence",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "All h components zero for valid coincident lines.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "coincident-lines"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.normalize",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 50,
+        "end": 50
+      },
+      "rule": "Normalize nonzero finite normal and canonical sign; line at infinity only if explicitly supported.",
+      "status": "source-policy-open",
+      "evidence": [
+        "../continuation/rational-sqrt-results.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.geometry-not-twist",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 52,
+        "end": 52
+      },
+      "rule": "Separate geometric intersection from certified physical twist; F15/F16 no physical twist.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.kennedy.nonunique-anchor",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 52,
+        "end": 52
+      },
+      "rule": "Use independent joint-equality locus proof for F07; do not assume unique I14.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "../closure/semantic-revision-overlay.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.ratio",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Signed lever ratio, not absolute distances.",
+      "status": "static-reference-proof",
+      "evidence": [
+        "ratio-F01"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.ratio-denominator",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Reject zero input speed or zero Q-D denominator.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "ratio-denom-zero"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.w3",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Projection onto J(A-C), nonzero lever",
+      "status": "static-reference-proof",
+      "evidence": [
+        "../continuation/static-reference-results.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.vB3",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Coupler prediction w3 J(B-C)",
+      "status": "static-reference-proof",
+      "evidence": [
+        "../continuation/static-reference-results.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.vB4",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Rocker prediction w4 J(B-D)",
+      "status": "static-reference-proof",
+      "evidence": [
+        "../continuation/static-reference-results.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.infinite-ratio",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Proved relative translation gives equal angular rates",
+      "status": "static-reference-proof",
+      "evidence": [
+        "../continuation/static-reference-results.json"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.zero-arm",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "Zero lever and zero velocity do not determine rate; nonzero velocity inconsistent.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.predict.no-acceleration",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 56,
+        "end": 56
+      },
+      "rule": "No acceleration inference from instantaneous centre.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.static.immutable",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 60,
+        "end": 60
+      },
+      "rule": "Only immutable authored F01–F16; V variants reference-only; no arbitrary input.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "reserve.generated"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.static.no-query",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 60,
+        "end": 60
+      },
+      "rule": "Static scientific run no cursor/grid; conceptual response no fabricated scientific run.",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.lengths",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 64,
+        "end": 64
+      },
+      "rule": "Inclusive .010–.300 m, exact 1 mm lattice; no owner admission inferred.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "length.*"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.branch",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 66,
+        "end": 66
+      },
+      "rule": "Only +1/-1; no automatic switching.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "branch"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.rate",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 68,
+        "end": 68
+      },
+      "rule": "Inclusive -10..10, .5 rad/s lattice; owner projection still approval-dependent.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "rate.*"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.cursor",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 69,
+        "end": 69
+      },
+      "rule": "Exact external cursor identity; no rounding or seam equivalence.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.owner-identity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "rule": "Regenerate full M03/K01 snapshots and exact query identities; hash alone insufficient.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.input-reject",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "rule": "Reject unknown keys/version/roles/nonfinite/grid/branch; valid nonclosing infeasible.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.live.no-override",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 74,
+        "end": 74
+      },
+      "rule": "Propagate exact owner status without fallback or new threshold.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.L",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "rule": "Use max length, or 1 m for lengthless static lines",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.V",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "rule": "Use max owner point speed,L max abs(w),.001 m/s",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.pin-residual",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "rule": "Normalized pin residual ≤1e-9",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.twist-residual",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 90,
+        "end": 90
+      },
+      "rule": "Residual ≤1e-10+1e-8 V; not coordinate certificate",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.enclosures",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 92,
+        "end": 92
+      },
+      "rule": "Require accepted owner coordinate/twist enclosure and zero/equality evidence",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.sigma",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Singular values sqrt(1±abs(dot normals))",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.kappa",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Stable condition number (1+abs(dot))/abs(det)",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.bound",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Positive certified denominator 1-B E_A; outward bound in consistent norm",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.direction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Unoriented cross residual ≤1e-8 and unit norm error ≤1e-9",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.budgets",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Independent reference, model and learner budgets separate",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.conditioning.line-warning",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 94,
+        "end": 94
+      },
+      "rule": "Strict abs(det)<.001 warning; no finite drawing grade; finite class remains if proved.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "warning-near",
+        "warning-boundary"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.algorithm.pairs",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "rule": "At most six pair records and four triple determinants",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.algorithm.intersections",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "rule": "At most four construction lines and two intersections",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.algorithm.no-solver",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "rule": "No duplicate solver or iterative search",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.algorithm.no-snap",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 96,
+        "end": 96
+      },
+      "rule": "No automatic nearest-point, cross-gap or event interpolation",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.sampling.cap-failure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 98,
+        "end": 98
+      },
+      "rule": "Cap failure unsupported, never truncated current result; deferred batch only.",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.ui.equal-aspect",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "rule": "2D equal aspect, no WebGL",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.ui.offscreen",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "rule": "Keep exact xy; labelled offscreen indicator and fit/pan, no clipped substitute",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.ui.infinity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "rule": "Direction marker without finite coordinate",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.ui.zero",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 158,
+        "end": 158
+      },
+      "rule": "Zero dot and direction not applicable",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.point-resolution",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": ".5 drawing-mm point grid",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.direction-resolution",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": ".5 degree line entry",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.numeric-entry",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": ".1 physical mm or .1 degree, identical rubric",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.anchor",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Select labelled given anchor IDs",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.no-auto",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Never auto-create missing constraint or reveal truth",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.snap-own",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "After check snap only to actual learner intersection",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.snap-pin",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Visible given pin within .5 drawing mm; indicator",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.parallel",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Select direction without finite endpoint",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.coincident",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Select underdetermined rather than fabricated mark",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.zero",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Select nonunique and explain",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.drawing.invalid-line",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 162,
+        "end": 162
+      },
+      "rule": "Reject coincident anchors without changing run",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.labels",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Exact pair set and correct named triple association; no reversed duplicates.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "pair-set",
+        "pair-repeat",
+        "triple.*"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.independence",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Require two distinct noncoincident actual learner lines for each unique centre.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "no-independence",
+        "no-history"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.parallel",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "No finite drawing grade below det threshold or inaccessible/offsheet.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "warning-near",
+        "no-offsheet"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.infinite-direction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Angle ≤1 degree modulo 180; no endpoint",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.directed-length",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Tolerance 2 drawing mm times physical scale",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.angle-independent",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Velocity angle separate from component acceptance",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.rubric.sign",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 164,
+        "end": 164
+      },
+      "rule": "Require sign except exact zero or genuine tolerance overlap",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.keyboard",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "Keyboard equivalent to labelled point/line/placement tool",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.confirm",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "Explicit confirm and Escape cancel pending action",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.undo",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "50 construction actions, cap asks reset/new attempt",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.reset",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "Unsaved reset confirmation; exposure and saved attempts retained",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.param-undo",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "Separate 30 committed parameter cases",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.tools.screen-reader",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 166,
+        "end": 166
+      },
+      "rule": "Announce committed state/check, not pointer stream",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.identity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "rule": "Canonical JSON SHA-256, static no fabricated cursor/samples",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.owners",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "rule": "Exact accepted owner snapshot/run/commit/blob/version/query",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.single-query",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "rule": "All views consume same owner query, no duplicate physics",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.edit",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "rule": "New S3 request identity, previous label, block grade/export",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.cancel",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 170,
+        "end": 170
+      },
+      "rule": "Cancel pending work on navigation/pause/exit, discard stale",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.capture",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Distinct attempt and observation IDs; run reuse no overwrite",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.history",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Actual signed SI geometry, history, scale, exposure and provenance",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.save",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Explicit save, failure visible, work usable",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.migrate",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Transactional migration; unsupported history read-only/ungraded",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.storage",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "10 MiB E1 cap; separate notes/view state",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.privacy",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "No personal data",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.json",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Full precision SI/status/diagnostics/owner provenance",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.csv",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Undefined blank with reason; no NaN/Infinity",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.csv-security",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Quote UTF-8 and protect text spreadsheet injection",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.print",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Actual learner construction and assumptions; no certified grade",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.import",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "≤5 MiB strict schema/re-solve; never trust imported score or exposure erasure",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.case-link",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "≤2048 encoded chars, full valid parameters, no observations/PII",
+      "status": "native-contract-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.evidence.local-mastery",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 172,
+        "end": 172
+      },
+      "rule": "Local complete current eligible attempt, intact persisted exposure, no imported mastery.",
+      "status": "synthetic-reference-predicate-native-open",
+      "evidence": [
+        "eligibility.*"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.gate.phaseB",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 224,
+        "end": 224
+      },
+      "rule": "No Phase B before explicit scope acceptance.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.contract.gate.faculty",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 230,
+        "end": 230
+      },
+      "rule": "Formal T1 remains blocked; no scientific/faculty/rights acceptance.",
+      "status": "source-policy-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.select-frame",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "Learner explicitly identifies fixed frame",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.four-anchors",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "Require map 12=O,23=A,34=B,14=D",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "anchor-map",
+        "anchor-wrong"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.six-pairs",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "Require all six unordered pairs, no duplicates",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "pair-set",
+        "pair-repeat"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.feedback-repeat",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "On repeated pair explain order independence without revealing answer",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.feedback-frame",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "After check highlight given support if frame omitted",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.save-observation",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "Save corrected observation, not prediction alone",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A001.F01.five-link-transfer",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 116,
+        "end": 116
+      },
+      "rule": "Five links give ten unordered pairs",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "pair-combinatorics"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.predict-I13",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Record prediction before answer exposure.",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.line123",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Select actual named anchors 12,23 for triple 123; accept reversed endpoint order.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "triple.123"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.line124",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Select actual named anchors 12,14 for triple 124; accept reversed endpoint order.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "triple.124"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.line134",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Select actual named anchors 14,34 for triple 134; accept reversed endpoint order.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "triple.134"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.line234",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Select actual named anchors 23,34 for triple 234; accept reversed endpoint order.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "triple.234"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.place-I13",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Learner selects two existing lines and places/labels I13; compare actual geometry to exact reference.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.pair.13.I.x",
+        "K04.fixture.F01.pair.13.I.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.place-I24",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Learner selects two existing lines and places/labels I24; compare actual geometry to exact reference.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.pair.24.I.x",
+        "K04.fixture.F01.pair.24.I.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.record-coordinates",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Record signed SI coordinates and scale",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.grade-independence",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Require actual independent construction constraints",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "no-independence",
+        "no-history"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.grade-centre",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Both centre positions, residuals and applicable scale rubric",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "no-offsheet"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.feedback-triple",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Identify wrong triple relationship, not solution coordinate",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F01.offsheet-transfer",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Distinguish far finite from infinity; no inaccessible placement grade",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "no-offsheet"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F03.predict-parallel",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Predict parallel before reveal.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F03.construction.13.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F03.explain-infinity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Explain parallel distinct and direction at infinity, no finite mark.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F03.pair.13.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F05.predict-coincident",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Predict coincident constraints.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F05.construction.13.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A002.F05.explain-information-lost",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 117,
+        "end": 117
+      },
+      "rule": "Explain underdetermination; need independent constraint.",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F05.construction.13.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.unaided-check",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Require construction check, no automatic reveal for independent credit",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.predict-sense",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Predict signed output sense before comparison",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.absolute.4.w"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.directed-lengths",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Measure signed Q-O and Q-D",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.lever.Q-minus-O",
+        "K04.fixture.F01.lever.Q-minus-D"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.ratio",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Calculate signed quotient",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.ratio.w4-over-w2"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.predict-B",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Use I13 and vA to predict vB",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.prediction.vB.x",
+        "K04.fixture.F01.prediction.vB.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-w3",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Submit signed w3",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.absolute.3.w"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-w4",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Submit signed w4",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.absolute.4.w"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-vB-x",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Submit signed x component",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.velocity.B.x"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.submit-vB-y",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Submit signed y component",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F01.velocity.B.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.compare-reference",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Compare with authored exact vector reference; owner only future admission",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.instantaneous-explanation",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Explain why speed prediction is at one instant",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.sign-feedback",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Wrong sign: direct attention to directed lever arms",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F01.frame-feedback",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "Wrong absolute/relative meaning: identify pair",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A003.F02.unseen-practice",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 118,
+        "end": 118
+      },
+      "rule": "F02 in Solve as unseen practice; F11 transfer not new topology.",
+      "status": "pedagogical-behaviour-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F04.predict-motion",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Predict nonzero translation before field reveal",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F04.relative.v.x"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F04.classify-infinite",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Classify infinite, not finite",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F04.relative.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F04.explain-direction",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Explain normal to horizontal translation",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F04.relative.direction.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F06.predict-zero",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Predict zero relative field",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F06.relative.w"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F06.classify-nonunique",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Classify nonunique",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F06.relative.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F06.explain-ambiguity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "All points zero, no unique centre",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F06.relative.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F07.stationary-link",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Output stationary, not zero all pairs",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F07.absolute.4.w"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F07.anchor-not-centre",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "D structural, I14 nonunique",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F07.pair.14.class"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F08.finite-centre",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Compute finite relative IC",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F08.relative.I.x"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F08.signed-velocity",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Report downward signed velocity",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F08.relative.v.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F09.moving-pair",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Both absolute velocities at centre equal and nonzero",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F09.absolute-at-centre.i.y"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.activity.A004.F09.absolute-vs-relative",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 119,
+        "end": 119
+      },
+      "rule": "Distinguish absolute field and relative field at shared r",
+      "status": "reference-answer-rule-checked-native-open",
+      "evidence": [
+        "K04.fixture.F09.relative.v.x"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.immutable",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "rule": "F11–F16 immutable reserved cases; no alternate unreviewed input.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "reserve.unreviewed"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.no-generated",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "rule": "Reject generated/unbounded variants.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "reserve.generated"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.reviewed-reserve",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 141,
+        "end": 141
+      },
+      "rule": "No independent mastery without distinct reviewed unexposed reserve.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "eligibility.reviewed",
+        "eligibility.exposed",
+        "eligibility.transferInvariant"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.monotonic-key",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Exposure identity includes topic, family, variant, target and content/rubric version; strict required fields.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "key-version",
+        "key-missing"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.no-erasure",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Union known exposure across reset/undo/navigation/scale/import; never erase.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "exposure-union",
+        "exposure-idempotent"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.route-protection",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Block unopened reserves and equivalent aliases via Explore/Solve/direct links/saved runs.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "reserve.alias",
+        "reserve.explore",
+        "reserve.solve",
+        "reserve.direct-route"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.export-protection",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Block protected computed answers in export/print; separate learner-only export needs native testing.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "reserve.export",
+        "reserve.print"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.import-practice",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Imported score is external practice only, never local mastery.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "eligibility.imported"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.no-auto-submit",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Input edit does not trigger submission; explicit check only.",
+      "status": "native-protection-open",
+      "evidence": [],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.hint-assisted",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Answer-bearing hint marks assisted and prevents independent mastery.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "eligibility.assisted"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.prediction-not-grade",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Prediction alone cannot establish mastery.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "eligibility.predictionOnly"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    },
+    {
+      "id": "K04.protection.given-access",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 150,
+        "end": 150
+      },
+      "rule": "Validated assessment route can render givens/neutral labels, not protected answer.",
+      "status": "synthetic-policy-checked-native-open",
+      "evidence": [
+        "reserve.assessment"
+      ],
+      "native": "not-executed",
+      "faculty": "blocked",
+      "rights": "blocked"
+    }
+  ],
+  "tests": [
+    {
+      "id": "F01.12.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.12.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.12.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.12.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.12.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.13.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.13.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.13.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.13.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.13.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.14.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.14.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.14.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.14.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.14.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.23.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.23.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.23.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.23.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.23.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.24.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.24.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.24.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.24.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.24.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.34.J2",
+      "pass": true
+    },
+    {
+      "id": "F01.34.relative",
+      "pass": true
+    },
+    {
+      "id": "F01.34.origin",
+      "pass": true
+    },
+    {
+      "id": "F01.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F01.34.centre",
+      "pass": true
+    },
+    {
+      "id": "F01.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "F01.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F01.34.swap",
+      "pass": true
+    },
+    {
+      "id": "F01.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F01.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F01.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F01.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F02.12.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.12.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.12.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.12.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.12.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.13.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.13.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.13.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.13.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.13.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.14.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.14.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.14.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.14.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.14.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.23.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.23.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.23.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.23.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.23.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.24.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.24.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.24.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.24.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.24.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.34.J2",
+      "pass": true
+    },
+    {
+      "id": "F02.34.relative",
+      "pass": true
+    },
+    {
+      "id": "F02.34.origin",
+      "pass": true
+    },
+    {
+      "id": "F02.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F02.34.centre",
+      "pass": true
+    },
+    {
+      "id": "F02.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "F02.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F02.34.swap",
+      "pass": true
+    },
+    {
+      "id": "F02.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F02.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F02.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F02.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F03.12.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.12.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.12.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.12.centre",
+      "pass": true
+    },
+    {
+      "id": "F03.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "F03.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F03.12.swap",
+      "pass": true
+    },
+    {
+      "id": "F03.13.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.13.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.13.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.14.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.14.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.14.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.14.centre",
+      "pass": true
+    },
+    {
+      "id": "F03.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "F03.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F03.14.swap",
+      "pass": true
+    },
+    {
+      "id": "F03.23.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.23.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.23.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.23.centre",
+      "pass": true
+    },
+    {
+      "id": "F03.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "F03.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F03.23.swap",
+      "pass": true
+    },
+    {
+      "id": "F03.24.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.24.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.24.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.34.J2",
+      "pass": true
+    },
+    {
+      "id": "F03.34.relative",
+      "pass": true
+    },
+    {
+      "id": "F03.34.origin",
+      "pass": true
+    },
+    {
+      "id": "F03.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F03.34.centre",
+      "pass": true
+    },
+    {
+      "id": "F03.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "F03.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F03.34.swap",
+      "pass": true
+    },
+    {
+      "id": "F03.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F03.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F03.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F03.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F07.12.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.12.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.12.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.12.centre",
+      "pass": true
+    },
+    {
+      "id": "F07.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "F07.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F07.12.swap",
+      "pass": true
+    },
+    {
+      "id": "F07.13.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.13.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.13.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.13.centre",
+      "pass": true
+    },
+    {
+      "id": "F07.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "F07.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F07.13.swap",
+      "pass": true
+    },
+    {
+      "id": "F07.14.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.14.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.14.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.23.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.23.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.23.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.23.centre",
+      "pass": true
+    },
+    {
+      "id": "F07.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "F07.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F07.23.swap",
+      "pass": true
+    },
+    {
+      "id": "F07.24.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.24.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.24.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.24.centre",
+      "pass": true
+    },
+    {
+      "id": "F07.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "F07.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F07.24.swap",
+      "pass": true
+    },
+    {
+      "id": "F07.34.J2",
+      "pass": true
+    },
+    {
+      "id": "F07.34.relative",
+      "pass": true
+    },
+    {
+      "id": "F07.34.origin",
+      "pass": true
+    },
+    {
+      "id": "F07.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F07.34.centre",
+      "pass": true
+    },
+    {
+      "id": "F07.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "F07.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F07.34.swap",
+      "pass": true
+    },
+    {
+      "id": "F07.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F07.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F07.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F07.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F11.12.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.12.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.12.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.12.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.12.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.13.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.13.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.13.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.13.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.13.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.14.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.14.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.14.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.14.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.14.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.23.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.23.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.23.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.23.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.23.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.24.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.24.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.24.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.24.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.24.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.34.J2",
+      "pass": true
+    },
+    {
+      "id": "F11.34.relative",
+      "pass": true
+    },
+    {
+      "id": "F11.34.origin",
+      "pass": true
+    },
+    {
+      "id": "F11.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "F11.34.centre",
+      "pass": true
+    },
+    {
+      "id": "F11.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "F11.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "F11.34.swap",
+      "pass": true
+    },
+    {
+      "id": "F11.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F11.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F11.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "F11.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V01.12.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.12.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.12.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.12.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.12.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.13.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.13.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.13.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.13.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.13.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.14.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.14.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.14.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.14.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.14.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.23.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.23.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.23.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.23.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.23.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.24.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.24.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.24.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.24.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.24.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.34.J2",
+      "pass": true
+    },
+    {
+      "id": "V01.34.relative",
+      "pass": true
+    },
+    {
+      "id": "V01.34.origin",
+      "pass": true
+    },
+    {
+      "id": "V01.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V01.34.centre",
+      "pass": true
+    },
+    {
+      "id": "V01.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "V01.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V01.34.swap",
+      "pass": true
+    },
+    {
+      "id": "V01.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V01.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V01.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V01.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V02.12.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.12.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.12.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.12.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.12.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.12.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.12.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.13.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.13.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.13.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.13.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.13.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.13.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.13.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.14.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.14.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.14.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.14.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.14.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.14.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.14.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.23.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.23.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.23.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.23.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.23.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.23.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.23.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.24.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.24.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.24.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.24.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.24.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.24.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.24.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.34.J2",
+      "pass": true
+    },
+    {
+      "id": "V02.34.relative",
+      "pass": true
+    },
+    {
+      "id": "V02.34.origin",
+      "pass": true
+    },
+    {
+      "id": "V02.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V02.34.centre",
+      "pass": true
+    },
+    {
+      "id": "V02.34.velocity",
+      "pass": true
+    },
+    {
+      "id": "V02.34.speed-square",
+      "pass": true
+    },
+    {
+      "id": "V02.34.swap",
+      "pass": true
+    },
+    {
+      "id": "V02.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V02.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V02.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V02.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V03.12.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.12.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.12.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.12.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.13.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.13.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.13.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.13.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.14.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.14.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.14.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.14.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.23.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.23.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.23.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.23.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.24.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.24.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.24.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.24.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.34.J2",
+      "pass": true
+    },
+    {
+      "id": "V03.34.relative",
+      "pass": true
+    },
+    {
+      "id": "V03.34.origin",
+      "pass": true
+    },
+    {
+      "id": "V03.34.rotate-cross",
+      "pass": true
+    },
+    {
+      "id": "V03.123.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V03.124.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V03.134.telescoping",
+      "pass": true
+    },
+    {
+      "id": "V03.234.telescoping",
+      "pass": true
+    },
+    {
+      "id": "distinct-line",
+      "pass": true
+    },
+    {
+      "id": "coincident-points",
+      "pass": true
+    },
+    {
+      "id": "parallel-infinity",
+      "pass": true
+    },
+    {
+      "id": "coincident-lines",
+      "pass": true
+    },
+    {
+      "id": "zero-twist",
+      "pass": true
+    },
+    {
+      "id": "translation",
+      "pass": true
+    },
+    {
+      "id": "pin-not-unique",
+      "pass": true
+    },
+    {
+      "id": "ratio-F01",
+      "pass": true
+    },
+    {
+      "id": "ratio-denom-zero",
+      "pass": true
+    },
+    {
+      "id": "pair-combinatorics",
+      "pass": true
+    },
+    {
+      "id": "length..010",
+      "pass": true
+    },
+    {
+      "id": "length..300",
+      "pass": true
+    },
+    {
+      "id": "length..009",
+      "pass": true
+    },
+    {
+      "id": "length..301",
+      "pass": true
+    },
+    {
+      "id": "length..2705",
+      "pass": true
+    },
+    {
+      "id": "length.NaN",
+      "pass": true
+    },
+    {
+      "id": "rate.-10",
+      "pass": true
+    },
+    {
+      "id": "rate.10",
+      "pass": true
+    },
+    {
+      "id": "rate..5",
+      "pass": true
+    },
+    {
+      "id": "rate..1",
+      "pass": true
+    },
+    {
+      "id": "rate.10.5",
+      "pass": true
+    },
+    {
+      "id": "rate.Infinity",
+      "pass": true
+    },
+    {
+      "id": "branch",
+      "pass": true
+    },
+    {
+      "id": "warning-near",
+      "pass": true
+    },
+    {
+      "id": "warning-boundary",
+      "pass": true
+    },
+    {
+      "id": "no-offsheet",
+      "pass": true
+    },
+    {
+      "id": "no-history",
+      "pass": true
+    },
+    {
+      "id": "no-independence",
+      "pass": true
+    },
+    {
+      "id": "pair-set",
+      "pass": true
+    },
+    {
+      "id": "pair-reversed-valid",
+      "pass": true
+    },
+    {
+      "id": "pair-repeat",
+      "pass": true
+    },
+    {
+      "id": "pair-ground-missing",
+      "pass": true
+    },
+    {
+      "id": "anchor-map",
+      "pass": true
+    },
+    {
+      "id": "anchor-wrong",
+      "pass": true
+    },
+    {
+      "id": "triple.123",
+      "pass": true
+    },
+    {
+      "id": "triple.reverse.123",
+      "pass": true
+    },
+    {
+      "id": "triple.duplicate.123",
+      "pass": true
+    },
+    {
+      "id": "triple.124",
+      "pass": true
+    },
+    {
+      "id": "triple.reverse.124",
+      "pass": true
+    },
+    {
+      "id": "triple.duplicate.124",
+      "pass": true
+    },
+    {
+      "id": "triple.134",
+      "pass": true
+    },
+    {
+      "id": "triple.reverse.134",
+      "pass": true
+    },
+    {
+      "id": "triple.duplicate.134",
+      "pass": true
+    },
+    {
+      "id": "triple.234",
+      "pass": true
+    },
+    {
+      "id": "triple.reverse.234",
+      "pass": true
+    },
+    {
+      "id": "triple.duplicate.234",
+      "pass": true
+    },
+    {
+      "id": "eligible-baseline",
+      "pass": true
+    },
+    {
+      "id": "eligibility.local",
+      "pass": true
+    },
+    {
+      "id": "eligibility.ledger",
+      "pass": true
+    },
+    {
+      "id": "eligibility.persisted",
+      "pass": true
+    },
+    {
+      "id": "eligibility.reviewed",
+      "pass": true
+    },
+    {
+      "id": "eligibility.approvedE1",
+      "pass": true
+    },
+    {
+      "id": "eligibility.complete",
+      "pass": true
+    },
+    {
+      "id": "eligibility.valid",
+      "pass": true
+    },
+    {
+      "id": "eligibility.current",
+      "pass": true
+    },
+    {
+      "id": "eligibility.correct",
+      "pass": true
+    },
+    {
+      "id": "eligibility.exposed",
+      "pass": true
+    },
+    {
+      "id": "eligibility.assisted",
+      "pass": true
+    },
+    {
+      "id": "eligibility.imported",
+      "pass": true
+    },
+    {
+      "id": "eligibility.predictionOnly",
+      "pass": true
+    },
+    {
+      "id": "eligibility.transferInvariant",
+      "pass": true
+    },
+    {
+      "id": "eligibility-missing",
+      "pass": true
+    },
+    {
+      "id": "exposure-union",
+      "pass": true
+    },
+    {
+      "id": "exposure-idempotent",
+      "pass": true
+    },
+    {
+      "id": "key-version",
+      "pass": true
+    },
+    {
+      "id": "key-missing",
+      "pass": true
+    },
+    {
+      "id": "reserve.explore",
+      "pass": true
+    },
+    {
+      "id": "reserve.solve",
+      "pass": true
+    },
+    {
+      "id": "reserve.case-link",
+      "pass": true
+    },
+    {
+      "id": "reserve.direct-route",
+      "pass": true
+    },
+    {
+      "id": "reserve.saved-run",
+      "pass": true
+    },
+    {
+      "id": "reserve.export",
+      "pass": true
+    },
+    {
+      "id": "reserve.print",
+      "pass": true
+    },
+    {
+      "id": "reserve.alias",
+      "pass": true
+    },
+    {
+      "id": "reserve.generated",
+      "pass": true
+    },
+    {
+      "id": "reserve.assessment",
+      "pass": true
+    },
+    {
+      "id": "reserve.unreviewed",
+      "pass": true
+    },
+    {
+      "id": "reserve.exposed",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "count": 181,
+    "byStatus": {
+      "source-policy-open": 26,
+      "static-reference-proof": 33,
+      "native-contract-open": 51,
+      "synthetic-reference-predicate-native-open": 10,
+      "pedagogical-behaviour-open": 13,
+      "reference-answer-rule-checked-native-open": 36,
+      "synthetic-policy-checked-native-open": 11,
+      "native-protection-open": 1
+    },
+    "nativeExecuted": 0
+  }
+}
