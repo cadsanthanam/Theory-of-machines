@@ -1,0 +1,133 @@
+{
+  "records": 1579,
+  "cases": 36,
+  "independentMinimumRequired": 589,
+  "representativeMath": 14,
+  "blockedMath": 467,
+  "pendingMath": 1098,
+  "tests": [
+    {
+      "id": "missing",
+      "expected": "MISSING_REQUIRED",
+      "actual": "MISSING_REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "expected": "DUPLICATE",
+      "actual": "DUPLICATE",
+      "pass": true
+    },
+    {
+      "id": "orphan",
+      "expected": "ORPHAN",
+      "actual": "ORPHAN",
+      "pass": true
+    },
+    {
+      "id": "unit",
+      "expected": "DIMENSION",
+      "actual": "DIMENSION",
+      "pass": true
+    },
+    {
+      "id": "bad-category",
+      "expected": "CATEGORY",
+      "actual": "CATEGORY",
+      "pass": true
+    },
+    {
+      "id": "wrong-pin",
+      "expected": "SOURCE_PIN",
+      "actual": "SOURCE_PIN",
+      "pass": true
+    },
+    {
+      "id": "false-approval",
+      "expected": "APPROVAL",
+      "actual": "APPROVAL",
+      "pass": true
+    },
+    {
+      "id": "silent-unverified",
+      "expected": "SILENT_UNVERIFIED",
+      "actual": "SILENT_UNVERIFIED",
+      "pass": true
+    },
+    {
+      "id": "fake-pass",
+      "expected": "FALSE_PASS",
+      "actual": "FALSE_PASS",
+      "pass": true
+    },
+    {
+      "id": "changed-budget",
+      "expected": "BUDGET",
+      "actual": "BUDGET",
+      "pass": true
+    },
+    {
+      "id": "metadata",
+      "expected": "SEMANTICS",
+      "actual": "SEMANTICS",
+      "pass": true
+    },
+    {
+      "id": "malformed-givens",
+      "expected": "GIVEN_UNIT",
+      "actual": "GIVEN_UNIT",
+      "pass": true
+    }
+  ],
+  "allPassed": true,
+  "secondaryScope": "Independent minimum structural and selected contract ID enumeration, not complete atom-by-atom independent reconciliation",
+  "outsideSecondary": 990,
+  "unmappedSourceContentLines": [
+    3,
+    5,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    62,
+    65,
+    67,
+    70,
+    71,
+    72,
+    76,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    86,
+    104,
+    108,
+    110,
+    114,
+    119,
+    121,
+    125,
+    143,
+    154,
+    178,
+    180,
+    205,
+    213,
+    215,
+    216,
+    217,
+    218,
+    220,
+    226,
+    234,
+    236
+  ],
+  "historicalCandidates": 891,
+  "historicalUnmapped": 195
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "k04-semantic-register-v1-draft",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "partitions": [
+    "k04-fixture-obligations-01.json",
+    "k04-fixture-obligations-02.json",
+    "k04-fixture-obligations-03.json",
+    "k04-fixture-obligations-04.json",
+    "k04-fixture-obligations-05.json",
+    "k04-fixture-obligations-06.json",
+    "k04-fixture-obligations-07.json",
+    "k04-contract-obligations-01.json",
+    "k04-learning-obligations-01.json",
+    "k04-learning-obligations-02.json"
+  ],
+  "scope": "provisional atomic inventory; source crosswalk not complete; only representative fields independently executed"
+}

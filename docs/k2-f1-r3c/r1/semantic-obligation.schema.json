@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tomm:review:semantic-obligation:1.0-draft",
+  "type": "object",
+  "required": [
+    "id",
+    "topic",
+    "type",
+    "source",
+    "givensRef",
+    "semantics",
+    "expected",
+    "sourceExpectation",
+    "referenceResult",
+    "comparison",
+    "evidence",
+    "statuses",
+    "blockingDependencies",
+    "unresolved",
+    "migration"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^K0[1-7]\\.[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "topic": {
+      "enum": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07"
+      ]
+    },
+    "type": {
+      "enum": [
+        "quantity",
+        "symbolic",
+        "classification",
+        "construction",
+        "grading",
+        "assessment-exposure",
+        "governance",
+        "behaviour"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "commit",
+        "blob",
+        "path",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "blob": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "givensRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semantics": {
+      "type": "object",
+      "required": [
+        "frame",
+        "branch",
+        "coordinate",
+        "event",
+        "applicability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "expected": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value",
+            "unit",
+            "dimension"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "quantity"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dimension": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "reason",
+            "unit",
+            "dimension"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "reference-required"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dimension": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "symbolic",
+                "classification",
+                "predicate"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "sourceExpectation": {
+      "type": "object",
+      "required": [
+        "role",
+        "kind",
+        "meaning",
+        "inheritance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "const": "source-expectation"
+        },
+        "kind": {
+          "enum": [
+            "explicit",
+            "inherited",
+            "derived-from-authored-givens",
+            "blocked"
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inheritance": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "referenceResult": {
+      "type": "object",
+      "required": [
+        "role",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "const": "independent-calculation"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "executed-representative"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "mode",
+        "absolute",
+        "unit",
+        "justification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "exact-rational",
+            "rounded-budget-blocked",
+            "exact-category",
+            "unresolved",
+            "symbolic-proof",
+            "predicate"
+          ]
+        },
+        "absolute": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "method",
+        "required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "statuses": {
+      "type": "object",
+      "required": [
+        "mathematical",
+        "native",
+        "specification",
+        "faculty",
+        "sourceRights"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mathematical": {
+          "enum": [
+            "pending",
+            "blocked",
+            "representative-reference-pass"
+          ]
+        },
+        "native": {
+          "const": "not-executed"
+        },
+        "specification": {
+          "const": "draft"
+        },
+        "faculty": {
+          "const": "blocked"
+        },
+        "sourceRights": {
+          "const": "blocked"
+        }
+      }
+    },
+    "blockingDependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "migration": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

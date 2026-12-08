@@ -1,6 +1,7 @@
 {
-  "schema": "r3c-a-r1-partial-checkpoint-v1",
+  "schema": "r3c-a-r1-checkpoint-v2",
   "baseline": "a2992d1816d289a58c81e788b5f23ddd5c701e00",
+  "firstRepairCommit": "df3cd6e561b4cb2302fff75d4395c3509b15fed9",
   "priorR3B": "c5057712e7ea8e05e0286d1a4d90ef29f3b852bd",
   "masterBlob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
   "K04": {
@@ -9,23 +10,152 @@
     "path": "topics/K04-instantaneous-centres/SSOT.md"
   },
   "disposition": "PARTIAL_NOT_CLOSED",
-  "results": {
+  "WP03": {
     "tests": 29,
     "pass": 29,
     "failed": 0,
     "negativeControls": 21,
     "rejected": 21
   },
-  "limitations": [
-    "Only 14 source-bound atomic comparison fields tested; full K04 and schema qualification remain pending.",
-    "Reconstructed challenge shapes, not certified exact original audit inputs.",
-    "Manifest is a version-controlled trust root; full independent semantic coverage and arbitrary-precision outward certification not established.",
-    "Executed exact module bodies in isolated V8 JS with connector-read source; native Node CLI not run because container GitHub DNS inaccessible. Reproduction command from checkout: node docs/k2-f1-r3c/r1/reference-pilot.mjs",
-    "No scientific, faculty, native, rights or Phase B approval; R1/R2 historical unavailable evidence unchanged."
-  ],
+  "WP02": {
+    "records": 1579,
+    "cases": 36,
+    "independentMinimumRequired": 589,
+    "representativeMath": 14,
+    "blockedMath": 467,
+    "pendingMath": 1098,
+    "tests": [
+      {
+        "id": "missing",
+        "expected": "MISSING_REQUIRED",
+        "actual": "MISSING_REQUIRED",
+        "pass": true
+      },
+      {
+        "id": "duplicate",
+        "expected": "DUPLICATE",
+        "actual": "DUPLICATE",
+        "pass": true
+      },
+      {
+        "id": "orphan",
+        "expected": "ORPHAN",
+        "actual": "ORPHAN",
+        "pass": true
+      },
+      {
+        "id": "unit",
+        "expected": "DIMENSION",
+        "actual": "DIMENSION",
+        "pass": true
+      },
+      {
+        "id": "bad-category",
+        "expected": "CATEGORY",
+        "actual": "CATEGORY",
+        "pass": true
+      },
+      {
+        "id": "wrong-pin",
+        "expected": "SOURCE_PIN",
+        "actual": "SOURCE_PIN",
+        "pass": true
+      },
+      {
+        "id": "false-approval",
+        "expected": "APPROVAL",
+        "actual": "APPROVAL",
+        "pass": true
+      },
+      {
+        "id": "silent-unverified",
+        "expected": "SILENT_UNVERIFIED",
+        "actual": "SILENT_UNVERIFIED",
+        "pass": true
+      },
+      {
+        "id": "fake-pass",
+        "expected": "FALSE_PASS",
+        "actual": "FALSE_PASS",
+        "pass": true
+      },
+      {
+        "id": "changed-budget",
+        "expected": "BUDGET",
+        "actual": "BUDGET",
+        "pass": true
+      },
+      {
+        "id": "metadata",
+        "expected": "SEMANTICS",
+        "actual": "SEMANTICS",
+        "pass": true
+      },
+      {
+        "id": "malformed-givens",
+        "expected": "GIVEN_UNIT",
+        "actual": "GIVEN_UNIT",
+        "pass": true
+      }
+    ],
+    "allPassed": true,
+    "secondaryScope": "Independent minimum structural and selected contract ID enumeration, not complete atom-by-atom independent reconciliation",
+    "outsideSecondary": 990,
+    "unmappedSourceContentLines": [
+      3,
+      5,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      62,
+      65,
+      67,
+      70,
+      71,
+      72,
+      76,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      86,
+      104,
+      108,
+      110,
+      114,
+      119,
+      121,
+      125,
+      143,
+      154,
+      178,
+      180,
+      205,
+      213,
+      215,
+      216,
+      217,
+      218,
+      220,
+      226,
+      234,
+      236
+    ],
+    "historicalCandidates": 891,
+    "historicalUnmapped": 195
+  },
   "remaining": [
-    "WP02-R1 schema and WP02-R2 complete independent K04 enumeration",
-    "RI-09 rigorous precision budgets beyond representative convergence; RI-01 coverage across all obligations",
-    "K01–K03 and K05–K07 preserved existing workload"
-  ]
+    "Exhaustive independently authored all-atom K04 reconciliation; remaining source lines, exact assessment targets, identity migration",
+    "Complete effective variant givens and all independently justified per-field targets and comparison budgets; no scientific acceptance from extraction",
+    "K01–K03 and K05–K07 preserved workload",
+    "M03/K01 certified owner contract, native, faculty, source rights and approval gates blocked"
+  ],
+  "runtime": "Executed exact module bodies in isolated V8 JS; standalone Node CLI not executed; sandbox GitHub DNS unavailable. No Actions dispatch.",
+  "approval": "NONE; stop at A-R1 partial checkpoint"
 }

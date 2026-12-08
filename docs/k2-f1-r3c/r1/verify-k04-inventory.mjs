@@ -1,0 +1,14 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {build} from './k04-inventory-generator.mjs';
+import {coverageList} from './k04-secondary-enumeration.mjs';
+import {validate,adversarial} from './semantic-validator.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const index=read('./k04-register-index.json'),pin=index.pin,bytes=execFileSync('git',['show',pin.commit+':'+pin.path],{maxBuffer:2**20});
+if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==pin.blob)throw Error('source pin');
+const lines=bytes.toString('utf8').split('\n'),pilot=read('./reference-pilot-results.json'),x=build(pin,lines,pilot),coverage=coverageList(),stored=index.partitions.flatMap(p=>read('./'+p));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),byId=(a,b)=>a.id.localeCompare(b.id);
+if(!same(stored.slice().sort(byId),x.rows.slice().sort(byId))||!same(x.cases,read('./k04-cases.json'))||!same(coverage,read('./k04-secondary-required-ids.json'))||!same(x.crosswalk,read('./k04-source-crosswalk.json')))throw Error('inventory reproduction mismatch');
+const summary=validate(stored,x.cases,coverage,pin,lines.length,pilot),tests=adversarial(stored,x.cases,coverage,pin,lines.length,pilot);
+console.log(JSON.stringify({summary,tests},null,2));if(tests.some(t=>!t.pass))process.exitCode=1;

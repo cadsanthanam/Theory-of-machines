@@ -1,0 +1,87 @@
+{
+  "scope": "RI labels reconstructed from prior summary; exact earlier challenge literals unavailable",
+  "defects": [
+    {
+      "id": "RI-01",
+      "status": "PARTIAL",
+      "evidence": "Frozen 14-field comparator manifest; independent minimum semantic enumeration only"
+    },
+    {
+      "id": "RI-02",
+      "status": "PARTIAL",
+      "evidence": "Strict schemas and reason-specific validator; all-topic schema unqualified"
+    },
+    {
+      "id": "RI-03",
+      "status": "PARTIAL",
+      "evidence": "Stable identities duplicate/orphan check; historical migration unresolved"
+    },
+    {
+      "id": "RI-04",
+      "status": "PARTIAL",
+      "evidence": "Validated known dimensions; full topic units not enumerated"
+    },
+    {
+      "id": "RI-05",
+      "status": "PARTIAL",
+      "evidence": "Class enum and metadata match; complete applicability audit pending"
+    },
+    {
+      "id": "RI-06",
+      "status": "PARTIAL",
+      "evidence": "Exact zero budgets; rounded and uncertainty cases pending"
+    },
+    {
+      "id": "RI-07",
+      "status": "PARTIAL",
+      "evidence": "14 source/reference independent pilot fields; other reference targets blocked"
+    },
+    {
+      "id": "RI-08",
+      "status": "REPRESENTATIVE_PASS",
+      "evidence": "21 reason-specific checker negative controls and 12 schema mutations"
+    },
+    {
+      "id": "RI-09",
+      "status": "PARTIAL",
+      "evidence": "80/120/160 precision convergence only; no certified transcendental outward rounding"
+    },
+    {
+      "id": "RI-10",
+      "status": "REPRESENTATIVE_PASS",
+      "evidence": "Exact zero/nonzero/unresolved tests; owner certificates unavailable"
+    },
+    {
+      "id": "RI-11",
+      "status": "REPRESENTATIVE_PASS",
+      "evidence": "V04 source coordinate corruption and F09 missing field rejected"
+    },
+    {
+      "id": "RI-12",
+      "status": "PARTIAL",
+      "evidence": "Existing primitives reused and separated; standalone Node CLI not executed"
+    }
+  ],
+  "additional": [
+    {
+      "id": "INV-01",
+      "status": "BLOCKED",
+      "issue": "Independent minimum enumeration not complete semantic reconciliation; unmapped source lines recorded"
+    },
+    {
+      "id": "INV-02",
+      "status": "BLOCKED",
+      "issue": "Assessment target identity decomposed but exact quantity/rule cross-reference unresolved; historical line-overlap crosswalk not identity migration"
+    },
+    {
+      "id": "INV-03",
+      "status": "BLOCKED",
+      "issue": "Intermediate numerical reference values and rounded policies pending"
+    },
+    {
+      "id": "INV-04",
+      "status": "BLOCKED",
+      "issue": "M03/K01 live certificates and event inputs unavailable"
+    }
+  ]
+}

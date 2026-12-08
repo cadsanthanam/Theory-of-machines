@@ -1,0 +1,3135 @@
+{
+  "policy": {
+    "id": "policy",
+    "kind": "policy",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 28,
+      "end": 28
+    },
+    "givens": {},
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "explicit policy or owner query",
+    "event": "not-applicable",
+    "applicability": "draft-contract",
+    "inheritance": []
+  },
+  "F01": {
+    "id": "F01",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 182,
+      "end": 182
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F02": {
+    "id": "F02",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 183,
+      "end": 183
+    },
+    "givens": {
+      "w2": {
+        "value": "3",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".08",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".17",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".17",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".10",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "pi/2",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F01 fixed roles"
+    ]
+  },
+  "F03": {
+    "id": "F03",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 184,
+      "end": 184
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F05": {
+    "id": "F05",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 186,
+      "end": 186
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".10",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "undetermined",
+    "coordinate": "collinear static; no owner event",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "singular static rank-one; not certified owner event",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F07": {
+    "id": "F07",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 188,
+      "end": 188
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".18",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".18",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".10",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F11": {
+    "id": "F11",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 192,
+      "end": 192
+    },
+    "givens": {
+      "w2": {
+        "value": "-3",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": "-.06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".08",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": "-.12",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".17",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".17",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".10",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "negative",
+    "coordinate": "3pi/2",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F02 reflection"
+    ]
+  },
+  "V01": {
+    "id": "V01",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 198,
+      "end": 198
+    },
+    "givens": {
+      "w2": {
+        "value": "-2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F01 reversal"
+    ]
+  },
+  "V02": {
+    "id": "V02",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 199,
+      "end": 199
+    },
+    "givens": {
+      "w2": {
+        "value": "-2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": "-.04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": "-.09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "negative",
+    "coordinate": "2pi-atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F01 reflection"
+    ]
+  },
+  "V03": {
+    "id": "V03",
+    "kind": "bar",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 200,
+      "end": 200
+    },
+    "givens": {
+      "w2": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "positive",
+    "coordinate": "atan2(4,3)",
+    "frame": "O origin; +x right, +y up, CCW; roles 1/2/3/4",
+    "event": "static-no-owner-event",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F01 stopped"
+    ]
+  },
+  "F04": {
+    "id": "F04",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 185,
+      "end": 185
+    },
+    "givens": {
+      "i.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": ".3",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "2 relative to ground 1; fixed horizontal guide",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F06": {
+    "id": "F06",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 187,
+      "end": 187
+    },
+    "givens": {
+      "i.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "2 relative to ground 1; fixed horizontal guide",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F04 guide and r"
+    ]
+  },
+  "F08": {
+    "id": "F08",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 189,
+      "end": 189
+    },
+    "givens": {
+      "i.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "-.3",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "Prescribed relative field at O; reference body unspecified",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F09": {
+    "id": "F09",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 190,
+      "end": 190
+    },
+    "givens": {
+      "i.u.x": {
+        "value": ".1",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "1",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": ".1",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "-.2",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "3",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "3 relative to 2; world components at common O",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F10": {
+    "id": "F10",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 191,
+      "end": 191
+    },
+    "givens": {
+      "i.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": "-.4",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "2 relative to ground 1; fixed horizontal guide",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F04 guide and r"
+    ]
+  },
+  "F12": {
+    "id": "F12",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 193,
+      "end": 193
+    },
+    "givens": {
+      "i.u.x": {
+        "value": ".1",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "-.2",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "3",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": ".1",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "1",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "2 relative to 3; world components at common O",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": [
+      "F09 swapped reference"
+    ]
+  },
+  "F13": {
+    "id": "F13",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 194,
+      "end": 194
+    },
+    "givens": {
+      "i.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": "0",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": ".25",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "0",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "2 relative to ground 1; fixed vertical guide",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F14": {
+    "id": "F14",
+    "kind": "field",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 195,
+      "end": 195
+    },
+    "givens": {
+      "i.u.x": {
+        "value": ".12",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.u.y": {
+        "value": "-.08",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "i.w": {
+        "value": "4",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "j.u.x": {
+        "value": ".12",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.u.y": {
+        "value": "-.08",
+        "unit": "m/s",
+        "dimension": "L/T"
+      },
+      "j.w": {
+        "value": "4",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "r.x": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "3 relative to 2; world components at common O",
+    "event": "not-applicable",
+    "applicability": "authored-static",
+    "inheritance": []
+  },
+  "F15": {
+    "id": "F15",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 196,
+      "end": 196
+    },
+    "givens": {
+      "p.x": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": ".06",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".02",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "F16": {
+    "id": "F16",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 197,
+      "end": 197
+    },
+    "givens": {
+      "p.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": ".5",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".051",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "V04.zero": {
+    "id": "V04.zero",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 201,
+      "end": 201
+    },
+    "givens": {
+      "p.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "epsilon": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "V04.eps001": {
+    "id": "V04.eps001",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 201,
+      "end": 201
+    },
+    "givens": {
+      "p.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".101",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "epsilon": {
+        "value": ".001",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "V04.eps1e8": {
+    "id": "V04.eps1e8",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 201,
+      "end": 201
+    },
+    "givens": {
+      "p.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".10000001",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "epsilon": {
+        "value": "1e-8",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "V04.neg001": {
+    "id": "V04.neg001",
+    "kind": "lines",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 209,
+      "end": 209
+    },
+    "givens": {
+      "p.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "p.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "q.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "r.y": {
+        "value": ".1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.x": {
+        "value": "1",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "s.y": {
+        "value": ".099",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "epsilon": {
+        "value": "-.001",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "not-applicable",
+    "coordinate": "static-no-query",
+    "frame": "world geometric lines, no physical twist",
+    "event": "not-applicable",
+    "applicability": "geometric-only",
+    "inheritance": []
+  },
+  "V05.range": {
+    "id": "V05.range",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "lengths": {
+        "value": ".009,.05,.13,.15",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.grid": {
+    "id": "V05.grid",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".2705",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.nonfinite": {
+    "id": "V05.nonfinite",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "cursor": {
+        "value": "NaN",
+        "unit": "rad",
+        "dimension": "A"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.branch": {
+    "id": "V05.branch",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "branch": {
+        "value": "0",
+        "unit": "count",
+        "dimension": "1"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.nonclosing": {
+    "id": "V05.nonclosing",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "lengths": {
+        "value": ".300,.01,.01,.01",
+        "unit": "m",
+        "dimension": "L"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.missing-owner": {
+    "id": "V05.missing-owner",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "owner": {
+        "value": "missing",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V05.cursor-identity": {
+    "id": "V05.cursor-identity",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 202,
+      "end": 202
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "cursorIdentity": {
+        "value": "incorrect",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "F01 except explicit invalid branch",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "invalid/boundary case",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V06.tangency": {
+    "id": "V06.tangency",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 203,
+      "end": 203
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "event": {
+        "value": "exact tangency",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "both branches independently",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "exact tangency",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V06.coincident": {
+    "id": "V06.coincident",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 203,
+      "end": 203
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "event": {
+        "value": "coincident-circle",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "both branches independently",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "coincident-circle",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V06.near-event": {
+    "id": "V06.near-event",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 203,
+      "end": 203
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "event": {
+        "value": "near-event",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "both branches independently",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "near-event",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V06.adjacent-before": {
+    "id": "V06.adjacent-before",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 203,
+      "end": 203
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "coordinate": {
+        "value": "next represented before",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "both branches independently",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "next represented before",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  },
+  "V06.adjacent-after": {
+    "id": "V06.adjacent-after",
+    "kind": "owner",
+    "source": {
+      "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+      "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+      "path": "topics/K04-instantaneous-centres/SSOT.md",
+      "start": 203,
+      "end": 203
+    },
+    "givens": {
+      "w2": {
+        "value": "2",
+        "unit": "rad/s",
+        "dimension": "A/T"
+      },
+      "groundIndex": {
+        "value": "1",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "inputIndex": {
+        "value": "2",
+        "unit": "count",
+        "dimension": "1"
+      },
+      "O.x": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "O.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.x": {
+        "value": ".03",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "A.y": {
+        "value": ".04",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.x": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "B.y": {
+        "value": ".09",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.x": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "D.y": {
+        "value": "0",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "g": {
+        "value": ".27",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "a": {
+        "value": ".05",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "b": {
+        "value": ".13",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "c": {
+        "value": ".15",
+        "unit": "m",
+        "dimension": "L"
+      },
+      "couplerU": {
+        "value": ".5",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "couplerV": {
+        "value": "0",
+        "unit": "1",
+        "dimension": "1"
+      },
+      "coordinate": {
+        "value": "next represented after",
+        "unit": "status",
+        "dimension": "classification"
+      }
+    },
+    "branch": "both branches independently",
+    "coordinate": "Exact owner query required; not certified",
+    "frame": "explicit policy or owner query",
+    "event": "next represented after",
+    "applicability": "blocked-future-owner",
+    "inheritance": [
+      "F01 owner baseline where applicable"
+    ]
+  }
+}
