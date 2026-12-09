@@ -43,6 +43,15 @@ it('requires the actual screw observation case and preserves recognized historic
  await expect(inspectNotebookRecord(record('observation','note',{...base,activityId:'M01-A004',activity:'Turn a screw',prediction:'+4.5 mm',scientific:await captureJointEvidence(home('H'))}))).rejects.toThrow();
  const old=await inspectNotebookRecord(record('attempt','Question 1: Correct',{modelVersion:'0.1.0',contentVersion:'0.1.0',question:1,response:['3'],correct:true}));
  expect(old.historical).toBe(true);expect(old.correctQuestion).toBeUndefined();
+ const previous={modelVersion:'0.1.0',contentVersion:'0.1.0'};
+ await expect(inspectNotebookRecord(record('attempt','Question 1: Correct',{...previous,question:1,response:['4'],correct:true}))).rejects.toThrow();
+ await expect(inspectNotebookRecord(record('attempt','Question 1: Try again',{...previous,question:1,response:['3'],correct:true}))).rejects.toThrow();
+ const scientificV1={...scientific,contentVersion:previous.contentVersion};
+ const v1={...previous,schemaVersion:1,topicId:'M01',appCommit:base.appCommit};
+ expect((await inspectNotebookRecord(record('observation','My prediction',{...v1,activity:'Turn a screw',prediction:'+4.5 mm',scientific:scientificV1}))).historical).toBe(true);
+ await expect(inspectNotebookRecord(record('attempt','Question 7: Correct',{...v1,question:7,response:['8','1','5'],correct:true,scientific:scientificV1}))).rejects.toThrow();
+ await expect(inspectNotebookRecord(record('observation','My prediction',{...v1,activity:'Turn a screw',prediction:'+4.5 mm',scientific}))).rejects.toThrow();
+ await expect(inspectNotebookRecord(record('observation','My comparison',{...v1,activity:'Independent motions',prediction:'Cylindrical',scientific:scientificV1,comparedJoints:['R']}))).rejects.toThrow();
  const oldNote=await inspectNotebookRecord(record('note','historical text',{section:'concepts',contentVersion:'0.1.0'}));expect(oldNote.historical).toBe(true);
  await expect(inspectNotebookRecord(record('note','unsupported',{...base,schemaVersion:99,section:'concepts'}))).rejects.toThrow();
 });

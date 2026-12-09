@@ -3,6 +3,9 @@ import {execFileSync} from 'node:child_process';
 const baseline='af6e7acb92492aa6110e42be168d52fe910831b8';
 const dirs=['M02-mobility-mechanisms','M03-four-bar','M04-single-slider-crank-inversions','M05-quick-return-mechanisms','M06-double-slider-inversions','M07-special-linkages','M08-mechanism-synthesis'];
 const allowed=new Set(dirs.flatMap(d=>['topics/'+d+'/evidence.ts','topics/'+d+'/tests/p4a-evidence.test.ts']));
+// Final WP03 corrects historical import only. Preserve every other M01 blob.
+allowed.add('topics/M01-links-joints/evidence.ts');
+allowed.add('topics/M01-links-joints/tests/evidence.test.ts');
 const added='topics/M02-mobility-mechanisms/tests/p4b-replay.mjs';
 export function verifyR2Frozen(root=process.cwd()){
  const git=(...a)=>execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();

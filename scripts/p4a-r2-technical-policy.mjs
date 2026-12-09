@@ -11,7 +11,7 @@ export function readTechnicalProposal(root=process.cwd()){
  if(git('status','--porcelain'))fail('Clean committed checkout required');
  const base='af6e7acb92492aa6110e42be168d52fe910831b8';
  git('merge-base','--is-ancestor',base,'HEAD');
- for(const p of ['SSOT.md','package.json','package-lock.json','TOPICS.md','preview','.github/workflows','docs/MECHANISMS_B06_DECISIONS.md','topics/M01-links-joints','config/local-candidate-scope.json'])if(git('rev-parse','HEAD:'+p)!==git('rev-parse',base+':'+p))fail('Frozen artifact or empty scope changed: '+p);
+ for(const p of ['SSOT.md','package.json','package-lock.json','TOPICS.md','preview','.github/workflows','docs/MECHANISMS_B06_DECISIONS.md','config/local-candidate-scope.json'])if(git('rev-parse','HEAD:'+p)!==git('rev-parse',base+':'+p))fail('Frozen artifact or empty scope changed: '+p);
  verifyR2Frozen(root);
  const scopeBytes=readFileSync(root+'/config/local-candidate-scope.json');
  if(blobId(scopeBytes)!==git('rev-parse',base+':config/local-candidate-scope.json')||JSON.parse(scopeBytes.toString('utf8')).topics.length!==0)fail('Technical path requires exact empty scope');

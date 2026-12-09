@@ -6,6 +6,8 @@ Operational record, not a normative SSOT. Update on substantive gates; verify cu
 
 Isolated from verified R2 `b3e4d412f5cbfdc3c92954182e4e3794ca956ff5`, tree `3ea2902b0158395cfe337fd9c9a1582f9e768b86`. The original R1 archive passed the pinned verifier for all 193 payloads. Native R2 lint/typecheck failed on the unused M04 import. A focused cumulative draft run also timed out in the M04 notebook regression. After the surgical repair, that test passed in 9.25 seconds. The shared history regression passed all six tests. The next checkpoint is a clean pinned dual-mode run with all seven numerical suites, exact discovery and retained distribution bytes. The operational scope is empty. B06 decisions, M01 F05/Q4 and production hosting remain open.
 
+The first consolidated run at `d20faceec987b3fbd56d1d7dcd0c29e8a0c2618e` passed 1,274 draft unit tests, seven numerical suites and 93 preview browser executions. Four production browser timeouts under concurrent host load failed the cumulative gate. Native draft browser discovery collected 357 executions. On 9 December the archived M01 producers at `740e8eed` and `9c6b7a5e` confirmed the required grading, comparison and captured-pose predicates for early notebooks. WP03 extends the isolated M01 repair to the record validator and its existing regression. The M01 specification, model, lesson and test titles retain their R2 identities. The next check is an uncontended, one-worker cumulative run.
+
 ## Verified baseline (3 December 2026)
 
 | Item | Identity / state |

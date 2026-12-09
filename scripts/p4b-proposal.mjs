@@ -25,6 +25,7 @@ export function verifyProposal(root){
     assert.equal(topic.directory,prior.directory);
     assert.equal(topic.scope,prior.scope);
     assert.equal(topic.commit,source);
+    assert.equal(topic.topicTree,git('rev-parse',source+':topics/'+topic.directory));
     assert.deepEqual(topic.rightsDecision,prior.rightsDecision);
     const dir='topics/'+topic.directory+'/';
     const listing=new Map(git('ls-tree','-r',source,'--',dir).split('\n').map(line=>{
