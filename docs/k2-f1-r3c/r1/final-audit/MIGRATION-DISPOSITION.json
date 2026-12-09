@@ -1,0 +1,3289 @@
+{
+  "schema": "k04-final-audit-migration-overlay-v1",
+  "baseline": "dac27729d1ab16ab4bf668ea5abfec5b80d754f6",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "authority": "review-only; no merge or status inheritance",
+  "metadata": [
+    {
+      "historicalId": "K04.section.claim.4f212ca1",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 3,
+        "end": 3
+      },
+      "originalClaim": "Revision 0.2.3-K2-F1-R2-Phase-A-draft | Status: draft, scope review requested | Master v0.9.1, blob 92fafb302df890c631cbe05f70ec4aeeccde919b, K0 authoring commit e80017572d79aa7cd6e55c9cc180c2998b7f9f22 | Date 7 December 2026 | Independent faculty reviewer pending",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 3
+      },
+      "reason": "Revision/status/pins/reviewer historical header; retain as immutable source metadata, not a physical output."
+    },
+    {
+      "historicalId": "K04.section.claim.d9a9159b",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "Single topic SSOT",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Normative-authority rule P2; retain occurrence and reference Master P2."
+    },
+    {
+      "historicalId": "K04.section.claim.4ecd72b1",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "this revision replaces the incomplete starter in place.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical document replacement statement; no scientific field."
+    },
+    {
+      "historicalId": "K04.section.claim.5e0bc9d5",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "All model names, interfaces, content IDs, ranges and acceptance thresholds below are candidate proposals, not frozen interfaces or T1 acceptance.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Candidate versus approved status; retain governance restriction P3/Q4."
+    },
+    {
+      "historicalId": "K04.section.claim.58e7fe1e",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "K0 is one documentation-only commit ahead of P0 bc9ed3844bf221d7d9ebb4c5010c7d2f9e088f0c.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical ancestry assertion; do not reinterpret as present branch identity."
+    },
+    {
+      "historicalId": "K04.section.claim.167203b2",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "Read-only upstream reference P3B 66454d5b011fceafbea8fbb21c6372f9d06bf74d is not merged or approved for integration.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical P3B reference and integration restriction; retain as governance provenance."
+    },
+    {
+      "historicalId": "K04.section.claim.d516567a",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "Q3a does not authorize K04 implementation.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Q3a expressly excludes K04 runtime preparation."
+    },
+    {
+      "historicalId": "K04.section.claim.7d947260",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "Follow master P2/P3, A3, L1–L4, U1–U10, S1–S4, E1–E2 and Q3/Q4",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Master clause reference list; retain all referenced requirements, not a duplicate scientific atom."
+    },
+    {
+      "historicalId": "K04.section.claim.954c941b",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "only Phase A here.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Phase A scope restriction; no Phase B authorization."
+    },
+    {
+      "historicalId": "K04.section.claim.6bb369c2",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "K1-R coordinator commit 013b0971e00f07ffc0dfa126e0bf39f98e94adfd",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical K1-R coordinator identity."
+    },
+    {
+      "historicalId": "K04.section.claim.78f2ebc5",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "exact intake head c34cf54832a32a9a8714f510433fdd77f709c362 and SSOT blob e6af8733734d88d2a1d724330c35e9de7a41ff43 verified.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical intake identity and blob verification, not current candidate identity."
+    },
+    {
+      "historicalId": "K04.section.claim.4d35cfb5",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "Findings K1-02/07/08/09/10/12 addressed below",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Historical issue references; no blanket finding closure."
+    },
+    {
+      "historicalId": "K04.section.claim.c89b6071",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 5,
+        "end": 5
+      },
+      "originalClaim": "no acceptance implied.",
+      "disposition": "historical-provenance-retained",
+      "semanticEquivalence": false,
+      "statusInheritance": false,
+      "anchor": {
+        "kind": "immutable-source",
+        "line": 5
+      },
+      "reason": "Explicit denial of acceptance; retain gate restriction."
+    }
+  ],
+  "sharedMeaningDispositions": [
+    {
+      "id": "K04.gap.concepts.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Six unordered pairs including frame",
+      "target": "K04.contract.kennedy.pair-count",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "four-bar instance of general n(n-1)/2 theorem, not identical general obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Iij=Iji",
+      "target": "K04.contract.twist.swap",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Joint uniqueness conditional",
+      "target": "K04.contract.kennedy.pin",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.10",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Instantaneous speed proportional to radius",
+      "target": "K04.contract.twist.speed",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.12",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Translation uniform nonzero velocity",
+      "target": "K04.contract.twist.translation",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.13",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Stopped body no unique centre",
+      "target": "K04.contract.twist.nonunique",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "related only: stopped relative to ground; do not infer zero twist against every moving body",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.14",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Coincident lines underdetermine",
+      "target": "K04.contract.kennedy.coincidence",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.15",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "Zero vector has no direction",
+      "target": "K04.contract.twist.zero-direction",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.17",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 108,
+        "end": 108
+      },
+      "meaning": "No acceleration by fixed IC",
+      "target": "K04.contract.predict.no-acceleration",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Pair count formula",
+      "target": "K04.contract.kennedy.pair-count",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Pin anchor zero relative velocity, uniqueness conditional",
+      "target": "K04.contract.kennedy.pin",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Kennedy collinearity of defined centres",
+      "target": "K04.contract.kennedy.det",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Signed perpendicular finite velocity",
+      "target": "K04.contract.twist.velocity",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Translation infinity direction",
+      "target": "K04.contract.twist.translation",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "Zero twist nonunique",
+      "target": "K04.contract.twist.nonunique",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "scientific concept reference; separate teaching/summary delivery and evidence obligation",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.10",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "meaning": "K05/K06 own acceleration",
+      "target": "K04.contract.predict.no-acceleration",
+      "decision": "retain-distinct-pedagogical-occurrence",
+      "scienceRelationship": "related only: owner responsibility K05/K06 is not logically equivalent to prohibition on fixed-IC acceleration",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    }
+  ],
+  "compositeResultDispositions": [
+    {
+      "historicalId": "K04.fixture.F01.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 182,
+        "end": 182
+      },
+      "sourceCell": "All finite; 12=O,23=A,34=B,14=D; 13=(.0972,.1296),24=(−.066,0). w3=−25/28,w4=11/28; v_A=(−.08,.06), v_B=(−495/14000,−330/7000); ratio 11/56; sin line angles 1,5/13. exact residual 0; valid static.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F01.01",
+          "claim": "Pair centres / direct anchors",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.34.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.02",
+          "claim": "signed w3,w4",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.absolute.4.w",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.03",
+          "claim": "signed joint velocity components",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.04",
+          "claim": "signed ratio",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.ratio.w4-over-w2",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.05",
+          "claim": "zero velocity closure residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.06",
+          "claim": "four direct structural anchors",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.pair.12.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.12.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.14.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.14.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.23.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.23.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.34.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.pair.34.anchor.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.07",
+          "claim": "sine of both line angles",
+          "targets": [
+            {
+              "id": "K04.fixture.F01.construction.13.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F01.construction.24.abs-sin",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F01.08",
+          "claim": "valid authored static, no live admission",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F02.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 183,
+        "end": 183
+      },
+      "sourceCell": "Direct anchors as above; 13=(0,.68/3),24=(−.08,0); w3=−1.08,w4=.96; v_A=(−.18,0),v_B=(−.1152,−.0864); ratio .32; sin=.6 both; valid, rational residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F02.01",
+          "claim": "Pair centres / direct anchors",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.34.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.02",
+          "claim": "signed w3,w4",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.absolute.4.w",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.03",
+          "claim": "signed joint velocity components",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.04",
+          "claim": "signed ratio",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.ratio.w4-over-w2",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.05",
+          "claim": "zero velocity closure residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.06",
+          "claim": "inherited direct structural anchors",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.pair.12.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.12.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.14.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.14.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.23.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.23.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.34.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.pair.34.anchor.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.07",
+          "claim": "both sine values",
+          "targets": [
+            {
+              "id": "K04.fixture.F02.construction.13.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F02.construction.24.abs-sin",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F02.08",
+          "claim": "valid authored static",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F03.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 184,
+        "end": 184
+      },
+      "sourceCell": "13 infinity along (.6,.8); 24 infinity along (1,0); other four finite direct; w3=0,w4=2,v_A=v_B=(−.08,.06); ratio 1 from equal rates, not division at infinity. Distinct parallel lines; zero determinant for both intersections, velocity closure residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F03.01",
+          "claim": "four finite direct centres; two infinite",
+          "targets": [
+            {
+              "id": "K04.fixture.F03.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.34.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.13.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.13.direction.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.13.no-finite-xy",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.24.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.24.direction.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.pair.24.no-finite-xy",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F03.02",
+          "claim": "signed rates and common velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F03.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.absolute.4.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F03.03",
+          "claim": "ratio by equality, not division at infinity",
+          "targets": [
+            {
+              "id": "K04.fixture.F03.ratio.w4-over-w2",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F03.04",
+          "claim": "parallel distinct, zero determinant",
+          "targets": [
+            {
+              "id": "K04.fixture.F03.construction.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.construction.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.construction.13.det",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.construction.24.det",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F03.05",
+          "claim": "zero residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F03.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F03.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F04.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 185,
+        "end": 185
+      },
+      "sourceCell": "I12 infinite along (0,1), v(r)=(.3,0); valid; no finite zero, J u perpendicular to u.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F04.01",
+          "claim": "relative class",
+          "targets": [
+            {
+              "id": "K04.fixture.F04.relative.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F04.02",
+          "claim": "relative field velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F04.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F04.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F04.03",
+          "claim": "unoriented infinity direction; no finite coordinate",
+          "targets": [
+            {
+              "id": "K04.fixture.F04.relative.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F04.relative.direction.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F04.relative.no-finite-xy",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F04.04",
+          "claim": "J u perpendicular, no finite zero",
+          "targets": [],
+          "additionalReviewTargets": [
+            "perpendicularity-proof",
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F05.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 186,
+        "end": 186
+      },
+      "sourceCell": "All four direct anchors structural only, both Kennedy line pairs coincident; h=0; line intersection underdetermined. Differentiated closure matrix determinant 0, no unique rates; no twist-based current IC claim. Static explanation valid; the static differentiated rank-one system is compatible and admits infinitely many rates (e.g. w3=0,w4=−1.6 or w3=−4/3,w4=0 rad/s); length closure margin zero, so this is outside admitted live owner domain. Do not infer actual owner status from the static tangent alone.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F05.01",
+          "claim": "structural anchors only; all current twist claims withheld",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.pair.12.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.12.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.14.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.14.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.23.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.23.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.34.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.34.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.12.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.13.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.14.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.23.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.24.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.pair.34.withhold",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F05.02",
+          "claim": "both line pairs coincident and zero cross product",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.construction.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.construction.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.construction.13.det",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.construction.24.det",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": [
+            "construction.13.h.x",
+            "construction.13.h.y",
+            "construction.13.h.w",
+            "construction.24.h.x",
+            "construction.24.h.y",
+            "construction.24.h.w"
+          ]
+        },
+        {
+          "id": "K04.review.migration.F05.03",
+          "claim": "rank one and compatible nonunique",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.rank.coefficient",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.rank.augmented",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.rank.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F05.04",
+          "claim": "both explicit rate witnesses",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.rank.witness1.w3",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.rank.witness1.w4",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.rank.witness2.w3",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.rank.witness2.w4",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F05.05",
+          "claim": "zero length margin; outside live owner domain",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.closure.margin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F05.owner.admission",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F05.06",
+          "claim": "static explanation valid, actual owner outcome not inferred",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F06.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 187,
+        "end": 187
+      },
+      "sourceCell": "All spatial points have zero relative velocity; nonunique, no direction; valid classification, no finite coordinate.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F06.01",
+          "claim": "relative class",
+          "targets": [
+            {
+              "id": "K04.fixture.F06.relative.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F06.02",
+          "claim": "relative field velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F06.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F06.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F06.03",
+          "claim": "nonunique; no unique coordinate",
+          "targets": [
+            {
+              "id": "K04.fixture.F06.relative.no-unique-coordinate",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F06.04",
+          "claim": "zero everywhere and no direction",
+          "targets": [],
+          "additionalReviewTargets": [
+            "zero-field-proof",
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F07.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 188,
+        "end": 188
+      },
+      "sourceCell": "w3=−1,w4=0,v_A=(−.08,.06),v_B=(0,0). I14 nonunique; 12=O,23=A,34=B,13=B,24=O finite. Sin 13=.96,24=.8; exact twist and velocity closure residual 0. Structural D not unique; lines through it can be treated only as known equal-velocity locus if independently justified.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F07.01",
+          "claim": "finite except I14 nonunique; structural D",
+          "targets": [
+            {
+              "id": "K04.fixture.F07.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.34.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.14.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.14.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.pair.14.no-unique-coordinate",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F07.02",
+          "claim": "rates and signed velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F07.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.absolute.4.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F07.03",
+          "claim": "sines and zero closure",
+          "targets": [
+            {
+              "id": "K04.fixture.F07.construction.13.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.construction.24.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F07.04",
+          "claim": "known locus requires separate proof",
+          "targets": [
+            {
+              "id": "K04.fixture.F07.construction.13.anchor-proof",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F07.construction.24.anchor-proof",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F08.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 189,
+        "end": 189
+      },
+      "sourceCell": "finite I=(.15,0),v=(0,−.3),speed .3; valid, exact residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F08.01",
+          "claim": "relative finite centre",
+          "targets": [
+            {
+              "id": "K04.fixture.F08.relative.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F08.02",
+          "claim": "velocity, speed, residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F08.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.v.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.speed",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.centre-residual.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F08.relative.centre-residual.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F08.03",
+          "claim": "valid static",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F09.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 190,
+        "end": 190
+      },
+      "sourceCell": "I23=(.1,0),w32=2,u32=(0,−.2),v32(r)=(−.1,0); both absolute velocities at centre (.1,.1); valid.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F09.01",
+          "claim": "relative centre and twist",
+          "targets": [
+            {
+              "id": "K04.fixture.F09.relative.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.u.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F09.02",
+          "claim": "velocity at r",
+          "targets": [
+            {
+              "id": "K04.fixture.F09.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F09.03",
+          "claim": "equal nonzero absolute velocities at centre",
+          "targets": [
+            {
+              "id": "K04.fixture.F09.absolute-at-centre.i.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.absolute-at-centre.i.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.absolute-at-centre.j.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F09.absolute-at-centre.j.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F09.04",
+          "claim": "valid static",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F10.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 191,
+        "end": 191
+      },
+      "sourceCell": "infinity along y (unoriented); v=(−.4,0); valid.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F10.01",
+          "claim": "relative class",
+          "targets": [
+            {
+              "id": "K04.fixture.F10.relative.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F10.02",
+          "claim": "relative field velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F10.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F10.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F10.03",
+          "claim": "unoriented infinity direction; no finite coordinate",
+          "targets": [
+            {
+              "id": "K04.fixture.F10.relative.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F10.relative.direction.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F10.relative.no-finite-xy",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F10.04",
+          "claim": "valid static",
+          "targets": [],
+          "additionalReviewTargets": [
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F11.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 192,
+        "end": 192
+      },
+      "sourceCell": "I13=(0,−.68/3),I24=(−.08,0); w3=+1.08,w4=−.96,v_A=(−.18,0),v_B=(−.1152,+.0864), ratio .32. Reflection property derived from J R=−R J. Supplemental exact F11 reference executed; residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F11.01",
+          "claim": "Pair centres / direct anchors",
+          "targets": [
+            {
+              "id": "K04.fixture.F11.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.pair.34.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F11.02",
+          "claim": "signed w3,w4",
+          "targets": [
+            {
+              "id": "K04.fixture.F11.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.absolute.4.w",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F11.03",
+          "claim": "signed joint velocity components",
+          "targets": [
+            {
+              "id": "K04.fixture.F11.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F11.04",
+          "claim": "signed ratio",
+          "targets": [
+            {
+              "id": "K04.fixture.F11.ratio.w4-over-w2",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F11.05",
+          "claim": "zero velocity closure residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F11.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F11.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F11.06",
+          "claim": "reflection identity J R=−R J",
+          "targets": [],
+          "additionalReviewTargets": [
+            "reflection-identity-proof"
+          ]
+        },
+        {
+          "id": "K04.review.migration.F11.07",
+          "claim": "supplemental execution historical provenance",
+          "targets": [],
+          "additionalReviewTargets": [
+            "historical-execution-provenance"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F12.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 193,
+        "end": 193
+      },
+      "sourceCell": "I unchanged, relative u=(0,+.2),w=−2,v=(+.1,0); supplemental direct swapped computation executed; exact centre/velocity residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F12.01",
+          "claim": "swapped centre and relative twist",
+          "targets": [
+            {
+              "id": "K04.fixture.F12.relative.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.u.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F12.02",
+          "claim": "swapped velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F12.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F12.03",
+          "claim": "exact centre residual",
+          "targets": [
+            {
+              "id": "K04.fixture.F12.relative.centre-residual.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F12.relative.centre-residual.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F12.04",
+          "claim": "historical execution provenance",
+          "targets": [],
+          "additionalReviewTargets": [
+            "historical-execution-provenance"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F13.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 194,
+        "end": 194
+      },
+      "sourceCell": "infinity along (1,0) up to sign, v=(0,.25); exact perpendicularity, valid.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F13.01",
+          "claim": "relative class",
+          "targets": [
+            {
+              "id": "K04.fixture.F13.relative.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F13.02",
+          "claim": "relative field velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F13.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F13.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F13.03",
+          "claim": "unoriented infinity direction; no finite coordinate",
+          "targets": [
+            {
+              "id": "K04.fixture.F13.relative.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F13.relative.direction.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F13.relative.no-finite-xy",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F13.04",
+          "claim": "exact perpendicularity and validity",
+          "targets": [],
+          "additionalReviewTargets": [
+            "perpendicularity-proof",
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F14.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 195,
+        "end": 195
+      },
+      "sourceCell": "u32=0,w32=0,v32=0 everywhere; nonunique despite absolute motion; valid, exact equality.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F14.01",
+          "claim": "relative class",
+          "targets": [
+            {
+              "id": "K04.fixture.F14.relative.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F14.02",
+          "claim": "relative field velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.F14.relative.v.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F14.relative.v.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F14.03",
+          "claim": "nonunique; no unique coordinate",
+          "targets": [
+            {
+              "id": "K04.fixture.F14.relative.no-unique-coordinate",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F14.04",
+          "claim": "equal fields despite nonzero absolute motion",
+          "targets": [
+            {
+              "id": "K04.fixture.F14.relative.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F14.relative.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F14.relative.u.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": [
+            "zero-field-proof",
+            "static-case-status"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F15.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 196,
+        "end": 196
+      },
+      "sourceCell": "x=.04 both; homogeneous cross product zero, underdetermined construction; no specified physical pair twist, classification of twist not applicable.",
+      "groups": [
+        {
+          "id": "K04.review.migration.F15.01",
+          "claim": "both x=.04; coincident lines",
+          "targets": [
+            {
+              "id": "K04.fixture.F15.line.first.a",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.line.first.b",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.line.first.c",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.line.second.a",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.line.second.b",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.line.second.c",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F15.construction.class",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": [
+            "line.h.x",
+            "line.h.y",
+            "line.h.w"
+          ]
+        },
+        {
+          "id": "K04.review.migration.F15.02",
+          "claim": "physical twist not applicable",
+          "targets": [
+            {
+              "id": "K04.fixture.F15.physical-twist-applicability",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.F16.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 197,
+        "end": 197
+      },
+      "sourceCell": "exact line intersection (−25,0) m;",
+      "groups": [
+        {
+          "id": "K04.review.migration.F16.01",
+          "claim": "finite geometric intersection, not physical IC",
+          "targets": [
+            {
+              "id": "K04.fixture.F16.construction.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F16.intersection.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F16.intersection.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F16.physical-twist-applicability",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F16.02",
+          "claim": "rounded sine and incidence",
+          "targets": [
+            {
+              "id": "K04.fixture.F16.line.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F16.incidence.first",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.F16.incidence.second",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.F16.03",
+          "claim": "off-viewport; no placement grade",
+          "targets": [
+            {
+              "id": "K04.fixture.F16.graphical-placement",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V01.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 198,
+        "end": 198
+      },
+      "sourceCell": "identical six centres, w3=+25/28,w4=−11/28, v_A/v_B reverse; residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.V01.01",
+          "claim": "identical all six centres",
+          "targets": [
+            {
+              "id": "K04.fixture.V01.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.pair.34.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V01.02",
+          "claim": "reversed signed rates and velocities",
+          "targets": [
+            {
+              "id": "K04.fixture.V01.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.absolute.4.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V01.03",
+          "claim": "zero residual",
+          "targets": [
+            {
+              "id": "K04.fixture.V01.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V01.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V02.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 199,
+        "end": 199
+      },
+      "sourceCell": "mirror finite ICs, w3=+25/28,w4=−11/28,v_A=(−.08,−.06),v_B=(−495/14000,+330/7000), ratio unchanged; exact residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.V02.01",
+          "claim": "reflected all six centres",
+          "targets": [
+            {
+              "id": "K04.fixture.V02.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.12.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.12.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.13.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.13.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.14.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.14.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.23.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.23.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.24.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.24.I.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.34.I.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.pair.34.I.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V02.02",
+          "claim": "reflected signed rates and velocity",
+          "targets": [
+            {
+              "id": "K04.fixture.V02.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.absolute.4.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V02.03",
+          "claim": "unchanged ratio and residual",
+          "targets": [
+            {
+              "id": "K04.fixture.V02.ratio.w4-over-w2",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V02.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V03.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 200,
+        "end": 200
+      },
+      "sourceCell": "all signed rates/velocities 0; all six pair centres nonunique; structural anchors remain. No rate ratio; rational residual 0.",
+      "groups": [
+        {
+          "id": "K04.review.migration.V03.01",
+          "claim": "all rates/velocities zero",
+          "targets": [
+            {
+              "id": "K04.fixture.V03.absolute.1.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.1.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.1.u.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.2.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.2.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.2.u.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.3.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.3.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.3.u.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.4.w",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.4.u.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.absolute.4.u.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.A.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.A.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.B.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.B.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V03.02",
+          "claim": "all centres nonunique and anchors retained",
+          "targets": [
+            {
+              "id": "K04.fixture.V03.pair.12.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.12.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.13.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.13.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.14.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.14.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.23.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.23.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.24.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.24.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.34.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.34.no-unique-coordinate",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.12.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.12.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.14.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.14.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.23.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.23.anchor.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.34.anchor.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.pair.34.anchor.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V03.03",
+          "claim": "ratio not applicable; zero residual",
+          "targets": [
+            {
+              "id": "K04.fixture.V03.ratio.applicability",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.closure.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V03.velocity.closure.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V04.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 201,
+        "end": 201
+      },
+      "sourceCell": "eps=0 distinct parallel, infinity horizontal. .001 gives x=−100 m, y=0 and",
+      "groups": [
+        {
+          "id": "K04.review.migration.V04.01",
+          "claim": "epsilon zero: parallel infinity",
+          "targets": [
+            {
+              "id": "K04.fixture.V04.zero.construction.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.zero.intersection.direction.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.zero.intersection.direction.y",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V04.02",
+          "claim": "positive epsilons: finite signed intersections, sin and no graphical grade",
+          "targets": [
+            {
+              "id": "K04.fixture.V04.eps001.construction.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps001.intersection.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps001.intersection.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps001.line.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps001.graphical-placement",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps1e8.construction.class",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps1e8.intersection.x",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps1e8.intersection.y",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps1e8.line.abs-sin",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V04.eps1e8.graphical-placement",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V04.03",
+          "claim": "offset sensitivity 1/eps",
+          "targets": [],
+          "additionalReviewTargets": [
+            "eps001.offset-gain",
+            "eps1e8.offset-gain",
+            "neg001.offset-gain"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V05.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 202,
+        "end": 202
+      },
+      "sourceCell": "invalid-input for bad ranges/grid/nonfinite/branch, infeasible for nonclosing chain, unsupported for missing API, invalid-input for provenance mismatch; no fabricated centre. Exact nonclosure margin −.270 m and F05 degenerate margin 0 m checked off-repository; schema and owner runtime tests not executed.",
+      "groups": [
+        {
+          "id": "K04.review.migration.V05.01",
+          "claim": "four invalid inputs, nonclosing, missing API, provenance mismatch",
+          "targets": [
+            {
+              "id": "K04.fixture.V05.range.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.range.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.grid.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.grid.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.nonfinite.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.nonfinite.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.branch.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.branch.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.nonclosing.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.nonclosing.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.missing-owner.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.missing-owner.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.cursor-identity.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V05.cursor-identity.withhold",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V05.02",
+          "claim": "nonclosing margin",
+          "targets": [
+            {
+              "id": "K04.fixture.V05.nonclosing.closure.margin",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V05.03",
+          "claim": "F05 margin separately zero",
+          "targets": [
+            {
+              "id": "K04.fixture.F05.closure.margin",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V05.04",
+          "claim": "native schema and owner tests not executed",
+          "targets": [],
+          "additionalReviewTargets": [
+            "historical-execution-provenance"
+          ]
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "historicalId": "K04.fixture.V06.c473ac63.expected-signed-results-status",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 203,
+        "end": 203
+      },
+      "sourceCell": "preserve exact owner status, do not classify relative centre if twist unavailable, no interpolation. Concrete owner-certified event inputs still needed before T1 acceptance.",
+      "groups": [
+        {
+          "id": "K04.review.migration.V06.01",
+          "claim": "five event/neighbor dispositions",
+          "targets": [
+            {
+              "id": "K04.fixture.V06.tangency.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.tangency.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.coincident.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.coincident.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.near-event.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.near-event.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.adjacent-before.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.adjacent-before.withhold",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.adjacent-after.status",
+              "exists": true
+            },
+            {
+              "id": "K04.fixture.V06.adjacent-after.withhold",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        },
+        {
+          "id": "K04.review.migration.V06.02",
+          "claim": "both branches and owner-specific event inputs",
+          "targets": [],
+          "additionalReviewTargets": [
+            "concrete-owner-events-and-branch-inputs-blocked"
+          ]
+        },
+        {
+          "id": "K04.review.migration.V06.03",
+          "claim": "no interpolation",
+          "targets": [
+            {
+              "id": "K04.contract.algorithm.no-snap",
+              "exists": true
+            }
+          ],
+          "additionalReviewTargets": []
+        }
+      ],
+      "disposition": "source-result-cell-split-into-explicit-review-groups",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    }
+  ],
+  "summary": {
+    "previousNoNavigation": 13,
+    "metadataSourceAnchors": 13,
+    "sharedMeaningReviewed": 16,
+    "compositeCells": 22,
+    "explicitGroups": 93,
+    "existingTargets": 399,
+    "missingTargets": [],
+    "additionalReviewTargets": [
+      {
+        "group": "K04.review.migration.F01.08",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F02.08",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F04.04",
+        "target": "perpendicularity-proof"
+      },
+      {
+        "group": "K04.review.migration.F04.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.13.h.x"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.13.h.y"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.13.h.w"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.24.h.x"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.24.h.y"
+      },
+      {
+        "group": "K04.review.migration.F05.02",
+        "target": "construction.24.h.w"
+      },
+      {
+        "group": "K04.review.migration.F05.06",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F06.04",
+        "target": "zero-field-proof"
+      },
+      {
+        "group": "K04.review.migration.F06.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F08.03",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F09.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F10.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F11.06",
+        "target": "reflection-identity-proof"
+      },
+      {
+        "group": "K04.review.migration.F11.07",
+        "target": "historical-execution-provenance"
+      },
+      {
+        "group": "K04.review.migration.F12.04",
+        "target": "historical-execution-provenance"
+      },
+      {
+        "group": "K04.review.migration.F13.04",
+        "target": "perpendicularity-proof"
+      },
+      {
+        "group": "K04.review.migration.F13.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F14.04",
+        "target": "zero-field-proof"
+      },
+      {
+        "group": "K04.review.migration.F14.04",
+        "target": "static-case-status"
+      },
+      {
+        "group": "K04.review.migration.F15.01",
+        "target": "line.h.x"
+      },
+      {
+        "group": "K04.review.migration.F15.01",
+        "target": "line.h.y"
+      },
+      {
+        "group": "K04.review.migration.F15.01",
+        "target": "line.h.w"
+      },
+      {
+        "group": "K04.review.migration.V04.03",
+        "target": "eps001.offset-gain"
+      },
+      {
+        "group": "K04.review.migration.V04.03",
+        "target": "eps1e8.offset-gain"
+      },
+      {
+        "group": "K04.review.migration.V04.03",
+        "target": "neg001.offset-gain"
+      },
+      {
+        "group": "K04.review.migration.V05.04",
+        "target": "historical-execution-provenance"
+      },
+      {
+        "group": "K04.review.migration.V06.02",
+        "target": "concrete-owner-events-and-branch-inputs-blocked"
+      }
+    ],
+    "approvedEquivalence": 0
+  },
+  "limitations": "Explicit semantic routing from pinned source result groups, not complete atom-level equivalence or scientific qualification. Extra review targets are retained, not silently dropped. Historical IDs remain immutable; no reclassification of historical evidence."
+}
