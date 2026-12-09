@@ -1,0 +1,347 @@
+{
+  "schema": "r3c-a-r1-independent-followup-targeted-overlay-v1",
+  "baseline": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+  "pin": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "scope": "Additive review correction only; exact literal trace table verified, source-internal trace discrepancies and selected context/derivation gaps. Not a replacement inventory, canonical schema, native test or closure attestation.",
+  "literalTrace": {
+    "edges": 48,
+    "targetReferences": 326,
+    "allResolved": true
+  },
+  "sourceDiscrepancy": {
+    "description": "P003/P004 explicitly LO2/4 in problem headings, but omitted from LO2 summary row. Preserve both source occurrences, request coordinator resolution rather than editing frozen source or silently declaring equivalence.",
+    "proposedEdges": [
+      {
+        "id": "K04.review.trace.LO2.P003",
+        "objective": "LO2",
+        "problem": "P003",
+        "headingLine": 131,
+        "conflictingTraceTableLine": 216,
+        "targets": [
+          "K04.assessment.P003.F03.I13-class",
+          "K04.assessment.P003.F03.I13-direction-x",
+          "K04.assessment.P003.F03.I13-direction-y",
+          "K04.assessment.P003.F03.I24-class",
+          "K04.assessment.P003.F03.I24-direction-x",
+          "K04.assessment.P003.F03.I24-direction-y",
+          "K04.assessment.P003.F03.w3",
+          "K04.assessment.P003.F03.w4",
+          "K04.assessment.P003.F03.vA-x",
+          "K04.assessment.P003.F03.vA-y",
+          "K04.assessment.P003.F03.vB-x",
+          "K04.assessment.P003.F03.vB-y",
+          "K04.assessment.P003.F03.equal-rate-different-field",
+          "K04.assessment.P003.F04.translation-class",
+          "K04.assessment.P003.F04.normal-x",
+          "K04.assessment.P003.F04.normal-y",
+          "K04.assessment.P003.F06.stop-nonunique"
+        ],
+        "relation": "problem-level navigation only; not every answer target demonstrates LO2",
+        "status": "proposed-additive-crosslink; coordinator approval required",
+        "statusInheritance": false
+      },
+      {
+        "id": "K04.review.trace.LO2.P004",
+        "objective": "LO2",
+        "problem": "P004",
+        "headingLine": 133,
+        "conflictingTraceTableLine": 216,
+        "targets": [
+          "K04.assessment.P004.F10.normal-x",
+          "K04.assessment.P004.F10.normal-y",
+          "K04.assessment.P004.F10.velocity-x",
+          "K04.assessment.P004.F10.velocity-y",
+          "K04.assessment.P004.F10.unoriented-direction",
+          "K04.assessment.P004.F05.coincident-class",
+          "K04.assessment.P004.F05.additional-constraint"
+        ],
+        "relation": "problem-level navigation only; not every answer target demonstrates LO2",
+        "status": "proposed-additive-crosslink; coordinator approval required",
+        "statusInheritance": false
+      }
+    ]
+  },
+  "derivationReview": [
+    {
+      "id": "K04.review.derivation.P001.F01.line-OD",
+      "sourceLine": 127,
+      "expected": "y=0",
+      "proof": "O and D have y=0",
+      "status": "independent-exact-static-review",
+      "grading": "not a newly authorized grading target"
+    },
+    {
+      "id": "K04.review.derivation.P001.F01.line-AB",
+      "sourceLine": 127,
+      "expected": "y=(5/12)x+0.0275 m, x in m; I24=(-0.066,0) m",
+      "proof": "integer millimetre relation 12y=5x+330; both A/B satisfy and y=0 yields x=-66 mm",
+      "status": "independent-exact-static-review",
+      "grading": "not a newly authorized grading target"
+    }
+  ],
+  "contextCorrections": [
+    {
+      "claim": "K04.gap.output.validity.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 86,
+        "end": 86
+      },
+      "existingTargets": [
+        "K04.contract.evidence.csv"
+      ],
+      "additionalRelatedTargets": [
+        "K04.contract.evidence.json"
+      ],
+      "semanticLimitation": "CSV-only expectation cannot by itself qualify JSON nonfinite rejection; retain as related navigation and require JSON schema/export negative test with NaN and +/-Infinity, explicit null/reason/omission by applicability.",
+      "qualification": "not-executed",
+      "migrationApproved": false,
+      "statusInheritance": false
+    },
+    {
+      "claim": "K04.gap.output.construction.09",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 81,
+        "end": 81
+      },
+      "existingTargets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "additionalRelatedTargets": [
+        "K04.contract.kennedy.normalize"
+      ],
+      "semanticLimitation": "Warning threshold is not a certificate that the signed normalized two-line determinant is exported correctly; preserve a distinct output check for value, normalization, orientation and validity.",
+      "qualification": "not-executed",
+      "migrationApproved": false,
+      "statusInheritance": false
+    },
+    {
+      "claim": "K04.gap.output.centre.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 80,
+        "end": 80
+      },
+      "existingTargets": [
+        "K04.contract.rubric.infinite-direction"
+      ],
+      "additionalRelatedTargets": [],
+      "semanticLimitation": "Learner direction tolerance is not a proof of display serialization modulo 180 degrees; preserve independent display/serialization check.",
+      "qualification": "not-executed",
+      "migrationApproved": false,
+      "statusInheritance": false
+    },
+    {
+      "claim": "K04.gap.future.tests.43",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "existingTargets": [
+        "K04.contract.evidence.privacy",
+        "K04.contract.scope.rights"
+      ],
+      "additionalRelatedTargets": [
+        "K04.contract.gate.T3"
+      ],
+      "semanticLimitation": "Rights/privacy links do not cover the performance conjunct. Add explicit native performance-gate relationship, retain blocked status.",
+      "qualification": "not-executed",
+      "migrationApproved": false,
+      "statusInheritance": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "literal-trace-table-exact",
+      "pass": true,
+      "detail": [
+        {
+          "lo": "LO1",
+          "count": 7
+        },
+        {
+          "lo": "LO2",
+          "count": 9
+        },
+        {
+          "lo": "LO3",
+          "count": 14
+        },
+        {
+          "lo": "LO4",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "name": "every-existing-trace-target-resolves-in-correct-family",
+      "pass": true,
+      "detail": {
+        "targets": 326
+      }
+    },
+    {
+      "name": "P003-LO2-heading",
+      "pass": true,
+      "detail": {
+        "line": 131
+      }
+    },
+    {
+      "name": "P003-missing-from-LO2-trace",
+      "pass": true,
+      "detail": {
+        "tableLine": 216
+      }
+    },
+    {
+      "name": "P003-existing-targets",
+      "pass": true,
+      "detail": 17
+    },
+    {
+      "name": "P004-LO2-heading",
+      "pass": true,
+      "detail": {
+        "line": 133
+      }
+    },
+    {
+      "name": "P004-missing-from-LO2-trace",
+      "pass": true,
+      "detail": {
+        "tableLine": 216
+      }
+    },
+    {
+      "name": "P004-existing-targets",
+      "pass": true,
+      "detail": 7
+    },
+    {
+      "name": "P001-source-OD-AB-derivation",
+      "pass": true,
+      "detail": {
+        "line": 127
+      }
+    },
+    {
+      "name": "P001-standalone-OD-AB-not-enumerated",
+      "pass": true,
+      "detail": {
+        "existingLineIds": [
+          "K04.assessment.P001.F01.line-OA",
+          "K04.assessment.P001.F01.line-DB"
+        ]
+      }
+    },
+    {
+      "name": "P001-AB-slope-exact",
+      "pass": true,
+      "detail": {
+        "dyMm": "50",
+        "dxMm": "120"
+      }
+    },
+    {
+      "name": "P001-OD-horizontal",
+      "pass": true,
+      "detail": {
+        "yMm": "0"
+      }
+    },
+    {
+      "name": "P001-AB-equation-and-I24",
+      "pass": true,
+      "detail": {
+        "interceptMmTimes12": "330",
+        "xMm": "-66"
+      }
+    },
+    {
+      "name": "K04.gap.output.validity.02-original-link",
+      "pass": true,
+      "detail": {
+        "sourceLine": 86
+      }
+    },
+    {
+      "name": "K04.gap.output.validity.02-proposed-targets-resolve",
+      "pass": true,
+      "detail": [
+        "K04.contract.evidence.json"
+      ]
+    },
+    {
+      "name": "K04.gap.output.construction.09-original-link",
+      "pass": true,
+      "detail": {
+        "sourceLine": 81
+      }
+    },
+    {
+      "name": "K04.gap.output.construction.09-proposed-targets-resolve",
+      "pass": true,
+      "detail": [
+        "K04.contract.kennedy.normalize"
+      ]
+    },
+    {
+      "name": "K04.gap.output.centre.07-original-link",
+      "pass": true,
+      "detail": {
+        "sourceLine": 80
+      }
+    },
+    {
+      "name": "K04.gap.output.centre.07-proposed-targets-resolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "K04.gap.future.tests.43-original-link",
+      "pass": true,
+      "detail": {
+        "sourceLine": 220
+      }
+    },
+    {
+      "name": "K04.gap.future.tests.43-proposed-targets-resolve",
+      "pass": true,
+      "detail": [
+        "K04.contract.gate.T3"
+      ]
+    },
+    {
+      "name": "head-still-baseline",
+      "pass": true,
+      "detail": "36801ed4e03d1c86e6d8713922dfcd08141f7112"
+    }
+  ],
+  "summary": {
+    "checks": 22,
+    "passed": 22,
+    "disposition": "PARTIAL_NOT_CLOSED",
+    "approvedMigrationEquivalences": 0
+  },
+  "limitations": [
+    "No exhaustive independent atomic reconciliation of all review records; full standalone Node not executed.",
+    "Proposed cross-links do not change frozen topic source, original trace table, historical IDs or authority.",
+    "Original RI challenge literals not recovered; retained defect register explicitly reconstructs RI labels.",
+    "No native execution, owner admission, rights/faculty approval, CI dispatch, merge or deployment."
+  ]
+}
