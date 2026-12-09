@@ -1,0 +1,2181 @@
+{
+  "schema": "k04-gap-source-review-v1",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "records": [
+    {
+      "id": "K04.gap.scope.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "Packaging transfer arm application and driving question",
+      "reviewMeaning": "Packaging transfer arm application and driving question",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "Exclude rolling/slipping higher pairs",
+      "reviewMeaning": "Exclude rolling/slipping higher pairs",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "Exclude general multi-link IC search",
+      "reviewMeaning": "Exclude general multi-link IC search",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "Exclude synthesis and centrode curvature",
+      "reviewMeaning": "Exclude synthesis and centrode curvature",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.09",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "Exclude collision and dynamics",
+      "reviewMeaning": "Exclude collision and dynamics",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.10",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 18,
+        "end": 18
+      },
+      "originalMeaning": "No CAD/contact/manufacturing inference",
+      "reviewMeaning": "No CAD/contact/manufacturing inference",
+      "kind": "scope-and-learning-context",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Application:",
+        "rolling/slipping higher pairs",
+        "general multi-link IC search",
+        "synthesis",
+        "collision and dynamics",
+        "No CAD/contact/manufacturing inference"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 65,
+        "end": 65
+      },
+      "originalMeaning": "Fixed groundIndex=1",
+      "reviewMeaning": "Fixed groundIndex=1",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fixed 1/2",
+        "roles match O,A,B,D",
+        "other inversions excluded"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 65,
+        "end": 65
+      },
+      "originalMeaning": "Fixed inputIndex=2",
+      "reviewMeaning": "Fixed inputIndex=2",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fixed 1/2",
+        "roles match O,A,B,D",
+        "other inversions excluded"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 65,
+        "end": 65
+      },
+      "originalMeaning": "O/A/B/D role consistency",
+      "reviewMeaning": "O/A/B/D role consistency",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fixed 1/2",
+        "roles match O,A,B,D",
+        "other inversions excluded"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 65,
+        "end": 65
+      },
+      "originalMeaning": "Other inversions excluded pending scope",
+      "reviewMeaning": "Other inversions excluded pending scope",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fixed 1/2",
+        "roles match O,A,B,D",
+        "other inversions excluded"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 67,
+        "end": 67
+      },
+      "originalMeaning": "Fixed couplerU=.5",
+      "reviewMeaning": "Fixed couplerU=.5",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "fixed 0.5 / 0",
+        "read-only metadata",
+        "no extra point controls"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 67,
+        "end": 67
+      },
+      "originalMeaning": "Fixed couplerV=0",
+      "reviewMeaning": "Fixed couplerV=0",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "fixed 0.5 / 0",
+        "read-only metadata",
+        "no extra point controls"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 67,
+        "end": 67
+      },
+      "originalMeaning": "Read-only midpoint metadata",
+      "reviewMeaning": "Read-only midpoint metadata",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "fixed 0.5 / 0",
+        "read-only metadata",
+        "no extra point controls"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 67,
+        "end": 67
+      },
+      "originalMeaning": "No initial extra point controls",
+      "reviewMeaning": "No initial extra point controls",
+      "kind": "candidate-live-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "fixed 0.5 / 0",
+        "read-only metadata",
+        "no extra point controls"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 70,
+        "end": 70
+      },
+      "originalMeaning": "F02 unseen",
+      "reviewMeaning": "F02 unseen",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "F02 unseen",
+        "F03/F04/F05/F06/F07/F08/F09/F10"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 70,
+        "end": 70
+      },
+      "originalMeaning": "F03-F10 authorized authored examples",
+      "reviewMeaning": "F03–F10 are authored static examples listed in the draft menu; NOT approved/authorized for release or runtime.",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "F02 unseen",
+        "F03/F04/F05/F06/F07/F08/F09/F10"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 71,
+        "end": 71
+      },
+      "originalMeaning": "Joint anchors initially on",
+      "reviewMeaning": "Joint anchors initially on",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "joint anchors on",
+        "construction lines on only after learner action",
+        "optional coordinate grid on",
+        "display-only"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 71,
+        "end": 71
+      },
+      "originalMeaning": "Construction lines only after action",
+      "reviewMeaning": "Construction lines only after action",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "joint anchors on",
+        "construction lines on only after learner action",
+        "optional coordinate grid on",
+        "display-only"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 71,
+        "end": 71
+      },
+      "originalMeaning": "Optional coordinate grid",
+      "reviewMeaning": "Optional coordinate grid",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "joint anchors on",
+        "construction lines on only after learner action",
+        "optional coordinate grid on",
+        "display-only"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 71,
+        "end": 71
+      },
+      "originalMeaning": "Display-only settings",
+      "reviewMeaning": "Display-only settings",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "joint anchors on",
+        "construction lines on only after learner action",
+        "optional coordinate grid on",
+        "display-only"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 78,
+        "end": 78
+      },
+      "originalMeaning": "Lexicographic physical pair order",
+      "reviewMeaning": "Lexicographic physical pair order",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "lexicographic by physical ID",
+        "role aliases",
+        "structural anchor (m) or guide normal"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 78,
+        "end": 78
+      },
+      "originalMeaning": "Role aliases",
+      "reviewMeaning": "Role aliases",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "lexicographic by physical ID",
+        "role aliases",
+        "structural anchor (m) or guide normal"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 78,
+        "end": 78
+      },
+      "originalMeaning": "Structural anchor in metres or guide normal",
+      "reviewMeaning": "Structural anchor in metres or guide normal",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "lexicographic by physical ID",
+        "role aliases",
+        "structural anchor (m) or guide normal"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 80,
+        "end": 80
+      },
+      "originalMeaning": "Infinite unit direction up to sign, four decimals",
+      "reviewMeaning": "Infinite unit direction up to sign, four decimals",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "infinite unit direction up to sign",
+        "4 decimals"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 81,
+        "end": 81
+      },
+      "originalMeaning": "Not-applicable",
+      "reviewMeaning": "Not-applicable",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "not-applicable"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 82,
+        "end": 82
+      },
+      "originalMeaning": "Reference pair and point",
+      "reviewMeaning": "Reference pair and point",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "reference pair and point",
+        "true zero explicit"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.08",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 82,
+        "end": 82
+      },
+      "originalMeaning": "True zero explicit",
+      "reviewMeaning": "True zero explicit",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "reference pair and point",
+        "true zero explicit"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Signed owner v_A",
+      "reviewMeaning": "Signed owner v_A",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Signed owner v_B",
+      "reviewMeaning": "Signed owner v_B",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Signed owner w2",
+      "reviewMeaning": "Signed owner w2",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Signed owner w3",
+      "reviewMeaning": "Signed owner w3",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Signed owner w4",
+      "reviewMeaning": "Signed owner w4",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 83,
+        "end": 83
+      },
+      "originalMeaning": "Differences with correct units",
+      "reviewMeaning": "Differences with correct units",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed owner v_A,v_B,w2,w3,w4",
+        "differences in m/s and rad/s"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 84,
+        "end": 84
+      },
+      "originalMeaning": "Per-quantity S2 validity",
+      "reviewMeaning": "Per-quantity S2 validity",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "per quantity Numeric validity per S2",
+        "upstream event codes"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 84,
+        "end": 84
+      },
+      "originalMeaning": "Upstream event codes",
+      "reviewMeaning": "Upstream event codes",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "per quantity Numeric validity per S2",
+        "upstream event codes"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 86,
+        "end": 86
+      },
+      "originalMeaning": "Explicit applicability enum",
+      "reviewMeaning": "Explicit applicability enum",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "enum classification metadata",
+        "null plus S2 status/reason",
+        "nonunique class without run failure"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 86,
+        "end": 86
+      },
+      "originalMeaning": "Failure null and S2 status/reason",
+      "reviewMeaning": "Failure null and S2 status/reason",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "enum classification metadata",
+        "null plus S2 status/reason",
+        "nonunique class without run failure"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 86,
+        "end": 86
+      },
+      "originalMeaning": "Static nonunique need not be run failure",
+      "reviewMeaning": "Static nonunique need not be run failure",
+      "kind": "output-contract",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "enum classification metadata",
+        "null plus S2 status/reason",
+        "nonunique class without run failure"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 104,
+        "end": 104
+      },
+      "originalMeaning": "Pin permits rotation",
+      "reviewMeaning": "Pin permits rotation",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "a pin permits rotation",
+        "a straight guide permits translation",
+        "direction and magnitude",
+        "Begin with the four-bar construction"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 104,
+        "end": 104
+      },
+      "originalMeaning": "Straight guide permits translation",
+      "reviewMeaning": "Straight guide permits translation",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "a pin permits rotation",
+        "a straight guide permits translation",
+        "direction and magnitude",
+        "Begin with the four-bar construction"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 104,
+        "end": 104
+      },
+      "originalMeaning": "Velocity direction and magnitude",
+      "reviewMeaning": "Velocity direction and magnitude",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "a pin permits rotation",
+        "a straight guide permits translation",
+        "direction and magnitude",
+        "Begin with the four-bar construction"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.08",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 104,
+        "end": 104
+      },
+      "originalMeaning": "Four-bar entry exercise",
+      "reviewMeaning": "Four-bar entry exercise",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "a pin permits rotation",
+        "a straight guide permits translation",
+        "direction and magnitude",
+        "Begin with the four-bar construction"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D01 equal-aspect F01 diagram with pins, roles, dimensions",
+      "reviewMeaning": "D01 equal-aspect F01 diagram with pins, roles, dimensions",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D02 two independent labelled Kennedy layers",
+      "reviewMeaning": "D02 two independent labelled Kennedy layers",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D03 guide/block, translation arrows, normal infinity",
+      "reviewMeaning": "D03 guide/block, translation arrows, normal infinity",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D04 parallel, coincident and near-parallel coordinate examples",
+      "reviewMeaning": "D04 parallel, coincident and near-parallel coordinate examples",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D05 stationary rocker and structural anchor distinction",
+      "reviewMeaning": "D05 stationary rocker and structural anchor distinction",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "D06 two moving fields at common spatial point",
+      "reviewMeaning": "D06 two moving fields at common spatial point",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 110,
+        "end": 110
+      },
+      "originalMeaning": "Original figures deferred Phase B; no existing asset claimed",
+      "reviewMeaning": "Original figures deferred Phase B; no existing asset claimed",
+      "kind": "deferred-figure-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "no existing asset claimed"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 121,
+        "end": 121
+      },
+      "originalMeaning": "Explicit Explore entry before outputs",
+      "reviewMeaning": "Explicit Explore entry before outputs",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "explicit entry to Explore",
+        "preserves previous attempts"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 121,
+        "end": 121
+      },
+      "originalMeaning": "Return preserves attempt",
+      "reviewMeaning": "Return preserves attempt",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "explicit entry to Explore",
+        "preserves previous attempts"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 125,
+        "end": 125
+      },
+      "originalMeaning": "Progressive reveal",
+      "reviewMeaning": "Progressive reveal",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Progressive reveal stepwise"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.11",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "originalMeaning": "Exact pair/frame/class/unit table",
+      "reviewMeaning": "Exact pair/frame/class/unit table",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "exact table of pair, frame, classification and units",
+        "Next topic K05 subject to availability"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.12",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 154,
+        "end": 154
+      },
+      "originalMeaning": "Next K05 subject to availability",
+      "reviewMeaning": "Next K05 subject to availability",
+      "kind": "pedagogical-or-display-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "exact table of pair, frame, classification and units",
+        "Next topic K05 subject to availability"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "Preserve reported Fraction reference and script/result identities",
+      "reviewMeaning": "Preserve reported Fraction reference and script/result identities",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "Exact source coordinates, not owner pose",
+      "reviewMeaning": "Exact source coordinates, not owner pose",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "Independent differentiated loop and line intersections",
+      "reviewMeaning": "Independent differentiated loop and line intersections",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "Exact residual assertions are historical, not native",
+      "reviewMeaning": "Exact residual assertions are historical, not native",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "Preserve reversal/reflection/stop/singular/translation/near-parallel/swapped cases",
+      "reviewMeaning": "Preserve reversal/reflection/stop/singular/translation/near-parallel/swapped cases",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 178,
+        "end": 178
+      },
+      "originalMeaning": "No live sweep or K01 owner execution claim",
+      "reviewMeaning": "No live sweep or K01 owner execution claim",
+      "kind": "historical-provenance",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "Fraction arithmetic",
+        "not owner pose",
+        "independently differentiated joint constraints",
+        "not executed runtime validation",
+        "rate reversal, reflected branches",
+        "No full sweep"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.08",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 215,
+        "end": 215
+      },
+      "originalMeaning": "Pair inventory and anchor/zero distinction",
+      "reviewMeaning": "Pair inventory and anchor/zero distinction",
+      "kind": "objective-evidence-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "exact pair inventory and anchor/zero distinction"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.10",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 216,
+        "end": 216
+      },
+      "originalMeaning": "Actual lines and classifications",
+      "reviewMeaning": "Actual lines and classifications",
+      "kind": "objective-evidence-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "actual line construction, finite/infinite/nonunique classification"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.15",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 217,
+        "end": 217
+      },
+      "originalMeaning": "Signed equality and future owner comparison",
+      "reviewMeaning": "Signed equality and future owner comparison",
+      "kind": "objective-evidence-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "signed field equality and future owner comparison"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.19",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 218,
+        "end": 218
+      },
+      "originalMeaning": "Stationary/translation/underdetermined",
+      "reviewMeaning": "Stationary/translation/underdetermined",
+      "kind": "objective-evidence-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "stationary/translation/underdetermined status"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Verify every answer and figure before T1",
+      "reviewMeaning": "Verify every answer and figure before T1",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Complete owner invalid/domain boundary predicates",
+      "reviewMeaning": "Complete owner invalid/domain boundary predicates",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Complete source coverage disposition",
+      "reviewMeaning": "Complete source coverage disposition",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.05",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Branch/sign/reversal",
+      "reviewMeaning": "Branch/sign/reversal",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.14",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Exact owner event identity",
+      "reviewMeaning": "Exact owner event identity",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.15",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Adjacent represented coordinates",
+      "reviewMeaning": "Adjacent represented coordinates",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.16",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Seam",
+      "reviewMeaning": "Seam",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.18",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Deferred shared coarse/fine nodes",
+      "reviewMeaning": "Deferred shared coarse/fine nodes",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.20",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Event inclusion",
+      "reviewMeaning": "Event inclusion",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.24",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "First-run guided scenario",
+      "reviewMeaning": "First-run guided scenario",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.35",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Touch/mobile",
+      "reviewMeaning": "Touch/mobile",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.36",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "U2 viewports/reflow/themes",
+      "reviewMeaning": "U2 viewports/reflow/themes",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.41",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "Actual production browsers/device",
+      "reviewMeaning": "Actual production browsers/device",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.44",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 220,
+        "end": 220
+      },
+      "originalMeaning": "No learning gain claim",
+      "reviewMeaning": "No learning gain claim",
+      "kind": "future-test-requirement",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "verify reference execution and every answer/figure",
+        "complete owner-admitted invalid/domain boundary predicates",
+        "source coverage disposition",
+        "branch/sign/reversal",
+        "adjacent representable coordinates",
+        "seam",
+        "coarse/fine shared grid nodes",
+        "event inclusion",
+        "first-run guided",
+        "touch/mobile",
+        "U2 viewports/reflow/themes",
+        "Actual production-build browsers/device",
+        "No approved learning gain"
+      ],
+      "groupAnchorsUnmatched": [
+        "exact owner event identity"
+      ],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.01",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 234,
+        "end": 234
+      },
+      "originalMeaning": "Release blocked",
+      "reviewMeaning": "Release blocked",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No release",
+        "no preview promotion",
+        "no CI dispatch",
+        "deployment"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.02",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 234,
+        "end": 234
+      },
+      "originalMeaning": "No preview promotion",
+      "reviewMeaning": "No preview promotion",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No release",
+        "no preview promotion",
+        "no CI dispatch",
+        "deployment"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.03",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 234,
+        "end": 234
+      },
+      "originalMeaning": "No CI dispatch",
+      "reviewMeaning": "No CI dispatch",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No release",
+        "no preview promotion",
+        "no CI dispatch",
+        "deployment"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.04",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 234,
+        "end": 234
+      },
+      "originalMeaning": "No deployment",
+      "reviewMeaning": "No deployment",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No release",
+        "no preview promotion",
+        "no CI dispatch",
+        "deployment"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.06",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 236,
+        "end": 236
+      },
+      "originalMeaning": "No finding closure",
+      "reviewMeaning": "No finding closure",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No claim that coordinator findings are formally closed",
+        "Stop for K2 coordinator re-audit",
+        "All future revisions remain in this sole SSOT"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.07",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 236,
+        "end": 236
+      },
+      "originalMeaning": "Coordinator review only",
+      "reviewMeaning": "Coordinator review only",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No claim that coordinator findings are formally closed",
+        "Stop for K2 coordinator re-audit",
+        "All future revisions remain in this sole SSOT"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.09",
+      "source": {
+        "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+        "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+        "path": "topics/K04-instantaneous-centres/SSOT.md",
+        "start": 236,
+        "end": 236
+      },
+      "originalMeaning": "Future SSOT revisions only with authority",
+      "reviewMeaning": "Future SSOT revisions only with authority",
+      "kind": "governance-restriction",
+      "disposition": "retain-distinct-source-anchored-review",
+      "groupAnchorsMatched": [
+        "No claim that coordinator findings are formally closed",
+        "Stop for K2 coordinator re-audit",
+        "All future revisions remain in this sole SSOT"
+      ],
+      "groupAnchorsUnmatched": [],
+      "reviewLimit": "Group source anchors establish location, not exhaustive atomization or scientific correctness. Retain composite groups pending exact canonical atom mapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    }
+  ],
+  "scope": "Manual grouped source-anchor review of 85 previously retained provisional claims; not independent atomic completeness."
+}

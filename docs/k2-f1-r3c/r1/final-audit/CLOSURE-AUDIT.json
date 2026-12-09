@@ -1,0 +1,153 @@
+{
+  "schema": "r3c-a-r1-final-audit-v1",
+  "baseline": "dac27729d1ab16ab4bf668ea5abfec5b80d754f6",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "scope": "Targeted independent final closure audit and additive repair. No topic or runtime edit.",
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "reproduction": {
+    "runtime": "Isolated V8 ECMAScript module bodies, fetched exact GitHub text; parsed JSON equality. Standalone Node CLI has not been executed.",
+    "matches": [
+      {
+        "module": "reference-pilot",
+        "assertions": 29,
+        "match": true
+      },
+      {
+        "module": "static-reference",
+        "assertions": 177,
+        "match": true
+      },
+      {
+        "module": "static-reconciliation",
+        "assertions": 660,
+        "match": true
+      },
+      {
+        "module": "frozen-integrity-negative-controls",
+        "assertions": 12,
+        "match": true
+      },
+      {
+        "module": "rational-sqrt",
+        "assertions": 37,
+        "match": true
+      },
+      {
+        "module": "problem-qualification",
+        "assertions": 342,
+        "match": true
+      },
+      {
+        "module": "semantic-revision",
+        "assertions": 506,
+        "match": true
+      },
+      {
+        "module": "selected-contracts",
+        "assertions": 38,
+        "match": true
+      },
+      {
+        "module": "residual",
+        "assertions": 458,
+        "match": true
+      },
+      {
+        "module": "migration-summary/gap-dispositions",
+        "assertions": 1151,
+        "match": true
+      },
+      {
+        "module": "integrated-review-case-catalogue/tests",
+        "assertions": 20,
+        "match": true
+      }
+    ],
+    "limits": "Integrated review records/history/test arrays not fully compared after first tool call limit; summary, gaps, case catalogue and review test result reproduced. No historical assertion totals added as new scientific checks."
+  },
+  "migration": {
+    "metadataAnchors": 13,
+    "sharedMeaning": 16,
+    "compositeCells": 22,
+    "groups": 93,
+    "existingTargetLinks": 399,
+    "additionalTargets": {
+      "targets": 31,
+      "proofs": 17,
+      "checks": 35,
+      "pass": 35,
+      "byDisposition": {
+        "authored-static-validity-provenance-only": 10,
+        "independent-static-proof-executed": 17,
+        "historical-report-only": 3,
+        "BLOCKED_SOURCE_INSUFFICIENT": 1
+      }
+    },
+    "oldHistorical": 891,
+    "approvedEquivalence": 0,
+    "decisionProposal": "Historical lexical IDs are immutable provenance, not a mandatory one-to-one runtime migration. Retain context-specific teaching and assessment occurrences; no status inheritance. Coordinator approval required before treating this policy as final."
+  },
+  "secondaryOnly": {
+    "records": 119,
+    "checks": 51,
+    "passes": 51,
+    "byDisposition": {
+      "INDEPENDENT_STATIC_PROOF": 40,
+      "SOURCE_POLICY_SEPARATED_FROM_PHYSICAL_CLASS": 12,
+      "STATIC_APPLICABILITY_PROOF": 7,
+      "GRAPHICAL_APPLICABILITY_REVIEW": 6,
+      "OWNER_NATIVE_BLOCKED": 24,
+      "EXPLICIT_SPECIFICATION_PREDICATE_NATIVE_OPEN": 25,
+      "GOVERNANCE_BLOCKED": 5
+    }
+  },
+  "sourceCrosswalk": {
+    "sourceLines": 237,
+    "contentLinesIncludingTableHeaders": 120,
+    "contentLinesCoveredByExistingAndSupplementalLocators": 112,
+    "unlinkedStructuralTableHeaders": [
+      11,
+      62,
+      76,
+      114,
+      143,
+      180,
+      213,
+      226
+    ],
+    "interpretation": "Every nonheader content line has at least one locator; a line may contain many unresolved semantic atoms. No coverage percentage is a scientific acceptance measure.",
+    "provisionalClaimsReviewed": 85,
+    "remaining": "140 linked-distinct contexts and 48 objective trace edges need independent atomic/context review; the 85 source-anchored claims retain potential composite fields."
+  },
+  "acceptance": {
+    "RI01": "PARTIAL independently frozen pilot manifest, but canonical full semantic required-ID authority not approved",
+    "RI02": "PARTIAL reviewed representative strict schema and integrity controls; all-topic adoption pending",
+    "RI03": "PARTIAL explicit metadata and composite review routing; coordinator identity disposition pending",
+    "RI04": "PARTIAL units for selected proof fields; all scientific and learner comparison policies remain draft",
+    "RI05": "PARTIAL explicit source policy vs physical class; actual owner event inputs unavailable",
+    "RI06": "PARTIAL exact rational and symbolic targets; approved per-field rounding/enclosure contracts outstanding",
+    "RI07": "PARTIAL independently executed pilot and additional proofs; evidence provenance still includes historical reports",
+    "RI08": "SCOPED_PASS reason-specific controls reproduced",
+    "RI09": "PARTIAL precision checks reproduced; no arbitrary transcendental certificate",
+    "RI10": "SCOPED_PASS exact static distinction; upstream certificates blocked",
+    "RI11": "SCOPED_PASS source mutations reproduced in pilot",
+    "RI12": "PARTIAL reusable modules; standalone Node local reproduction remains outstanding",
+    "K04AtomicCompleteness": "NOT_ATTESTED",
+    "native": "NOT_EXECUTED_OR_BLOCKED",
+    "faculty": "PENDING",
+    "sourceRights": "PENDING",
+    "phaseB": "NOT_AUTHORIZED"
+  },
+  "remaining": [
+    "Obtain explicit coordinator acceptance of immutable historical provenance and distinct teaching occurrence policy; not automatic 891 equivalences.",
+    "Perform a genuinely independent atom-by-atom completeness reconciliation of remaining 140 linked contexts, 48 objective traces and any composite 85 claims; do not regenerate inventory or repeat successful computations.",
+    "Approve canonical field-set schema and field-specific comparison policies, separating static inventory from native certification and formal T1.",
+    "Execute standalone Node verifiers from exact checkout, preserve output and version; connector execution is not standalone Node.",
+    "M03/K01 native owner admission, V05/V06 exact owner evidence, faculty/syllabus/private source/rights and Phase B gates remain separate and blocked."
+  ],
+  "noCIOrDeployment": true
+}
