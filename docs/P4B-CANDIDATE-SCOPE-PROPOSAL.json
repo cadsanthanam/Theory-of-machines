@@ -1,14 +1,14 @@
 {
   "schema": "tomm-p4b-candidate-scope-proposal",
   "version": 1,
-  "pinnedSourceCommit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
-  "pinnedSourceTree": "c9111e919428b80af6a6f1017362f56c0d00d4ff",
+  "pinnedSourceCommit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
+  "pinnedSourceTree": "c4fd484836034e38ba241638cfbda6293cce1b0a",
   "note": "Pending local qualification scope. Native discovery and execution dispositions are recorded separately. M08 static synthesis only. All topic rights decisions are pending.",
   "m01PrerequisiteTreatment": {
     "topicId": "M01",
     "technicalResolution": "RESOLVED_IN_P4A_R1 (TECH-BLK-M01-PREREQ)",
     "policyMechanism": "scripts/candidate-policy.mjs permits M01 with browserSpecs: [] strictly when included as a prerequisite alongside M02-M08, while verifying M01 mandatory 5 unitSpecs and 3 tests/e2e/*.spec.ts files without fabricating disposable smoke tests.",
-    "authorizedRuntimeException": "topics/M01-links-joints/Figures.tsx aria-label=\"View\" (WP02); all other M01 files/tests preserved at P3B baseline blobs.",
+    "authorizedRuntimeException": "Figures.tsx retains the R1 view label. Final WP03 changes evidence.ts and tests/evidence.test.ts for historical score and scientific-capture validation. All other M01 files match R2.",
     "releaseGateStatus": "Subject to M01 F05/Q4 closure and D6 owner authorization."
   },
   "m06AssetTreatment": {
@@ -20,7 +20,7 @@
     {
       "id": "M01",
       "directory": "M01-links-joints",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M01 (Links and joints) — prerequisite composition anchor (TECH-BLK-M01-PREREQ resolved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -47,7 +47,7 @@
       "files": [
         {
           "path": "topics/M01-links-joints/evidence.ts",
-          "blob": "beb1127f5098ee4deda4b6fcb299c888e3b84cf6"
+          "blob": "6da966565e7ef5da027db3466f1140b9ca2798ae"
         },
         {
           "path": "topics/M01-links-joints/Figures.tsx",
@@ -90,7 +90,7 @@
       "unitSpecs": [
         {
           "path": "topics/M01-links-joints/tests/evidence.test.ts",
-          "blob": "a313a6d89af5e1dd85622c961d2b1f16fee0f736",
+          "blob": "32d6e0d86c7befd7757df3e3b161a401a16fcbc3",
           "titles": [
             "re-solves scientific captures and rejects altered run identity, cursor and calculated quantities",
             "regrades conceptual and model-dependent answers using the live answer rules",
@@ -143,12 +143,12 @@
           ]
         }
       ],
-      "topicTree": "8a8ec5b64c81e74e424f14e00680b36734301fd6"
+      "topicTree": "fe4db568e40ee0f03a019b0f87f4fe4b687c2698"
     },
     {
       "id": "M02",
       "directory": "M02-mobility-mechanisms",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M02 (Mobility and mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -894,7 +894,7 @@
     {
       "id": "M03",
       "directory": "M03-four-bar",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M03 (Four-bar linkage) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1164,7 +1164,7 @@
     {
       "id": "M04",
       "directory": "M04-single-slider-crank-inversions",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M04 (Single-slider crank inversions) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1471,7 +1471,7 @@
     {
       "id": "M05",
       "directory": "M05-quick-return-mechanisms",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M05 (Quick-return mechanisms) — P4A-R2 evaluation candidate scope",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -1852,7 +1852,7 @@
     {
       "id": "M06",
       "directory": "M06-double-slider-inversions",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M06 (Double-slider inversions) — P4A-R2 evaluation candidate scope (22 original SVGs preserved)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2425,7 +2425,7 @@
     {
       "id": "M07",
       "directory": "M07-special-linkages",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M07 (Special linkages) — P4A-R2 evaluation candidate scope (Watt M03 owner + Peaucellier/toggle/steering)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
@@ -2691,7 +2691,7 @@
     {
       "id": "M08",
       "directory": "M08-mechanism-synthesis",
-      "commit": "e5ce739b70cc30d8e858c9cb782ad9e185f2797a",
+      "commit": "51fa65edb58d07eeadecc650e6534cf4065c0385",
       "scope": "M08 (Mechanism synthesis) — P4A-R2 static dyad synthesis candidate scope (D4 continuous owner open)",
       "rightsDecision": {
         "status": "pending-owner-and-faculty-approval",
