@@ -1,0 +1,32 @@
+{
+  "schema": "r3c-a-r1-residual-acceptance-plan-v1",
+  "baseline": "5f0d2ca89d256e6022f5588c01cc52f8c6576e24",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "authority": {
+    "recovered": "Earlier user requirement: RI-01–RI-12 repairs, independent manifests/schemas/provenance, specific rejection codes, exhaustive K04 semantic reconciliation and preservation of unresolved obligations.",
+    "exactChallengeLiterals": "not recovered; retained legacy-challenges and defect register explicitly reconstruct",
+    "ratification": "pending; no inferred approval"
+  },
+  "workPackages": {
+    "WP01": "Partial original acceptance authority recovery",
+    "WP02": "Manual residual context anchors and targeted atom splits; full canonical atomization remains open",
+    "WP03": "48 literal trace edges checked; LO2 source discrepancy overlay retained",
+    "WP04": "891 historical IDs independently reconciled; policy pending",
+    "WP05": "Draft comparison policy dossier retained",
+    "WP06": "Replay verifier and reason-specific negative controls; exact checkout Node unavailable",
+    "WP07": "Additive review-only commit; no workflow dispatch",
+    "WP08": "PARTIAL_NOT_CLOSED"
+  },
+  "remaining": [
+    "Ratify original RI conditions and migration policy",
+    "Independently complete canonical all-atom field set and all-topic schema and comparison policies",
+    "Execute Node exact checkout and predecessor verifiers",
+    "Owner M03/K01 V05/V06 admission and evidence",
+    "Independent faculty, source rights, syllabus and formal Phase B approval"
+  ],
+  "noPromotion": true
+}

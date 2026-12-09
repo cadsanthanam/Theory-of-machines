@@ -1,0 +1,612 @@
+{
+  "schema": "k04-residual-context-review-v1",
+  "baseline": "5f0d2ca89d256e6022f5588c01cc52f8c6576e24",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "anchors": {
+    "LO1": [
+      "Enumerate unordered pairs including ground",
+      "locate the direct revolute anchors",
+      "distinguish a joint anchor from a unique velocity centre"
+    ],
+    "LO2": [
+      "Construct both missing four-bar ICs using two independent Kennedy lines",
+      "Construct both missing four-bar ICs using two independent Kennedy lines",
+      "classify finite, infinite, unresolved and nonunique cases",
+      "explaining which information is insufficient"
+    ],
+    "LO3": [
+      "finite IC and signed lever arms",
+      "predict point velocities",
+      "an angular-rate ratio",
+      "compare signs and components with the vector method",
+      "explain why the prediction is instantaneous"
+    ],
+    "LO4": [
+      "nonzero pure translation",
+      "zero relative twist",
+      "stationary ground-relative link",
+      "coincident construction lines and a near-parallel intersection require different treatment"
+    ],
+    "scope": [
+      "pin-jointed packaging transfer arm moves a workpiece",
+      "use an IC as a velocity interpretation",
+      "Exclude acceleration",
+      "rolling/slipping higher pairs",
+      "general multi-link IC search beyond four-bar",
+      "velocity solver",
+      "synthesis, centrode curvature",
+      "moving-guide slider simulation",
+      "collision and dynamics",
+      "No CAD/contact/manufacturing inference"
+    ],
+    "live.roles": [
+      "Fixed 1/2",
+      "Fixed 1/2",
+      "roles match O,A,B,D",
+      "other inversions excluded pending scope decision"
+    ],
+    "live.coupler": [
+      "fixed 0.5 / 0",
+      "fixed 0.5 / 0",
+      "P midpoint); read-only metadata",
+      "no extra point controls initially"
+    ],
+    "static.menu": [
+      "F01 default",
+      "F02 unseen",
+      "F03/F04/F05/F06/F07/F08/F09/F10",
+      "classification exercises protected as below"
+    ],
+    "display.layers": [
+      "joint anchors on",
+      "construction lines on only after learner action",
+      "centre labels/velocity overlays off in unanswered construction",
+      "centre labels/velocity overlays off in unanswered construction",
+      "optional coordinate grid on",
+      "exact result table hidden for target answers until authorized",
+      "These are display-only"
+    ],
+    "display.tools": [
+      "§4 physical scale; zoom/pan/fit display-only",
+      "construction tool and numeric coordinate entry alter attempt only",
+      "construction tool and numeric coordinate entry alter attempt only"
+    ],
+    "output.pair": [
+      "integer count",
+      "ordered pair table lexicographic by physical ID",
+      "with role aliases",
+      "structural anchor (m) or guide normal",
+      "separate from actual IC"
+    ],
+    "output.twist": [
+      "u_ji (m/s)",
+      "w_ji (rad/s) signed",
+      "reference origin",
+      "owner provenance",
+      "6 decimals display",
+      "full precision export"
+    ],
+    "output.centre": [
+      "finite-unique",
+      "infinite-direction",
+      "nonunique-zero-twist",
+      "unresolved",
+      "finite xy in m displayed mm to 2 decimals",
+      "infinite unit direction up to sign displayed 4 decimals",
+      "angle modulo 180°",
+      "no finite xy",
+      "nonunique/unresolved omit numeric centre"
+    ],
+    "output.construction": [
+      "intersect-finite",
+      "parallel-distinct",
+      "coincident-underdetermined",
+      "undefined-line",
+      "unresolved-conditioning",
+      "not-applicable",
+      "two named source triples",
+      "normalized line coefficients/directions",
+      "determinant",
+      "residuals"
+    ],
+    "output.prediction": [
+      "signed components m/s and rad/s",
+      "signed components m/s and rad/s",
+      "ratio dimensionless",
+      "reference pair and point",
+      "method applicability",
+      "6 decimals velocity/rates",
+      "4 decimals ratio",
+      "true zero explicit",
+      "vector bearing N/A for zero"
+    ],
+    "output.owner": [
+      "signed owner v_A,v_B,w2,w3,w4",
+      "signed owner v_A,v_B,w2,w3,w4",
+      "signed owner v_A,v_B,w2,w3,w4",
+      "signed owner v_A,v_B,w2,w3,w4",
+      "signed owner v_A,v_B,w2,w3,w4",
+      "differences in m/s and rad/s",
+      "exact query identity",
+      "absent in static or blocked live case"
+    ],
+    "output.diagnostics": [
+      "per quantity Numeric validity per S2",
+      "conditioning indicators",
+      "upstream event codes",
+      "exact cursor/branch",
+      "distinguish structural geometry from verified twist"
+    ],
+    "output.validity": [
+      "enum classification metadata with explicit applicable fields",
+      "no NaN/Infinity in JSON",
+      "numeric failures use null plus S2 status/reason",
+      "true finite or zero data only if valid",
+      "Numeric IC coordinates omitted for infinite/nonunique",
+      "normalized direction omitted for nonunique",
+      "A valid static classification example can have nonunique class without run failure",
+      "a missing owner result is failure, not physical nonuniqueness"
+    ],
+    "intro": [
+      "linkage carrying a packaging gripper",
+      "a frame counts as one link",
+      "a pin permits rotation",
+      "a straight guide permits translation",
+      "a velocity vector has both direction and magnitude",
+      "+x to the right and CCW as positive",
+      "permanent axis; a coupler's velocity centre can move",
+      "Begin with the four-bar construction"
+    ],
+    "concepts": [
+      "six, not four",
+      "Iij and Iji",
+      "A joint supplies an anchor; uniqueness depends on current relative motion",
+      "Extend O–A and D–B",
+      "extend O–D and A–B",
+      "different three-link groups",
+      "A centre may lie outside the mechanism",
+      "at infinity use a direction",
+      "velocity at a point is perpendicular",
+      "increases with distance at that instant",
+      "use the relative field, not either absolute field",
+      "In translation every point has the same velocity",
+      "A stopped body has no unique centre",
+      "construction alone does not select one point",
+      "A zero vector has no direction",
+      "near-parallel is not identical to parallel",
+      "Do not calculate acceleration by substituting the IC as a fixed pivot",
+      "their uniform relative translation may be nonzero"
+    ],
+    "figures": [
+      "D01 equal-aspect F01 O,A,B,D with pins, link roles and dimension table",
+      "D02 two separate Kennedy line layers with triangles 123/134 and 124/234",
+      "D03 horizontal guide, moving block and translation arrows, normal infinity indicator",
+      "D04 two parallel, two coincident and near-parallel line arrangements labelled by coordinates",
+      "D05 stationary rocker and direct anchor distinguished from current nonunique IC",
+      "D06 two moving body fields with common spatial point",
+      "Original figures to be authored in Phase B, no existing asset claimed"
+    ],
+    "explore": [
+      "after explicit entry to Explore",
+      "preserves previous attempts and reveal flags",
+      "preserves previous attempts and reveal flags",
+      "all examples static authored previews only",
+      "live mode absent until owner APIs accepted",
+      "Conceptual tasks do not fabricate scientific measurement"
+    ],
+    "solve": [
+      "not formally faculty-approved",
+      "Work in SI; mm may be displayed and converted",
+      "Progressive reveal stepwise",
+      "unseen alternatives initially empty",
+      "same immutable case ID and version",
+      "no claim of live availability"
+    ],
+    "summary": [
+      "Pairs = n(n−1)/2",
+      "direct pins give zero relative velocity at the anchor, unique only for nonzero relative rotation",
+      "three defined pair centres collinear",
+      "relative velocity perpendicular to its radius, with signed angular rate",
+      "a translating pair gives a direction at infinity",
+      "a zero twist gives no unique centre",
+      "Parallel distinct lines meet at infinity; coincident lines do not determine one point",
+      "far beyond the sheet and be poorly conditioned",
+      "Cross-check signed velocities with K01",
+      "Acceleration needs K05/K06's own model",
+      "exact table of pair, frame, classification and units",
+      "Next topic K05 subject to availability"
+    ],
+    "historical": [
+      "Python standard-library Fraction arithmetic executed",
+      "exact coordinate data, not owner pose",
+      "independently differentiated joint constraints solve the 2×2 linear velocity system",
+      "All asserted rational residuals zero",
+      "rate reversal, reflected branches (F01 and F02), all-zero rates, singular determinant, prescribed static field classification, line near-parallel sensitivity and moving-pair relative example with swapped reference",
+      "No full sweep, live dependency comparison or production admission executed"
+    ],
+    "static.admission": [
+      "Static input coordinates are exact authored data",
+      "static line examples independent of mechanism geometry are pedagogical diagnostics",
+      "F11–F16 are reserved original assessment cases with supplemental exact arithmetic executed, not formal faculty-approved fixtures",
+      "F01–F03,F07 are length-lattice-compatible by arithmetic only",
+      "F05 is singular teaching case, not a derivative fixture",
+      "no covert domain change",
+      "do not assert I14 unique from pin",
+      "Verify K01 signed velocities on the exact future owner query",
+      "independent loop-constraint algebra, not K01 runtime"
+    ],
+    "future.tests": [
+      "every answer/figure",
+      "complete owner-admitted invalid/domain boundary predicates",
+      "source coverage disposition",
+      "exact point output vs owner provenance",
+      "branch/sign/reversal",
+      "pin equality",
+      "Kennedy determinant",
+      "centre residual",
+      "finite offviewport",
+      "zero-vector semantics",
+      "near-parallel perturbation",
+      "exact-zero certificates",
+      "unknown owner/invalid/stale state must block grade/export",
+      "strict owner event identity",
+      "adjacent representable coordinates",
+      "seam",
+      "no automatic traversal",
+      "coarse/fine shared grid nodes",
+      "cap failure",
+      "event inclusion",
+      "no interpolation",
+      "no cross-branch",
+      "complete owner fixture inputs and uncertainty bounds",
+      "first-run guided",
+      "actual construction history grading",
+      "line/anchor selection",
+      "offscreen finite fit",
+      "infinity and nonunique captions",
+      "coincident/undefined lines",
+      "invalid edit/recovery",
+      "undo/reset",
+      "answer leakage via all visual/nonvisual/export paths",
+      "reveal persistence",
+      "keyboard-only",
+      "touch/mobile",
+      "U2 viewports/reflow/themes",
+      "exact table/diagram/query parity",
+      "save/reload",
+      "import tamper rejection",
+      "no false mastery",
+      "Actual production-build browsers/device",
+      "storage failure",
+      "privacy/rights/performance",
+      "No approved learning gain"
+    ],
+    "gate.T4": [
+      "No release",
+      "no preview promotion",
+      "no CI dispatch",
+      "deployment"
+    ],
+    "gate.K1": [
+      "K1-02/07 — consumer admission/uncertainty/zero/parallel policy repaired in draft, accepted upstream certificates and live execution BLOCKED",
+      "K1-08 — exact-point scope and deferred disconnected sampling/cap policy repaired, owner boundary/seam tests BLOCKED",
+      "K1-09 — scale/quantization and signed construction/exposure rubric repaired, generic primitive/runtime assessment tests BLOCKED",
+      "K1-10 — partial private reconciliation executed, coordinator ledger/rights BLOCKED",
+      "K1-12 — formal T0/T1 and Phase B remain BLOCKED",
+      "No claim that coordinator findings are formally closed",
+      "Stop for K2 coordinator re-audit at this Phase A draft",
+      "Do not begin Phase B, merge, invoke CI, deploy or claim production acceptance",
+      "All future revisions remain in this sole SSOT"
+    ]
+  },
+  "traceNotes": {
+    "trace.LO1.08": "exact pair inventory and anchor/zero distinction",
+    "trace.LO2.10": "actual line construction, finite/infinite/nonunique classification",
+    "trace.LO3.15": "signed field equality and future owner comparison",
+    "trace.LO4.19": "stationary/translation/underdetermined status"
+  },
+  "supplements": [
+    {
+      "line": 18,
+      "anchor": "not an acceleration centre or permanent physical pivot",
+      "atoms": [
+        "exclude acceleration-centre interpretation",
+        "exclude permanent-pivot interpretation"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 65,
+      "anchor": "(read-only metadata)",
+      "atoms": [
+        "ground and input role indices are read-only"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 71,
+      "anchor": "optional coordinate grid on",
+      "atoms": [
+        "grid default on",
+        "grid optional"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 72,
+      "anchor": "§4 physical scale; zoom/pan/fit display-only",
+      "atoms": [
+        "physical scale affects learner drawing conversion",
+        "zoom pan fit do not alter physical inputs"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 78,
+      "anchor": "ordered pair table lexicographic by physical ID",
+      "atoms": [
+        "ordering by physical IDs not role aliases"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 80,
+      "anchor": "infinite unit direction up to sign displayed 4 decimals",
+      "atoms": [
+        "unit norm",
+        "unoriented equivalence",
+        "4 decimal display"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 80,
+      "anchor": "nonunique/unresolved omit numeric centre",
+      "atoms": [
+        "nonunique numeric centre omitted",
+        "unresolved numeric centre omitted"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 81,
+      "anchor": "normalized line coefficients/directions, determinant and residuals",
+      "atoms": [
+        "normalized coefficients",
+        "line directions",
+        "signed determinant",
+        "residuals"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 82,
+      "anchor": "reference pair and point",
+      "atoms": [
+        "reference pair",
+        "reference spatial point"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 83,
+      "anchor": "differences in m/s and rad/s",
+      "atoms": [
+        "velocity component comparisons in m/s",
+        "angular-rate comparisons in rad/s"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 86,
+      "anchor": "numeric failures use null plus S2 status/reason",
+      "atoms": [
+        "null on numeric failure",
+        "status",
+        "reason",
+        "not nonfinite JSON"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 104,
+      "anchor": "a point that would have no relative velocity if the two links extended to that point",
+      "atoms": [
+        "common spatial point interpretation",
+        "predict motion from its location"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 104,
+      "anchor": "Outcomes LO1–LO4 above",
+      "atoms": [
+        "link introduction to all four outcomes"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 108,
+      "anchor": "zero rotation is not zero motion",
+      "atoms": [
+        "nonzero uniform translation despite zero angular rate"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 108,
+      "anchor": "Predict before viewing results",
+      "atoms": [
+        "capture prediction prior to reveal"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 110,
+      "anchor": "All coordinates specified in §5; no source image",
+      "atoms": [
+        "figure uses authored coordinates",
+        "no source image"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 125,
+      "anchor": "Given signed w and geometry, unknowns include ICs, predicted signed velocities and interpretation",
+      "atoms": [
+        "signed angular-rate givens",
+        "geometry givens",
+        "IC targets",
+        "signed velocity targets",
+        "interpretation targets"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 178,
+      "anchor": "Candidate runtime tolerances §2.6 are not tested",
+      "atoms": [
+        "historical rational checks do not qualify runtime tolerances"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 178,
+      "anchor": "Private original reference script SHA-256",
+      "atoms": [
+        "script digest",
+        "result digest",
+        "reported command",
+        "reported exit status"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 178,
+      "anchor": "Assert pin/loop equality, centre relative velocity zero and incidence/independent equality for finite intersections",
+      "atoms": [
+        "pin equality",
+        "loop equality",
+        "relative velocity at finite centre zero",
+        "line incidence",
+        "independent centre agreement"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 205,
+      "anchor": "no claim actual P3B M03 admitted run, no owner import",
+      "atoms": [
+        "no admitted M03 run",
+        "no owner import"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "independently verify reference execution and every answer/figure",
+      "atoms": [
+        "independent reference execution",
+        "every answer",
+        "every figure"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "unknown owner/invalid/stale state must block grade/export",
+      "atoms": [
+        "unknown owner blocks grade",
+        "unknown owner blocks export",
+        "invalid state blocks grade",
+        "invalid state blocks export",
+        "stale state blocks grade",
+        "stale state blocks export"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "adjacent representable coordinates",
+      "atoms": [
+        "left neighbor",
+        "right neighbor",
+        "exact owner identity"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "U2 viewports/reflow/themes",
+      "atoms": [
+        "viewports",
+        "reflow",
+        "themes"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "privacy/rights/performance checks per master",
+      "atoms": [
+        "privacy",
+        "rights",
+        "performance"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 220,
+      "anchor": "No approved learning gain, source clearance or certification",
+      "atoms": [
+        "no learning-gain approval",
+        "no source clearance",
+        "no certification"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    },
+    {
+      "line": 236,
+      "anchor": "Exact commit/diff and remaining gates to be reported in handoff",
+      "atoms": [
+        "exact commit",
+        "diff",
+        "remaining gates"
+      ],
+      "status": "draft-review-only",
+      "native": "not-executed"
+    }
+  ],
+  "policy": "Retain source-specific occurrence; navigation links are not equivalence or qualification; supplementary atoms are review proposals, not necessarily novel canonical fields."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "k04-comparison-policy-review-v1",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "authority": "draft only; no new tolerances",
+  "policies": [
+    {
+      "kind": "exact-rational-static",
+      "line": 178,
+      "rule": "Exact rational equality and exact SI conversion, no runtime tolerance",
+      "approval": "pending"
+    },
+    {
+      "kind": "symbolic-irrational-static",
+      "line": 94,
+      "rule": "Exact symbolic or certified outward enclosure; precision convergence is not certificate",
+      "approval": "pending"
+    },
+    {
+      "kind": "rounded-source-display",
+      "line": 164,
+      "rule": "Retain exact reference separately from display and learner rounding; half-last-place only where declared",
+      "approval": "pending"
+    },
+    {
+      "kind": "owner-certified-live",
+      "line": 92,
+      "rule": "Same exact query/branch/owner; outward component enclosures and exact zero/sign certificate; withhold if not available",
+      "approval": "pending"
+    },
+    {
+      "kind": "model-accuracy-draft",
+      "line": 94,
+      "rule": "atol+1e-8 abs(expected); coordinate 1e-9 m, velocity 1e-10 m/s, angular rate 1e-10 rad/s, ratio/direction 1e-9; direction cross <=1e-8 and norm error <=1e-9",
+      "approval": "pending"
+    },
+    {
+      "kind": "learner-analytic",
+      "line": 164,
+      "rule": "6 decimals velocity/rate, 4 ratio, 2 decimal mm; half-last-place plus scientific budget; sign unless zero included",
+      "approval": "pending"
+    },
+    {
+      "kind": "learner-graphical",
+      "line": 164,
+      "rule": "Scale-dependent endpoint 0.5 drawing mm, line residual 1 drawing mm, angle 1 deg, placement 2 drawing mm plus line residuals; near-parallel no grade; direction 1 deg modulo 180; velocity component 0.005 m/s, angle 2 deg only norm >=0.06 m/s; directed ratio bound, not fixed percent",
+      "approval": "pending"
+    },
+    {
+      "kind": "categorical-applicability",
+      "line": 86,
+      "rule": "Exact enum and applicability; failure null with status/reason versus absent inapplicable field; no fabricated zero/Infinity",
+      "approval": "pending"
+    },
+    {
+      "kind": "behavioural",
+      "line": 220,
+      "rule": "Native scenario evidence required; no static or source-anchor substitute",
+      "approval": "pending"
+    }
+  ],
+  "migrationProposal": {
+    "historical": "immutable provenance; no forced one-to-one mapping",
+    "contexts": "retain teaching/assessment/science/runtime occurrence",
+    "equivalence": "explicit approved identity only; no status inheritance",
+    "approval": "pending-coordinator"
+  }
+}
