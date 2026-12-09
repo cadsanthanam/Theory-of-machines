@@ -1,0 +1,3394 @@
+{
+  "schema": "k04-residual-context-results-v1",
+  "baseline": "5f0d2ca89d256e6022f5588c01cc52f8c6576e24",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "summary": {
+    "records": 1579,
+    "historical": 891,
+    "historicalApproved": 0,
+    "historicalNoNavigation": 13,
+    "claims": 289,
+    "reviewed": 241,
+    "byDisposition": {
+      "linked-distinct-context": 140,
+      "retain-distinct-provisional": 85,
+      "candidate-shared-scientific-meaning": 16
+    },
+    "unmatched": 0,
+    "traceEdges": 48,
+    "traceReferences": 326,
+    "supplementGroups": 28,
+    "supplementAtoms": 73,
+    "historyBroken": 0,
+    "gapTargetIssues": 0,
+    "traceTargetIssues": 0
+  },
+  "reviewed": [
+    {
+      "id": "K04.gap.LO1.01",
+      "line": 13,
+      "meaning": "Enumerate all unordered pairs including ground",
+      "anchor": "Enumerate unordered pairs including ground",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pair-count"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO1.02",
+      "line": 13,
+      "meaning": "Locate direct anchors",
+      "anchor": "locate the direct revolute anchors",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO1.03",
+      "line": 13,
+      "meaning": "Distinguish structural pin from unique velocity centre",
+      "anchor": "distinguish a joint anchor from a unique velocity centre",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO2.01",
+      "line": 14,
+      "meaning": "Construct I13 using two independent Kennedy constraints",
+      "anchor": "Construct both missing four-bar ICs using two independent Kennedy lines",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.line",
+        "K04.contract.kennedy.intersection",
+        "K04.contract.rubric.independence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO2.02",
+      "line": 14,
+      "meaning": "Construct I24 using two independent Kennedy constraints",
+      "anchor": "Construct both missing four-bar ICs using two independent Kennedy lines",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.line",
+        "K04.contract.kennedy.intersection",
+        "K04.contract.rubric.independence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO2.03",
+      "line": 14,
+      "meaning": "Classify finite, infinite, unresolved and nonunique relationships",
+      "anchor": "classify finite, infinite, unresolved and nonunique cases",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.finite",
+        "K04.contract.twist.translation",
+        "K04.contract.twist.nonunique",
+        "K04.contract.conditioning.unresolved"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO2.04",
+      "line": 14,
+      "meaning": "Explain missing information",
+      "anchor": "explaining which information is insufficient",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.coincidence",
+        "K04.contract.kennedy.coincident-points"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO3.01",
+      "line": 15,
+      "meaning": "Use finite IC and signed lever arms",
+      "anchor": "finite IC and signed lever arms",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.w3",
+        "K04.contract.predict.ratio"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO3.02",
+      "line": 15,
+      "meaning": "Predict point velocity",
+      "anchor": "predict point velocities",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.vB3",
+        "K04.contract.predict.vB4"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO3.03",
+      "line": 15,
+      "meaning": "Predict angular-rate ratio",
+      "anchor": "an angular-rate ratio",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.ratio"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO3.04",
+      "line": 15,
+      "meaning": "Compare signs and components with vector method",
+      "anchor": "compare signs and components with the vector method",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.model.owner-velocity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO3.05",
+      "line": 15,
+      "meaning": "Explain instantaneous applicability",
+      "anchor": "explain why the prediction is instantaneous",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO4.01",
+      "line": 16,
+      "meaning": "Distinguish nonzero translation",
+      "anchor": "nonzero pure translation",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.translation"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO4.02",
+      "line": 16,
+      "meaning": "Distinguish zero relative twist",
+      "anchor": "zero relative twist",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO4.03",
+      "line": 16,
+      "meaning": "Distinguish stationary link",
+      "anchor": "stationary ground-relative link",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.LO4.04",
+      "line": 16,
+      "meaning": "Explain coincident vs near-parallel construction",
+      "anchor": "coincident construction lines and a near-parallel intersection require different treatment",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.coincidence",
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.01",
+      "line": 18,
+      "meaning": "Packaging transfer arm application and driving question",
+      "anchor": "pin-jointed packaging transfer arm moves a workpiece",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.02",
+      "line": 18,
+      "meaning": "IC is velocity interpretation only",
+      "anchor": "use an IC as a velocity interpretation",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.03",
+      "line": 18,
+      "meaning": "Exclude acceleration",
+      "anchor": "Exclude acceleration",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.04",
+      "line": 18,
+      "meaning": "Exclude rolling/slipping higher pairs",
+      "anchor": "rolling/slipping higher pairs",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.05",
+      "line": 18,
+      "meaning": "Exclude general multi-link IC search",
+      "anchor": "general multi-link IC search beyond four-bar",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.06",
+      "line": 18,
+      "meaning": "Exclude independent velocity solver",
+      "anchor": "velocity solver",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.algorithm.no-solver"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.07",
+      "line": 18,
+      "meaning": "Exclude synthesis and centrode curvature",
+      "anchor": "synthesis, centrode curvature",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.08",
+      "line": 18,
+      "meaning": "Exclude moving-guide slider simulation",
+      "anchor": "moving-guide slider simulation",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.scope.no-live-slider"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.09",
+      "line": 18,
+      "meaning": "Exclude collision and dynamics",
+      "anchor": "collision and dynamics",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.10",
+      "line": 18,
+      "meaning": "No CAD/contact/manufacturing inference",
+      "anchor": "No CAD/contact/manufacturing inference",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.01",
+      "line": 65,
+      "meaning": "Fixed groundIndex=1",
+      "anchor": "Fixed 1/2",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.02",
+      "line": 65,
+      "meaning": "Fixed inputIndex=2",
+      "anchor": "Fixed 1/2",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.03",
+      "line": 65,
+      "meaning": "O/A/B/D role consistency",
+      "anchor": "roles match O,A,B,D",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.04",
+      "line": 65,
+      "meaning": "Other inversions excluded pending scope",
+      "anchor": "other inversions excluded pending scope decision",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.01",
+      "line": 67,
+      "meaning": "Fixed couplerU=.5",
+      "anchor": "fixed 0.5 / 0",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.02",
+      "line": 67,
+      "meaning": "Fixed couplerV=0",
+      "anchor": "fixed 0.5 / 0",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.03",
+      "line": 67,
+      "meaning": "Read-only midpoint metadata",
+      "anchor": "P midpoint); read-only metadata",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.coupler.04",
+      "line": 67,
+      "meaning": "No initial extra point controls",
+      "anchor": "no extra point controls initially",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.01",
+      "line": 70,
+      "meaning": "Default F01",
+      "anchor": "F01 default",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.immutable"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.02",
+      "line": 70,
+      "meaning": "F02 unseen",
+      "anchor": "F02 unseen",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.03",
+      "line": 70,
+      "meaning": "F03-F10 authorized authored examples",
+      "anchor": "F03/F04/F05/F06/F07/F08/F09/F10",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.04",
+      "line": 70,
+      "meaning": "Protected classification exercises not freely exposed",
+      "anchor": "classification exercises protected as below",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.immutable",
+        "K04.protection.immutable",
+        "K04.protection.route-protection"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.01",
+      "line": 71,
+      "meaning": "Joint anchors initially on",
+      "anchor": "joint anchors on",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.02",
+      "line": 71,
+      "meaning": "Construction lines only after action",
+      "anchor": "construction lines on only after learner action",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.03",
+      "line": 71,
+      "meaning": "Centre labels off for unanswered construction",
+      "anchor": "centre labels/velocity overlays off in unanswered construction",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-visible-leak"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.04",
+      "line": 71,
+      "meaning": "Velocity overlays off for unanswered construction",
+      "anchor": "centre labels/velocity overlays off in unanswered construction",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-visible-leak"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.05",
+      "line": 71,
+      "meaning": "Optional coordinate grid",
+      "anchor": "optional coordinate grid on",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.06",
+      "line": 71,
+      "meaning": "Exact target table hidden until authorized",
+      "anchor": "exact result table hidden for target answers until authorized",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-visible-leak"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.layers.07",
+      "line": 71,
+      "meaning": "Display-only settings",
+      "anchor": "These are display-only",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.tools.01",
+      "line": 72,
+      "meaning": "Scale/zoom/pan/fit do not change physical inputs",
+      "anchor": "§4 physical scale; zoom/pan/fit display-only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.scale"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.tools.02",
+      "line": 72,
+      "meaning": "Construction tools alter attempt only",
+      "anchor": "construction tool and numeric coordinate entry alter attempt only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.history"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.display.tools.03",
+      "line": 72,
+      "meaning": "Numeric coordinate entry alters attempt only",
+      "anchor": "construction tool and numeric coordinate entry alter attempt only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.history"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.01",
+      "line": 78,
+      "meaning": "Integer pair count",
+      "anchor": "integer count",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pair-count"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.02",
+      "line": 78,
+      "meaning": "Lexicographic physical pair order",
+      "anchor": "ordered pair table lexicographic by physical ID",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.03",
+      "line": 78,
+      "meaning": "Role aliases",
+      "anchor": "with role aliases",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.04",
+      "line": 78,
+      "meaning": "Structural anchor in metres or guide normal",
+      "anchor": "structural anchor (m) or guide normal",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.05",
+      "line": 78,
+      "meaning": "Structural anchor distinct from current centre",
+      "anchor": "separate from actual IC",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.01",
+      "line": 79,
+      "meaning": "Signed relative u in m/s",
+      "anchor": "u_ji (m/s)",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.relative-u"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.02",
+      "line": 79,
+      "meaning": "Signed relative w in rad/s",
+      "anchor": "w_ji (rad/s) signed",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.relative-w"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.03",
+      "line": 79,
+      "meaning": "Common origin",
+      "anchor": "reference origin",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.common-point"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.04",
+      "line": 79,
+      "meaning": "Owner provenance",
+      "anchor": "owner provenance",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.owners"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.05",
+      "line": 79,
+      "meaning": "Six decimal display",
+      "anchor": "6 decimals display",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.numeric-vel"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.twist.06",
+      "line": 79,
+      "meaning": "Full precision export",
+      "anchor": "full precision export",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.json"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.01",
+      "line": 80,
+      "meaning": "Finite unique class",
+      "anchor": "finite-unique",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.finite"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.02",
+      "line": 80,
+      "meaning": "Infinite direction class",
+      "anchor": "infinite-direction",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.translation"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.03",
+      "line": 80,
+      "meaning": "Nonunique zero twist class",
+      "anchor": "nonunique-zero-twist",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.04",
+      "line": 80,
+      "meaning": "Unresolved class",
+      "anchor": "unresolved",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.unresolved"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.05",
+      "line": 80,
+      "meaning": "Finite xy SI m, displayed mm two decimals",
+      "anchor": "finite xy in m displayed mm to 2 decimals",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.numeric-coord"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.06",
+      "line": 80,
+      "meaning": "Infinite unit direction up to sign, four decimals",
+      "anchor": "infinite unit direction up to sign displayed 4 decimals",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.07",
+      "line": 80,
+      "meaning": "Angle modulo 180 degrees",
+      "anchor": "angle modulo 180°",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.infinite-direction"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.08",
+      "line": 80,
+      "meaning": "No finite xy for infinity",
+      "anchor": "no finite xy",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.infinity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.centre.09",
+      "line": 80,
+      "meaning": "No numeric centre for nonunique or unresolved",
+      "anchor": "nonunique/unresolved omit numeric centre",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.nonunique",
+        "K04.contract.conditioning.unresolved"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.01",
+      "line": 81,
+      "meaning": "Intersect-finite",
+      "anchor": "intersect-finite",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.intersection"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.02",
+      "line": 81,
+      "meaning": "Parallel-distinct",
+      "anchor": "parallel-distinct",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.parallel"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.03",
+      "line": 81,
+      "meaning": "Coincident-underdetermined",
+      "anchor": "coincident-underdetermined",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.coincidence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.04",
+      "line": 81,
+      "meaning": "Undefined-line",
+      "anchor": "undefined-line",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.coincident-points"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.05",
+      "line": 81,
+      "meaning": "Unresolved-conditioning",
+      "anchor": "unresolved-conditioning",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.unresolved"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.06",
+      "line": 81,
+      "meaning": "Not-applicable",
+      "anchor": "not-applicable",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.07",
+      "line": 81,
+      "meaning": "Two named source triples",
+      "anchor": "two named source triples",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.labels"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.08",
+      "line": 81,
+      "meaning": "Normalized line coefficients and directions",
+      "anchor": "normalized line coefficients/directions",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.normalize"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.09",
+      "line": 81,
+      "meaning": "Determinant",
+      "anchor": "determinant",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.construction.10",
+      "line": 81,
+      "meaning": "Residuals",
+      "anchor": "residuals",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.bound"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.01",
+      "line": 82,
+      "meaning": "Signed point velocity components",
+      "anchor": "signed components m/s and rad/s",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.vB3",
+        "K04.contract.predict.vB4"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.02",
+      "line": 82,
+      "meaning": "Signed angular rates",
+      "anchor": "signed components m/s and rad/s",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.w3",
+        "K04.contract.predict.ratio"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.03",
+      "line": 82,
+      "meaning": "Dimensionless ratio",
+      "anchor": "ratio dimensionless",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.ratio"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.04",
+      "line": 82,
+      "meaning": "Reference pair and point",
+      "anchor": "reference pair and point",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.05",
+      "line": 82,
+      "meaning": "Method applicability",
+      "anchor": "method applicability",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.ratio-denominator",
+        "K04.contract.predict.zero-arm"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.06",
+      "line": 82,
+      "meaning": "Six decimal velocity/rate display",
+      "anchor": "6 decimals velocity/rates",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.numeric-vel"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.07",
+      "line": 82,
+      "meaning": "Four decimal ratio display",
+      "anchor": "4 decimals ratio",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.numeric-ratio"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.08",
+      "line": 82,
+      "meaning": "True zero explicit",
+      "anchor": "true zero explicit",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.prediction.09",
+      "line": 82,
+      "meaning": "Zero vector bearing N/A",
+      "anchor": "vector bearing N/A for zero",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.zero-direction"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.01",
+      "line": 83,
+      "meaning": "Signed owner v_A",
+      "anchor": "signed owner v_A,v_B,w2,w3,w4",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.02",
+      "line": 83,
+      "meaning": "Signed owner v_B",
+      "anchor": "signed owner v_A,v_B,w2,w3,w4",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.03",
+      "line": 83,
+      "meaning": "Signed owner w2",
+      "anchor": "signed owner v_A,v_B,w2,w3,w4",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.04",
+      "line": 83,
+      "meaning": "Signed owner w3",
+      "anchor": "signed owner v_A,v_B,w2,w3,w4",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.05",
+      "line": 83,
+      "meaning": "Signed owner w4",
+      "anchor": "signed owner v_A,v_B,w2,w3,w4",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.06",
+      "line": 83,
+      "meaning": "Differences with correct units",
+      "anchor": "differences in m/s and rad/s",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.07",
+      "line": 83,
+      "meaning": "Exact query identity",
+      "anchor": "exact query identity",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.owner-identity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.08",
+      "line": 83,
+      "meaning": "No owner comparison in static or blocked live case",
+      "anchor": "absent in static or blocked live case",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.no-query",
+        "K04.contract.live.no-override"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.01",
+      "line": 84,
+      "meaning": "Per-quantity S2 validity",
+      "anchor": "per quantity Numeric validity per S2",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.02",
+      "line": 84,
+      "meaning": "Conditioning indicators",
+      "anchor": "conditioning indicators",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.03",
+      "line": 84,
+      "meaning": "Upstream event codes",
+      "anchor": "upstream event codes",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.04",
+      "line": 84,
+      "meaning": "Exact cursor and branch",
+      "anchor": "exact cursor/branch",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.cursor",
+        "K04.contract.live.branch"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.05",
+      "line": 84,
+      "meaning": "Separate structural geometry from verified twist",
+      "anchor": "distinguish structural geometry from verified twist",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.geometry-not-twist"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.01",
+      "line": 86,
+      "meaning": "Explicit applicability enum",
+      "anchor": "enum classification metadata with explicit applicable fields",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.02",
+      "line": 86,
+      "meaning": "No NaN/Infinity JSON",
+      "anchor": "no NaN/Infinity in JSON",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.csv"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.03",
+      "line": 86,
+      "meaning": "Failure null and S2 status/reason",
+      "anchor": "numeric failures use null plus S2 status/reason",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.04",
+      "line": 86,
+      "meaning": "True zero only when valid",
+      "anchor": "true finite or zero data only if valid",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.zero-proof"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.05",
+      "line": 86,
+      "meaning": "Omit coordinates for infinity/nonunique",
+      "anchor": "Numeric IC coordinates omitted for infinite/nonunique",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.infinity",
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.06",
+      "line": 86,
+      "meaning": "Omit normalized direction for nonunique",
+      "anchor": "normalized direction omitted for nonunique",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.07",
+      "line": 86,
+      "meaning": "Static nonunique need not be run failure",
+      "anchor": "A valid static classification example can have nonunique class without run failure",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.08",
+      "line": 86,
+      "meaning": "Missing owner is failure, not physical zero twist",
+      "anchor": "a missing owner result is failure, not physical nonuniqueness",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.unavailable"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.01",
+      "line": 104,
+      "meaning": "Packaging gripper driving question",
+      "anchor": "linkage carrying a packaging gripper",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.gap.scope.01"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.02",
+      "line": 104,
+      "meaning": "Frame counts as one link",
+      "anchor": "a frame counts as one link",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.pair-count"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.03",
+      "line": 104,
+      "meaning": "Pin permits rotation",
+      "anchor": "a pin permits rotation",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.04",
+      "line": 104,
+      "meaning": "Straight guide permits translation",
+      "anchor": "a straight guide permits translation",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.05",
+      "line": 104,
+      "meaning": "Velocity direction and magnitude",
+      "anchor": "a velocity vector has both direction and magnitude",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.06",
+      "line": 104,
+      "meaning": "World x right CCW positive",
+      "anchor": "+x to the right and CCW as positive",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.model.world"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.07",
+      "line": 104,
+      "meaning": "Permanent shaft axis vs moving coupler IC",
+      "anchor": "permanent axis; a coupler's velocity centre can move",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.intro.08",
+      "line": 104,
+      "meaning": "Four-bar entry exercise",
+      "anchor": "Begin with the four-bar construction",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.01",
+      "line": 108,
+      "meaning": "Six unordered pairs including frame",
+      "anchor": "six, not four",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.pair-count"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.02",
+      "line": 108,
+      "meaning": "Iij=Iji",
+      "anchor": "Iij and Iji",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.swap"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.03",
+      "line": 108,
+      "meaning": "Joint uniqueness conditional",
+      "anchor": "A joint supplies an anchor; uniqueness depends on current relative motion",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.04",
+      "line": 108,
+      "meaning": "OA and DB construction for I13",
+      "anchor": "Extend O–A and D–B",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.activity.A002.F01.line123",
+        "K04.activity.A002.F01.line134"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.05",
+      "line": 108,
+      "meaning": "OD and AB construction for I24",
+      "anchor": "extend O–D and A–B",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.activity.A002.F01.line124",
+        "K04.activity.A002.F01.line234"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.06",
+      "line": 108,
+      "meaning": "Independent triple groups",
+      "anchor": "different three-link groups",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.independence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.07",
+      "line": 108,
+      "meaning": "Off-mechanism finite centre",
+      "anchor": "A centre may lie outside the mechanism",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.offscreen"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.08",
+      "line": 108,
+      "meaning": "Infinity represented by direction",
+      "anchor": "at infinity use a direction",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.infinity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.09",
+      "line": 108,
+      "meaning": "Velocity perpendicular to radius",
+      "anchor": "velocity at a point is perpendicular",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.velocity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.10",
+      "line": 108,
+      "meaning": "Instantaneous speed proportional to radius",
+      "anchor": "increases with distance at that instant",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.speed"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.11",
+      "line": 108,
+      "meaning": "Subtract relative fields",
+      "anchor": "use the relative field, not either absolute field",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.twist.relative-u",
+        "K04.contract.twist.relative-w"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.12",
+      "line": 108,
+      "meaning": "Translation uniform nonzero velocity",
+      "anchor": "In translation every point has the same velocity",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.translation"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.13",
+      "line": 108,
+      "meaning": "Stopped body no unique centre",
+      "anchor": "A stopped body has no unique centre",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.14",
+      "line": 108,
+      "meaning": "Coincident lines underdetermine",
+      "anchor": "construction alone does not select one point",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.coincidence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.15",
+      "line": 108,
+      "meaning": "Zero vector has no direction",
+      "anchor": "A zero vector has no direction",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.zero-direction"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.16",
+      "line": 108,
+      "meaning": "Near-parallel not parallel",
+      "anchor": "near-parallel is not identical to parallel",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.17",
+      "line": 108,
+      "meaning": "No acceleration by fixed IC",
+      "anchor": "Do not calculate acceleration by substituting the IC as a fixed pivot",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.concepts.18",
+      "line": 108,
+      "meaning": "Predict equal angular rates with nonzero relative translation before reveal",
+      "anchor": "their uniform relative translation may be nonzero",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.assessment.P003.F03.equal-rate-different-field"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.01",
+      "line": 110,
+      "meaning": "D01 equal-aspect F01 diagram with pins, roles, dimensions",
+      "anchor": "D01 equal-aspect F01 O,A,B,D with pins, link roles and dimension table",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.02",
+      "line": 110,
+      "meaning": "D02 two independent labelled Kennedy layers",
+      "anchor": "D02 two separate Kennedy line layers with triangles 123/134 and 124/234",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.03",
+      "line": 110,
+      "meaning": "D03 guide/block, translation arrows, normal infinity",
+      "anchor": "D03 horizontal guide, moving block and translation arrows, normal infinity indicator",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.04",
+      "line": 110,
+      "meaning": "D04 parallel, coincident and near-parallel coordinate examples",
+      "anchor": "D04 two parallel, two coincident and near-parallel line arrangements labelled by coordinates",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.05",
+      "line": 110,
+      "meaning": "D05 stationary rocker and structural anchor distinction",
+      "anchor": "D05 stationary rocker and direct anchor distinguished from current nonunique IC",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.06",
+      "line": 110,
+      "meaning": "D06 two moving fields at common spatial point",
+      "anchor": "D06 two moving body fields with common spatial point",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.07",
+      "line": 110,
+      "meaning": "Original figures deferred Phase B; no existing asset claimed",
+      "anchor": "Original figures to be authored in Phase B, no existing asset claimed",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.01",
+      "line": 121,
+      "meaning": "Explicit Explore entry before outputs",
+      "anchor": "after explicit entry to Explore",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.02",
+      "line": 121,
+      "meaning": "Return preserves attempt",
+      "anchor": "preserves previous attempts and reveal flags",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.03",
+      "line": 121,
+      "meaning": "Return preserves exposure",
+      "anchor": "preserves previous attempts and reveal flags",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-erasure"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.04",
+      "line": 121,
+      "meaning": "Phase A static previews only",
+      "anchor": "all examples static authored previews only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.immutable"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.05",
+      "line": 121,
+      "meaning": "Live blocked pending approved owner APIs",
+      "anchor": "live mode absent until owner APIs accepted",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.owner-identity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.explore.06",
+      "line": 121,
+      "meaning": "Conceptual tasks no fabricated measurement",
+      "anchor": "Conceptual tasks do not fabricate scientific measurement",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.no-query"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.01",
+      "line": 125,
+      "meaning": "Original authored problems not faculty approved",
+      "anchor": "not formally faculty-approved",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.scope.rights"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.02",
+      "line": 125,
+      "meaning": "SI and display conversion",
+      "anchor": "Work in SI; mm may be displayed and converted",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.model.world",
+        "K04.contract.rubric.scale"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.03",
+      "line": 125,
+      "meaning": "Progressive reveal",
+      "anchor": "Progressive reveal stepwise",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.04",
+      "line": 125,
+      "meaning": "Unseen initial answer empty",
+      "anchor": "unseen alternatives initially empty",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-visible-leak"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.05",
+      "line": 125,
+      "meaning": "Immutable case ID/version",
+      "anchor": "same immutable case ID and version",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.immutable"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.solve.06",
+      "line": 125,
+      "meaning": "No live availability claim",
+      "anchor": "no claim of live availability",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.owner-identity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.01",
+      "line": 154,
+      "meaning": "Pair count formula",
+      "anchor": "Pairs = n(n−1)/2",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.pair-count"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.02",
+      "line": 154,
+      "meaning": "Pin anchor zero relative velocity, uniqueness conditional",
+      "anchor": "direct pins give zero relative velocity at the anchor, unique only for nonzero relative rotation",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.pin"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.03",
+      "line": 154,
+      "meaning": "Kennedy collinearity of defined centres",
+      "anchor": "three defined pair centres collinear",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.kennedy.det"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.04",
+      "line": 154,
+      "meaning": "Signed perpendicular finite velocity",
+      "anchor": "relative velocity perpendicular to its radius, with signed angular rate",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.velocity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.05",
+      "line": 154,
+      "meaning": "Translation infinity direction",
+      "anchor": "a translating pair gives a direction at infinity",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.translation"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.06",
+      "line": 154,
+      "meaning": "Zero twist nonunique",
+      "anchor": "a zero twist gives no unique centre",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.twist.nonunique"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.07",
+      "line": 154,
+      "meaning": "Distinct parallel vs coincident",
+      "anchor": "Parallel distinct lines meet at infinity; coincident lines do not determine one point",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.parallel",
+        "K04.contract.kennedy.coincidence"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.08",
+      "line": 154,
+      "meaning": "Far finite conditioning",
+      "anchor": "far beyond the sheet and be poorly conditioned",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.09",
+      "line": 154,
+      "meaning": "K01 signed cross-check only when admitted",
+      "anchor": "Cross-check signed velocities with K01",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.model.owner-velocity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.10",
+      "line": 154,
+      "meaning": "K05/K06 own acceleration",
+      "anchor": "Acceleration needs K05/K06's own model",
+      "disposition": "candidate-shared-scientific-meaning",
+      "targets": [
+        "K04.contract.predict.no-acceleration"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.11",
+      "line": 154,
+      "meaning": "Exact pair/frame/class/unit table",
+      "anchor": "exact table of pair, frame, classification and units",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.summary.12",
+      "line": 154,
+      "meaning": "Next K05 subject to availability",
+      "anchor": "Next topic K05 subject to availability",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.01",
+      "line": 178,
+      "meaning": "Preserve reported Fraction reference and script/result identities",
+      "anchor": "Python standard-library Fraction arithmetic executed",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.02",
+      "line": 178,
+      "meaning": "Exact source coordinates, not owner pose",
+      "anchor": "exact coordinate data, not owner pose",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.03",
+      "line": 178,
+      "meaning": "Independent differentiated loop and line intersections",
+      "anchor": "independently differentiated joint constraints solve the 2×2 linear velocity system",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.04",
+      "line": 178,
+      "meaning": "Exact residual assertions are historical, not native",
+      "anchor": "All asserted rational residuals zero",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.05",
+      "line": 178,
+      "meaning": "Preserve reversal/reflection/stop/singular/translation/near-parallel/swapped cases",
+      "anchor": "rate reversal, reflected branches (F01 and F02), all-zero rates, singular determinant, prescribed static field classification, line near-parallel sensitivity and moving-pair relative example with swapped reference",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.06",
+      "line": 178,
+      "meaning": "No live sweep or K01 owner execution claim",
+      "anchor": "No full sweep, live dependency comparison or production admission executed",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.01",
+      "line": 205,
+      "meaning": "Exact authored static coordinates",
+      "anchor": "Static input coordinates are exact authored data",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.static.immutable"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.02",
+      "line": 205,
+      "meaning": "Geometric diagnostic not physical twist",
+      "anchor": "static line examples independent of mechanism geometry are pedagogical diagnostics",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.geometry-not-twist"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.03",
+      "line": 205,
+      "meaning": "F11-F16 reserved and faculty approval pending",
+      "anchor": "F11–F16 are reserved original assessment cases with supplemental exact arithmetic executed, not formal faculty-approved fixtures",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.immutable",
+        "K04.contract.scope.rights"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.04",
+      "line": 205,
+      "meaning": "F01-F03/F07 lattice compatibility arithmetic only",
+      "anchor": "F01–F03,F07 are length-lattice-compatible by arithmetic only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.lengths"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.05",
+      "line": 205,
+      "meaning": "F05 singular teaching not derivative fixture",
+      "anchor": "F05 is singular teaching case, not a derivative fixture",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.fixture.F05.owner.admission"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.06",
+      "line": 205,
+      "meaning": "No covert domain expansion",
+      "anchor": "no covert domain change",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.no-override"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.07",
+      "line": 205,
+      "meaning": "I14 stationary anchor not unique",
+      "anchor": "do not assert I14 unique from pin",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.fixture.F07.pair.14.class"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.08",
+      "line": 205,
+      "meaning": "Future comparison at exact owner query",
+      "anchor": "Verify K01 signed velocities on the exact future owner query",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.owner-identity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.admission.09",
+      "line": 205,
+      "meaning": "Offline F01 loop comparison not K01 runtime",
+      "anchor": "independent loop-constraint algebra, not K01 runtime",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.model.owner-velocity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.08",
+      "line": 215,
+      "meaning": "Pair inventory and anchor/zero distinction",
+      "anchor": "exact pair inventory and anchor/zero distinction",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.10",
+      "line": 216,
+      "meaning": "Actual lines and classifications",
+      "anchor": "actual line construction, finite/infinite/nonunique classification",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.15",
+      "line": 217,
+      "meaning": "Signed equality and future owner comparison",
+      "anchor": "signed field equality and future owner comparison",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.19",
+      "line": 218,
+      "meaning": "Stationary/translation/underdetermined",
+      "anchor": "stationary/translation/underdetermined status",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.01",
+      "line": 220,
+      "meaning": "Verify every answer and figure before T1",
+      "anchor": "every answer/figure",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.02",
+      "line": 220,
+      "meaning": "Complete owner invalid/domain boundary predicates",
+      "anchor": "complete owner-admitted invalid/domain boundary predicates",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.03",
+      "line": 220,
+      "meaning": "Complete source coverage disposition",
+      "anchor": "source coverage disposition",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.04",
+      "line": 220,
+      "meaning": "Exact point provenance",
+      "anchor": "exact point output vs owner provenance",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.owner-identity"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.05",
+      "line": 220,
+      "meaning": "Branch/sign/reversal",
+      "anchor": "branch/sign/reversal",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.06",
+      "line": 220,
+      "meaning": "Pin equality",
+      "anchor": "pin equality",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.pin-residual"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.07",
+      "line": 220,
+      "meaning": "Kennedy determinant",
+      "anchor": "Kennedy determinant",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.kennedy.det"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.08",
+      "line": 220,
+      "meaning": "Centre residual",
+      "anchor": "centre residual",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.twist-residual"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.09",
+      "line": 220,
+      "meaning": "Finite offviewport",
+      "anchor": "finite offviewport",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.offscreen"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.10",
+      "line": 220,
+      "meaning": "Zero vector",
+      "anchor": "zero-vector semantics",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.zero"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.11",
+      "line": 220,
+      "meaning": "Near-parallel perturbation",
+      "anchor": "near-parallel perturbation",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.line-warning"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.12",
+      "line": 220,
+      "meaning": "Exact zero certificates",
+      "anchor": "exact-zero certificates",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.zero-proof"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.13",
+      "line": 220,
+      "meaning": "Unknown owner/invalid/stale blocks grade/export",
+      "anchor": "unknown owner/invalid/stale state must block grade/export",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.edit",
+        "K04.contract.live.no-override"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.14",
+      "line": 220,
+      "meaning": "Exact owner event identity",
+      "anchor": "strict owner event identity",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.15",
+      "line": 220,
+      "meaning": "Adjacent represented coordinates",
+      "anchor": "adjacent representable coordinates",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.16",
+      "line": 220,
+      "meaning": "Seam",
+      "anchor": "seam",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.17",
+      "line": 220,
+      "meaning": "No automatic traversal",
+      "anchor": "no automatic traversal",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.algorithm.no-snap"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.18",
+      "line": 220,
+      "meaning": "Deferred shared coarse/fine nodes",
+      "anchor": "coarse/fine shared grid nodes",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.19",
+      "line": 220,
+      "meaning": "Cap failure",
+      "anchor": "cap failure",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.sampling.cap-failure"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.20",
+      "line": 220,
+      "meaning": "Event inclusion",
+      "anchor": "event inclusion",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.21",
+      "line": 220,
+      "meaning": "No interpolation",
+      "anchor": "no interpolation",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.algorithm.no-snap"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.22",
+      "line": 220,
+      "meaning": "No cross-branch",
+      "anchor": "no cross-branch",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.branch"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.23",
+      "line": 220,
+      "meaning": "Concrete owner inputs and bounds",
+      "anchor": "complete owner fixture inputs and uncertainty bounds",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.enclosures"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.24",
+      "line": 220,
+      "meaning": "First-run guided scenario",
+      "anchor": "first-run guided",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.25",
+      "line": 220,
+      "meaning": "Actual construction history grade",
+      "anchor": "actual construction history grading",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.history"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.26",
+      "line": 220,
+      "meaning": "Line/anchor selection",
+      "anchor": "line/anchor selection",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.drawing.anchor"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.27",
+      "line": 220,
+      "meaning": "Offscreen fit",
+      "anchor": "offscreen finite fit",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.offscreen"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.28",
+      "line": 220,
+      "meaning": "Infinity/nonunique captions",
+      "anchor": "infinity and nonunique captions",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.ui.infinity",
+        "K04.contract.drawing.zero"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.29",
+      "line": 220,
+      "meaning": "Coincident/undefined lines",
+      "anchor": "coincident/undefined lines",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.drawing.coincident",
+        "K04.contract.drawing.invalid-line"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.30",
+      "line": 220,
+      "meaning": "Invalid edit/recovery",
+      "anchor": "invalid edit/recovery",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.edit"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.31",
+      "line": 220,
+      "meaning": "Undo/reset",
+      "anchor": "undo/reset",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.tools.undo",
+        "K04.contract.tools.reset"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.32",
+      "line": 220,
+      "meaning": "Visual/nonvisual/export leakage",
+      "anchor": "answer leakage via all visual/nonvisual/export paths",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-visible-leak",
+        "K04.protection.export-protection"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.33",
+      "line": 220,
+      "meaning": "Reveal persistence",
+      "anchor": "reveal persistence",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.protection.no-erasure"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.34",
+      "line": 220,
+      "meaning": "Keyboard only",
+      "anchor": "keyboard-only",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.tools.keyboard"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.35",
+      "line": 220,
+      "meaning": "Touch/mobile",
+      "anchor": "touch/mobile",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.36",
+      "line": 220,
+      "meaning": "U2 viewports/reflow/themes",
+      "anchor": "U2 viewports/reflow/themes",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.37",
+      "line": 220,
+      "meaning": "Table/diagram/query parity",
+      "anchor": "exact table/diagram/query parity",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.single-query"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.38",
+      "line": 220,
+      "meaning": "Save/reload",
+      "anchor": "save/reload",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.save"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.39",
+      "line": 220,
+      "meaning": "Import tamper rejection",
+      "anchor": "import tamper rejection",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.import"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.40",
+      "line": 220,
+      "meaning": "No false mastery",
+      "anchor": "no false mastery",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.local-mastery"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.41",
+      "line": 220,
+      "meaning": "Actual production browsers/device",
+      "anchor": "Actual production-build browsers/device",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.42",
+      "line": 220,
+      "meaning": "Storage failure",
+      "anchor": "storage failure",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.save"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.43",
+      "line": 220,
+      "meaning": "Privacy/rights/performance",
+      "anchor": "privacy/rights/performance",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.evidence.privacy",
+        "K04.contract.scope.rights"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.44",
+      "line": 220,
+      "meaning": "No learning gain claim",
+      "anchor": "No approved learning gain",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.01",
+      "line": 234,
+      "meaning": "Release blocked",
+      "anchor": "No release",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.02",
+      "line": 234,
+      "meaning": "No preview promotion",
+      "anchor": "no preview promotion",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.03",
+      "line": 234,
+      "meaning": "No CI dispatch",
+      "anchor": "no CI dispatch",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.T4.04",
+      "line": 234,
+      "meaning": "No deployment",
+      "anchor": "deployment",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.01",
+      "line": 236,
+      "meaning": "K1-02/07 policy repair draft only; owner certificates/live blocked",
+      "anchor": "K1-02/07 — consumer admission/uncertainty/zero/parallel policy repaired in draft, accepted upstream certificates and live execution BLOCKED",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.conditioning.enclosures"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.02",
+      "line": 236,
+      "meaning": "K1-08 exact point policy draft; boundary/seam tests blocked",
+      "anchor": "K1-08 — exact-point scope and deferred disconnected sampling/cap policy repaired, owner boundary/seam tests BLOCKED",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.live.cursor"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.03",
+      "line": 236,
+      "meaning": "K1-09 rubric draft; native assessment blocked",
+      "anchor": "K1-09 — scale/quantization and signed construction/exposure rubric repaired, generic primitive/runtime assessment tests BLOCKED",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.rubric.history"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.04",
+      "line": 236,
+      "meaning": "K1-10 private ledger/rights blocked",
+      "anchor": "K1-10 — partial private reconciliation executed, coordinator ledger/rights BLOCKED",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.scope.source-ledger"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.05",
+      "line": 236,
+      "meaning": "K1-12 T0/T1/Phase B blocked",
+      "anchor": "K1-12 — formal T0/T1 and Phase B remain BLOCKED",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.gate.phaseB",
+        "K04.contract.gate.faculty"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.06",
+      "line": 236,
+      "meaning": "No finding closure",
+      "anchor": "No claim that coordinator findings are formally closed",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.07",
+      "line": 236,
+      "meaning": "Coordinator review only",
+      "anchor": "Stop for K2 coordinator re-audit at this Phase A draft",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.08",
+      "line": 236,
+      "meaning": "No Phase B/merge/CI/deployment/production acceptance",
+      "anchor": "Do not begin Phase B, merge, invoke CI, deploy or claim production acceptance",
+      "disposition": "linked-distinct-context",
+      "targets": [
+        "K04.contract.gate.phaseB"
+      ],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.gate.K1.09",
+      "line": 236,
+      "meaning": "Future SSOT revisions only with authority",
+      "anchor": "All future revisions remain in this sole SSOT",
+      "disposition": "retain-distinct-provisional",
+      "targets": [],
+      "authority": "draft-review-only",
+      "native": "not-executed",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    }
+  ],
+  "missing": [],
+  "brokenHistory": [],
+  "targetIssues": [],
+  "traceTargetIssues": [],
+  "headerDiscrepancies": [
+    {
+      "problem": "P003",
+      "line": 131,
+      "lo": "LO2",
+      "sourceConfirmed": true,
+      "overlayRetained": true
+    },
+    {
+      "problem": "P004",
+      "line": 133,
+      "lo": "LO2",
+      "sourceConfirmed": true,
+      "overlayRetained": true
+    }
+  ],
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "limitations": [
+    "Residual claim context review only, not exhaustive canonical atomization of all SSOT clauses.",
+    "Target existence/family is not equivalence or mastery.",
+    "Supplement groups may refine existing obligations; no new canonical approval.",
+    "No native/owner/faculty/rights/Phase B qualification."
+  ],
+  "negativeControls": [
+    {
+      "name": "duplicate-current-ID",
+      "expected": "RECORD_IDENTITY",
+      "actual": "RECORD_IDENTITY",
+      "pass": true
+    },
+    {
+      "name": "delete-historical-ID",
+      "expected": "HISTORICAL_IDENTITY",
+      "actual": "HISTORICAL_IDENTITY",
+      "pass": true
+    },
+    {
+      "name": "historical-equivalence-injection",
+      "expected": "MIGRATION_APPROVAL",
+      "actual": "MIGRATION_APPROVAL",
+      "pass": true
+    },
+    {
+      "name": "gap-approval-injection",
+      "expected": "MIGRATION_APPROVAL",
+      "actual": "MIGRATION_APPROVAL",
+      "pass": true
+    },
+    {
+      "name": "review-approval-injection",
+      "expected": "REVIEW_PROMOTION",
+      "actual": "REVIEW_PROMOTION",
+      "pass": true
+    },
+    {
+      "name": "source-identity-corruption",
+      "expected": "SOURCE_PIN",
+      "actual": "SOURCE_PIN",
+      "pass": true
+    },
+    {
+      "name": "lost-trace-edge",
+      "expected": "TRACE_SET",
+      "actual": "TRACE_SET",
+      "pass": true
+    },
+    {
+      "name": "supplement-source-corruption",
+      "expected": "SUPPLEMENT_SOURCE",
+      "actual": "SUPPLEMENT_SOURCE",
+      "pass": true
+    },
+    {
+      "name": "prior-trace-overlay-removed",
+      "expected": "TRACE_REPAIR",
+      "actual": "TRACE_REPAIR",
+      "pass": true
+    },
+    {
+      "name": "P001-derivation-source-corruption",
+      "expected": "DERIVATION_SOURCE",
+      "actual": "DERIVATION_SOURCE",
+      "pass": true
+    },
+    {
+      "name": "history-orphan",
+      "expected": "HISTORY_ORPHAN",
+      "actual": "HISTORY_ORPHAN",
+      "pass": true
+    },
+    {
+      "name": "gap-orphan",
+      "expected": "GAP_ORPHAN",
+      "actual": "GAP_ORPHAN",
+      "pass": true
+    },
+    {
+      "name": "missing-context-anchor",
+      "expected": "CONTEXT_SOURCE",
+      "actual": "CONTEXT_SOURCE",
+      "pass": true
+    },
+    {
+      "name": "extra-context-anchor",
+      "expected": "ANCHOR_ORPHAN",
+      "actual": "ANCHOR_ORPHAN",
+      "pass": true
+    },
+    {
+      "name": "trace-wrong-family",
+      "expected": "TRACE_TARGET_FAMILY",
+      "actual": "TRACE_TARGET_FAMILY",
+      "pass": true
+    },
+    {
+      "name": "supplement-approval-injection",
+      "expected": "SUPPLEMENT_SOURCE",
+      "actual": "SUPPLEMENT_SOURCE",
+      "pass": true
+    }
+  ]
+}

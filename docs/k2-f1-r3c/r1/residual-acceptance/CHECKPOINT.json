@@ -1,0 +1,61 @@
+{
+  "schema": "r3c-a-r1-residual-acceptance-checkpoint-v1",
+  "baseline": "5f0d2ca89d256e6022f5588c01cc52f8c6576e24",
+  "planCommit": "7ed35194c6d275af57732af7957eaf441c4a0e2b",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "execution": {
+    "environment": "isolated V8 ECMAScript; exact connector-fetched source and pinned historical records",
+    "standaloneNode": "not executed; sandbox GitHub DNS unavailable",
+    "counts": {
+      "records": 1579,
+      "historical": 891,
+      "historicalApproved": 0,
+      "historicalNoNavigation": 13,
+      "claims": 289,
+      "reviewed": 241,
+      "byDisposition": {
+        "linked-distinct-context": 140,
+        "retain-distinct-provisional": 85,
+        "candidate-shared-scientific-meaning": 16
+      },
+      "unmatched": 0,
+      "traceEdges": 48,
+      "traceReferences": 326,
+      "supplementGroups": 28,
+      "supplementAtoms": 73,
+      "historyBroken": 0,
+      "gapTargetIssues": 0,
+      "traceTargetIssues": 0
+    },
+    "negativeControls": 16,
+    "negativePassed": 16
+  },
+  "disposition": "PARTIAL_NOT_CLOSED",
+  "acceptance": {
+    "RI01": "partial; 241 residual contexts anchored, 73 split proposals; not entire SSOT atomization",
+    "RI02": "partial; prior schema not adopted as canonical",
+    "RI03": "partial; 891/891 historical IDs match, zero orphan references, 0 approved equivalences; coordinator pending",
+    "RI04": "partial; source policy dossier not per-field approved",
+    "RI05": "partial; contextual applicability retained; native owner evidence absent",
+    "RI06": "partial; proposed comparison policies separated, no approval",
+    "RI07": "partial; P001 exact OD/AB prior proof rechecked; other scientific qualification not rerun",
+    "RI08": "scoped pass of 16 new reason-specific mutation controls; original literals not recovered",
+    "RI09": "partial; no new certified transcendental precision",
+    "RI10": "prior scoped pass preserved, no new native exact-zero qualification",
+    "RI11": "scoped source/manifest mutation rejection; no full historical test replay",
+    "RI12": "partial; committed portable verifier, standalone checkout blocked"
+  },
+  "noPromotion": true,
+  "remaining": [
+    "Original exact RI wording/negative literals or coordinator ratification",
+    "Canonical atomic-field reconciliation beyond the 289 existing residual claims; 73 proposed atoms may overlap earlier obligations",
+    "Coordinator migration policy and field-specific schema/comparison approval",
+    "Standalone execution from exact checkout of this and all predecessor verifiers",
+    "M03/K01 V05/V06 native event certificates and owner admission",
+    "Faculty, source rights, syllabus and Phase B governance"
+  ]
+}
