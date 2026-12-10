@@ -1,0 +1,5024 @@
+{
+  "schema": "r3c-a-r1-f-semantic-disposition-decision-v1",
+  "baseline": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+  "additiveParent": "e6ea25c69cdec249a0d56d1c3511cce9335723d1",
+  "source": {
+    "commit": "accb3955e91e4459550c7617f7d2a3157b7712e9",
+    "blob": "c867729321f11b188468891e5747bce319fe1ec0",
+    "path": "topics/K04-instantaneous-centres/SSOT.md"
+  },
+  "decision": "PARTIAL_NOT_CLOSED",
+  "scope": "Residual source-context/trace and policy disposition only; no general inventory regeneration or scientific recalculation.",
+  "historicalPolicy": {
+    "status": "submitted for explicit acceptance",
+    "historical": {
+      "count": 891,
+      "identitySource": "residual/migration-history-01.json through -03.json",
+      "disposition": "immutable historical lexical provenance; prior navigation preserved; zero approved equivalence; no forced one-to-one mapping"
+    },
+    "current": {
+      "count": 1579,
+      "identitySource": "residual/review-view-index.json and named review-record partitions",
+      "disposition": "retain existing semantic IDs as draft obligations, preserve existing independent evidence; no status inheritance"
+    },
+    "context": {
+      "identitySource": "residual/migration-gap-claims.json",
+      "disposition": "preserve 140 linked and 85 anchored source occurrences and 16 shared-meaning candidates as distinct pending atom mapping; preserve 48 literal trace relationships as membership, not physics or mastery"
+    },
+    "evidence": {
+      "secondary": {
+        "path": "final-audit/SECONDARY-EVIDENCE-DISPOSITION.json",
+        "records": 119,
+        "allAttachToExistingIDs": true,
+        "disposition": "join by exact ID; preserve stated proof versus native/governance blocker; no replacement or upgrade"
+      },
+      "targeted": {
+        "path": "final-audit/TARGETED-RESULTS.json",
+        "records": 31,
+        "distinctFromExistingReviewIDs": true,
+        "disposition": "retain own identity and exact group selector; proof/report/blocked categories unchanged"
+      }
+    },
+    "authority": "No equivalence or status transfer; no coordinator acceptance inferred."
+  },
+  "linkedContextDispositions": [
+    {
+      "id": "K04.gap.LO1.01",
+      "sourceLine": 13,
+      "meaning": "Enumerate all unordered pairs including ground",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pair-count",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "n(n-1)/2 unordered pairs"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO1.02",
+      "sourceLine": 13,
+      "meaning": "Locate direct anchors",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pin",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Structural joint equality plus nonzero rate required for unique IC"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO1.03",
+      "sourceLine": 13,
+      "meaning": "Distinguish structural pin from unique velocity centre",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pin",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Structural joint equality plus nonzero rate required for unique IC"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO2.01",
+      "sourceLine": 14,
+      "meaning": "Construct I13 using two independent Kennedy constraints",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.line",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "l=p cross q for distinct points"
+          }
+        },
+        {
+          "id": "K04.contract.kennedy.intersection",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "h=l cross m"
+          }
+        },
+        {
+          "id": "K04.contract.rubric.independence",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Two distinct independent constraints"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO2.02",
+      "sourceLine": 14,
+      "meaning": "Construct I24 using two independent Kennedy constraints",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.line",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "l=p cross q for distinct points"
+          }
+        },
+        {
+          "id": "K04.contract.kennedy.intersection",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "h=l cross m"
+          }
+        },
+        {
+          "id": "K04.contract.rubric.independence",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Two distinct independent constraints"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO2.03",
+      "sourceLine": 14,
+      "meaning": "Classify finite, infinite, unresolved and nonunique relationships",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.finite",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "I=J u/w for nonzero w"
+          }
+        },
+        {
+          "id": "K04.contract.twist.translation",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact w=0, nonzero u: infinite direction normal to u"
+          }
+        },
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        },
+        {
+          "id": "K04.contract.conditioning.unresolved",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero overlap without proof unresolved"
+          }
+        }
+      ],
+      "limitation": "Four separate classification outcomes; unresolved is epistemic, not physical. Each class requires separate learner explanation/evidence.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO2.04",
+      "sourceLine": 14,
+      "meaning": "Explain missing information",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.coincidence",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h and valid lines => underdetermined"
+          }
+        },
+        {
+          "id": "K04.contract.kennedy.coincident-points",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reject undefined line through coincident points"
+          }
+        }
+      ],
+      "limitation": "Missing-information explanation includes unavailable owner proof, not only coincident or undefined lines; retain explanatory occurrence.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO3.01",
+      "sourceLine": 15,
+      "meaning": "Use finite IC and signed lever arms",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.w3",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w3=dot(Js,vA)/dot(s,s)"
+          }
+        },
+        {
+          "id": "K04.contract.predict.ratio",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w4/w2=(Qx-Ox)/(Qx-Dx)"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO3.02",
+      "sourceLine": 15,
+      "meaning": "Predict point velocity",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.vB3",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "vB3=w3 J(B-C)"
+          }
+        },
+        {
+          "id": "K04.contract.predict.vB4",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "vB4=w4 J(B-D)"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO3.03",
+      "sourceLine": 15,
+      "meaning": "Predict angular-rate ratio",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.ratio",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w4/w2=(Qx-Ox)/(Qx-Dx)"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO3.04",
+      "sourceLine": 15,
+      "meaning": "Compare signs and components with vector method",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.model.owner-velocity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "K01 sole four-bar velocity owner"
+          }
+        }
+      ],
+      "limitation": "K01 ownership is not comparison of signed components; A003 static authored vector reference and future native K01 comparison must remain distinct.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO3.05",
+      "sourceLine": 15,
+      "meaning": "Explain instantaneous applicability",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.no-acceleration",
+          "meaning": {
+            "kind": "predicate",
+            "value": "IC not permanent acceleration pivot"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO4.01",
+      "sourceLine": 16,
+      "meaning": "Distinguish nonzero translation",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.translation",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact w=0, nonzero u: infinite direction normal to u"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO4.02",
+      "sourceLine": 16,
+      "meaning": "Distinguish zero relative twist",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO4.03",
+      "sourceLine": 16,
+      "meaning": "Distinguish stationary link",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pin",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Structural joint equality plus nonzero rate required for unique IC"
+          }
+        }
+      ],
+      "limitation": "Pin-uniqueness rule is related; stationary ground-relative link is not equivalent to arbitrary zero relative twist.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.LO4.04",
+      "sourceLine": 16,
+      "meaning": "Explain coincident vs near-parallel construction",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.coincidence",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h and valid lines => underdetermined"
+          }
+        },
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Coincidence versus certified small nonzero determinant is a conceptual distinction, not just a threshold.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.scope.02",
+      "sourceLine": 18,
+      "meaning": "IC is velocity interpretation only",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.no-acceleration",
+          "meaning": {
+            "kind": "predicate",
+            "value": "IC not permanent acceleration pivot"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.scope.03",
+      "sourceLine": 18,
+      "meaning": "Exclude acceleration",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.no-acceleration",
+          "meaning": {
+            "kind": "predicate",
+            "value": "IC not permanent acceleration pivot"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.scope.06",
+      "sourceLine": 18,
+      "meaning": "Exclude independent velocity solver",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.algorithm.no-solver",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No duplicate pose/velocity solver"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.scope.08",
+      "sourceLine": 18,
+      "meaning": "Exclude moving-guide slider simulation",
+      "role": "learning-objective-or-scope",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.scope.no-live-slider",
+          "meaning": {
+            "kind": "predicate",
+            "value": "M04/K02 not dependencies; static translation only"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.menu.01",
+      "sourceLine": 70,
+      "meaning": "Default F01",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Immutable F01-F16 cases; no arbitrary input"
+          }
+        }
+      ],
+      "limitation": "Immutability does not establish default F01.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.menu.04",
+      "sourceLine": 70,
+      "meaning": "Protected classification exercises not freely exposed",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Immutable F01-F16 cases; no arbitrary input"
+          }
+        },
+        {
+          "id": "K04.protection.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "F11-F16 immutable reserved cases"
+          }
+        },
+        {
+          "id": "K04.protection.route-protection",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Protect aliases and identical givens from routes Explore Solve links"
+          }
+        }
+      ],
+      "limitation": "Protect classification answers separately from immutable givens.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.layers.03",
+      "sourceLine": 71,
+      "meaning": "Centre labels off for unanswered construction",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-visible-leak",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No target in SVG DOM accessible table caption tooltip or live region"
+          }
+        }
+      ],
+      "limitation": "Centre-label initial visibility is an independent display predicate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.layers.04",
+      "sourceLine": 71,
+      "meaning": "Velocity overlays off for unanswered construction",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-visible-leak",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No target in SVG DOM accessible table caption tooltip or live region"
+          }
+        }
+      ],
+      "limitation": "Velocity-overlay initial visibility is a separate display predicate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.layers.06",
+      "sourceLine": 71,
+      "meaning": "Exact target table hidden until authorized",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-visible-leak",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No target in SVG DOM accessible table caption tooltip or live region"
+          }
+        }
+      ],
+      "limitation": "Exact answer-table visibility has its own reveal condition.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.tools.01",
+      "sourceLine": 72,
+      "meaning": "Scale/zoom/pan/fit do not change physical inputs",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.scale",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Convert graphical tolerances by scale; analytic fixed"
+          }
+        }
+      ],
+      "limitation": "Scale conversion and zoom/pan/fit isolation are separate; physical parameters and run identity unchanged.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.tools.02",
+      "sourceLine": 72,
+      "meaning": "Construction tools alter attempt only",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.history",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Actual anchor/line/intersection/action/scale data"
+          }
+        }
+      ],
+      "limitation": "Attempt-only tool mutation is not established by action-history storage.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.display.tools.03",
+      "sourceLine": 72,
+      "meaning": "Numeric coordinate entry alters attempt only",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.history",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Actual anchor/line/intersection/action/scale data"
+          }
+        }
+      ],
+      "limitation": "Numeric coordinate entry must affect attempt, not run; history storage is related only.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.pair.01",
+      "sourceLine": 78,
+      "meaning": "Integer pair count",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pair-count",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "n(n-1)/2 unordered pairs"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.pair.05",
+      "sourceLine": 78,
+      "meaning": "Structural anchor distinct from current centre",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pin",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Structural joint equality plus nonzero rate required for unique IC"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.01",
+      "sourceLine": 79,
+      "meaning": "Signed relative u in m/s",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.relative-u",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "u_ji=u_j-u_i"
+          }
+        }
+      ],
+      "limitation": "Formula defines relative u; output x/y, SI m/s, sign and pair orientation remain separate serialization requirements.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.02",
+      "sourceLine": 79,
+      "meaning": "Signed relative w in rad/s",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.relative-w",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w_ji=w_j-w_i"
+          }
+        }
+      ],
+      "limitation": "Formula defines relative w; output sign, units and reference order separate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.03",
+      "sourceLine": 79,
+      "meaning": "Common origin",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.common-point",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Both velocities at same spatial location"
+          }
+        }
+      ],
+      "limitation": "Same spatial point does not by itself establish common origin metadata.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.04",
+      "sourceLine": 79,
+      "meaning": "Owner provenance",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.owners",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact owner snapshots/runs/commit/blob/query"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.05",
+      "sourceLine": 79,
+      "meaning": "Six decimal display",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.numeric-vel",
+          "meaning": {
+            "kind": "predicate",
+            "value": "6 decimals plus scientific budget"
+          }
+        }
+      ],
+      "limitation": "Six decimal display is not learner numeric acceptance.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.twist.06",
+      "sourceLine": 79,
+      "meaning": "Full precision export",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.json",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Full SI precision and validity/provenance"
+          }
+        }
+      ],
+      "limitation": "Full-precision export is separate from displayed rounding.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.01",
+      "sourceLine": 80,
+      "meaning": "Finite unique class",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.finite",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "I=J u/w for nonzero w"
+          }
+        }
+      ],
+      "limitation": "Finite class does not guarantee certified numeric coordinate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.02",
+      "sourceLine": 80,
+      "meaning": "Infinite direction class",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.translation",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact w=0, nonzero u: infinite direction normal to u"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.03",
+      "sourceLine": 80,
+      "meaning": "Nonunique zero twist class",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.04",
+      "sourceLine": 80,
+      "meaning": "Unresolved class",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.unresolved",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero overlap without proof unresolved"
+          }
+        }
+      ],
+      "limitation": "Unresolved classification also covers absent/invalid owner inputs, not only interval overlap.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.05",
+      "sourceLine": 80,
+      "meaning": "Finite xy SI m, displayed mm two decimals",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.numeric-coord",
+          "meaning": {
+            "kind": "predicate",
+            "value": "2 decimal mm plus scientific budget"
+          }
+        }
+      ],
+      "limitation": "Finite x/y SI, mm display conversion, two decimals are separate from learner tolerance.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.07",
+      "sourceLine": 80,
+      "meaning": "Angle modulo 180 degrees",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.infinite-direction",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Direction <=1 deg modulo 180"
+          }
+        }
+      ],
+      "limitation": "Modulo-180 display serialization not established by 1-degree learner tolerance; retain existing follow-up correction.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.08",
+      "sourceLine": 80,
+      "meaning": "No finite xy for infinity",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.infinity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Direction indicator, no finite dot"
+          }
+        }
+      ],
+      "limitation": "No finite xy in data is separate from no finite dot in renderer.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.centre.09",
+      "sourceLine": 80,
+      "meaning": "No numeric centre for nonunique or unresolved",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        },
+        {
+          "id": "K04.contract.conditioning.unresolved",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero overlap without proof unresolved"
+          }
+        }
+      ],
+      "limitation": "Nonunique and unresolved numeric omission are separate; reconcile failed applicable field null plus reason separately.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.01",
+      "sourceLine": 81,
+      "meaning": "Intersect-finite",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.intersection",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "h=l cross m"
+          }
+        }
+      ],
+      "limitation": "Cross product alone does not prove finite intersection; require valid independent lines and nonzero homogeneous w.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.02",
+      "sourceLine": 81,
+      "meaning": "Parallel-distinct",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.parallel",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h_w, nonzero xy => parallel distinct"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.03",
+      "sourceLine": 81,
+      "meaning": "Coincident-underdetermined",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.coincidence",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h and valid lines => underdetermined"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.04",
+      "sourceLine": 81,
+      "meaning": "Undefined-line",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.coincident-points",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reject undefined line through coincident points"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.05",
+      "sourceLine": 81,
+      "meaning": "Unresolved-conditioning",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.unresolved",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero overlap without proof unresolved"
+          }
+        }
+      ],
+      "limitation": "Construction unresolved distinct from twist unresolved.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.07",
+      "sourceLine": 81,
+      "meaning": "Two named source triples",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.labels",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Correct pair labels and triple association"
+          }
+        }
+      ],
+      "limitation": "Two source triple identifiers are output metadata, not merely learner labels.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.08",
+      "sourceLine": 81,
+      "meaning": "Normalized line coefficients and directions",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.normalize",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Unit normal and canonical first nonzero sign"
+          }
+        }
+      ],
+      "limitation": "Normalized coefficients and directions are separate output fields.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.09",
+      "sourceLine": 81,
+      "meaning": "Determinant",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Signed determinant serialization distinct from warning; retain existing follow-up correction.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.construction.10",
+      "sourceLine": 81,
+      "meaning": "Residuals",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.bound",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "B*(E_b+R+E_A norm(qhat))/(1-B E_A) requires positive denominator"
+          }
+        }
+      ],
+      "limitation": "Actual incidence/residual outputs are not the perturbation bound formula.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.01",
+      "sourceLine": 82,
+      "meaning": "Signed point velocity components",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.vB3",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "vB3=w3 J(B-C)"
+          }
+        },
+        {
+          "id": "K04.contract.predict.vB4",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "vB4=w4 J(B-D)"
+          }
+        }
+      ],
+      "limitation": "Signed x/y component output distinct from scientific prediction formulas.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.02",
+      "sourceLine": 82,
+      "meaning": "Signed angular rates",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.w3",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w3=dot(Js,vA)/dot(s,s)"
+          }
+        },
+        {
+          "id": "K04.contract.predict.ratio",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w4/w2=(Qx-Ox)/(Qx-Dx)"
+          }
+        }
+      ],
+      "limitation": "Signed w3 and w4 output separate from ratio expression.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.03",
+      "sourceLine": 82,
+      "meaning": "Dimensionless ratio",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.ratio",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w4/w2=(Qx-Ox)/(Qx-Dx)"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.05",
+      "sourceLine": 82,
+      "meaning": "Method applicability",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.ratio-denominator",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Q=D or w2=0 prevents geometric ratio"
+          }
+        },
+        {
+          "id": "K04.contract.predict.zero-arm",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero lever cannot determine angular rate"
+          }
+        }
+      ],
+      "limitation": "Method applicability must cover finite, translation, zero twist, denominator and owner availability cases, not only zero lever/ratio denominator.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.06",
+      "sourceLine": 82,
+      "meaning": "Six decimal velocity/rate display",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.numeric-vel",
+          "meaning": {
+            "kind": "predicate",
+            "value": "6 decimals plus scientific budget"
+          }
+        }
+      ],
+      "limitation": "Display rounding separate from learner budget.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.07",
+      "sourceLine": 82,
+      "meaning": "Four decimal ratio display",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.numeric-ratio",
+          "meaning": {
+            "kind": "predicate",
+            "value": "4 decimals plus scientific budget"
+          }
+        }
+      ],
+      "limitation": "Display rounding separate from learner budget.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.prediction.09",
+      "sourceLine": 82,
+      "meaning": "Zero vector bearing N/A",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.zero-direction",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero vector direction not applicable"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.owner.07",
+      "sourceLine": 83,
+      "meaning": "Exact query identity",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.owner-identity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Recompute and verify both immutable owner snapshots and queries"
+          }
+        }
+      ],
+      "limitation": "Exact owner query identity required in output; admission check alone insufficient.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.owner.08",
+      "sourceLine": 83,
+      "meaning": "No owner comparison in static or blocked live case",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.no-query",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No fake static cursor/playback or conceptual run"
+          }
+        },
+        {
+          "id": "K04.contract.live.no-override",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Inherit K01 outcome without fallback"
+          }
+        }
+      ],
+      "limitation": "Absence of owner comparison in static and blocked live cases is a separate output predicate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.diagnostics.02",
+      "sourceLine": 84,
+      "meaning": "Conditioning indicators",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Indicators include more than line-warning threshold; owner/per-field validity distinct.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.diagnostics.04",
+      "sourceLine": 84,
+      "meaning": "Exact cursor and branch",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.cursor",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact external cursor, no rounding"
+          }
+        },
+        {
+          "id": "K04.contract.live.branch",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Branch +/-1 only, no automatic switch"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.diagnostics.05",
+      "sourceLine": 84,
+      "meaning": "Separate structural geometry from verified twist",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.geometry-not-twist",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Geometric intersection not physical centre without proof"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.validity.02",
+      "sourceLine": 86,
+      "meaning": "No NaN/Infinity JSON",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.csv",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Undefined blank plus reason; no NaN/Infinity"
+          }
+        }
+      ],
+      "limitation": "CSV blank/reason is not JSON nonfinite rejection; retain existing follow-up correction.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.validity.04",
+      "sourceLine": 86,
+      "meaning": "True zero only when valid",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.zero-proof",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero requires certified proof"
+          }
+        }
+      ],
+      "limitation": "True zero requires proof and valid quantity, not approximate threshold or unavailable field.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.validity.05",
+      "sourceLine": 86,
+      "meaning": "Omit coordinates for infinity/nonunique",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.infinity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Direction indicator, no finite dot"
+          }
+        },
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        }
+      ],
+      "limitation": "Infinite and nonunique coordinate omission separate from viewport behavior.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.validity.06",
+      "sourceLine": 86,
+      "meaning": "Omit normalized direction for nonunique",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.nonunique",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero u and w: no unique centre"
+          }
+        }
+      ],
+      "limitation": "Nonunique class requires no normalized direction; exact zero classification alone does not enforce omission.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.output.validity.08",
+      "sourceLine": 86,
+      "meaning": "Missing owner is failure, not physical zero twist",
+      "role": "output-or-control-contract",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.unavailable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Owner invalid/unresolved twist never substituted with zero or infinity"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.intro.01",
+      "sourceLine": 104,
+      "meaning": "Packaging gripper driving question",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.gap.scope.01",
+          "meaning": "Packaging transfer arm application and driving question"
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.intro.02",
+      "sourceLine": 104,
+      "meaning": "Frame counts as one link",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.pair-count",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "n(n-1)/2 unordered pairs"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.intro.06",
+      "sourceLine": 104,
+      "meaning": "World x right CCW positive",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.model.world",
+          "meaning": {
+            "kind": "predicate",
+            "value": "SI x right y up CCW; renderer only inverts y"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.intro.07",
+      "sourceLine": 104,
+      "meaning": "Permanent shaft axis vs moving coupler IC",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.predict.no-acceleration",
+          "meaning": {
+            "kind": "predicate",
+            "value": "IC not permanent acceleration pivot"
+          }
+        }
+      ],
+      "limitation": "Permanent shaft versus moving coupler centre is pedagogical occurrence; not an acceleration formula check.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.04",
+      "sourceLine": 108,
+      "meaning": "OA and DB construction for I13",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.activity.A002.F01.line123",
+          "meaning": {
+            "kind": "predicate",
+            "value": "line123"
+          }
+        },
+        {
+          "id": "K04.activity.A002.F01.line134",
+          "meaning": {
+            "kind": "predicate",
+            "value": "line134"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.05",
+      "sourceLine": 108,
+      "meaning": "OD and AB construction for I24",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.activity.A002.F01.line124",
+          "meaning": {
+            "kind": "predicate",
+            "value": "line124"
+          }
+        },
+        {
+          "id": "K04.activity.A002.F01.line234",
+          "meaning": {
+            "kind": "predicate",
+            "value": "line234"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.06",
+      "sourceLine": 108,
+      "meaning": "Independent triple groups",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.independence",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Two distinct independent constraints"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.07",
+      "sourceLine": 108,
+      "meaning": "Off-mechanism finite centre",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.offscreen",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact offscreen xy retained; no clipped substitute"
+          }
+        }
+      ],
+      "limitation": "Finite centre may lie outside mechanism even if inside viewport; offscreen rule related only.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.08",
+      "sourceLine": 108,
+      "meaning": "Infinity represented by direction",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.infinity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Direction indicator, no finite dot"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.09",
+      "sourceLine": 108,
+      "meaning": "Velocity perpendicular to radius",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.velocity",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "v=w J(r-I)"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.11",
+      "sourceLine": 108,
+      "meaning": "Subtract relative fields",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.twist.relative-u",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "u_ji=u_j-u_i"
+          }
+        },
+        {
+          "id": "K04.contract.twist.relative-w",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "w_ji=w_j-w_i"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.16",
+      "sourceLine": 108,
+      "meaning": "Near-parallel not parallel",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Small certified nonzero determinant stays finite geometrically; warning does not define physical class.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.concepts.18",
+      "sourceLine": 108,
+      "meaning": "Predict equal angular rates with nonzero relative translation before reveal",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.assessment.P003.F03.equal-rate-different-field",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Equal angular rates do not imply equal linear fields; relative uniform translation can remain"
+          }
+        }
+      ],
+      "limitation": "Prediction before exposure is a distinct learning action, not the already-known answer.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.explore.03",
+      "sourceLine": 121,
+      "meaning": "Return preserves exposure",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-erasure",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reset undo navigation scale import cannot erase exposure"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.explore.04",
+      "sourceLine": 121,
+      "meaning": "Phase A static previews only",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Immutable F01-F16 cases; no arbitrary input"
+          }
+        }
+      ],
+      "limitation": "Static-only Phase A preview is scope; immutable case data alone does not enforce mode availability.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.explore.05",
+      "sourceLine": 121,
+      "meaning": "Live blocked pending approved owner APIs",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.owner-identity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Recompute and verify both immutable owner snapshots and queries"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.explore.06",
+      "sourceLine": 121,
+      "meaning": "Conceptual tasks no fabricated measurement",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.no-query",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No fake static cursor/playback or conceptual run"
+          }
+        }
+      ],
+      "limitation": "No fabricated conceptual measurement is broader than no fake run.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.solve.01",
+      "sourceLine": 125,
+      "meaning": "Original authored problems not faculty approved",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.scope.rights",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reference review, rights, faculty approval pending"
+          }
+        }
+      ],
+      "limitation": "Original cases and faculty approval are distinct provenance/approval fields.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.solve.02",
+      "sourceLine": 125,
+      "meaning": "SI and display conversion",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.model.world",
+          "meaning": {
+            "kind": "predicate",
+            "value": "SI x right y up CCW; renderer only inverts y"
+          }
+        },
+        {
+          "id": "K04.contract.rubric.scale",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Convert graphical tolerances by scale; analytic fixed"
+          }
+        }
+      ],
+      "limitation": "SI scientific convention distinct from displayed mm conversion.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.solve.04",
+      "sourceLine": 125,
+      "meaning": "Unseen initial answer empty",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-visible-leak",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No target in SVG DOM accessible table caption tooltip or live region"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.solve.05",
+      "sourceLine": 125,
+      "meaning": "Immutable case ID/version",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Immutable F01-F16 cases; no arbitrary input"
+          }
+        }
+      ],
+      "limitation": "Immutable case version separate from case ID.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.solve.06",
+      "sourceLine": 125,
+      "meaning": "No live availability claim",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.owner-identity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Recompute and verify both immutable owner snapshots and queries"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.summary.07",
+      "sourceLine": 154,
+      "meaning": "Distinct parallel vs coincident",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.parallel",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h_w, nonzero xy => parallel distinct"
+          }
+        },
+        {
+          "id": "K04.contract.kennedy.coincidence",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Zero h and valid lines => underdetermined"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.summary.08",
+      "sourceLine": 154,
+      "meaning": "Far finite conditioning",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Far finite location and uncertainty qualification distinct from warning threshold.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.summary.09",
+      "sourceLine": 154,
+      "meaning": "K01 signed cross-check only when admitted",
+      "role": "teaching-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.model.owner-velocity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "K01 sole four-bar velocity owner"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.01",
+      "sourceLine": 205,
+      "meaning": "Exact authored static coordinates",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.static.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Immutable F01-F16 cases; no arbitrary input"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.02",
+      "sourceLine": 205,
+      "meaning": "Geometric diagnostic not physical twist",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.geometry-not-twist",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Geometric intersection not physical centre without proof"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.03",
+      "sourceLine": 205,
+      "meaning": "F11-F16 reserved and faculty approval pending",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.immutable",
+          "meaning": {
+            "kind": "predicate",
+            "value": "F11-F16 immutable reserved cases"
+          }
+        },
+        {
+          "id": "K04.contract.scope.rights",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reference review, rights, faculty approval pending"
+          }
+        }
+      ],
+      "limitation": "Reserve protection and faculty approval independently retained.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.04",
+      "sourceLine": 205,
+      "meaning": "F01-F03/F07 lattice compatibility arithmetic only",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.lengths",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Each length .010-.300 m on 1 mm lattice"
+          }
+        }
+      ],
+      "limitation": "Length lattice arithmetic does not establish owner admission.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.05",
+      "sourceLine": 205,
+      "meaning": "F05 singular teaching not derivative fixture",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.fixture.F05.owner.admission",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Static degenerate outside owner live domain"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.06",
+      "sourceLine": 205,
+      "meaning": "No covert domain expansion",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.no-override",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Inherit K01 outcome without fallback"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.07",
+      "sourceLine": 205,
+      "meaning": "I14 stationary anchor not unique",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.fixture.F07.pair.14.class",
+          "meaning": {
+            "kind": "classification",
+            "value": "nonunique-zero-twist"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.08",
+      "sourceLine": 205,
+      "meaning": "Future comparison at exact owner query",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.owner-identity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Recompute and verify both immutable owner snapshots and queries"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.static.admission.09",
+      "sourceLine": 205,
+      "meaning": "Offline F01 loop comparison not K01 runtime",
+      "role": "static-admission-and-evidence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.model.owner-velocity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "K01 sole four-bar velocity owner"
+          }
+        }
+      ],
+      "limitation": "Offline independent vector comparison is historical scientific evidence, not K01 execution.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.04",
+      "sourceLine": 220,
+      "meaning": "Exact point provenance",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.owner-identity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Recompute and verify both immutable owner snapshots and queries"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.06",
+      "sourceLine": 220,
+      "meaning": "Pin equality",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.pin-residual",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "normalized pin residual <=1e-9"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.07",
+      "sourceLine": 220,
+      "meaning": "Kennedy determinant",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.kennedy.det",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Defined triple centre determinant zero"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.08",
+      "sourceLine": 220,
+      "meaning": "Centre residual",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.twist-residual",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "velocity residual <=1e-10+1e-8 V"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.09",
+      "sourceLine": 220,
+      "meaning": "Finite offviewport",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.offscreen",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact offscreen xy retained; no clipped substitute"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.10",
+      "sourceLine": 220,
+      "meaning": "Zero vector",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.zero",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Zero vector dot plus direction N/A"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.11",
+      "sourceLine": 220,
+      "meaning": "Near-parallel perturbation",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.line-warning",
+          "meaning": {
+            "kind": "predicate",
+            "value": "abs(det)<1e-3 excludes finite drawing grade"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.12",
+      "sourceLine": 220,
+      "meaning": "Exact zero certificates",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.zero-proof",
+          "meaning": {
+            "kind": "symbolic",
+            "value": "Exact zero requires certified proof"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.13",
+      "sourceLine": 220,
+      "meaning": "Unknown owner/invalid/stale blocks grade/export",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.edit",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Edit request identity; stale grade/export blocked"
+          }
+        },
+        {
+          "id": "K04.contract.live.no-override",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Inherit K01 outcome without fallback"
+          }
+        }
+      ],
+      "limitation": "Unknown owner, invalid and stale conditions each independently block grade and export; edit and no-override rules only related.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.17",
+      "sourceLine": 220,
+      "meaning": "No automatic traversal",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.algorithm.no-snap",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No nearest-point or cross-gap recovery"
+          }
+        }
+      ],
+      "limitation": "No automatic traversal is not just no nearest-point recovery.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.19",
+      "sourceLine": 220,
+      "meaning": "Cap failure",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.sampling.cap-failure",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Unsupported, no truncated current result"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.21",
+      "sourceLine": 220,
+      "meaning": "No interpolation",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.algorithm.no-snap",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No nearest-point or cross-gap recovery"
+          }
+        }
+      ],
+      "limitation": "No interpolation is distinct from snapping.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.22",
+      "sourceLine": 220,
+      "meaning": "No cross-branch",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.branch",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Branch +/-1 only, no automatic switch"
+          }
+        }
+      ],
+      "limitation": "No cross-branch batch/traversal separate from allowed branch values.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.23",
+      "sourceLine": 220,
+      "meaning": "Concrete owner inputs and bounds",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.enclosures",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Certified owner coordinate and twist enclosures required"
+          }
+        }
+      ],
+      "limitation": "Concrete owner fixture inputs and enclosure certificates separate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.25",
+      "sourceLine": 220,
+      "meaning": "Actual construction history grade",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.history",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Actual construction history plus numeric/interpretive answer"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.26",
+      "sourceLine": 220,
+      "meaning": "Line/anchor selection",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.drawing.anchor",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Select named given anchors"
+          }
+        }
+      ],
+      "limitation": "Selection of line and selection of anchor separate native interactions.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.27",
+      "sourceLine": 220,
+      "meaning": "Offscreen fit",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.offscreen",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact offscreen xy retained; no clipped substitute"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.28",
+      "sourceLine": 220,
+      "meaning": "Infinity/nonunique captions",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.ui.infinity",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Direction indicator, no finite dot"
+          }
+        },
+        {
+          "id": "K04.contract.drawing.zero",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Nonunique plus explanation"
+          }
+        }
+      ],
+      "limitation": "Infinity caption and nonunique caption separate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.29",
+      "sourceLine": 220,
+      "meaning": "Coincident/undefined lines",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.drawing.coincident",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Underdetermined"
+          }
+        },
+        {
+          "id": "K04.contract.drawing.invalid-line",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Coincident anchors rejected"
+          }
+        }
+      ],
+      "limitation": "Coincident and undefined construction separate native checks.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.30",
+      "sourceLine": 220,
+      "meaning": "Invalid edit/recovery",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.edit",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Edit request identity; stale grade/export blocked"
+          }
+        }
+      ],
+      "limitation": "Invalid edit and recovery distinct scenarios.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.31",
+      "sourceLine": 220,
+      "meaning": "Undo/reset",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.tools.undo",
+          "meaning": {
+            "kind": "predicate",
+            "value": "50-action construction undo cap"
+          }
+        },
+        {
+          "id": "K04.contract.tools.reset",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reset does not erase exposure"
+          }
+        }
+      ],
+      "limitation": "Undo and reset distinct; preserve exposure.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.32",
+      "sourceLine": 220,
+      "meaning": "Visual/nonvisual/export leakage",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-visible-leak",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No target in SVG DOM accessible table caption tooltip or live region"
+          }
+        },
+        {
+          "id": "K04.protection.export-protection",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Protect saved runs export print"
+          }
+        }
+      ],
+      "limitation": "Visual/nonvisual/export paths each require no-leak native evidence.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.33",
+      "sourceLine": 220,
+      "meaning": "Reveal persistence",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.protection.no-erasure",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reset undo navigation scale import cannot erase exposure"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.34",
+      "sourceLine": 220,
+      "meaning": "Keyboard only",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.tools.keyboard",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Keyboard selection and numeric equivalent"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.37",
+      "sourceLine": 220,
+      "meaning": "Table/diagram/query parity",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.single-query",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No renderer/export/assessment physics recalculation"
+          }
+        }
+      ],
+      "limitation": "Single-query ownership is not demonstrated parity of all three surfaces.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.38",
+      "sourceLine": 220,
+      "meaning": "Save/reload",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.save",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Explicit save, failure visible, work usable"
+          }
+        }
+      ],
+      "limitation": "Save and reload independently tested; explicit save alone does not establish persistence.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.39",
+      "sourceLine": 220,
+      "meaning": "Import tamper rejection",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.import",
+          "meaning": {
+            "kind": "predicate",
+            "value": "<=5 MiB, strict schema, re-solve, don't trust imported score"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.40",
+      "sourceLine": 220,
+      "meaning": "No false mastery",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.local-mastery",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Local eligible attempt and intact exposure required"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.42",
+      "sourceLine": 220,
+      "meaning": "Storage failure",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.save",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Explicit save, failure visible, work usable"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.future.tests.43",
+      "sourceLine": 220,
+      "meaning": "Privacy/rights/performance",
+      "role": "future-test-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.evidence.privacy",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No personal data"
+          }
+        },
+        {
+          "id": "K04.contract.scope.rights",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Reference review, rights, faculty approval pending"
+          }
+        }
+      ],
+      "limitation": "Privacy, rights and performance are separate gates; retain existing follow-up correction.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.01",
+      "sourceLine": 236,
+      "meaning": "K1-02/07 policy repair draft only; owner certificates/live blocked",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.conditioning.enclosures",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Certified owner coordinate and twist enclosures required"
+          }
+        }
+      ],
+      "limitation": "Draft policy repair and native owner blockers must remain independently recorded.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.02",
+      "sourceLine": 236,
+      "meaning": "K1-08 exact point policy draft; boundary/seam tests blocked",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.live.cursor",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Exact external cursor, no rounding"
+          }
+        }
+      ],
+      "limitation": "Exact-point policy and boundary/seam test obligations separate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.03",
+      "sourceLine": 236,
+      "meaning": "K1-09 rubric draft; native assessment blocked",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.rubric.history",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Actual construction history plus numeric/interpretive answer"
+          }
+        }
+      ],
+      "limitation": "Draft rubric and native assessment evidence separate.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.04",
+      "sourceLine": 236,
+      "meaning": "K1-10 private ledger/rights blocked",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.scope.source-ledger",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Private ledger reconciliation and visual coverage blocked"
+          }
+        }
+      ],
+      "limitation": "Retain the source-specific occurrence and its own evidence requirement; related target is not a substitute for occurrence-specific proof.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.05",
+      "sourceLine": 236,
+      "meaning": "K1-12 T0/T1/Phase B blocked",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.gate.phaseB",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No Phase B without explicit scope acceptance"
+          }
+        },
+        {
+          "id": "K04.contract.gate.faculty",
+          "meaning": {
+            "kind": "predicate",
+            "value": "Faculty/science/rights/syllabus blocked"
+          }
+        }
+      ],
+      "limitation": "T0, T1 and Phase B each independent authorization.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    },
+    {
+      "id": "K04.gap.gate.K1.08",
+      "sourceLine": 236,
+      "meaning": "No Phase B/merge/CI/deployment/production acceptance",
+      "role": "governance-occurrence",
+      "disposition": "retain-distinct-context; related navigation only",
+      "targetMeanings": [
+        {
+          "id": "K04.contract.gate.phaseB",
+          "meaning": {
+            "kind": "predicate",
+            "value": "No Phase B without explicit scope acceptance"
+          }
+        }
+      ],
+      "limitation": "Phase B, merge, CI, deployment and production acceptance are separate prohibitions.",
+      "approvedEquivalence": false,
+      "statusInheritance": false,
+      "atomicFieldApproval": "pending"
+    }
+  ],
+  "objectiveTraceDispositions": [
+    {
+      "id": "K04.gap.trace.LO1.01",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "A001",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.activity.A001.F01.select-frame",
+        "K04.activity.A001.F01.four-anchors",
+        "K04.activity.A001.F01.six-pairs",
+        "K04.activity.A001.F01.feedback-repeat",
+        "K04.activity.A001.F01.feedback-frame",
+        "K04.activity.A001.F01.save-observation",
+        "K04.activity.A001.F01.five-link-transfer"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.activity.A001.F01.select-frame",
+        "K04.activity.A001.F01.four-anchors",
+        "K04.activity.A001.F01.six-pairs",
+        "K04.activity.A001.F01.feedback-repeat",
+        "K04.activity.A001.F01.feedback-frame",
+        "K04.activity.A001.F01.five-link-transfer"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.activity.A001.F01.save-observation"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.02",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "P001",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14",
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y",
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y",
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.03",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "P002",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14",
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y",
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y",
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.04",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "P007",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P007.F11.pair12",
+        "K04.assessment.P007.F11.pair13",
+        "K04.assessment.P007.F11.pair14",
+        "K04.assessment.P007.F11.pair23",
+        "K04.assessment.P007.F11.pair24",
+        "K04.assessment.P007.F11.pair34",
+        "K04.assessment.P007.F11.anchor12",
+        "K04.assessment.P007.F11.anchor23",
+        "K04.assessment.P007.F11.anchor34",
+        "K04.assessment.P007.F11.anchor14"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P007.F11.pair12",
+        "K04.assessment.P007.F11.pair13",
+        "K04.assessment.P007.F11.pair14",
+        "K04.assessment.P007.F11.pair23",
+        "K04.assessment.P007.F11.pair24",
+        "K04.assessment.P007.F11.pair34",
+        "K04.assessment.P007.F11.anchor12",
+        "K04.assessment.P007.F11.anchor23",
+        "K04.assessment.P007.F11.anchor34",
+        "K04.assessment.P007.F11.anchor14"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.05",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "F01",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F01"
+      ],
+      "objectiveRelevantSubset": [
+        "F01"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.06",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "F02",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F02"
+      ],
+      "objectiveRelevantSubset": [
+        "F02"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO1.07",
+      "objective": "LO1",
+      "sourceLine": 215,
+      "member": "F11",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F11"
+      ],
+      "objectiveRelevantSubset": [
+        "F11"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.01",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "A002",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.activity.A002.F01.predict-I13",
+        "K04.activity.A002.F01.line123",
+        "K04.activity.A002.F01.line134",
+        "K04.activity.A002.F01.place-I13",
+        "K04.activity.A002.F01.line124",
+        "K04.activity.A002.F01.line234",
+        "K04.activity.A002.F01.place-I24",
+        "K04.activity.A002.F01.record-coordinates",
+        "K04.activity.A002.F01.grade-independence",
+        "K04.activity.A002.F01.grade-centre",
+        "K04.activity.A002.F01.feedback-triple",
+        "K04.activity.A002.F01.offsheet-transfer",
+        "K04.activity.A002.F03.predict-parallel",
+        "K04.activity.A002.F03.explain-infinity",
+        "K04.activity.A002.F05.predict-coincident",
+        "K04.activity.A002.F05.explain-information-lost"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.activity.A002.F01.predict-I13",
+        "K04.activity.A002.F01.line123",
+        "K04.activity.A002.F01.line134",
+        "K04.activity.A002.F01.place-I13",
+        "K04.activity.A002.F01.line124",
+        "K04.activity.A002.F01.line234",
+        "K04.activity.A002.F01.place-I24",
+        "K04.activity.A002.F01.record-coordinates",
+        "K04.activity.A002.F01.grade-independence",
+        "K04.activity.A002.F01.grade-centre",
+        "K04.activity.A002.F01.feedback-triple",
+        "K04.activity.A002.F01.offsheet-transfer",
+        "K04.activity.A002.F03.predict-parallel",
+        "K04.activity.A002.F03.explain-infinity",
+        "K04.activity.A002.F05.predict-coincident",
+        "K04.activity.A002.F05.explain-information-lost"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.02",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "P001",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14",
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y",
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14",
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.03",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "P002",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14",
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y",
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14",
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.04",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "P008",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P008.F11.line123",
+        "K04.assessment.P008.F11.line134",
+        "K04.assessment.P008.F11.line124",
+        "K04.assessment.P008.F11.line234",
+        "K04.assessment.P008.F11.I13-x",
+        "K04.assessment.P008.F11.I13-y",
+        "K04.assessment.P008.F11.I24-x",
+        "K04.assessment.P008.F11.I24-y",
+        "K04.assessment.P008.F11.actual-history"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P008.F11.line123",
+        "K04.assessment.P008.F11.line134",
+        "K04.assessment.P008.F11.line124",
+        "K04.assessment.P008.F11.line234",
+        "K04.assessment.P008.F11.I13-x",
+        "K04.assessment.P008.F11.I13-y",
+        "K04.assessment.P008.F11.I24-x",
+        "K04.assessment.P008.F11.I24-y",
+        "K04.assessment.P008.F11.actual-history"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.05",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "F01",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F01"
+      ],
+      "objectiveRelevantSubset": [
+        "F01"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.06",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "F02",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F02"
+      ],
+      "objectiveRelevantSubset": [
+        "F02"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.07",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "F03",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F03"
+      ],
+      "objectiveRelevantSubset": [
+        "F03"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.08",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "F05",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F05"
+      ],
+      "objectiveRelevantSubset": [
+        "F05"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO2.09",
+      "objective": "LO2",
+      "sourceLine": 216,
+      "member": "V04",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "V04.zero",
+        "V04.eps001",
+        "V04.eps1e8",
+        "V04.neg001"
+      ],
+      "objectiveRelevantSubset": [
+        "V04.zero",
+        "V04.eps001",
+        "V04.eps1e8"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [
+        "V04.neg001"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.01",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "A003",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.activity.A003.F01.unaided-check",
+        "K04.activity.A003.F01.predict-sense",
+        "K04.activity.A003.F01.directed-lengths",
+        "K04.activity.A003.F01.ratio",
+        "K04.activity.A003.F01.predict-B",
+        "K04.activity.A003.F01.submit-w3",
+        "K04.activity.A003.F01.submit-w4",
+        "K04.activity.A003.F01.submit-vB-x",
+        "K04.activity.A003.F01.submit-vB-y",
+        "K04.activity.A003.F01.compare-reference",
+        "K04.activity.A003.F01.instantaneous-explanation",
+        "K04.activity.A003.F01.sign-feedback",
+        "K04.activity.A003.F01.frame-feedback",
+        "K04.activity.A003.F02.unseen-practice"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.activity.A003.F01.unaided-check",
+        "K04.activity.A003.F01.predict-sense",
+        "K04.activity.A003.F01.directed-lengths",
+        "K04.activity.A003.F01.ratio",
+        "K04.activity.A003.F01.predict-B",
+        "K04.activity.A003.F01.submit-w3",
+        "K04.activity.A003.F01.submit-w4",
+        "K04.activity.A003.F01.submit-vB-x",
+        "K04.activity.A003.F01.submit-vB-y",
+        "K04.activity.A003.F01.compare-reference",
+        "K04.activity.A003.F01.instantaneous-explanation",
+        "K04.activity.A003.F01.sign-feedback",
+        "K04.activity.A003.F01.frame-feedback",
+        "K04.activity.A003.F02.unseen-practice"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.02",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "P001",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14",
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y",
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P001.F01.ratio",
+        "K04.assessment.P001.F01.w4",
+        "K04.assessment.P001.F01.vA-x",
+        "K04.assessment.P001.F01.vA-y",
+        "K04.assessment.P001.F01.lever-x",
+        "K04.assessment.P001.F01.lever-y",
+        "K04.assessment.P001.F01.Jlever-x",
+        "K04.assessment.P001.F01.Jlever-y",
+        "K04.assessment.P001.F01.w3",
+        "K04.assessment.P001.F01.vB-x",
+        "K04.assessment.P001.F01.vB-y",
+        "K04.assessment.P001.F01.speed",
+        "K04.assessment.P001.F01.common-Q-velocity",
+        "K04.assessment.P001.F01.rotation-sense",
+        "K04.assessment.P001.F01.instantaneous-not-acceleration"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P001.F01.pair-labels",
+        "K04.assessment.P001.F01.anchor12",
+        "K04.assessment.P001.F01.anchor23",
+        "K04.assessment.P001.F01.anchor34",
+        "K04.assessment.P001.F01.anchor14",
+        "K04.assessment.P001.F01.line-OA",
+        "K04.assessment.P001.F01.line-DB",
+        "K04.assessment.P001.F01.I13-x",
+        "K04.assessment.P001.F01.I13-y",
+        "K04.assessment.P001.F01.I24-x",
+        "K04.assessment.P001.F01.I24-y"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.03",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "P002",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14",
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y",
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P002.F02.ratio",
+        "K04.assessment.P002.F02.w4",
+        "K04.assessment.P002.F02.vA-x",
+        "K04.assessment.P002.F02.vA-y",
+        "K04.assessment.P002.F02.w3",
+        "K04.assessment.P002.F02.vB-x",
+        "K04.assessment.P002.F02.vB-y",
+        "K04.assessment.P002.F02.outside-pivot-sign"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P002.F02.anchor12",
+        "K04.assessment.P002.F02.anchor23",
+        "K04.assessment.P002.F02.anchor34",
+        "K04.assessment.P002.F02.anchor14",
+        "K04.assessment.P002.F02.I13-x",
+        "K04.assessment.P002.F02.I13-y",
+        "K04.assessment.P002.F02.I24-x",
+        "K04.assessment.P002.F02.I24-y"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.04",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "P005",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P005.F08.I-x",
+        "K04.assessment.P005.F08.I-y",
+        "K04.assessment.P005.F08.speed",
+        "K04.assessment.P005.F08.downward",
+        "K04.assessment.P005.F07.w3",
+        "K04.assessment.P005.F07.w4",
+        "K04.assessment.P005.F07.I13-x",
+        "K04.assessment.P005.F07.I13-y",
+        "K04.assessment.P005.F07.I24-x",
+        "K04.assessment.P005.F07.I24-y",
+        "K04.assessment.P005.F07.I14-class",
+        "K04.assessment.P005.F07.D-structural-anchor",
+        "K04.assessment.P005.F07.B-zero-direction"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P005.F08.I-x",
+        "K04.assessment.P005.F08.I-y",
+        "K04.assessment.P005.F08.speed",
+        "K04.assessment.P005.F08.downward",
+        "K04.assessment.P005.F07.w3",
+        "K04.assessment.P005.F07.w4",
+        "K04.assessment.P005.F07.I13-x",
+        "K04.assessment.P005.F07.I13-y",
+        "K04.assessment.P005.F07.I24-x",
+        "K04.assessment.P005.F07.I24-y",
+        "K04.assessment.P005.F07.B-zero-direction"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P005.F07.I14-class",
+        "K04.assessment.P005.F07.D-structural-anchor"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.05",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "P006",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P006.F09.u-x",
+        "K04.assessment.P006.F09.u-y",
+        "K04.assessment.P006.F09.w",
+        "K04.assessment.P006.F09.I-x",
+        "K04.assessment.P006.F09.I-y",
+        "K04.assessment.P006.F09.v-x",
+        "K04.assessment.P006.F09.v-y",
+        "K04.assessment.P006.F09.abs2-x",
+        "K04.assessment.P006.F09.abs2-y",
+        "K04.assessment.P006.F09.abs3-x",
+        "K04.assessment.P006.F09.abs3-y",
+        "K04.assessment.P006.F09.swapped-reference"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P006.F09.u-x",
+        "K04.assessment.P006.F09.u-y",
+        "K04.assessment.P006.F09.w",
+        "K04.assessment.P006.F09.I-x",
+        "K04.assessment.P006.F09.I-y",
+        "K04.assessment.P006.F09.v-x",
+        "K04.assessment.P006.F09.v-y",
+        "K04.assessment.P006.F09.abs2-x",
+        "K04.assessment.P006.F09.abs2-y",
+        "K04.assessment.P006.F09.abs3-x",
+        "K04.assessment.P006.F09.abs3-y",
+        "K04.assessment.P006.F09.swapped-reference"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.06",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "P009",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P009.F11.ratio",
+        "K04.assessment.P009.F11.w3",
+        "K04.assessment.P009.F11.w4",
+        "K04.assessment.P009.F11.vB-x",
+        "K04.assessment.P009.F11.vB-y",
+        "K04.assessment.P009.F11.directed-sign",
+        "K04.assessment.P009.F12.w",
+        "K04.assessment.P009.F12.I-x",
+        "K04.assessment.P009.F12.I-y",
+        "K04.assessment.P009.F12.v-x",
+        "K04.assessment.P009.F12.v-y",
+        "K04.assessment.P009.F12.reference-frame"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P009.F11.ratio",
+        "K04.assessment.P009.F11.w3",
+        "K04.assessment.P009.F11.w4",
+        "K04.assessment.P009.F11.vB-x",
+        "K04.assessment.P009.F11.vB-y",
+        "K04.assessment.P009.F11.directed-sign",
+        "K04.assessment.P009.F12.w",
+        "K04.assessment.P009.F12.I-x",
+        "K04.assessment.P009.F12.I-y",
+        "K04.assessment.P009.F12.v-x",
+        "K04.assessment.P009.F12.v-y",
+        "K04.assessment.P009.F12.reference-frame"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.07",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F01",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F01"
+      ],
+      "objectiveRelevantSubset": [
+        "F01"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.08",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F02",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F02"
+      ],
+      "objectiveRelevantSubset": [
+        "F02"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.09",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F08",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F08"
+      ],
+      "objectiveRelevantSubset": [
+        "F08"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.10",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F09",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F09"
+      ],
+      "objectiveRelevantSubset": [
+        "F09"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.11",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F11",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F11"
+      ],
+      "objectiveRelevantSubset": [
+        "F11"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.12",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "F12",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F12"
+      ],
+      "objectiveRelevantSubset": [
+        "F12"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.13",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "V01",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "V01"
+      ],
+      "objectiveRelevantSubset": [
+        "V01"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO3.14",
+      "objective": "LO3",
+      "sourceLine": 217,
+      "member": "V02",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "V02"
+      ],
+      "objectiveRelevantSubset": [
+        "V02"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.01",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "A004",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.activity.A004.F04.predict-motion",
+        "K04.activity.A004.F04.classify-infinite",
+        "K04.activity.A004.F04.explain-direction",
+        "K04.activity.A004.F06.predict-zero",
+        "K04.activity.A004.F06.classify-nonunique",
+        "K04.activity.A004.F06.explain-ambiguity",
+        "K04.activity.A004.F07.stationary-link",
+        "K04.activity.A004.F07.anchor-not-centre",
+        "K04.activity.A004.F08.finite-centre",
+        "K04.activity.A004.F08.signed-velocity",
+        "K04.activity.A004.F09.moving-pair",
+        "K04.activity.A004.F09.absolute-vs-relative"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.activity.A004.F04.predict-motion",
+        "K04.activity.A004.F04.classify-infinite",
+        "K04.activity.A004.F04.explain-direction",
+        "K04.activity.A004.F06.predict-zero",
+        "K04.activity.A004.F06.classify-nonunique",
+        "K04.activity.A004.F06.explain-ambiguity",
+        "K04.activity.A004.F07.stationary-link",
+        "K04.activity.A004.F07.anchor-not-centre",
+        "K04.activity.A004.F08.finite-centre",
+        "K04.activity.A004.F08.signed-velocity",
+        "K04.activity.A004.F09.moving-pair",
+        "K04.activity.A004.F09.absolute-vs-relative"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.02",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "P003",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P003.F03.I13-class",
+        "K04.assessment.P003.F03.I13-direction-x",
+        "K04.assessment.P003.F03.I13-direction-y",
+        "K04.assessment.P003.F03.I24-class",
+        "K04.assessment.P003.F03.I24-direction-x",
+        "K04.assessment.P003.F03.I24-direction-y",
+        "K04.assessment.P003.F03.w3",
+        "K04.assessment.P003.F03.w4",
+        "K04.assessment.P003.F03.vA-x",
+        "K04.assessment.P003.F03.vA-y",
+        "K04.assessment.P003.F03.vB-x",
+        "K04.assessment.P003.F03.vB-y",
+        "K04.assessment.P003.F03.equal-rate-different-field",
+        "K04.assessment.P003.F04.translation-class",
+        "K04.assessment.P003.F04.normal-x",
+        "K04.assessment.P003.F04.normal-y",
+        "K04.assessment.P003.F06.stop-nonunique"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P003.F03.I13-class",
+        "K04.assessment.P003.F03.I13-direction-x",
+        "K04.assessment.P003.F03.I13-direction-y",
+        "K04.assessment.P003.F03.I24-class",
+        "K04.assessment.P003.F03.I24-direction-x",
+        "K04.assessment.P003.F03.I24-direction-y",
+        "K04.assessment.P003.F03.equal-rate-different-field",
+        "K04.assessment.P003.F04.translation-class",
+        "K04.assessment.P003.F04.normal-x",
+        "K04.assessment.P003.F04.normal-y",
+        "K04.assessment.P003.F06.stop-nonunique"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P003.F03.w3",
+        "K04.assessment.P003.F03.w4",
+        "K04.assessment.P003.F03.vA-x",
+        "K04.assessment.P003.F03.vA-y",
+        "K04.assessment.P003.F03.vB-x",
+        "K04.assessment.P003.F03.vB-y"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.03",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "P004",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P004.F10.normal-x",
+        "K04.assessment.P004.F10.normal-y",
+        "K04.assessment.P004.F10.velocity-x",
+        "K04.assessment.P004.F10.velocity-y",
+        "K04.assessment.P004.F10.unoriented-direction",
+        "K04.assessment.P004.F05.coincident-class",
+        "K04.assessment.P004.F05.additional-constraint"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P004.F10.normal-x",
+        "K04.assessment.P004.F10.normal-y",
+        "K04.assessment.P004.F10.velocity-x",
+        "K04.assessment.P004.F10.velocity-y",
+        "K04.assessment.P004.F10.unoriented-direction",
+        "K04.assessment.P004.F05.coincident-class",
+        "K04.assessment.P004.F05.additional-constraint"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.04",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "P005",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P005.F08.I-x",
+        "K04.assessment.P005.F08.I-y",
+        "K04.assessment.P005.F08.speed",
+        "K04.assessment.P005.F08.downward",
+        "K04.assessment.P005.F07.w3",
+        "K04.assessment.P005.F07.w4",
+        "K04.assessment.P005.F07.I13-x",
+        "K04.assessment.P005.F07.I13-y",
+        "K04.assessment.P005.F07.I24-x",
+        "K04.assessment.P005.F07.I24-y",
+        "K04.assessment.P005.F07.I14-class",
+        "K04.assessment.P005.F07.D-structural-anchor",
+        "K04.assessment.P005.F07.B-zero-direction"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P005.F07.w4",
+        "K04.assessment.P005.F07.I14-class",
+        "K04.assessment.P005.F07.D-structural-anchor",
+        "K04.assessment.P005.F07.B-zero-direction"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P005.F08.I-x",
+        "K04.assessment.P005.F08.I-y",
+        "K04.assessment.P005.F08.speed",
+        "K04.assessment.P005.F08.downward",
+        "K04.assessment.P005.F07.w3",
+        "K04.assessment.P005.F07.I13-x",
+        "K04.assessment.P005.F07.I13-y",
+        "K04.assessment.P005.F07.I24-x",
+        "K04.assessment.P005.F07.I24-y"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.05",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "P006",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P006.F09.u-x",
+        "K04.assessment.P006.F09.u-y",
+        "K04.assessment.P006.F09.w",
+        "K04.assessment.P006.F09.I-x",
+        "K04.assessment.P006.F09.I-y",
+        "K04.assessment.P006.F09.v-x",
+        "K04.assessment.P006.F09.v-y",
+        "K04.assessment.P006.F09.abs2-x",
+        "K04.assessment.P006.F09.abs2-y",
+        "K04.assessment.P006.F09.abs3-x",
+        "K04.assessment.P006.F09.abs3-y",
+        "K04.assessment.P006.F09.swapped-reference"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P006.F09.u-x",
+        "K04.assessment.P006.F09.u-y",
+        "K04.assessment.P006.F09.w",
+        "K04.assessment.P006.F09.abs2-x",
+        "K04.assessment.P006.F09.abs2-y",
+        "K04.assessment.P006.F09.abs3-x",
+        "K04.assessment.P006.F09.abs3-y",
+        "K04.assessment.P006.F09.swapped-reference"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [
+        "K04.assessment.P006.F09.I-x",
+        "K04.assessment.P006.F09.I-y",
+        "K04.assessment.P006.F09.v-x",
+        "K04.assessment.P006.F09.v-y"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.06",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "P010",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "K04.assessment.P010.F13.class",
+        "K04.assessment.P010.F13.direction-x",
+        "K04.assessment.P010.F13.direction-y",
+        "K04.assessment.P010.F13.explanation",
+        "K04.assessment.P010.F14.class",
+        "K04.assessment.P010.F14.explanation",
+        "K04.assessment.P010.F15.construction-class",
+        "K04.assessment.P010.F15.explanation",
+        "K04.assessment.P010.F16.class",
+        "K04.assessment.P010.F16.x",
+        "K04.assessment.P010.F16.y",
+        "K04.assessment.P010.F16.exact-algebra-not-drawing"
+      ],
+      "objectiveRelevantSubset": [
+        "K04.assessment.P010.F13.class",
+        "K04.assessment.P010.F13.direction-x",
+        "K04.assessment.P010.F13.direction-y",
+        "K04.assessment.P010.F13.explanation",
+        "K04.assessment.P010.F14.class",
+        "K04.assessment.P010.F14.explanation",
+        "K04.assessment.P010.F15.construction-class",
+        "K04.assessment.P010.F15.explanation",
+        "K04.assessment.P010.F16.class",
+        "K04.assessment.P010.F16.x",
+        "K04.assessment.P010.F16.y",
+        "K04.assessment.P010.F16.exact-algebra-not-drawing"
+      ],
+      "relation": "selected evidence candidates for the objective, not approved scoring targets",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.07",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F03",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F03"
+      ],
+      "objectiveRelevantSubset": [
+        "F03"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.08",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F04",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F04"
+      ],
+      "objectiveRelevantSubset": [
+        "F04"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.09",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F05",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F05"
+      ],
+      "objectiveRelevantSubset": [
+        "F05"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.10",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F06",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F06"
+      ],
+      "objectiveRelevantSubset": [
+        "F06"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.11",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F07",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F07"
+      ],
+      "objectiveRelevantSubset": [
+        "F07"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.12",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F10",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F10"
+      ],
+      "objectiveRelevantSubset": [
+        "F10"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.13",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F13",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F13"
+      ],
+      "objectiveRelevantSubset": [
+        "F13"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.14",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F14",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F14"
+      ],
+      "objectiveRelevantSubset": [
+        "F14"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.15",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F15",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F15"
+      ],
+      "objectiveRelevantSubset": [
+        "F15"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.16",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "F16",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "F16"
+      ],
+      "objectiveRelevantSubset": [
+        "F16"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.17",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "V03",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "V03"
+      ],
+      "objectiveRelevantSubset": [
+        "V03"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    },
+    {
+      "id": "K04.gap.trace.LO4.18",
+      "objective": "LO4",
+      "sourceLine": 218,
+      "member": "V04",
+      "disposition": "retain-literal-objective-membership",
+      "navigationTargets": [
+        "V04.zero",
+        "V04.eps001",
+        "V04.eps1e8",
+        "V04.neg001"
+      ],
+      "objectiveRelevantSubset": [
+        "V04.zero",
+        "V04.eps001",
+        "V04.eps1e8"
+      ],
+      "relation": "case-level reference, not every case field or execution claim",
+      "relatedOnly": [
+        "V04.neg001"
+      ],
+      "statusInheritance": false,
+      "approvedEquivalence": false
+    }
+  ],
+  "traceDiscrepancy": {
+    "source": "131 and 133 explicitly LO2/4; table line 216 omits P003/P004",
+    "existingOverlay": "final-audit/INDEPENDENT-FOLLOWUP-OVERLAY.json",
+    "decision": "retain two proposed additional heading-derived edges without rewriting literal 48 or claiming approval; V04.neg001 is supplemental historical sensitivity input at line 209, not a new literal row-201 input"
+  },
+  "compositeRefinements": [
+    {
+      "id": "K04.gap.scope.01",
+      "sourceLine": 18,
+      "atoms": [
+        "application context",
+        "driving question concerning direction/speed without full polygon"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.07",
+      "sourceLine": 18,
+      "atoms": [
+        "exclude synthesis",
+        "exclude centrode curvature"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.09",
+      "sourceLine": 18,
+      "atoms": [
+        "exclude collision",
+        "exclude dynamics"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.scope.10",
+      "sourceLine": 18,
+      "atoms": [
+        "no CAD inference",
+        "no contact inference",
+        "no manufacturing inference"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.live.roles.03",
+      "sourceLine": 65,
+      "atoms": [
+        "O role",
+        "A role",
+        "B role",
+        "D role consistency with exact owner map"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.static.menu.03",
+      "sourceLine": 70,
+      "atoms": [
+        "eight individually identified static menu cases F03–F10",
+        "draft menu listing not release approval"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.pair.04",
+      "sourceLine": 78,
+      "atoms": [
+        "structural revolute anchor x in m",
+        "structural revolute anchor y in m",
+        "guide normal direction applicable to slider; not current centre"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.01",
+      "sourceLine": 83,
+      "atoms": [
+        "signed v_A.x m/s",
+        "signed v_A.y m/s"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.02",
+      "sourceLine": 83,
+      "atoms": [
+        "signed v_B.x m/s",
+        "signed v_B.y m/s"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.owner.06",
+      "sourceLine": 83,
+      "atoms": [
+        "signed v_A.x/v_A.y/v_B.x/v_B.y differences m/s",
+        "signed w2/w3/w4 differences rad/s",
+        "same query identity"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.diagnostics.01",
+      "sourceLine": 84,
+      "atoms": [
+        "per-quantity S2 validity",
+        "reason for failed quantity"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.output.validity.03",
+      "sourceLine": 86,
+      "atoms": [
+        "null for applicable failed numeric field",
+        "S2 status",
+        "specific reason"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.01",
+      "sourceLine": 110,
+      "atoms": [
+        "equal aspect",
+        "F01 pins and roles",
+        "dimension table"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.02",
+      "sourceLine": 110,
+      "atoms": [
+        "123/134 layer",
+        "124/234 layer",
+        "independent learner geometry"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.03",
+      "sourceLine": 110,
+      "atoms": [
+        "fixed guide and moving block",
+        "translation arrows",
+        "normal infinity indicator"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.04",
+      "sourceLine": 110,
+      "atoms": [
+        "parallel example",
+        "coincident example",
+        "near-parallel example",
+        "coordinate labels"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.05",
+      "sourceLine": 110,
+      "atoms": [
+        "stationary rocker",
+        "structural anchor distinct from nonunique current IC"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.figures.06",
+      "sourceLine": 110,
+      "atoms": [
+        "two moving body fields",
+        "common spatial point"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.01",
+      "sourceLine": 178,
+      "atoms": [
+        "reported Fraction method",
+        "script SHA256",
+        "result SHA256",
+        "reported command and exit status; not re-execution"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.03",
+      "sourceLine": 178,
+      "atoms": [
+        "independently differentiated loop constraints",
+        "separate exact line intersections"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.historical.05",
+      "sourceLine": 178,
+      "atoms": [
+        "reversal",
+        "reflection",
+        "all-stop",
+        "singular",
+        "translation",
+        "near-parallel",
+        "swapped reference"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.05",
+      "sourceLine": 220,
+      "atoms": [
+        "branch",
+        "sign",
+        "reversal"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.35",
+      "sourceLine": 220,
+      "atoms": [
+        "touch",
+        "mobile"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.36",
+      "sourceLine": 220,
+      "atoms": [
+        "viewports",
+        "reflow",
+        "themes"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    },
+    {
+      "id": "K04.gap.future.tests.41",
+      "sourceLine": 220,
+      "atoms": [
+        "production-build browser",
+        "physical device"
+      ],
+      "disposition": "retain parent provenance; split requirements for coordinator mapping; reuse existing atom if exact identity demonstrated",
+      "approvedEquivalence": false,
+      "statusInheritance": false
+    }
+  ],
+  "priorSupplements": "residual-acceptance/CONTEXT-REVIEW.json 73 proposals preserved; overlapping proposals are not counted as novel obligations",
+  "schemaProposal": {
+    "status": "PROPOSED_FOR_EXPLICIT_COORDINATOR_ACCEPTANCE; not schema adoption or full field binding",
+    "authority": "pinned SSOT is normative source; baseline semantic-obligation.schema.json and residual review records are immutable predecessor forms; strict new field rules require ratification",
+    "requiredFields": {
+      "id": "stable semantic identity; never reused for changed meaning",
+      "topic": "K04",
+      "recordKind": "atomic-obligation | source-context | objective-trace | immutable-historical-provenance | evidence-only",
+      "source": "exact commit/blob/path/start/end and source clause discriminator",
+      "semantic": "single proposition/output/predicate plus quantity component or field, reference pair/point/frame/branch/event/case as applicable",
+      "applicability": "explicit static/owner-live/learner-analytic/learner-graphical/display/export/governance context and guard; applicable-valid | applicable-failed | not-applicable | pending-source",
+      "sourceExpectation": "explicit/inherited/derived-from-authored-givens/blocked; provenance preserved separately from reference",
+      "referenceResult": "independent evidence, exact rational/symbolic/certified enclosure/predicate or pending; original evidence selector and actual execution identity",
+      "comparison": "named policy and field-specific units, dimension, budget, rounding, direction/sign convention, guard, proof method and owner; no default fallback",
+      "outputValue": "valid finite typed value only; applicable failed numeric uses null + status/reason; inapplicable physical coordinate omitted; no NaN/Infinity; finite class can survive unavailable coordinate",
+      "evidence": "references to original immutable results by ID; historical reports distinct from independently executed results",
+      "qualification": "separate inventory, independent-reference, native, faculty, rights, syllabus, T1 and release status; no automatic promotion",
+      "relations": "typed related-context/objective-membership/provenance-ref/supersedes/proposed-equivalence; require proof and explicit approval for equivalence",
+      "blockers": "exact failed proposition, evidence required, owner; no silent absence"
+    },
+    "constraints": [
+      "Strict unknown-key rejection, unique IDs and references; per-kind mandatory/forbidden fields; no source expectation copied as executed reference.",
+      "No forced historical equivalence; no inherited verification. New meaning uses new ID; append-only disposition/evidence; conflict blocks promotion.",
+      "Separate construction and physical twist class; source policy vs independently derived physical classification; preserve zero, nonunique, infinity, unresolved and finite-withheld distinctions.",
+      "Schema is a proposed field contract, not implemented JSON Schema/validator or approved manifest."
+    ]
+  },
+  "comparisonPolicy": {
+    "static": "Exact rational equality and exact SI conversion where applicable; exact symbolic expressions or certified outward enclosure for irrational quantities; never use learner tolerance to qualify static science.",
+    "model": "Draft source line 94 atol+1e-8*abs(expected): coordinate 1e-9 m, velocity 1e-10 m/s, rate 1e-10 rad/s, dimensionless ratio/direction 1e-9. Direction cross <=1e-8, unit norm <=1e-9; unoriented sign equivalence. No acceptance without proof/approval.",
+    "live": "Same exact owner cursor/branch/map and snapshot identities, outward enclosures; proof of zero or interval excludes zero; finite class may withhold coordinates; no rounded zero or warning threshold as classifier.",
+    "display": "Separate representation contract: velocity/rate 6 decimals, ratio 4, finite coordinates 2 decimals in mm, infinite direction 4 decimals and angle modulo 180; true zero/no-bearing separate; full SI export.",
+    "learnerAnalytic": "Line 164: display half-last-place plus proposed scientific budget; sign required unless certified zero or tolerance genuinely includes zero; coordinate half-last-place converted from mm to SI.",
+    "learnerGraphical": "Line 164: attachment 0.5 drawing mm, line residual 1 drawing mm, unoriented line angle 1 deg, placement 2 drawing mm plus both residuals; scale conversion; near parallel <1e-3 no finite drawing grade; offsheet inaccessible no grade; infinity modulo 180 within 1 deg; velocity component .005 m/s, angle 2 deg only norm >=.06 m/s; directed ratio bound with |y|>ey and .00005 display allowance.",
+    "behavior": "Exact category/predicate and required actual scenario evidence; no static assertion substituted for native/browser/assessment test.",
+    "approval": "pending; per-field bindings and exact reason-specific validation remain open"
+  },
+  "execution": {
+    "standalone": "NOT_EXECUTED",
+    "runtimeProbe": {
+      "command": "node --version",
+      "version": "v22.16.0",
+      "exitCode": 0
+    },
+    "checkoutProbe": {
+      "command": "git ls-remote https://github.com/cadsanthanam/Theory-of-machines.git HEAD",
+      "exitCode": 128,
+      "result": "Could not resolve host: github.com"
+    },
+    "commands": [
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/reference-pilot.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/verify-k04-inventory.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/continuation/verify-continuation.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/continuation/verify-rational-sqrt.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/closure/verify-problems.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/closure/verify-semantic-revision.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/closure/verify-selected-contracts.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/residual/verify-residual.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/residual/verify-integrated-review.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/final-audit/verify-targeted.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "36801ed4e03d1c86e6d8713922dfcd08141f7112",
+        "command": "node docs/k2-f1-r3c/r1/final-audit/verify-secondary-evidence.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      },
+      {
+        "checkout": "e6ea25c69cdec249a0d56d1c3511cce9335723d1",
+        "command": "node docs/k2-f1-r3c/r1/residual-acceptance/verify-residual-acceptance.mjs",
+        "exitCode": null,
+        "resultIdentity": null
+      }
+    ],
+    "externalEvidence": "Run from exact checkout containing pinned historical commits. Capture node --version, git rev-parse HEAD, each command, stdout/stderr, exit and SHA256. No CI dispatch or deployment."
+  },
+  "acceptance": {
+    "RI01": "PARTIAL — distinct contexts and literal trace edges retained; complete atomic manifest not established",
+    "RI02": "PARTIAL — proposed schema, no adopted strict canonical validator",
+    "RI03": "PARTIAL — immutable provenance policy submitted; explicit acceptance pending",
+    "RI04": "PARTIAL — field-specific units/display distinctions; full approved bindings absent",
+    "RI05": "PARTIAL — applicability guard rules proposed; owner events absent",
+    "RI06": "PARTIAL — comparison modes separated; per-field policy approval absent",
+    "RI07": "PARTIAL — targeted/secondary evidence retained as exact overlays; no new computation or proof promotion",
+    "RI08": "PRIOR_SCOPED_PASS — original challenge literals not recovered",
+    "RI09": "PARTIAL — no new certified transcendental precision",
+    "RI10": "PRIOR_SCOPED_PASS — static distinctions; native owner proof absent",
+    "RI11": "PRIOR_SCOPED_PASS — prior mutation evidence retained; no new replay",
+    "RI12": "PARTIAL — standalone exact checkout unavailable",
+    "K04AtomicCompleteness": "NOT_ATTESTED",
+    "academicInventory": "PARTIAL_NOT_CLOSED",
+    "native": "BLOCKED_NOT_EXECUTED",
+    "faculty": "PENDING",
+    "sourceRights": "PENDING",
+    "syllabus": "PENDING",
+    "T1": "BLOCKED",
+    "phaseB": "NOT_AUTHORIZED",
+    "R3C_A_R2": "NOT_AUTHORIZED"
+  },
+  "blockers": [
+    {
+      "id": "F-RI01",
+      "requirement": "exhaustive independently reviewed canonical atom set; not satisfied by context navigation",
+      "affected": [
+        "K04.gap.LO2.03",
+        "K04.gap.output.prediction.05",
+        "K04.gap.output.owner.06",
+        "K04.gap.future.tests.13",
+        "K04.gap.future.tests.32",
+        "K04.gap.future.tests.37"
+      ],
+      "evidence": "approved source-clause to existing/new atomic field disposition, per conjunct including separate applicable field predicates; composite refinements above remain candidate; no blanket line-coverage certification",
+      "owner": "K04 coordinator and independent academic reviewer"
+    },
+    {
+      "id": "F-TRACE",
+      "requirement": "resolve inconsistent LO2 membership without editing topic SSOT",
+      "affected": [
+        "K04.review.trace.LO2.P003",
+        "K04.review.trace.LO2.P004"
+      ],
+      "evidence": "explicit coordinator decision retaining heading/table distinctions (lines 131,133,216) and objective-specific target mapping; existing follow-up overlay retained",
+      "owner": "coordinator/faculty"
+    },
+    {
+      "id": "F-SCHEMA",
+      "requirement": "strict authoritative record schema and comparison bindings",
+      "affected": [
+        "K04.gap.output.centre.09",
+        "K04.gap.output.validity.03",
+        "K04.gap.output.validity.02",
+        "K04.gap.output.construction.09",
+        "K04.gap.output.centre.07",
+        "K04.gap.output.twist.05"
+      ],
+      "evidence": "ratified discriminated schema, field-specific applicability and comparison modes, separate display/analytic/graphical/native tests with exact error reason; source line 80/86 numeric omission/null distinction",
+      "owner": "coordinator/schema owner"
+    },
+    {
+      "id": "F-RI",
+      "requirement": "original RI01–RI12 precise wording and original negative literals",
+      "affected": [
+        "RI01–RI12",
+        "legacy-challenges.json"
+      ],
+      "evidence": "original instruction artifact or explicit coordinator ratification of reconstructed conditions; scoped historical controls not byte-identical original replay",
+      "owner": "coordinator"
+    },
+    {
+      "id": "F-NODE",
+      "requirement": "standalone exact checkout execution",
+      "affected": [
+        "final-audit/verify-targeted.mjs",
+        "final-audit/verify-secondary-evidence.mjs",
+        "residual/verify-integrated-review.mjs",
+        "residual-acceptance/verify-residual-acceptance.mjs"
+      ],
+      "evidence": "exact git checkout with all required historical objects, node version, per-command exit code and output SHA256; commands below",
+      "owner": "coordinator/local execution operator"
+    },
+    {
+      "id": "F-OWNER",
+      "requirement": "concrete native owner input and derivative qualification",
+      "affected": [
+        "K04.fixture.V05.range.status",
+        "K04.fixture.V05.range.withhold",
+        "K04.fixture.V05.grid.status",
+        "K04.fixture.V05.grid.withhold",
+        "K04.fixture.V05.nonfinite.status",
+        "K04.fixture.V05.nonfinite.withhold",
+        "K04.fixture.V05.branch.status",
+        "K04.fixture.V05.branch.withhold",
+        "K04.fixture.V05.nonclosing.status",
+        "K04.fixture.V05.nonclosing.withhold",
+        "K04.fixture.V05.missing-owner.status",
+        "K04.fixture.V05.missing-owner.withhold",
+        "K04.fixture.V05.cursor-identity.status",
+        "K04.fixture.V05.cursor-identity.withhold",
+        "K04.fixture.V06.tangency.status",
+        "K04.fixture.V06.tangency.withhold",
+        "K04.fixture.V06.coincident.status",
+        "K04.fixture.V06.coincident.withhold",
+        "K04.fixture.V06.near-event.status",
+        "K04.fixture.V06.near-event.withhold",
+        "K04.fixture.V06.adjacent-before.status",
+        "K04.fixture.V06.adjacent-before.withhold",
+        "K04.fixture.V06.adjacent-after.status",
+        "K04.fixture.V06.adjacent-after.withhold",
+        "K04.review.residual.V06.concrete-owner-events-and-branch-inputs-blocked"
+      ],
+      "evidence": "approved M03/K01 exact snapshot and query identities, V05 native validation outcomes, V06 owner-selected event inputs/both branches/adjacent representable coordinates and certified enclosures/exact zero; no synthetic replacement",
+      "owner": "M03/K01 scientific owners"
+    },
+    {
+      "id": "F-FACULTY",
+      "requirement": "T0/T1 faculty, syllabus and source rights",
+      "affected": [
+        "K04.contract.scope.source-ledger",
+        "K04.contract.scope.rights",
+        "K04.contract.gate.T0",
+        "K04.contract.gate.T1",
+        "K04.contract.gate.faculty"
+      ],
+      "evidence": "coordinator private K0 ledger, full incidental-figure reconciliation, reference/rights review, faculty independent approval, syllabus and scope decision",
+      "owner": "coordinator, faculty reviewer, source-rights owner"
+    }
+  ],
+  "limits": [
+    "Existing review records and target meanings inspected; this is not an independently exhaustive atom-by-atom all-source certification. The 140 context dispositions and 48 memberships do not imply every source conjunct has an approved canonical atom.",
+    "Primary objective target subsets are review navigation only, not approved grading allocations. Composite refinements are not presumed novel or promoted.",
+    "All earlier results preserved; no new scientific computations or CI/deployment."
+  ]
+}
