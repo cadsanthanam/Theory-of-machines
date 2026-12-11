@@ -1,0 +1,533 @@
+{
+  "schema": "tomm-final-qualification-and-release",
+  "version": 1,
+  "branch": "integration/mechanisms-final-qualification",
+  "branchUrl": "https://github.com/cadsanthanam/Theory-of-machines/tree/integration/mechanisms-final-qualification",
+  "source": {
+    "implementation": "d6094a6c397cf9275d979174722d0cfbc39e6e4a",
+    "implementationTree": "3057873693a7f8592b83b6f969fced30564d8e86",
+    "qualifiedCommit": "9441e1aab17c9e732d892abb4d56f9caee86dc8e",
+    "qualifiedTree": "0a842aec4dacf94301e742ccfa72b5dfeff18e99",
+    "proposalBlob": "7ad46ed6a6bec3f27ead9fc18746ae1a9e2b6136",
+    "originalDecisionRegisterBlob": "c0d1ebf2997b66b407eb032bb45c0a6ebdd1f6fc",
+    "emptyScopeBlob": "1bd62d5e4c39c896546dac95bc5a6540d9ed0651",
+    "master": {
+      "blob": "92fafb302df890c631cbe05f70ec4aeeccde919b",
+      "sha256": "02235406e63baeeb17f23df2b17894b64d5c394340aca81a3bad4ef45df691ee",
+      "bytes": 92591
+    },
+    "lock": {
+      "blob": "28f7f63639f6538140d44ddc1680db2c64aa0016",
+      "sha256": "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3",
+      "bytes": 177529
+    },
+    "trackedFiles": 891,
+    "fullPinInventory": "forensics/all-tracked-source.json",
+    "sourceIdentities": {
+      "316ab4d4b89492a0643eac963e56d28e73cf1b7a": "a5520feb8d5961eeb8ee6cea76dfa41aab5a345e",
+      "af6e7acb92492aa6110e42be168d52fe910831b8": "301a21be7efbf2b86a17e38bc99dd39540451b39",
+      "b3e4d412f5cbfdc3c92954182e4e3794ca956ff5": "3ea2902b0158395cfe337fd9c9a1582f9e768b86",
+      "d6094a6c397cf9275d979174722d0cfbc39e6e4a": "3057873693a7f8592b83b6f969fced30564d8e86",
+      "9441e1aab17c9e732d892abb4d56f9caee86dc8e": "0a842aec4dacf94301e742ccfa72b5dfeff18e99"
+    },
+    "proposalEntries": 334
+  },
+  "r1": {
+    "status": "PASS",
+    "bytes": 21049902,
+    "sha256": "315a52184a930cb27f2319f76e27abf71c539e9e9d4117c4f9b44368a3b48d67",
+    "manifestSha256": "efc27af055c142703ba0572d6e8c263fe96e393b155e72a259d8d32769fb6969",
+    "checksumInventorySha256": "76e8f96d74cda15ad61f2df27737495db44d27acbb84aca474d0688e46c1955b",
+    "payloads": 193,
+    "archivedVerifier": "PASS",
+    "independentReadback": "forensics/r1-raw-reports.json",
+    "historicalReports": {
+      "production": {
+        "unitFiles": 15,
+        "passedUnitTitles": 71,
+        "browserCollected": 93,
+        "browserExecuted": 93,
+        "browserByEngine": {
+          "chromium": 31,
+          "firefox": 31,
+          "webkit": 31
+        },
+        "buildId": "54f2b6f80a8674b2d5f41fc1b721ba513fd5e350210a595870ceeaa8cf558d73",
+        "artifactCommit": "316ab4d4b89492a0643eac963e56d28e73cf1b7a",
+        "files": 7,
+        "gzipJsCss": 122762
+      },
+      "preview": {
+        "unitFiles": 15,
+        "passedUnitTitles": 71,
+        "browserCollected": 93,
+        "browserExecuted": 93,
+        "browserByEngine": {
+          "chromium": 31,
+          "firefox": 31,
+          "webkit": 31
+        },
+        "buildId": "8bd51679710680b10c3fbcb05a5f72ffd433b35ede849478aae4f5b141b20cf8",
+        "artifactCommit": "316ab4d4b89492a0643eac963e56d28e73cf1b7a",
+        "files": 15,
+        "gzipJsCss": 150018
+      },
+      "candidate": {
+        "unitFiles": 39,
+        "passedUnitTitles": 1274,
+        "browserCollected": 357,
+        "browserExecuted": 357,
+        "browserByEngine": {
+          "chromium": 119,
+          "firefox": 119,
+          "webkit": 119
+        },
+        "buildId": "02c503992415d1391ac8382a5ca973d115cd58f58211516b5e4f3608b66a94a2",
+        "artifactCommit": "11a0e22090aa5fbd52c32acd94f80feaebf5c5bf",
+        "files": 293,
+        "gzipJsCss": 126753
+      }
+    }
+  },
+  "repairs": [
+    "M04 native type/lint import and ordered historical score/capture validation",
+    "Exact archived M04 producer field shapes and capture/response validation with zero credit",
+    "Shared history hydration ordering, scope change and IndexedDB refresh notifications",
+    "M01 archived answer, label, capture purpose and comparison validation",
+    "Exact report/discovery comparison, prerequisite pins, fail-closed candidate entry, native browser and retained distribution verification"
+  ],
+  "technicalAttempts": [
+    {
+      "path": "r2-baseline",
+      "status": "FAIL",
+      "scope": "Original R2, six failed steps"
+    },
+    {
+      "path": "final-technical-evidence",
+      "status": "FAIL",
+      "scope": "First repair checkpoint, four production browser timeouts"
+    },
+    {
+      "path": "qualified-source",
+      "status": "NOT RUN",
+      "partial": true,
+      "containerExit": 137,
+      "completedLedgerSteps": 16,
+      "scope": "Interrupted final-source run had no completed ledger"
+    }
+  ],
+  "academic": {
+    "M01": {
+      "sections": 6,
+      "objectives": 4,
+      "worked": 4,
+      "practice": 4,
+      "assessment": 8,
+      "activities": 4,
+      "ids": [
+        "M01-A001",
+        "M01-A002",
+        "M01-A003",
+        "M01-A004",
+        "M01-P001",
+        "M01-P002",
+        "M01-P003",
+        "M01-P004",
+        "M01-P005",
+        "M01-P006",
+        "M01-P007",
+        "M01-P008",
+        "M01-P009",
+        "M01-P010",
+        "M01-P011",
+        "M01-P012",
+        "M01-P013",
+        "M01-P014",
+        "M01-P015",
+        "M01-P016"
+      ]
+    },
+    "M02throughM08": {
+      "sections": 42,
+      "problems": 90,
+      "activities": 31,
+      "figureUses": 208,
+      "assets": 188
+    },
+    "runtimeClassifications": {
+      "sections": {
+        "study-only": 21,
+        "formative-only": 19,
+        "conditional-mixed": 2
+      },
+      "problems": {
+        "study-only": 21,
+        "formative-only": 63,
+        "study-only-conditional": 6
+      },
+      "activities": {
+        "formative-only": 25,
+        "study-only-conditional": 6
+      },
+      "svgAssets": {
+        "policy-pass-runtime-served": 188
+      }
+    },
+    "itemReadback": "forensics/academic-items.json",
+    "status": "BLOCKED"
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "scope": "Official syllabus and scope",
+      "roles": [
+        "owner",
+        "curriculum reviewer"
+      ],
+      "next": "Supply official course, regulation/year and mapped outcomes. Decide M07/M08 enrichment and prerequisites.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "D2",
+      "scope": "Source completeness, corrections and rights",
+      "roles": [
+        "owner",
+        "rights reviewer"
+      ],
+      "next": "Bind corrected givens, sources and licensed audience to exact manuscript and SVG hashes. Distinguish review from public rights.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "D3",
+      "scope": "Visualization, workload, accessibility and construction scoring",
+      "roles": [
+        "owner",
+        "faculty reviewer",
+        "UX reviewer"
+      ],
+      "next": "Review visualization choices, playback pacing, M08 scoring, physical devices, manual accessibility and learner workload.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "D4",
+      "scope": "Scientific owner contracts, domains, tolerances and dependencies",
+      "roles": [
+        "scientific owner",
+        "independent faculty"
+      ],
+      "next": "Certify exact source/model tuples, numerical limits, M01 pacing, M04 budget and M07 event-side classifications.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "D5",
+      "scope": "Independent academic review",
+      "roles": [
+        "owner",
+        "independent faculty"
+      ],
+      "next": "Return signed item-by-item scientific and instructional dispositions for M01 and 90 problems and 31 activities in M02–M08.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "D6",
+      "scope": "Formal scope, editorial acceptance and integration",
+      "roles": [
+        "coordinator"
+      ],
+      "next": "Record scope and review stage, close M01 F05/Q4 and each predecessor gate, decide any requested release-queue change.",
+      "topics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "manual": {
+    "physicalAndroid": "NOT RUN",
+    "physicalIOS": "NOT RUN",
+    "manualScreenReader": "NOT RUN",
+    "learnerPilotM01": "NOT RUN",
+    "learnerPilotM02": "NOT RUN"
+  },
+  "hosting": {
+    "verified": "2026-12-11T12:55:38.1055496Z",
+    "existingPreview": "https://cadsanthanam.github.io/Theory-of-machines/",
+    "previewCommit": "740e8eedfac968d2dd35eed78ba62cbda9f93566",
+    "rollback": [
+      {
+        "file": "current-preview-v21.zip",
+        "sha256": "1a48331121ad78e0db3eba988fcb2ba8db58807e3916c9c0641e5652ee6d0976",
+        "buildId": "eacaaa7c1c78b27a91760742fce4ac7a2472f063600188bd0bcc29837a16d9f5",
+        "verifiedFiles": 14
+      },
+      {
+        "file": "prior-preview-v20.zip",
+        "sha256": "bfaaf0a7436b28ee084eb7db23e3f3825b5ce1a12b22ea4d66bd1734a8b53034",
+        "buildId": "5c2b365711739eb39ae4dd0042158468c2f450ceaaf9e952d7d7c88babf0e89e",
+        "verifiedFiles": 14
+      }
+    ],
+    "verifiedPublicFiles": 13,
+    "headers": "FAIL",
+    "missing": [
+      "Content-Security-Policy",
+      "X-Content-Type-Options",
+      "Referrer-Policy",
+      "Permissions-Policy"
+    ],
+    "plainDeepURL": 404,
+    "publicPagesConfigurationApi": 404,
+    "raw": "forensics/hosting.json",
+    "alternative": "Static Cloudflare Pages Free with verified response headers and owner-approved routing",
+    "productionURL": null,
+    "productionRollback": null
+  },
+  "authorizedCandidate": {
+    "status": "BLOCKED",
+    "approvedTopics": [],
+    "formalExecution": "NOT RUN",
+    "artifact": null,
+    "approvalFileAndIndependentDigest": "missing"
+  },
+  "release": {
+    "ready": "BLOCKED",
+    "deployment": "NOT RUN",
+    "postDeploymentSmoke": "NOT RUN",
+    "url": null,
+    "protectedBranchesModifiedByThisWork": false,
+    "actionsDispatched": false
+  },
+  "sequence": {
+    "current": "M01 F05 and Q4",
+    "decision": "Retain the Q3 queue. Consecutive M01–M08 release needs an explicit owner reprioritization and prerequisite review."
+  },
+  "checkpoint": "Cumulative run in progress. Terminal ledger pending.",
+  "completedSteps": [
+    {
+      "id": "env-capture",
+      "status": "PASS"
+    },
+    {
+      "id": "formal-admission",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "technical-source",
+      "status": "PASS"
+    },
+    {
+      "id": "r1-evidence-verification",
+      "status": "PASS"
+    },
+    {
+      "id": "admission-regression",
+      "status": "PASS"
+    },
+    {
+      "id": "locked-install",
+      "status": "PASS"
+    },
+    {
+      "id": "verify-toolchain",
+      "status": "PASS"
+    },
+    {
+      "id": "lockfile-hash",
+      "status": "PASS"
+    },
+    {
+      "id": "npm-ls",
+      "status": "PASS"
+    },
+    {
+      "id": "npm-audit",
+      "status": "PASS"
+    },
+    {
+      "id": "check-production",
+      "status": "PASS"
+    },
+    {
+      "id": "vitest-list-production",
+      "status": "PASS"
+    },
+    {
+      "id": "vitest-production",
+      "status": "PASS"
+    },
+    {
+      "id": "build-production",
+      "status": "PASS"
+    },
+    {
+      "id": "verify-dist-production",
+      "status": "PASS"
+    },
+    {
+      "id": "playwright-list-production",
+      "status": "PASS"
+    }
+  ],
+  "nativeQualification": "NOT RUN",
+  "archivedTopicValidators": {
+    "source": "Fresh offline records using actual Git-archived topic producer functions and original validators. No user data or operational candidate composition.",
+    "results": [
+      {
+        "id": "M04",
+        "commit": "fd1ad16c239f844d8ed28b8890dd32fbe32a012a",
+        "originalValidator": "bccdc9d3702b6526cb0e4dddd5b7fbb52419330d",
+        "originalValidation": "PASS",
+        "schema": 1,
+        "contentVersion": "0.1.0-editorial-draft",
+        "originalSha256": "f9ab9ac999394793ca5ec485f632456f8bac11e19de10dc7a0204174ea489dbf",
+        "current": {
+          "supported": true,
+          "historical": true,
+          "assessmentCredit": 0,
+          "summary": "Earlier M04 record — retained without assessment credit."
+        }
+      },
+      {
+        "id": "M05",
+        "commit": "24bea52310bde61347f4fcce2fe83dd4e83c2465",
+        "originalValidator": "f2bbbbfeba0cc0218e0ee6c367db3157b04f2e8f",
+        "originalValidation": "PASS",
+        "schema": 1,
+        "contentVersion": "0.1.0-editorial-draft",
+        "originalSha256": "82b99bcb247c9d256eae75d9f2057611c02bb7d63fe5f22fdb0f9338783483ef",
+        "current": {
+          "supported": true,
+          "historical": true,
+          "assessmentCredit": 0,
+          "summary": "Earlier M05 record — retained without assessment credit."
+        }
+      },
+      {
+        "id": "M06",
+        "commit": "3c78424d175988f17dcec2646707905bd18ee35e",
+        "originalValidator": "a2253a0fa2d8afab0468aa556871acb7bf869850",
+        "originalValidation": "PASS",
+        "schema": 1,
+        "contentVersion": "0.3.1-editorial-draft",
+        "originalSha256": "5c757f2e9658d0850eadb6bb080423d4388a6ce0fa9f9fac37cb5230a8a867b9",
+        "current": {
+          "supported": true,
+          "historical": false,
+          "assessmentCredit": 0,
+          "summary": "Guided practice assistance recorded"
+        }
+      },
+      {
+        "id": "M08",
+        "commit": "dc2b0c40038e9296e890608c94095b4cad9ee133",
+        "originalValidator": "414cab0f3471945c0e5d3ce6843e29bde38f5a29",
+        "originalValidation": "PASS",
+        "schema": 1,
+        "contentVersion": "0.4-b04-revised-draft",
+        "originalSha256": "06a780d2213891ea5cb9fd704eca52dc32c41990783b8ee529ccf8a706340702",
+        "current": {
+          "supported": true,
+          "historical": true,
+          "assessmentCredit": 0,
+          "summary": "Earlier static draft attempt — retained without credit."
+        }
+      }
+    ]
+  },
+  "m04ExactReplay": {
+    "from": "fd1ad16c239f844d8ed28b8890dd32fbe32a012a",
+    "to": "9441e1aab17c9e732d892abb4d56f9caee86dc8e",
+    "specimens": [
+      {
+        "name": "Exact preserved pre-repair assessment file",
+        "originalSha256": "71d551115174d260d218786ee91098f14d2a8c587c9f66a0a423c64992db1f28",
+        "old": "PASS",
+        "new": "PASS",
+        "historical": true,
+        "credit": 0
+      },
+      {
+        "name": "guided",
+        "originalSha256": "6797d62f0db862b7c72f1b2243d9a9b6b91da1b8209ef797351b191998f6a324",
+        "old": "PASS",
+        "new": "PASS",
+        "historical": true,
+        "credit": 0,
+        "alteredScientificCapture": "REJECTED"
+      },
+      {
+        "name": "paused",
+        "originalSha256": "8d8362bb23b8f4e8fe945f133bd68da4efb1eab595853d6f94af5e2999bdc613",
+        "old": "PASS",
+        "new": "PASS",
+        "historical": true,
+        "credit": 0,
+        "alteredScientificCapture": "REJECTED"
+      }
+    ]
+  },
+  "deviceAvailability": {
+    "observedUtc": "2026-12-11T12:57:53.0255406Z",
+    "attachedMobileInterfaces": 0,
+    "adbAvailable": false,
+    "appleDeviceCliAvailable": false,
+    "deviceTest": "NOT RUN"
+  },
+  "archive": null
+}
