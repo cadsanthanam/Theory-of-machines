@@ -51,12 +51,16 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
  const record=validateRecord(raw),d=record.data as Record<string,unknown>;
  if(record.topic!==metadata.title||d.topicId!==metadata.id||typeof d.appCommit!=='string'||!commitPattern.test(d.appCommit)||d.assumptionsId!==assumptionsId||d.independence!=='unverified-formative-only'||d.correctQuestion!==undefined)throw Error('Unsupported M04 evidence version. Original historical records are not migrated or graded.');
  const historicalContent=new Set(['0.1.0-draft','0.1.0','0.1.0-editorial-draft']);
- const historical=d.schemaVersion===schemaVersion&&d.evidenceVersion===evidenceVersion&&d.modelVersion===metadata.modelApiVersion&&typeof d.contentVersion==='string'&&d.contentVersion!==metadata.contentVersion&&historicalContent.has(d.contentVersion);
- if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||(!historical&&d.contentVersion!==metadata.contentVersion))throw Error('Unsupported M04 evidence version. Retain original historical backup for review.');
+ if(d.schemaVersion!==schemaVersion||d.evidenceVersion!==evidenceVersion||d.modelVersion!==metadata.modelApiVersion||typeof d.contentVersion!=='string'||(d.contentVersion!==metadata.contentVersion&&!historicalContent.has(d.contentVersion)))throw Error('Unsupported M04 evidence version. Retain original historical backup for review.');
+ // This producer predates objective IDs and guided assistance fields. Its successor kept the same version tuple.
+ const originalProducer=d.appCommit==='fd1ad16c239f844d8ed28b8890dd32fbe32a012a'&&d.contentVersion==='0.1.0-editorial-draft';
+ const historical=originalProducer||d.contentVersion!==metadata.contentVersion;
  const retained={historical:true,summary:'Earlier M04 record — retained without assessment credit.',rows:[]};
  const rows:[string,string][]=[['Model',metadata.modelApiVersion],['Content',metadata.contentVersion],['Application commit',d.appCommit],['Assessment credit','Formative only; independence is not established'],['Assumptions','Ideal rigid planar links and bilateral joints; no collision, velocity or forces.']];
  if(record.kind==='attempt'){
-  if(!exact(d,[...baseKeys,'problemId','objectiveId','responses','assistance','correct'])||typeof d.problemId!=='string'||!known(d.problemId,false)||d.objectiveId!==objectiveOf[d.problemId]||!flags(d.assistance))throw Error('Invalid attempt evidence.');
+  const keys=[...baseKeys,'problemId','responses','assistance','correct'];
+  if(!originalProducer)keys.push('objectiveId');
+  if(!exact(d,keys)||typeof d.problemId!=='string'||!known(d.problemId,false)||(!originalProducer&&d.objectiveId!==objectiveOf[d.problemId])||!flags(d.assistance))throw Error('Invalid attempt evidence.');
   const id=d.problemId,values=checkedResponses(id,d.responses,false),fields=problemFields[id]!;
   if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
   const correct=completeFields(fields,values);
@@ -71,7 +75,9 @@ export async function inspectNotebookRecord(raw:ReviewRecord):Promise<NotebookPr
   const diagram=poseDiagram(checked.observation,'Single-slider crank inversion pose');
   rows.push(...rowsFor(checked.observation));return {historical:false,summary:'Paused position',rows,csvText:gridCsv(checked.run),...(diagram?{diagrams:[diagram]}:{})};
  }
- if(record.kind==='observation'&&exact(d,[...baseKeys,'activityId','objectiveId','assistance','predictions','captures','responses','correct'])&&typeof d.activityId==='string'&&known(d.activityId,true)&&d.objectiveId===known(d.activityId,true)!.objective&&flags(d.assistance)){
+ const guidedKeys=[...baseKeys,'activityId','predictions','captures','responses','correct'];
+ if(!originalProducer)guidedKeys.push('objectiveId','assistance');
+ if(record.kind==='observation'&&exact(d,guidedKeys)&&typeof d.activityId==='string'&&known(d.activityId,true)&&(originalProducer||(d.objectiveId===known(d.activityId,true)!.objective&&flags(d.assistance)))){
   const id=d.activityId,cases=activityCases[id]!,fields=activityFields[id]!,values=checkedResponses(id,d.responses,true),diagrams:PlanarEvidenceDiagram[]=[];
   if(!Array.isArray(d.predictions)||d.predictions.length!==(id==='M04-A002'?2:1)||d.predictions.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)||!Array.isArray(d.captures)||d.captures.length!==cases.length)throw Error('Incomplete investigation evidence.');
   if(typeof d.correct!=='boolean')throw Error('Invalid saved correctness flag.');
