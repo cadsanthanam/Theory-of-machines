@@ -35,6 +35,7 @@ git diff --exit-code -- package.json package-lock.json
 npm ls --all --json > w1-evidence/dependency-tree.json
 npm audit --audit-level=low --json > w1-evidence/audit.json
 npx --no-install playwright install chromium firefox webkit
+node scripts/verify-native-browsers.mjs > w1-evidence/native-browsers.json
 mv w1-evidence "$out/setup-evidence"
 for mode in production preview; do
   export TOMM_BUILD_MODE="$mode"
@@ -47,6 +48,7 @@ for mode in production preview; do
   rm -rf dist
   npm run build
   npx --no-install playwright test --list --reporter=json > w1-evidence/browser-discovery.json
+  node scripts/verify-ordinary-discovery.mjs w1-evidence/unit-discovery.json w1-evidence/browser-discovery.json > w1-evidence/discovery-verification.json
   npm run test:e2e -- --workers=1
   node scripts/verify-test-reports.mjs
   git diff --exit-code
