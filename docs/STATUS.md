@@ -2,19 +2,13 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
-## Final local qualification · 8 December 2026
+## Final qualification · 12 December 2026
 
-The 11 December run at `9441e1a` passed all 41 technical ledger requirements. A separate strict HTTPS rehearsal then identified an optional dynamic-evaluation probe in the pinned Zod validator on all three browsers. The catalogue now selects Zod’s interpreted validation mode. The ordinary local server applies the same mandatory headers as the candidate server, and bootstrap tests check the headers and browser console in both URL roots. The dependency lock, scientific owners and academic content remain at their qualified identities.
-
-The [final decision and qualification report](FINAL-QUALIFICATION-AND-RELEASE-REPORT.md) and its [machine-readable checkpoint](FINAL-QUALIFICATION-AND-RELEASE.json) identify the evidence and outstanding gates for `9441e1aab17c9e732d892abb4d56f9caee86dc8e`. The exact archived M04 assessment, guided and paused records passed the repaired validator with zero credit. The final ledger, stress readback and archive receipt are pending.
-
-On 11 December the archived M04 producer exposed a version collision. Commit `fd1ad16c239f844d8ed28b8890dd32fbe32a012a` saved complete formative records before objective IDs were added under the same version tuple. The isolated validator now identifies that producer, checks its exact payload and original correctness predicates, re-solves every capture and retains it without credit. A new regression rejects incomplete current records and contradictory historical grades. The cumulative run on `49a510a` completed both ordinary browser suites and seven numerical suites before interruption during the draft unit step. The raw evidence is retained. The next gate is fresh native qualification of the updated source.
-
-Isolated from verified R2 `b3e4d412f5cbfdc3c92954182e4e3794ca956ff5`, tree `3ea2902b0158395cfe337fd9c9a1582f9e768b86`. The original R1 archive passed the pinned verifier for all 193 payloads. Native R2 lint/typecheck failed on the unused M04 import. A focused cumulative draft run also timed out in the M04 notebook regression. After the surgical repair, that test passed in 9.25 seconds. The shared history regression passed all six tests. The next checkpoint is a clean pinned dual-mode run with all seven numerical suites, exact discovery and retained distribution bytes. The operational scope is empty. B06 decisions, M01 F05/Q4 and production hosting remain open.
-
-The first consolidated run at `d20faceec987b3fbd56d1d7dcd0c29e8a0c2618e` passed 1,274 draft unit tests, seven numerical suites and 93 preview browser executions. Four production browser timeouts under concurrent host load failed the cumulative gate. Native draft browser discovery collected 357 executions. On 9 December the archived M01 producers at `740e8eed` and `9c6b7a5e` confirmed the required grading, comparison and captured-pose predicates for early notebooks. WP03 extends the isolated M01 repair to the record validator and its existing regression. The M01 specification, model, lesson and test titles retain their R2 identities. The next check is an uncontended, one-worker cumulative run.
+Source `bcd360ec7fa1f2147e183ede9fbbfc59df358750` (tree `7d2379053882c554548fdffe086a5a6910ce8be0`) passed the clean pinned technical ledger. Production and preview each passed 72 unit titles and 93 browser executions. Draft technical qualification passed 1,275 unit titles and seven numerical suites. The formal scope is empty. Production is **BLOCKED** by D1–D6, M01 F05/Q4, performance, physical/manual evaluation and hosting. The existing public site is the v2.1 design preview. No deployment was performed. The next permissible action is the source-bound decision and qualification procedure in the [final report](FINAL-QUALIFICATION-AND-RELEASE-REPORT.md). The [machine record](FINAL-QUALIFICATION-AND-RELEASE.json) identifies the persistent evidence archive with SHA-256 `fead1dc99aa6bcd94b5f62b8ca094dd62b8dfdba8ba57d8434cdbbd9f2dc7c8b`.
 
 ## Verified baseline (3 December 2026)
+
+The dated checkpoints below preserve the evidence and open questions at each stage. The final qualification above records the current test results and release decision.
 
 | Item | Identity / state |
 |---|---|
@@ -37,7 +31,7 @@ The first consolidated run at `d20faceec987b3fbd56d1d7dcd0c29e8a0c2618e` passed 
 - The lock is established for the current baseline; future dependency changes require reviewed resolution, locked install and regression. Historical audit and source documents do not confer current approval.
 - Private source originals are not in Git; request cleared source material from the owner when needed. Do not reconstruct missing content or claim review of unavailable sources.
 
-## Next permissible work
+## 3 December 2026 handoff
 
 Owner reports successful Windows local setup and browser launch on 3 December 2026. This verifies the interactive local setup only, not full dual-mode qualification or an explicit visual freeze. Reconcile M01 topic SSOT with master v0.9 and approved science/rights, complete applicable shared requirements and execute Q4. No M02 implementation before the preceding gate. Local-first operational setup does not imply completed platform or academic qualification.
 

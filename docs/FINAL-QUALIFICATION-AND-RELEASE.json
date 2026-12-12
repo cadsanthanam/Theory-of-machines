@@ -4,11 +4,11 @@
   "branch": "integration/mechanisms-final-qualification",
   "branchUrl": "https://github.com/cadsanthanam/Theory-of-machines/tree/integration/mechanisms-final-qualification",
   "source": {
-    "implementation": "d6094a6c397cf9275d979174722d0cfbc39e6e4a",
-    "implementationTree": "3057873693a7f8592b83b6f969fced30564d8e86",
-    "qualifiedCommit": "9441e1aab17c9e732d892abb4d56f9caee86dc8e",
-    "qualifiedTree": "0a842aec4dacf94301e742ccfa72b5dfeff18e99",
-    "proposalBlob": "7ad46ed6a6bec3f27ead9fc18746ae1a9e2b6136",
+    "implementation": "1244e67114e4a55ac4d9137b300889d109f9e1e9",
+    "implementationTree": "bd384a8a5ce129c48823bca1bde50cdfae33e4a2",
+    "qualifiedCommit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+    "qualifiedTree": "7d2379053882c554548fdffe086a5a6910ce8be0",
+    "proposalBlob": "1575e5ff122be6d3e62aec83715d28c4c56c1813",
     "originalDecisionRegisterBlob": "c0d1ebf2997b66b407eb032bb45c0a6ebdd1f6fc",
     "emptyScopeBlob": "1bd62d5e4c39c896546dac95bc5a6540d9ed0651",
     "master": {
@@ -21,13 +21,15 @@
       "sha256": "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3",
       "bytes": 177529
     },
-    "trackedFiles": 891,
+    "trackedFiles": 893,
     "fullPinInventory": "forensics/all-tracked-source.json",
     "sourceIdentities": {
       "316ab4d4b89492a0643eac963e56d28e73cf1b7a": "a5520feb8d5961eeb8ee6cea76dfa41aab5a345e",
       "af6e7acb92492aa6110e42be168d52fe910831b8": "301a21be7efbf2b86a17e38bc99dd39540451b39",
       "b3e4d412f5cbfdc3c92954182e4e3794ca956ff5": "3ea2902b0158395cfe337fd9c9a1582f9e768b86",
-      "d6094a6c397cf9275d979174722d0cfbc39e6e4a": "3057873693a7f8592b83b6f969fced30564d8e86",
+      "1244e67114e4a55ac4d9137b300889d109f9e1e9": "bd384a8a5ce129c48823bca1bde50cdfae33e4a2",
+      "bcd360ec7fa1f2147e183ede9fbbfc59df358750": "7d2379053882c554548fdffe086a5a6910ce8be0",
+      "49a510a56bdf51d386d250d8088a5e047285318c": "a7d75c500528f93898c37fd7853a5a0a480c0a78",
       "9441e1aab17c9e732d892abb4d56f9caee86dc8e": "0a842aec4dacf94301e742ccfa72b5dfeff18e99"
     },
     "proposalEntries": 334
@@ -94,7 +96,8 @@
     "Exact archived M04 producer field shapes and capture/response validation with zero credit",
     "Shared history hydration ordering, scope change and IndexedDB refresh notifications",
     "M01 archived answer, label, capture purpose and comparison validation",
-    "Exact report/discovery comparison, prerequisite pins, fail-closed candidate entry, native browser and retained distribution verification"
+    "Exact report/discovery comparison, prerequisite pins, fail-closed candidate entry, native browser and retained distribution verification",
+    "Select the pinned schema validator’s interpreted mode and verify the mandatory HTTP headers and startup CSP in the ordinary browser suites."
   ],
   "technicalAttempts": [
     {
@@ -114,6 +117,26 @@
       "containerExit": 137,
       "completedLedgerSteps": 16,
       "scope": "Interrupted final-source run had no completed ledger"
+    },
+    {
+      "path": "final-clean",
+      "status": "NOT RUN",
+      "partial": true,
+      "source": "49a510a56bdf51d386d250d8088a5e047285318c",
+      "scope": "Both ordinary modes and seven numerical suites passed before interruption during draft unit execution."
+    },
+    {
+      "path": "previous-9441e1a/final-qualified",
+      "source": "9441e1aab17c9e732d892abb4d56f9caee86dc8e",
+      "status": "PASS",
+      "supplementalHttpsStatus": "FAIL",
+      "scope": "The technical ledger completed. The separate HTTPS rehearsal found a schema-library evaluation probe on twelve navigations. Its raw reports and pre-repair distributions were preserved."
+    },
+    {
+      "path": "final-qualified",
+      "status": "PASS",
+      "source": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+      "oneWorker": true
     }
   ],
   "academic": {
@@ -174,7 +197,16 @@
       }
     },
     "itemReadback": "forensics/academic-items.json",
-    "status": "BLOCKED"
+    "status": "BLOCKED",
+    "figures": {
+      "scope": "Offline render and visual inspection of the original instructional figures",
+      "status": "PASS",
+      "pinnedAssets": 188,
+      "contactSheets": 14,
+      "externalRequests": 0,
+      "raw": "forensics/figures/readback.json",
+      "facultyAcceptance": "BLOCKED"
+    }
   },
   "decisions": [
     {
@@ -303,7 +335,14 @@
     "physicalIOS": "NOT RUN",
     "manualScreenReader": "NOT RUN",
     "learnerPilotM01": "NOT RUN",
-    "learnerPilotM02": "NOT RUN"
+    "learnerPilotM02": "NOT RUN",
+    "deviceAvailability": {
+      "observedUtc": "2026-12-11T12:57:53.0255406Z",
+      "attachedMobileInterfaces": 0,
+      "adbAvailable": false,
+      "appleDeviceCliAvailable": false,
+      "deviceTest": "NOT RUN"
+    }
   },
   "hosting": {
     "verified": "2026-12-11T12:55:38.1055496Z",
@@ -336,7 +375,28 @@
     "raw": "forensics/hosting.json",
     "alternative": "Static Cloudflare Pages Free with verified response headers and owner-approved routing",
     "productionURL": null,
-    "productionRollback": null
+    "productionRollback": null,
+    "localPreviewRollback": {
+      "status": "PASS",
+      "stages": [
+        {
+          "buildId": "eacaaa7c1c78b27a91760742fce4ac7a2472f063600188bd0bcc29837a16d9f5",
+          "commit": "740e8eedfac968d2dd35eed78ba62cbda9f93566",
+          "files": 13
+        },
+        {
+          "buildId": "5c2b365711739eb39ae4dd0042158468c2f450ceaaf9e952d7d7c88babf0e89e",
+          "commit": "937267dc3765abff2743c5b18696c397561b1156",
+          "files": 13
+        },
+        {
+          "buildId": "eacaaa7c1c78b27a91760742fce4ac7a2472f063600188bd0bcc29837a16d9f5",
+          "commit": "740e8eedfac968d2dd35eed78ba62cbda9f93566",
+          "files": 13
+        }
+      ],
+      "raw": "forensics/preview-rollback.json"
+    }
   },
   "authorizedCandidate": {
     "status": "BLOCKED",
@@ -357,74 +417,825 @@
     "current": "M01 F05 and Q4",
     "decision": "Retain the Q3 queue. Consecutive M01–M08 release needs an explicit owner reprioritization and prerequisite review."
   },
-  "checkpoint": "Cumulative run in progress. Terminal ledger pending.",
-  "completedSteps": [
-    {
-      "id": "env-capture",
-      "status": "PASS"
+  "verdict": {
+    "sourceRepairs": "PASS",
+    "nativeTechnicalQualification": "PASS",
+    "formalCandidateQualification": "BLOCKED",
+    "academicAcceptance": "BLOCKED",
+    "productionReady": "BLOCKED",
+    "productionDeployedAndVerified": "NOT RUN"
+  },
+  "observed": "2026-12-11T18:23:26.585Z",
+  "ledger": {
+    "mode": "technical",
+    "archiveSupplied": true,
+    "expected": 41,
+    "recorded": 41,
+    "status": "TECHNICAL_PASS_ADMISSION_BLOCKED",
+    "failures": [],
+    "summaryCounts": {
+      "PASS": 39,
+      "FAIL": 0,
+      "BLOCKED": 2,
+      "NOT RUN": 10
     },
-    {
-      "id": "formal-admission",
-      "status": "BLOCKED"
+    "raw": "final-qualified/dispositions.jsonl"
+  },
+  "native": {
+    "modeReports": {
+      "production": {
+        "unitFiles": 15,
+        "passedUnitTitles": 72,
+        "browserCollected": 93,
+        "browserExecuted": 93,
+        "browserByEngine": {
+          "chromium": 31,
+          "firefox": 31,
+          "webkit": 31
+        },
+        "routeVisits": 1872,
+        "reflowChecks": 180,
+        "routeErrors": 0,
+        "routeFailedRequests": 0,
+        "routeExternalRequests": 0,
+        "buildId": "e4ac14a1e504de9b1d64367b0ba6c250c68194bfade5c46c03f76a897cd857a7",
+        "artifactCommit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+        "files": 7,
+        "gzipJsCss": 122869,
+        "artifactSha256": "df585d7f9cd7902b1777c2ff2b69f132dfdfb349e5123f2570f8123a62e215c9"
+      },
+      "preview": {
+        "unitFiles": 15,
+        "passedUnitTitles": 72,
+        "browserCollected": 93,
+        "browserExecuted": 93,
+        "browserByEngine": {
+          "chromium": 31,
+          "firefox": 31,
+          "webkit": 31
+        },
+        "routeVisits": 1872,
+        "reflowChecks": 180,
+        "routeErrors": 0,
+        "routeFailedRequests": 0,
+        "routeExternalRequests": 0,
+        "buildId": "76532a9503b727d6341bcd6af90a3ddcc1e16badc97cb7f240c94166512c58c2",
+        "artifactCommit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+        "files": 15,
+        "gzipJsCss": 150258,
+        "artifactSha256": "e779dc98121238d838af3787b5d4ea0e1883fa53cb3292e959fd1fca6782cb5e"
+      },
+      "candidate": {
+        "unitFiles": 39,
+        "passedUnitTitles": 1275,
+        "browserCollected": 357,
+        "browserExecuted": 0,
+        "browserStatus": "BLOCKED"
+      }
     },
-    {
-      "id": "technical-source",
-      "status": "PASS"
+    "versions": {
+      "node": "v24.23.0",
+      "npm": "11.21.3",
+      "tsc": "Version 5.9.3",
+      "python3": "Python 3.12.3",
+      "playwright": "Version 1.65.2",
+      "browsers": [
+        ".links",
+        "chromium-1255",
+        "chromium_headless_shell-1255",
+        "ffmpeg-1013",
+        "firefox-1572",
+        "webkit-2388"
+      ]
     },
-    {
-      "id": "r1-evidence-verification",
-      "status": "PASS"
+    "browserBinaries": {
+      "chromium": {
+        "revision": "1255",
+        "version": "159.0.8154.6",
+        "executable": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+      },
+      "firefox": {
+        "revision": "1572",
+        "version": "159.0",
+        "executable": "/root/.cache/ms-playwright/firefox-1572/firefox/firefox"
+      },
+      "webkit": {
+        "revision": "2388",
+        "version": "27.2",
+        "executable": "/root/.cache/ms-playwright/webkit-2388/pw_run.sh"
+      }
     },
-    {
-      "id": "admission-regression",
-      "status": "PASS"
-    },
-    {
-      "id": "locked-install",
-      "status": "PASS"
-    },
-    {
-      "id": "verify-toolchain",
-      "status": "PASS"
-    },
-    {
-      "id": "lockfile-hash",
-      "status": "PASS"
-    },
-    {
-      "id": "npm-ls",
-      "status": "PASS"
-    },
-    {
-      "id": "npm-audit",
-      "status": "PASS"
-    },
-    {
-      "id": "check-production",
-      "status": "PASS"
-    },
-    {
-      "id": "vitest-list-production",
-      "status": "PASS"
-    },
-    {
-      "id": "vitest-production",
-      "status": "PASS"
-    },
-    {
-      "id": "build-production",
-      "status": "PASS"
-    },
-    {
-      "id": "verify-dist-production",
-      "status": "PASS"
-    },
-    {
-      "id": "playwright-list-production",
-      "status": "PASS"
+    "admissionLedgerAndReportTests": 48,
+    "rawRoot": "final-qualified/",
+    "rawPayloads": 168,
+    "allTitlesAndArchiveMembersChecked": true,
+    "routeVisits": 3744,
+    "roots": [
+      "/",
+      "/Theory-of-machines/"
+    ],
+    "reflowChecks": 360,
+    "policyTestResults": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
     }
-  ],
-  "nativeQualification": "NOT RUN",
+  },
+  "topics": {
+    "M01": {
+      "name": "Links and joints",
+      "applicability": "Six joint models, planar and spatial transforms, relative poses, 600 seeded/boundary comparisons with the quaternion oracle and the original learning/capture predicates.",
+      "next": "Confirm projected diagrams, display pacing, all four objectives and F05/Q4.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "fe4db568e40ee0f03a019b0f87f4fe4b687c2698",
+      "contentVersion": "0.2.0",
+      "ownedModels": [
+        {
+          "modelId": "relative-joint-pose",
+          "version": "0.1.0"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [],
+      "sourceEntries": 10,
+      "unitFiles": 5,
+      "browserFiles": 0,
+      "prerequisiteBrowserFiles": 3,
+      "academicInventory": {
+        "sections": 6,
+        "objectives": 4,
+        "worked": 4,
+        "practice": 4,
+        "assessment": 8,
+        "activities": 4,
+        "ids": [
+          "M01-A001",
+          "M01-A002",
+          "M01-A003",
+          "M01-A004",
+          "M01-P001",
+          "M01-P002",
+          "M01-P003",
+          "M01-P004",
+          "M01-P005",
+          "M01-P006",
+          "M01-P007",
+          "M01-P008",
+          "M01-P009",
+          "M01-P010",
+          "M01-P011",
+          "M01-P012",
+          "M01-P013",
+          "M01-P014",
+          "M01-P015",
+          "M01-P016"
+        ]
+      }
+    },
+    "M02": {
+      "name": "Mobility and mechanisms",
+      "applicability": "Original isolated scientific suite and versioned replay, planar counts, common-pin equivalence, disconnected and exceptional cases, protected answers.",
+      "next": "Approve counting and nominal/instantaneous scope and the protected answer key.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "a3a9c5122030a442df511a12006a3c0737f03818",
+      "contentVersion": "0.5.0-editorial-draft",
+      "ownedModels": [
+        {
+          "modelId": "planar-mobility-count",
+          "version": "0.2.0-draft"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [
+        "M01"
+      ],
+      "sourceEntries": 70,
+      "unitFiles": 6,
+      "browserFiles": 3,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 16,
+        "activities": 4,
+        "figureUses": 39,
+        "assets": 53
+      }
+    },
+    "M03": {
+      "name": "Four-bar chain and inversions",
+      "applicability": "Exact lattice 1.3.0-draft, both branches, closure/reachability, event sides and sampled paths. Independent 80-decimal reference.",
+      "next": "Accept the sole discrete geometry owner and its tolerances. Continuous guidance requires a separate owner contract.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "76b395ade1cbac09649169ad58dec5673f7bc3c2",
+      "contentVersion": "0.9.0-draft",
+      "ownedModels": [
+        {
+          "modelId": "M03-planar-four-bar-exact",
+          "version": "1.3.0-draft"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "sourceEntries": 25,
+      "unitFiles": 3,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 10,
+        "activities": 4,
+        "figureUses": 14,
+        "assets": 14
+      }
+    },
+    "M04": {
+      "name": "Single-slider crank inversions",
+      "applicability": "Four RRRP inversions, 120-decimal oracle, enclosures, event aliases, infeasibility and equality cases. F21 uses run admission.",
+      "next": "Decide certified performance domain and heavy-case progress/cancel. Approve F08/F25 and all four inversions.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "6242db83232fc8055db885404c2180d6a7779607",
+      "contentVersion": "0.1.0-editorial-draft",
+      "ownedModels": [
+        {
+          "modelId": "m04-rrrp-position",
+          "version": "0.1.0"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "sourceEntries": 27,
+      "unitFiles": 5,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 21,
+        "activities": 4,
+        "figureUses": 22,
+        "assets": 16
+      }
+    },
+    "M05": {
+      "name": "Quick-return mechanisms",
+      "applicability": "Crank-slotted lever and Whitworth, signed cut/return, exact and rounded inverse designs, independent solutions and concurrent learning interactions.",
+      "next": "Approve the corrected F-W1 case and timing/rounding conventions.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "5ec3b21c2f4f2f724cf41dc8b8f41b7f2d6b6117",
+      "contentVersion": "0.1.0-editorial-draft",
+      "ownedModels": [
+        {
+          "modelId": "M05-CSL",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "M05-WH",
+          "version": "0.1.0"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02",
+        "M04"
+      ],
+      "sourceEntries": 35,
+      "unitFiles": 3,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 9,
+        "activities": 3,
+        "figureUses": 27,
+        "assets": 25
+      }
+    },
+    "M06": {
+      "name": "Double-slider inversions",
+      "applicability": "Trammel, Scotch yoke and Oldham, signed angular motion, zero offset, standstill and the e/2 analytical relationship.",
+      "next": "Resolve original source intake, scientific interpretation, diagrams and permissions.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "cc13c83b6417cd31442a149a06767e69259b8b9e",
+      "contentVersion": "0.3.1-editorial-draft",
+      "ownedModels": [
+        {
+          "modelId": "m06-trammel",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "m06-yoke",
+          "version": "0.1.0"
+        },
+        {
+          "modelId": "m06-oldham",
+          "version": "0.1.0"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "sourceEntries": 32,
+      "unitFiles": 3,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 10,
+        "activities": 4,
+        "figureUses": 27,
+        "assets": 22
+      }
+    },
+    "M07": {
+      "name": "Special linkages",
+      "applicability": "Watt geometry delegated to the exact M03 lattice, cold/warm owner identity, Peaucellier, toggle, steering and sampled-row acceptance.",
+      "next": "Approve enrichment status, Watt prerequisite, excluded diagnostic rows and event/force policy.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "b1b37d1cc6ab51ac75bd86804d36cc2324320997",
+      "contentVersion": "0.4.0-editorial-draft",
+      "ownedModels": [
+        {
+          "modelId": "M07-watt-path",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-peaucellier-path",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-knee-toggle",
+          "version": "0.1.0-draft"
+        },
+        {
+          "modelId": "M07-ideal-steering",
+          "version": "0.1.0-draft"
+        }
+      ],
+      "dependencies": [
+        {
+          "topicId": "M03",
+          "modelId": "M03-planar-four-bar-exact",
+          "apiVersion": "1.3.0-draft"
+        }
+      ],
+      "prerequisites": [
+        "M02",
+        "M03"
+      ],
+      "sourceEntries": 24,
+      "unitFiles": 7,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 12,
+        "activities": 4,
+        "figureUses": 27,
+        "assets": 14
+      }
+    },
+    "M08": {
+      "name": "Mechanism synthesis",
+      "applicability": "Static two- and three-position synthesis, rank, degeneracy, construction scoring, measurements and evidence export.",
+      "next": "Approve static-only scope, scoring and conditional items. Continuous four-bar guidance remains excluded.",
+      "technicalScope": "PASS",
+      "independentFacultyAcceptance": "BLOCKED",
+      "academicAcceptance": "BLOCKED",
+      "production": "BLOCKED",
+      "topicTree": "cd8bee72ce44bc3ca3a4592a85d067e04eeae08b",
+      "contentVersion": "0.4-b04-revised-draft",
+      "ownedModels": [
+        {
+          "modelId": "M08-dyad2-exact",
+          "version": "0.4-draft"
+        },
+        {
+          "modelId": "M08-dyad3-exact",
+          "version": "0.4-draft"
+        }
+      ],
+      "dependencies": [],
+      "prerequisites": [],
+      "sourceEntries": 57,
+      "unitFiles": 7,
+      "browserFiles": 2,
+      "prerequisiteBrowserFiles": 0,
+      "academicInventory": {
+        "sections": 6,
+        "problems": 12,
+        "activities": 8,
+        "figureUses": 52,
+        "assets": 44
+      }
+    }
+  },
+  "numerical": {
+    "M02": {
+      "checks": 3360,
+      "replay": {
+        "cases": 23,
+        "problems": 12,
+        "workedRejected": 4,
+        "evidence": 3,
+        "negative": 5
+      }
+    },
+    "M03": {
+      "reference": "Reference fixture check passed {\n  seed: 20261202,\n  randomChainsAttempted: 300,\n  admissibleChains: 265,\n  domainComparisons: 2120,\n  interiorPoseComparisons: 12720,\n  maxClosureM: 1.0196288258157437e-15,\n  maxDifferenceM: 1.587496873627751e-15,\n  maxAngleDifferenceRad: 7.738254481637341e-14\n}",
+      "edges": "edge checks passed {\n  edgeQueries: 60,\n  maxResidualM: 2.1316282072803006e-17,\n  gridCases: 5,\n  gridComparisons: 5426,\n  gridSizes: [\n    { rolesMm: [Array], sizes: [Array] },\n    { rolesMm: [Array], sizes: [Array] },\n    { rolesMm: [Array], sizes: [Array] },\n    { rolesMm: [Array], sizes: [Array] },\n    { rolesMm: [Array], sizes: [Array] }\n  ]\n}",
+      "python": {
+        "scope": "Interior and near-boundary comparison of proposed floating-point factors against independent 80-decimal mpmath bearing/cosine-law reference; not production implementation.",
+        "seed": 20261202,
+        "randomChainsAttempted": 120,
+        "geometrySets": 114,
+        "poseComparisons": 4104,
+        "maxCoordinateErrorM": 3.94177467393486e-12,
+        "maxTransmissionAngleErrorRad": 4.888834365033435e-11,
+        "maxClosureResidualM": 3.979039320256561e-16,
+        "worstCoordinateCase": {
+          "rolesMm": [
+            135,
+            146,
+            130,
+            144
+          ],
+          "thetaRad": 6.2214894208735245,
+          "branch": 1,
+          "positionErrorM": 3.94177467393486e-12
+        },
+        "python": "3.12.3",
+        "mpmath": "1.2.1"
+      },
+      "assertions": {
+        "fixtureChecks": 3616,
+        "wattChecks": 30168,
+        "sessionChecks": 64,
+        "learningChecks": 89
+      }
+    },
+    "M04": {
+      "ref": {
+        "records": 141,
+        "runCount": 40,
+        "counts": {
+          "fields": 2109,
+          "status": 267,
+          "policy": 22,
+          "unavailableRunFields": 33,
+          "conditional": 1,
+          "adjacent": 16,
+          "unadmittedPolicyDeferred": 1
+        },
+        "elapsedMs": 9976,
+        "rows": 141
+      },
+      "hpRes": {
+        "poseCases": 8,
+        "fields": 124,
+        "bounds": 124,
+        "eventEnclosures": 12,
+        "aliases": 12,
+        "runCount": 10,
+        "elapsedMs": 2679
+      },
+      "topo": {
+        "checks": 245
+      }
+    },
+    "M05": {
+      "counts": {
+        "science": 274747,
+        "admission": 58,
+        "properties": 192,
+        "learning/evidence": 119,
+        "key audit": 135,
+        "session": 7
+      },
+      "validCases": 35,
+      "referenceQueries": 241,
+      "gridQueries": 88491,
+      "maxClosure": 6.661338147750939e-16,
+      "maxOracleError": 1.4397271087773018e-16
+    },
+    "M06": {
+      "ref": {
+        "counts": {
+          "inventory": 7,
+          "fixture-status": 62,
+          "fixture-run": 428,
+          "fixture-query": 1009,
+          "quantity-validity": 155,
+          "fixture-rows": 936,
+          "independent-vector": 936,
+          "finite-difference": 624,
+          "closure": 137,
+          "domain": 46,
+          "frame": 2190,
+          "frame-oracle": 1533,
+          "refinement": 72,
+          "event-free-endpoints": 3,
+          "seam": 48
+        },
+        "maxAbsVectorSI": [
+          2.7755575615628914e-17,
+          7.979727989493313e-17,
+          1.7763568394002505e-15
+        ]
+      },
+      "iso": {
+        "counts": {
+          "case-status": 62,
+          "independent-vector": 750,
+          "finite-difference": 500,
+          "closure": 137,
+          "hand-answer": 77,
+          "wrong-answer": 10,
+          "activity-answer": 88,
+          "activity-no-capture": 4,
+          "activity-distinct-endpoint": 1,
+          "grid": 3,
+          "query-domain": 12,
+          "boundary-grid": 32490,
+          "adversary": 15,
+          "session": 8,
+          "evidence": 5
+        },
+        "maxClosureResidual": 1.3877787807814457e-16,
+        "maxAbsVectorSI": [
+          2.7755575615628914e-17,
+          7.979727989493313e-17,
+          1.7763568394002505e-15
+        ]
+      },
+      "ses": {
+        "checks": [
+          {
+            "id": "view does not change run identity",
+            "pass": true
+          },
+          {
+            "id": "comparison frozen",
+            "pass": true
+          },
+          {
+            "id": "draft angle masks run and current",
+            "pass": true
+          },
+          {
+            "id": "no capture during edit",
+            "pass": true
+          },
+          {
+            "id": "seam exact identity",
+            "pass": true
+          },
+          {
+            "id": "comparison stays original phase",
+            "pass": true
+          },
+          {
+            "id": "step clamps at upper seam",
+            "pass": true
+          },
+          {
+            "id": "step moves back",
+            "pass": true
+          },
+          {
+            "id": "zero-rate play disabled",
+            "pass": true
+          },
+          {
+            "id": "zero-rate step allowed",
+            "pass": true
+          },
+          {
+            "id": "view retained across modes",
+            "pass": true
+          },
+          {
+            "id": "angle cannot recover invalid parameter draft",
+            "pass": true
+          },
+          {
+            "id": "reset recovers valid case",
+            "pass": true
+          },
+          {
+            "id": "negative rate wraps backward",
+            "pass": true
+          },
+          {
+            "id": "elapsed overflow does not corrupt cursor",
+            "pass": true
+          },
+          {
+            "id": "zero offset null orbit",
+            "pass": true
+          },
+          {
+            "id": "exact run backup round trip",
+            "pass": true
+          },
+          {
+            "id": "backup rejects invalid date",
+            "pass": true
+          },
+          {
+            "id": "backup rejects unsupported content",
+            "pass": true
+          },
+          {
+            "id": "backup rejects unknown keys",
+            "pass": true
+          },
+          {
+            "id": "backup caps bytes",
+            "pass": true
+          },
+          {
+            "id": "capture cursor exact even within numeric tolerance",
+            "pass": true
+          },
+          {
+            "id": "backup rejects forged coordinate",
+            "pass": true
+          },
+          {
+            "id": "backup rejects bad commit",
+            "pass": true
+          },
+          {
+            "id": "CSV status and reasons",
+            "pass": true
+          },
+          {
+            "id": "CSV all samples",
+            "pass": true
+          },
+          {
+            "id": "table preserves null with reason",
+            "pass": true
+          },
+          {
+            "id": "table explicit shaft body and slot vectors",
+            "pass": true
+          },
+          {
+            "id": "import does not establish independent credit",
+            "pass": true
+          },
+          {
+            "id": "import rejects forged correct flag",
+            "pass": true
+          },
+          {
+            "id": "observation re-solve and CSV",
+            "pass": true
+          },
+          {
+            "id": "wrong endpoint cannot pass even as incorrect stored observation",
+            "pass": true
+          },
+          {
+            "id": "partial captures cannot import as completed observation",
+            "pass": true
+          },
+          {
+            "id": "stop masks current",
+            "pass": true
+          },
+          {
+            "id": "late result cannot displace current mode",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "M07": {
+      "assertions": 159134,
+      "cases": 38,
+      "wattWindows": 72,
+      "wattRows": 12816,
+      "peaucellierGrids": 210,
+      "eventSides": 630,
+      "maxAbs": {
+        "1": 2.121566811119635e-15,
+        "m": 4.656612873077393e-10,
+        "rad": 1.1102230246251565e-16,
+        "m²": 5.204170427930421e-18,
+        "m/rad": 1.3877787807814457e-17
+      },
+      "affectedGrids": 102,
+      "collapseDiagnosticRows": 144,
+      "tangentDiagnosticRows": 60
+    },
+    "M08": {
+      "status": "PASS",
+      "topic": "M08",
+      "scope": "static-dyad-synthesis-only",
+      "counts": {
+        "presets": 20,
+        "practice": 4,
+        "activities": 2,
+        "assessment": 2,
+        "evidence": 2,
+        "negative": 1
+      }
+    }
+  },
+  "additionalNumerical": {
+    "M04": {
+      "equal": {
+        "coldSamples": 7,
+        "coldP95Ms": 519.93,
+        "warmSamples": 30,
+        "warmP95Ms": 531.19,
+        "digest": "8a077ca1747414a069818ede09ed1a66fc4c07e36152b9e1222fca3c2839e448",
+        "status": "FAIL"
+      },
+      "home": {
+        "coldSamples": 7,
+        "coldP95Ms": 629.45,
+        "warmSamples": 30,
+        "warmP95Ms": 562.29,
+        "digest": "f6f0b9d9234b8ba28c5e4db1e6651fc11dd2f10263d976e1bd569d9741bd4565",
+        "status": "FAIL"
+      }
+    },
+    "M07": {
+      "grids": 102,
+      "rows": 204,
+      "types": {
+        "collapse": 144,
+        "tangent": 60
+      },
+      "observedStatuses": {
+        "unsupported": 144,
+        "infeasible": 60
+      },
+      "eligibleForMetrics": 0
+    }
+  },
+  "historicalSpecimen": {
+    "status": "PASS",
+    "source": "Fresh synthetic learner interaction with the unmodified original archived producer",
+    "browser": "159.0.8154.6",
+    "original": {
+      "commit": "740e8eedfac968d2dd35eed78ba62cbda9f93566",
+      "buildId": "eacaaa7c1c78b27a91760742fce4ac7a2472f063600188bd0bcc29837a16d9f5",
+      "lockSha256": "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3",
+      "catalogueSha256": "596e2c8c5e68ec8d9adff3b6a7186d7caf5407768e3d9367d39c6361438b604e",
+      "mode": "preview"
+    },
+    "final": {
+      "commit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+      "buildId": "76532a9503b727d6341bcd6af90a3ddcc1e16badc97cb7f240c94166512c58c2",
+      "lockSha256": "ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3",
+      "catalogueSha256": "596e2c8c5e68ec8d9adff3b6a7186d7caf5407768e3d9367d39c6361438b604e",
+      "mode": "preview"
+    },
+    "originalBytes": 1580,
+    "originalSha256": "1732287d06e91a01a3c86a947cb1f928df89fa0f584dd9680ccd871e1e459f95",
+    "rejection": "Historical assessment score differs from the saved answer.",
+    "originalRecords": 1,
+    "retainedRecords": 1,
+    "identicalRecordValues": true,
+    "credit": 0,
+    "raw": "historical-specimen/"
+  },
   "archivedTopicValidators": {
     "source": "Fresh offline records using actual Git-archived topic producer functions and original validators. No user data or operational candidate composition.",
     "results": [
@@ -435,7 +1246,7 @@
         "originalValidation": "PASS",
         "schema": 1,
         "contentVersion": "0.1.0-editorial-draft",
-        "originalSha256": "f9ab9ac999394793ca5ec485f632456f8bac11e19de10dc7a0204174ea489dbf",
+        "originalSha256": "450fdc16900fac199e7a7a45cbb532d147118a629a9cc4e2b9c7a8ac2a25f812",
         "current": {
           "supported": true,
           "historical": true,
@@ -450,7 +1261,7 @@
         "originalValidation": "PASS",
         "schema": 1,
         "contentVersion": "0.1.0-editorial-draft",
-        "originalSha256": "82b99bcb247c9d256eae75d9f2057611c02bb7d63fe5f22fdb0f9338783483ef",
+        "originalSha256": "5c6e3c4d9f18769b3ce0bc1ee474c3ca1055d618cc0e1c60228635f9ff32e687",
         "current": {
           "supported": true,
           "historical": true,
@@ -465,7 +1276,7 @@
         "originalValidation": "PASS",
         "schema": 1,
         "contentVersion": "0.3.1-editorial-draft",
-        "originalSha256": "5c757f2e9658d0850eadb6bb080423d4388a6ce0fa9f9fac37cb5230a8a867b9",
+        "originalSha256": "9852012799a3d675f70c730fc032bc7585379737387ba09d9d9a6e0f3b46cf66",
         "current": {
           "supported": true,
           "historical": false,
@@ -480,7 +1291,7 @@
         "originalValidation": "PASS",
         "schema": 1,
         "contentVersion": "0.4-b04-revised-draft",
-        "originalSha256": "06a780d2213891ea5cb9fd704eca52dc32c41990783b8ee529ccf8a706340702",
+        "originalSha256": "5a461f13de4af737d6ef9122b278e2ad0e2895b086f4cda5e2814bce024f2b75",
         "current": {
           "supported": true,
           "historical": true,
@@ -490,9 +1301,9 @@
       }
     ]
   },
-  "m04ExactReplay": {
+  "m04SavedCaptureReplay": {
     "from": "fd1ad16c239f844d8ed28b8890dd32fbe32a012a",
-    "to": "9441e1aab17c9e732d892abb4d56f9caee86dc8e",
+    "to": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
     "specimens": [
       {
         "name": "Exact preserved pre-repair assessment file",
@@ -504,7 +1315,7 @@
       },
       {
         "name": "guided",
-        "originalSha256": "6797d62f0db862b7c72f1b2243d9a9b6b91da1b8209ef797351b191998f6a324",
+        "originalSha256": "ee17186a285f0cc94b03f4c1e6d5d130aba24f66d13348e73de4f1c99f1e9b5b",
         "old": "PASS",
         "new": "PASS",
         "historical": true,
@@ -513,7 +1324,7 @@
       },
       {
         "name": "paused",
-        "originalSha256": "8d8362bb23b8f4e8fe945f133bd68da4efb1eab595853d6f94af5e2999bdc613",
+        "originalSha256": "8af786c61382318beaa213c9f46b3aca103a70a1be85f68b3c69fa0825caba31",
         "old": "PASS",
         "new": "PASS",
         "historical": true,
@@ -522,12 +1333,279 @@
       }
     ]
   },
-  "deviceAvailability": {
-    "observedUtc": "2026-12-11T12:57:53.0255406Z",
-    "attachedMobileInterfaces": 0,
-    "adbAvailable": false,
-    "appleDeviceCliAvailable": false,
-    "deviceTest": "NOT RUN"
+  "performance": {
+    "cold": [
+      {
+        "mode": "production",
+        "route": "/",
+        "samples": 5,
+        "medianLcpMs": 1144,
+        "medianCls": 0.0025097549557685853,
+        "requiredGzipBytes": 171433,
+        "medianTransferredBytes": 447679,
+        "status": "PASS"
+      },
+      {
+        "mode": "preview",
+        "route": "/",
+        "samples": 5,
+        "medianLcpMs": 1072,
+        "medianCls": 0.00048473793268203735,
+        "requiredGzipBytes": 172664,
+        "medianTransferredBytes": 450524,
+        "status": "PASS"
+      },
+      {
+        "mode": "preview",
+        "route": "/Theory-of-machines/#/lab/M01/experiment",
+        "samples": 5,
+        "medianLcpMs": 1536,
+        "medianCls": 0.05505414943695068,
+        "requiredGzipBytes": 198823,
+        "medianTransferredBytes": 528907,
+        "status": "PASS"
+      }
+    ],
+    "edits": {
+      "n": 30,
+      "p95Ms": 27.4,
+      "status": "PASS"
+    },
+    "playback": {
+      "seconds": 10.02,
+      "browserFrameHz": 59.88,
+      "displayedPoseHz": 20,
+      "sampleCount": 199,
+      "status": "FAIL",
+      "topicMinimumTickMs": 40
+    },
+    "stress": {
+      "elapsedMs": 901575,
+      "cycles": 404,
+      "postUnmountResources": "PASS",
+      "globalListeners": {
+        "sets": 1,
+        "initial": 18,
+        "final": 18,
+        "invariant": true
+      },
+      "counters": {
+        "documents": {
+          "initial": 1,
+          "min": 1,
+          "max": 1,
+          "final": 1
+        },
+        "nodes": {
+          "initial": 1141,
+          "min": 1141,
+          "max": 1141,
+          "final": 1141
+        },
+        "jsEventListeners": {
+          "initial": 378,
+          "min": 378,
+          "max": 378,
+          "final": 378
+        },
+        "workers": {
+          "initial": 0,
+          "min": 0,
+          "max": 0,
+          "final": 0
+        },
+        "pendingFrames": {
+          "initial": 0,
+          "min": 0,
+          "max": 0,
+          "final": 0
+        },
+        "heap": {
+          "initial": 5381648,
+          "min": 6005856,
+          "max": 7354404,
+          "final": 7354404
+        }
+      },
+      "errors": [],
+      "networkErrors": [],
+      "external": [],
+      "raw": "desktop-final/preview-stress.json"
+    },
+    "fieldINP": "NOT RUN"
   },
-  "archive": null
+  "localHostRehearsal": {
+    "status": "PASS",
+    "scope": "Local static HTTPS policy rehearsal. Node validates the explicitly trusted local certificate. Browser contexts accept this test certificate. Provider configuration and public certificate verification are outstanding.",
+    "raw": "host-rehearsal/result.json",
+    "production": 6,
+    "preview": 6,
+    "headers": {
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+    },
+    "fileResponsesVerified": 42,
+    "observedCspViolations": 0
+  },
+  "sourceSecurity": {
+    "commit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+    "reachableBlobsScanned": 1312,
+    "trackedPaths": 893,
+    "patterns": [
+      "privateKey",
+      "githubToken",
+      "awsAccessKeyId",
+      "googleApiKey",
+      "slackToken"
+    ],
+    "matches": [],
+    "sensitiveFilenames": [],
+    "scope": "Pattern and filename inspection. Source rights require separate provenance and human review.",
+    "status": "PASS"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "blockers": [
+    {
+      "id": "M01-Q2-PACING",
+      "status": "FAIL",
+      "scope": "M01 ordinary desktop playback",
+      "next": "Owner and faculty/UX reconcile 40 ms display tick with 30 fps acceptance, then requalify desktop and physical Android."
+    },
+    {
+      "id": "M04-Q2-SWEEP",
+      "status": "FAIL",
+      "scope": "Native owner solve",
+      "next": "Review measured cold and warm workloads and scientific budget with D4. Qualify the approved UI classification, progress and cancel before release."
+    },
+    {
+      "id": "DEVICE-PILOT",
+      "status": "BLOCKED",
+      "scope": "M01 and M02, repeated when applicable",
+      "next": "Collect actual device, screen-reader and learner evaluation records."
+    },
+    {
+      "id": "HOST-D2",
+      "status": "FAIL",
+      "scope": "Existing public preview",
+      "next": "Verify every required response header on the approved host and prepare first-production rollback."
+    },
+    {
+      "id": "FORMAL-ADMISSION",
+      "status": "BLOCKED",
+      "scope": "Eight-topic local proposal",
+      "next": "Provide genuine D1–D6 and M01 F05/Q4 records, exact scope commit and independent approval digest."
+    }
+  ],
+  "evidenceIndex": {
+    "rawUnitAndDiscovery": "final-qualified/unit/",
+    "rawBrowserAndDiscovery": "final-qualified/browser/",
+    "draftTechnical": "final-qualified/candidate/",
+    "numerical": "final-qualified/numerical/",
+    "distributions": "final-qualified/dist/",
+    "screenshots": [
+      "final-qualified/screenshots/",
+      "desktop-final/"
+    ],
+    "performance": "desktop-final/",
+    "scientificAndAcademic": "forensics/",
+    "notes": "Original and intermediate attempts are retained. The final-qualified directory is the full technical run for the source identified above.",
+    "visualReview": "forensics/visual-review.txt",
+    "qualifiedSourceOnGitHub": "forensics/remote-source.json",
+    "originalR1": "history/p4a-r1-evidence.tar.gz",
+    "localHttps": "host-rehearsal/"
+  },
+  "workPackages": {
+    "WP01": {
+      "repositoryAndHistoricalEvidence": "PASS",
+      "sourcePins": 893,
+      "r1Payloads": 193
+    },
+    "WP02": {
+      "pinnedNativeTechnical": "PASS",
+      "terminal": "TECHNICAL_PASS_ADMISSION_BLOCKED"
+    },
+    "WP03": {
+      "identifiedSourceRepairs": "PASS",
+      "rawArchivedProducers": "historical-owner-replays/"
+    },
+    "WP04": {
+      "executedNumericScopes": "PASS",
+      "M04RoutineBudget": "FAIL",
+      "formalScientificAcceptance": "BLOCKED"
+    },
+    "WP05": {
+      "academicInventory": "PASS",
+      "independentAcademicAcceptance": "BLOCKED"
+    },
+    "WP06": {
+      "ordinaryThreeEngineIntegration": "PASS",
+      "strictLocalHttps": "PASS",
+      "M01DisplayedPacing": "FAIL",
+      "physicalDevices": "NOT RUN",
+      "manualScreenReader": "NOT RUN",
+      "fieldINP": "NOT RUN"
+    },
+    "WP07": {
+      "cumulativeTechnicalInventoriesAndExecutions": "PASS",
+      "formalBrowserExecution": "NOT RUN"
+    },
+    "WP08": {
+      "decisionDossier": "PASS",
+      "D1throughD6": "BLOCKED"
+    },
+    "WP09": {
+      "sourceBoundProposal": "PASS",
+      "admission": "BLOCKED",
+      "formalRun": "NOT RUN"
+    },
+    "WP10": {
+      "existingPublicHeaders": "FAIL",
+      "localHostingRehearsal": "PASS",
+      "approvedProductionHost": "BLOCKED"
+    },
+    "WP11": {
+      "productionReadiness": "BLOCKED",
+      "deployment": "NOT RUN",
+      "liveProductionSmoke": "NOT RUN"
+    },
+    "WP12": {
+      "qualifiedSourceOnGitHub": "PASS",
+      "sourceReceipt": "forensics/remote-source.json",
+      "postSealDocumentationReceipt": "archive/github-sync.json"
+    },
+    "WP13": {
+      "completeNativePayloadVerification": "PASS",
+      "archiveReceipt": "archive/receipt.json"
+    }
+  },
+  "archive": {
+    "path": "theory-of-machines-final-evidence.tar.gz",
+    "bytes": 342778591,
+    "sha256": "fead1dc99aa6bcd94b5f62b8ca094dd62b8dfdba8ba57d8434cdbbd9f2dc7c8b",
+    "manifestSha256": "a8c16b1401819b7dab9586cdfb286b855ec2216709ebec37bfa9105b0d5a2ed0",
+    "checksumInventorySha256": "a56a917435760a0240daead0c5a30b8897f2b49fa7bc84a3baa3da5e6ec2abc4",
+    "payloadFiles": 1146,
+    "verifiedArchiveMembers": 1148,
+    "verifiedUtc": "2026-12-12T12:53:38.546803+00:00",
+    "sourceCommit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+    "localDirectory": "D:/Projects/tomm-final-qualification-evidence/archive",
+    "retention": "Persistent owner workstation storage, external to Git and Docker.",
+    "qualificationAndSealingDockerImageId": "sha256:2bab95d9f269ce215c50a122576581b3f7df89758028776a2069e39125e70c4c",
+    "independentWorkstationVerification": {
+      "status": "PASS",
+      "membersChecked": 1148,
+      "verifiedUtc": "2026-12-12T12:54:01.9389222Z",
+      "receipt": "archive/workstation-readback.json",
+      "receiptSha256": "8b7cea12f22c28bb447cd0de9c8fec9dcb88a102e00c08c807bd72442f150b76"
+    }
+  }
 }
