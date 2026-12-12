@@ -1,4 +1,6 @@
 import { z } from 'zod';
+// Use interpreted validation under the mandatory same-origin script policy.
+z.config({jitless:true});
 
 export const sections = ['intro','concepts','experiment','solve','assessment','summary'] as const;
 export type SectionId = typeof sections[number];

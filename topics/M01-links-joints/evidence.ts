@@ -81,11 +81,16 @@ function questionIndex(value:unknown):number{
   if(typeof value!=='number'||!Number.isInteger(value)||value<1||value>questions.length)throw Error('Unknown saved question.');
   return value-1;
 }
-function legacyPose(data:Record<string,unknown>):void{
-  if(!Object.hasOwn(data,'settings')&&!Object.hasOwn(data,'result'))return;
-  if(!Object.hasOwn(data,'settings')||!Object.hasOwn(data,'result'))throw Error('Incomplete historical pose.');
+async function historicalPose(data:Record<string,unknown>){
+  if(data.schemaVersion===1){
+    const capture=await revalidateJointEvidence(data.scientific);
+    requireThat(capture.contentVersion===previousContent,'Historical capture content differs from the record.');
+    return {joint:capture.run.input.parametersSI.joint,pose:capture.query.data};
+  }
   const s=immutableJson(data.settings) as JointCase;validate(s);
-  requireThat(samePose(pose(s),data.result),'Historical pose does not match the supported model.');
+  const value=pose(s);
+  requireThat(samePose(value,data.result),'Historical pose does not match the supported model.');
+  return {joint:s.joint,pose:value};
 }
 function validCommon(d:Record<string,unknown>):void{
   requireThat(d.topicId===metadata.id&&d.modelVersion===metadata.modelApiVersion&&supportedContent(d.contentVersion)&&
@@ -125,18 +130,29 @@ async function historical(record:ReviewRecord,d:Record<string,unknown>):Promise<
   }else{
     requireThat(d.modelVersion===metadata.modelApiVersion&&d.contentVersion===previousContent,'Unsupported historical model/content.');
     if(record.kind==='attempt'){
-      const i=questionIndex(d.question);responses(questions[i]!,d.response);
-      requireThat(typeof d.correct==='boolean','Invalid historical attempt.');
+      const i=questionIndex(d.question),exercise=questions[i]!,values=responses(exercise,d.response);
+      // The v0 and v1 producers used these eight authored answer keys and case predicates.
+      const correct=checkAnswer(exercise,values);
+      requireThat(d.correct===correct&&record.note==='Question '+(i+1)+': '+(correct?'Correct':'Try again'),'Historical assessment score differs from the saved answer.');
       const extra=i>=6?(v===1?['scientific']:['settings','result']):[];
       requireThat(exact(d,[...common,'question','correct','response',...extra]),'Unsupported historical attempt shape.');
-      if(i>=6){if(v===1)await revalidateJointEvidence(d.scientific);else legacyPose(d);}
+      if(i>=6){
+        const capture=await historicalPose(d);
+        requireThat(matchesQuestion(i,capture.joint,capture.pose),'Historical pose does not meet the assessment case.');
+      }
     }else{
       const i=activityIndex(d.activity);
       requireThat(typeof d.prediction==='string'&&(activities[i]!.options as readonly string[]).includes(d.prediction),'Invalid historical prediction.');
       const extra=i===1||i===3?(v===1?['scientific']:['settings','result']):[];
       requireThat(exact(d,[...common,'activity','prediction',...extra,...(i===1?['comparedJoints']:[])]),'Unsupported historical observation shape.');
-      if(i===1){requireThat(Array.isArray(d.comparedJoints)&&d.comparedJoints.length<=6&&d.comparedJoints.every(j=>typeof j==='string'&&Object.hasOwn(joints,j)),'Invalid historical joint list.');}
-      if(extra.length){if(v===1)await revalidateJointEvidence(d.scientific);else legacyPose(d);}
+      if(i===1){
+        const seen=d.comparedJoints;
+        requireThat(Array.isArray(seen)&&seen.length<=6&&new Set(seen).size===seen.length&&seen.every(j=>typeof j==='string'&&Object.hasOwn(joints,j))&&['R','P','C'].every(j=>seen.includes(j)),'Incomplete historical joint comparison.');
+      }
+      if(extra.length){
+        const capture=await historicalPose(d);
+        if(i===3)requireThat(capture.joint==='H'&&Math.abs((capture.pose.effective.gRad??0)*180/Math.PI-135)<=.1,'Historical pose does not meet the screw observation case.');
+      }
     }
   }
   return {historical:true,summary:'Earlier preview record — retained without assessment credit.',rows:[]};
@@ -159,7 +175,7 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
     requireThat(!current||d.problemId===questionIds[i],'Unknown assessment identifier.');
     const values=responses(exercise,d.response),captures:JointEvidence[]=[];
     if(i>=6){const c=await revalidateJointEvidence(d.scientific);
-      requireThat((!current||c.contentVersion===metadata.contentVersion)&&matchesQuestion(i,c.run.input.parametersSI.joint,c.query.data),'Saved pose does not meet the assessment case.');
+      requireThat(c.contentVersion===d.contentVersion&&matchesQuestion(i,c.run.input.parametersSI.joint,c.query.data),'Saved pose does not meet the assessment case.');
       captures.push(c);}
     const correct=current?checkModelAnswer(i,values,captures[0]?.query.data):checkAnswer(exercise,values);
     requireThat(d.correct===correct&&record.note==='Question '+(i+1)+': '+(correct?'Correct':'Try again'),'Saved assessment score does not match regrading.');
@@ -176,10 +192,10 @@ export async function inspectNotebookRecord(record:ReviewRecord):Promise<Noteboo
     if(!Array.isArray(d.comparisons)||d.comparisons.length!==3)throw Error('Three comparison poses are required.');
     for(const raw of d.comparisons)captures.push(await revalidateJointEvidence(raw));
     requireThat(same(captures.map(c=>c.run.input.parametersSI.joint).sort(),['C','P','R']),'Comparison must contain one pose for each required joint.');
-    requireThat(!current||captures.every(c=>c.contentVersion===metadata.contentVersion&&matchesComparison(c.run.input.parametersSI.joint,c.query.data)),'Capture the specified motion for each joint.');
+    requireThat(captures.every(c=>c.contentVersion===d.contentVersion&&(!current||matchesComparison(c.run.input.parametersSI.joint,c.query.data))),'Capture the specified motion for each joint.');
   }else if(i===3){
     const c=await revalidateJointEvidence(d.scientific);
-    requireThat((!current||c.contentVersion===metadata.contentVersion)&&c.run.input.parametersSI.joint==='H'&&Math.abs((c.query.data.effective.gRad??0)*180/Math.PI-135)<=.1,'Saved screw pose does not meet the observation case.');
+    requireThat(c.contentVersion===d.contentVersion&&c.run.input.parametersSI.joint==='H'&&Math.abs((c.query.data.effective.gRad??0)*180/Math.PI-135)<=.1,'Saved screw pose does not meet the observation case.');
     captures.push(c);
   }
   if(!current)return historicalResult;

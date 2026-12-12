@@ -23,7 +23,9 @@ finish() {
 trap finish EXIT
 exec > >(tee "$out/qualification.log") 2>&1
 git rev-parse HEAD > "$out/commit.txt"
+git rev-parse HEAD^{tree} > "$out/tree.txt"
 node scripts/verify-toolchain.mjs
+node --test scripts/ordinary-report-inventory.test.mjs
 sha256sum package.json package-lock.json > w1-evidence/lock.sha256
 # Match the current qualified baseline pin in platform-ci.yml.
 test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
@@ -38,12 +40,14 @@ for mode in production preview; do
   export TOMM_BUILD_MODE="$mode"
   mkdir -p w1-evidence
   npm run check
+  npx --no-install vitest list --json > w1-evidence/unit-discovery.json
   npm run test
   node topics/M03-four-bar/tests/reference.mjs --check
   node topics/M03-four-bar/tests/edge-reference.mjs --check
   rm -rf dist
   npm run build
-  npm run test:e2e
+  npx --no-install playwright test --list --reporter=json > w1-evidence/browser-discovery.json
+  npm run test:e2e -- --workers=1
   node scripts/verify-test-reports.mjs
   git diff --exit-code
   mv w1-evidence "$out/$mode-evidence"

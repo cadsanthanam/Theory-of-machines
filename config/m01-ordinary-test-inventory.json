@@ -1,0 +1,157 @@
+{
+  "schema": "tomm-m01-ordinary-test-inventory",
+  "version": 1,
+  "developmentBaseline": "fa89fa570d968f12d713bcf4c66b27b8cdd4b9e3",
+  "referenceSource": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+  "provenance": "Exact baseline file inventory and applicable retained native title inventory; includes transferred atomic notebook regression. Fresh native discovery required.",
+  "unitSpecs": [
+    {
+      "path": "tests/bootstrap/app.test.tsx",
+      "titles": [
+        "exposes the frozen M03 review link only in preview mode",
+        "provides explicit recovery for unknown route",
+        "renders planned assessment without scientific inputs or grading",
+        "shows honest scaffold state and zero eligible topics"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/catalogue.test.mjs",
+      "titles": [
+        "metadata-only catalogue generates deterministic output with no import of draft files",
+        "metadata-only catalogue keeps catalogue identity stable regardless of candidate task text",
+        "metadata-only catalogue never executes manifest code while reading static metadata",
+        "metadata-only catalogue preserves 52 unique IDs, exact counts, order and no candidate content",
+        "metadata-only catalogue rejects cycles, identity and owner API mismatches and unavailable prerequisites",
+        "metadata-only catalogue rejects draft imports and allows only explicitly ready preview entries",
+        "metadata-only catalogue rejects duplicate and unknown rows"
+      ]
+    },
+    {
+      "path": "tests/bootstrap/legacy-preview.test.mjs",
+      "titles": [
+        "preserves frozen visual preview bytes and verifies 24 retained fixture statuses"
+      ]
+    },
+    {
+      "path": "tests/scaffold/course-view.test.ts",
+      "titles": [
+        "distinguishes only the authorized review from planned routes",
+        "does not silently alias unknown topics or sections",
+        "exposes all canonical topic-section paths exactly once",
+        "searches titles and IDs case-insensitively without using candidate tasks"
+      ]
+    },
+    {
+      "path": "tests/scaffold/notebook-codec.test.ts",
+      "titles": [
+        "importNotebook retains mixed current and historical backups atomically, skips duplicates, and aborts on invalid or storage failures",
+        "merges idempotently and rejects conflicting or duplicate record IDs",
+        "partitions a UTF-8 backup larger than 5 MiB into independently importable parts",
+        "quotes CSV and prevents formula injection without altering negative numeric data",
+        "rejects invalid envelope, timestamps, unsafe keys, nonfinite and oversized data",
+        "round trips exact record identities and Unicode in the existing v2 envelope"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/evidence.test.ts",
+      "titles": [
+        "re-solves scientific captures and rejects altered run identity, cursor and calculated quantities",
+        "regrades conceptual and model-dependent answers using the live answer rules",
+        "requires the actual screw observation case and preserves recognized historical records ungraded",
+        "requires three independent comparison captures and rejects visit-only or duplicate joint evidence"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/learning.test.ts",
+      "titles": [
+        "grades numerical response against the admitted pose rather than a duplicated answer constant",
+        "maps all four objectives to distinct stable tasks, practice and assessment identifiers",
+        "requires non-home target poses for independent-motion comparisons",
+        "retains pre-F04 evidence without awarding current-version progress"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/model.test.ts",
+      "titles": [
+        "compares 600 boundary and seeded poses against quaternion sandwich oracle",
+        "matches signed screw, cylindrical, planar and local freedom benchmarks",
+        "preserves orthogonality, handedness and rigid distance across joint limits",
+        "rejects invalid inputs and preserves cylindrical pose on drive switch"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/run.test.ts",
+      "titles": [
+        "keeps cursor separate from run identity and changes identity on physical configuration change",
+        "matches the existing pose model at all six closed sweep boundaries and rejects invalid queries",
+        "rejects invalid JSON shapes without invoking accessors or silently dropping keys",
+        "rejects unknown snapshot metadata, solver fields and invalid model parameters",
+        "uses UTF-16 canonical key order including integer keys and UTF-8 SHA-256"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/session.test.ts",
+      "titles": [
+        "admits only latest physical request even when obsolete computation ignores abort",
+        "cancels work on disposal and supports a clean effect restart without stale admission",
+        "caps undo history at 30 committed cases, excludes rejected drafts and restores exact cursor",
+        "preserves exact pose through all joint boundary commits and a cylindrical drive switch",
+        "rejects returned identity or input mismatch and permits explicit recovery",
+        "suppresses every current query during invalid drafts and restores only after all are resolved",
+        "uses one admitted run across cursor edits, playback frames and saved captures"
+      ]
+    }
+  ],
+  "browserSpecs": [
+    {
+      "path": "tests/bootstrap/e2e/bootstrap.spec.ts",
+      "titles": [
+        "actual build loads with relative assets and identity at /",
+        "actual build loads with relative assets and identity at /Theory-of-machines/",
+        "unknown route recovers and reload retains route"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/first-topic.spec.ts",
+      "titles": [
+        "first topic lesson is isolated from production and functional in preview"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/modern-design.spec.ts",
+      "titles": [
+        "modern design measured shell, stage and learner screens",
+        "modern design preserves assessment draft and guided task validity",
+        "refined global navigation, focus and notebook preserve state"
+      ]
+    },
+    {
+      "path": "tests/scaffold/e2e/scaffold.spec.ts",
+      "titles": [
+        "all 312 canonical section routes at /",
+        "all 312 canonical section routes at /Theory-of-machines/",
+        "catalogue search, history, legacy links, recovery and information pages",
+        "responsive shell, accessible drawer and theme preference",
+        "preview-only exact M03 bytes and real legacy section navigation"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/learning.spec.ts",
+      "titles": [
+        "M01 comparison requires three explicitly captured non-home poses"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/notebook.spec.ts",
+      "titles": [
+        "M01 notebook backup import validates all records atomically and preserves history"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/session.spec.ts",
+      "titles": [
+        "M01 admitted session hides stale results and retains camera and valid cursor"
+      ]
+    }
+  ]
+}
