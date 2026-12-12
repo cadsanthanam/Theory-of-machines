@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest';
-import {createRun} from '../../../src/shared/scientific-run';
+import {createRun,immutableJson} from '../../../src/shared/scientific-run';
 import {LatestRunAdmission} from '../../../src/shared/run-admission';
 import type {RunBuilder} from '../../../src/shared/run-admission';
 import {JointSession} from '../session';
@@ -114,7 +114,7 @@ it('advances the same model-owned pose for equal elapsed time at 30, 60 and 120 
       s.pause();const c=s.capture();
       expect(c.cursorSI).toBeCloseTo(b/3.2,12);
       expect(c.run.runId).toBe(original.run?.runId);expect(s.getSnapshot().history).toEqual(original.history);
-      expect(c.query.data).toEqual(pose({...original.settings,q:c.cursorSI}));
+      expect(c.query.data).toEqual(immutableJson(pose({...original.settings,q:c.cursorSI})));
       results.push(c.query.data);s.stop();
     }
     expect(results.every(r=>JSON.stringify(r)===JSON.stringify(results[0]))).toBe(true);
@@ -129,7 +129,7 @@ it('preserves closed display endpoints, overshoot and nominal playback rate for 
     s.tick(6400,epoch);expect(s.getSnapshot().settings.q).toBe(b);
     s.tick(6401,epoch);expect(s.getSnapshot().settings.q).toBeCloseTo(-b+b/3200,12);
     s.tick(12800,epoch);expect(s.getSnapshot().settings.q).toBe(b);
-    s.pause();expect(s.capture().query.data).toEqual(pose({...h,q:b}));s.stop();
+    s.pause();expect(s.capture().query.data).toEqual(immutableJson(pose({...h,q:b})));s.stop();
   }
 });
 it('ignores invalid, duplicate, backwards and obsolete clock callbacks across pause, reset and drive changes',async()=>{
