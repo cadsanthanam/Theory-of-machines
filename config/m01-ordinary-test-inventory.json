@@ -3,7 +3,7 @@
   "version": 1,
   "developmentBaseline": "fa89fa570d968f12d713bcf4c66b27b8cdd4b9e3",
   "referenceSource": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
-  "provenance": "Exact baseline file inventory and applicable retained native title inventory; includes transferred atomic notebook regression. Fresh native discovery required.",
+  "provenance": "Exact baseline file inventory and applicable retained native title inventory; includes transferred atomic notebook regression. Fresh native discovery required. Owner-authorized playback adds three deterministic session titles and one browser behavior title; prior titles preserved.",
   "unitSpecs": [
     {
       "path": "tests/bootstrap/app.test.tsx",
@@ -98,7 +98,10 @@
         "preserves exact pose through all joint boundary commits and a cylindrical drive switch",
         "rejects returned identity or input mismatch and permits explicit recovery",
         "suppresses every current query during invalid drafts and restores only after all are resolved",
-        "uses one admitted run across cursor edits, playback frames and saved captures"
+        "uses one admitted run across cursor edits, playback frames and saved captures",
+        "advances the same model-owned pose for equal elapsed time at 30, 60 and 120 Hz and irregular cadence",
+        "preserves closed display endpoints, overshoot and nominal playback rate for every joint",
+        "ignores invalid, duplicate, backwards and obsolete clock callbacks across pause, reset and drive changes"
       ]
     }
   ],
@@ -150,7 +153,8 @@
     {
       "path": "topics/M01-links-joints/tests/e2e/session.spec.ts",
       "titles": [
-        "M01 admitted session hides stale results and retains camera and valid cursor"
+        "M01 admitted session hides stale results and retains camera and valid cursor",
+        "M01 elapsed playback changes visible geometry and pauses without catch-up"
       ]
     }
   ]

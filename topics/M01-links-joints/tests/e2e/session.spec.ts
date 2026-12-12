@@ -30,3 +30,25 @@ test('M01 admitted session hides stale results and retains camera and valid curs
   await expect(page.getByRole('button',{name:'Play',exact:true})).toBeEnabled();
   await expect(page.getByTestId('axial-travel')).not.toHaveText('—');
 });
+
+test('M01 elapsed playback changes visible geometry and pauses without catch-up',async({page})=>{
+  await page.goto('/Theory-of-machines/#/lab/M01/experiment');
+  if(mode!=='preview'){await expect(page.getByTestId('topic-placeholder')).toBeVisible();return;}
+  await page.getByLabel('Joint type').selectOption('H');
+  const play=page.getByRole('button',{name:'Play',exact:true}),pause=page.getByRole('button',{name:'Pause',exact:true});
+  await expect(play).toBeEnabled();
+  const stage=page.locator('.joint-stage');
+  const geometry=()=>stage.locator('path').evaluateAll(paths=>paths.map(p=>p.getAttribute('d')).join('|'));
+  const initial=await geometry();await play.click();
+  await expect.poll(geometry).not.toBe(initial);
+  await pause.click();await expect(play).toBeVisible();const stopped=await geometry();
+  // Let several real frames pass without imposing a machine-dependent FPS claim.
+  await page.evaluate(()=>new Promise<void>(resolve=>{let frames=0;const frame=()=>{if(++frames===5)resolve();else requestAnimationFrame(frame);};requestAnimationFrame(frame);}));
+  expect(await geometry()).toBe(stopped);
+  await play.click();await expect.poll(geometry).not.toBe(stopped);
+  await page.getByRole('link',{name:'Concepts',exact:true}).click();
+  await page.getByRole('link',{name:'Experiment',exact:true}).click();
+  await expect(play).toBeEnabled();
+  await page.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(page.getByTestId('axial-travel')).toHaveText('0.00 mm');
+});

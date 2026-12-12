@@ -48,7 +48,7 @@ export default function Lab({section}:{section:SectionId}){
  const navigate=useNavigate(),[session]=useState(()=>new JointSession()),[activity,setActivity]=useState(0),[prediction,setPrediction]=useState(''),[submitted,setSubmitted]=useState(false),[observation,setObservation]=useState(''),[recordMessage,setRecordMessage]=useState(''),[activityFeedback,setActivityFeedback]=useState(''),[passed,setPassed]=useState<number[]>([]),[question,setQuestion]=useState(0),[answers,setAnswers]=useState<string[][]>(()=>questions.map(q=>q.fields.map(()=>''))),[comparisons,setComparisons]=useState<Partial<Record<Joint,JointEvidence>>>({}),[guided,setGuided]=useState(true);
  const observationRequest=useRef(0);
  const state=useSyncExternalStore(session.subscribe,session.getSnapshot,session.getSnapshot);
- const {settings:current,history,playing,invalid,query,editEpoch}=state;
+ const {settings:current,history,playing,playbackEpoch,invalid,query,editEpoch}=state;
  const p=query?.data,j=current.joint,valid=!!p&&!playing;
  const unavailable=state.phase==='failed'?'Joint motion unavailable. Reset or change the settings.':invalid.length?'Finish editing the value to view the current pose.':'Preparing joint motion…';
  const change=(next:JointCase)=>{void session.commit(next);};
@@ -57,10 +57,20 @@ export default function Lab({section}:{section:SectionId}){
  useEffect(()=>{void session.start();return()=>session.stop();},[session]);
  useLayoutEffect(()=>{session.pause();},[session,section]);
  useEffect(()=>{const hide=()=>{if(document.hidden)session.pause();};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide);},[session]);
- useEffect(()=>{if(!playing||section!=='experiment')return;let id=0,last:number|null=null;
-   const animate=(now:number)=>{if(document.hidden){session.pause();return;}if(last===null)last=now;else if(now-last>=40){session.tick();last=now;}id=requestAnimationFrame(animate);};
-   id=requestAnimationFrame(animate);return()=>cancelAnimationFrame(id);
- },[session,playing,section]);
+ useEffect(()=>{
+   if(!playing||section!=='experiment')return;
+   let id=0,origin:number|null=null,cancelled=false;
+   const currentPlay=()=>!cancelled&&session.getSnapshot().playing&&session.getSnapshot().playbackEpoch===playbackEpoch;
+   const animate=(now:number)=>{
+     if(!currentPlay())return;
+     if(document.hidden){session.pause();return;}
+     if(origin===null)origin=now;
+     else session.tick(now-origin,playbackEpoch);
+     if(currentPlay())id=requestAnimationFrame(animate);
+   };
+   id=requestAnimationFrame(animate);
+   return()=>{cancelled=true;cancelAnimationFrame(id);};
+ },[session,playing,playbackEpoch,section]);
  const poseMatch=(i:number)=>{const s=session.getSnapshot(),q=s.query?.data;return !s.playing&&!!q&&matchesQuestion(i,s.settings.joint,q);};
  const persistAttempt=(i:number,ok:boolean,values:string[])=>{if(i>=6&&!poseMatch(i))return;const scientific=i>=6?session.capture():undefined;setPassed(old=>ok?[...new Set([...old,i])]:old);void addRecord({topic:topicTitle,kind:'attempt',note:'Question '+(i+1)+': '+(ok?'Correct':'Try again'),data:{schemaVersion:3,topicId:metadata.id,problemId:questionIds[i]!,question:i+1,correct:ok,response:[...values],modelVersion:metadata.modelApiVersion,contentVersion:metadata.contentVersion,appCommit:__TOMM_BUILD_INFO__.commit,...(scientific?{scientific}:{})}}).then(()=>setRecordMessage('Response saved in your notebook.')).catch(()=>setRecordMessage('Notebook unavailable. Your response is still shown here.'));};
  const observationReady=valid&&!!p&&submitted&&observation.trim().length>0&&(activity===1?(['R','P','C'] as const).every(k=>!!comparisons[k]):activity===3?j==='H'&&Math.abs((p.effective.gRad??0)*180/Math.PI-135)<=.1:true);
