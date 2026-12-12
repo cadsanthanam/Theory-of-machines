@@ -1,0 +1,323 @@
+{
+  "schema": "tomm-m01-f05-repair-closure",
+  "version": 1,
+  "disposition": "SOURCE_REPAIRS_COMMITTED_F05_Q4_BLOCKED",
+  "development": {
+    "commit": "fa89fa570d968f12d713bcf4c66b27b8cdd4b9e3",
+    "tree": "91cec9abf5116390651ac2fdee945bc82b1bc1c9"
+  },
+  "integration": {
+    "commit": "bcd360ec7fa1f2147e183ede9fbbfc59df358750",
+    "tree": "7d2379053882c554548fdffe086a5a6910ce8be0",
+    "reportCommit": "ade607d6482a6f7f2e773755486ff39beebc90ef"
+  },
+  "repair": {
+    "branch": "repair/m01-f05",
+    "sourceCommit": "4d32a8476bf1f2bd6cb758de87fa2730272bbb7a",
+    "sourceTree": "d48cac753f609db2aa58afeaa761b48b8860c557",
+    "changes": [
+      {
+        "path": "scripts/qualify-local.sh",
+        "before": "c6571eb875572a693351efce3af96c884798fd58",
+        "after": "f341ce6f9da3b63e234974d3b8dc98a3502c2df3"
+      },
+      {
+        "path": "scripts/serve-build.mjs",
+        "before": "fb1e06961faa2dff611061b786f621ef61e96bd2",
+        "after": "a87993101522db03c6f2ffd411626d06d143b745"
+      },
+      {
+        "path": "scripts/verify-test-reports.mjs",
+        "before": "c1365660f414847d60558fc514abe40feddf2a18",
+        "after": "8a053975d33849a380541ad9f4e81a1b6128659a"
+      },
+      {
+        "path": "src/app/GlobalSearch.tsx",
+        "before": "ac68c9befe9fefc998b549c1a87cd825279515b7",
+        "after": "ea570a77273ca8b817084361788cf1cea053e03d"
+      },
+      {
+        "path": "src/app/notebook-adapters.ts",
+        "before": "0236827d0b767ce1788bed4ac891a68e193ed76f",
+        "after": "d468cfc705357c211292dec624b483e0ff139592"
+      },
+      {
+        "path": "src/shared/catalogue.ts",
+        "before": "097bdc5b55130a8b372cf39db868f5f98aac1b72",
+        "after": "647163d5aa0218c51175cd1b2140e4e352f3f704"
+      },
+      {
+        "path": "tests/bootstrap/e2e/bootstrap.spec.ts",
+        "before": "79ef51b1905eb3e4f00db47238a793b4872737c7",
+        "after": "ddfb0e52663a09fcf2fe97fd9ab91e69a2b4b1a9"
+      },
+      {
+        "path": "tests/scaffold/notebook-codec.test.ts",
+        "before": "fea24d627c238ad5af0da63b9960181d87b18be6",
+        "after": "6c7cf90203e84f59b8c6572bc0456fececabe25f"
+      },
+      {
+        "path": "topics/M01-links-joints/Figures.tsx",
+        "before": "63647d02c2c7b70863261958d5299f820d48121c",
+        "after": "2341e8cddd0d777f293d65207fcb16b5137c3fcc"
+      },
+      {
+        "path": "topics/M01-links-joints/evidence.ts",
+        "before": "beb1127f5098ee4deda4b6fcb299c888e3b84cf6",
+        "after": "6da966565e7ef5da027db3466f1140b9ca2798ae"
+      },
+      {
+        "path": "topics/M01-links-joints/tests/evidence.test.ts",
+        "before": "a313a6d89af5e1dd85622c961d2b1f16fee0f736",
+        "after": "32d6e0d86c7befd7757df3e3b161a401a16fcbc3"
+      },
+      {
+        "path": "config/m01-ordinary-test-inventory.json",
+        "before": null,
+        "after": "f316fe5b7dae2946760861b9bf4d234733c5204e"
+      },
+      {
+        "path": "scripts/ordinary-report-inventory.mjs",
+        "before": null,
+        "after": "e50c45abe0aea592d6674a356b629482346daf3a"
+      },
+      {
+        "path": "scripts/ordinary-report-inventory.test.mjs",
+        "before": null,
+        "after": "24ec1a912c0a279e974b702e0597a3842fa9e10f"
+      },
+      {
+        "path": "scripts/verify-native-browsers.mjs",
+        "before": null,
+        "after": "1470c10fe15c5416750d435bc5e1848b72fe74f9"
+      },
+      {
+        "path": "scripts/verify-ordinary-discovery.mjs",
+        "before": null,
+        "after": "1ea1351c7156c3db654720c1a2d4344fd7a1a33d"
+      }
+    ]
+  },
+  "playback": {
+    "id": "M01-PLAY-01",
+    "status": "PROPOSED",
+    "actualApprovals": [],
+    "recommendation": "Elapsed-time cursor advancement at nominal b/3.2 per second, one admitted model query per animation callback, approved finite wrap, no paused/hidden catch-up, preserve model and notebook identity; Q2 >=30 distinct visible poses/s",
+    "measuredHistorical": {
+      "visiblePoseHz": 20,
+      "callbackHz": 59.88
+    },
+    "codeUnchanged": true
+  },
+  "native": {
+    "status": "NOT RUN",
+    "expectedUnitTitlesPerMode": 46,
+    "expectedBrowserExecutionsPerMode": 45,
+    "unitFiles": 10,
+    "browserFiles": 7,
+    "environment": {
+      "node": "22.16.0",
+      "npm": "10.9.2",
+      "typescript": "5.8.3",
+      "dockerAvailable": false,
+      "adbAvailable": false,
+      "githubDns": "FAILED"
+    },
+    "reportVerifier": {
+      "passed": 13,
+      "failed": 0,
+      "method": "Native Node test on exact two Git blob-verified files, non-pinned runtime",
+      "coreBlob": "e50c45abe0aea592d6674a356b629482346daf3a",
+      "testBlob": "24ec1a912c0a279e974b702e0597a3842fa9e10f"
+    },
+    "httpFixture": {
+      "passed": 6,
+      "failed": 0,
+      "serverBlob": "a87993101522db03c6f2ffd411626d06d143b745",
+      "scope": "actual local HTTP server, synthetic static fixture only, no browser/HTTPS/application claim"
+    }
+  },
+  "previousArchive": {
+    "sha256": "fead1dc99aa6bcd94b5f62b8ca094dd62b8dfdba8ba57d8434cdbbd9f2dc7c8b",
+    "members": 1148,
+    "disposition": "prior verification reported in R; original bytes not accessible here"
+  },
+  "supplementaryArchive": {
+    "filename": "M01-F05-web-supplementary-evidence.tar.gz",
+    "bytes": 4886,
+    "sha256": "fead07903e9937e74974019cf04fec8eeb7ccf6949c8b32656f56d477ce09996",
+    "manifestSha256": "0fa3b93da29ae11630e322d2c69370df4bb48219225e2c36ac33a6423d5ce5e5",
+    "payloadFiles": 7,
+    "disposition": "Supplementary session artifact; not sealed native qualification"
+  },
+  "gates": [
+    {
+      "gate": "Identity",
+      "status": "PASS",
+      "evidence": "D/I/R ref and tree readback; repaired source tree exact allowlist",
+      "reviewer": "Coordinator"
+    },
+    {
+      "gate": "Selective backport",
+      "status": "PASS",
+      "evidence": "16 source/qualification paths; seven exact I repair blobs plus exact native-browser verifier",
+      "reviewer": "Technical reviewer"
+    },
+    {
+      "gate": "Expected title inventory",
+      "status": "PASS",
+      "evidence": "Static source title readback: 46 unit titles in 10 files; 15 browser titles in 7 files × three engines; fresh native discovery NOT RUN",
+      "reviewer": "Technical reviewer"
+    },
+    {
+      "gate": "Report verifier adversaries",
+      "status": "PASS",
+      "evidence": "13/13 native Node 22.16.0; exact committed blobs e50c45a and 24ec1a9; supplementary TAP",
+      "reviewer": "Technical reviewer"
+    },
+    {
+      "gate": "Ordinary local server headers",
+      "status": "PASS",
+      "evidence": "Six fixture HTTP responses from exact a879931 blob, root and subpath, 200/404; not application or HTTPS",
+      "reviewer": "Security reviewer"
+    },
+    {
+      "gate": "Playback specification conflict",
+      "status": "FAIL",
+      "evidence": "R 20 distinct visible poses/s vs 30, 59.88 callback/s; unchanged 40 ms code and b/80 increment",
+      "reviewer": "Scientific owner / UX reviewer"
+    },
+    {
+      "gate": "M01-PLAY-01",
+      "status": "BLOCKED",
+      "evidence": "No actual named reconciliation approval found; proposed below",
+      "reviewer": "Owner, faculty/UX, scientific owner and independent faculty"
+    },
+    {
+      "gate": "Playback implementation and deterministic timing regression",
+      "status": "NOT RUN",
+      "evidence": "No authorization; Lab/session/SSOT unchanged",
+      "reviewer": "Developer"
+    },
+    {
+      "gate": "Fresh desktop visible pose and stress",
+      "status": "NOT RUN",
+      "evidence": "Pinned actual preview unavailable; no new browser execution",
+      "reviewer": "Technical reviewer"
+    },
+    {
+      "gate": "Pinned native production / preview qualification",
+      "status": "NOT RUN",
+      "evidence": "No Git DNS, pinned tools or dependency installation in web container",
+      "reviewer": "Technical reviewer"
+    },
+    {
+      "gate": "Exact M01 scientific, notebook, CSP and browser regression",
+      "status": "NOT RUN",
+      "evidence": "Integration I passed historically; exact repaired D descendant not executed",
+      "reviewer": "Technical/scientific reviewer"
+    },
+    {
+      "gate": "Original sealed archive readback in this session",
+      "status": "NOT RUN",
+      "evidence": "External archive not accessible; R records prior 1148-member verification",
+      "reviewer": "Evidence custodian"
+    },
+    {
+      "gate": "D1 official syllabus / LO map",
+      "status": "BLOCKED",
+      "evidence": "No approved source record",
+      "reviewer": "Owner / curriculum reviewer"
+    },
+    {
+      "gate": "D2 rights and original source",
+      "status": "BLOCKED",
+      "evidence": "M01 private notes and textbook image rights unresolved",
+      "reviewer": "Owner / rights reviewer"
+    },
+    {
+      "gate": "D3 live v2.1 freeze and U7",
+      "status": "BLOCKED",
+      "evidence": "2d-only draft policy not final approval",
+      "reviewer": "Owner / faculty / UX"
+    },
+    {
+      "gate": "D4 scientific owner contract",
+      "status": "BLOCKED",
+      "evidence": "Independent scientific acceptance and playback decision pending",
+      "reviewer": "Scientific owner / independent faculty"
+    },
+    {
+      "gate": "D5 academic review",
+      "status": "BLOCKED",
+      "evidence": "4 worked, 4 practice, 8 assessment, 4 activities; no signed exact-source disposition",
+      "reviewer": "Owner / independent faculty"
+    },
+    {
+      "gate": "Physical Android including playback",
+      "status": "NOT RUN",
+      "evidence": "No adb or device in session",
+      "reviewer": "Device reviewer"
+    },
+    {
+      "gate": "Physical iOS",
+      "status": "NOT RUN",
+      "evidence": "No actual device evidence",
+      "reviewer": "Device reviewer"
+    },
+    {
+      "gate": "Manual accessibility",
+      "status": "NOT RUN",
+      "evidence": "No actual screen-reader/keyboard/zoom review on repaired build",
+      "reviewer": "Accessibility reviewer"
+    },
+    {
+      "gate": "Weaker-learner pilot",
+      "status": "NOT RUN",
+      "evidence": "No learner participation/evidence",
+      "reviewer": "Faculty reviewer"
+    },
+    {
+      "gate": "D6 / F05 technical closure",
+      "status": "BLOCKED",
+      "evidence": "Native qualification and owner/faculty decisions pending",
+      "reviewer": "Coordinator"
+    },
+    {
+      "gate": "M01 Q4 T1–T4 acceptance",
+      "status": "BLOCKED",
+      "evidence": "Approval, eligible artifact, evaluation and production smoke outstanding",
+      "reviewer": "Owner / coordinator"
+    },
+    {
+      "gate": "M04 routine sweep",
+      "status": "FAIL",
+      "evidence": "R equal-length 519.93 ms cold p95 and 531.19 ms warm p95 vs 250 ms; unchanged",
+      "reviewer": "M04 scientific owner / independent faculty"
+    },
+    {
+      "gate": "Public preview security",
+      "status": "FAIL",
+      "evidence": "R four missing headers; local HTTP fixture repair does not change public host",
+      "reviewer": "Host / security reviewer"
+    },
+    {
+      "gate": "Formal scope isolation",
+      "status": "PASS",
+      "evidence": "I/R empty scope blob 1bd62d5e4c39c896546dac95bc5a6540d9ed0651 retained on integration; absent by design on development",
+      "reviewer": "Coordinator"
+    },
+    {
+      "gate": "Formal candidate admission / production readiness",
+      "status": "BLOCKED",
+      "evidence": "All applicable gates remain",
+      "reviewer": "Owner / coordinator"
+    },
+    {
+      "gate": "Deployment and public smoke",
+      "status": "NOT RUN",
+      "evidence": "No publication authorized or attempted",
+      "reviewer": "Release owner"
+    }
+  ]
+}
