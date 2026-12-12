@@ -38,7 +38,9 @@ test('M01 elapsed playback changes visible geometry and pauses without catch-up'
   const play=page.getByRole('button',{name:'Play',exact:true}),pause=page.getByRole('button',{name:'Pause',exact:true});
   await expect(play).toBeEnabled();
   const stage=page.locator('.joint-stage');
-  const geometry=()=>stage.locator('path').evaluateAll(paths=>paths.map(p=>p.getAttribute('d')).join('|'));
+  const thread=stage.locator('path[stroke="var(--on-accent)"]');
+  await expect(thread).toHaveCount(1);
+  const geometry=()=>thread.getAttribute('d');
   const initial=await geometry();await play.click();
   await expect.poll(geometry).not.toBe(initial);
   await pause.click();await expect(play).toBeVisible();const stopped=await geometry();
