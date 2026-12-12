@@ -1,38 +1,56 @@
-# M01 F05 — focused repair and closure record
+# M01 F05 — focused repair, owner decisions and closure record
 
-**Source backports committed; F05 and Q4 BLOCKED.** No production promotion, later topic integration, Actions dispatch or deployment.
+**Playback source repair implemented and committed. Genuine 3D, full native qualification, F05 and Q4 remain blocked.** This is a development record only, not production acceptance.
 
-Development baseline `fa89fa570d968f12d713bcf4c66b27b8cdd4b9e3`, tree `91cec9abf5116390651ac2fdee945bc82b1bc1c9`; qualified isolated source `bcd360ec7fa1f2147e183ede9fbbfc59df358750`, tree `7d2379053882c554548fdffe086a5a6910ce8be0`; final report `ade607d6482a6f7f2e773755486ff39beebc90ef`. Repaired source checkpoint `4d32a8476bf1f2bd6cb758de87fa2730272bbb7a`, tree `d48cac753f609db2aa58afeaa761b48b8860c557`, on `repair/m01-f05`. This record is a subsequent documentation commit. The development and integration branches remain separate.
+Development baseline `fa89fa570d968f12d713bcf4c66b27b8cdd4b9e3` (tree `91cec9abf5116390651ac2fdee945bc82b1bc1c9`); qualified isolated source `bcd360ec7fa1f2147e183ede9fbbfc59df358750` (tree `7d2379053882c554548fdffe086a5a6910ce8be0`); final report `ade607d6482a6f7f2e773755486ff39beebc90ef`. Prior F05 record `2dd19a1a1ae8d54408b0863c36676f543963883e`. Current repaired source `2ddfcc4f25761f11d5198074d811754a404ee3a8`, tree `8991dea5aa4cb63a3051cc5af552ed1b0b46d163`, branch `repair/m01-f05`. This document is a subsequent record commit. No changes to development, integration, protected branches, workflows or sealed original evidence.
 
-## Repairs and source integrity
+## Owner decisions
 
-Seven repair blobs are identical to the qualified integration source: M01 Figures, evidence and evidence tests; shared notebook adapter and atomic import regression; global search; bootstrap header/CSP tests. Ordinary catalogue uses interpreted Zod validation without adopting named candidate contracts. Ordinary server adds mandatory headers without adopting candidate build logic. Exact report verification, source-checked inventory, native browser version verification (exact qualified helper) and discovery verification augment the existing local runner; original floor and route/suite checks remain. Sixteen source/qualification paths changed; see machine-readable companion for before/after Git blobs. No scientific model, Lab/session playback, SSOT, topic manifest, academic content, lock, workflow, later topic or deferred experiential-learning proposal changed.
+12 December 2026 — actual owner instruction:
 
-## M01-PLAY-01 — proposed D3/D4 decision, not approval
+> Record my owner decisions for M01: playback — Approve M01-PLAY-01 elapsed-time playback at nominal b/3.2 per second, preserving the 30 fps acceptance target. Visualization — Require genuine interactive 3D. Proceed with the applicable authorized implementation on repair/m01-f05. Retain all independent faculty and native qualification gates.
 
-Master P2 prohibits silent reconciliation. Master Q2 requires at least 30 fps; the unchanged M01 F02 40 ms minimum interval caps ticks at 25/s. The retained measurement is 20 distinct visible poses/s and 59.88 callbacks/s. The current session advances b/80 per tick; changing throttle alone accelerates motion. No genuine reconciliation decision was found in the inspected owner/faculty records.
+M01-PLAY-01 approved for development: elapsed-time display cursor at nominal b/3.2 units per second, finite closed endpoint and overshoot-preserving display wrap, fresh origin and generation per play interval. No physical periodicity; model-owned admitted query unchanged. At most one update per animation callback; stale/backwards/nonfinite callbacks rejected. Section/hidden/pause/unmount cancel playback; capture remains paused and model-owned. No scientific equation, tolerance, content or model version changes.
 
-Propose revising only the M01 display-clock policy: elapsed-time-based cursor advancement at nominal b/80 per 40 ms (b/3.2 units per second); at most one admitted pose query per animation callback; retain the existing finite bounds and display-only wrapping (no physical periodicity). No accumulated motion while hidden/paused; preserve reset, step, undo, drive switching, invalid/pending masking, immutable run identity, assessment and notebook capture. No new scientific equation or tolerance. Retain >=30 distinct visible geometry changes per second over 10 s median on desktop Chromium and the approved physical mid-range Android device. Approve exact wording, nominal speed interpretation and boundary/resume policy before modifying SSOT/Lab/session or adding changed behavior tests. Actual approval record must identify owner, faculty/UX reviewer, scientific owner and distinct independent faculty reviewer, date, baseline, disposition, scope and evidence locator. No signatures inferred. Permanent 2D-only is a separate proposed U7 choice; live v2.1 freeze and rights remain separate.
+M01-U7-01: genuine interactive WebGL 3D is required. Select 2d-primary as development target consistent with master U7/U9 (SVG default and accessible alternative, explicit 3D switch). Current manifest accurately remains 2d-only draft until a real renderer is implemented; permanent 2d-only no longer satisfies completion. Independent faculty, scientific, UX, native, physical-device, design freeze, rights and release requirements are unchanged. No names or independent signatures inferred.
 
-## Gate record
+The sole topic SSOT now records revision 0.5-development with these requirements. Master v0.9, all original equations, academic artifacts, dependency lock and later topic files remain unchanged.
+
+## Actual repairs
+
+The previous F05 backports (notebook historical validation, accessible View/search, interpreted Zod and server headers, exact report inventory) remain intact. New changes only: M01 Lab, session, display-clock module, session and browser regression files, M01 SSOT, ordinary inventory. Three new unit titles, one browser title (three engine executions). Current exact expected ordinary inventory is 49 unit titles/10 files and 48 executions/16 titles/7 browser files per mode; fresh native discovery NOT RUN.
+
+The browser behavior regression observes the helical thread's actual SVG path and pause/resume/navigation/reset. It is not an FPS benchmark. Actual visible geometry FPS and 15-minute stress must be measured on the pinned application, plus physical Android and applicable iOS.
+
+## Actual supplementary execution
+
+Exact seven Git blobs independently rehashed, transpiled via TypeScript 5.8.3 and executed using Node 22.16.0 and real Web Crypto. Three independent Node probe groups passed, 7,793 assertions, 2,409 simulated frame advances, all 11 independent coordinate drives across six joints. Verified 30/60/120 Hz and irregular elapsed schedules, owner query parity, run/history identity, closed bounds and wrap overshoot, stale/invalid clock callbacks, pause/resume/reset/undo/drive and invalid-input masking. Initial two test failures came from raw signed zero versus canonical immutable JSON; retained initial TAP and corrected test comparisons using the existing canonical contract. No scientific source or numerical tolerance changed. Native pinned Vitest, actual browser, GPU and physical-device tests were not executed. The prior report-verifier and fixture HTTP checks are historical supplementary evidence for unchanged files.
+
+New supplementary archive: `M01-playback-owner-decision-evidence.tar.gz`, 12697 bytes, 13 payload files, 15 rechecked members; SHA-256 `81a391ec8217b76ccbdd67788d473fc1cf5914f9e58ab755a5119c3d4bd2560e`. Manifest/checksum hashes and actual source pins in JSON companion. Original sealed integration archive remains external and unchanged.
+
+## Consolidated gates
 
 | Gate | Status | Evidence | Responsible reviewer |
 |---|---|---|---|
 | Identity | PASS | D/I/R ref and tree readback; repaired source tree exact allowlist | Coordinator |
 | Selective backport | PASS | 16 source/qualification paths; seven exact I repair blobs plus exact native-browser verifier | Technical reviewer |
-| Expected title inventory | PASS | Static source title readback: 46 unit titles in 10 files; 15 browser titles in 7 files × three engines; fresh native discovery NOT RUN | Technical reviewer |
+| Expected title inventory | PASS | Source declarations match 49 unit titles (10 files), 16 browser titles (7 files) × three engines = 48 expected executions per ordinary mode; native discovery NOT RUN | Technical reviewer |
+| Historical playback performance | FAIL | Previous sealed report: 20 visible poses/s versus 30; this is pre-repair evidence only, current measured FPS NOT RUN | Scientific owner / UX reviewer |
+| M01-PLAY-01 owner authorization | PASS | User instruction recorded 2026-12-12, topic SSOT rev 0.5-development; independent faculty approval not inferred | Owner |
+| Playback deterministic isolated probes | PASS | 3/3 groups, 7793 assertions, 2409 frame advances, 11 drives, exact seven blobs; non-pinned execution | Technical reviewer |
+| Playback independent D3/D4 acceptance | BLOCKED | Owner authorization implemented; native/physical results and distinct reviewers pending | Faculty/UX and independent scientific reviewer |
+| M01-U7-01 owner authorization | PASS | Genuine interactive 3D required; 2d-primary development target per master U7/U9; existing 2d-only draft not final | Owner |
+| 3D dependency lock | BLOCKED | Master requires verified stable exact Three.js, React Three Fiber, matching types and OrbitControls from same package. No pinned native runtime/registry access; package/lock unchanged | Technical / dependency reviewer |
+| Genuine 3D implementation and qualification | NOT RUN | No verified applicable dependency lock; no renderer or manifest promotion; required parity, fallback, context loss, GPU budgets and device tests | Developer / UX / scientific reviewer |
+| D3 live v2.1 design freeze and independent visualization review | BLOCKED | Owner requires 3D, but live design freeze and independent U7 acceptance not recorded | Owner / faculty / UX |
 | Report verifier adversaries | PASS | 13/13 native Node 22.16.0; exact committed blobs e50c45a and 24ec1a9; supplementary TAP | Technical reviewer |
 | Ordinary local server headers | PASS | Six fixture HTTP responses from exact a879931 blob, root and subpath, 200/404; not application or HTTPS | Security reviewer |
-| Playback specification conflict | FAIL | R 20 distinct visible poses/s vs 30, 59.88 callback/s; unchanged 40 ms code and b/80 increment | Scientific owner / UX reviewer |
-| M01-PLAY-01 | BLOCKED | No actual named reconciliation approval found; proposed below | Owner, faculty/UX, scientific owner and independent faculty |
-| Playback implementation and deterministic timing regression | NOT RUN | No authorization; Lab/session/SSOT unchanged | Developer |
 | Fresh desktop visible pose and stress | NOT RUN | Pinned actual preview unavailable; no new browser execution | Technical reviewer |
 | Pinned native production / preview qualification | NOT RUN | No Git DNS, pinned tools or dependency installation in web container | Technical reviewer |
 | Exact M01 scientific, notebook, CSP and browser regression | NOT RUN | Integration I passed historically; exact repaired D descendant not executed | Technical/scientific reviewer |
 | Original sealed archive readback in this session | NOT RUN | External archive not accessible; R records prior 1148-member verification | Evidence custodian |
 | D1 official syllabus / LO map | BLOCKED | No approved source record | Owner / curriculum reviewer |
 | D2 rights and original source | BLOCKED | M01 private notes and textbook image rights unresolved | Owner / rights reviewer |
-| D3 live v2.1 freeze and U7 | BLOCKED | 2d-only draft policy not final approval | Owner / faculty / UX |
 | D4 scientific owner contract | BLOCKED | Independent scientific acceptance and playback decision pending | Scientific owner / independent faculty |
 | D5 academic review | BLOCKED | 4 worked, 4 practice, 8 assessment, 4 activities; no signed exact-source disposition | Owner / independent faculty |
 | Physical Android including playback | NOT RUN | No adb or device in session | Device reviewer |
@@ -47,22 +65,38 @@ Propose revising only the M01 display-clock policy: elapsed-time-based cursor ad
 | Formal candidate admission / production readiness | BLOCKED | All applicable gates remain | Owner / coordinator |
 | Deployment and public smoke | NOT RUN | No publication authorized or attempted | Release owner |
 
-## Exact next execution
+## Next permitted execution — lock then genuine 3D, one cumulative qualification
 
-Use the existing pinned Linux/Docker environment. Verify the clean repair checkout and source identity; if approved playback repair is subsequently committed, qualify that exact clean descendant and regenerate inventory for genuinely added titles without deleting existing ones.
+Master U7/U9 mandate lazy pinned Three.js/R3F/OrbitControls. The web environment cannot resolve GitHub/npm registry, lacks Node 24.23.0/npm 11.21.3/TypeScript 5.9.3 and physical devices. No speculative dependency versions or manually fabricated lock. Use the existing pinned Linux/Docker environment, clean checkout of this repair source or subsequent report-only descendant. Before installing, confirm the exact package versions, peer constraints (React 19.1.10, React DOM), supported Node/browser, registry provenance, integrity and license. Choose stable exact mutually compatible versions from actual registry metadata, record them; not a floating latest install. OrbitControls comes from the same locked three package; no unrelated helper/asset dependency.
 
 ```bash
 git fetch origin
-git worktree add --detach ../tomm-m01-f05-run 4d32a8476bf1f2bd6cb758de87fa2730272bbb7a
-cd ../tomm-m01-f05-run
+git worktree add --detach ../tomm-m01-3d-lock 2ddfcc4f25761f11d5198074d811754a404ee3a8
+cd ../tomm-m01-3d-lock
 test -z "$(git status --porcelain)"
-test "$(git rev-parse HEAD^{tree})" = d48cac753f609db2aa58afeaa761b48b8860c557
-export PLAYWRIGHT_WORKERS=1
-bash scripts/qualify-local.sh
+test "$(git rev-parse HEAD^{tree})" = 8991dea5aa4cb63a3051cc5af552ed1b0b46d163
+node --version; npm --version
+npm view three versions --json
+npm view @react-three/fiber versions --json
+npm view @types/three versions --json
+# Set THREE, R3F, THREE_TYPES only to reviewed compatible exact stable versions.
+: "${THREE:?reviewed Three.js version required}"
+: "${R3F:?reviewed React Three Fiber version required}"
+: "${THREE_TYPES:?reviewed matching types version required}"
+npm view "three@$THREE" version license engines dist.integrity --json
+npm view "@react-three/fiber@$R3F" version license engines peerDependencies dist.integrity --json
+npm view "@types/three@$THREE_TYPES" version license dependencies dist.integrity --json
+npm install --save-exact --package-lock-only --ignore-scripts "three@$THREE" "@react-three/fiber@$R3F"
+npm install --save-dev --save-exact --package-lock-only --ignore-scripts "@types/three@$THREE_TYPES"
+npm ci --no-audit --no-fund
+node scripts/verify-toolchain.mjs
+npm ls --all --json
+npm audit --audit-level=low --json
+sha256sum package.json package-lock.json
 ```
 
-The amended runner retains exact native discovery and ordinary reports, verifies browsers and 13 gate regressions, and runs sequential browser tests. Fresh native discovery and execution must verify 46 ordinary unit titles and 45 three-engine browser executions per mode at this checkpoint. Preserve original mandatory inventories. Copy the entire local-evidence run directory out of Docker to persistent host storage. Repeat cumulative qualification after any source repair. Use actual old sealed archive measurement methodology after independently verifying original archive bytes. Record moving SVG geometry signatures and timestamps, callback/pose rates, travel, wrapping, screenshot/video, browser/device and build identity on multiple 10 s runs. Repeat desktop stress; physical Android/iOS, screen-reader and learner pilot require actual participants/devices. No emulation substitution. Retain genuine D1–D6 approvals and separately authorize eligible production artifact and host before Q4.
+Review actual lock diff, no unrelated upgrades, verify license text for all runtime packages, registry integrity and compatible imports. Record resolved versions and hashes; obtain any required coordinator/architecture review. Commit the verified lock before writing renderer. Update old lock pins (local runner and applicable CI pins) only to actual verified hash via authorized change; do not dispatch CI or weaken checks. Never claim these commands ran in web session.
 
-## Evidence limitation
+Then implement a lazy M01-only R3F WebGL2 renderer, procedural mesh topology from existing original SVG geometry, model metre coordinates/right-handed z-up, Matrix4.set rows R and p (never recompute pose or invert handedness). Preserve camera/task/cursor/run/validity/notebook on view switch; use same session clock, render on demand, bound DPR, no network assets, explicit WebGL fallback/retry and context loss cleanup, keyboard orbit/pan/zoom/fit/views. Preserve SVG and exact analytical alternatives. Update manifest to draft 2d-primary only when genuine 3D exists. Verify mesh anchors and parity all six pairs and eleven drives, endpoints, invalid, view switching, cleanup, context loss, lazy load and accessibility. Current ordinary dist verifier sums all JS/CSS including lazy chunks; adapt using actual build import graph and browser response evidence to measure home-required bytes separately from 3D activation bytes, never relax Q2 or allow extra artifacts/leakage. Keep 250 KiB home, 1.5 MiB core and 2 MiB extra 3D budgets; measure actual transfer, GPU performance, mesh/draw calls and real devices.
 
-Original sealed integration archive SHA-256 `fead1dc99aa6bcd94b5f62b8ca094dd62b8dfdba8ba57d8434cdbbd9f2dc7c8b` remains unchanged; not accessible in this session. Supplementary evidence archive `M01-F05-web-supplementary-evidence.tar.gz` contains exact test/server sources, native TAP and HTTP fixture observations, manifest and checksums; SHA-256 `fead07903e9937e74974019cf04fec8eeb7ccf6949c8b32656f56d477ce09996`. This is not a native application qualification archive. Available runtime differs from pinned tools; no native checkout, full application tests, physical-device or original archive verification performed. The owner must retain the supplementary file separately from sealed original evidence.
+After all source repairs, commit exact clean descendant and run `PLAYWRIGHT_WORKERS=1 bash scripts/qualify-local.sh` with pinned native environment; retain exact discovery/complete reports and new separate evidence. Add and pin genuine new 3D tests without removing any current 49/48 expected inventories. Reuse actual prior playback measurement method after verifying sealed original archive; measure distinct visible geometry in multiple 10 s runs at fixed viewport/camera, not callback rate; require >=30/s median on desktop Chromium and physical mid-range Android; record physical iOS, accessibility, learner and independent approval evidence. No promotion, no formal M02 implementation, no production release until all applicable gates close.
