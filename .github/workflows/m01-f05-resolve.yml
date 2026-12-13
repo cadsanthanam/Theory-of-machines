@@ -1,0 +1,121 @@
+name: M01 F05 dependency resolution (no deployment)
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-resolve.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-dependency-resolution
+  cancel-in-progress: false
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'f926f0e9c211d964c654242c8b614e82838edfe4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify exact source and install pinned Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p w1-evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = f926f0e9c211d964c654242c8b614e82838edfe4
+          test "$(git rev-parse HEAD^^{tree})" = a62986c1169b6a57795fe8166ba7a60be11fbc80
+          git rev-parse HEAD > w1-evidence/commit.txt
+          git rev-parse 'HEAD^{tree}' > w1-evidence/tree.txt
+          git diff --name-only HEAD^ HEAD | sort > w1-evidence/changed-paths.txt
+          printf '%s\n' .github/workflows/m01-f05-resolve.yml docs/STATUS.md | sort | diff - w1-evidence/changed-paths.txt
+          test -z "$(git status --porcelain)"
+          test "$(cat .node-version)" = 24.23.0
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
+          cp package.json w1-evidence/baseline-package.json
+          cp package-lock.json w1-evidence/baseline-package-lock.json
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Query official registry and select exact stable candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.23.0
+          test "$(npm --version)" = 11.21.3
+          test "$(npm config get registry)" = https://registry.npmjs.org/
+          npm view three dist-tags --json > w1-evidence/three-tags.json
+          npm view @react-three/fiber dist-tags --json > w1-evidence/fiber-tags.json
+          npm view @types/three versions --json > w1-evidence/types-versions.json
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const read=n=>JSON.parse(readFileSync('w1-evidence/'+n+'.json','utf8'));
+          const three=read('three-tags').latest, fiber=read('fiber-tags').latest;
+          const stable=v=>typeof v==='string'&&/^\d+\.\d+\.\d+$/.test(v);
+          if(!stable(three)||!stable(fiber))throw Error('Latest tag not stable exact');
+          const prefix=three.split('.').slice(0,2).join('.')+'.';
+          const types=read('types-versions').filter(v=>stable(v)&&v.startsWith(prefix)).sort((a,b)=>Number(b.split('.')[2])-Number(a.split('.')[2]))[0];
+          if(!types)throw Error('No matching stable Three declarations');
+          writeFileSync('w1-evidence/selection.json',JSON.stringify({three,fiber,types,policy:'stable registry latest runtime tags; greatest exact matching major/minor declarations; fail closed on incompatibility'},null,2)+'\n');
+          JS
+          THREE="$(node -p "require('./w1-evidence/selection.json').three")"
+          FIBER="$(node -p "require('./w1-evidence/selection.json').fiber")"
+          TYPES="$(node -p "require('./w1-evidence/selection.json').types")"
+          npm view "three@$THREE" --json > w1-evidence/three-metadata.json
+          npm view "@react-three/fiber@$FIBER" --json > w1-evidence/fiber-metadata.json
+          npm view "@types/three@$TYPES" --json > w1-evidence/types-metadata.json
+          npm install --save-exact --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund "three@$THREE" "@react-three/fiber@$FIBER"
+          npm install --save-dev --save-exact --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund "@types/three@$TYPES"
+      - name: Reject unrelated upgrades and verify registry identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const read=n=>JSON.parse(readFileSync(n,'utf8'));
+          const old=read('w1-evidence/baseline-package.json'), p=read('package.json');
+          const before=read('w1-evidence/baseline-package-lock.json'), after=read('package-lock.json');
+          const selection=read('w1-evidence/selection.json');
+          const allowed={'three':selection.three,'@react-three/fiber':selection.fiber,'@types/three':selection.types};
+          for(const [section,names] of [['dependencies',['three','@react-three/fiber']],['devDependencies',['@types/three']]]){
+            const actual=p[section], expected={...old[section],...Object.fromEntries(names.map(n=>[n,allowed[n]]))};
+            if(JSON.stringify(Object.entries(actual).sort())!==JSON.stringify(Object.entries(expected).sort()))throw Error('Unexpected direct dependency changes '+section);
+          }
+          const strip=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['dependencies','devDependencies'].includes(k)));
+          if(JSON.stringify(strip(old))!==JSON.stringify(strip(p)))throw Error('Unrelated manifest changes');
+          const differences=[];
+          for(const [path,b] of Object.entries(before.packages)){
+            if(!path)continue;
+            const a=after.packages[path];
+            if(!a||a.version!==b.version||a.integrity!==b.integrity||a.resolved!==b.resolved)differences.push({path,before:b,after:a??null});
+          }
+          writeFileSync('w1-evidence/baseline-lock-differences.json',JSON.stringify(differences,null,2)+'\n');
+          if(differences.length)throw Error('Existing lock identity changed: independent review required');
+          for(const [name,version,metaFile] of [['three',selection.three,'three'],['@react-three/fiber',selection.fiber,'fiber'],['@types/three',selection.types,'types']]){
+            const meta=read('w1-evidence/'+metaFile+'-metadata.json'), entry=after.packages['node_modules/'+name];
+            if(meta.name!==name||meta.version!==version||meta.deprecated||!entry||entry.version!==version||!meta.dist?.integrity?.startsWith('sha512-')||entry.integrity!==meta.dist.integrity||entry.resolved!==meta.dist.tarball||!entry.resolved.startsWith('https://registry.npmjs.org/')||entry.license!==meta.license)throw Error('Registry identity mismatch '+name);
+          }
+          JS
+          sha256sum package.json package-lock.json > w1-evidence/lock.sha256
+          npm ci --ignore-scripts --strict-peer-deps --no-audit --no-fund
+          sha256sum -c w1-evidence/lock.sha256
+          node scripts/verify-toolchain.mjs
+          npm ls --all --json > w1-evidence/dependency-tree.json
+          node --input-type=module -e "import {REVISION} from 'three'; import {OrbitControls} from 'three/addons/controls/OrbitControls.js'; import {Canvas} from '@react-three/fiber'; if(!REVISION||typeof OrbitControls!=='function'||!Canvas)throw Error('Required exports missing'); console.log('Three revision',REVISION)" > w1-evidence/import-check.txt
+          node --input-type=module -e "import {writeThirdPartyNotices} from './scripts/third-party-notices.mjs'; writeThirdPartyNotices('w1-evidence/runtime-licenses.txt')"
+          npm audit --audit-level=low --json > w1-evidence/audit.json
+          git diff -- package.json package-lock.json > w1-evidence/lock.diff
+          echo 'Dependency candidate checks passed; independent artifact review and commit still required.'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: m01-f05-dependency-candidate
+          path: |
+            package.json
+            package-lock.json
+            w1-evidence/
+          if-no-files-found: error
+          retention-days: 30
