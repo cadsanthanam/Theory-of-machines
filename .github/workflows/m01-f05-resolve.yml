@@ -10,24 +10,26 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resolve:
-    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'f926f0e9c211d964c654242c8b614e82838edfe4'
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '8e459ba6c76792c434f7c773484febdc42f3e322'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 3
       - name: Verify exact source and install pinned Node
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p w1-evidence
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = f926f0e9c211d964c654242c8b614e82838edfe4
-          test "$(git rev-parse HEAD^^{tree})" = a62986c1169b6a57795fe8166ba7a60be11fbc80
+          test "$(git rev-parse HEAD^)" = 8e459ba6c76792c434f7c773484febdc42f3e322
+          test "$(git rev-parse HEAD~2)" = f926f0e9c211d964c654242c8b614e82838edfe4
+          test "$(git rev-parse 'HEAD~2^{tree}')" = a62986c1169b6a57795fe8166ba7a60be11fbc80
           git rev-parse HEAD > w1-evidence/commit.txt
           git rev-parse 'HEAD^{tree}' > w1-evidence/tree.txt
-          git diff --name-only HEAD^ HEAD | sort > w1-evidence/changed-paths.txt
+          git diff --name-only HEAD~2 HEAD | sort > w1-evidence/changed-paths.txt
           printf '%s\n' .github/workflows/m01-f05-resolve.yml docs/STATUS.md | sort | diff - w1-evidence/changed-paths.txt
           test -z "$(git status --porcelain)"
           test "$(cat .node-version)" = 24.23.0
