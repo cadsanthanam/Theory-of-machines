@@ -1,4 +1,5 @@
-import { useEffect,useRef,useState } from 'react';
+import { useEffect,useMemo,useRef,useState } from 'react';
+import type { ReactNode } from 'react';
 import { jointKeys,joints,transform } from './model';
 import type { Joint,Pose,Vec } from './model';
 import { pairExamples } from './lesson';
@@ -25,24 +26,25 @@ export function ContactFigure(){
 }
 // Shared illustrative geometry, not a second scientific model.
 const label:Record<Joint,string>={R:'Shaft and retaining collars',P:'Keyed guide and sliding body',H:'Screw and fixed nut',C:'Round shaft and sleeve',S:'Ball and socket',E:'Retained plate and plane'};
-export function JointDrawing({joint,p,unavailable}:{joint:Joint;p:Pose|null;unavailable:string}){
+export function JointDrawing({joint,p,unavailable,modeControls}:{joint:Joint;p:Pose|null;unavailable:string;modeControls?:ReactNode}){
  const [view,setView]=useState<View>('Spatial'),[az,setAz]=useState(35),[el,setEl]=useState(25),[zoom,setZoom]=useState(1),[size,setSize]=useState({w:480,h:300}),[expanded,setExpanded]=useState(false);
  const stage=useRef<SVGSVGElement>(null),expandRef=useRef<HTMLButtonElement>(null);
  useEffect(()=>{const node=stage.current;if(!node||typeof ResizeObserver==='undefined')return;const observer=new ResizeObserver(([entry])=>{if(entry&&entry.contentRect.width>0&&entry.contentRect.height>0)setSize({w:entry.contentRect.width,h:entry.contentRect.height});});observer.observe(node);return()=>observer.disconnect();},[]);
  useEffect(()=>{if(!expanded)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setExpanded(false);expandRef.current?.focus();}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[expanded]);
- const a=az*Math.PI/180,b=el*Math.PI/180;
- const basis=(q:Vec):Vec=>{const [x,y,z]=q;if(view==='Front')return [x,z,-y];if(view==='Top')return [x,y,z];if(view==='Side')return [y,z,x];return [x*Math.cos(a)-y*Math.sin(a),(x*Math.sin(a)+y*Math.cos(a))*Math.sin(b)+z*Math.cos(b),-(x*Math.sin(a)+y*Math.cos(a))*Math.cos(b)+z*Math.sin(b)];};
+ const a=az*Math.PI/180,b=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const mesh=useMemo(()=>geometry(joint),[joint]);
+ const basis=(q:Vec):Vec=>{const [x,y,z]=q;if(view==='Front')return [x,z,-y];if(view==='Top')return [x,y,z];if(view==='Side')return [y,z,x];return [x*ca-y*sa,(x*sa+y*ca)*sb+z*cb,-(x*sa+y*ca)*cb+z*sb];};
  const {w,h}=size;
  // Conservative sphere bounds cover the entire approved travel range and all camera orientations.
  const extent=joint==='C'||joint==='P'?.10:joint==='E'?.085:joint==='H'?.067:joint==='S'?.047:.058;
  const scale=Math.max(100,Math.min(w-48,h-44)/(2*extent))*zoom;
  const project=(q:Vec):[number,number]=>{const [x,y]=basis(q);return [w/2+x*scale,h/2-y*scale];};
  const path=(q:Vec[])=>q.map((point,i)=>{const [x,y]=project(point);return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);}).join(' ');
- const faces=p?geometry(joint).map((face,i)=>{const points=face.role==='moving'?face.points.map(q=>transform(p,q)):face.points;return {...face,points,key:i,depth:points.reduce((sum,q)=>sum+basis(q)[2],0)/points.length};}).sort((x,y)=>x.depth-y.depth):[];
+ const faces=p?mesh.map((face,i)=>{const points=face.role==='moving'?face.points.map(q=>transform(p,q)):face.points;return {...face,points,key:i,depth:points.reduce((sum,q)=>sum+basis(q)[2],0)/points.length};}).sort((x,y)=>x.depth-y.depth):[];
  const reset=()=>{setAz(35);setEl(25);setZoom(1);};
  const triad:Vec[]=[[.025,0,0],[0,.025,0],[0,0,.025]];
  const thread=p&&joint==='H'?threadPoints.map(q=>transform(p,q)):[];
- return <div className={'joint-drawing'+(expanded?' joint-expanded':'')}><div className="stage-toolbar"><label>View <select aria-label="View" value={view} onChange={e=>setView(e.target.value as View)}>{['Front','Top','Side','Spatial'].map(x=><option key={x}>{x}</option>)}</select></label><div className="stage-actions"><button type="button" onClick={reset}>Fit</button><button type="button" aria-label="Zoom out" disabled={zoom<=.75} onClick={()=>setZoom(z=>Math.max(.75,z-.15))}>−</button><button type="button" aria-label="Zoom in" disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.15))}>+</button><button ref={expandRef} type="button" aria-pressed={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Exit expanded view':'Expand'}</button></div></div>
+ return <div className={'joint-drawing'+(expanded?' joint-expanded':'')}><div className="stage-toolbar">{modeControls}<label>View <select aria-label="View" value={view} onChange={e=>setView(e.target.value as View)}>{['Front','Top','Side','Spatial'].map(x=><option key={x}>{x}</option>)}</select></label><div className="stage-actions"><button type="button" onClick={reset}>Fit</button><button type="button" aria-label="Zoom out" disabled={zoom<=.75} onClick={()=>setZoom(z=>Math.max(.75,z-.15))}>−</button><button type="button" aria-label="Zoom in" disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.15))}>+</button><button ref={expandRef} type="button" aria-pressed={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Exit expanded view':'Expand'}</button></div></div>
  <svg ref={stage} className="joint-stage" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={p?label[joint]+'. Fixed body grey, moving body blue. Illustrative projected geometry.':unavailable}>
  <defs><pattern id="joint-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--grid)"/></pattern></defs>
  <rect width={w} height={h} fill="url(#joint-grid)"/>
