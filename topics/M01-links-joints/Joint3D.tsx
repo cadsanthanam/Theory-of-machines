@@ -1,6 +1,6 @@
 import {Canvas,useThree} from '@react-three/fiber';
-import {useEffect,useMemo,useRef} from 'react';
-import {BufferGeometry,Float32BufferAttribute,Vector3,DoubleSide,PerspectiveCamera,Line,LineBasicMaterial} from 'three';
+import {useEffect,useLayoutEffect,useMemo,useRef} from 'react';
+import {BufferGeometry,Float32BufferAttribute,Vector3,DoubleSide,PerspectiveCamera,Line,LineBasicMaterial,Group} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import type {Joint,Pose,Vec} from './model';
 import {geometry,threadPoints} from './jointGeometry';
@@ -48,21 +48,38 @@ function CameraRig({memory,action,onUnavailable,onReady}:Pick<SceneProps,'memory
  return null;
 }
 function Bodies({joint,pose}:Pick<SceneProps,'joint'|'pose'>){
+ const group=useRef<Group>(null),{gl,scene,invalidate}=useThree();
  const fixed=useMemo(()=>surfaces(joint,'fixed'),[joint]),moving=useMemo(()=>surfaces(joint,'moving'),[joint]);
  const thread=useMemo(()=>new Line(new BufferGeometry().setFromPoints(threadPoints.map(v=>new Vector3(...v))),new LineBasicMaterial({color:0xf8fafc})),[]);
  const marker=useMemo(()=>new Line(new BufferGeometry().setFromPoints([new Vector3(),new Vector3(.025,0,0)]),new LineBasicMaterial({color:0xf59e0b})),[]);
  useEffect(()=>()=>{fixed.dispose();moving.dispose();},[fixed,moving]);
  useEffect(()=>()=>{thread.geometry.dispose();thread.material.dispose();marker.geometry.dispose();marker.material.dispose();},[thread,marker]);
- const matrix=poseMatrix(pose);
+ useLayoutEffect(()=>{
+  if(group.current){group.current.matrix.copy(poseMatrix(pose));group.current.matrixWorldNeedsUpdate=true;invalidate();}
+ },[pose,invalidate]);
+ useEffect(()=>{
+  const previous=scene.onAfterRender;
+  scene.onAfterRender=(...args)=>{
+   previous.apply(scene,args);
+   if(!group.current)return;
+   const d=gl.domElement.dataset;
+   d.poseMatrix=JSON.stringify(group.current.matrixWorld.elements);
+   d.drawCalls=String(gl.info.render.calls);d.triangles=String(gl.info.render.triangles);
+   d.renderCount=String(Number(d.renderCount??0)+1);
+  };
+  return()=>{scene.onAfterRender=previous;};
+ },[scene,gl]);
+
  return <><ambientLight intensity={1.3}/><directionalLight position={[.15,-.2,.25]} intensity={2.2}/><directionalLight position={[-.2,.1,.1]} intensity={.8}/>
  <mesh geometry={fixed}><meshStandardMaterial color={0x64748b} side={DoubleSide} roughness={.8}/></mesh>
- <group matrix={matrix} matrixAutoUpdate={false}><mesh geometry={moving}><meshStandardMaterial color={0x1677c8} side={DoubleSide} roughness={.55}/></mesh>{joint==='H'&&<primitive object={thread}/>}<primitive object={marker}/></group>
+ <group ref={group} matrixAutoUpdate={false}><mesh geometry={moving}><meshStandardMaterial color={0x1677c8} side={DoubleSide} roughness={.55}/></mesh>{joint==='H'&&<primitive object={thread}/>}<primitive object={marker}/></group>
  <axesHelper args={[.058]}/></>;
 }
+function Unavailable({notify}:{notify:()=>void}){useEffect(()=>{notify();},[notify]);return <p>WebGL 2 is not available.</p>;}
 export default function Joint3D(props:SceneProps){
  const maxDpr=window.matchMedia('(max-width: 600px), (pointer: coarse)').matches?1.5:2;
  const camera=useMemo(()=>new PerspectiveCamera(40,1,.001,5),[]);
- return <div className="joint-stage" data-testid="joint-3d-stage" role="img" aria-label="Interactive three-dimensional joint. Fixed body grey; moving body blue. World axes x red, y green, z blue."><Canvas camera={camera} dpr={[1,maxDpr]} frameloop="demand" gl={{antialias:true,alpha:true}} fallback={<p>WebGL 2 is not available. Select 2D or retry 3D.</p>}>
+ return <div className="joint-stage" data-testid="joint-3d-stage" role="img" aria-label="Interactive three-dimensional joint. Fixed body grey; moving body blue. World axes x red, y green, z blue."><Canvas camera={camera} dpr={[1,maxDpr]} frameloop="demand" gl={{antialias:true,alpha:true}} fallback={<Unavailable notify={props.onUnavailable}/>}>
  <CameraRig memory={props.memory} action={props.action} onUnavailable={props.onUnavailable} onReady={props.onReady}/>
  <Bodies joint={props.joint} pose={props.pose}/>
  </Canvas></div>;

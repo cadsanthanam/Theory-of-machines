@@ -1,9 +1,10 @@
-import {Component,lazy,Suspense,useCallback,useRef,useState} from 'react';
+import {Component,lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import type {Joint,Pose} from './model';
 import type {CameraAction,CameraMemory} from './Joint3D';
 import {JointDrawing} from './Figures';
-const Renderer=lazy(()=>import('./Joint3D'));
+import {load3D} from './topic';
+const Renderer=lazy(load3D);
 class RendererBoundary extends Component<{children:ReactNode;onUnavailable:()=>void},{failed:boolean}>{
  override state={failed:false};
  static getDerivedStateFromError(){return {failed:true};}
@@ -19,11 +20,14 @@ export default function JointVisualization({joint,p,unavailable}:{joint:Joint;p:
  const select3d=()=>{setFailed(false);setReady(false);setAttempt(n=>n+1);setMode('3d');};
  const command=(kind:CameraAction)=>setAction(prev=>({kind,serial:(prev?.serial??0)+1}));
  const visible=mode==='3d'&&!failed;
+ const expandButton=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{if(!expanded)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setExpanded(false);expandButton.current?.focus();}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[expanded]);
  return <div className={expanded&&visible?'joint-expanded':''}>
  <div className="stage-toolbar"><div className="experiment-mode" role="group" aria-label="Visualization mode"><button aria-pressed={!visible} onClick={()=>{setMode('2d');setExpanded(false);}}>2D</button><button aria-pressed={visible} onClick={select3d} disabled={visible}>3D</button></div></div>
  {failed&&mode==='3d'&&<p role="status">3D could not start or its graphics context was lost. The 2D view and experiment state are preserved. <button onClick={select3d}>Retry 3D</button> If the import failed, reload the page.</p>}
- {!visible?<JointDrawing joint={joint} p={p} unavailable={unavailable}/>:<>
- <div className="stage-toolbar"><div className="stage-actions"><button onClick={()=>command('fit')}>Fit 3D</button>{(['front','top','side','iso'] as const).map(v=><button key={v} onClick={()=>command(v)}>{v==='iso'?'Isometric':v[0]!.toUpperCase()+v.slice(1)}</button>)}<button aria-pressed={expanded} onClick={()=>setExpanded(x=>!x)} onKeyDown={e=>{if(e.key==='Escape')setExpanded(false);}}>{expanded?'Exit expanded view':'Expand'}</button></div></div>
+ <div hidden={visible}><JointDrawing joint={joint} p={visible?null:p} unavailable={unavailable}/></div>
+ {visible&&<>
+ <div className="stage-toolbar"><div className="stage-actions"><button disabled={!ready||!p} onClick={()=>command('fit')}>Fit 3D</button>{(['front','top','side','iso'] as const).map(v=><button key={v} disabled={!ready||!p} onClick={()=>command(v)}>{v==='iso'?'Isometric':v[0]!.toUpperCase()+v.slice(1)}</button>)}<button ref={expandButton} aria-pressed={expanded} onClick={()=>setExpanded(x=>!x)} onKeyDown={e=>{if(e.key==='Escape')setExpanded(false);}}>{expanded?'Exit expanded view':'Expand'}</button></div></div>
  {p?<RendererBoundary key={attempt} onUnavailable={onUnavailable}><Suspense fallback={<p role="status">Loading 3D…</p>}><Renderer joint={joint} pose={p} memory={memory.current} action={action} onReady={onReady} onUnavailable={onUnavailable}/></Suspense></RendererBoundary>:<div className="joint-stage" role="status">{unavailable}</div>}
  <div className="stage-caption"><span><i className="legend-fixed"/>Fixed body</span><span><i className="legend-moving"/>Moving body</span><span><i className="legend-axis"/>Orientation marker</span><span>World axes: x red, y green, z blue</span></div>
  <p className="muted">Illustrative rigid geometry; no contact or collision calculation.</p>

@@ -7,3 +7,5 @@ export const metadata = {
 export const load = () => import("./Lab");
 
 export const loadNotebookEvidence = () => import('./evidence');
+
+export const load3D = () => import('./Joint3D');

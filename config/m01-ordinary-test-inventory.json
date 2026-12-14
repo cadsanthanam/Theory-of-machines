@@ -103,6 +103,13 @@
         "preserves closed display endpoints, overshoot and nominal playback rate for every joint",
         "ignores invalid, duplicate, backwards and obsolete clock callbacks across pause, reset and drive changes"
       ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/visualization.test.ts",
+      "titles": [
+        "actual Three matrix matches all six model transforms and anchors at signed boundaries",
+        "shared procedural geometry is finite and stays below the triangle target for all joints"
+      ]
     }
   ],
   "browserSpecs": [
@@ -155,6 +162,12 @@
       "titles": [
         "M01 admitted session hides stale results and retains camera and valid cursor",
         "M01 elapsed playback changes visible geometry and pauses without catch-up"
+      ]
+    },
+    {
+      "path": "topics/M01-links-joints/tests/e2e/visualization.spec.ts",
+      "titles": [
+        "M01 lazy genuine 3D retains the admitted pose, handles context loss and retries"
       ]
     }
   ]
