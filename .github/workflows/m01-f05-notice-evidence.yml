@@ -1,0 +1,119 @@
+name: M01 exact-package notice evidence (no deployment)
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-notice-evidence.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-exact-notice-evidence
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'ff323590b2488642e6c0413f8029dcbb33f447e4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Verify source identity and pinned toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = ff323590b2488642e6c0413f8029dcbb33f447e4
+          test "$(git rev-parse 'HEAD^^{tree}')" = 4a2354783744444d768884796514790145df7b5a
+          test "$(git rev-parse 'HEAD~3^{tree}')" != ""
+          test "$(git rev-parse 'HEAD^{tree}')" != ""
+          test -z "$(git status --porcelain)"
+          mkdir -p w1-evidence
+          git rev-parse HEAD > w1-evidence/commit.txt
+          git rev-parse 'HEAD^{tree}' > w1-evidence/tree.txt
+          git diff --name-only HEAD^^ HEAD > w1-evidence/changed-paths.txt
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Execute notice regressions with exact Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.23.0
+          test "$(npm --version)" = 11.21.3
+          node --test scripts/r3f-upstream-notice.test.mjs | tee w1-evidence/notice-regressions.tap
+      - name: Retrieve exact published bytes and pinned upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 https://registry.npmjs.org/@react-three/fiber/-/fiber-9.8.2.tgz -o w1-evidence/fiber-9.8.2.tgz
+          curl -fsS --retry 3 https://codeload.github.com/pmndrs/react-three-fiber/tar.gz/d74622ea8ed717f7212d7e19d65ff3e325508389 -o "$RUNNER_TEMP/upstream.tgz"
+          npm view @react-three/fiber@9.8.2 --json > w1-evidence/registry-metadata.json
+          python3 - "$RUNNER_TEMP/upstream.tgz" <<'PY'
+          import base64, hashlib, json, pathlib, re, sys, tarfile
+          evidence=pathlib.Path('w1-evidence')
+          expected='sha512-6s0ejw0bT1myQ/aLLugcil8/zBmNnnHw/AISWF1yfDLOxfX3yYaTS+0IkpJITEnm/SSMLtxje6CJDt0i5Wu1Sw=='
+          archive=evidence/'fiber-9.8.2.tgz'
+          actual='sha512-'+base64.b64encode(hashlib.sha512(archive.read_bytes()).digest()).decode()
+          metadata=json.loads((evidence/'registry-metadata.json').read_bytes())
+          assert actual==expected==metadata['dist']['integrity']
+          assert (metadata['name'],metadata['version'],metadata['license'],metadata['gitHead'])==('@react-three/fiber','9.8.2','MIT','e6ec3506ebf7879c26bd5ac27986b5d4421f3254')
+          def files(filename):
+              with tarfile.open(filename,'r:gz') as t:
+                  out={}
+                  for member in t.getmembers():
+                      if not member.isfile(): continue
+                      assert member.size <= 32*1024*1024
+                      assert member.name not in out
+                      out[member.name]=t.extractfile(member).read()
+                  return out
+          package=files(archive)
+          upstream0=files(sys.argv[1])
+          upstream={k.split('/',1)[1]:v for k,v in upstream0.items() if '/' in k}
+          license_bytes=upstream['LICENSE']
+          assert hashlib.sha256(license_bytes).hexdigest()=='9c35b5de7b7493a707fffe4eb23bd2f7f449153c1911f7c6eefb4e591fd5349a'
+          assert license_bytes==pathlib.Path('scripts/notices/r3f-9.8.2.LICENSE.txt').read_bytes()
+          (evidence/'upstream-LICENSE.txt').write_bytes(license_bytes)
+          (evidence/'upstream-fiber-package.json').write_bytes(upstream['packages/fiber/package.json'])
+          (evidence/'published-fiber-package.json').write_bytes(package['package/package.json'])
+          assert json.loads(package['package/package.json'])['version']=='9.8.2'
+          assert json.loads(upstream['packages/fiber/package.json'])['version']=='9.8.1'
+          inventory=[{'path':k,'size':len(v),'sha256':hashlib.sha256(v).hexdigest()} for k,v in sorted(package.items())]
+          root_notices=[k for k in package if re.match(r'^package/(?:licen[cs]e|copying|notice)(?:[._-].+)?$',k,re.I)]
+          markers=[]
+          maps=[]
+          for path,raw in sorted(package.items()):
+              if not path.endswith(('.js','.mjs','.cjs','.ts','.md','.map','.json','.txt')): continue
+              txt=raw.decode('utf8','replace')
+              for match in re.finditer(r'(?im)^.{0,120}(?:copyright|@license|SPDX-License-Identifier|permission is hereby granted).{0,180}$',txt):
+                  if len(markers)<1000: markers.append({'path':path,'text':match.group(0)})
+              candidates=[]
+              if path.endswith('.map'):
+                  candidates.append(('external',txt))
+              for m in re.finditer(r'sourceMappingURL=data:application/json[^,\n]*;base64,([A-Za-z0-9+/=]+)',txt):
+                  candidates.append(('inline',base64.b64decode(m.group(1)).decode('utf8')))
+              for kind,body in candidates:
+                  sm=json.loads(body)
+                  for idx,name in enumerate(sm.get('sources',[])):
+                      source=(sm.get('sourcesContent') or [])
+                      content=source[idx] if idx<len(source) else None
+                      suffix=name.replace('\\','/').split('?')[0]
+                      suffix=re.sub(r'^(?:\.\./|\./)+','',suffix)
+                      options=[k for k in upstream if k==suffix or k.endswith('/'+suffix)]
+                      exact=[k for k in options if content is not None and upstream[k]==content.encode('utf8')]
+                      maps.append({'map':path,'kind':kind,'source':name,'embedded':content is not None,'candidatePaths':options,'exactByteMatches':exact})
+          report={'tarballIntegrity':actual,'registryGitHead':metadata['gitHead'],'upstreamCommit':'d74622ea8ed717f7212d7e19d65ff3e325508389','upstreamManifestVersion':'9.8.1','publishedManifestVersion':'9.8.2','rootNotices':root_notices,'fileInventory':inventory,'licenseMarkers':markers,'sourceMapEntries':maps,'sourceMapEntryCount':len(maps),'exactSourceMapMatchCount':sum(bool(x['exactByteMatches']) for x in maps),'reviewDisposition':'PENDING: source map and license observations are evidence, not release provenance or automatic admission'}
+          (evidence/'exact-package-provenance.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps({k:v for k,v in report.items() if k not in ('fileInventory','licenseMarkers','sourceMapEntries')},indent=2))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: m01-exact-package-notice-evidence
+          path: w1-evidence/
+          if-no-files-found: error
+          retention-days: 30
