@@ -1,0 +1,101 @@
+{
+  "schema": "tomm-evaluation-release",
+  "version": 1,
+  "releaseId": "M01-EVAL-01",
+  "status": "PREPARED_NOT_DEPLOYED",
+  "authorization": "Owner explicitly requests evaluation release for browser review. Not production promotion.",
+  "source": {
+    "commit": "7a4eb2a58c240d957318e0b25a7cb76abe79054e",
+    "tree": "cd89e5540298a994a5ca617a08ef021eab607fff",
+    "mode": "preview",
+    "buildId": "09a3102028de7987c8a0ea732bdab673e3000b5b5c6d8cbde3b2f69b45bbe74c",
+    "lockSha256": "91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d"
+  },
+  "qualification": {
+    "run": 49262802324,
+    "production": {
+      "job": 151564616262,
+      "unitPassed": 51,
+      "browserPassed": 60,
+      "artifact": 16739881780,
+      "sha256": "f4ef6d467bdd734842238efd2dc59f97fd2eaa0d1c7a0bcdbd6989900243b11c",
+      "status": "PASS"
+    },
+    "preview": {
+      "job": 151564616858,
+      "unitPassed": 51,
+      "browserPassed": 60,
+      "artifact": 16739393093,
+      "sha256": "2e576673bb5adab3c1c91f88331f668fc53cefe186d3444f2a3bbbc15fb637d2",
+      "status": "PASS"
+    },
+    "setupGateTestsPerJob": 21,
+    "dependency": {
+      "three": "0.187.0",
+      "fiber": "9.8.1",
+      "types": "0.187.0",
+      "technicalNoticeAdmission": "PASS",
+      "auditFindings": 0
+    }
+  },
+  "demo": {
+    "artifact": 16738559251,
+    "bytes": 487212,
+    "sha256": "7d462bb2841fbe7d23acd1c0ee4a87936b8280db3e9079ee4a2630877df92894",
+    "verifiedInternalFiles": 19,
+    "distFiles": 17
+  },
+  "packages": {
+    "cloudflare": {
+      "file": "M01-EVAL-01-static-host-upload.zip",
+      "sha256": "44738c502bce59e26564a8dd43d477f16a794e86ed85fbb85bb9402213d82a66",
+      "headersSha256": "6045e450be3d9e76f6db478d0ed59842cc59460296a363912afb20b87a066ee1"
+    },
+    "vercel": {
+      "file": "M01-EVAL-01-vercel-prebuilt.zip",
+      "bytes": 482901,
+      "sha256": "55fbec84c5a03a5455055e4a05239140ae57bd943257b86ac50a083a252f21c0",
+      "configSha256": "bf85a10a4270c479f832bb02eba207c31061126ecf2c8d76e88e0f12ba62b51d"
+    }
+  },
+  "scope": "17 unchanged qualified preview files including three previously authorized frozen historical M03 pilot files. No new later-topic admission. Host config separate from runtime. No rebuild.",
+  "observations": {
+    "screenshots": 93,
+    "chromium": {
+      "twoDHz": 31.111917009438557,
+      "threeDHz": 59.92569214174444,
+      "renderer": "SwiftShader",
+      "activationMs": 542,
+      "drawCalls": 5,
+      "triangles": 304
+    },
+    "firefox": {
+      "twoDHz": 59.99280086389633,
+      "threeD": "HOST_WEBGL_UNSUPPORTED"
+    },
+    "webkit": {
+      "twoDHz": 13.59320339830085,
+      "threeDHz": 15.376934598102844
+    },
+    "previewGzipBytes": {
+      "home": 122922,
+      "core": 199055,
+      "extra3D": 256140
+    },
+    "localHTTP": "32 exact-byte and header checks PASS; new browser smoke NOT RUN (environment administrator blocked navigation)"
+  },
+  "hosting": {
+    "status": "BLOCKED",
+    "url": null,
+    "reason": "Vercel connection confirmed but executable deployment operation not exposed in chat; existing GitHub Pages host not verified compliant. No new deployment or promotion executed.",
+    "next": "Link separate Vercel project, enable authentication, deploy prebuilt preview only. Verify actual HTTPS headers, access scope, exact runtime bytes and real browser smoke. Do not use production promotion."
+  },
+  "remaining": {
+    "referenceDevicesAndRepeatedPerformance": "BLOCKED",
+    "ownerDesignReview": "PENDING",
+    "independentFacultyRights": "BLOCKED",
+    "manualAccessibilityLearnerPilot": "NOT RUN",
+    "production": "BLOCKED"
+  },
+  "priorReport": "85ea2ffabe3cc6086e7534d356de731d8fc4d403"
+}

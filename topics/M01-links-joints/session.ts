@@ -5,15 +5,16 @@ import {LatestRunAdmission} from '../../src/shared/run-admission';
 import type {RunBuilder} from '../../src/shared/run-admission';
 import {angular,bound,home,setCoordinate,switchDrive,toSI} from './model';
 import type {Coordinate,JointCase} from './model';
+import {displayCursorAt} from './playback-clock';
 import {evidenceFromJointQuery,jointModel,jointSnapshot,validateJointSnapshot} from './run';
 import type {JointDomain,JointParameters,JointQuery,JointRun} from './run';
 
 export type JointSessionState=Readonly<{
   settings:JointCase; history:readonly JointCase[]; invalid:readonly Coordinate[];
-  playing:boolean; phase:'pending'|'ready'|'failed'; run:JointRun|null;
+  playing:boolean; playbackEpoch:number; phase:'pending'|'ready'|'failed'; run:JointRun|null;
   query:JointQuery|null; message:string; editEpoch:number;
 }>;
-type Core=Omit<JointSessionState,'query'>;
+type Core=Omit<JointSessionState,'query'|'playbackEpoch'>;
 const buildJoint:RunBuilder<JointParameters,JointDomain>=(input)=>
   createRun(input,validateJointSnapshot,jointModel.solve);
 
@@ -22,12 +23,14 @@ export class JointSession{
   private admission=new LatestRunAdmission<JointParameters,JointDomain>();
   private active=false;
   private generation=0;
+  private playbackOrigin=0;
+  private lastElapsedMs=0;
   private state:JointSessionState;
   constructor(private readonly build=buildJoint,initial=home()){
     const settings=immutableJson(initial);
     jointSnapshot(settings);
     this.state=Object.freeze({settings,history:Object.freeze([]),invalid:Object.freeze([]),
-      playing:false,phase:'pending',run:null,query:null,message:'Preparing joint motion…',editEpoch:0});
+      playing:false,playbackEpoch:0,phase:'pending',run:null,query:null,message:'Preparing joint motion…',editEpoch:0});
   }
   getSnapshot=():JointSessionState=>this.state;
   subscribe=(listener:()=>void):(()=>void)=>{
@@ -47,7 +50,13 @@ export class JointSession{
         else{next.phase='failed';next.run=null;next.message=value.diagnostics[0]?.message??'Joint motion unavailable.';}
       }
     }
-    this.state=Object.freeze({...next,query,playing:next.playing&&query!==null});
+    const playing=next.playing&&query!==null;
+    const playbackEpoch=previous.playbackEpoch+Number(playing!==previous.playing);
+    if(playing&&!previous.playing){
+      this.playbackOrigin=next.settings.q;
+      this.lastElapsedMs=0;
+    }
+    this.state=Object.freeze({...next,query,playing,playbackEpoch});
     for(const listener of this.listeners)listener();
   }
   start():Promise<void>{
@@ -127,12 +136,16 @@ export class JointSession{
     const {joint,drive,q}=s.settings,b=bound(joint,drive);
     return this.commit({...s.settings,q:Math.max(-b,Math.min(b,q+direction*toSI(drive,angular(drive)?5:1)))},drive);
   }
-  tick():void{
+  tick(elapsedMs:number,epoch:number):void{
     const s=this.state;
-    if(!s.playing||!s.query)return;
-    const {joint,drive,q}=s.settings,b=bound(joint,drive),next=q+b/80;
-    // This is display-only wrap, not a physical periodic seam.
-    this.publish({settings:immutableJson({...s.settings,q:next>b?-b:next})});
+    if(!s.playing||!s.query||epoch!==s.playbackEpoch||!Number.isFinite(elapsedMs)||
+      elapsedMs<=this.lastElapsedMs||elapsedMs>Number.MAX_SAFE_INTEGER)return;
+    const {joint,drive,q}=s.settings,b=bound(joint,drive);
+    // Use the fixed origin of this play interval, not frame count or accumulated
+    // increments. Only the existing admitted model supplies the resulting pose.
+    const next=displayCursorAt(this.playbackOrigin,b,elapsedMs);
+    this.lastElapsedMs=elapsedMs;
+    if(next!==q)this.publish({settings:immutableJson({...s.settings,q:next})});
   }
   undo():Promise<void>{
     const s=this.state,last=s.history.at(-1);

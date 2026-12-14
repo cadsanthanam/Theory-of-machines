@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
 import { readCandidateScope, candidateAssetHashes, SCOPE_PATH } from './candidate-policy.mjs';
 const mode=process.env.TOMM_BUILD_MODE??'production';
+if(mode!=='candidate'){await import('./verify-baseline-dist.mjs');}else{
 const scope=mode==='candidate'?readCandidateScope():null;
 const root=resolve(scope?'dist-candidate':'dist'),sha=b=>createHash('sha256').update(b).digest('hex');
 const scopeSha256=scope?sha(readFileSync(SCOPE_PATH)):undefined;
@@ -75,3 +76,5 @@ const evidence=scope?'candidate-evidence':'w1-evidence';
 mkdirSync(evidence,{recursive:true});
 writeFileSync(evidence+'/dist-manifest.json',JSON.stringify({scope:scope?'Local candidate only; never promote':'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
 console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,reviewCount}));
+
+}

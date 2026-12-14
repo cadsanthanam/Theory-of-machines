@@ -38,7 +38,7 @@ export default defineConfig(({command})=>{
     this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});
   }}],
   define:{__TOMM_BUILD_INFO__:JSON.stringify(info)},
-  build:{sourcemap:false,emptyOutDir:true,...(scope?{outDir:'dist-candidate',assetsInlineLimit:0,manifest:true}:{})},
+  build:{sourcemap:false,emptyOutDir:true,manifest:true,...(scope?{outDir:'dist-candidate',assetsInlineLimit:0}:{})},
   server:{host:'127.0.0.1'},preview:{host:'127.0.0.1'}
   };
 });
