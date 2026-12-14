@@ -1,0 +1,116 @@
+name: M01 admitted baseline qualification and targeted alternative provenance
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-baseline-native.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-baseline-native
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '74dba5862eebfcc9d3ac8f4049013fc07b9b9a28'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Pin source and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 74dba5862eebfcc9d3ac8f4049013fc07b9b9a28
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 5bc03cc5123341ceb1323d2ffab1661656958f51
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
+          test -z "$(git status --porcelain)"
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Execute independently permissible existing native qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.23.0
+          test "$(npm --version)" = 11.21.3
+          node --test scripts/r3f-upstream-notice.test.mjs
+          PLAYWRIGHT_WORKERS=1 bash scripts/qualify-local.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: m01-admitted-2d-baseline-native
+          path: local-evidence/
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+  alternative:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '74dba5862eebfcc9d3ac8f4049013fc07b9b9a28'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Examine 9.8.1 because the 9.8.2 tag manifest identifies 9.8.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 5bc03cc5123341ceb1323d2ffab1661656958f51
+          mkdir -p w1-evidence
+          git rev-parse HEAD > w1-evidence/commit.txt
+          git rev-parse 'HEAD^{tree}' > w1-evidence/tree.txt
+          curl -fsS --retry 3 https://registry.npmjs.org/@react-three/fiber/9.8.1 -o w1-evidence/fiber-9.8.1-metadata.json
+          python3 - <<'PY'
+          import json, pathlib, re, urllib.request, urllib.error, hashlib, base64, tarfile, io
+          p=pathlib.Path('w1-evidence')
+          meta=json.loads((p/'fiber-9.8.1-metadata.json').read_bytes())
+          assert (meta['name'],meta['version'],meta['license'])==('@react-three/fiber','9.8.1','MIT')
+          assert meta['dist']['tarball']=='https://registry.npmjs.org/@react-three/fiber/-/fiber-9.8.1.tgz'
+          head=meta.get('gitHead','')
+          assert re.fullmatch(r'[0-9a-f]{40}',head)
+          def get(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'M01-notice-evidence'}),timeout=30) as f:
+                      return f.status,f.read()
+              except urllib.error.HTTPError as e:
+                  return e.code,e.read()
+          status,body=get(meta['dist']['tarball'])
+          assert status==200
+          integrity='sha512-'+base64.b64encode(hashlib.sha512(body).digest()).decode()
+          assert integrity==meta['dist']['integrity']
+          (p/'fiber-9.8.1.tgz').write_bytes(body)
+          with tarfile.open(fileobj=io.BytesIO(body),mode='r:gz') as t:
+              files=[m.name for m in t.getmembers() if m.isfile()]
+              manifest=json.loads(t.extractfile('package/package.json').read())
+          assert (manifest['name'],manifest['version'],manifest['license'])==('@react-three/fiber','9.8.1','MIT')
+          status,body=get('https://api.github.com/repos/pmndrs/react-three-fiber/commits/'+head)
+          (p/'registry-githead-response.json').write_bytes(body)
+          report={'version':'9.8.1','reason':'v9.8.2 upstream tag manifest is 9.8.1; investigate a single exact alternative','integrity':integrity,'registryGitHead':head,'gitHeadHttpStatus':status,'rootNotices':[x for x in files if re.match(r'^package/(?:licen[cs]e|copying|notice)(?:[._-].+)?$',x,re.I)],'reviewDisposition':'PENDING; no automatic dependency admission'}
+          if status==200:
+              assert json.loads(body)['sha']==head
+              for path,name in [('LICENSE','githead-LICENSE.txt'),('packages/fiber/package.json','githead-package.json')]:
+                  code,b=get('https://raw.githubusercontent.com/pmndrs/react-three-fiber/'+head+'/'+path)
+                  report[name+'HttpStatus']=code
+                  if code==200:
+                      (p/name).write_bytes(b)
+                      report[name+'Sha256']=hashlib.sha256(b).hexdigest()
+                      if name=='githead-package.json':
+                          report['gitHeadManifestVersion']=json.loads(b).get('version')
+          (p/'alternative-provenance.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: m01-targeted-9-8-1-provenance
+          path: w1-evidence/
+          if-no-files-found: error
+          retention-days: 30
