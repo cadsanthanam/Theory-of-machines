@@ -106,7 +106,7 @@ it('preserves exact pose through all joint boundary commits and a cylindrical dr
 it('advances the same model-owned pose for equal elapsed time at 30, 60 and 120 Hz and irregular cadence',async()=>{
   const schedules=[Array.from({length:30},(_,i)=>(i+1)*1000/30),Array.from({length:60},(_,i)=>(i+1)*1000/60),Array.from({length:120},(_,i)=>(i+1)*1000/120),[8,41,55,128,295,370,777,999,1000]];
   for(const joint of jointKeys){
-    const results=[];
+    const results:ReturnType<JointSession['capture']>['query']['data'][]=[];
     for(const times of schedules){
       const s=new JointSession(build,home(joint));await s.start();const original=s.getSnapshot(),b=bound(joint,original.settings.drive);
       s.togglePlay();const epoch=s.getSnapshot().playbackEpoch;
