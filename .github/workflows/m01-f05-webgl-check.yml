@@ -1,0 +1,59 @@
+name: M01 native WebGL implementation compile and build gate
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-webgl-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-webgl-check
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '15c47871c348a6b9adb7cb9c9141fc614f77f07c'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify source identity and install exact Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p w1-evidence
+          git log -2 --format='%H %T' > w1-evidence/ancestry.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 15c47871c348a6b9adb7cb9c9141fc614f77f07c
+          test "$(git rev-parse 'HEAD~1^{tree}')" = d999caaaad5469af72bdab21a2e514f2987917b4
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
+          cp package.json w1-evidence/baseline-package.json
+          cp package-lock.json w1-evidence/baseline-package-lock.json
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Native compile, unit, and both build modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-toolchain.mjs
+          npm ci --strict-peer-deps --no-audit --no-fund
+          for mode in production preview; do
+            export TOMM_BUILD_MODE="$mode"
+            npm run check
+            npm test
+            npm run build
+            mkdir -p "w1-evidence/$mode"
+            cp w1-evidence/unit-results.json w1-evidence/dist-manifest.json w1-evidence/build-import-graph.json "w1-evidence/$mode/"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: m01-webgl-check
+          path: w1-evidence/
+          if-no-files-found: error
