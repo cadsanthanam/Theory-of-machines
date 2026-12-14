@@ -19,5 +19,5 @@ export default defineConfig({
   base:'./',
   plugins:[react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});}}],
   define:{__TOMM_BUILD_INFO__:JSON.stringify(info)},
-  build:{sourcemap:false,emptyOutDir:true}
+  build:{sourcemap:false,emptyOutDir:true,manifest:true}
 });

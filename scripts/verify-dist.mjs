@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdirSync, writeFileSync, copyFileSync, unlinkSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
@@ -28,6 +28,11 @@ if(mode==='preview'){
   }
   writeFileSync(resolve(root,'.nojekyll'),'');
 }
+// Vite's actual graph is evidence, not a public runtime artifact.
+const graphFile=resolve(root,'.vite/manifest.json'),graph=JSON.parse(readFileSync(graphFile,'utf8'));
+mkdirSync('w1-evidence',{recursive:true});
+writeFileSync('w1-evidence/build-import-graph.json',JSON.stringify(graph,null,2)+'\n');
+unlinkSync(graphFile);
 const files=[];
 function walk(dir){
   for(const e of readdirSync(dir,{withFileTypes:true})){
@@ -46,10 +51,40 @@ walk(root);files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 const html=readFileSync(resolve(root,'index.html'),'utf8');
 const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
 if(!refs.length||refs.some(x=>!x.startsWith('./assets/')||!files.some(f=>f.path===x.slice(2))))throw new Error('Invalid relative build asset references');
-const gzipJsCss=files.filter(f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+const homeKeys=new Set(),coreKeys=new Set(),threeKeys=new Set();
+const rootKeys=Object.keys(graph).filter(k=>graph[k].isEntry);
+if(rootKeys.length!==1||rootKeys[0]!=='index.html')throw Error('Unexpected Vite entry');
+const rendererKeys=Object.keys(graph).filter(k=>k.endsWith('/Joint3D.tsx'));
+if(rendererKeys.length!==(mode==='preview'?1:0))throw Error('Draft 3D isolation or lazy entry mismatch');
+const rendererKey=rendererKeys[0];
+function closure(key,set,dynamic=false,excluded){
+ if(key===excluded||set.has(key))return;
+ const chunk=graph[key];if(!chunk)throw Error('Missing graph import '+key);
+ set.add(key);
+ for(const next of chunk.imports??[])closure(next,set,dynamic,excluded);
+ if(dynamic)for(const next of chunk.dynamicImports??[])closure(next,set,true,excluded);
+}
+closure(rootKeys[0],homeKeys);
+closure(rootKeys[0],coreKeys,true,rendererKey);
+if(rendererKey){
+ if(homeKeys.has(rendererKey)||![...coreKeys].some(k=>(graph[k].dynamicImports??[]).includes(rendererKey)))throw Error('3D not exclusively lazy');
+ closure(rendererKey,threeKeys);
+}
+const assetsFor=keys=>new Set([...keys].flatMap(k=>[graph[k].file,...(graph[k].css??[]),...(graph[k].assets??[])]));
+const homeAssets=assetsFor(homeKeys),coreAssets=assetsFor(coreKeys),threeAssets=assetsFor(threeKeys);
+const emittedAssets=files.filter(f=>f.path.startsWith('assets/'));
+for(const asset of [...homeAssets,...coreAssets,...threeAssets])if(!emittedAssets.some(f=>f.path===asset))throw Error('Missing graph asset '+asset);
+// Any unclassified asset remains charged to core, never silently excluded.
+const exclusive3D=new Set([...threeAssets].filter(x=>!coreAssets.has(x)&&!homeAssets.has(x)));
+if(rendererKey&&exclusive3D.size===0)throw Error('Missing separate 3D transfer');
+const gzipJsCss=emittedAssets.filter(f=>homeAssets.has(f.path)&&/\.(js|css)$/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+const coreGzip=emittedAssets.filter(f=>!exclusive3D.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+const extra3DGzip=emittedAssets.filter(f=>exclusive3D.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
+if(coreGzip>1.5*1024*1024)throw Error('Core lesson transfer budget exceeded');
+if(extra3DGzip>2*1024*1024)throw Error('Additional 3D transfer budget exceeded');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
-console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,reviewCount}));
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,coreGzip,extra3DGzip,homeAssets:[...homeAssets],exclusive3D:[...exclusive3D],reviewCount,files},null,2)+'\n');
+console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,coreGzip,extra3DGzip,homeAssets:[...homeAssets],exclusive3D:[...exclusive3D],reviewCount}));

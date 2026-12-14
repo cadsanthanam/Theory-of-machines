@@ -25,7 +25,7 @@ exec > >(tee "$out/qualification.log") 2>&1
 git rev-parse HEAD > "$out/commit.txt"
 git rev-parse HEAD^{tree} > "$out/tree.txt"
 node scripts/verify-toolchain.mjs
-node --test scripts/ordinary-report-inventory.test.mjs
+node --test scripts/ordinary-report-inventory.test.mjs scripts/r3f-upstream-notice.test.mjs
 sha256sum package.json package-lock.json > w1-evidence/lock.sha256
 # Match the current qualified baseline pin in platform-ci.yml.
 test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
@@ -34,7 +34,11 @@ sha256sum -c w1-evidence/lock.sha256
 git diff --exit-code -- package.json package-lock.json
 npm ls --all --json > w1-evidence/dependency-tree.json
 npm audit --audit-level=low --json > w1-evidence/audit.json
-npx --no-install playwright install chromium firefox webkit
+if [[ ${TOMM_INSTALL_BROWSER_DEPS:-0} == 1 ]]; then
+  npx --no-install playwright install --with-deps chromium firefox webkit
+else
+  npx --no-install playwright install chromium firefox webkit
+fi
 node scripts/verify-native-browsers.mjs > w1-evidence/native-browsers.json
 mv w1-evidence "$out/setup-evidence"
 for mode in production preview; do

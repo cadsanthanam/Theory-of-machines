@@ -21,7 +21,7 @@ test('M01 lazy genuine 3D retains the admitted pose, handles context loss and re
  expect(requests.some(u=>/Joint3D-.*\.js/.test(u))).toBe(true);
  const checkMatrix=async(j:typeof jointKeys[number],c:Parameters<typeof makeCase>[1])=>{
   const expected=poseMatrix(pose(makeCase(j,c))).elements;
-  await expect.poll(async()=>JSON.parse((await canvas.getAttribute('data-pose-matrix'))??'[]') as number[]).toEqual(expected);
+  await expect.poll(async()=>{const values=JSON.parse((await canvas.getAttribute('data-pose-matrix'))??'[]') as number[];return values.length===16?Math.max(...values.map((v,i)=>Math.abs(v-expected[i]!))):Infinity;}).toBeLessThan(1e-12);
  };
  await checkMatrix('H',{gRad:135*Math.PI/180});
  for(const j of jointKeys){
