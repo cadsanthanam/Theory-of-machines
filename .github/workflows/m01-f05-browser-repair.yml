@@ -1,0 +1,58 @@
+name: M01 targeted actual WebGL and learning journey repair
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-browser-repair.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-browser-repair
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'd3ea4b86aa35d423d851195e2939d5199964a5b5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify source identity and install exact Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p w1-evidence
+          git log -2 --format='%H %T' > w1-evidence/ancestry.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = d3ea4b86aa35d423d851195e2939d5199964a5b5
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 352cf9c8f7ee5c61c48ed0032c25d1fe995bf97a
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
+          cp package.json w1-evidence/baseline-package.json
+          cp package-lock.json w1-evidence/baseline-package-lock.json
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Verify targeted real Chromium flows
+        shell: bash
+        env:
+          TOMM_BUILD_MODE: preview
+        run: |
+          set -euo pipefail
+          node scripts/verify-toolchain.mjs
+          npm ci --strict-peer-deps --no-audit --no-fund
+          npm run check
+          npm test
+          npm run build
+          npx --no-install playwright install chromium
+          npx --no-install playwright test topics/M01-links-joints/tests/e2e/visualization.spec.ts topics/M01-links-joints/tests/e2e/learning.spec.ts --project=chromium --workers=1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: m01-browser-repair
+          path: w1-evidence/
+          if-no-files-found: error
