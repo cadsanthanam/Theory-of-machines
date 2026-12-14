@@ -1,175 +1,101 @@
 {
-  "schema": "tomm-m01-poc-qualification",
+  "schema": "tomm-evaluation-release",
   "version": 1,
-  "date": "2026-12-13",
-  "disposition": "INCOMPLETE_DEPENDENCY_LICENSE_GATE_BLOCKED",
-  "requestedBaseline": {
-    "commit": "f926f0e9c211d964c654242c8b614e82838edfe4",
-    "tree": "a62986c1169b6a57795fe8166ba7a60be11fbc80"
+  "releaseId": "M01-EVAL-01",
+  "status": "PREPARED_NOT_DEPLOYED",
+  "authorization": "Owner explicitly requests evaluation release for browser review. Not production promotion.",
+  "source": {
+    "commit": "7a4eb2a58c240d957318e0b25a7cb76abe79054e",
+    "tree": "cd89e5540298a994a5ca617a08ef021eab607fff",
+    "mode": "preview",
+    "buildId": "09a3102028de7987c8a0ea732bdab673e3000b5b5c6d8cbde3b2f69b45bbe74c",
+    "lockSha256": "91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d"
   },
-  "lastExecutedWorkflowSource": {
-    "commit": "7c104297893b864dee1221874ff8429d29e9c1be",
-    "tree": "292bc89b24cbde89f8f03cc1d08b2261274ab698"
-  },
-  "branch": "repair/m01-f05",
-  "sourcePreservation": {
-    "packageBlob": "d8c68810ea1e2603d9a59a018170a210ec59c2dc",
-    "lockBlob": "28f7f63639f6538140d44ddc1680db2c64aa0016",
-    "modelBlob": "cfc795db50c1537efa74924b621fa3d250cdcbf9",
-    "topicBlob": "f3d585c602e33619b61920bbdfc810b1bf7588d4",
-    "policy": "2d-only draft",
-    "expectedUnitTitlesPerMode": 49,
-    "expectedBrowserExecutionsPerMode": 48
-  },
-  "runs": [
-    {
-      "id": 49134020168,
-      "commit": "8e459ba6c76792c434f7c773484febdc42f3e322",
-      "tree": "55ee2206c1f4b94187e054c6f19d1cd117b40678",
-      "job": 151143507335,
-      "conclusion": "failure",
-      "finding": "Default shallow checkout made HEAD^ unavailable before registry access",
-      "artifact": {
-        "id": 16684637201,
-        "bytes": 40749,
-        "sha256": "32ab0a897ded06022a8bfe87168d74b951cbad17e6ece4416b4bee93960b9a4d",
-        "verification": "runner log only; not downloaded"
-      }
+  "qualification": {
+    "run": 49262802324,
+    "production": {
+      "job": 151564616262,
+      "unitPassed": 51,
+      "browserPassed": 60,
+      "artifact": 16739881780,
+      "sha256": "f4ef6d467bdd734842238efd2dc59f97fd2eaa0d1c7a0bcdbd6989900243b11c",
+      "status": "PASS"
     },
-    {
-      "id": 49134080707,
-      "commit": "3bea923a8e8b1333723ca73e60a079a6fb6e3a96",
-      "tree": "74415715be0eb668f37ccd45b88bdf96132aa0bb",
-      "job": 151143702447,
-      "conclusion": "failure",
-      "finding": "Pinned install, toolchain and imports passed; R3F missing root license file; audit not executed",
-      "artifact": {
-        "id": 16684825613,
-        "bytes": 122689,
-        "sha256": "677bc219af8cdc4e3725818543cdd934749eb94e62eb6e1d69f16a1944983285",
-        "verification": "downloaded; SHA-256 matched; archive contents inspected"
-      }
+    "preview": {
+      "job": 151564616858,
+      "unitPassed": 51,
+      "browserPassed": 60,
+      "artifact": 16739393093,
+      "sha256": "2e576673bb5adab3c1c91f88331f668fc53cefe186d3444f2a3bbbc15fb637d2",
+      "status": "PASS"
     },
-    {
-      "id": 49134347859,
-      "commit": "7c104297893b864dee1221874ff8429d29e9c1be",
-      "tree": "292bc89b24cbde89f8f03cc1d08b2261274ab698",
-      "job": 151144549195,
-      "conclusion": "failure",
-      "finding": "12 stable R3F tarballs lacked required root license file; exact diagnostic candidate regenerated, installed and audited; admission deliberately failed",
-      "artifact": {
-        "id": 16685060886,
-        "bytes": 129067,
-        "sha256": "7d899146e890675409b1a50274c223beb4e4589a426f3edf0d907b4293c5152e",
-        "verification": "downloaded; SHA-256 matched; archive contents inspected"
-      }
-    }
-  ],
-  "dependencyCandidate": {
-    "status": "NOT_ADMITTED",
-    "three": "0.187.0",
-    "fiber": "9.8.2",
-    "types": "0.187.0",
-    "node": "24.23.0",
-    "npm": "11.21.3",
-    "react": "19.1.10",
-    "reactDom": "19.1.10",
-    "packageSha256": "4c00b844d7879b5e2150e09e8b25e50d5d81c6ba10eb173345de864da272a6ec",
-    "lockSha256": "d1958b0ad469d3a595c5f7697e6ab187c42eca5f5d8b8303973926613c2769b3",
-    "installedPackages": 292,
-    "lockEntries": 370,
-    "directCount": 30,
-    "baselineLockIdentityChanges": 0,
-    "audit": {
-      "info": 0,
-      "low": 0,
-      "moderate": 0,
-      "high": 0,
-      "critical": 0,
-      "total": 0
-    },
-    "checkedFiberVersions": [
-      "9.8.2",
-      "9.8.1",
-      "9.8.0",
-      "9.7.0",
-      "9.6.1",
-      "9.6.0",
-      "9.5.0",
-      "9.4.2",
-      "9.4.1",
-      "9.4.0",
-      "9.3.0",
-      "9.2.0"
-    ],
-    "bundledLicenseCandidates": 0,
-    "upstreamRegistryGitHead": "e6ec3506ebf7879c26bd5ac27986b5d4421f3254",
-    "upstreamGitHeadStatus": "unresolvable via public GitHub",
-    "officialReleaseTag": "v9.8.2",
-    "tagCommit": "d74622ea8ed717f7212d7e19d65ff3e325508389",
-    "tagManifestVersion": "9.8.1",
-    "tagLicenseBlob": "493cfb3c8335c31bea327e0e27a8cb22004111d7",
-    "licenseStatus": "BLOCKED",
-    "importWarning": "THREE_CJS_DEPRECATED emitted by dependency; browser impact not assessed",
-    "nextGate": "Obtain traceable full license/notice evidence for exact runtime package, or documented independent review of pinned upstream release-tag notice and source provenance discrepancy. Preserve notice checks; rerun targeted lock admission and review artifacts before committing exact manifests."
-  },
-  "supplementaryModel": {
-    "status": "PASS_SUPPLEMENTARY_ONLY",
-    "sourceCommit": "f926f0e9c211d964c654242c8b614e82838edfe4",
-    "blob": "cfc795db50c1537efa74924b621fa3d250cdcbf9",
-    "sourceSha256": "22ff5808a39f848b6de0b9f05cd7db66268690d459e439bd679e5aa9bcfc7ec5",
-    "node": "22.16.0",
-    "typescript": "5.8.3",
-    "seed": 20261213,
-    "poses": 600,
-    "drives": 11,
-    "checks": 33673,
-    "maxAbsoluteErrors": {
-      "rotation": 5.551115123125783e-16,
-      "translation": 1.734723475976807e-18,
-      "anchor": 1.3877787807814457e-17,
-      "orthogonality": 4.440892098500626e-16,
-      "determinant": 4.440892098500626e-16,
-      "distance": 1.0408340855860843e-17,
-      "driveParity": 0,
-      "domain": 0
-    },
-    "archive": {
-      "name": "M01-20261213-supplementary-model-evidence.tar.gz",
-      "bytes": 5344,
-      "sha256": "ac64187611cba7eb4daf8c67999228fe5110cd16ecc1425a1e65489779a2a68a",
-      "storage": "External downloaded file; not committed. Retain separately."
+    "setupGateTestsPerJob": 21,
+    "dependency": {
+      "three": "0.187.0",
+      "fiber": "9.8.1",
+      "types": "0.187.0",
+      "technicalNoticeAdmission": "PASS",
+      "auditFindings": 0
     }
   },
-  "workPackages": {
-    "WP01": "PASS execution capability and requested baseline check; full repository/source audit not completed",
-    "WP02": "BLOCKED candidate generated and audited; license admission failed",
-    "WP03": "BLOCKED",
-    "WP04": "PARTIAL existing model independently exercised; 2D/3D parity NOT RUN",
-    "WP05": "BLOCKED",
-    "WP06": "BLOCKED",
-    "WP07": "NOT RUN fresh application qualification",
-    "WP08": "NOT RUN fresh complete learning-content audit",
-    "WP09": "NOT RUN",
-    "WP10": "NOT RUN",
-    "WP11": "NOT RUN",
-    "WP12": "NOT RUN",
-    "WP13": "NOT RUN",
-    "WP14": "PARTIAL isolated 600-pose probe PASS, cumulative inherited suite and renderer NOT RUN",
-    "WP15": "PARTIAL read-only dependency workflow executed, final native qualification workflow not created or run",
-    "WP16": "NOT RUN",
-    "WP17": "NOT RUN",
-    "WP18": "BLOCKED",
-    "WP19": "NOT RUN no deployment authorized",
-    "WP20": "Preserved release and review gates; no new approvals",
-    "WP21": "PARTIAL non-forced scoped workflow and documentation checkpoints only"
+  "demo": {
+    "artifact": 16738559251,
+    "bytes": 487212,
+    "sha256": "7d462bb2841fbe7d23acd1c0ee4a87936b8280db3e9079ee4a2630877df92894",
+    "verifiedInternalFiles": 19,
+    "distFiles": 17
   },
-  "levels": {
-    "sourceImplementation": "INCOMPLETE",
-    "technicalPoC": "BLOCKED",
-    "demonstrationReady": "BLOCKED",
-    "academicAcceptance": "BLOCKED",
-    "productionRelease": "BLOCKED"
+  "packages": {
+    "cloudflare": {
+      "file": "M01-EVAL-01-static-host-upload.zip",
+      "sha256": "44738c502bce59e26564a8dd43d477f16a794e86ed85fbb85bb9402213d82a66",
+      "headersSha256": "6045e450be3d9e76f6db478d0ed59842cc59460296a363912afb20b87a066ee1"
+    },
+    "vercel": {
+      "file": "M01-EVAL-01-vercel-prebuilt.zip",
+      "bytes": 482901,
+      "sha256": "55fbec84c5a03a5455055e4a05239140ae57bd943257b86ac50a083a252f21c0",
+      "configSha256": "bf85a10a4270c479f832bb02eba207c31061126ecf2c8d76e88e0f12ba62b51d"
+    }
   },
-  "protections": "No lock imported; no renderer, model, test inventory, policy promotion, later-topic, main, release-candidate, ordinary integration or deployment changes. No independent approvals inferred."
+  "scope": "17 unchanged qualified preview files including three previously authorized frozen historical M03 pilot files. No new later-topic admission. Host config separate from runtime. No rebuild.",
+  "observations": {
+    "screenshots": 93,
+    "chromium": {
+      "twoDHz": 31.111917009438557,
+      "threeDHz": 59.92569214174444,
+      "renderer": "SwiftShader",
+      "activationMs": 542,
+      "drawCalls": 5,
+      "triangles": 304
+    },
+    "firefox": {
+      "twoDHz": 59.99280086389633,
+      "threeD": "HOST_WEBGL_UNSUPPORTED"
+    },
+    "webkit": {
+      "twoDHz": 13.59320339830085,
+      "threeDHz": 15.376934598102844
+    },
+    "previewGzipBytes": {
+      "home": 122922,
+      "core": 199055,
+      "extra3D": 256140
+    },
+    "localHTTP": "32 exact-byte and header checks PASS; new browser smoke NOT RUN (environment administrator blocked navigation)"
+  },
+  "hosting": {
+    "status": "BLOCKED",
+    "url": null,
+    "reason": "Vercel connection confirmed but executable deployment operation not exposed in chat; existing GitHub Pages host not verified compliant. No new deployment or promotion executed.",
+    "next": "Link separate Vercel project, enable authentication, deploy prebuilt preview only. Verify actual HTTPS headers, access scope, exact runtime bytes and real browser smoke. Do not use production promotion."
+  },
+  "remaining": {
+    "referenceDevicesAndRepeatedPerformance": "BLOCKED",
+    "ownerDesignReview": "PENDING",
+    "independentFacultyRights": "BLOCKED",
+    "manualAccessibilityLearnerPilot": "NOT RUN",
+    "production": "BLOCKED"
+  },
+  "priorReport": "85ea2ffabe3cc6086e7534d356de731d8fc4d403"
 }

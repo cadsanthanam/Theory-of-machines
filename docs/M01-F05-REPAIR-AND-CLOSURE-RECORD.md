@@ -104,3 +104,8 @@ After all source repairs, commit exact clean descendant and run `PLAYWRIGHT_WORK
 ## Web-session PoC execution — 13 December 2026
 
 The requested baseline was verified and hosted resolution performed via scoped non-forced commits. Runs 49134020168 (shallow checkout defect corrected), 49134080707 (actual candidate install, license failure), 49134347859 (12 exact tarball checks, actual zero-vulnerability npm audit, deliberate admission failure) retained. Two latter artifacts downloaded, digests verified and examined. Exact candidate lock is diagnostic only; do not import. The earlier inability to reach npm locally is now overcome by GitHub-hosted execution, but R3F missing license text and unresolved package provenance remain the actual admission blocker. Supplementary exact-model probe: 600 poses, 11 drives, 33,673 assertions PASS under non-pinned tools. No application source, dependencies, renderer, manifest, test inventory or release refs changed. No native cumulative qualification or physical tests. See [execution report](M01-POC-FINAL-QUALIFICATION-REPORT.md), [machine evidence](M01-POC-FINAL-QUALIFICATION.json) and [blocked baseline guide](M01-POC-DEMONSTRATION-GUIDE.md). Levels 1–3 incomplete/blocked. No M02 or publication.
+
+
+## 14 December 2026 — superseding current checkpoint
+
+Native production and preview qualification PASS at `7a4eb2a58c240d957318e0b25a7cb76abe79054e`, run 49262802324 (51 unit/60 browser executions per mode). Genuine WebGL3D implemented with 2d-primary draft; prior dependency blockers superseded by verified 9.8.1 admission. See [current qualification](M01-POC-FINAL-QUALIFICATION-REPORT.md). M01-EVAL-01 prepared exact preview bytes, not deployed; formal F05/Q4 remain blocked.

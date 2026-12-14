@@ -1,51 +1,25 @@
-# M01 PoC qualification report — INCOMPLETE / BLOCKED
+# M01 PoC — cumulative qualification and evaluation release preparation
 
-13 December 2026. This is an interim execution record in the requested final-report location, not a final qualification, certification or release approval. The dependency gate is still open. See the JSON companion for exact identities, evidence and WP dispositions.
+**Automated native qualification PASS. Evaluation package PREPARED, NOT DEPLOYED. Formal F05/Q4 and production remain BLOCKED.** Supersedes the 13 December interim blocked report retained in Git history at `85ea2ffabe3cc6086e7534d356de731d8fc4d403`. The tested runtime is `7a4eb2a58c240d957318e0b25a7cb76abe79054e`, tree `cd89e5540298a994a5ca617a08ef021eab607fff`; subsequent record commits do not constitute newly qualified runtime.
 
-## Verified baseline and scope
+## Qualification evidence
 
-Branch `repair/m01-f05` matched the requested initial commit `f926f0e9c211d964c654242c8b614e82838edfe4` and tree `a62986c1169b6a57795fe8166ba7a60be11fbc80`. Original development is an ancestor (7 commits ahead, 0 behind); the repaired source is the immediate parent of that baseline. The integration report is a direct descendant of its sealed integration source. No merge of later topics. The last executed workflow source is `7c104297893b864dee1221874ff8429d29e9c1be` (tree `292bc89b24cbde89f8f03cc1d08b2261274ab698`). This report's containing commit is documentation-only and is not itself a tested application build.
+[Run 49262802324](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49262802324) passed both production and preview jobs on the exact source: 51 unit tests and 60 browser executions per mode (102/102 and 120/120 total), with 21 setup gate tests per job. Pinned Node 24.23.0/npm 11.21.3; exact locked Three.js 0.187.0, R3F 9.8.1 and matching types 0.187.0. Technical notice admission passed; npm audit zero known findings, not a guarantee of absence of vulnerabilities. R3F exact upstream and bundled reconciler notices are hash-pinned; no claim of independent legal clearance.
 
-Native shell: Node 22.16.0/npm 10.9.2/TypeScript 5.8.3, native Git DNS unavailable, Chromium/Playwright executable present but not pinned-qualified. GitHub connector supports read/write, job logs and actual artifact retrieval, but not direct new workflow dispatch. A dedicated read-only, branch/path/parent-restricted push resolver was used for the authorized dependency work; no deployment permissions. Three hosted runs; no repeated unchanged failure.
+Actual renderer uses model-owned p/R through Three Matrix4, shared procedural geometry, lazy R3F Canvas, OrbitControls, SVG fallback, context loss/retry and demand rendering. Manifest draft 2d-primary. All six learning sections, four guided activities, four worked and four practice items, eight assessment questions, persistence and notebook export exercised. Genuine WebGL parity tested on supported cloud Chromium/WebKit; Firefox WebGL unsupported and fallback verified. Production draft isolation retained, not released.
 
-## Executed dependency checks
+[Production evidence](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49262802324/artifacts/16739881780) and [preview evidence](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49262802324/artifacts/16739393093). Preview archive verified digest `2e576673bb5adab3c1c91f88331f668fc53cefe186d3444f2a3bbbc15fb637d2`; 93 screenshots. [Exact demo ZIP](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49262802324/artifacts/16738559251) digest `7d462bb2841fbe7d23acd1c0ee4a87936b8280db3e9079ee4a2630877df92894`, 19 internal checksums and all 17 runtime files matched.
 
-| Run | Result | Artifact |
-|---|---|---|
-| [49134020168](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49134020168) | FAIL checkout depth; parent absent | 16684637201 (runner digest only) |
-| [49134080707](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49134080707) | Pinned registry, install, lock identities, imports passed; FAIL missing R3F license text | [16684825613](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49134080707/artifacts/16684825613) |
-| [49134347859](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49134347859) | 12 exact tarball probes; original candidate reproduced, npm audit zero findings; deliberate FAIL no eligible bundled license | [16685060886](https://github.com/cadsanthanam/Theory-of-machines/actions/runs/49134347859/artifacts/16685060886) |
+| Cloud browser | 2D visible poses/s | 3D visible poses/s |
+|---|---:|---:|
+| Chromium (SwiftShader 3D) | 31.11 | 59.93 |
+| Firefox | 59.99 | Unsupported; SVG fallback |
+| WebKit | 13.59 | 15.38 |
 
-Both later artifacts downloaded and SHA-256 checked against actual Actions metadata. Actual pinned Node 24.23.0/npm 11.21.3; exact candidate Three 0.187.0, R3F 9.8.2 and types 0.187.0; OrbitControls imports from same Three package. React/DOM 19.1.10 unchanged. 292 installed packages, 370 lock entries, 30 direct dependencies, zero prior lock identity changes. Candidate lock SHA-256 `d1958b0ad469d3a595c5f7697e6ab187c42eca5f5d8b8303973926613c2769b3`; candidate package SHA-256 `4c00b844d7879b5e2150e09e8b25e50d5d81c6ba10eb173345de864da272a6ec`. Strict npm peer installation with scripts disabled for candidate inspection passed; full application npm installation, typecheck and browser execution NOT RUN. Third run audit reports zero known vulnerabilities (not proof of absence of vulnerabilities). Three CJS deprecation warning retained. No manual construction of package lock.
+Single retained host samples, not reference hardware median qualification. WebKit cloud observations below target; physical reference devices, repeated measurements and extended stress remain required. Preview home JS/CSS 122922 bytes gzip, core 199055, extra 3D 256140; within budget. Helical measured 5 draw calls/304 triangles, Chromium activation 542 ms. No claim of independent academic, manual accessibility or learner acceptance.
 
-License blocker: R3F npm metadata is MIT; required packaged license text absent in all 12 tested stable versions. Official upstream v9.8.2 tag resolves to `d74622ea8ed717f7212d7e19d65ff3e325508389` with MIT license blob `493cfb3c8335c31bea327e0e27a8cb22004111d7`; its package manifest says 9.8.1. Registry gitHead `e6ec3506ebf7879c26bd5ac27986b5d4421f3254` is unresolvable through GitHub. No exact source-to-published-package provenance claim or notice-verifier exception made. Resolve exact package notice/provenance or obtain independent review of a narrowly pinned upstream-license fallback before lock admission. No broad verifier relaxation; no further blind resolver runs.
+## M01-EVAL-01
 
-## Supplementary numerical verification
+Owner authorized browser evaluation only. Prepared two host packages from unchanged preview bytes, preserving existing authorized frozen M03 historical pilot and no later-topic admission. Host configuration includes CSP (self scripts, no unsafe-eval, object none, base self, frame-ancestors none), nosniff, no-referrer, disabled camera/microphone/geolocation, no-store and noindex. Original distribution and build identity unchanged. Local exact-byte/header checks 32 PASS; fresh browser navigation blocked by environment administrator, so no fresh browser smoke claimed. Actual HTTPS/access/hosted smoke NOT RUN. Vercel connected, but deployment operation not exposed; no new host URL. Existing Pages not overwritten. Independent rights/academic and release gates remain.
 
-Actual model bytes rehashed to Git blob `cfc795db50c1537efa74924b621fa3d250cdcbf9` and SHA-256 `22ff5808a39f848b6de0b9f05cd7db66268690d459e439bd679e5aa9bcfc7ec5`. Strict TypeScript 5.8.3 compilation followed by Node 22.16.0 direct execution against a separate quaternion sandwich oracle, seed 20261213, all six joints, 600 poses, all 11 drives, 33,673 assertions PASS. Maximum rotation element error 5.551115123125783e-16; translation 1.734723475976807e-18 m; anchor 1.3877787807814457e-17 m; orthogonality/determinant errors each 4.440892098500626e-16; rigid-distance error 1.0408340855860843e-17 m; drive-switch parity exact. Includes closed boundaries, mixed signs and rejection of nonfinite/out-of-domain inputs. No original tolerance weakened. The actual original native Vitest inventory has not been executed. This is supplementary evidence only, not independent faculty or WebGL qualification. External archive `M01-20261213-supplementary-model-evidence.tar.gz`, 5344 bytes, SHA-256 `ac64187611cba7eb4daf8c67999228fe5110cd16ecc1425a1e65489779a2a68a` includes source, compiled model, probe, result and verified checksums; retain separately. No source/renderer changes.
-
-## Disposition
-
-- WP01: PASS execution capability and requested baseline check; full repository/source audit not completed
-- WP02: BLOCKED candidate generated and audited; license admission failed
-- WP03: BLOCKED
-- WP04: PARTIAL existing model independently exercised; 2D/3D parity NOT RUN
-- WP05: BLOCKED
-- WP06: BLOCKED
-- WP07: NOT RUN fresh application qualification
-- WP08: NOT RUN fresh complete learning-content audit
-- WP09: NOT RUN
-- WP10: NOT RUN
-- WP11: NOT RUN
-- WP12: NOT RUN
-- WP13: NOT RUN
-- WP14: PARTIAL isolated 600-pose probe PASS, cumulative inherited suite and renderer NOT RUN
-- WP15: PARTIAL read-only dependency workflow executed, final native qualification workflow not created or run
-- WP16: NOT RUN
-- WP17: NOT RUN
-- WP18: BLOCKED
-- WP19: NOT RUN no deployment authorized
-- WP20: Preserved release and review gates; no new approvals
-- WP21: PARTIAL non-forced scoped workflow and documentation checkpoints only
-
-Levels 1–3 NOT ACHIEVED; levels 4–5 remain BLOCKED. Existing 2d-only draft, 49 expected unit titles and 48 expected browser executions per ordinary mode retained, not re-discovered natively. No complete source audit, full native application qualification, browser screenshot, GPU measurement, deployment or actual demonstration build produced in this execution. Previously sealed evidence unchanged. Current baseline review startup is in the guide; it is not an 8–12-minute qualified demonstration. No M02 work.
+See [evaluation release record](../deployment/m01-eval-01.json) and [demonstration guide](M01-POC-DEMONSTRATION-GUIDE.md). No production release, no M02 development, no protected branch change.
