@@ -1,0 +1,156 @@
+name: M01 exact 9.8.1 candidate and bundled notice qualification
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-alternative-admission.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-alternative-admission
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '09232a6e5f20c1b9bc97d378965602321feaa791'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify source identity and install exact Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p w1-evidence
+          git log -2 --format='%H %T' > w1-evidence/ancestry.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 09232a6e5f20c1b9bc97d378965602321feaa791
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 2a8adb2dccaf661bc3365cf9b612bee248b6ea21
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
+          cp package.json w1-evidence/baseline-package.json
+          cp package-lock.json w1-evidence/baseline-package-lock.json
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Verify exact upstream and bundled component notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.23.0
+          test "$(npm --version)" = 11.21.3
+          head=53ec672ac4a7189711766b87ece18889abbb32d4
+          curl -fsS --retry 3 "https://raw.githubusercontent.com/pmndrs/react-three-fiber/$head/LICENSE" -o w1-evidence/fiber-LICENSE.txt
+          curl -fsS --retry 3 "https://raw.githubusercontent.com/pmndrs/react-three-fiber/$head/packages/fiber/package.json" -o w1-evidence/fiber-source-package.json
+          curl -fsS --retry 3 "https://raw.githubusercontent.com/pmndrs/react-three-fiber/$head/yarn.lock" -o w1-evidence/upstream-yarn.lock
+          npm view @react-three/fiber@9.8.1 --json > w1-evidence/fiber-metadata.json
+          npm view react-reconciler@0.34.0 --json > w1-evidence/reconciler-metadata.json
+          npm view three@0.187.0 --json > w1-evidence/three-metadata.json
+          npm view @types/three@0.187.0 --json > w1-evidence/types-metadata.json
+          curl -fsS --retry 3 https://registry.npmjs.org/@react-three/fiber/-/fiber-9.8.1.tgz -o w1-evidence/fiber-9.8.1.tgz
+          curl -fsS --retry 3 https://registry.npmjs.org/react-reconciler/-/react-reconciler-0.34.0.tgz -o w1-evidence/react-reconciler-0.34.0.tgz
+          python3 - <<'PY'
+          import pathlib,json,hashlib,base64,tarfile,re
+          p=pathlib.Path('w1-evidence')
+          read=lambda n:json.loads((p/n).read_bytes())
+          fiber=read('fiber-metadata.json'); reconciler=read('reconciler-metadata.json')
+          assert fiber['gitHead']=='53ec672ac4a7189711766b87ece18889abbb32d4'
+          assert fiber['dist']['integrity']=='sha512-GbNP4r6F/gpclFKkLGHzXcuwFWAzLyKsmrQGcDuwK3wQnwLH6F1TfGtEYjHy8OQoGsajwT19B9jtVLLjjfH09w=='
+          assert reconciler['dist']['integrity']=='sha512-eVibvB1fc9j5Qf1KRkiM3GzRPBdjg2P6G6QV2f3P6Eb3OGMxRBhdg2rrUwjbV5JrQaJj8nOa8uajmmJA5tJWjQ=='
+          def package(name,meta):
+              b=(p/name).read_bytes()
+              assert 'sha512-'+base64.b64encode(hashlib.sha512(b).digest()).decode()==meta['dist']['integrity']
+              with tarfile.open(p/name,'r:gz') as t:
+                  return {m.name:t.extractfile(m).read() for m in t.getmembers() if m.isfile()}
+          f=package('fiber-9.8.1.tgz',fiber)
+          r=package('react-reconciler-0.34.0.tgz',reconciler)
+          source=read('fiber-source-package.json'); published=json.loads(f['package/package.json'])
+          assert (source['name'],source['version'],source['license'])==('@react-three/fiber','9.8.1','MIT')
+          assert (published['name'],published['version'],published['license'])==('@react-three/fiber','9.8.1','MIT')
+          assert source['devDependencies']['react-reconciler']=='^0.34.0'
+          for key in ['name','version','license','author','repository','dependencies','devDependencies','peerDependencies','peerDependenciesMeta']:
+              assert source[key]==published[key],key
+          lock=(p/'upstream-yarn.lock').read_text()
+          block=re.search(r'(?m)^react-reconciler@\^0\.34\.0:\n(?:  .*\n)+',lock).group()
+          assert 'version "0.34.0"' in block and reconciler['dist']['integrity'] in block
+          license=(p/'fiber-LICENSE.txt').read_bytes()
+          assert hashlib.sha256(license).hexdigest()=='9c35b5de7b7493a707fffe4eb23bd2f7f449153c1911f7c6eefb4e591fd5349a'
+          assert license==pathlib.Path('scripts/notices/r3f-9.8.2.LICENSE.txt').read_bytes()
+          assert json.loads(r['package/package.json'])['license']=='MIT'
+          notice=r['package/LICENSE']
+          assert b'Meta Platforms' in notice and b'Permission is hereby granted' in notice
+          (p/'reconciler-LICENSE.txt').write_bytes(notice)
+          banners=[]
+          for path,raw in f.items():
+              if not path.endswith(('.js','.mjs','.cjs')): continue
+              for banner in re.findall(r'/\*[\s\S]*?\*/',raw.decode('utf8','replace')):
+                  if re.search(r'copyright|@license|SPDX-License-Identifier',banner,re.I):
+                      assert 'Meta Platforms, Inc. and affiliates' in banner and 'MIT license' in banner,banner
+                      banners.append({'path':path,'notice':banner})
+          assert banners
+          report={'fiberIntegrity':fiber['dist']['integrity'],'fiberGitHead':fiber['gitHead'],'sourceVersion':source['version'],'publishedVersion':published['version'],'sourceManifestFieldsMatch':True,'fiberLicenseSha256':hashlib.sha256(license).hexdigest(),'reconcilerIntegrity':reconciler['dist']['integrity'],'reconcilerLicenseSha256':hashlib.sha256(notice).hexdigest(),'upstreamLockEntry':block,'bundledLicenseMarkers':banners,'limitations':'Registry gitHead and source manifest/lock match; tarball integrity verified; not a bit-for-bit reproducible upstream build or legal opinion.'}
+          (p/'notice-candidate.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps({k:v for k,v in report.items() if k!='bundledLicenseMarkers'},indent=2))
+          PY
+      - name: Generate actual exact lock and validate installed tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --save-exact --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund three@0.187.0 @react-three/fiber@9.8.1
+          npm install --save-dev --save-exact --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund @types/three@0.187.0
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const read=n=>JSON.parse(readFileSync(n,'utf8'));
+          const old=read('w1-evidence/baseline-package.json'),p=read('package.json');
+          const before=read('w1-evidence/baseline-package-lock.json'),after=read('package-lock.json');
+          const allowed={'three':'0.187.0','@react-three/fiber':'9.8.1','@types/three':'0.187.0'};
+          for(const [section,names] of [['dependencies',['three','@react-three/fiber']],['devDependencies',['@types/three']]]){
+            const expected={...old[section],...Object.fromEntries(names.map(n=>[n,allowed[n]]))};
+            if(JSON.stringify(Object.entries(p[section]).sort())!==JSON.stringify(Object.entries(expected).sort()))throw Error('Unexpected direct changes '+section);
+          }
+          const strip=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['dependencies','devDependencies'].includes(k)));
+          if(JSON.stringify(strip(old))!==JSON.stringify(strip(p)))throw Error('Unrelated manifest changes');
+          const differences=[];
+          for(const [path,b] of Object.entries(before.packages)){
+            if(!path)continue;
+            const a=after.packages[path];
+            if(!a||a.version!==b.version||a.integrity!==b.integrity||a.resolved!==b.resolved)differences.push({path,before:b,after:a??null});
+          }
+          writeFileSync('w1-evidence/baseline-lock-differences.json',JSON.stringify(differences,null,2)+'\n');
+          if(differences.length)throw Error('Existing lock identity changed');
+          for(const [name,version,metaFile] of [['three','0.187.0','three'],['@react-three/fiber','9.8.1','fiber'],['@types/three','0.187.0','types']]){
+            const meta=read('w1-evidence/'+metaFile+'-metadata.json'),entry=after.packages['node_modules/'+name];
+            if(meta.name!==name||meta.version!==version||meta.deprecated||!entry||entry.version!==version||!meta.dist.integrity.startsWith('sha512-')||entry.integrity!==meta.dist.integrity||entry.resolved!==meta.dist.tarball||entry.license!==meta.license)throw Error('Registry identity mismatch '+name);
+          }
+          JS
+          sha256sum package.json package-lock.json > w1-evidence/lock.sha256
+          npm ci --strict-peer-deps --no-audit --no-fund
+          sha256sum -c w1-evidence/lock.sha256
+          node scripts/verify-toolchain.mjs
+          npm ls --all --json > w1-evidence/dependency-tree.json
+          npm audit --audit-level=low --json > w1-evidence/audit.json
+          node --input-type=module -e "import {REVISION} from 'three'; import {OrbitControls} from 'three/addons/controls/OrbitControls.js'; import {Canvas} from '@react-three/fiber'; if(!REVISION||typeof OrbitControls!=='function'||!Canvas)throw Error('Required exports missing'); console.log('Three revision',REVISION)" > w1-evidence/import-check.txt
+          cmp node_modules/react/LICENSE w1-evidence/reconciler-LICENSE.txt
+          git diff -- package.json package-lock.json > w1-evidence/lock.diff
+          git hash-object package.json package-lock.json > w1-evidence/git-blobs.txt
+          # Public lock bytes are emitted for exact connector transfer without runner write permission.
+          for f in package.json package-lock.json; do
+            echo "BEGIN_LOCK_BYTES:$f"
+            base64 -w 3000 "$f"
+            echo
+            echo "END_LOCK_BYTES:$f"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: m01-9-8-1-admission-candidate
+          path: |
+            package.json
+            package-lock.json
+            w1-evidence/
+          if-no-files-found: error
+          retention-days: 30
