@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
-    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'fc79300254bd10d39a7cb8dd91e26820d16bc9c4'
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'af0dabd7e472ab765d7dd5234ed16385d72f6fbc'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -29,8 +29,8 @@ jobs:
           mkdir -p w1-evidence
           git log -2 --format='%H %T' > w1-evidence/ancestry.txt
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = fc79300254bd10d39a7cb8dd91e26820d16bc9c4
-          test "$(git rev-parse 'HEAD~1^{tree}')" = 617057de92eadbec7412d39fb313b3c6c116f645
+          test "$(git rev-parse HEAD^)" = af0dabd7e472ab765d7dd5234ed16385d72f6fbc
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 1b0809fad60919fefd0401af7bc25f582236b08b
           test -z "$(git status --porcelain)"
           test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
           cp package.json w1-evidence/baseline-package.json
