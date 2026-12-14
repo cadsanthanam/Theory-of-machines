@@ -75,11 +75,10 @@ function Bodies({joint,pose}:Pick<SceneProps,'joint'|'pose'>){
  <group ref={group} matrixAutoUpdate={false}><mesh geometry={moving}><meshStandardMaterial color={0x1677c8} side={DoubleSide} roughness={.55}/></mesh>{joint==='H'&&<primitive object={thread}/>}<primitive object={marker}/></group>
  <axesHelper args={[.058]}/></>;
 }
-function Unavailable({notify}:{notify:()=>void}){useEffect(()=>{notify();},[notify]);return <p>WebGL 2 is not available.</p>;}
 export default function Joint3D(props:SceneProps){
  const maxDpr=window.matchMedia('(max-width: 600px), (pointer: coarse)').matches?1.5:2;
  const camera=useMemo(()=>new PerspectiveCamera(40,1,.001,5),[]);
- return <div className="joint-stage" data-testid="joint-3d-stage" role="img" aria-label="Interactive three-dimensional joint. Fixed body grey; moving body blue. World axes x red, y green, z blue."><Canvas camera={camera} dpr={[1,maxDpr]} frameloop="demand" gl={{antialias:true,alpha:true}} fallback={<Unavailable notify={props.onUnavailable}/>}>
+ return <div className="joint-stage" data-testid="joint-3d-stage" role="img" aria-label="Interactive three-dimensional joint. Fixed body grey; moving body blue. World axes x red, y green, z blue."><Canvas camera={camera} dpr={[1,maxDpr]} frameloop="demand" gl={{antialias:true,alpha:true}} fallback={<p>Canvas is unavailable. Select the accessible 2D view.</p>}>
  <CameraRig memory={props.memory} action={props.action} onUnavailable={props.onUnavailable} onReady={props.onReady}/>
  <Bodies joint={props.joint} pose={props.pose}/>
  </Canvas></div>;
