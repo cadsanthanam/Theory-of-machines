@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inspect:
-    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'ff323590b2488642e6c0413f8029dcbb33f447e4'
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == '5e686004a981d9382451a502cffcd1bdb87ac863'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -22,16 +22,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = ff323590b2488642e6c0413f8029dcbb33f447e4
-          test "$(git rev-parse 'HEAD^^{tree}')" = 4a2354783744444d768884796514790145df7b5a
-          test "$(git rev-parse 'HEAD~3^{tree}')" != ""
-          test "$(git rev-parse 'HEAD^{tree}')" != ""
-          test -z "$(git status --porcelain)"
           mkdir -p w1-evidence
+          git log -4 --format='%H %T' > w1-evidence/ancestry.txt
+          cat w1-evidence/ancestry.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 5e686004a981d9382451a502cffcd1bdb87ac863
+          test "$(git rev-parse 'HEAD~3^{tree}')" = 4a2354783744444d768884796514790145df7b5a
+          test -z "$(git status --porcelain)"
           git rev-parse HEAD > w1-evidence/commit.txt
           git rev-parse 'HEAD^{tree}' > w1-evidence/tree.txt
-          git diff --name-only HEAD^^ HEAD > w1-evidence/changed-paths.txt
+          git diff --name-only HEAD~3 HEAD > w1-evidence/changed-paths.txt
           test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
           cd "$RUNNER_TEMP"
           curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
