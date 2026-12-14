@@ -148,7 +148,8 @@
     {
       "path": "topics/M01-links-joints/tests/e2e/learning.spec.ts",
       "titles": [
-        "M01 comparison requires three explicitly captured non-home poses"
+        "M01 comparison requires three explicitly captured non-home poses",
+        "M01 completes the full guided, practice, assessment and persisted notebook learning journey"
       ]
     },
     {
