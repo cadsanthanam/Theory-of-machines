@@ -1,0 +1,77 @@
+name: M01 pinned full cumulative qualification
+on:
+  push:
+    branches: [repair/m01-f05]
+    paths: ['.github/workflows/m01-f05-cumulative.yml']
+permissions:
+  contents: read
+concurrency:
+  group: m01-f05-cumulative
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/repair/m01-f05' && github.event.before == 'c1dc820cb5e214af84cea137fdc1479aef0e5197'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [production, preview]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify source identity and install exact Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p w1-evidence
+          git log -2 --format='%H %T' > w1-evidence/ancestry.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = c1dc820cb5e214af84cea137fdc1479aef0e5197
+          test "$(git rev-parse 'HEAD~1^{tree}')" = 40f374bcc5f8d792a270c069262b01a710102fd0
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
+          cp package.json w1-evidence/baseline-package.json
+          cp package-lock.json w1-evidence/baseline-package-lock.json
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+          curl -fsS --retry 3 -O https://nodejs.org/dist/v24.23.0/SHASUMS256.txt
+          grep '  node-v24.23.0-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+          tar -xJf node-v24.23.0-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/node-v24.23.0-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Full exact native qualification
+        shell: bash
+        env:
+          TOMM_INSTALL_BROWSER_DEPS: '1'
+          TOMM_QUALIFY_MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          bash scripts/qualify-local.sh
+      - name: Package successful local review distribution
+        if: success() && matrix.mode == 'preview'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p m01-demo
+          cp -a dist m01-demo/dist
+          cp scripts/serve-build.mjs m01-demo/serve-build.mjs
+          printf '%s\n' 'M01 owner-authorized draft review — not production-approved.' 'Extract the archive. With Node 24.23.0, open a terminal in this folder and run: node serve-build.mjs' 'Then open http://127.0.0.1:4173/Theory-of-machines/#/lab/M01/intro' '3D requires WebGL 2. Use the accessible 2D alternative if unavailable. No public hosting is authorized.' > m01-demo/README.txt
+          (cd m01-demo; find dist -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt; sha256sum serve-build.mjs README.txt >> SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: m01-cumulative-${{ matrix.mode }}
+          path: |
+            local-evidence/
+            w1-evidence/
+          if-no-files-found: error
+          include-hidden-files: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() && matrix.mode == 'preview'
+        with:
+          name: m01-local-review-demonstration
+          path: m01-demo/
+          if-no-files-found: error
+          include-hidden-files: true
