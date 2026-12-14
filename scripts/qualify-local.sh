@@ -41,7 +41,12 @@ else
 fi
 node scripts/verify-native-browsers.mjs > w1-evidence/native-browsers.json
 mv w1-evidence "$out/setup-evidence"
-for mode in production preview; do
+case "${TOMM_QUALIFY_MODE:-both}" in
+ both) modes=(production preview);;
+ production|preview) modes=("$TOMM_QUALIFY_MODE");;
+ *) echo 'Invalid qualification mode' >&2; exit 1;;
+esac
+for mode in "${modes[@]}"; do
   export TOMM_BUILD_MODE="$mode"
   mkdir -p w1-evidence
   npm run check
@@ -60,4 +65,4 @@ for mode in production preview; do
   cp -a dist "$out/$mode-dist"
 done
 mode=complete
-echo 'Both local baseline modes passed. Manual/scientific/release gates are separate.'
+echo 'Requested local qualification modes passed. Manual/scientific/release gates are separate.'

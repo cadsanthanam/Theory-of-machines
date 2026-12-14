@@ -65,7 +65,7 @@ function Bodies({joint,pose}:Pick<SceneProps,'joint'|'pose'>){
    const d=gl.domElement.dataset;
    d.poseMatrix=JSON.stringify(group.current.matrixWorld.elements);
    d.drawCalls=String(gl.info.render.calls);d.triangles=String(gl.info.render.triangles);
-   d.renderCount=String(Number(d.renderCount??0)+1);
+   d.renderCount=String(Number(d.renderCount??0)+1);d.geometries=String(gl.info.memory.geometries);d.textures=String(gl.info.memory.textures);
   };
   return()=>{scene.onAfterRender=previous;};
  },[scene,gl]);

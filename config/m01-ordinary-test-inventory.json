@@ -167,7 +167,9 @@
     {
       "path": "topics/M01-links-joints/tests/e2e/visualization.spec.ts",
       "titles": [
-        "M01 lazy genuine 3D retains the admitted pose, handles context loss and retries"
+        "M01 lazy genuine 3D retains the admitted pose, handles context loss and retries",
+        "M01 unsupported WebGL returns to the accessible experiment without losing its pose",
+        "M01 records actual 2D and available 3D visible pose rate and activation transfer"
       ]
     }
   ]
