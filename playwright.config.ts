@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
-  testDir:'tests',testMatch:'**/e2e/**/*.spec.ts',
+  testDir:'.',testMatch:['**/tests/bootstrap/e2e/**/*.spec.ts','**/tests/scaffold/e2e/**/*.spec.ts','**/topics/**/tests/e2e/**/*.spec.ts'],
   forbidOnly:true,retries:0,workers:2,
   outputDir:'w1-evidence/playwright-results',
   reporter:[['list'],['json',{outputFile:'w1-evidence/browser-results.json'}]],
