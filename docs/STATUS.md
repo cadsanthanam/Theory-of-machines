@@ -27,7 +27,7 @@ Operational record, not a normative SSOT. Update on substantive gates; verify cu
 
 ## Open proposals (no gate lifted)
 
-- 15 December 2026: Chapter 1 experiential redesign, [master plan](../chapters/CH01-mechanisms-machines/MASTER_PLAN.md) draft 1.3 and [draft chapter SSOT](../chapters/CH01-mechanisms-machines/SSOT.md) revision 0.4. Proposes two experiential tabs (Experiment, Plant visit) and a chapter summary page for M01–M08. The owner approved the chapter decisions in principle on 15 December 2026 (chapter SSOT section 9A). The master v0.9 clauses they would amend are listed in chapter SSOT section 9 (including P2, L1, U1, U2, U7, Q3); no master revision has been made. Master v0.9 and the gates below remain in force.
+- 15 December 2026: Chapter 1 experiential redesign, [master plan](../chapters/CH01-mechanisms-machines/MASTER_PLAN.md) draft 1.3 and [draft chapter SSOT](../chapters/CH01-mechanisms-machines/SSOT.md) revision 0.4. Proposes two experiential tabs (Experiment, Plant visit) and a chapter summary page for M01–M08. The owner approved the chapter decisions in principle on 15 December 2026 (chapter SSOT section 9A). Master revision 0.10 (pull request after PR 1; clause list in master section 10) adopts the amendments when the owner merges it. It approves structure only: no code, asset, pilot, topic start or release, and every gate below stays in force. The pull request sequence is in plan section 11A. Until the merge, master v0.9 prevails.
 
 ## Next permissible work
 

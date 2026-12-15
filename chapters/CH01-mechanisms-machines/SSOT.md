@@ -1,14 +1,14 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.4 | 15 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); not implementation authority until a master revision adopts the amendments** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.5 | 15 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
-Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.2, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
+Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
 ## 0. Authority and how to read this file
 
-**C0.1 Status.** The owner approved the decisions in section 9A in principle on 15 December 2026. That approval settles what this file proposes; it does not change the master. Until a master revision adopts the amendments in section 9, master v0.9 prevails and this file authorises no code, asset purchase, dependency change, release, pilot or topic start. Every gate in master Q1–Q4 and `docs/STATUS.md` stays binding, including "no M02 implementation before the M01 gate". Faculty items in section 8 remain open.
+**C0.1 Status.** The owner approved the decisions in section 9A in principle on 15 December 2026. That approval settles what this file proposes; it does not change the master. Master revision 0.10 (proposed in the pull request that carries this revision; clause list in its section 10) adopts the amendments in section 9 that follow from the owner's decisions. Until the owner merges it, master v0.9 prevails and this file authorises no code, asset purchase, dependency change, release, pilot or topic start. After it, each of those still needs its own owner go-ahead. Every gate in master Q1–Q4 and `docs/STATUS.md` stays binding, including "no M02 implementation before the M01 gate". Faculty items in section 8 remain open.
 
-**C0.2 Known conflict with master P2.** Master P2 allows exactly two normative specification types: the master and one SSOT per topic. A chapter SSOT is a third type. Until amendment AM-01 (section 9) is approved, this file is a planning document only. If AM-01 is rejected, its rules must be folded into the master (common rules) and the eight topic SSOTs (topic rules) instead.
+**C0.2 Known conflict with master P2.** Master P2 allows exactly two normative specification types: the master and one SSOT per topic. A chapter SSOT is a third type. Master revision 0.10 adopts AM-01 when the owner merges it; until then this file is a planning document only. If AM-01 is not adopted, its rules must be folded into the master (common rules) and the eight topic SSOTs (topic rules) instead.
 
 **C0.3 Precedence if approved.** Master, then this chapter SSOT, then topic SSOT. A lower level may narrow a higher rule and may not contradict it. Where this file contradicts master v0.9 today, the contradiction is listed in section 9 and the master wins until amended.
 
@@ -417,7 +417,7 @@ Each item blocks the work named in the last column until closed by the named par
 
 ## 9. Proposed amendments to master v0.9
 
-This section is the plain list of where this file conflicts with or extends the master. Nothing here is in force. The owner decisions on these amendments are in section 9A; each still takes effect only through an approved master revision, recorded per P3.
+This section is the plain list of where this file conflicts with or extends the master. Nothing here is in force until the owner merges master revision 0.10, which adopts AM-01 to AM-09, AM-11, AM-12, AM-13, AM-16 and AM-17 in the clauses its section 10 lists. AM-10 retains the current targets, and AM-14 and AM-15 propose no master change. The owner decisions on these amendments are in section 9A; each takes effect only through the approved master revision, recorded per P3.
 
 | ID | Master clause | Today | Proposed | Kind |
 |---|---|---|---|---|
@@ -499,3 +499,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.2 | 15 December 2026 | Surgical review: source reconciliation, 37-to-20 mapping, UX and kinematic corrections, CAD-style visual quality, staged pilot and transfer evaluation. All approvals and gates remain open. |
 | 0.3 | 15 December 2026 | Revision 0.2 ported into the repository with ten review corrections. Owner decision: real part shapes (R3) and shared environment lighting (R5) are firm for hero machines. Station 1 deferred; station 3 hero changed to the beam engine; Whitworth ratio 2.735 recorded; rights check added to OI-14; new thresholds tagged; AM-10 retyped; OI-17 narrowed; OI-18 added. |
 | 0.4 | 15 December 2026 | Sign-off version. Owner decisions recorded in section 9A (nine items approved, eight of them in principle pending the master revision). Chapter summary page added as section 5A with AM-17. N7, G2, G3, OI-18 and C0.1 updated. Master v0.9 unchanged; no gate lifted. |
+| 0.5 | 15 December 2026 | Companion plan reference corrected to 1.4. Statuses in C0.1, C0.2 and section 9 updated for master revision 0.10 (proposed). No rule changed. |
