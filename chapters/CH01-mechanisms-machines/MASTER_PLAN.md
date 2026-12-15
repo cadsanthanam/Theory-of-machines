@@ -1,8 +1,8 @@
 # Chapter 1 master plan: Mechanisms and Machines (M01–M08)
 
-Draft 1.2 | 15 December 2026 | For owner and faculty review | Non-normative; approvals pending
+Draft 1.3 | 15 December 2026 | Sign-off version for the owner; faculty review pending | Non-normative
 
-This plan explains the redesign, the roadmap and the proposed decisions. The rules are in the [Chapter 1 SSOT](SSOT.md), draft 0.3; clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation; the approved master SSOT and the gates in `docs/STATUS.md` prevail. Repository facts were read at HEAD `d7635ff` on 15 December 2026.
+This plan explains the redesign, the roadmap and the proposed decisions. The rules are in the [Chapter 1 SSOT](SSOT.md), draft 0.4; clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation; the approved master SSOT and the gates in `docs/STATUS.md` prevail. Repository facts were read at HEAD `d7635ff` on 15 December 2026.
 
 ## 1. The redesign in one page
 
@@ -14,11 +14,12 @@ This plan explains the redesign, the roadmap and the proposed decisions. The rul
 | Plant visit | Does not exist | Optional guided industrial visit, eight proposed stations. Watch a machine, reveal its mechanism, change one part and see the outcome. |
 | 3D look | Prototype built from boxes and cylinders | Recognisable, technically faithful machine models. Real part shapes and shared environment lighting are required for hero machines; other refinement only when useful. |
 | Clutter | Rejected earlier for overload | Testable entry-state limits; only essential learning information visible (X1). |
+| Chapter summary | Does not exist | One page: map of the eight take-aways, one full walk through the same stations, and "Spot the mechanism". |
 
 Three things this plan does not do:
 
 1. It does not build anything. It is the plan and the specification.
-2. It does not approve itself. Six conflicts and 16 amendment-register entries remain subject to approval (SSOT section 9).
+2. It does not approve itself. You approved the six conflicts in principle on 15 December 2026 (SSOT section 9A). They take effect only when the master SSOT is revised, which is a later step.
 3. It does not fill gaps in the sources. Unsourced items stay marked and blocked (section 10).
 
 ## 2. Why change
@@ -115,6 +116,15 @@ What makes it a walkthrough without the usual problems:
 
 Station settings, what-if values and their source tags are in SSOT section 6. Several settings have no source and need faculty approval before use.
 
+## 6A. Chapter summary page
+
+Your idea, approved in principle. Rules: SSOT section 5A.
+
+- One page for the chapter, not a ninth topic. No six tabs and no change to the topic or route counts.
+- Three parts only: a map of the eight take-away sentences; a full plant walk through the same stations in order; and "Spot the mechanism", where the learner names the chain and the fixed link of a machine, unmarked and with free retry.
+- No second build. The walk plays the existing stations and adds no machine, model or content of its own.
+- The teaching value is integration: the same chain becomes different machines when a different link is fixed or a length changes. No single topic shows that.
+
 ## 7. Engineering visual quality
 
 The aim is recognisable machinery and clearly visible kinematics, not cinematic realism. Good geometry, clear joints, accurate motion and readable lighting matter more than textures or scenery.
@@ -172,7 +182,7 @@ Full table with clause references: SSOT section 9. The conflicts that need a dec
 
 The 2 MiB 3D transfer target and 30 fps stay as approved. The pilot measures the real figures; any change is a separate amendment.
 
-Until you approve a master revision, the master wins in every case and the chapter SSOT stays a draft.
+You approved all six in principle on 15 December 2026, and the chapter summary page adds one extension (a chapter route, AM-17). Until the master SSOT itself is revised, the master wins in every case.
 
 ## 10. What is missing or unverified
 
@@ -199,7 +209,7 @@ Phases have entry and exit conditions, not dates. No effort estimates are given 
 | 4. Core topics | M01–M05 sequentially through T0–T4 after applicable gates; 2D first, approved station may follow separately. | Each topic passes its gate before the next starts |
 | 5. Chapter completion | M06, if the queue change is approved | Topic gate |
 | 6. Enrichment | M07, M08, only after sources are approved | Topic gates |
-| 7. Chapter release | Chapter acceptance; optional map/pass/report only as justified; approved station availability and chapter-level pilot. | Chapter acceptance (SSOT section 11) |
+| 7. Chapter release | Chapter summary page (map, full walk, Spot the mechanism); chapter acceptance; optional map, pass and report only as justified; chapter-level pilot. | Chapter acceptance (SSOT section 11) |
 
 The paired pilot establishes pedagogical usefulness before investing in detailed assets. No M05 prototype or other topic implementation may bypass the master without a recorded narrow exception. Without it, pilot M01 only. Unresolved M07/M08 sources must not block unrelated M01 qualification. The existing approved queue stands until amended.
 
@@ -216,23 +226,29 @@ The paired pilot establishes pedagogical usefulness before investing in detailed
 | Scope spreads across eight topics at once | One topic at a time; pilot gate before the rest |
 | The plant visit entertains but does not teach | Formative comparison of 2D alone and 2D + Plant visit, including independent concept-transfer question; do not scale without observed benefit and owner decision. |
 
-## 13. Decisions needed from you
+## 13. Decisions
 
-| # | Decision | Recommendation |
+Recorded on 15 December 2026. "In principle" means accepted as the basis for the master revision; nothing starts until that revision and a separate go-ahead.
+
+| # | Decision | Status |
 |---|---|---|
-| D1 | Approve the seven-destination structure and the two experiential tabs | Recommend approval; optional station, no prerequisite. |
-| D2 | Plant visit on the Experiment route (`?sub=plant`) or as a seventh section | Experiment subsection; verify routes, history, saved case and visit matrix, not just route count. |
-| D3 | Relabel sections for all topics: Overview, Solved problems, Recap | Approve, to match the blueprint |
-| D4 | Allow a chapter SSOT as a third specification type | Recommend approval with master > chapter > topic precedence; topic owns science; otherwise fold rules into existing types. |
-| D5 | Where station models come from (section 7.3) | Purpose-built CAD or faithful simple geometry; recognisability and kinematics before photorealism. |
-| D6 | Paired M05 schematic/shaper pilot ahead of normal topic order | Recommend narrow preview-only exception, after minimal M01 UX; no implementation gate bypass. |
-| D7 | Move M06 up to complete the chapter after M05 | Recommend M06 after M05; owner approval of queue amendment required. |
-| D8 | Hero machine for each station | Recommended: M01 none at first release; M02 fixture; M03 beam engine; M04 engine; M05 shaper; M06 Oldham; M07 toggle; M08 wiper fixture. Faculty and owner approval pending. |
-| D9 | Reference devices for measuring the plant budget | Needed before the pilot can exit |
-| D10 | Review available lecture notes and approve remaining sources for M06–M08 | Notes available; verify figures and rights per topic; missing sources block affected content only. |
-| D11 | Approve source/activity reconciliation and learner acceptance targets | Recommend approval after faculty review of section 6A and OI-16; no syllabus claim yet. |
-| D12 | Confirm the repository baseline at adoption | Baseline read at HEAD `d7635ff` on 15 December 2026. Repeat at the commit where a master revision is adopted; do not infer approval from this draft. |
-| D13 | Add a chapter summary page with one combined plant visit (your idea, not yet confirmed) | Recommend yes, as one chapter page with three parts: map of the eight take-aways, a full walk through the same stations, and "spot the mechanism". Not a ninth topic (OI-18). |
+| D1 | Seven destinations, with Plant visit shown only where a station is approved | Approved in principle |
+| D2 | Plant visit on the Experiment route (`?sub=plant`) | Approved in principle |
+| D3 | Relabel sections for all topics: Overview, Solved problems, Recap | Approved in principle |
+| D4 | Allow a chapter SSOT as a third specification type | Approved in principle |
+| D5 | Hero machines are purpose-made CAD; real part shapes and shared environment lighting are firm | Approved |
+| D6 | One paired M05 schematic and shaper pilot ahead of the normal order, preview only, after a minimal M01 screen | Approved in principle |
+| D7 | M06 follows M05 | Approved in principle |
+| D8 | Hero machine for each station. Recommended: M01 none at first release; M02 fixture; M03 beam engine; M04 engine; M05 shaper; M06 Oldham; M07 toggle; M08 wiper fixture | Open: faculty and owner |
+| D9 | Reference devices for measuring the plant budget | Open: needed before the pilot can exit |
+| D10 | Review the lecture notes' figures and approve remaining sources for M06 to M08 | Open: faculty |
+| D11 | Approve the 37-to-20 activity mapping and the learner test targets | Open: faculty |
+| D12 | Confirm the repository baseline at adoption | Baseline read at HEAD `d7635ff`; repeat at the commit where the master revision is adopted |
+| D13 | Chapter summary page with one combined plant visit | Approved in principle; rules in SSOT section 5A |
+
+Also approved in principle: the optional unmarked guess with one mode, and the 3D rule per tab (SSOT section 9A, items 4 and 5).
+
+**Next steps, none of them approved yet:** revise the master SSOT to carry these amendments; reconcile the M01 topic SSOT; then the minimal M01 screen and the shaper pilot.
 
 ## 14. Earlier work and how it is used
 

@@ -1,18 +1,18 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.3 | 15 December 2026 | Status: **draft proposal, not implementation authority** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Owner and faculty approval: pending
+Revision 0.4 | 15 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); not implementation authority until a master revision adopts the amendments** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.2, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
 ## 0. Authority and how to read this file
 
-**C0.1 Status.** This is a proposal for owner and faculty review. It authorises no code, asset purchase, dependency change, release or topic start. Every gate in master Q1–Q4 and `docs/STATUS.md` stays binding, including "no M02 implementation before the M01 gate".
+**C0.1 Status.** The owner approved the decisions in section 9A in principle on 15 December 2026. That approval settles what this file proposes; it does not change the master. Until a master revision adopts the amendments in section 9, master v0.9 prevails and this file authorises no code, asset purchase, dependency change, release, pilot or topic start. Every gate in master Q1–Q4 and `docs/STATUS.md` stays binding, including "no M02 implementation before the M01 gate". Faculty items in section 8 remain open.
 
 **C0.2 Known conflict with master P2.** Master P2 allows exactly two normative specification types: the master and one SSOT per topic. A chapter SSOT is a third type. Until amendment AM-01 (section 9) is approved, this file is a planning document only. If AM-01 is rejected, its rules must be folded into the master (common rules) and the eight topic SSOTs (topic rules) instead.
 
 **C0.3 Precedence if approved.** Master, then this chapter SSOT, then topic SSOT. A lower level may narrow a higher rule and may not contradict it. Where this file contradicts master v0.9 today, the contradiction is listed in section 9 and the master wins until amended.
 
-**C0.4 Ownership split.** This file owns what is common to the eight topics: the topic structure, the two experiential tabs, the plant, the station register, shared vocabulary, the chapter source register and chapter sequencing. Topic SSOTs still own equations, model scope, exact content, tasks, problems, fixtures and tolerances (master P2). The topic register in section 6 allocates and constrains; it is not topic content. Any shared scientific primitive requires explicit ownership, interfaces and qualification; this chapter does not independently specify or duplicate solvers.
+**C0.4 Ownership split.** This file owns what is common to the eight topics: the topic structure, the two experiential tabs, the plant, the chapter summary page, the station register, shared vocabulary, the chapter source register and chapter sequencing. Topic SSOTs still own equations, model scope, exact content, tasks, problems, fixtures and tolerances (master P2). The topic register in section 6 allocates and constrains; it is not topic content. Any shared scientific primitive requires explicit ownership, interfaces and qualification; this chapter does not independently specify or duplicate solvers.
 
 **C0.5 Evidence tags.** Chapter-specific facts use the tags below; more than one may apply. Untagged rules are proposed design rules. `[Notes]` identifies text inspected in SR-01, not an approved or independently qualified diagram. `[Source]` identifies draft content only.
 
@@ -69,7 +69,7 @@ Out of scope for the chapter: velocity and acceleration analysis (K family), for
 
 **N6. Cross-links.** Experiment offers "See it in the plant"; Plant visit offers "Open the schematic". Where the same model and case are supported, switch views without changing run, parameters, cursor or validity. Otherwise offer the compatible approved case explicitly, retain the original case for return, and never silently substitute geometry. The current station or activity is resumed on return.
 
-**N7. Chapter level.** No new chapter route. The optional plant map (PV8) opens inside Plant visit. The Mechanisms family in the catalogue gains one "Start plant visit" link to the first approved station when available; unapproved stations are not presented as available.
+**N7. Chapter level.** One chapter summary page (section 5A, AM-17). The Mechanisms family in the catalogue links to it; it replaces the separate "Start plant visit" link. The optional plant map (PV8) still opens inside Plant visit. Unapproved stations and unreleased topics are not presented as available.
 
 **N8. Topics without a station.** A topic shows the Plant visit tab only when its manifest declares an approved station. Until then the tab is absent, not a placeholder (master A3: no fabricated placeholders).
 
@@ -189,6 +189,32 @@ The rung is chosen from measured capability, not from a guess about the device. 
 **PV13. Hero exhibit first.** Each station starts with one approved hero. Further exhibits follow only after R1–R8 and student evaluation. An approved schematic or static cutaway may deliver the learning objective without a detailed 3D asset.
 
 **PV14. Truthfulness.** The station shows an idealised kinematic model inside a realistic body. It makes no claim about loads, clearances, wear, collision, cutting physics or manufacturability (master P1, U7).
+
+## 5A. Chapter summary page
+
+Owner decision of 15 December 2026 (section 9A, item 9). The page ties the eight topics together. It is deliberately small.
+
+**CS1. One page, not a topic.** One page per chapter at the proposed route `#/chapter/M` (AM-17). It has no six-tab structure, adds no catalogue entry and leaves the 52-topic and 312-route counts unchanged. It is reached from the Mechanisms family in the catalogue and from the named Next step of the last released topic's Recap.
+
+**CS2. Three parts only, in this order.**
+
+| Part | What the learner does | Built from |
+|---|---|---|
+| Chapter map | Reads one take-away sentence per topic and can open any topic | The approved take-away of each topic SSOT |
+| Full plant walk | Visits the approved stations in chapter order with one Next station control | The same stations, cases, what-if choices and records as each topic's Plant visit |
+| Spot the mechanism | Sees one station machine, picks the chain and the fixed link from a short list, reads one sentence of explanation | One item per topic, authored and approved in that topic's SSOT |
+
+**CS3. No second build.** The full walk plays the existing stations. It adds no machine, asset, model, what-if or camera path of its own, and a station behaves identically whether opened from its topic or from the walk. PV1 to PV14 apply unchanged, including direct cuts by default (PV4) and the fallback ladder (PV9). The learner can leave and resume at the same station.
+
+**CS4. No new content.** The page shows only content already approved in topic SSOTs. Topic SSOTs own the take-away sentences and the Spot the mechanism items (C0.4). The page states no fact of its own.
+
+**CS5. Unmarked.** Spot the mechanism has free retry and no score, timer or record of right and wrong (X7). Marking stays in each topic's Assessment.
+
+**CS6. Honest availability.** A part appears only when it has at least two approved entries; otherwise it is absent, not a placeholder (master A3). Unreleased topics appear on the map as a title with "Coming soon" and no content.
+
+**CS7. Clutter.** X1 applies. The page has no dashboard, progress chart, certificate or chapter score. The one progress indication of X6 is enough.
+
+**CS8. Other chapters.** This file governs Chapter 1 only. Whether every chapter gets a summary page is a master decision (AM-17). A chapter without stations would have the map and Spot the mechanism only.
 
 ## 6. Topic register
 
@@ -380,18 +406,18 @@ Each item blocks the work named in the last column until closed by the named par
 | OI-08 | Approve station settings: fixture bay, exact valve-train geometry, particular Whitworth machine, Scotch yoke application and separate Watt linkage application. | Faculty | Those exhibits |
 | OI-09 | Resolve cross-topic model ownership before use: prefer a topic-scoped static or approved existing shared primitive for early examples; shared planar primitive only with explicit governance/qualification. Reorder only by master amendment; no duplicate solvers. | Owner, science reviewer | Dynamic M01 part identification and M02 models dependent on later topics, and any shared engine exhibit. |
 | OI-10 | Reconcile the M01 topic SSOT and lesson with this structure | Owner, faculty | M01 gate |
-| OI-11 | Approve the recommended hero exhibits in section 6 (station 1 deferred; station 3 beam engine) and the rights-cleared asset source per station. | Owner, faculty | All station asset work |
+| OI-11 | Approve the recommended hero exhibits in section 6 (station 1 deferred; station 3 beam engine). Asset source is decided: purpose-made CAD (section 9A, item 6); each asset still needs its provenance record (PV12). | Owner, faculty | All station asset work |
 | OI-12 | Reference devices and the measured plant budget | Owner | PV9 rung thresholds; AM-10 |
 | OI-13 | Whether WASM decoders for compressed glTF run under the D2 content security policy without relaxing it | Engineering check in real browsers | Asset compression choice |
 | OI-14 | Official syllabus; rights and licence decisions. Includes a rights check on the lecture-note problems, which resemble standard textbook examples (master P4); learner content uses newly authored numbers until cleared. | Owner, institution | Any release (already open in master section 9) |
 | OI-15 | Cam model ownership (C01) and contact assumptions; use a clearly labelled conceptual comparison if dynamic contact is not qualified. | Owner, science reviewer | That activity |
 | OI-16 | Approve 37-to-20 mapping (section 6A), deferred content and actual syllabus coverage. | Faculty, owner | Final topic content freeze and chapter acceptance |
 | OI-17 | Repository baseline. Done for this revision: HEAD, master clauses, gates, the M01 manifest and the dependency facts were read from the repository and the npm registry on 15 December 2026, and HEAD was unchanged at re-check. Remaining: repeat the check at the commit where a master revision is adopted. | Owner, engineering reviewer | Master and chapter adoption |
-| OI-18 | Chapter summary page with one combined plant visit (owner idea, 15 December 2026; not yet confirmed). Proposed simplest form: a map of the eight take-aways, a full walk through the same stations in order, and one unmarked "spot the mechanism" activity. One chapter page, not a ninth topic; needs a chapter route (master U1) and would revise N7, PV1 and PV8. | Owner | Nothing until confirmed |
+| OI-18 | Chapter summary page: approved in principle (section 9A, item 9); rules in section 5A. Remaining: each topic SSOT authors its take-away sentence and one Spot the mechanism item; the route needs AM-17. | Faculty for the items; owner for AM-17 | The chapter page |
 
 ## 9. Proposed amendments to master v0.9
 
-This section is the plain list of where this file conflicts with or extends the master. Nothing here is in force. Each needs owner approval in a master revision, recorded per P3.
+This section is the plain list of where this file conflicts with or extends the master. Nothing here is in force. The owner decisions on these amendments are in section 9A; each still takes effect only through an approved master revision, recorded per P3.
 
 | ID | Master clause | Today | Proposed | Kind |
 |---|---|---|---|---|
@@ -405,22 +431,44 @@ This section is the plain list of where this file conflicts with or extends the 
 | AM-08 | U9 | 50k triangles and 40 draw calls stated for the M01 joints lesson | State that these caps apply to that lesson only; station budgets come from AM-10 | Clarification |
 | AM-09 | S5; `src/shared/catalogue.ts`; `scripts/generate-catalogue.mjs` | One `visualizationPolicy`, one `load3D` | Manifest declares experiential surfaces, per-surface policy and a lazy plant entry | Extension |
 | AM-10 | U7, Q2 | 3D target of 2 MiB extra compressed transfer and 30 fps median | Retain current 2 MiB/30 fps targets until a separate approved amendment. Pilot measures shell (if any) and station budgets; document transfer, frame time and interaction latency. Any revised cap requires approval, not automatic replacement. | None yet |
-| AM-11 | Q3 queue; AGENTS rule 4; `docs/STATUS.md` | M01, M02, M03, M04, M05, then K and D topics; M06 after D03; M07 and M08 near the end; one topic at a time | (a) One explicitly authorized preview-only M05 paired 2D/shaper pilot before its normal turn, no full topic implementation. (b) Recommend M06 after M05, subject to master queue approval. (c) No other reordering. | Conflict |
+| AM-11 | Q3 queue; AGENTS rule 4; `docs/STATUS.md` | M01, M02, M03, M04, M05, then K and D topics; M06 after D03; M07 and M08 near the end; one topic at a time | (a) One explicitly authorized preview-only M05 paired 2D/shaper pilot before its normal turn, no full topic implementation. (b) M06 follows M05 in the queue. (c) No other reordering. | Conflict |
 | AM-12 | U10 "No new standalone prototype"; A3 preview allowlist | Only M01 is allowlisted for draft review | The pilot is built inside the application behind the preview allowlist, never standalone and never in a production build | Extension |
 | AM-13 | D1 build allowlist | Fonts and current assets | Reviewed station model classes and the shared environment map (R5); other textures only with rights and measured need. | Extension (already anticipated by D1) |
 | AM-14 | D2 | No `unsafe-eval` | No change proposed. If OI-13 shows a decoder needs a policy relaxation, choose a different compression path or bring a separate amendment | None yet |
 | AM-15 | `topics/TOPIC_TEMPLATE.md` (non-normative) | No station sections | Add "Plant station" to sections 3 and 4: reference, hero, what-if cards, asset provenance, parity fixtures | Extension |
 | AM-16 | E1, E2 | Progress and records defined for runs and observations | One optional station completion record and visit report record actual completed what-ifs under E1/E2, not mastery or a graded score. | Clarification |
+| AM-17 | U1 routes; U2 catalogue | No chapter-level route or page | One chapter summary page per family at `#/chapter/<family prefix>`, linked from the catalogue family; three parts as in section 5A; no change to topic or section-route counts | Extension |
 
 Unchanged and relied on: P1, P3, P4, A2 (Three.js and React Three Fiber are already the selected optional 3D stack), A3, L3, L4, U3 tokens, U4 entry and pause rules, U6, S1–S4, D1, D2, Q1, Q4.
+
+## 9A. Owner decisions recorded
+
+Recorded from the owner's answers in the project thread on 15 December 2026. "Approved in principle" means the owner accepts the proposal as the basis for the master revision. It is not the master revision, and it starts no work.
+
+| # | Decision | Owner answer | Amendments and items |
+|---|---|---|---|
+| 0 | Visual target: revision 0.2 priorities, with real part shapes and shared environment lighting firm for hero machines | Approved | PV11, R3, R5, R8 |
+| 1 | Allow a chapter-level specification | Approved in principle | AM-01; D4 |
+| 2 | A seventh visible tab, Plant visit, only where a station is approved, on the Experiment route | Approved in principle | AM-05, AM-06; D1, D2 |
+| 3 | Rename three tabs for all topics: Overview, Solved problems, Recap | Approved in principle | AM-03; D3 |
+| 4 | In Chapter 1 the guess is optional and unmarked; one mode replaces Guided and Explore | Approved in principle | AM-04 |
+| 5 | 3D rule per tab: Experiment 2D first; Plant visit 3D with a full non-3D fallback | Approved in principle | AM-07 |
+| 6 | Hero machines are purpose-made CAD | Approved | D5; asset-source part of OI-11 |
+| 7 | One shaper pilot ahead of the normal order, preview only, after a minimal M01 screen | Approved in principle | AM-11(a), AM-12; D6 |
+| 8 | M06 follows M05 | Approved in principle | AM-11(b); D7 |
+| 9 | Chapter summary page: map of the take-aways, full walk through the same stations, Spot the mechanism | Approved in principle | Section 5A; AM-17; D13 |
+
+Not decided by these answers, and settled with the master revision: AM-02, AM-08, AM-09, AM-13, AM-15 and AM-16, which are the repository, manifest, allowlist, template and record changes that follow from the items above. AM-10 and AM-14 propose no change.
+
+Still open and not for the owner alone: the faculty items in section 8 (OI-02 to OI-08, OI-15, OI-16), hero machine choices in OI-11, reference devices (OI-12), rights (OI-14) and the engineering check OI-13. They block the topics and stations they name. They do not block adoption of the chapter rules.
 
 ## 10. Sequencing and gates
 
 **G1. This file lifts no gate.** At the baseline, permitted work is owner review and freeze of design v2.1, then M01 reconciliation and qualification `[Repo]`. No preview, implementation or release authority is created by this revision.
 
-**G2. Build order inside the chapter.** M01 to M05 in order, as master Q3 already has it. M06 next if AM-11(b) is approved. M07 and M08 only after OI-04.
+**G2. Build order inside the chapter.** M01 to M05 in order, as master Q3 already has it. M06 next (approved in principle, AM-11(b)); the queue changes only when the master revision is adopted. M07 and M08 only after OI-04. The chapter summary page is built with the chapter release and grows as topics are released (CS6).
 
-**G3. Pedagogy and engineering-clarity pilot (AM-11(a), AM-12).** First establish the minimal shared 2D interaction through M01. With a separately authorized preview exception, test M05 schematic and shaper station together inside the application, using only approved cases and R1–R8. Exit: source/rights sign-off, model parity, device transfer/frame and interaction measurements for PV9, and student concept-transfer test in section 11. Other stations proceed only if benefits justify cost and the owner approves. Without the exception, pilot the M01 Experiment tab only (M01 has no station); M05 and the first station wait their turn. No full M05 topic start or gate bypass.
+**G3. Pedagogy and engineering-clarity pilot (AM-11(a), AM-12).** First establish the minimal shared 2D interaction through M01. The owner approved the exception in principle (section 9A, item 7); it takes effect with the master revision and a separate go-ahead to start. With that exception, test M05 schematic and shaper station together inside the application, using only approved cases and R1–R8. Exit: source/rights sign-off, model parity, device transfer/frame and interaction measurements for PV9, and student concept-transfer test in section 11. Other stations proceed only if benefits justify cost and the owner approves. Without the exception, pilot the M01 Experiment tab only (M01 has no station); M05 and the first station wait their turn. No full M05 topic start or gate bypass.
 
 **G4. Per-topic cycle additions to Q4 are conditional on a station being in approved scope: T0 source/rights intake; T1 reference, hero, what-if ranges and model anchors; T2 asset provenance; T3 R1–R8, PV9 device and X1 checks.** Core 2D qualification has its own topic gate and does not require a completed station.
 
@@ -438,6 +486,7 @@ Unchanged and relied on: P1, P3, P4, A2 (Three.js and React Three Fiber are alre
 | Performance | Recorded reference devices, master Q2 method | Existing approved targets met unless separately amended; 30 fps median target, with reported stalls and input response; no new limit assumed. |
 | Accessibility | Master U6 and Q1 | Keyboard-only completion of every activity and station; reduced motion honoured |
 | Traceability | Review of every learner-facing fact | Each maps to a closed source or a recorded faculty disposition; no open tag from C0.5 remains |
+| Chapter summary page | Review against section 5A; open every station from its topic and from the full walk | Three parts only; no content, asset or model of its own; station state identical from both entries; X1 met |
 | Concept transfer | After the activity, ask a new equivalent question without showing the explanation; compare 2D alone with 2D plus Plant visit using equivalent tasks and record starting knowledge. | Proposed `[New]`: all but one independently explain and apply the principle. Add further stations only if evidence indicates benefit; report sample size, order effects and difficulties. |
 
 Student tests are formative. Record observed usability and concept-transfer results; a small pilot does not establish statistically proven learning gains. All thresholds here are proposed targets with no source, pending faculty approval (master L2, Q1).
@@ -449,3 +498,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.1 | 15 December 2026 | First draft. Two experiential tabs, plant visit rules, topic register, source register, open items, proposed master amendments. |
 | 0.2 | 15 December 2026 | Surgical review: source reconciliation, 37-to-20 mapping, UX and kinematic corrections, CAD-style visual quality, staged pilot and transfer evaluation. All approvals and gates remain open. |
 | 0.3 | 15 December 2026 | Revision 0.2 ported into the repository with ten review corrections. Owner decision: real part shapes (R3) and shared environment lighting (R5) are firm for hero machines. Station 1 deferred; station 3 hero changed to the beam engine; Whitworth ratio 2.735 recorded; rights check added to OI-14; new thresholds tagged; AM-10 retyped; OI-17 narrowed; OI-18 added. |
+| 0.4 | 15 December 2026 | Sign-off version. Owner decisions recorded in section 9A (nine items approved, eight of them in principle pending the master revision). Chapter summary page added as section 5A with AM-17. N7, G2, G3, OI-18 and C0.1 updated. Master v0.9 unchanged; no gate lifted. |
