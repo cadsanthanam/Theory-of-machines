@@ -6,7 +6,6 @@ import type { Rung } from './rungs';
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
 // The station's state, model and outcome text live in the caller, so switching rung loses nothing.
 const stopped = 'The 3D view stopped. Still images are showing.';
-const PlantStage = lazy(() => import('./PlantStage'));
 
 class StageBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
@@ -27,6 +26,8 @@ export function PlantVisitShell({ title, poster, loadScene, playing }: PlantVisi
   const [rung, setRung] = useState<Rung>(() => startingRung(webgl2Available()));
   const [notice, setNotice] = useState('');
   const [attempt, setAttempt] = useState(0);
+  // Both lazy components are recreated per attempt: React caches a rejected import, so a retry would otherwise never refetch.
+  const Stage = useMemo(() => lazy(() => import('./PlantStage')), [attempt]);
   const Scene = useMemo(() => lazy(loadScene), [loadScene, attempt]);
   // A render error after the context exists is a stopped view (a lost context also throws inside three.js); before it, the 3D code never loaded.
   const [ready, setReady] = useState(false);
@@ -38,9 +39,9 @@ export function PlantVisitShell({ title, poster, loadScene, playing }: PlantVisi
         {rung === 'poster' ? <div data-testid="plant-poster" className="size-full overflow-auto">{poster}</div> : (
           <StageBoundary key={attempt} onError={() => fail(ready ? stopped : 'The 3D view could not load. Still images are showing.')}>
             <Suspense fallback={<p role="status" className="p-4">Loading 3D view…</p>}>
-              <PlantStage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown}>
+              <Stage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown}>
                 <Scene />
-              </PlantStage>
+              </Stage>
             </Suspense>
           </StageBoundary>
         )}

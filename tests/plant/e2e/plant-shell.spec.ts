@@ -68,3 +68,16 @@ test('learner can switch down to the lighter view and to still images', async ({
   await expect(page.getByTestId('plant-poster')).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
 });
+
+test('a failed 3D code download shows the poster, and Try 3D again fetches it again', async ({ page }) => {
+  let blocked = true;
+  await page.route(/PlantStage/, route => (blocked ? route.abort() : route.continue()));
+  await page.goto(url);
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'poster');
+  await expect(page.getByTestId('plant-notice')).toHaveText('The 3D view could not load. Still images are showing.');
+  blocked = false;
+  await page.getByText('More', { exact: true }).click();
+  await page.getByRole('button', { name: 'Try 3D again' }).click();
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true');
+});
