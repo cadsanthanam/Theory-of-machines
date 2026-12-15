@@ -1,8 +1,8 @@
 # Chapter 1 master plan: Mechanisms and Machines (M01–M08)
 
-Draft 1.3 | 15 December 2026 | Sign-off version for the owner; faculty review pending | Non-normative
+Draft 1.4 | 15 December 2026 | Adds the pull request sequence and the repository branch facts; faculty review pending | Non-normative
 
-This plan explains the redesign, the roadmap and the proposed decisions. The rules are in the [Chapter 1 SSOT](SSOT.md), draft 0.4; clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation; the approved master SSOT and the gates in `docs/STATUS.md` prevail. Repository facts were read at HEAD `d7635ff` on 15 December 2026.
+This plan explains the redesign, the roadmap and the proposed decisions. The rules are in the [Chapter 1 SSOT](SSOT.md), draft 0.5; clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation; the approved master SSOT and the gates in `docs/STATUS.md` prevail. Repository facts were read at HEAD `d7635ff` on 15 December 2026.
 
 ## 1. The redesign in one page
 
@@ -137,7 +137,7 @@ The aim is recognisable machinery and clearly visible kinematics, not cinematic 
 |---|---|
 | Reference | Dimensioned drawing, measured machine or CAD, recorded in the source register |
 | Kinematic skeleton | Joint axes and link lengths taken from the topic model |
-| CAD or 3D modelling | Machine built around the skeleton |
+| Modelling | Machine built around the skeleton, in code or in a free and open-source tool |
 | Preparation | Clean meshes, named nodes per link; levels of detail and baked ambient occlusion if needed. |
 | Export | Prefer glTF 2.0 binary; appropriate materials; compression only after security/performance check. |
 | Look development | One lighting setup shared by all stations, with a rights-cleared environment map. |
@@ -147,12 +147,12 @@ The aim is recognisable machinery and clearly visible kinematics, not cinematic 
 
 | Option | Realism | Rights in a public repository | Note |
 |---|---|---|---|
-| A. Modelled for this project in CAD | High, and exact to the kinematics | Clear, if the project owns the work | CAD modeller or approved existing CAD; optional materials refinement. |
-| B. OEM or institute CAD with written permission | Highest | Only with explicit permission to publish | Maker names and logos need permission too |
-| C. Licensed third-party models | Varies | Must be checked per asset; a licence that forbids redistributing the model file cannot be used in a public repository or on a public static host | Geometry rarely matches the validated mechanism, so the skeleton must be rebuilt |
+| A. Modelled for this project in free and open-source tools or in code | High where the modeller is skilled, and exact to the kinematics | Clear: the project owns the work and no software licence restricts publishing | Tools such as Blender, FreeCAD, CadQuery or OpenSCAD, or geometry written in code; each tool's licence is checked at use. Cost is modelling effort, not licence fees. |
+| B. OEM or institute CAD with written permission | Highest | Only with explicit permission to publish | Maker names and logos need permission too. Not expected: no proprietary CAD licence is affordable (decision D14). |
+| C. Openly licensed third-party models | Varies | Only CC0, public domain, CC BY, MIT, Apache-2.0 or BSD, verified on the source page; anything NonCommercial, NoDerivatives, ShareAlike, unclear or restricted cannot be used in a public repository or on a public static host | Geometry rarely matches the validated mechanism, so the skeleton must be rebuilt |
 | D. Procedural code, as in the prototype | Variable; suitable for genuinely simple parts | Clear | Earlier prototype rejected; use appropriate primitives where technically faithful, not crude substitutes for complex parts. |
 
-Recommendation: purpose-built CAD for hero exhibits, with procedural geometry only for parts that really are simple shapes; OEM/institution CAD where written redistribution rights permit. Use licensed third-party models only when accurate and rights-cleared. No mandatory 3D artist or photorealistic pipeline. Every public asset requires provenance (PV12).
+Recommendation: purpose-built models for hero exhibits, made in free and open-source tools or in code, with plain primitives only for parts that really are simple shapes; openly licensed third-party models only when accurate; OEM or institution CAD only if written redistribution rights are ever offered. No mandatory 3D artist or photorealistic pipeline. Every public asset requires provenance (PV12).
 
 ****7.4 Honest limits.****
 
@@ -160,9 +160,17 @@ Recommendation: purpose-built CAD for hero exhibits, with procedural geometry on
 - Station transfer/triangle budgets remain unmeasured. Keep the current approved 2 MiB extra compressed-transfer and 30 fps targets until a separately approved amendment. Pilot records shell (if any), per-station transfer, frame timing, stalls and input response on agreed devices.
 - Devices that cannot render the station get the Poster rung (PV9): still images with the X-ray overlay, the live schematic and the same what-if cards.
 
+****7.5 How far realism can go without a proprietary licence.**** Stated plainly, not tested yet: no model has been built under this limit.
+
+- **Reachable.** Recognisable machines with correct part shapes: castings with real profiles, T-slots and dovetail slideways, gears, shafts, slotted levers, fasteners, bevels. Restrained metal and paint materials, one shared environment lighting setup, tone mapping and soft contact shadows. That is the clear, technical-illustration look of good web 3D viewers, with every moving part driven by the model. Three.js ships a procedural room environment under its MIT licence, which can serve as the first shared environment; an openly licensed environment map (for example one published as CC0, verified at intake) is the alternative.
+- **Not reachable.** A specific maker's machine, logos or paint, scanned surface wear, photographic textures, and film-grade rendering. Those need either manufacturer permission or a licensed asset library, and the budget excludes both. A machine built from general knowledge is labelled representative (R1) until faculty name a reference drawing.
+- **The real limits are not the licence.** They are the modelling effort for each hero machine, the approved 2 MiB and 30 fps targets for the visit, and a named reference to model from. Free tools produce the same glTF files as paid ones.
+- **No third-party model is chosen.** None has been found or checked. The first candidate for each station is built here; a download is considered only when its licence page has been read and recorded.
+
 ## 8. Fit with the repository
 
-- The master already selects Three.js with React Three Fiber as the optional 3D stack (A2, U7). Neither is installed. Read from the repository at HEAD `d7635ff`.
+- Branches other than `main` were read on 15 December 2026. `development` is the documented integration branch (AGENTS rule 3) and is 7 commits ahead of `main`: the M01 run, session and notebook evidence foundation, 50 topic SSOT starters and a deferred experiential-learning proposal. `integration/mechanisms-final-qualification` is 52 commits ahead of `main` and holds draft runtime candidates for M02 to M08; its own status record says production is blocked by open gates D1 to D6 and the M01 gate. `integration/mechanisms-owner-evaluation` adds an M01 3D joint view with `@react-three/fiber` 9.8.1 and `three` 0.187.0. All of these implement the six-section structure, so none of it matches this plan yet. Which of them the build starts from is an owner decision (section 11A).
+- The master already selects Three.js with React Three Fiber as the optional 3D stack (A2, U7). Neither is installed on `main` (read at HEAD `d7635ff`); the evaluation branch above installs them.
 - Checked on the npm registry on 15 December 2026: `@react-three/fiber` 9.8.2 requires React `>=19 <19.4`; the repository pins React 19.1.10; `three` is 0.187.0; both MIT. Re-check compatibility, licence and lockfile at dependency intake; versions are not specification constants.
 - The master rules that matter most are kept: one scientific model, no renderer-owned solver, lazy loading, working fallback, no runtime external assets, no uncleared assets in Git.
 - One engineering check is open: compressed glTF decoders commonly use WebAssembly, and the master's content security policy forbids `unsafe-eval`. Whether the decoders run under that policy must be tested in real browsers before the compression method is chosen (OI-13).
@@ -205,13 +213,31 @@ Phases have entry and exit conditions, not dates. No effort estimates are given 
 | 0. Decisions and sources | Confirm owner decisions; reconcile notes/rights and per-topic source gaps. | Common decisions and M01 prerequisites approved; other topic-specific items remain blocked only where applicable. |
 | 1. Specification | Master amendment and chapter specification review; reconcile M01; define shared UI and pilot scope. M05 pilot requires explicit exception and approved source case. | Approved versions at recorded commits; pilot and applicable topic gates explicitly authorized. |
 | 2. Minimal experiment pilot | M01 2D workspace first; with authorized exception, minimal M05 schematic for paired comparison. | Source/geometry review; X1 checks and initial unaided learner interaction review. |
-| 3. Paired Plant visit pilot | M05 shaper CAD-style station and schematic if exception approved; otherwise the first station waits for a topic that has one. Preview only. Shared shell and fallback, no full plant required. | R1–R8, parity, device budgets, fallback and student concept transfer; owner go/no-go before scaling. |
+| 3. Paired Plant visit pilot | M05 shaper station, modelled in free tools or code, and schematic if exception approved; otherwise the first station waits for a topic that has one. Preview only. Shared shell and fallback, no full plant required. | R1–R8, parity, device budgets, fallback and student concept transfer; owner go/no-go before scaling. |
 | 4. Core topics | M01–M05 sequentially through T0–T4 after applicable gates; 2D first, approved station may follow separately. | Each topic passes its gate before the next starts |
 | 5. Chapter completion | M06, if the queue change is approved | Topic gate |
 | 6. Enrichment | M07, M08, only after sources are approved | Topic gates |
 | 7. Chapter release | Chapter summary page (map, full walk, Spot the mechanism); chapter acceptance; optional map, pass and report only as justified; chapter-level pilot. | Chapter acceptance (SSOT section 11) |
 
 The paired pilot establishes pedagogical usefulness before investing in detailed assets. No M05 prototype or other topic implementation may bypass the master without a recorded narrow exception. Without it, pilot M01 only. Unresolved M07/M08 sources must not block unrelated M01 qualification. The existing approved queue stands until amended.
+
+### 11A. Proposed pull request sequence
+
+Each row is one reviewable pull request, merged by the owner before the next starts. Rows 3 onward are code and wait for the base decision below and for row 2 to be merged.
+
+| # | Pull request | Contents | Waits on |
+|---|---|---|---|
+| 1 | Chapter 1 plan and draft SSOT (open) | Documents only | Owner review |
+| 2 | Master revision 0.10 | Master SSOT clause changes (list in its section 10), chapter SSOT 0.5, this plan, status pointers. Documents only | Owner merge |
+| 3 | Platform contracts | Section labels, manifest policy per surface and optional Plant visit entry, `sub=plant` reserved and hidden unless a manifest declares a station, chapter page route with an honest Coming soon state, tests. 312 routes unchanged. No 3D dependency | Row 2 |
+| 4 | Experience kit and M01 Experiment benchmark | Shared Experiment parts (activity row, one instruction, one handle, one observation, More, named Next), automated clutter test (X1), M01 reconciled to the new structure (OI-10). The "Name the parts" group waits on OI-09 | Row 3, owner go-ahead for M01 reconciliation |
+| 5 | 3D dependency intake | Pinned `three` and React Three Fiber with a locked install, notices and licence check, no use yet | Row 3, base decision |
+| 6 | Plant visit shell | Lazy shell, Light and Poster rungs, shared lighting setup (R5), forced no-WebGL and context-loss tests, bundle-size check. No machine model | Row 5 |
+| 7 | M05 paired pilot, preview only | Schematic and shaper station inside the application behind the preview allowlist | Separate owner go-ahead, an approved M05 case, a named reference and a licence-clean purpose-made model (R1, R3, PV12), reference devices (OI-12) |
+| 8 | M02, M03, M04, M05, M06 in turn | Each through T0 to T4; station only where approved | Each topic's gate; sources and faculty items in SSOT section 8 |
+| 9 | Chapter summary page and acceptance | Map, full walk, Spot the mechanism, SSOT section 11 checks | Rows 7 and 8 |
+
+M07 and M08 wait on faculty-approved sources (OI-04). Rows 3 to 6 can be built without faculty input because they contain no learner science; rows 7 and 8 cannot.
 
 ## 12. Risks
 
@@ -237,6 +263,7 @@ Recorded on 15 December 2026. "In principle" means accepted as the basis for the
 | D3 | Relabel sections for all topics: Overview, Solved problems, Recap | Approved in principle |
 | D4 | Allow a chapter SSOT as a third specification type | Approved in principle |
 | D5 | Hero machines are purpose-made CAD; real part shapes and shared environment lighting are firm | Approved |
+| D14 | No proprietary CAD licence: free and open-source tools, code-built geometry or openly licensed assets only | Owner instruction, 15 December 2026 |
 | D6 | One paired M05 schematic and shaper pilot ahead of the normal order, preview only, after a minimal M01 screen | Approved in principle |
 | D7 | M06 follows M05 | Approved in principle |
 | D8 | Hero machine for each station. Recommended: M01 none at first release; M02 fixture; M03 beam engine; M04 engine; M05 shaper; M06 Oldham; M07 toggle; M08 wiper fixture | Open: faculty and owner |
@@ -248,7 +275,7 @@ Recorded on 15 December 2026. "In principle" means accepted as the basis for the
 
 Also approved in principle: the optional unmarked guess with one mode, and the 3D rule per tab (SSOT section 9A, items 4 and 5).
 
-**Next steps, none of them approved yet:** revise the master SSOT to carry these amendments; reconcile the M01 topic SSOT; then the minimal M01 screen and the shaper pilot.
+**Next steps:** master revision 0.10 carries these amendments (proposed in the pull request that carries this plan; takes effect when the owner merges it). After that, the pull request sequence in section 11A. The M01 topic SSOT reconciliation, the minimal M01 screen and the shaper pilot each still need their own go-ahead.
 
 ## 14. Earlier work and how it is used
 

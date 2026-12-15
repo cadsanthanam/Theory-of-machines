@@ -7,7 +7,7 @@ A free browser-based engineering learning platform. The currently verified publi
 ## Start here
 
 - [AGENTS.md](AGENTS.md) — first read for any human or AI contributor.
-- [Master SSOT v0.9](SSOT.md) — sole common normative specification; approval is scoped.
+- [Master SSOT v0.10](SSOT.md) — sole common normative specification; approval is scoped.
 - [Current project state](docs/STATUS.md) — actual milestones, blockers, evidence and next allowed work.
 - [Repository map](docs/REPOSITORY_MAP.md) — module ownership and placement.
 - [Local development and gated release](docs/LOCAL_DEVELOPMENT.md) — Windows and Linux/WSL commands.
@@ -29,7 +29,7 @@ Open the localhost URL printed by Vite. No GitHub runner is used. For later upda
 
 ## Source of truth
 
-Exactly two normative specification types exist: the master and one SSOT per authored topic. Do not duplicate platform rules in new specification files. The operational docs describe actual state and procedures, not new scientific or design authority. Preserve private source material outside this public repository.
+Exactly three normative specification types exist: the master, an optional chapter SSOT per topic family, and one SSOT per authored topic. Do not duplicate platform rules in new specification files. The operational docs describe actual state and procedures, not new scientific or design authority. Preserve private source material outside this public repository.
 
 Historical documentation: [initial migration audit](AUDIT_AND_MIGRATION.md), [archived v0.1 master](archive/SSOT-v0.1-reference-only.md), [previous README snapshot](archive/README-before-local-first.md). Historical observations are not current qualification evidence.
 
