@@ -16,6 +16,7 @@ Non-normative navigation aid; Master A1–A3/P2 govern ownership. One applicatio
 | scripts/ | Registry, toolchain, build, local qualification and publication utilities |
 | deployment/ | Promotion input and verified historical deployment evidence |
 | preview/ | Frozen historical M03 demonstration; not the current native application |
+| chapters/<ID>-<slug>/ | Draft chapter-level proposals (master plan and proposed chapter SSOT). Not normative and not implementation authority unless a master revision adds a chapter specification type (P2) |
 | archive/ | Non-normative history |
 | .github/workflows/ | Manual cumulative CI and controlled Pages publication |
 
