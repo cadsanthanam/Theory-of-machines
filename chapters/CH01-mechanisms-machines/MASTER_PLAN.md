@@ -1,30 +1,30 @@
 # Chapter 1 master plan: Mechanisms and Machines (M01–M08)
 
-Draft 1.0 | 15 December 2026 | For owner and faculty review | Non-normative
+Draft 1.2 | 15 December 2026 | For owner and faculty review | Non-normative; approvals pending
 
-This plan explains the redesign, the roadmap and the decisions needed. The rules are in the [Chapter 1 SSOT](SSOT.md); clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation, and every existing gate in the master SSOT and `docs/STATUS.md` still applies.
+This plan explains the redesign, the roadmap and the proposed decisions. The rules are in the [Chapter 1 SSOT](SSOT.md), draft 0.3; clause IDs such as X1 or PV9 refer to it. Nothing here authorises implementation; the approved master SSOT and the gates in `docs/STATUS.md` prevail. Repository facts were read at HEAD `d7635ff` on 15 December 2026.
 
 ## 1. The redesign in one page
 
-| | Today | Proposed |
+|  | Today | Proposed |
 |---|---|---|
 | Theory | Introduction, Concepts, Solve, Assessment, Summary | Kept. Relabelled Overview, Concepts, Solved problems, Assessment, Recap |
-| Experiential | One Experiment tab | Two tabs: **Experiment** and **Plant visit** |
+| Experiential | One Experiment tab | Two tabs: **Experiment** and an optional **Plant visit** (a seventh visible link only where a station is approved; six canonical sections). |
 | Experiment | Workspace with toolbar, metrics and inspector | One screen: one mechanism, one handle, one sentence. 2D schematic; small 3D only where motion is spatial |
-| Plant visit | Does not exist | Guided walkthrough of one plant with eight stations. Watch a real machine, look inside, change one part, see the outcome |
-| 3D look | Prototype built from boxes and cylinders | Real machine models with physically based materials and image-based lighting |
-| Clutter | Rejected earlier for overload | A hard, testable clutter budget on every screen (X1) |
+| Plant visit | Does not exist | Optional guided industrial visit, eight proposed stations. Watch a machine, reveal its mechanism, change one part and see the outcome. |
+| 3D look | Prototype built from boxes and cylinders | Recognisable, technically faithful machine models. Real part shapes and shared environment lighting are required for hero machines; other refinement only when useful. |
+| Clutter | Rejected earlier for overload | Testable entry-state limits; only essential learning information visible (X1). |
 
 Three things this plan does not do:
 
 1. It does not build anything. It is the plan and the specification.
-2. It does not approve itself. It conflicts with the master SSOT in seven places (section 9) and each needs your decision.
+2. It does not approve itself. Six conflicts and 16 amendment-register entries remain subject to approval (SSOT section 9).
 3. It does not fill gaps in the sources. Unsourced items stay marked and blocked (section 10).
 
 ## 2. Why change
 
 - The earlier website was rejected for cognitive overload and complicated controls (owner feedback).
-- The shaper station prototype was judged amateurish. Its scene is built from box and cylinder primitives with one hemisphere light and one directional light, with no environment lighting, textures or real part shapes. That is a ceiling of the method, not a tuning problem.
+- The earlier shaper prototype was rejected as amateurish. It is built from box and cylinder primitives with one hemisphere light and one directional light. Correct functional shapes, clear joints and accurate motion come first; photorealism is not the aim. Two rules are firm for hero machines so that the rejected look cannot pass: real part shapes, and one shared lighting setup with environment lighting (R3, R5).
 - The goal is experiential self-learning: the student should be able to learn alone, by doing, and see where each mechanism lives in a real machine.
 
 ## 3. Design principles
@@ -33,11 +33,11 @@ These are design positions to be tested with students. They are not evidence of 
 
 1. **One idea per screen.** One mechanism, one action, one observation.
 2. **Act first, name second.** The student moves the thing, then meets its name.
-3. **Same mechanism, three views.** Real machine, schematic, equation, always with the same link names and colours.
+3. Same mechanism, three representations: real machine, schematic and equation, with persistent link identities. Ground and input changes are labelled explicitly; compatible views share the same model and case.
 4. **Change one thing, see one outcome, read one sentence.**
-5. **Nothing can break.** An impossible change shows a stop and gives the reason.
+5. Safe exploration. Explain infeasible requests, motion limits, rigid configurations or singularities accurately; always offer Reset. Do not invent a pose or call every restriction a jam.
 6. **Always a next step, never a forced path.**
-7. **Numbers on request.** Equations, tables and graphs stay closed until asked for.
+7. Numbers only when essential to the current lesson; detailed equations, tables and graphs on request.
 8. **No scores while exploring.** Marking belongs to Assessment only.
 9. **Complete without 3D.** Every station works on a device that cannot render it.
 
@@ -53,13 +53,13 @@ These are design positions to be tested with students. They are not evidence of 
 | 6 | Assessment | Tries unseen questions with feedback and free retry |
 | 7 | Recap | Reads what to remember and goes to the next topic |
 
-The order is a suggestion. All tabs are open at all times. Experiment comes before Plant visit so the idea is built on a simple picture before it is recognised inside a complex machine. Each of the two tabs links to the other and keeps the learner's current case.
+The order is a suggestion. All available tabs remain directly accessible; Plant visit appears only for approved stations and can be skipped. Experiment comes first by default. The two experiences link to each other and preserve compatible cases; otherwise the student is told about the alternative case and can return to the original.
 
 ## 5. Experiment tab
 
 ```
 +--------------------------------------------------------------+
-| Turn the crank | Hold a different link | Change a length     |  activities (3 or fewer)
+| Turn the crank | Fix a different link | Change a length      |  activities (3 or fewer)
 +--------------------------------------------------------------+
 | Turn the blue crank slowly.                                  |  one instruction
 |                                                              |
@@ -67,95 +67,93 @@ The order is a suggestion. All tabs are open at all times. Experiment comes befo
 |                                                              |
 | The crank turns fully. The rocker only swings.               |  one observation
 +--------------------------------------------------------------+
-| Play   Reset this   Show path   More        Next: Hold a link|  controls
+| Play   Reset this   Show path   More        Next: Fix a link |  five controls at most
 +--------------------------------------------------------------+
 ```
 
-- 20 core activities across the eight topics, merged from the 37 in the source design book with no syllabus point dropped (SSOT section 6).
-- "Hold a link" is the single gesture for grounding in 1.2, 1.3 and 1.4, so mobility and inversion feel like one idea.
-- Where time matters, equal-time ticks replace graphs.
-- 3D appears in two places only, behind a button: the spatial pairs in 1.1 and the exploded Oldham coupling in 1.6.
+- Twenty proposed core groups across eight topics account for all 37 earlier activities in SSOT section 6A. Merged content remains in scope; optional exact straight-line linkage, guided four-bar and third-position synthesis are explicitly deferred pending approved sources. No claim of complete syllabus coverage until faculty approval.
+- "Hold this input" in 1.2 fixes an independent input coordinate; "Fix this link" in 1.3 and 1.4 changes ground. The two operations look similar but are mechanically distinct.
+- Where time matters, equal-time ticks and simple comparisons replace default graphs. Timing is measured only at qualified constant input speed, not manual drag speed.
+- Optional spatial views in Experiment: cylindrical, screw, spherical and planar pairs in 1.1, and exploded Oldham coupling in 1.6. Other 3D is used selectively in Plant visit.
 
 ## 6. Plant visit tab
 
 ```
 +--------------------------------------------------------------+
-| Station 5  Machine shop                        Map and pass  |
+| Station 5: Machine shop                                      |
 +--------------------------------------------+-----------------+
-|                                            |  [ schematic ]  |  moves in step
-|        [ real shaping machine, 3D ]        +-----------------+
 |                                            | What if...      |
-|                                            |  Reverse motor  |  3 or fewer cards
+|        [ real shaping machine, 3D ]        |  Reverse motor  |  3 or fewer choices
 |                                            |  Longer crank   |
-|                                            |  Shorter crank  |
+|   ( schematic opens here on request )      |  Shorter crank  |
 +--------------------------------------------+-----------------+
-| The tool now cuts on the fast stroke.                        |  one outcome
+| Slow and fast directional strokes exchange.                  |  one outcome
 +--------------------------------------------------------------+
-| Play   Reset station   X-ray   Open the schematic   Next     |
+| Play   Reset station   X-ray   More   Next                   |  map and schematic in More
 +--------------------------------------------------------------+
 ```
 
-Every station runs the same loop: arrive, watch, look inside, change, outcome, take-away (PV2).
+Every station supports arrive, watch, look inside, change, outcome and take-away (PV2), without requiring a fixed sequence or blocking the next topic.
 
 | Station | Topic | Setting | Example change and outcome |
 |---|---|---|---|
-| 1 | 1.1 | Assembly line | Bolt a pinned pivot: the two parts now act as one link |
+| 1 | 1.1 | Assembly line | Deferred. No station at first release; the contrasts are in the Experiment tab |
 | 2 | 1.2 | Fixture bay | Add a diagonal brace to a four-bar: it locks |
-| 3 | 1.3 | Locomotive shed and beam engine house | Fit unequal cranks: one turns, the other only rocks |
-| 4 | 1.4 | Engine and pump house | Bolt a different link to the floor: the engine becomes a pump |
-| 5 | 1.5 | Machine shop | Reverse the motor: cutting and return swap |
+| 3 | 1.3 | Beam engine house (locomotive shed later) | Change the crank length within the approved range: the swing of the beam changes |
+| 4 | 1.4 | Engine and pump house | Fix a different link in the ideal chain: compare an approved pump/engine inversion; not a literal machine conversion. |
+| 5 | 1.5 | Machine shop | Reverse ideal constant-speed input: slow and fast directional strokes exchange. |
 | 6 | 1.6 | Drive line and drawing office | Increase the shaft offset: the disc slides further, speed unchanged |
 | 7 | 1.7 | Vehicle bay and fixture shop | Turn both wheels the same angle: no single turn centre |
 | 8 | 1.8 | Design office | Move the wiper pivot: the blade misses the target |
 
 What makes it a walkthrough without the usual problems:
 
-- **Guided camera.** The camera travels along the plant route between stations and to named viewpoints at each machine. There is no free walking, so nobody gets lost or motion-sick, and weak devices cope.
+- Guided camera. Direct station switching by default; optional short transitions, limited orbit/zoom and named viewpoints. No free walking or avatar. Reduced motion uses cuts; usability and device performance must be measured, not assumed.
 - **See, then modify.** Tapping a part names it. What-if cards swap, add, remove or reverse one element. The outcome is computed by the same model as the Experiment tab, never scripted.
-- **Linked schematic.** The 2D schematic moves in step beside the machine, in the same colours.
-- **Visit pass and report.** One stamp per station for a completed change, and a printable report of what the learner changed and what happened. No points, timers or leaderboards.
+- Linked schematic. The 2D schematic is synchronized and available on request, in the same colours and with the same persistent link identities. Avoid two competing live panels by default.
+- Optional visit pass and report. Record completed what-ifs, not mastery; a single simple progress indication is enough. Map, pass and report stay out of the main workspace; defer full presentation until shown useful. No points, timers or leaderboards.
 
 Station settings, what-if values and their source tags are in SSOT section 6. Several settings have no source and need faculty approval before use.
 
-## 7. Reaching real-machine quality
+## 7. Engineering visual quality
 
-Realism is decided by the assets and the lighting, not by more code.
+The aim is recognisable machinery and clearly visible kinematics, not cinematic realism. Good geometry, clear joints, accurate motion and readable lighting matter more than textures or scenery.
 
-**7.1 What a station asset must be** (PV11, R1–R8): modelled from a named reference; built around the mechanism's true joint axes; real part shapes; physically based materials; image-based lighting; driven only by the model; signed off against reference photographs.
+**7.1 What a station asset must be** (PV11, R1–R8): modelled from a named reference, built around true joint axes, real part shapes, restrained materials, one shared lighting setup with environment lighting, driven by the model, and signed off against approved drawings, CAD or photographs. Real part shapes and the shared lighting are firm for hero machines. Detailed fasteners, wear and photorealistic textures are optional.
 
-**7.2 Pipeline.**
+****7.2 Pipeline.****
 
 | Stage | Output |
 |---|---|
 | Reference | Dimensioned drawing, measured machine or CAD, recorded in the source register |
 | Kinematic skeleton | Joint axes and link lengths taken from the topic model |
 | CAD or 3D modelling | Machine built around the skeleton |
-| Preparation | Clean meshes, named nodes per link, levels of detail, baked ambient occlusion |
-| Export | glTF 2.0 binary, PBR materials, compressed geometry and textures |
-| Look development | One shared lighting setup and environment map for all stations |
+| Preparation | Clean meshes, named nodes per link; levels of detail and baked ambient occlusion if needed. |
+| Export | Prefer glTF 2.0 binary; appropriate materials; compression only after security/performance check. |
+| Look development | One lighting setup shared by all stations, with a rights-cleared environment map. |
 | Verification | Mesh anchors compared with model joints; realism review; device measurements |
 
-**7.3 Where the models come from.** This is the largest open decision.
+****7.3 Where the models come from.**** This is the largest open decision.
 
 | Option | Realism | Rights in a public repository | Note |
 |---|---|---|---|
-| A. Modelled for this project in CAD | High, and exact to the kinematics | Clear, if the project owns the work | Needs a CAD modeller and a 3D artist for materials |
+| A. Modelled for this project in CAD | High, and exact to the kinematics | Clear, if the project owns the work | CAD modeller or approved existing CAD; optional materials refinement. |
 | B. OEM or institute CAD with written permission | Highest | Only with explicit permission to publish | Maker names and logos need permission too |
 | C. Licensed third-party models | Varies | Must be checked per asset; a licence that forbids redistributing the model file cannot be used in a public repository or on a public static host | Geometry rarely matches the validated mechanism, so the skeleton must be rebuilt |
-| D. Procedural code, as in the prototype | Low | Clear | Already rejected on quality |
+| D. Procedural code, as in the prototype | Variable; suitable for genuinely simple parts | Clear | Earlier prototype rejected; use appropriate primitives where technically faithful, not crude substitutes for complex parts. |
 
-Recommendation: option A for the hero machines, B where a maker or the institute offers CAD. The repository is public, so every asset needs a recorded right to publish (PV12).
+Recommendation: purpose-built CAD for hero exhibits, with procedural geometry only for parts that really are simple shapes; OEM/institution CAD where written redistribution rights permit. Use licensed third-party models only when accurate and rights-cleared. No mandatory 3D artist or photorealistic pipeline. Every public asset requires provenance (PV12).
 
-**7.4 Honest limits.**
+****7.4 Honest limits.****
 
-- "OEM-grade" is defined here by the review in R8, not by a claim. It can only be confirmed on the first finished station.
-- No transfer-size or triangle budget for a station exists yet, because nothing has been measured. The master's current 3D target is 2 MiB of extra compressed transfer. Whether a real machine fits that is unknown until the pilot. I have not proposed a number.
+- Engineering clarity is assessed under R1–R8, and the owner confirms each station is clearly better than the rejected prototype. No claim of OEM-grade appearance or of learning gains before review and pilot.
+- Station transfer/triangle budgets remain unmeasured. Keep the current approved 2 MiB extra compressed-transfer and 30 fps targets until a separately approved amendment. Pilot records shell (if any), per-station transfer, frame timing, stalls and input response on agreed devices.
 - Devices that cannot render the station get the Poster rung (PV9): still images with the X-ray overlay, the live schematic and the same what-if cards.
 
 ## 8. Fit with the repository
 
-- The master already selects Three.js with React Three Fiber as the optional 3D stack (A2, U7). Neither is installed.
-- Checked on the npm registry on 15 December 2026: `@react-three/fiber` 9.8.2 requires React `>=19 <19.4`; the repository pins React 19.1.10. `three` is 0.187.0. Both MIT. Versions are fixed at lock time under master A2, not in a specification.
+- The master already selects Three.js with React Three Fiber as the optional 3D stack (A2, U7). Neither is installed. Read from the repository at HEAD `d7635ff`.
+- Checked on the npm registry on 15 December 2026: `@react-three/fiber` 9.8.2 requires React `>=19 <19.4`; the repository pins React 19.1.10; `three` is 0.187.0; both MIT. Re-check compatibility, licence and lockfile at dependency intake; versions are not specification constants.
 - The master rules that matter most are kept: one scientific model, no renderer-owned solver, lazy loading, working fallback, no runtime external assets, no uncleared assets in Git.
 - One engineering check is open: compressed glTF decoders commonly use WebAssembly, and the master's content security policy forbids `unsafe-eval`. Whether the decoders run under that policy must be tested in real browsers before the compression method is chosen (OI-13).
 
@@ -166,23 +164,25 @@ Full table with clause references: SSOT section 9. The conflicts that need a dec
 | # | Conflict | Proposed resolution |
 |---|---|---|
 | 1 | The master allows two specification types. A chapter SSOT is a third (P2) | Add the chapter type, or fold these rules into the master and topic SSOTs |
-| 2 | Six sections and six links per topic (L1, U2) | Seven links; Plant visit lives on the Experiment route as `?sub=plant`, so the 312 routes stay |
+| 2 | Six sections and six links per topic (L1, U2) | Seven visible links only when station approved; `?sub=plant` proposed on the Experiment route. Six canonical sections; 312 routes retained in principle, subsection tests still required. |
 | 3 | Section labels are Introduction, Solve, Summary | Overview, Solved problems, Recap, for all topics |
 | 4 | The master requires predict, record and explain, with Guided and Explore modes (L1, L2, U8) | In Chapter 1 the guess is optional and unmarked; one mode with "More" |
-| 5 | One 3D policy per topic, 2D first, low-poly procedural preferred (U7) | Policy per tab; Plant visit is 3D-first with a full non-3D fallback; real glTF models are the default there |
-| 6 | 3D transfer target of 2 MiB (U7, Q2) | Replace with a measured plant budget after the pilot |
-| 7 | One topic at a time, M01 first; M06 after D03; M07 and M08 near the end (Q3, AGENTS rule 4) | One exception for a realism pilot; decide whether M06 moves up |
+| 5 | One 3D policy per topic, 2D first, low-poly procedural preferred (U7) | Policy per tab; Plant visit 3D when justified, with a full non-3D fallback. Real part shapes and shared environment lighting for hero machines; other refinement optional. |
+| 6 | One topic at a time, M01 first; M06 after D03; M07 and M08 near the end (Q3, AGENTS rule 4) | One authorized preview-only paired 2D/shaper pilot exception; recommend M06 after M05, subject to queue amendment. |
+
+The 2 MiB 3D transfer target and 30 fps stay as approved. The pilot measures the real figures; any change is a separate amendment.
 
 Until you approve a master revision, the master wins in every case and the chapter SSOT stays a draft.
 
 ## 10. What is missing or unverified
 
-- The lecture notes file the blueprint cites is not available to this work. Its hash is recorded in the repository, the file is not. Every "Source" tag means "stated in the Draft 1.0 blueprint or design book", which are themselves unapproved.
-- Topics 1.7 and 1.8 have no approved sources. Topic 1.6 is partly covered; the fixed link for each double-slider inversion is not given.
-- Inversion-to-machine mappings in 1.3 and 1.4 are unconfirmed.
-- The Whitworth geometry was derived in earlier design work, not sourced.
-- Station settings without a source: valve train, fixture bay, the Whitworth machine, the Scotch yoke application, the Watt linkage application.
-- Numbers I re-computed are tagged "Checked" in the SSOT. The toggle and Watt linkage figures from the earlier design were not re-checked and are not repeated.
+- The private lecture notes were available to the owner's revision 0.2, not to the repository work. The relevant introductory text and two quick-return numerical givens were located; see SSOT SR-01 and the change log held in the project files. `[Source]` still means an unapproved blueprint/design book; `[Notes]` means located text, not approval or verified figure. The hash quoted in revision 0.2 is identical to the repository record. Rights remain open.
+- M07 and M08 require approved sources. Toggle principle and Watt's indicator context exist in the notes, but separate straight-line and steering geometries and synthesis cases remain unsourced/unchecked. M06 is mentioned in the notes; complete inversion mapping and model references are still needed.
+- M03 named classes and M04 named inversions/fixed-link labels are located in the notes. Exact mapping to persistent IDs and approved figures remains unconfirmed.
+- Whitworth source description and Problem 2 givens are available (CD 50, CA 75, PA 150, PR 135 mm); for these givens the standard construction gives a time ratio of 2.735 (SSOT section 6, M05); validate the figure and stroke. Earlier 210°/150° sketch is not the source solution. Problem 1 uses d = 300 mm, r = 120 mm, ratio ≈ 1.71 for ideal crank/slotted lever, distinct from the proposed d = 200 mm teaching preset.
+- Problems 1 and 2 in the notes resemble standard textbook examples. The master forbids publishing textbook-derived material without rights, so learner content uses newly authored numbers until a rights check clears them (OI-14).
+- Station settings still needing approval: fixture bay, exact cam/valve-train geometry, particular Whitworth exhibit, Scotch yoke application and separate Watt linkage application. The notes explicitly mention the spring-held valve and shaping/slotting applications.
+- `[Checked]` marks arithmetic, not geometry or model qualification. The original-note crank/slotted lever ratio was recalculated; toggle, Watt and Whitworth complete geometries/solutions have not been independently qualified.
 - No student has tested any of this. The usability findings in the earlier review are predictions.
 - The existing M01 lesson and topic SSOT, and the M03 topic SSOT, were written before this structure and need reconciling.
 
@@ -192,16 +192,16 @@ Phases have entry and exit conditions, not dates. No effort estimates are given 
 
 | Phase | Work | Exit |
 |---|---|---|
-| 0. Decisions and sources | Owner decisions in section 13; notes supplied; faculty closes the mapping and source items | Open items OI-01 to OI-08 and OI-11 dispositioned |
-| 1. Specification | Master revision carrying the approved amendments; chapter SSOT approved; M01 topic SSOT reconciled; station 5 specification | Approved specifications at recorded commits |
-| 2. Realism pilot | Station 5 shaper to R1–R8, inside the application, preview only | Realism sign-off; measured budget on reference devices; parity; student test with 5 to 8 students; go or no-go for the other stations |
-| 3. Shared experiential shell | Experiment screen shell and plant shell, built against M01 | Clutter-budget tests green; fallback ladder proven |
-| 4. Core topics | M01, M02, M03, M04, M05, one at a time through the master's T0–T4 cycle, each with both tabs | Each topic passes its gate before the next starts |
+| 0. Decisions and sources | Confirm owner decisions; reconcile notes/rights and per-topic source gaps. | Common decisions and M01 prerequisites approved; other topic-specific items remain blocked only where applicable. |
+| 1. Specification | Master amendment and chapter specification review; reconcile M01; define shared UI and pilot scope. M05 pilot requires explicit exception and approved source case. | Approved versions at recorded commits; pilot and applicable topic gates explicitly authorized. |
+| 2. Minimal experiment pilot | M01 2D workspace first; with authorized exception, minimal M05 schematic for paired comparison. | Source/geometry review; X1 checks and initial unaided learner interaction review. |
+| 3. Paired Plant visit pilot | M05 shaper CAD-style station and schematic if exception approved; otherwise the first station waits for a topic that has one. Preview only. Shared shell and fallback, no full plant required. | R1–R8, parity, device budgets, fallback and student concept transfer; owner go/no-go before scaling. |
+| 4. Core topics | M01–M05 sequentially through T0–T4 after applicable gates; 2D first, approved station may follow separately. | Each topic passes its gate before the next starts |
 | 5. Chapter completion | M06, if the queue change is approved | Topic gate |
 | 6. Enrichment | M07, M08, only after sources are approved | Topic gates |
-| 7. Chapter release | Plant map, visit pass, visit report, chapter-level student pilot | Chapter acceptance (SSOT section 11) |
+| 7. Chapter release | Chapter acceptance; optional map/pass/report only as justified; approved station availability and chapter-level pilot. | Chapter acceptance (SSOT section 11) |
 
-Phase 2 before phase 4 is deliberate. Realism is the biggest unknown and the costliest thing to get wrong, so it is tested on one machine before eight are commissioned. If you refuse the sequencing exception, the pilot becomes station 1 on M01.
+The paired pilot establishes pedagogical usefulness before investing in detailed assets. No M05 prototype or other topic implementation may bypass the master without a recorded narrow exception. Without it, pilot M01 only. Unresolved M07/M08 sources must not block unrelated M01 qualification. The existing approved queue stands until amended.
 
 ## 12. Risks
 
@@ -211,32 +211,35 @@ Phase 2 before phase 4 is deliberate. Realism is the biggest unknown and the cos
 | Realistic body, wrong kinematics | Skeleton-first assets; anchors verified against the model (R2) |
 | No rights to publish a model | Provenance record before any commit (PV12) |
 | Weak lab computers and phones | Three-rung fallback chosen by measurement (PV9) |
-| Assets cost more than expected | One hero machine per station first (PV13); engine cutaway shared by stations 1 and 4 |
+| Assets cost more than expected | One approved hero exhibit per station; no station for M01 at first release; engine for M04; reuse only where model ownership and rights permit. |
 | Unsourced content reaches learners | Tags and the traceability check (C0.6, SSOT section 11) |
 | Scope spreads across eight topics at once | One topic at a time; pilot gate before the rest |
-| The plant visit entertains but does not teach | Student test compares Experiment only with Experiment plus Plant visit before the remaining stations are built |
+| The plant visit entertains but does not teach | Formative comparison of 2D alone and 2D + Plant visit, including independent concept-transfer question; do not scale without observed benefit and owner decision. |
 
 ## 13. Decisions needed from you
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Approve the seven-destination structure and the two experiential tabs | Approve |
-| D2 | Plant visit on the Experiment route (`?sub=plant`) or as a seventh section | Experiment route; keeps all 312 routes and their tests |
+| D1 | Approve the seven-destination structure and the two experiential tabs | Recommend approval; optional station, no prerequisite. |
+| D2 | Plant visit on the Experiment route (`?sub=plant`) or as a seventh section | Experiment subsection; verify routes, history, saved case and visit matrix, not just route count. |
 | D3 | Relabel sections for all topics: Overview, Solved problems, Recap | Approve, to match the blueprint |
-| D4 | Allow a chapter SSOT as a third specification type | Approve; otherwise I fold the rules into the master and topic SSOTs |
-| D5 | Where station models come from (section 7.3) | Purpose-built CAD for hero machines |
-| D6 | Realism pilot on the station 5 shaper ahead of the normal topic order | Approve as a preview-only exception |
-| D7 | Move M06 up to complete the chapter after M05 | Your call; it changes the master build queue |
-| D8 | Hero machine for each station, especially station 3 (beam engine or locomotive) | Faculty to choose |
+| D4 | Allow a chapter SSOT as a third specification type | Recommend approval with master > chapter > topic precedence; topic owns science; otherwise fold rules into existing types. |
+| D5 | Where station models come from (section 7.3) | Purpose-built CAD or faithful simple geometry; recognisability and kinematics before photorealism. |
+| D6 | Paired M05 schematic/shaper pilot ahead of normal topic order | Recommend narrow preview-only exception, after minimal M01 UX; no implementation gate bypass. |
+| D7 | Move M06 up to complete the chapter after M05 | Recommend M06 after M05; owner approval of queue amendment required. |
+| D8 | Hero machine for each station | Recommended: M01 none at first release; M02 fixture; M03 beam engine; M04 engine; M05 shaper; M06 Oldham; M07 toggle; M08 wiper fixture. Faculty and owner approval pending. |
 | D9 | Reference devices for measuring the plant budget | Needed before the pilot can exit |
-| D10 | Supply the lecture notes and approved sources for 1.6 to 1.8 | Needed before any topic intake |
+| D10 | Review available lecture notes and approve remaining sources for M06–M08 | Notes available; verify figures and rights per topic; missing sources block affected content only. |
+| D11 | Approve source/activity reconciliation and learner acceptance targets | Recommend approval after faculty review of section 6A and OI-16; no syllabus claim yet. |
+| D12 | Confirm the repository baseline at adoption | Baseline read at HEAD `d7635ff` on 15 December 2026. Repeat at the commit where a master revision is adopted; do not infer approval from this draft. |
+| D13 | Add a chapter summary page with one combined plant visit (your idea, not yet confirmed) | Recommend yes, as one chapter page with three parts: map of the eight take-aways, a full walk through the same stations, and "spot the mechanism". Not a ninth topic (OI-18). |
 
 ## 14. Earlier work and how it is used
 
 | Earlier item | Use here |
 |---|---|
 | Content blueprint and experiment design book, Draft 1.0 | Source of objectives, activities and worked values |
-| Redesigned Experiment-tab design book | Basis of the Experiment tab: one screen, 20 core activities, Hold a link |
-| UX review and 3D proposal | Twelve screen fixes kept, except the chapter strip: the plant map and the named Next step replace it, to avoid a second navigation bar |
-| Plant visit redesign v2 | Basis of the Plant visit tab. Changed: it is now its own tab beside Experiment, not the front of the Experiment tab |
+| Redesigned Experiment-tab design book | 20 proposed groups; earlier 37 activities explicitly mapped; distinguish hold input from fix link. |
+| UX review and 3D proposal | Screen fixes retained selectively: named Next, visible handle, consistent controls, accessible input; one progress indicator and no second persistent nav bar. |
+| Plant visit redesign v2 | Optional Plant visit as seventh visible destination (Experiment subsection); no mandatory machine-first sequence or cinematic factory. |
 | Shaper station prototype | Geometry reference only |
