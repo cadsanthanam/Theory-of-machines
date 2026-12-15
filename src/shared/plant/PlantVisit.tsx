@@ -1,0 +1,60 @@
+import { Component, lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import type { ComponentType, ReactNode } from 'react';
+import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from './rungs';
+import type { Rung } from './rungs';
+
+// Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
+// The station's state, model and outcome text live in the caller, so switching rung loses nothing.
+const stopped = 'The 3D view stopped. Still images are showing.';
+const PlantStage = lazy(() => import('./PlantStage'));
+
+class StageBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  override componentDidCatch() { this.props.onError(); }
+  override render() { return this.state.failed ? null : this.props.children; }
+}
+
+export interface PlantVisitShellProps {
+  title: string;
+  /** The Poster rung: still images, the live schematic, the same choices and outcomes. Always complete. */
+  poster: ReactNode;
+  /** Lazy module whose default export renders the station's machine inside the shared stage. */
+  loadScene: () => Promise<{ default: ComponentType }>;
+  playing: boolean;
+}
+export function PlantVisitShell({ title, poster, loadScene, playing }: PlantVisitShellProps) {
+  const [rung, setRung] = useState<Rung>(() => startingRung(webgl2Available()));
+  const [notice, setNotice] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const Scene = useMemo(() => lazy(loadScene), [loadScene, attempt]);
+  // A render error after the context exists is a stopped view (a lost context also throws inside three.js); before it, the 3D code never loaded.
+  const [ready, setReady] = useState(false);
+  const fail = useCallback((message: string) => { setRung('poster'); setNotice(message); }, []);
+  const stepDown = useCallback(() => { setRung(r => lowerRung(r)); setNotice('The 3D view was slow on this device, so a lighter view is showing.'); }, []);
+  return (
+    <section aria-label={title} className="min-w-0">
+      <div data-testid="plant-stage" data-rung={rung} data-ready={ready} className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-[10px] border border-divider bg-stage">
+        {rung === 'poster' ? <div data-testid="plant-poster" className="size-full overflow-auto">{poster}</div> : (
+          <StageBoundary key={attempt} onError={() => fail(ready ? stopped : 'The 3D view could not load. Still images are showing.')}>
+            <Suspense fallback={<p role="status" className="p-4">Loading 3D view…</p>}>
+              <PlantStage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown}>
+                <Scene />
+              </PlantStage>
+            </Suspense>
+          </StageBoundary>
+        )}
+      </div>
+      <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
+      <details>
+        <summary className="min-h-11 cursor-pointer">More</summary>
+        <label className="flex items-center gap-2">View quality
+          <select value={rung} onChange={event => { setRung(event.target.value as Rung); setNotice(''); }} className="min-h-11 rounded-md border border-control bg-surface px-2">
+            {rungOrder.map(r => <option key={r} value={r}>{rungLabels[r]}</option>)}
+          </select>
+        </label>
+        {rung === 'poster' && webgl2Available() && <button type="button" className="ml-3 min-h-11 rounded-md border border-control px-3" onClick={() => { setReady(false); setAttempt(n => n + 1); setRung('full'); setNotice(''); }}>Try 3D again</button>}
+      </details>
+    </section>
+  );
+}
