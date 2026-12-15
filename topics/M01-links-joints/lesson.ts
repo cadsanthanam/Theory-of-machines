@@ -3,7 +3,8 @@ import { makeCase } from './model';
 const rad=(d:number)=>d*Math.PI/180;
 export const objectives=['Identify links, joints and chains','Classify the six ideal lower pairs','Explain constrained motion and contact closure','Distinguish coupled screw motion from independent cylindrical motion'];
 export const concepts=[
- ['Links and rigid groups','A link is a body, or a group of parts treated as one body, for the motion being studied. Bolted or welded parts that do not move relative to each other count as one link. The fixed frame counts too. A binary, ternary or quaternary link has two, three or four distinct joint locations. Do not confuse a ternary link with a common joint connecting three links.'],
+ ['Links and rigid groups','A link is a body, or a group of parts treated as one body, for the motion being studied. Bolted or welded parts that do not move relative to each other count as one link. The fixed frame counts too. A binary, ternary or quaternary link has two, three or four distinct joint locations. A link can also have only one connection, as at the end of an open chain. Do not confuse a ternary link with a common joint connecting three links.'],
+ ['Other ways to transmit motion','Rigid links are an approximation when deformation is negligible. Flexible elements such as belts transmit tension; a fluid can transmit motion through pressure. This laboratory models rigid bodies only: it does not calculate belt stretch, fluid compression or material deformation.'],
  ['Kinematic pairs and chains','A kinematic pair is a connection between two bodies that restricts relative motion. A chain can be open, like a serial robot arm, or closed, like a four-bar mechanism. A mechanism guides or transmits motion; a machine transfers or transforms energy to perform useful work. A structure supports loads without intended relative mechanism motion.'],
  ['Degrees of freedom','A free rigid body in space has six independent motions: three translations and three rotations. At an ideal spatial joint, f = 6 − c, where c is the number of independent restraints. In a plane a free body has two translations and one rotation. The number of arrows in a diagram is not necessarily the number of independent coordinates.'],
  ['Lower pairs','A hinge turns; a keyed guide slides; a screw turns and advances in a fixed proportion; a round sleeve can slide and turn independently; a ball in a socket swivels around a fixed centre; a retained plate slides and turns within a plane. These six ideal pairs are compared below. The planar pair assumes maintained bilateral contact; a loose block can lift. Real joints may have more limited travel.'],
@@ -15,7 +16,7 @@ export const pairExamples:Record<Joint,string>={R:'Door hinge',P:'Keyed carriage
 type Answer={label:string;options?:readonly string[];value:string|number;tolerance?:number};
 export type Exercise={prompt:string;fields:readonly Answer[];hint:string;explanation:string;case?:JointCase};
 export const worked:readonly Exercise[]=[
- {prompt:'A base and rails support a carriage with a bolted plate. A shaft and disk turn together, and a connecting arm joins the disk to the carriage. Count the links and identify the joints.',fields:[],hint:'Group parts with no relative motion.',explanation:'There are four links: base and rails, carriage and plate, shaft and disk, and connecting arm. Three turning pairs connect the shaft and arm pins; one sliding pair connects the carriage and rail.'},
+ {prompt:'A base and rails support a carriage with a bolted plate. A shaft and disk turn together, and a connecting arm joins the disk to the carriage. Count the links and identify the joints.',fields:[],hint:'Group parts with no relative motion.',explanation:'There are four links: base and rails, carriage and plate, shaft and disk, and connecting arm. The three turning pairs are frame–shaft, disk–arm and arm–carriage. The fourth pair is the sliding connection between carriage and frame.'},
  {prompt:'A round sleeve can rotate and slide along its axis independently. Find its local degrees of freedom and restraints.',fields:[],hint:'List independent coordinates.',explanation:'A cylindrical pair permits two independent inputs: axial position and rotation. Thus f = 2 and c = 6 − 2 = 4.',case:makeCase('C',{sM:.015,gRad:rad(60)})},
  {prompt:'A screw of lead 12 mm/revolution turns +135°. Find its axial advance and independent degrees of freedom.',fields:[],hint:'Convert angle to revolutions.',explanation:'135/360 = 3/8 revolution. Travel = 12 × 3/8 = +4.5 mm. The two motions are coupled, so there is one independent freedom.',case:makeCase('H',{gRad:rad(135)})},
  {prompt:'A vertical shaft rests on a thrust seat under a sustained downward load. It rotates but can lift when pulled up. Classify its motion.',fields:[],hint:'Does geometry alone prevent lift?',explanation:'The motion is successfully constrained while the load maintains seating. If the load is removed or reversed, the shaft may lift.'}
@@ -38,7 +39,19 @@ export const questions:readonly Exercise[]=[
 ];
 export const activities=[
  {title:'Count the links',task:'Look at the crank, connecting rod, slider and frame. How many rigid groups can move relative to one another, counting the frame?',options:['3','4','5'],answer:'4',explanation:'The fixed guide is part of the frame; the crank, rod and slider are separate rigid groups.'},
- {title:'Independent motions',task:'Predict which joint permits independent rotation and axial travel. Try the revolute, prismatic and cylindrical joints in turn.',options:['Revolute','Prismatic','Cylindrical'],answer:'Cylindrical',explanation:'Only the cylindrical joint permits the two independent coaxial motions. A screw couples them.'},
+ {title:'Independent motions',task:'Predict which joint permits independent rotation and axial travel. Set the revolute joint to +45°, the prismatic joint to +10 mm, and the cylindrical joint to both +45° and +10 mm. Pause and capture each pose. Compare which coordinates are available.',options:['Revolute','Prismatic','Cylindrical'],answer:'Cylindrical',explanation:'Only the cylindrical joint permits both coaxial motions independently. The revolute joint holds axial travel at zero, the prismatic joint holds rotation at zero, and a screw couples the two.'},
  {title:'Maintain contact',task:'A spring pushes a roller against a cam. Predict what may happen if the spring is removed, then compare the captured guide diagram in Concepts.',options:['Contact may be lost','Geometry always retains contact'],answer:'Contact may be lost',explanation:'A force-closed connection relies on a sustained load. A captured guide uses geometry instead.'},
  {title:'Turn a screw',task:'Predict the travel for +135° at 12 mm/revolution. Choose Helical and set +135° to compare with your prediction.',options:['+4.5 mm','−4.5 mm','+12 mm'],answer:'+4.5 mm',explanation:'The rotation is 3/8 of a revolution, so +4.5 mm follows.'}
+] as const;
+
+// Stable content identifiers; no internal identifiers appear in learner navigation.
+export const activityIds=['M01-A001','M01-A002','M01-A003','M01-A004'] as const;
+export const workedIds=['M01-P001','M01-P002','M01-P003','M01-P004'] as const;
+export const practiceIds=['M01-P005','M01-P006','M01-P007','M01-P008'] as const;
+export const questionIds=['M01-P009','M01-P010','M01-P011','M01-P012','M01-P013','M01-P014','M01-P015','M01-P016'] as const;
+export const learningMap=[
+ {objective:'LO1',activity:activityIds[0],worked:workedIds[0],practice:practiceIds[0],questions:[questionIds[0],questionIds[1]]},
+ {objective:'LO2',activity:activityIds[1],worked:workedIds[1],practice:practiceIds[1],questions:[questionIds[2],questionIds[3]]},
+ {objective:'LO3',activity:activityIds[2],worked:workedIds[3],practice:practiceIds[3],questions:[questionIds[4],questionIds[5]]},
+ {objective:'LO4',activity:activityIds[3],worked:workedIds[2],practice:practiceIds[2],questions:[questionIds[6],questionIds[7]]}
 ] as const;

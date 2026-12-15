@@ -4,17 +4,20 @@ import { Panel } from '../shared/ui/Panel';
 import { lazy,Suspense } from 'react';
 import type { ComponentType } from 'react';
 import { ReviewNotebook } from './ReviewNotebook';
-import { HashRouter,Link,Navigate,Route,Routes,useNavigate,useParams } from 'react-router-dom';
+import { HashRouter,Link,Navigate,Route,Routes,useNavigate,useParams,useSearchParams } from 'react-router-dom';
 import { courseCatalogue } from '../course-catalogue';
 import { topicRegistry } from '../topic-registry';
 import { sections } from '../shared/catalogue';
 import type { CatalogueEntry,SectionId } from '../shared/catalogue';
 import { ScaffoldShell } from './ScaffoldShell';
 import { CourseNav } from './CourseNav';
-import { findTopic,groupTopics,isSection,reviewHref,sectionLabels,topicPath,topicStatus } from './course-view';
+import { destinations,findTopic,groupTopics,hasPlantVisit,isSection,plantPath,plantVisitLabel,reviewHref,sectionLabels,topicPath,topicStatus } from './course-view';
+import type { DestinationKey } from './course-view';
+import type { PlantVisitComponent } from '../shared/plant/contract';
 import type { BuildInfo } from './build-info';
 
 const lessons = new Map(topicRegistry.map(entry=>[entry.metadata.id,lazy(async()=>{const manifest=await entry.load() as {load:()=>Promise<{default:ComponentType<{section:SectionId}>}>};return manifest.load();})]));
+const plants = new Map(topicRegistry.filter(entry=>entry.metadata.plantVisit).map(entry=>[entry.metadata.id,lazy(async()=>{const manifest=await entry.load() as {loadPlant:()=>Promise<{default:PlantVisitComponent}>};return manifest.loadPlant();})]));
 function Recovery(){
   return <><h1>Page not found</h1><p>The requested topic or section is not part of the current course catalogue.</p><Link className="primary-link" to="/topics">Browse course topics</Link> <Link to="/">Return to platform home</Link></>;
 }
@@ -31,24 +34,29 @@ function Home({build}:{build:BuildInfo}){
 function CataloguePage({build}:{build:BuildInfo}){
   return <><h1>Course catalogue</h1><p>Find a topic by name or browse a subject area. Lessons marked Coming soon are not yet available.</p><div className="panel catalogue-panel"><CourseNav mode={build.mode} showAll/></div></>;
 }
-function TopicSections({topic,section,canFocus}:{topic:CatalogueEntry;section:SectionId;canFocus:boolean}){
+function TopicSections({topic,section,plant,plantActive,canFocus}:{topic:CatalogueEntry;section:SectionId;plant:boolean;plantActive:boolean;canFocus:boolean}){
   const {focused,setFocused}=useFocusMode();
   const navigate=useNavigate(),index=sections.indexOf(section),previous=sections[index-1],next=sections[index+1];
+  const places=destinations(topic.id,plant),current:DestinationKey=plantActive?'plant':section;
   return <div className="sectionbar">
-    <nav className="section-links" aria-label="Learning sections">{sections.map(s=><Link key={s} to={topicPath(topic.id,s)} aria-current={s===section?'page':undefined}>{sectionLabels[s]}</Link>)}</nav>
-    <label className="section-picker"><span className="sr-only">Learning section</span><select aria-label="Learning section" value={section} onChange={e=>{if(isSection(e.target.value))navigate(topicPath(topic.id,e.target.value));}}>{sections.map(s=><option key={s} value={s}>{sectionLabels[s]}</option>)}</select></label>
+    <nav className="section-links" aria-label="Learning sections">{places.map(d=><Link key={d.key} to={d.path} aria-current={d.key===current?'page':undefined}>{d.label}</Link>)}</nav>
+    <label className="section-picker"><span className="sr-only">Learning section</span><select aria-label="Learning section" value={current} onChange={e=>{if(e.target.value==='plant'&&plant)navigate(plantPath(topic.id));else if(isSection(e.target.value))navigate(topicPath(topic.id,e.target.value));}}>{places.map(d=><option key={d.key} value={d.key}>{d.label}</option>)}</select></label>
     <div className="section-controls"><button aria-label="Previous section" disabled={!previous} onClick={()=>{if(previous)navigate(topicPath(topic.id,previous));}}><ChevronLeft size={18} aria-hidden="true"/></button><span data-testid="section-position" aria-label={`Section ${index+1} of ${sections.length}`}>{index+1}/{sections.length}</span><button aria-label="Next section" disabled={!next} onClick={()=>{if(next)navigate(topicPath(topic.id,next));}}><ChevronRight size={18} aria-hidden="true"/></button>{canFocus&&section==='experiment'&&<button data-focus-toggle aria-label={focused?'Exit focus mode':'Enter focus mode'} title={focused?'Exit focus mode':'Focus mode'} aria-pressed={focused} onClick={()=>setFocused(x=>!x)}>{focused?<Minimize size={18}/>:<Maximize size={18}/>}</button>}</div>
   </div>;
 }
 function TopicPage({build}:{build:BuildInfo}){
-  const {id,section}=useParams(),topic=findTopic(id);
+  const {id,section}=useParams(),topic=findTopic(id),[query]=useSearchParams();
   if(!topic||!isSection(section))return <Recovery/>;
+  // sub=plant is valid only where the manifest declares a Plant visit; never map it to unrelated content (master U1).
+  const plant=hasPlantVisit(topic.id),plantRequested=section==='experiment'&&query.get('sub')==='plant';
+  if(plantRequested&&!plant)return <Recovery/>;
+  const plantActive=plantRequested&&plant;
   const preview=topicStatus(topic,build.mode)==='Preview';
-  const Lesson=build.mode==='preview'?lessons.get(topic.id):undefined;
+  const Lesson=build.mode==='preview'?lessons.get(topic.id):undefined,Plant=build.mode==='preview'&&plantActive?plants.get(topic.id):undefined;
   return <article className="topic-page">
     <div className="topic-head"><div className="topic-heading"><p className="eyebrow"><Link to="/topics">{topic.family}</Link><ChevronRight size={14} aria-hidden="true"/></p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Preview':'Coming soon'}</span></div>
-    <TopicSections topic={topic} section={section} canFocus={Boolean(Lesson)}/>
-    {Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
+    <TopicSections topic={topic} section={section} plant={plant} plantActive={plantActive} canFocus={Boolean(Lesson)&&!plantActive}/>
+    {Plant?<><p className="sr-only" data-testid="current-section">{plantVisitLabel}</p><Suspense fallback={<p role="status">Loading plant visit…</p>}><Plant key={topic.id} topicId={topic.id}/></Suspense></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
       <h2>{preview?'Four-bar demonstration':'Coming soon'}</h2>
@@ -64,9 +72,9 @@ function LegacyRoute(){
 }
 function Information({page}:{page:'notebook'|'help'|'about'|'privacy'|'licenses'}){
   if(page==='notebook')return <><h1>Notebook</h1><section className="panel prose"><h2>Your notebook is empty</h2><p>Use your notebook to revisit observations and saved experiments when lessons become available.</p><Link to="/topics">Browse course topics</Link></section></>;
-  if(page==='help')return <><h1>Help</h1><div className="reading-grid"><section className="panel"><h2>Finding topics</h2><p>Use the course sidebar or search in the header (Ctrl or Command + K). Select any topic to open Introduction, then use the six section links or section selector on a small screen.</p><p>Coming soon marks lessons that are not yet available. Preview links let you try an early version.</p></section><section className="panel"><h2>Controls and accessibility</h2><p>Use Tab and Shift+Tab to move between controls; Enter or Space activates buttons as appropriate. Escape closes search and drawers or exits experiment focus mode. Browser Back and Forward preserve routes. The header theme button changes light and dark appearance.</p><p>Topic-specific controls and guidance will appear with their completed lessons.</p></section></div></>;
+  if(page==='help')return <><h1>Help</h1><div className="reading-grid"><section className="panel"><h2>Finding topics</h2><p>Use the course sidebar or search in the header (Ctrl or Command + K). Select any topic to open Overview, then use the section links or section selector on a small screen.</p><p>Coming soon marks lessons that are not yet available. Preview links let you try an early version.</p></section><section className="panel"><h2>Controls and accessibility</h2><p>Use Tab and Shift+Tab to move between controls; Enter or Space activates buttons as appropriate. Escape closes search and drawers or exits experiment focus mode. Browser Back and Forward preserve routes. The header theme button changes light and dark appearance.</p><p>Topic-specific controls and guidance will appear with their completed lessons.</p></section></div></>;
   if(page==='about')return <><h1>About the laboratory</h1><section className="panel prose"><p>A free virtual laboratory for students and teachers of mechanical engineering. Learn how machines move, construct diagrams and solve engineering problems.</p><p>Experiments use simplified engineering models to explain physical behaviour. They do not replace measurements or engineering design checks.</p><p>The course is being developed. Some lessons are not yet available.</p></section></>;
-  if(page==='privacy')return <><h1>Privacy</h1><section className="panel prose"><p>You do not need an account to use the laboratory. Theme and desktop sidebar choices are stored locally in this browser when storage is available. No assessment or experiment records are created by planned routes.</p><p>The four-bar preview may save its own display preferences and practice progress in this browser. Browser site-data controls can remove local preferences and preview data. Clearing site data also removes other records for the same origin.</p><p>The laboratory does not use analytics or tracking. The hosting provider may retain ordinary request logs. Review the provider's privacy information for its own handling of requests.</p></section></>;
+  if(page==='privacy')return <><h1>Privacy</h1><section className="panel prose"><p>You do not need an account to use the laboratory. Theme and desktop sidebar choices are stored locally in this browser when storage is available. No assessment or experiment records are created by planned routes.</p><p>The notebook stores observations, notes and practice responses locally. You can download a JSON backup, import supported backups, or delete records from the notebook. The four-bar preview may save its own display preferences and practice progress in this browser. Browser site-data controls can remove local preferences and preview data. Clearing site data also removes other records for the same origin.</p><p>The laboratory does not use analytics or tracking. The hosting provider may retain ordinary request logs. Review the provider's privacy information for its own handling of requests.</p></section></>;
   return <><h1>Licenses</h1><section className="panel prose"><p>Learning materials and software are subject to their respective copyright and license terms.</p><p>The following notices describe the licenses of software used in the laboratory.</p><a className="primary-link" href="./third-party-notices.txt">Read third-party software notices</a></section></>;
 }
 export function App({build}:{build:BuildInfo}){

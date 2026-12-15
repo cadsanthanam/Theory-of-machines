@@ -37,6 +37,15 @@ describe('metadata-only catalogue',()=>{
     expect(()=>parseManifest(manifestSource(m).replace('"slug":','"slug":"duplicate","slug":'))).toThrow();
     expect(()=>parseManifest(manifestSource(m).replace('"./Lab"','"../reference/private"'))).toThrow();
   });
+  it('requires a lazy loadPlant exactly when a Plant visit is declared',()=>{
+    const plant={visualizationPolicy:'3d-primary'},m=sample('M05','draft',{plantVisit:plant});
+    const withLoader=manifestSource(m)+'\nexport const loadPlant = () => import("./Plant");';
+    expect(parseManifest(withLoader).plantVisit).toEqual(plant);
+    expect(()=>parseManifest(manifestSource(m))).toThrow(/loadPlant/);
+    expect(()=>parseManifest(manifestSource(sample('M05'))+'\nexport const loadPlant = () => import("./Plant");')).toThrow(/loadPlant/);
+    expect(()=>parseManifest(manifestSource(sample('M05','draft',{plantVisit:{visualizationPolicy:'2d-only'}}))+'\nexport const loadPlant = () => import("./Plant");')).toThrow();
+    expect(()=>parseManifest(withLoader.replace('"./Plant"','"../reference/private"'))).toThrow(/loader/i);
+  });
   it('rejects draft imports and allows only explicitly ready preview entries',()=>{
     const draft=sample('M01'),ready=sample('M02','ready'),released=sample('M03','release-enabled');
     expect(selectRegistry(cat,[draft,ready,released]).map(x=>x.metadata.id)).toEqual(['M03']);

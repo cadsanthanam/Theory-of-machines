@@ -35,7 +35,9 @@ export const topicMetadataSchema = catalogueEntrySchema.extend({
   status:z.enum(['draft','ready','release-enabled']),
   sections:z.tuple([z.literal('intro'),z.literal('concepts'),z.literal('experiment'),z.literal('solve'),z.literal('assessment'),z.literal('summary')]),
   workspaceLayout:z.enum(['simulation-first','construction-first','plot-first','calculation-first']),
-  visualizationPolicy:z.enum(['2d-only','2d-primary','3d-primary'])
+  visualizationPolicy:z.enum(['2d-only','2d-primary','3d-primary']),
+  // Optional Plant visit surface (master L1, U1, U7). Declared only where a chapter SSOT approves a station.
+  plantVisit:z.object({visualizationPolicy:z.literal('3d-primary')}).strict().optional()
 }).strict();
 export type TopicMetadata = z.infer<typeof topicMetadataSchema>;
 export interface TopicRegistryEntry {
