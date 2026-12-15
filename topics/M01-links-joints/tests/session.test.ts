@@ -101,3 +101,17 @@ it('preserves exact pose through all joint boundary commits and a cylindrical dr
   expect(after.query.data).toEqual(before.query.data);expect(after.run.runId).not.toBe(before.run.runId);
   s.stop();
 });
+
+it('moves the handle along the admitted run without a new run or history entry',async()=>{
+  const s=new JointSession();await s.start();
+  const before=s.getSnapshot(),run=before.run;
+  s.setCursor(.5);
+  const moved=s.getSnapshot();
+  expect(moved.run).toBe(run);expect(moved.history).toEqual([]);expect(moved.settings.q).toBe(.5);
+  expect(moved.query?.data.effective.gRad).toBe(.5);
+  s.setCursor(99);expect(s.getSnapshot().settings.q).toBe(bound('R','gRad'));
+  s.setCursor(Number.NaN);expect(s.getSnapshot().settings.q).toBe(bound('R','gRad'));
+  s.togglePlay();s.setCursor(0);expect(s.getSnapshot().playing).toBe(false);
+  s.setInvalid('gRad',true);s.setCursor(.2);expect(s.getSnapshot().settings.q).toBe(0);
+  s.stop();
+});

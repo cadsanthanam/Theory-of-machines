@@ -127,6 +127,13 @@ export class JointSession{
     const {joint,drive,q}=s.settings,b=bound(joint,drive);
     return this.commit({...s.settings,q:Math.max(-b,Math.min(b,q+direction*toSI(drive,angular(drive)?5:1)))},drive);
   }
+  /** Moves the cursor along the admitted run (the learner's handle). No new run, no history entry. */
+  setCursor(value:number):void{
+    const s=this.state;
+    if(!s.query||s.phase!=='ready'||s.invalid.length||!Number.isFinite(value))return;
+    const {joint,drive}=s.settings,b=bound(joint,drive);
+    this.publish({settings:immutableJson({...s.settings,q:Math.max(-b,Math.min(b,value))}),playing:false});
+  }
   tick():void{
     const s=this.state;
     if(!s.playing||!s.query)return;

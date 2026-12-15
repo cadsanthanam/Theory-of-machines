@@ -9,7 +9,8 @@ test('first topic lesson is isolated from production and functional in preview',
  await expect(page.getByRole('heading',{name:'Where motion comes from'})).toBeVisible();
  await page.getByRole('link',{name:'Concepts',exact:true}).click();await expect(page.getByRole('heading',{name:'Compare the six lower pairs'})).toBeVisible();
  await page.getByRole('button',{name:'Explore helical joint'}).click();await expect(page.getByLabel('Joint type')).toHaveValue('H');
- await page.getByLabel('Exact rotation about z').fill('240');await page.getByLabel('Exact rotation about z').press('Enter');
+ await page.getByText('More',{exact:true}).click();
+ await page.getByLabel(/^Rotation about z/).fill('240');await page.getByLabel(/^Rotation about z/).press('Enter');
  await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
  await page.getByRole('button',{name:'Step −'}).click();await expect(page.getByTestId('axial-travel')).not.toHaveText('8.00 mm');
  await page.getByRole('button',{name:'Undo'}).click();await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
