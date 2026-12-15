@@ -1,5 +1,5 @@
 import { it,expect } from 'vitest';
-import { catalogue,filterTopics,findTopic,groupTopics,isSection,reviewHref,sectionLabels,topicPath,topicStatus } from '../../src/app/course-view';
+import { catalogue,destinations,filterTopics,findTopic,groupTopics,hasPlantVisit,isSection,plantPath,reviewHref,sectionLabels,topicPath,topicStatus } from '../../src/app/course-view';
 import { sections } from '../../src/shared/catalogue';
 it('exposes all canonical topic-section paths exactly once',()=>{
   const routes=catalogue.flatMap(t=>sections.map(s=>topicPath(t.id,s)));
@@ -21,4 +21,16 @@ it('distinguishes only the authorized review from planned routes',()=>{
 it('does not silently alias unknown topics or sections',()=>{
   expect(findTopic('M99')).toBeUndefined();expect(findTopic('m01')).toBeUndefined();
   expect(isSection('experiment')).toBe(true);expect(isSection('simulation')).toBe(false);
+});
+it('labels the six sections Overview to Recap without changing slugs or routes',()=>{
+  expect(Object.values(sectionLabels)).toEqual(['Overview','Concepts','Experiment','Solved problems','Assessment','Recap']);
+  expect(topicPath('M01','solve')).toBe('/lab/M01/solve');
+});
+it('adds a Plant visit link after Experiment only where a station is declared',()=>{
+  expect(destinations('M05',false).map(d=>d.label)).toEqual(Object.values(sectionLabels));
+  const seven=destinations('M05',true);
+  expect(seven.map(d=>d.key)).toEqual(['intro','concepts','experiment','plant','solve','assessment','summary']);
+  expect(seven[3]).toEqual({key:'plant',label:'Plant visit',path:'/lab/M05/experiment?sub=plant'});
+  expect(plantPath('M05')).toBe(seven[3]!.path);
+  expect(catalogue.some(t=>hasPlantVisit(t.id))).toBe(false);
 });

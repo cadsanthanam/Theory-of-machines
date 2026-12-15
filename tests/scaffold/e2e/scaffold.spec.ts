@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import type { BuildInfo } from '../../../src/app/build-info';
 const build=JSON.parse(readFileSync('dist/build-info.json','utf8')) as BuildInfo;
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
-const sectionList=[['intro','Introduction'],['concepts','Concepts'],['experiment','Experiment'],['solve','Solve'],['assessment','Assessment'],['summary','Summary']] as const;
+const sectionList=[['intro','Overview'],['concepts','Concepts'],['experiment','Experiment'],['solve','Solved problems'],['assessment','Assessment'],['summary','Recap']] as const;
 for(const base of ['/','/Theory-of-machines/']){
   test('all 312 canonical section routes at '+base,async({page},testInfo)=>{
     test.setTimeout(180000);
@@ -29,7 +29,7 @@ for(const base of ['/','/Theory-of-machines/']){
       }
     }
     await page.reload();
-    await expect(page.getByTestId('current-section')).toHaveText('Summary');
+    await expect(page.getByTestId('current-section')).toHaveText('Recap');
     expect(checked).toBe(312);
     expect(errors).toEqual([]);expect(failed).toEqual([]);expect(external).toEqual([]);
     expect(await page.evaluate(()=>localStorage.length)).toBe(0);
@@ -49,9 +49,9 @@ test('catalogue search, history, legacy links, recovery and information pages',a
   await page.getByRole('navigation',{name:'Learning sections'}).getByRole('link',{name:'Experiment',exact:true}).click();
   await expect(page.getByTestId('current-section')).toHaveText('Experiment');
   await page.getByRole('button',{name:'Next section'}).click();
-  await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await expect(page.getByTestId('current-section')).toHaveText('Solved problems');
   await page.goBack();await expect(page.getByTestId('current-section')).toHaveText('Experiment');
-  await page.goForward();await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await page.goForward();await expect(page.getByTestId('current-section')).toHaveText('Solved problems');
   await page.goto('/Theory-of-machines/#assessment');
   await expect(page).toHaveURL(/#\/lab\/M03\/assessment$/);
   await page.goto('/Theory-of-machines/#/lab/M99/intro');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
@@ -98,7 +98,7 @@ test('responsive shell, accessible drawer and theme preference',async({page},tes
   await menu.click();await drawer.locator('[data-topic-id=M02]').click();
   await expect(drawer).not.toBeVisible();await expect(page.getByRole('heading',{level:1,name:'Mobility and mechanisms'})).toBeVisible();
   await page.getByRole('combobox',{name:'Learning section'}).selectOption('solve');
-  await expect(page.getByTestId('current-section')).toHaveText('Solve');
+  await expect(page.getByTestId('current-section')).toHaveText('Solved problems');
   await page.getByRole('button',{name:'Switch to dark theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');

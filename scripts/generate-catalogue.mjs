@@ -79,6 +79,7 @@ export function parseManifest(source,path='topic.ts'){
   const parsed=topicMetadataSchema.parse(literal(metadata[0].initializer));
   verifyLoader(tree,'load',true);
   verifyLoader(tree,'load3D',parsed.visualizationPolicy!=='2d-only');
+  verifyLoader(tree,'loadPlant',Boolean(parsed.plantVisit));
   unique(parsed.prerequisites,'prerequisite');
   unique(parsed.objectives.map(x=>x.id),'objective');
   unique(parsed.modelDependencies.map(x=>x.topicId),'model dependency');

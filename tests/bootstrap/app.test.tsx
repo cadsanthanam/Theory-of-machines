@@ -39,3 +39,12 @@ it('exposes the frozen M03 review link only in preview mode',()=>{
   expect(screen.getByTestId('legacy-review-link').getAttribute('href')).toBe('./review/m03/#experiment');
   expect(screen.getByTestId('topic-status').textContent).toBe('Preview');
 });
+it('shows no Plant visit link and recovers from sub=plant where no station is declared',()=>{
+  window.location.hash='#/lab/M01/experiment';
+  const first=render(<App build={build}/>);
+  expect(screen.getAllByRole('link').filter(a=>a.closest('nav[aria-label="Learning sections"]')).map(a=>a.textContent)).toEqual(['Overview','Concepts','Experiment','Solved problems','Assessment','Recap']);
+  first.unmount();
+  window.location.hash='#/lab/M01/experiment?sub=plant';
+  render(<App build={build}/>);
+  expect(screen.getByRole('heading',{name:'Page not found'})).toBeTruthy();
+});
