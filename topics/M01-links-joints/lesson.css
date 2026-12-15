@@ -28,11 +28,11 @@
 
 /* One-screen Experiment, "Try a joint" (chapter SSOT X1 and V1 to V6). */
 .try-joint{max-width:820px;margin:0 auto}.try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
-.try-joint .joint-stage{height:clamp(240px,calc(100vh - 430px),420px)}
+.try-joint .joint-drawing:not(.joint-expanded) .joint-stage{height:clamp(240px,calc(100vh - 430px),420px)}.try-joint .joint-expanded .joint-stage{height:clamp(300px,60vh,620px)}
 .try-handle{margin:10px 0 2px}.try-handle label{display:block;position:relative}.try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
 .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
 .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
 .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-controls select{min-height:44px;max-width:100%}.try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
 .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .try-more-body{display:grid;gap:4px;padding-bottom:8px}.try-more-body h2{font-size:14px;line-height:20px;margin:12px 0 4px}.try-more-body .actions{display:flex;gap:8px;flex-wrap:wrap}.try-view{margin-top:12px;padding-top:8px;border-top:1px solid var(--border)}
-@media(max-width:600px){.try-controls .primary-link{margin-left:0}.try-joint .joint-stage{height:260px}}
+@media(max-width:600px){.try-controls .primary-link{margin-left:0}.try-joint .joint-drawing:not(.joint-expanded) .joint-stage{height:260px}}

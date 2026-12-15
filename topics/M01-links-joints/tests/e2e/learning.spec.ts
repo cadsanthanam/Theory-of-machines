@@ -59,3 +59,13 @@ test('M01 Space plays and pauses from the handle, and Next goes to Solved proble
  await page.getByRole('link',{name:/^Next: Solved problems/}).click();
  await expect(page).toHaveURL(/#\/lab\/M01\/solve/);
 });
+test('M01 Expand in More enlarges the stage and restores it',async({page})=>{
+ if(!await open(page))return;
+ const stage=page.locator('svg.joint-stage'),height=async()=>(await stage.boundingBox())!.height;
+ const before=await height();
+ await page.getByText('More',{exact:true}).click();
+ await page.getByRole('button',{name:'Expand',exact:true}).click();
+ await expect.poll(height).toBeGreaterThan(before+20);
+ await page.getByRole('button',{name:'Exit expanded view',exact:true}).click();
+ await expect.poll(height).toBeCloseTo(before,0);
+});
