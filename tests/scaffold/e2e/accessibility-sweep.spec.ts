@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 // Sweep: every section of the preview topics M01 and M05, plus the M05 Plant station, x light/dark x 1366/390/320 px.
 // Checks axe (WCAG 2.x A/AA rules), target size (chapter SSOT X9: 44x44 CSS px) and horizontal overflow.
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
-const topics=['M01','M02','M03','M04','M05'];
+const topics=['M01','M02','M03','M04','M05','M06'];
 const sections=['intro','concepts','experiment','solve','assessment','summary','experiment?sub=plant'];
 const viewports=[{name:'desktop',width:1366,height:768},{name:'mobile',width:390,height:844},{name:'narrow',width:320,height:640}];
 const themes=['light','dark'] as const;
