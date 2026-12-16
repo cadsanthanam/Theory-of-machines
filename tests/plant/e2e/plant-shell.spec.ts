@@ -54,7 +54,10 @@ test('context loss falls back to the poster without losing state, and 3D can be 
   await expect(page.getByRole('button', { name: 'Tap 1' })).toBeVisible();
   await page.getByText('More', { exact: true }).click();
   await page.getByRole('button', { name: 'Try 3D again' }).click();
+  // Wait for the stage to be ready (as for the first load) before counting canvases; a slow shared runner needs longer than 5 s.
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
   await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
+  await expect(page.getByTestId('plant-notice')).toHaveText('');
   await expect(page.locator('canvas')).toHaveCount(1);
 });
 
