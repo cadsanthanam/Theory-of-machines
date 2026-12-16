@@ -2,6 +2,8 @@
 // Pure data: no three.js, no React, so the poster rung and the unit tests load none of the 3D code.
 // Wording is draft plain language about what each part does; it is not Concepts text and not faculty-approved.
 
+import type { CaseKey } from './plantStore';
+
 export type PartId = 'crank' | 'lever' | 'rod' | 'ram' | 'frame' | 'cover';
 
 export interface PartChoice { readonly value: number; readonly label: string }
@@ -13,7 +15,7 @@ export interface PartInfo {
   /** Shown when the part has no choice of its own: where to go to change its behaviour. */
   readonly hint?: string;
   /** Present only for a part that owns a model parameter. */
-  readonly param?: 'r';
+  readonly param?: CaseKey;
   readonly choices: readonly PartChoice[];
   /** Group label for the choices, for example "Change the crank radius". */
   readonly changeLabel?: string;
@@ -22,10 +24,13 @@ export interface PartInfo {
 export const parts: readonly PartInfo[] = [
   { id: 'crank', name: 'Crank', role: 'The crank turns at a steady speed. Its pin slides in the slot of the lever and swings the lever.', param: 'r', changeLabel: 'Change the crank radius',
     choices: [{ value: 80, label: 'Crank 80 mm' }, { value: 100, label: 'Crank 100 mm (start)' }, { value: 120, label: 'Crank 120 mm' }] },
-  { id: 'lever', name: 'Slotted lever', role: 'The lever swings about its fixed pivot. The slot lets the crank pin slide along it.', hint: 'Its swing follows the crank radius. Select the crank to change it.', choices: [] },
-  { id: 'rod', name: 'Connecting rod', role: 'The rod joins the end of the lever to the ram.', hint: 'Its length is fixed in this pilot.', choices: [] },
-  { id: 'ram', name: 'Ram', role: 'The ram carries the cutting tool. It moves slowly forward to cut and comes back faster.', hint: 'Its stroke follows the crank radius. Select the crank to change it.', choices: [] },
-  { id: 'frame', name: 'Frame', role: 'The frame holds the two fixed pivots and guides the ram.', hint: 'The pivot distance is fixed in this pilot.', choices: [] },
+  { id: 'lever', name: 'Slotted lever', role: 'The lever swings about its fixed pivot. The slot lets the crank pin slide along it.', param: 'L', changeLabel: 'Change the lever length',
+    choices: [{ value: 150, label: 'Lever 150 mm' }, { value: 180, label: 'Lever 180 mm (start)' }, { value: 210, label: 'Lever 210 mm' }] },
+  { id: 'rod', name: 'Connecting rod', role: 'The rod joins the end of the lever to the ram.', param: 'rod', changeLabel: 'Change the rod length',
+    choices: [{ value: 240, label: 'Rod 240 mm' }, { value: 270, label: 'Rod 270 mm (start)' }, { value: 310, label: 'Rod 310 mm' }] },
+  { id: 'ram', name: 'Ram', role: 'The ram carries the cutting tool. It moves slowly forward to cut and comes back faster.', hint: 'Its stroke follows the crank radius, the lever length and the pivot distance. Select one of those to change it.', choices: [] },
+  { id: 'frame', name: 'Frame', role: 'The frame holds the two fixed pivots and guides the ram.', param: 'd', changeLabel: 'Change the pivot distance',
+    choices: [{ value: 160, label: 'Pivots 160 mm apart' }, { value: 200, label: 'Pivots 200 mm apart (start)' }, { value: 240, label: 'Pivots 240 mm apart' }] },
   { id: 'cover', name: 'Cover', role: 'The cover hides the crank and the lever.', hint: 'Press X-ray to look inside.', choices: [] },
 ];
 export const partIds: readonly PartId[] = parts.map(p => p.id);

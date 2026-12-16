@@ -13,7 +13,8 @@ import type {PartId} from './parts';
 // Pilot preset (chapter SSOT 0.6): d 200, L 180, rod 270 mm, 30 rpm. The crank radius is the one thing the learner can change.
 const MM=0.001,TURN=2*Math.PI,STEP=Math.PI/12,MARKS=24;
 export const presets=[{r:100,label:'Crank radius 100 mm (start)'},{r:80,label:'Crank radius 80 mm'},{r:120,label:'Crank radius 120 mm'}] as const;
-const paramsFor=(rMm:number):CslParams=>({d:200*MM,r:rMm*MM,L:180*MM,rodLength:270*MM,omega:Math.PI});
+// d, L and rod come from the shared session (the Plant visit can change them); the 2D Experiment itself offers only the crank radius.
+const paramsFor=(rMm:number,fixed:{d:number;L:number;rod:number}):CslParams=>({d:fixed.d*MM,r:rMm*MM,L:fixed.L*MM,rodLength:fixed.rod*MM,omega:Math.PI});
 const mm=(m:number)=>m/MM;
 
 /** Which stroke an equal-time mark belongs to: a stroke owns the mark where it starts (SSOT 2A). */
@@ -33,7 +34,7 @@ export function observation(run:CslRun,theta:number,marksDone:boolean,playing:bo
 }
 
 // Drawing in millimetres, y up. The fixed viewBox fits every preset's full travel.
-const VB={x:-180,y:-40,w:600,h:400};
+const VB={x:-190,y:-40,w:720,h:450};
 const X=(v:number)=>v-VB.x,Y=(v:number)=>VB.h+VB.y-v;
 const seg=(a:{x:number;y:number},b:{x:number;y:number})=>`M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}`;
 
@@ -75,7 +76,8 @@ export function Stage({run,theta,marks,selected=null,onSelect}:{run:CslRun;theta
 
 export function TryShaper(){
  const [rMm,setR]=useState<number>(()=>shaperSession.get().r),[theta,setTheta]=useState(()=>shaperSession.get().theta),[playing,setPlaying]=useState(false),[touched,setTouched]=useState(false),[marks,setMarks]=useState<ReadonlySet<number>>(()=>new Set());
- const run=useMemo(()=>cslRun(paramsFor(rMm)),[rMm]),thetaRef=useRef(theta);
+ const [fixed]=useState(()=>{const {d,L,rod}=shaperSession.get();return {d,L,rod};});
+ const run=useMemo(()=>cslRun(paramsFor(rMm,fixed)),[rMm,fixed]),thetaRef=useRef(theta);
  // The case and the angle are kept in the shared page session (chapter SSOT N6, X3), so the Plant visit shows the same case.
  useEffect(()=>{adoptFromExperiment(shaperSession,rMm,theta);},[rMm,theta]);
  const set=(t:number)=>{thetaRef.current=t;setTheta(t);};

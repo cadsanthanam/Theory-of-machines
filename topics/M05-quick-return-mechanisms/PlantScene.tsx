@@ -11,10 +11,13 @@ import { cslPose, cslRun } from './model';
 import { hiddenByCover, partLook } from './parts';
 import type { PartId } from './parts';
 import { selectPart, shaperSession } from './plantStore';
+import type { CaseValues } from './plantStore';
 
 const K = 10; // metres to scene units
 const colour = { crank: '#2559DB', lever: '#0F766E', ram: '#7C3AED', casing: '#64748B', base: '#475569', steel: '#CBD5E1' };
-const params = (rMm: number) => ({ d: 0.2, r: rMm / 1000, L: 0.18, rodLength: 0.27, omega: Math.PI });
+const params = (c: CaseValues) => ({ d: c.d / 1000, r: c.r / 1000, L: c.L / 1000, rodLength: c.rod / 1000, omega: Math.PI });
+// Envelope for every case a learner can choose (parts.ts), so the plate, the cover and the camera never change size between cases.
+const ENV = { left: -2.8, right: 6.4, bottom: -0.9, top: 4.4 };
 
 
 // ---- Picking and display state (chapter SSOT PV6, PV7). Selection and hover are display only: they never reach the model. ----
@@ -127,8 +130,8 @@ function Lever({ run }: { run: ReturnType<typeof cslRun> }) {
   return <mesh><extrudeGeometry args={[shape, { depth: 0.12, bevelEnabled: false, curveSegments: 24 }]} /><meshStandardMaterial color={colour.lever} metalness={0.5} roughness={0.45} /></mesh>;
 }
 
-function Machine({ rMm }: { rMm: number }) {
-  const run = useMemo(() => cslRun(params(rMm)), [rMm]);
+function Machine({ c }: { c: CaseValues }) {
+  const run = useMemo(() => cslRun(params(c)), [c]);
   const root = useRef<Group>(null), hovered = useRef<PartId | null>(null);
   const wheel = useRef<Group>(null), lever = useRef<Group>(null), rod = useRef<Mesh>(null), ram = useRef<Group>(null), pinP = useRef<Mesh>(null);
   const wheelRadius = run.params.r * K + 0.5, d = run.params.d * K, L = run.params.L * K;
@@ -164,14 +167,14 @@ function Machine({ rMm }: { rMm: number }) {
     {/* frame: floor slab, the back plate the mechanism is mounted on, ram guide ways and the lever pivot pin */}
     <Part id="frame">
       <Probe id="frame" position={[1.8, -0.6, 1.2]} />
-      <mesh position={[1.8, -0.75, 0]}><boxGeometry args={[8.4, 0.3, 3]} /><meshStandardMaterial color={colour.base} metalness={0.3} roughness={0.7} /></mesh>
-      <mesh position={[1.8, 1.4, -0.5]}><boxGeometry args={[8.4, 4.4, 0.1]} /><meshStandardMaterial color={colour.base} metalness={0.3} roughness={0.7} /></mesh>
+      <mesh position={[(ENV.left + ENV.right) / 2, -0.75, 0]}><boxGeometry args={[ENV.right - ENV.left, 0.3, 3]} /><meshStandardMaterial color={colour.base} metalness={0.3} roughness={0.7} /></mesh>
+      <mesh position={[(ENV.left + ENV.right) / 2, (ENV.top + ENV.bottom + 0.1) / 2, -0.5]}><boxGeometry args={[ENV.right - ENV.left, ENV.top - ENV.bottom - 0.1, 0.1]} /><meshStandardMaterial color={colour.base} metalness={0.3} roughness={0.7} /></mesh>
       {[-1, 1].map(side => <mesh key={side} position={[3.2, L + side * 0.46, 0.15]}><boxGeometry args={[6, 0.14, 0.8]} /><meshStandardMaterial {...steel} /></mesh>)}
       <mesh position={[0, 0, 0.05]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.3, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
     </Part>
     {/* crank wheel (the bull wheel) with its crank arm, rotating about C */}
     <Part id="crank">
-      <Probe id="crank" position={[0.9, d + 0.9, 0]} />
+      <Probe id="crank" position={[0.8, d + 0.8, 0]} />
       <group ref={wheel} position={[0, d, -0.2]}>
         <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[wheelRadius, wheelRadius, 0.14, 48]} /><meshStandardMaterial color={colour.crank} metalness={0.5} roughness={0.45} /></mesh>
         <mesh position={[run.params.r * K / 2, 0, 0.1]}><boxGeometry args={[run.params.r * K, 0.2, 0.08]} /><meshStandardMaterial {...steel} /></mesh>
@@ -209,8 +212,8 @@ function Machine({ rMm }: { rMm: number }) {
     </Part>
     {/* cover over the lever and crank wheel; X-ray fades it, a display choice only (PV7) */}
     <Part id="cover">
-      <Probe id="cover" position={[-1.5, 1.4, 0.6]} />
-      <mesh position={[0, 1.4, 0.55]} raycast={xray ? noHit : ThreeMesh.prototype.raycast}><boxGeometry args={[3.8, 4.4, 0.1]} /><meshStandardMaterial color={colour.casing} metalness={0.3} roughness={0.6} /></mesh>
+      <Probe id="cover" position={[-1.6, 1.4, 0.6]} />
+      <mesh position={[0, (ENV.top + ENV.bottom + 0.1) / 2, 0.55]} raycast={xray ? noHit : ThreeMesh.prototype.raycast}><boxGeometry args={[4.2, ENV.top - ENV.bottom - 0.1, 0.1]} /><meshStandardMaterial color={colour.casing} metalness={0.3} roughness={0.6} /></mesh>
     </Part>
     <PartProbe root={root} />
   </group></PartCtx.Provider>;
@@ -219,17 +222,19 @@ function Machine({ rMm }: { rMm: number }) {
 export default function PlantScene() {
   const store = shaperSession;
   const { camera, size, invalidate } = useThree();
-  // Only the choice that changes the geometry re-renders the scene; angle and display state are read per frame.
-  const rMm = useSyncExternalStore(store.subscribe, () => store.get().r);
+  // Only the choices that change the geometry re-render the scene; angle and display state are read per frame.
+  const r = useSyncExternalStore(store.subscribe, () => store.get().r), L = useSyncExternalStore(store.subscribe, () => store.get().L);
+  const d = useSyncExternalStore(store.subscribe, () => store.get().d), rod = useSyncExternalStore(store.subscribe, () => store.get().rod);
+  const c = useMemo<CaseValues>(() => ({ r, L, d, rod }), [r, L, d, rod]);
   // While paused the stage draws on demand, so any station change asks for one frame.
   useEffect(() => store.subscribe(() => invalidate()), [store, invalidate]);
-  // Fixed framing of the whole machine; pulled back on narrow stages so nothing is cropped.
+  // Fixed framing of the whole envelope; pulled back on narrow stages so nothing is cropped.
   useEffect(() => {
-    const aspect = size.width / Math.max(size.height, 1), distance = Math.max(10, 8.6 / (0.63 * aspect));
-    camera.position.set(2.3, 2.2, distance);
-    camera.lookAt(1.9, 1.4, 0);
+    const aspect = size.width / Math.max(size.height, 1), width = ENV.right - ENV.left + 1.6, distance = Math.max(10.5, width / (0.63 * aspect));
+    camera.position.set(2.3, 2.3, distance);
+    camera.lookAt((ENV.left + ENV.right) / 2, (ENV.top + ENV.bottom) / 2, 0);
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
-  return <Machine rMm={rMm} />;
+  return <Machine c={c} />;
 }
