@@ -47,13 +47,13 @@ function Machine({ rMm, xray }: { rMm: number; xray: boolean }) {
     if (wheel.current) wheel.current.rotation.z = p.theta;
     if (lever.current) lever.current.rotation.z = p.slotAngle - Math.PI / 2;
     const P = { x: p.P.x * K, y: p.P.y * K }, R = { x: p.R.x * K, y: p.R.y * K };
-    if (pinP.current) pinP.current.position.set(P.x, P.y, 0.15);
+    if (pinP.current) pinP.current.position.set(P.x, P.y, 0.17);
     if (rod.current) {
-      rod.current.position.set((P.x + R.x) / 2, (P.y + R.y) / 2, 0.15);
+      rod.current.position.set((P.x + R.x) / 2, (P.y + R.y) / 2, 0.2);
       rod.current.rotation.z = Math.atan2(R.y - P.y, R.x - P.x);
       rod.current.scale.x = Math.hypot(R.x - P.x, R.y - P.y);
     }
-    if (ram.current) ram.current.position.set(R.x, R.y, 0.15);
+    if (ram.current) ram.current.position.set(R.x, R.y, 0.2);
   });
   return <group>
     {/* floor slab and the back plate the mechanism is mounted on */}
@@ -66,17 +66,21 @@ function Machine({ rMm, xray }: { rMm: number; xray: boolean }) {
       <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[wheelRadius, wheelRadius, 0.14, 48]} /><meshStandardMaterial color={colour.crank} metalness={0.5} roughness={0.45} /></mesh>
       <mesh position={[run.params.r * K / 2, 0, 0.1]}><boxGeometry args={[run.params.r * K, 0.2, 0.08]} /><meshStandardMaterial color={colour.steel} metalness={0.8} roughness={0.35} /></mesh>
       <mesh position={[0, 0, 0.1]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.2, 0.2, 0.2, 24]} /><meshStandardMaterial color={colour.steel} metalness={0.8} roughness={0.35} /></mesh>
-      <mesh position={[run.params.r * K, 0, 0.2]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.11, 0.11, 0.5, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
+      <mesh position={[run.params.r * K, 0, 0.165]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.11, 0.11, 0.19, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
     </group>
     {/* slotted lever, pivoting about O */}
-    <group ref={lever} position={[0, 0, -0.06]}><Lever run={run} /></group>
+    <group ref={lever} position={[0, 0, -0.06]}>
+      <Lever run={run} />
+      {/* yoke: a plate fixed across the slot rails at the rod pin, so P is carried by solid lever material (model: P is a fixed point of the lever) */}
+      <mesh position={[0, L, 0.16]}><boxGeometry args={[0.9, 0.44, 0.08]} /><meshStandardMaterial color={colour.lever} metalness={0.5} roughness={0.45} /></mesh>
+    </group>
     <mesh position={[0, 0, 0.05]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.3, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
     {/* connecting rod from the lever pin P to the ram pin R */}
-    <mesh ref={pinP} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.12, 0.12, 0.34, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
+    <mesh ref={pinP} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.12, 0.12, 0.26, 20]} /><meshStandardMaterial color={colour.steel} metalness={0.9} roughness={0.3} /></mesh>
     <mesh ref={rod}><boxGeometry args={[1, 0.2, 0.08]} /><meshStandardMaterial color={colour.ram} metalness={0.5} roughness={0.45} /></mesh>
     {/* ram with the tool head at the forward (cutting) end */}
     <group ref={ram}>
-      <mesh><boxGeometry args={[2, 0.56, 0.6]} /><meshStandardMaterial color={colour.ram} metalness={0.5} roughness={0.45} /></mesh>
+      <mesh><boxGeometry args={[2, 0.56, 0.5]} /><meshStandardMaterial color={colour.ram} metalness={0.5} roughness={0.45} /></mesh>
       <mesh position={[1.05, -0.3, 0]}><boxGeometry args={[0.3, 0.9, 0.5]} /><meshStandardMaterial color={colour.steel} metalness={0.8} roughness={0.35} /></mesh>
       <mesh position={[1.28, -0.7, 0]}><boxGeometry args={[0.18, 0.16, 0.2]} /><meshStandardMaterial color="#F59E0B" metalness={0.6} roughness={0.4} /></mesh>
     </group>
