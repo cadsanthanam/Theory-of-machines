@@ -109,3 +109,7 @@ Owner asked for a more modern look. Done with tokens and one extra stylesheet, n
 ## Plant visit entry points — 16 December 2026 (development candidate, preview only)
 
 Owner could not find the tour. Added: home-page panel, catalogue link, sidebar and drawer link, and the station map `#/plant` (eight proposed stations, one open); station page links back to the map. All appear only where a topic declares a Plant visit (preview: M05); production unchanged and `#/plant` is "Page not found" there. Verified in the container, Chromium: unit tests both modes (79), e2e preview and production, accessibility sweep now covers home, catalogue and the map. OPEN: the multi-station walk-through needs approved stations 2 to 8 (sources, heroes, rights); interim departure from N7 recorded in chapter SSOT 0.9.
+
+## M02 Experiment and counting model — 16 December 2026 (development candidate, preview only)
+
+M02 is registered in the preview build (`REVIEW_AUTHORIZED` now M01, M02, M05; preview registry 3). `model.ts` counts nominal planar mobility for the 23 reviewed cases, checked against the independent ledger ported from `harden/m02` (2bf73d18); `TryMobility.tsx` is the one-screen "How many hands?" / "Count it" Experiment on four shapes. Other sections say "Draft: not written yet". Topic SSOT 0.2-experiment, chapter SSOT 0.10. Not claimed: faculty review, rights, real-device and screen-reader checks.

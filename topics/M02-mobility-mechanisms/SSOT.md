@@ -1,6 +1,6 @@
 # M02 — Mobility and mechanisms
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2-experiment | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
 
 Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
 
@@ -27,3 +27,11 @@ Candidate hand-check (not executed or approved): Four links/four lower pairs giv
 
 ## 6. Readiness
 Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. No manifest, production code or test execution in this bootstrap.
+
+## 2A. Experiment and counting model (revision 0.2-experiment, development, preview only; owner delegated course-design decisions on 15 and 16 December 2026)
+Status: draft; not faculty-approved; source and rights dispositions stay open. This section implements only the chapter SSOT M02 Experiment ("How many hands?" and "Count it"); the other five sections show "Draft: not written yet". It does not approve the starter text above.
+- Counting model (`model.ts`): exact integer arithmetic, Mnom = 3(n-1) - 2 j1 - j2, a pin shared by k bodies is k-1 binary pairs, a guide is one pair, a maintained smooth contact is one scalar. The reviewed case table F01 to F23 is ported from branch `harden/m02` (commit 2bf73d18, SSOT section 2.2) with the same incidence rows. Disconnected cases (F12, F20) and the incompatible case (F15) are reported, not counted; the minus sign of F07 is kept. No rank solver and no claim of actual mobility: counts are nominal.
+- Reference: `tests/reference-mobility.json` transcribes the independent fixture ledger of that branch (section 5 there); `tests/mobility.test.ts` also recounts each case with a separate scalar-restriction ledger, checks relabelling and joint-order invariance and k = 2, 3, 4 shared pins. All 20 valid rows and the three non-counted rows pass.
+- Experiment shapes (`mechanisms.ts`): triangle (F05 incidence, mobility 0), four-bar (F01, 1), five-bar (F02, 2) and a braced four-bar (new local case E4: four-bar plus a diagonal brace pinned at B and D; B and D each join three bodies; n = 5, j1 = 6, Mnom = 0, matching the chapter SSOT what-if). Dimensions are arbitrary drawing units. Poses are exact circle intersections kept local to this topic (cross-topic ownership, OI-09; M03 will own the general four-bar solver). Four-bar: frame 4, crank 1.2, coupler 3.6, rocker 2.8 (a crank-rocker, so every crank angle closes). Five-bar: frame 4, cranks 1.5, links 2.6, handles 0 to 180 degrees; an impossible closure is refused and named ("cannot reach any further").
+- Screen (`TryMobility.tsx`): one instruction, the stage, one handle (two for the five-bar; a "push the frame" handle that cannot move a rigid assembly), one observation after the first action, then four controls: mechanism choice, Count it, Reset, Next (Solved problems). Entry is paused on the four-bar. "Count it" shows links including the frame, joints (naming the shared pins), mobility, and the equation on request; the caveat that nominal counting can fail for special geometry stays visible (chapter SSOT M02 open item).
+- Not done: "Hold this input" as a separate gesture (V4; the handles stand in for it, an unmoved handle is a held input), the 37-to-20 activity mapping, the other five sections, singular and redundant examples (F07, F14, F23 are in the table but not drawn), figures D01 to D05, assessment and solved problems.
