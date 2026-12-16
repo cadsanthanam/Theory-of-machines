@@ -23,6 +23,8 @@ test('full rung renders a canvas with the shared stage', async ({ page }) => {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(url);
   await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
+  // The first load on a cold dev server in CI can take longer than 5 s; wait for the stage to report ready before measuring.
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
   await expect(page.locator('canvas')).toHaveCount(1);
   await expect.poll(async () => (await page.locator('canvas').boundingBox())?.width ?? 0).toBeGreaterThan(200);
   expect(errors).toEqual([]);
