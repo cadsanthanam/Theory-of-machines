@@ -82,3 +82,7 @@ Gate before merge stays the pull request checks. Cloudflare dashboard (owner): s
 ## Branch inventory — 16 December 2026
 
 `docs/BRANCH_INVENTORY.md` groups every remote branch by what it supplies and sets the porting rules (no wholesale merges, provenance in each PR, statuses never upgraded). Deleting branches is proposed, not done; the owner decides.
+
+## M05 pilot, step 1: crank and slotted lever model — 16 December 2026 (development candidate, preview only)
+
+`topics/M05-quick-return-mechanisms/model.ts`: pure O(1) model (validation, analytic extrema, reversal angles, timing, pose, inverse design) ported from the draft SSOT equations on `authoring/m05` (commit 1470d2a). 13 unit tests compare it with the independent Python cross-check rows F-C0 to F-C5 and F-C8 (tolerances from the draft: 1e-10 m, 1e-9 deg-equivalent, ratio 1e-10) and check closure residuals over 720 samples, phase labels, out-of-range rejection and the pilot preset (ratios 2, 1.71, 2.39). Pilot decisions are recorded in chapter SSOT 0.6. NOT done: topic registration, any screen, the 3D station; source rights, Whitworth stroke dimension and faculty approval stay OPEN. The topic is not in the preview allowlist, so nothing learner-visible changed.
