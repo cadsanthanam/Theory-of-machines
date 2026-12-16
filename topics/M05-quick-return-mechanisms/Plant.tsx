@@ -7,7 +7,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import type { PlantVisitComponent } from '../../src/shared/plant/contract';
 import { cslRun } from './model';
-import { createPlantStore, plantStore, thetaOf } from './plantStore';
+import { shaperSession } from './plantStore';
 import { Stage } from './TryShaper';
 import './lesson.css';
 
@@ -20,9 +20,8 @@ export const outcomeFor = (rMm: number, ratio: number) => `With the ${rMm} mm cr
 export const takeAway = 'A longer crank radius makes the return relatively quicker.';
 
 const Plant: PlantVisitComponent = () => {
-  const [store] = useState(() => createPlantStore({ r: 100, phi: 0, xray: false }));
-  // The scene has no React context; hand it the store for as long as this station is mounted.
-  useEffect(() => { plantStore.current = store; return () => { if (plantStore.current === store) plantStore.current = null; }; }, [store]);
+  // The case and the angle live in the shared page session, so the 2D Experiment and this station show the same case.
+  const store = shaperSession;
   const snap = useSyncExternalStore(store.subscribe, store.get);
   const [playing, setPlaying] = useState(false), [played, setPlayed] = useState(0);
   const run = useMemo(() => cslRun({ d: 0.2, r: snap.r / 1000, L: 0.18, rodLength: 0.27, omega: OMEGA }), [snap.r]);
@@ -34,7 +33,7 @@ const Plant: PlantVisitComponent = () => {
       if (document.hidden) { setPlaying(false); return; }
       if (last !== null) {
         const step = OMEGA * Math.min(now - last, 100) / 1000;
-        store.set({ phi: (store.get().phi + step) % TURN });
+        store.set({ theta: (store.get().theta - step + TURN) % TURN }); // clockwise
         setPlayed(p => p + step);
       }
       last = now; id = requestAnimationFrame(frame);
@@ -44,13 +43,13 @@ const Plant: PlantVisitComponent = () => {
     document.addEventListener('visibilitychange', hide);
     return () => { cancelAnimationFrame(id); document.removeEventListener('visibilitychange', hide); };
   }, [playing, store]);
-  const reset = () => { setPlaying(false); setPlayed(0); store.set({ phi: 0 }); };
-  const choose = (r: number) => { setPlaying(false); setPlayed(0); store.set({ r, phi: 0 }); };
+  const reset = () => { setPlaying(false); setPlayed(0); store.set({ theta: 0 }); };
+  const choose = (r: number) => { setPlaying(false); setPlayed(0); store.set({ r, theta: 0 }); };
   const toggle = () => setPlaying(x => !x);
   const done = played >= TURN && 'ratio' in run.timing;
   const outcome = done && 'ratio' in run.timing ? outcomeFor(snap.r, run.timing.ratio) : '';
-  const poster = <div className="p-3"><Stage run={run} theta={thetaOf(snap.phi)} marks={noMarks} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
-  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Ram stroke</dt><dd>{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link></div> : null;
+  const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
+  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Ram stroke</dt><dd>{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
     <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} />

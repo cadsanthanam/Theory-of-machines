@@ -6,7 +6,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Shape } from 'three';
 import type { Group, Mesh } from 'three';
 import { cslPose, cslRun } from './model';
-import { plantStore, thetaOf } from './plantStore';
+import { shaperSession } from './plantStore';
 
 const K = 10; // metres to scene units
 const colour = { crank: '#2559DB', lever: '#0F766E', ram: '#7C3AED', casing: '#64748B', base: '#475569', steel: '#CBD5E1' };
@@ -41,9 +41,7 @@ function Machine({ rMm, xray }: { rMm: number; xray: boolean }) {
   const wheelRadius = run.params.r * K + 0.5, d = run.params.d * K, L = run.params.L * K;
   // Poses are applied every frame from the store, so a running machine and a paused one use the same path.
   useFrame(() => {
-    const s = plantStore.current?.get();
-    if (!s) return;
-    const p = cslPose(run, thetaOf(s.phi));
+    const p = cslPose(run, shaperSession.get().theta);
     if (wheel.current) wheel.current.rotation.z = p.theta;
     if (lever.current) lever.current.rotation.z = p.slotAngle - Math.PI / 2;
     const P = { x: p.P.x * K, y: p.P.y * K }, R = { x: p.R.x * K, y: p.R.y * K };
@@ -90,13 +88,13 @@ function Machine({ rMm, xray }: { rMm: number; xray: boolean }) {
 }
 
 export default function PlantScene() {
-  const store = plantStore.current;
+  const store = shaperSession;
   const { camera, size, invalidate } = useThree();
   // Only the choices that change the geometry re-render the scene; the drive angle is read per frame.
-  const rMm = useSyncExternalStore(store?.subscribe ?? (() => () => {}), () => store?.get().r ?? 100);
-  const xray = useSyncExternalStore(store?.subscribe ?? (() => () => {}), () => store?.get().xray ?? false);
+  const rMm = useSyncExternalStore(store.subscribe, () => store.get().r);
+  const xray = useSyncExternalStore(store.subscribe, () => store.get().xray);
   // While paused the stage draws on demand, so any station change asks for one frame.
-  useEffect(() => store?.subscribe(() => invalidate()), [store, invalidate]);
+  useEffect(() => store.subscribe(() => invalidate()), [store, invalidate]);
   // Fixed framing of the whole machine; pulled back on narrow stages so nothing is cropped.
   useEffect(() => {
     const aspect = size.width / Math.max(size.height, 1), distance = Math.max(10, 8.6 / (0.63 * aspect));
@@ -105,5 +103,5 @@ export default function PlantScene() {
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
-  return store ? <Machine rMm={rMm} xray={xray} /> : null;
+  return <Machine rMm={rMm} xray={xray} />;
 }

@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.8 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.9 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -283,6 +283,8 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - The station drives the crank clockwise so the cutting stroke is forward; the 2D Experiment keeps counter-clockwise. Open: reconcile.
 - Open: R1 to R8 acceptance review, part tapping, schematic inset, still-image captures, real-device frame rate, reference machine (OI-11) and devices (OI-12).
 
+**Plant visit entry points (16 December 2026, owner request after live review; preview only).** The owner could not find the tour: it was reachable only from the Plant visit tab of M05. Until the chapter summary page exists (section 5A), the visit is reachable from a home-page panel ("Start the plant visit"), a link on the catalogue page, a "Virtual plant visit" link at the top of the course sidebar and drawer, and a station map at `#/plant` (PV8) that lists the eight proposed stations in order with one open (station 5, Machine shop) and the rest "Coming soon". This is an interim departure from N7 (which links the Mechanisms family to the summary page instead); it is removed when the summary page is built. Production offers none of these (no station is eligible there) and `#/plant` is "Page not found" there.
+
 ### M06 (1.6) Double-slider inversions
 
 - Objective `[Source]`: recognise how two sliding pairs can produce elliptical paths, reciprocation and rotary transmission.
@@ -522,3 +524,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.6 | 16 December 2026 | Pilot decisions for M05 recorded under the owner's delegation (generic shaper, crank and slotted lever, preset d 200, r 100, L 180, rod 270, 30 rpm). Preview only; no approval or gate changed. |
 | 0.7 | 16 December 2026 | M05 pilot screen decisions recorded (step 2). Preview only; no approval or gate changed. |
 | 0.8 | 16 December 2026 | M05 Plant station decisions recorded (step 3). Preview only; no approval or gate changed. |
+| 0.9 | 16 December 2026 | Plant visit entry points recorded (home panel, catalogue and sidebar links, station map); interim departure from N7. Preview only. |

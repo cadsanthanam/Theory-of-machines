@@ -3,6 +3,7 @@ import { useEffect,useId,useState } from 'react';
 import { listRecords } from '../shared/review-notebook';
 import { Link } from 'react-router-dom';
 import { catalogue,filterTopics,groupTopics,topicPath,topicStatus } from './course-view';
+import { firstStationPath,plantMapPath } from './plant-visit';
 import type { BuildInfo } from './build-info';
 import type { CatalogueEntry } from '../shared/catalogue';
 
@@ -27,6 +28,7 @@ export function CourseNav({mode,activeId,showAll=false,onNavigate}:NavProps){
     </Link>
   </li>;
   return <div className="course-list">
+    {!showAll&&firstStationPath()&&<Link className="touch-link plant-link" to={plantMapPath} onClick={onNavigate}>Virtual plant visit</Link>}
     {showAll&&<><label className="search-label" htmlFor={id+'-search'}>Search topics</label>
     <input id={id+'-search'} type="search" placeholder="Topic name" value={query} onChange={e=>setQuery(e.target.value)}/>
     <p className="search-count" role="status">{matched.length} of {catalogue.length} topics</p></>}

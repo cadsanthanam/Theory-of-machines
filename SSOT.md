@@ -1,6 +1,6 @@
 # TOMM Virtual Lab — Master SSOT
 
-Revision 0.10 | 15 December 2026 | Revision 0.9 scoped approvals (UI-06A–G, design v2.1) unchanged; owner visual freeze and production release remain pending. Revision 0.10 adds chapter-level specifications and the Chapter 1 experiential structure; it takes effect only when the owner merges the pull request that introduces it (P3). Clause-by-clause record in section 10.
+Revision 0.11 | 16 December 2026 | Revision 0.11 revises only the U3 base tokens and shape tokens (owner request for a more modern look). Revision 0.10 | 15 December 2026 | Revision 0.9 scoped approvals (UI-06A–G, design v2.1) unchanged; owner visual freeze and production release remain pending. Revision 0.10 adds chapter-level specifications and the Chapter 1 experiential structure; it takes effect only when the owner merges the pull request that introduces it (P3). Clause-by-clause record in section 10.
 
 ## 1. Product and authority
 
@@ -123,26 +123,26 @@ All four have a typed composition contract: task, metrics, primary stage, option
 
 At all required widths (320, 360, 390, 768, 1024, 1280, 1366, 1440, 1536, 1920), both themes and supported orientations, test page overflow, label legibility, actual component bounds, focus obstruction and keyboard navigation. At 200% zoom and 320 CSS px reflow, text remains readable and controls reachable. At default desktop 1366×768/1920×1080, principal visualization, relevant primary plot, metrics, playback and essential controls must be concurrently visible before scroll; 1280×720 is a target, record exception with reason. Measure rect intersection with viewport minus sticky chrome; require full essential control bounds (not just element existence). Use 12 CSS px minimum rendered engineering labels, preferred 13–14; measure after projection scaling. Avoid page-level scroll in x. U6 remains binding.
 
-**U3. Visual design tokens and styling architecture.** Selected direction: restrained light engineering workspace with graphite text, blue primary actions, neutral steel surfaces; complete dark variant. No decorative gradients/glass effects, dashboard decoration or oversized hero elements. Material lighting/gradients in a mechanical drawing are permitted for scientific legibility. All values below are proposed exact base tokens on approval; actual rendered pairs must pass U6. A single theme source defines CSS variables mapped into Tailwind @theme; no duplicated per-topic palettes. Semantic names are authoritative, not component-specific hex values.
+**U3. Visual design tokens and styling architecture.** Selected direction: restrained light engineering workspace with graphite text, blue primary actions, neutral steel surfaces; complete dark variant. No decorative gradients/glass effects, dashboard decoration or oversized hero elements. Revision 0.11 (owner request of 16 December 2026 for a more modern look) replaced the proposed base tokens below with the v3.0 values (indigo accent, cooler neutrals, deeper dark mode) and added shape tokens: radius 14 px for panels and 10 px for controls, and layered soft shadows; the ban on gradients and glass is unchanged. Kinematic role colours are unchanged. Material lighting/gradients in a mechanical drawing are permitted for scientific legibility. All values below are proposed exact base tokens on approval; actual rendered pairs must pass U6. A single theme source defines CSS variables mapped into Tailwind @theme; no duplicated per-topic palettes. Semantic names are authoritative, not component-specific hex values.
 
 | Semantic token | Light | Dark |
 |---|---|---|
-| canvas | #F5F7FA | #0E1724 |
-| surface | #FFFFFF | #121D2B |
-| surface-subtle | #EEF2F7 | #1B293B |
-| surface-selected | #EAF0FF | #22365C |
-| text | #162333 | #DCE6F2 |
-| text-muted | #475569 | #A5B3C5 |
-| border / divider | #DFE5ED | #34465D |
-| control-border | #7D8BA0 | #70829B |
-| accent / link | #2559DB | #A8C0FF |
-| on-accent | #FFFFFF | #0E1724 |
-| focus | #2559DB | #A8C0FF |
+| canvas | #F4F6FB | #0B1020 |
+| surface | #FFFFFF | #12182B |
+| surface-subtle | #ECEFF8 | #1A2238 |
+| surface-selected | #E8ECFF | #232C54 |
+| text | #14192B | #E6EAF7 |
+| text-muted | #4A5370 | #A9B2CC |
+| border / divider | #DDE2EF | #2B3452 |
+| control-border | #7A839F | #7C86A6 |
+| accent / link | #3344D4 | #B3BEFF |
+| on-accent | #FFFFFF | #0B1020 |
+| focus | #3344D4 | #B3BEFF |
 | success text | #0F766E | #5EEAD4 |
 | warning text | #92400E | #F0A35A |
 | error text | #B3321F | #FF8A75 |
-| stage background | #F7F9FC | #101B29 |
-| stage grid (nonessential) | #E6EAF0 | #25364B |
+| stage background | #F7F9FC | #0F1730 |
+| stage grid (nonessential) | #E6EAF0 | #252F4F |
 | ground / fixed body | #64748B | #A5B3C5 |
 | input / moving primary | #2559DB | #83AAFF |
 | coupler / secondary link | #0F766E | #5EEAD4 |

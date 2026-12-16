@@ -1,4 +1,4 @@
-/* Design system v2.0. Shared semantic source; theme changes are display-only. */
+/* Design system v3.0 (16 December 2026): refreshed palette and shape tokens; theme changes are display-only. Kinematic role colours are unchanged. */
 @import "tailwindcss" source(none);
 @source "../";
 @theme inline {
@@ -21,19 +21,19 @@
   --font-sans: "Inter Variable", system-ui, "Segoe UI", sans-serif;
 }
 :root {
- color-scheme: light; --bg:#F5F7FA; --surface:#FFFFFF; --soft:#EEF2F7; --accent-soft:#EAF0FF;
- --text:#162333; --muted:#475569; --border:#DFE5ED; --control-border:#7D8BA0;
- --accent:#2559DB; --on-accent:#FFFFFF; --focus:#2559DB; --success:#0F766E; --warning:#92400E; --error:#B3321F;
+ color-scheme: light; --bg:#F4F6FB; --surface:#FFFFFF; --soft:#ECEFF8; --accent-soft:#E8ECFF;
+ --text:#14192B; --muted:#4A5370; --border:#DDE2EF; --control-border:#7A839F;
+ --accent:#3344D4; --on-accent:#FFFFFF; --focus:#3344D4; --success:#0F766E; --warning:#92400E; --error:#B3321F;
  --stage:#F7F9FC; --grid:#E6EAF0; --ground:#64748B; --moving:#2559DB; --coupler:#0F766E; --output:#7C3AED; --marker:#B45309;
  --header-height:56px; --sidebar-width:248px; --rail-width:64px;
- --shadow:0 1px 2px rgba(15,23,42,.08);
+ --shadow:0 1px 2px rgba(20,25,43,.06),0 8px 24px -14px rgba(20,25,43,.18); --radius:14px; --radius-control:10px;
 }
 :root[data-theme=dark] {
- color-scheme:dark; --bg:#0E1724; --surface:#121D2B; --soft:#1B293B; --accent-soft:#22365C;
- --text:#DCE6F2; --muted:#A5B3C5; --border:#34465D; --control-border:#70829B;
- --accent:#A8C0FF; --on-accent:#0E1724; --focus:#A8C0FF; --success:#5EEAD4; --warning:#F0A35A; --error:#FF8A75;
- --stage:#101B29; --grid:#25364B; --ground:#A5B3C5; --moving:#83AAFF; --coupler:#5EEAD4; --output:#C4B5FD; --marker:#FBBF24;
- --shadow:none;
+ color-scheme:dark; --bg:#0B1020; --surface:#12182B; --soft:#1A2238; --accent-soft:#232C54;
+ --text:#E6EAF7; --muted:#A9B2CC; --border:#2B3452; --control-border:#7C86A6;
+ --accent:#B3BEFF; --on-accent:#0B1020; --focus:#B3BEFF; --success:#5EEAD4; --warning:#F0A35A; --error:#FF8A75;
+ --stage:#0F1730; --grid:#252F4F; --ground:#A5B3C5; --moving:#83AAFF; --coupler:#5EEAD4; --output:#C4B5FD; --marker:#FBBF24;
+ --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -16px rgba(0,0,0,.6);
 }
 
 @font-face{font-family:'Inter Variable';font-style:normal;font-weight:100 900;font-display:swap;src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');}

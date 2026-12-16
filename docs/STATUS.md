@@ -94,3 +94,17 @@ M05 is registered in the preview build only (`REVIEW_AUTHORIZED = ['M01','M05']`
 ## M05 pilot, step 3: Plant station — 16 December 2026 (development candidate, preview only)
 
 M05 declares `plantVisit` (route `experiment?sub=plant`). `Plant.tsx` (clock, choices, outcome) and `PlantScene.tsx` (code-built 3D shaper from `cslPose`) load lazily through the shared shell; the shell's More disclosure now accepts station content. Entry closure unchanged (123,885 B gzip against 250 KiB); lazy 3D 288,479 B gzip against the 2 MiB cap. Verified in the container, Chromium with software WebGL: `npm run check`, unit tests, 39 e2e in preview (new: station entry and controls, full-turn outcome 2.0 and 2.4, X-ray display only, poster rung with no 3D request, 2D Experiment requests no 3D code, accessibility sweep including the station) and the production run. OPEN: R1 to R8 acceptance review; real-device frame rate and WebGL; part tapping, schematic inset, orbit, still-image captures; clockwise (3D) versus counter-clockwise (2D) drive sense; reference machine OI-11 and devices OI-12; faculty approval.
+
+## M05 shared session between the 2D Experiment and the Plant visit — 16 December 2026 (development candidate, preview only)
+
+The crank radius and driver angle now live in one page-level session (`shaperSession`), so switching between "Experiment" and "Plant visit" keeps the same case and angle (chapter SSOT N6, X3). Playback pauses on navigation; marks and the Plant outcome restart. New e2e test for the round trip. Found by Codex review of PR 16.
+
+## Theme refresh (design v3.0) — 16 December 2026 (development candidate)
+
+Review finding resolved: master SSOT U3 bans decorative gradients and glass, so the stylesheet uses none (flat accent, opaque header). U3 base tokens and shape tokens are revised in master revision 0.11 to the v3.0 values.
+
+Owner asked for a more modern look. Done with tokens and one extra stylesheet, no new dependency: refreshed palette (indigo accent, cooler neutrals, deeper dark mode), larger radii, layered shadows, translucent header, pill section tabs, gradient primary buttons, gentle hover lift; motion respects prefers-reduced-motion. Kinematic role colours, sizes and layout are unchanged. Contrast of the main token pairs measured at 6.1:1 or better for text and accent, 3.7:1 or better for control borders; axe (including colour contrast) and the 44 px target checks pass across 36 states plus M05 in Chromium. CSS size change within budget. OPEN: not yet seen on real devices or other browsers; brand colour and logo are the owner's to choose.
+
+## Plant visit entry points — 16 December 2026 (development candidate, preview only)
+
+Owner could not find the tour. Added: home-page panel, catalogue link, sidebar and drawer link, and the station map `#/plant` (eight proposed stations, one open); station page links back to the map. All appear only where a topic declares a Plant visit (preview: M05); production unchanged and `#/plant` is "Page not found" there. Verified in the container, Chromium: unit tests both modes (79), e2e preview and production, accessibility sweep now covers home, catalogue and the map. OPEN: the multi-station walk-through needs approved stations 2 to 8 (sources, heroes, rights); interim departure from N7 recorded in chapter SSOT 0.9.

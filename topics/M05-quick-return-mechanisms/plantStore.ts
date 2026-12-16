@@ -2,12 +2,9 @@
 // A plain store rather than context: the scene lives in the three.js reconciler. No three.js import here, so the poster rung loads no 3D code.
 export interface PlantSnapshot {
   readonly r: number; // crank radius, mm (a what-if choice)
-  readonly phi: number; // drive progress, rad in [0, 2 pi); the machine turns clockwise
+  readonly theta: number; // model driver angle, rad in [0, 2 pi); the 3D station turns it clockwise (decreasing)
   readonly xray: boolean; // display only (PV7)
 }
-const TURN = 2 * Math.PI;
-/** The station drives the crank clockwise, so the long (cutting) stroke is the forward stroke. Same model, driver angle theta = 2 pi - phi. */
-export const thetaOf = (phi: number): number => (phi === 0 ? 0 : TURN - phi);
 
 type Listener = () => void;
 export function createPlantStore(initial: PlantSnapshot) {
@@ -20,5 +17,9 @@ export function createPlantStore(initial: PlantSnapshot) {
   };
 }
 export type PlantStore = ReturnType<typeof createPlantStore>;
-/** One store per mounted station, handed to the scene through this module-level slot (the scene has no React context). */
-export const plantStore: { current: PlantStore | null } = { current: null };
+/**
+ * One session for the whole M05 page, above the route-switched views (chapter SSOT N6, X3): the 2D Experiment and the Plant station
+ * both read and write the case (crank radius) and the angle, so switching views keeps the same case. Playback pauses when a view unmounts.
+ * Module-level rather than context because the 3D scene lives in the three.js reconciler.
+ */
+export const shaperSession: PlantStore = createPlantStore({ r: 100, theta: 0, xray: false });
