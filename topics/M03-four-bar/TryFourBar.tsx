@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
-import { queryAt, runOf } from './model';
+import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
 
 // Link lengths in cyclic order L1..L4. Chapter SSOT M03: 30, 60, 70, 80 mm (Grashof) and 40, 50, 60, 80 mm (not Grashof).
@@ -119,9 +119,15 @@ export function TryFourBar() {
   };
   const reset = () => choose(setId, ground);
   const move = (d: number) => {
+    // The handle shows whole degrees while a motion limit can sit between them; a repeated report of the shown value (the browser's
+    // trailing change event) is not a new request and must not undo the limit.
+    if (d === Math.round(degRef.current)) return;
     setTouched(true); setPlaying(false);
     const next = queryAt(x, d * DEG);
-    if (next.status === 'valid' || next.status === 'event-limited') { setDeg(d); setLimit(false); } else setLimit(true);
+    if (next.status === 'valid' || next.status === 'event-limited') { setDeg(d); setLimit(false); return; }
+    // An unreachable request moves the linkage to the real motion limit (where the links line up), so the sentence is true.
+    const edge = nearestReachable(run, d * DEG);
+    if (edge !== null) { setDeg(edge / DEG); setLimit(true); }
   };
   // Entry is paused (X8). Playback runs at constant speed; at a motion limit it stops and the next Play goes the other way.
   useEffect(() => {

@@ -19,3 +19,25 @@ describe('M03 seam-crossing intervals', () => {
     expect(reachable(2, 180)).toBe(true);
   });
 });
+
+describe('M03 review findings on unreachable angles and non-finite input', () => {
+  it('an unreachable handle angle moves to the real motion limit, where the links line up (grashof set, 70 mm link fixed)', async () => {
+    const { nearestReachable, runOf } = await import('../model');
+    const x = inputOf(lengthSets[0].mm, 3), run = runOf(x);
+    const edge = nearestReachable(run, 0)!;
+    expect(edge / DEG).toBeCloseTo(21.78678929826181, 9);
+    // The screen keeps whole angles in degrees: the real round trip radians -> degrees -> radians must still land on the limit (review finding on PR 33).
+    const back = (edge / DEG) * DEG;
+    const q = queryAt(x, back);
+    expect(q.status).toBe('event-limited');
+    expect(Math.min(q.mu!, Math.PI - q.mu!)).toBeLessThan(1e-9); // coupler and output are collinear: a genuine limit
+    expect(nearestReachable(run, 190 * DEG)! / DEG).toBeCloseTo(286.60154959902025, 9); // 190 is in the gap; 286.6 is nearer than 73.4
+  });
+  it('rejects non-finite coupler coordinates instead of returning a NaN point', async () => {
+    const { validateInput } = await import('../model');
+    const x = inputOf(lengthSets[0].mm, 2);
+    expect(validateInput({ ...x, couplerV: Number.NaN })).not.toBeNull();
+    expect(validateInput({ ...x, couplerU: Number.POSITIVE_INFINITY })).not.toBeNull();
+    expect(queryAt({ ...x, couplerV: Number.NaN }, 1).status).toBe('invalid-input');
+  });
+});
