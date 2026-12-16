@@ -77,6 +77,17 @@ function Machine({ c }: { c: CaseValues }) {
   const plateG = useGeometry(() => plateGeometry(ENV_W, ENV_H, 0.12), []), coverG = useGeometry(() => plateGeometry(4.2, ENV_H, 0.08, 0.25), []), coverRimG = useGeometry(() => coverRimGeometry(4.2, ENV_H), []);
   const bossO = useGeometry(() => bossGeometry(0.55, 0.16), []), bossC = useGeometry(() => bossGeometry(0.62, 0.16), []);
 
+  // Parts cast and receive the soft shadow of the shared key light (full rung only, R5). The cover is a thin faded sheet and casts none;
+  // hit proxies are invisible.
+  useEffect(() => {
+    root.current?.traverse(node => {
+      const mesh = node as ThreeMesh;
+      if (!mesh.isMesh || mesh.userData.hit) return;
+      const cover = node.parent?.userData.part === 'cover';
+      mesh.castShadow = !cover; mesh.receiveShadow = true;
+    });
+  }, [c]);
+
   // Poses are applied every frame from the store, so a running machine and a paused one use the same path (joint positions come from the model, R2).
   useFrame(() => {
     const snap = shaperSession.get(), p = cslPose(run, snap.theta);
