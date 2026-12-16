@@ -15,6 +15,9 @@ if(mode==='production'&&registry.includes('load: () => import('))throw new Error
 if(mode==='preview'&&!registry.includes('M01-links-joints/topic'))throw new Error('Missing authorized first-topic review');
 writeThirdPartyNotices(resolve(root,'third-party-notices.txt'));
 writeFileSync(resolve(root,'robots.txt'),'User-agent: *\nDisallow: /\n');
+// Review-preview hosting headers (read by Cloudflare static assets; ignored by GitHub Pages). Preview mode only; production mode emits none.
+const reviewHeaders='/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n';
+if(mode==='preview')writeFileSync(resolve(root,'_headers'),reviewHeaders);
 const legacy={'index.html':'fbc65bfb84c42061442aae4863b4b85ed31910f4','style.css':'d82192e5dab4f6fc1549a4c42aeac1f225e81c89','app.js':'a1cb4a76d46499ca4d487d258ef6a71c038772f9'};
 if(mode==='preview'){
   const destination=resolve(root,'review/m03');
@@ -36,7 +39,7 @@ function walk(dir){
     if(e.isDirectory()){walk(p);continue;}
     const name=relative(root,p).split(sep).join('/');
     const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2))$/.test(name);
-    const review=mode==='preview'&&(name==='.nojekyll'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
+    const review=mode==='preview'&&(name==='.nojekyll'||name==='_headers'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
     if(!common&&!review)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
     files.push({path:name,sha256:sha(bytes),bytes:bytes.length,gzipBytes:gzipSync(bytes).length});
