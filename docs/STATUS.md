@@ -98,3 +98,7 @@ M05 declares `plantVisit` (route `experiment?sub=plant`). `Plant.tsx` (clock, ch
 ## M05 shared session between the 2D Experiment and the Plant visit — 16 December 2026 (development candidate, preview only)
 
 The crank radius and driver angle now live in one page-level session (`shaperSession`), so switching between "Experiment" and "Plant visit" keeps the same case and angle (chapter SSOT N6, X3). Playback pauses on navigation; marks and the Plant outcome restart. New e2e test for the round trip. Found by Codex review of PR 16.
+
+## Plant visit entry points — 16 December 2026 (development candidate, preview only)
+
+Owner could not find the tour. Added: home-page panel, catalogue link, sidebar and drawer link, and the station map `#/plant` (eight proposed stations, one open); station page links back to the map. All appear only where a topic declares a Plant visit (preview: M05); production unchanged and `#/plant` is "Page not found" there. Verified in the container, Chromium: unit tests both modes (79), e2e preview and production, accessibility sweep now covers home, catalogue and the map. OPEN: the multi-station walk-through needs approved stations 2 to 8 (sources, heroes, rights); interim departure from N7 recorded in chapter SSOT 0.9.

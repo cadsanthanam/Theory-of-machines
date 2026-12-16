@@ -17,10 +17,11 @@ for(const vp of viewports)for(const theme of themes){
   const context=await browser.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:theme});
   const page=await context.newPage();
   const problems:string[]=[];
-  for(const topic of topics)for(const section of sections){
-   await page.goto(`/Theory-of-machines/#/lab/${topic}/${section}`);
-   if(section.endsWith('sub=plant')){if(topic!=='M05')continue;await page.waitForSelector('[data-testid=plant-station]');await page.waitForSelector('[data-testid=plant-stage][data-ready=true]');}
-   else await page.waitForSelector('[data-testid=lesson-content]');
+  // Entry pages first (home, catalogue, plant map), then every topic section and the station.
+  const targets=[...['','topics','plant'].map(h=>({topic:'app',section:h||'home',hash:h,wait:'main h1'})),...topics.flatMap(topic=>sections.filter(s=>topic==='M05'||!s.endsWith('sub=plant')).map(section=>({topic,section,hash:`lab/${topic}/${section}`,wait:section.endsWith('sub=plant')?'[data-testid=plant-stage][data-ready=true]':'[data-testid=lesson-content]'})))];
+  for(const {topic,section,hash,wait} of targets){
+   await page.goto(`/Theory-of-machines/#/${hash}`);
+   await page.waitForSelector(wait);
    if(section==='experiment'||section.endsWith('sub=plant'))await page.getByText('More',{exact:true}).click(); // open the details so their controls are measured
    const axe=await new AxeBuilder({page}).analyze();
    for(const v of axe.violations)problems.push(`${topic} ${section}: axe ${v.id} x${v.nodes.length}`);
