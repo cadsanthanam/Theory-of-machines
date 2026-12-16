@@ -26,7 +26,7 @@ git rev-parse HEAD > "$out/commit.txt"
 node scripts/verify-toolchain.mjs
 sha256sum package.json package-lock.json > w1-evidence/lock.sha256
 # Match the current qualified baseline pin in platform-ci.yml.
-test "$(sha256sum package-lock.json | cut -d' ' -f1)" = ecde52d78440d94858032ae904d358f4982f004b95a8d4cf17cf56ea4deff9a3
+test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 91ad1fa110af7e2bcc95efe3f4c4374105298a3d7932f24012953c2320bed68d
 npm ci --no-audit --no-fund
 sha256sum -c w1-evidence/lock.sha256
 git diff --exit-code -- package.json package-lock.json
