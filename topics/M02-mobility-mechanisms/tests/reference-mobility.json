@@ -1,0 +1,13 @@
+{
+  "source": "Draft M02 SSOT section 5 fixture ledger (branch harden/m02, commit 2bf73d18), counts computed there independently of any production code; transcribed here. Status: draft, faculty approval open.",
+  "fieldNames": ["n", "physicalJoints", "j1", "j2", "freeCoordinates", "constraints", "mobility"],
+  "valid": {
+    "F01": [4, 4, 4, 0, 9, 8, 1], "F02": [5, 5, 5, 0, 12, 10, 2], "F03": [4, 3, 4, 0, 9, 8, 1], "F04": [4, 4, 4, 0, 9, 8, 1],
+    "F05": [3, 3, 3, 0, 6, 6, 0], "F06": [2, 1, 0, 1, 3, 1, 2], "F07": [2, 2, 2, 0, 3, 4, -1], "F08": [3, 2, 2, 0, 6, 4, 2],
+    "F09": [6, 6, 7, 0, 15, 14, 1], "F10": [4, 1, 3, 0, 9, 6, 3], "F11": [1, 0, 0, 0, 0, 0, 0], "F13": [3, 3, 2, 1, 6, 5, 1],
+    "F14": [3, 3, 3, 0, 6, 6, 0], "F16": [3, 3, 2, 1, 6, 5, 1], "F17": [4, 3, 3, 0, 9, 6, 3], "F18": [4, 2, 3, 0, 9, 6, 3],
+    "F19": [3, 3, 2, 1, 6, 5, 1], "F21": [5, 4, 4, 0, 12, 8, 4], "F22": [5, 2, 4, 0, 12, 8, 4], "F23": [3, 3, 3, 0, 6, 6, 0]
+  },
+  "unsupported": { "F12": { "status": "DISCONNECTED_GRAPH", "components": [[0, 1], [2]] }, "F20": { "status": "DISCONNECTED_GRAPH", "components": [[0, 1], [2, 3]] } },
+  "infeasible": { "F15": { "status": "INCOMPATIBLE_GUIDES" } }
+}

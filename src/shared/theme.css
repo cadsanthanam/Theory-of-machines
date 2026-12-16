@@ -20,5 +20,5 @@ body{background:var(--bg)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 h1{letter-spacing:-.03em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.family-card:hover,.plant-open:hover{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:no-preference){.primary-link,.ui-button,.section-links a,.course-family li a{transition:background-color .15s,filter .15s,color .15s,box-shadow .15s}}
+@media(prefers-reduced-motion:no-preference){.primary-link,.ui-button,.section-links a,.course-family li a{transition:filter .15s,box-shadow .15s}}
 @media print{body{background:#fff}.app-header{background:#fff}}

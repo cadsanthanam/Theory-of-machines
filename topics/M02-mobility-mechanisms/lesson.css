@@ -1,0 +1,17 @@
+.mobility-lesson{min-width:0}.mobility-draft{max-width:640px;margin:0 auto}
+.try-mobility{max-width:820px;margin:0 auto}.try-mobility .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
+.mob-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.mob-stage{max-height:calc(100vh - 330px);min-height:240px}.mob-stage text{fill:var(--text)}.mob-key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:20px}.mob-key li{display:flex;align-items:center;gap:6px}.mob-key i{display:inline-block;width:16px;height:10px;border-radius:3px}.key-crank{background:var(--moving)}.key-lever{background:var(--coupler)}.key-rod{background:var(--output)}.key-cut,.key-ret{width:12px!important;height:12px!important;border-radius:50%!important;border:2px solid var(--marker);box-sizing:border-box}.key-cut{background:var(--marker)}.key-ret{background:var(--surface)}
+.try-mobility .try-handle{margin:10px 0 2px}.try-mobility .try-handle label{display:block}
+.try-mobility .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-mobility .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
+.try-mobility .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
+.try-mobility .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-mobility .try-controls select{min-height:44px;max-width:100%}
+.try-mobility .try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
+.try-mobility .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-mobility .try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.try-mobility .try-more-body{display:grid;gap:4px;padding-bottom:8px}.shaper-numbers{margin:0}.shaper-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.shaper-numbers dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.try-mobility .try-controls .primary-link{margin-left:0}}
+.mob-key .key-a{background:var(--moving)}.mob-key .key-ground{background:var(--ground)}.mob-key .key-brace{background:var(--marker)}
+.try-mobility .try-handles{display:grid;gap:0;margin:10px 0 2px}.try-mobility .try-handles .try-handle{margin:0}
+.try-mobility .mob-count{margin:8px 0;padding:12px 16px}.try-mobility .mob-count h2{margin:0 0 6px;font-size:18px}.try-mobility .mob-count p{margin:4px 0}.try-mobility .mob-count summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.try-mobility .try-handle-name{display:block;font-size:13px;color:var(--muted)}

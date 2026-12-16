@@ -114,3 +114,13 @@ test('refined global navigation, focus and notebook preserve state',async({page}
  await expect(notebook.getByText('Independent review note',{exact:true})).toBeVisible();
  await page.keyboard.press('Escape');await expect(page.getByTestId('axial-travel')).toHaveText('8.00 mm');
 });
+
+// A theme switch must change colours at once: an animated colour change lets axe sample a half-blended
+// colour pair (seen as a false 4.24:1 contrast failure on the M02 draft page right after the switch).
+test('theme switch does not animate colours on links and buttons',async({page})=>{
+ await page.goto('/Theory-of-machines/#/topics');
+ await page.waitForSelector('main h1');
+ const props=await page.evaluate(()=>[...document.querySelectorAll('.primary-link,.ui-button,.section-links a,.course-family li a')].flatMap(e=>getComputedStyle(e).transitionProperty.split(',').map(s=>s.trim())));
+ expect(props.length).toBeGreaterThan(0);
+ expect(props.filter(p=>p==='all'||p==='color'||p==='background-color')).toEqual([]);
+});
