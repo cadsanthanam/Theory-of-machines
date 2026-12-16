@@ -2,6 +2,8 @@ import {test,expect as baseExpect} from '@playwright/test';
 import type {Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
+import {cslRun} from '../../model';
+import {parts} from '../../parts';
 const mode=(JSON.parse(readFileSync('dist/build-info.json','utf8')) as {mode:string}).mode;
 // Software WebGL on a shared runner is slow: allow time for the 3D code and a full turn at 30 rpm.
 const expect=baseExpect.configure({timeout:30000});
@@ -137,10 +139,12 @@ test('M05 Plant: keyboard path through the Part list, a change, Undo and Reset s
  await expect(role(page)).toContainText('Slotted lever.');
  // A part behind the cover turns X-ray on so it can be seen.
  await expect(page.getByRole('button',{name:'X-ray'})).toHaveAttribute('aria-pressed','true');
- await expect(page.getByTestId('plant-hint')).toContainText('Select the crank');
+ await expect(page.getByRole('group',{name:'Change the lever length'}).getByRole('button')).toHaveCount(3);
+ await pick.selectOption('ram');
+ await expect(page.getByTestId('plant-hint')).toContainText('Select one of those');
  await pick.selectOption('crank');
  await page.getByRole('button',{name:'Crank 120 mm'}).click();
- await expect(page.getByTestId('plant-undo')).toContainText('back to 100 mm');
+ await expect(page.getByTestId('plant-undo')).toContainText('Undo (crank back to 100 mm)');
  await page.getByTestId('plant-undo').click();
  await expect(page.getByRole('button',{name:'Crank 100 mm (start)'})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByTestId('plant-undo')).toHaveCount(0);
@@ -188,4 +192,49 @@ test('M05 Plant: no accessibility violations with a part selected, in 3D and on 
  await page.getByLabel('View quality').selectOption('poster');
  await page.locator('[data-part="rod"]').dispatchEvent('click');
  expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
+});
+
+// ---- What-if choices on every part (plan phase 2) ----
+test('M05 Plant: every choice of crank, lever, rod and frame gives the model numbers and the three-choice limit holds',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await page.getByText('More',{exact:true}).click();
+ const base={r:100,L:180,d:200,rod:270} as Record<string,number>;
+ const pick=page.getByLabel('Part',{exact:true});
+ for(const p of parts.filter(q=>q.param)){
+  await pick.selectOption(p.id);
+  const group=page.getByRole('group',{name:p.changeLabel!});
+  await expect(group.getByRole('button')).toHaveCount(3);
+  for(const c of p.choices){
+   await group.getByRole('button',{name:c.label,exact:true}).click();
+   const now={...base,[p.param!]:c.value};
+   const run=cslRun({d:now.d!/1000,r:now.r!/1000,L:now.L!/1000,rodLength:now.rod!/1000,omega:Math.PI});
+   await expect(page.getByTestId('plant-stroke')).toHaveText((run.stroke*1000).toFixed(1)+' mm');
+   if('ratio' in run.timing)await expect(page.getByTestId('plant-ratio')).toHaveText(run.timing.ratio.toFixed(2));
+   await expect(group.getByRole('button',{name:c.label,exact:true})).toHaveAttribute('aria-pressed','true');
+  }
+  // back to the start value for the next part
+  await group.getByRole('button',{name:/\(start\)/}).click();
+ }
+});
+test('M05 Plant: the outcome gives the reason for the part just changed, Undo goes back, and the 2D Experiment keeps the case',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await page.getByLabel('Part',{exact:true}).selectOption('lever');
+ await page.getByRole('button',{name:'Lever 210 mm'}).click();
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return. The lever length sets the ram stroke (now 210 mm) but not the time ratio.');
+ await page.getByRole('button',{name:'Pause'}).click();
+ await expect(page.getByTestId('plant-undo')).toContainText('Undo (lever back to 180 mm)');
+ // the 2D Experiment shows the same case
+ await page.getByText('More',{exact:true}).click();
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page.getByTestId('try-shaper')).toBeVisible();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('shaper-numbers')).toContainText('210 mm');
+ await page.getByRole('link',{name:'Plant visit',exact:true}).click();
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await page.getByTestId('plant-undo').click();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('plant-stroke')).toHaveText('180.0 mm');
 });
