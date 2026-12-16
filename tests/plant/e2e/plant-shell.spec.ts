@@ -23,8 +23,20 @@ test('full rung renders a canvas with the shared stage', async ({ page }) => {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(url);
   await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
+  // The first load on a cold dev server in CI can take longer than 5 s; wait for the stage to report ready before measuring.
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
   await expect(page.locator('canvas')).toHaveCount(1);
-  await expect.poll(async () => (await page.locator('canvas').boundingBox())?.width ?? 0).toBeGreaterThan(200);
+  // Measure the canvas and the stage; if the canvas never gets a size, fail with what the page actually looked like.
+  const measure = () => page.evaluate(() => {
+    const canvas = document.querySelector('canvas')?.getBoundingClientRect();
+    const stage = document.querySelector('[data-testid=plant-stage]')!.getBoundingClientRect();
+    return { canvas: canvas ? { w: canvas.width, h: canvas.height } : null, stage: { w: stage.width, h: stage.height }, notice: document.querySelector('[data-testid=plant-notice]')?.textContent ?? '' };
+  });
+  try {
+    await expect.poll(async () => (await measure()).canvas?.w ?? 0, { timeout: 15000 }).toBeGreaterThan(200);
+  } catch (error) {
+    throw new Error(`Canvas stayed unsized: ${JSON.stringify(await measure())}`, { cause: error });
+  }
   expect(errors).toEqual([]);
 });
 
