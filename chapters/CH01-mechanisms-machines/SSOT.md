@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.7 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.8 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -277,6 +277,12 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - Experiment "Try the shaper": one handle (driver angle), the crank-radius choice (100, 80, 120 mm), Play, Reset, More, Next. Equal-time marks appear only during constant-speed playback and clear on any manual drag (V5). The one number in the entry observation, the time ratio, is the X1 exception justified in the M05 topic SSOT section 2B. Other M05 sections say they are not written; no content is invented.
 - The 3D Plant station, the what-if cards and the other topics are separate steps.
 
+**Pilot Plant station decisions (16 December 2026, step 3; preview only, nothing approved).**
+- M05 declares a Plant visit (`experiment?sub=plant`): one station, a code-built generic shaper (M05 topic SSOT 2C). No third-party asset, so PV12 needs no licence record.
+- The three what-if cards are the crank radii already chosen for the pilot (80, 100 start, 120 mm); the outcome is the model's time ratio after one full turn.
+- The station drives the crank clockwise so the cutting stroke is forward; the 2D Experiment keeps counter-clockwise. Open: reconcile.
+- Open: R1 to R8 acceptance review, part tapping, schematic inset, still-image captures, real-device frame rate, reference machine (OI-11) and devices (OI-12).
+
 ### M06 (1.6) Double-slider inversions
 
 - Objective `[Source]`: recognise how two sliding pairs can produce elliptical paths, reciprocation and rotary transmission.
@@ -515,3 +521,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.5 | 15 December 2026 | Companion plan reference corrected to 1.4. Statuses in C0.1, C0.2 and section 9 updated for master revision 0.10 (proposed). Owner instruction of 15 December 2026 added: no proprietary CAD licence; PV12 asset licence rule and decision 10 in section 9A. |
 | 0.6 | 16 December 2026 | Pilot decisions for M05 recorded under the owner's delegation (generic shaper, crank and slotted lever, preset d 200, r 100, L 180, rod 270, 30 rpm). Preview only; no approval or gate changed. |
 | 0.7 | 16 December 2026 | M05 pilot screen decisions recorded (step 2). Preview only; no approval or gate changed. |
+| 0.8 | 16 December 2026 | M05 Plant station decisions recorded (step 3). Preview only; no approval or gate changed. |
