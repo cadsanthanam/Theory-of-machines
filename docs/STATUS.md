@@ -79,3 +79,6 @@ Gate before merge stays the pull request checks. Cloudflare dashboard (owner): s
 ## Home budget measures the entry closure — 16 December 2026
 
 `scripts/verify-dist.mjs` now sums the gzip size of the entry closure only (assets referenced by `index.html` plus their static imports, `scripts/entry-closure.mjs`) against the 250 KiB home budget, and reports lazy chunks separately (`gzipLazy`, capped at 2 MiB gzip, the SSOT U7 extra-transfer target). Measured: preview home 123,626 B and lazy 25,308 B (the old all-assets sum was 148,800 B); production home 122,413 B, lazy 0. Needed before the first station imports the Plant shell, whose lazy 3D chunk is about 251.6 kB gzip. Covered by `tests/bootstrap/entry-closure.test.mjs`.
+## Branch inventory — 16 December 2026
+
+`docs/BRANCH_INVENTORY.md` groups every remote branch by what it supplies and sets the porting rules (no wholesale merges, provenance in each PR, statuses never upgraded). Deleting branches is proposed, not done; the owner decides.
