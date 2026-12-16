@@ -1,0 +1,11 @@
+{
+  // Review preview hosting on Cloudflare (static assets only, no Worker code, no secrets).
+  // Status: review preview, NOT final production; faculty review pending (see docs/STATUS.md).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tomm-virtual-lab",
+  "compatibility_date": "2026-12-08",
+  // Build the preview-mode artefact (reviewed topics included) and run the strict allowlist check in scripts/verify-dist.mjs.
+  "build": { "command": "TOMM_BUILD_MODE=preview npm run build" },
+  // Hash routes (#/...) need no single-page-app fallback, and a fallback would hide missing-asset errors.
+  "assets": { "directory": "./dist" }
+}

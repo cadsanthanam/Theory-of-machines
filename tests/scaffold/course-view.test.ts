@@ -15,7 +15,7 @@ it('searches titles and IDs case-insensitively without using candidate tasks',()
 });
 it('distinguishes only the authorized review from planned routes',()=>{
   expect(catalogue.every(t=>topicStatus(t,'production')==='Coming soon')).toBe(true);
-  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M03']:['M03']);
+  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M03','M05']:['M03']);
   expect(reviewHref('solve')).toBe('./review/m03/#solve');
 });
 it('does not silently alias unknown topics or sections',()=>{
@@ -32,5 +32,6 @@ it('adds a Plant visit link after Experiment only where a station is declared',(
   expect(seven.map(d=>d.key)).toEqual(['intro','concepts','experiment','plant','solve','assessment','summary']);
   expect(seven[3]).toEqual({key:'plant',label:'Plant visit',path:'/lab/M05/experiment?sub=plant'});
   expect(plantPath('M05')).toBe(seven[3]!.path);
-  expect(catalogue.some(t=>hasPlantVisit(t.id))).toBe(false);
+  // Only the owner-authorised pilot station exists, and only in the preview build.
+  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M05']:[]);
 });

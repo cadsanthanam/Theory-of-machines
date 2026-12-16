@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
+import { entryClosure } from './entry-closure.mjs';
 const root=resolve('dist'),sha=b=>createHash('sha256').update(b).digest('hex');
 const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -15,6 +16,9 @@ if(mode==='production'&&registry.includes('load: () => import('))throw new Error
 if(mode==='preview'&&!registry.includes('M01-links-joints/topic'))throw new Error('Missing authorized first-topic review');
 writeThirdPartyNotices(resolve(root,'third-party-notices.txt'));
 writeFileSync(resolve(root,'robots.txt'),'User-agent: *\nDisallow: /\n');
+// Review-preview hosting headers (read by Cloudflare static assets; ignored by GitHub Pages). Preview mode only; production mode emits none.
+const reviewHeaders='/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n';
+if(mode==='preview')writeFileSync(resolve(root,'_headers'),reviewHeaders);
 const legacy={'index.html':'fbc65bfb84c42061442aae4863b4b85ed31910f4','style.css':'d82192e5dab4f6fc1549a4c42aeac1f225e81c89','app.js':'a1cb4a76d46499ca4d487d258ef6a71c038772f9'};
 if(mode==='preview'){
   const destination=resolve(root,'review/m03');
@@ -36,7 +40,7 @@ function walk(dir){
     if(e.isDirectory()){walk(p);continue;}
     const name=relative(root,p).split(sep).join('/');
     const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2))$/.test(name);
-    const review=mode==='preview'&&(name==='.nojekyll'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
+    const review=mode==='preview'&&(name==='.nojekyll'||name==='_headers'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
     if(!common&&!review)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
     files.push({path:name,sha256:sha(bytes),bytes:bytes.length,gzipBytes:gzipSync(bytes).length});
@@ -46,10 +50,16 @@ walk(root);files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 const html=readFileSync(resolve(root,'index.html'),'utf8');
 const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
 if(!refs.length||refs.some(x=>!x.startsWith('./assets/')||!files.some(f=>f.path===x.slice(2))))throw new Error('Invalid relative build asset references');
-const gzipJsCss=files.filter(f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+// Home budget = entry closure only (what a first visit downloads). Lazy chunks (topics, the 3D Plant visit) are budgeted separately.
+const closure=entryClosure(html,p=>readFileSync(resolve(root,p),'utf8'));
+for(const p of closure)if(!files.some(f=>f.path===p))throw new Error('Entry closure names a missing file '+p);
+const jsCss=f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path);
+const gzipJsCss=files.filter(f=>jsCss(f)&&closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
+if(gzipLazy>2*1024*1024)throw new Error('Lazy JS/CSS budget exceeded (2 MiB gzip)');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,reviewCount,files},null,2)+'\n');
-console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,reviewCount}));
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,reviewCount,files},null,2)+'\n');
+console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,reviewCount}));
