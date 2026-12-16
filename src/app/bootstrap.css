@@ -61,3 +61,11 @@ main{min-width:0;padding:16px 20px 24px;scroll-margin-top:calc(var(--header-heig
 .brand{min-height:44px}.course-heading .icon-button,.rail a{width:44px;height:44px;min-height:44px}.course-family li a{min-height:44px}
 summary{display:list-item;box-sizing:border-box;min-height:44px;padding-block:10px;line-height:24px}
 .eyebrow a,.actions a,.app-footer a,.touch-link{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+/* Virtual plant visit: home panel, sidebar link and station map. */
+.home-plant{margin-top:16px}.plant-link{display:flex;margin:0 0 8px;font-weight:600}
+.plant-map{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px;max-width:640px}
+.plant-map li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.plant-number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--subtle,var(--stage));font-weight:700;flex:none}
+.plant-open .plant-number{background:var(--accent);color:var(--on-accent)}
+.plant-title{flex:1;min-width:0}.plant-status{font-size:14px;color:var(--muted)}.plant-soon .plant-title{color:var(--muted)}
+.plant-map .primary-link{display:inline-flex;align-items:center;min-height:44px}

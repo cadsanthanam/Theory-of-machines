@@ -1,4 +1,4 @@
-import { ChevronLeft,ChevronRight,BookOpen,Compass,Maximize,Minimize } from 'lucide-react';
+import { ChevronLeft,ChevronRight,BookOpen,Cog,Compass,Maximize,Minimize } from 'lucide-react';
 import {useFocusMode} from './focus-mode';
 import { Panel } from '../shared/ui/Panel';
 import { lazy,Suspense } from 'react';
@@ -13,6 +13,7 @@ import { ScaffoldShell } from './ScaffoldShell';
 import { CourseNav } from './CourseNav';
 import { destinations,findTopic,groupTopics,hasPlantVisit,isSection,plantPath,plantVisitLabel,reviewHref,sectionLabels,topicPath,topicStatus } from './course-view';
 import type { DestinationKey } from './course-view';
+import { availableStations,firstStationPath,plantMapPath,plantStations,stationPath } from './plant-visit';
 import type { PlantVisitComponent } from '../shared/plant/contract';
 import type { BuildInfo } from './build-info';
 
@@ -27,12 +28,21 @@ function Home({build}:{build:BuildInfo}){
       <div><p>Explore the principles of mechanisms, motion, gears, cams, friction, dynamics and vibrations through engineering diagrams, experiments and problem-solving.</p><p>Start with the basics, then explore mechanisms and machine elements. New lessons will be added as the course grows.</p><div className="actions"><Link className="primary-link" to="/topics">Browse course topics</Link><Link to={topicPath('M01')}>Start learning</Link>{build.mode==='preview'&&<Link to={topicPath('M03')}>Explore four-bar mechanisms</Link>}</div></div>
       <Panel title="Start with motion" className="home-start"><Compass className="mb-3 text-primary" size={28} aria-hidden="true"/><p>Learn how links and joints determine the motion of a mechanism.</p><Link className="primary-link" to={topicPath('M01')}>Links, joints and constrained motion</Link><output hidden data-testid="catalogue-count">{courseCatalogue.length}</output><output hidden data-testid="registry-count">{topicRegistry.length}</output></Panel>
     </div>
+    {firstStationPath()&&<Panel title="Virtual plant visit" className="home-plant"><Cog className="mb-3 text-primary" size={28} aria-hidden="true"/><p>Walk into a workshop, watch a machine run, look inside and change one part. Optional, and every topic is complete without it.</p><div className="actions"><Link className="primary-link" to={firstStationPath()!}>Start the plant visit</Link><Link to={plantMapPath}>See all stations</Link></div></Panel>}
     <h2>Course families</h2><div className="family-grid">{groupTopics(courseCatalogue).map(g=><section className="panel family-card" key={g.family}><h3 className="flex items-center gap-2"><BookOpen size={18} aria-hidden="true"/>{g.family}</h3><p>{g.topics.length} topics</p><Link to={topicPath(g.topics[0]!.id)}>View first topic</Link></section>)}</div>
     <output hidden data-testid="build-id">{build.buildId}</output>
   </>;
 }
+function PlantMap(){
+  if(availableStations().length===0)return <Recovery/>;
+  return <><p className="eyebrow">Virtual plant visit</p><h1>Visit the plant</h1>
+    <p>Watch a real machine work, look inside it, change one part and see what happens. The visit is optional: every topic is complete without it.</p>
+    <ol className="plant-map" aria-label="Plant stations">{plantStations.map(st=>{const path=stationPath(st),open=availableStations().includes(st);return <li key={st.number} className={open?'plant-open':'plant-soon'}><span className="plant-number" aria-hidden="true">{st.number}</span><span className="plant-title">Station {st.number}: {st.title}</span>{open&&path?<Link className="primary-link" to={path}>Enter the station</Link>:<span className="plant-status">Coming soon</span>}</li>;})}</ol>
+    <p className="muted">One station is open so far. Others open as each is approved.</p>
+    <div className="actions"><Link to="/topics">Skip the visit: browse course topics</Link></div></>;
+}
 function CataloguePage({build}:{build:BuildInfo}){
-  return <><h1>Course catalogue</h1><p>Find a topic by name or browse a subject area. Lessons marked Coming soon are not yet available.</p><div className="panel catalogue-panel"><CourseNav mode={build.mode} showAll/></div></>;
+  return <><h1>Course catalogue</h1><p>Find a topic by name or browse a subject area. Lessons marked Coming soon are not yet available.</p>{firstStationPath()&&<p><Link className="touch-link" to={plantMapPath}>Virtual plant visit: see the stations</Link></p>}<div className="panel catalogue-panel"><CourseNav mode={build.mode} showAll/></div></>;
 }
 function TopicSections({topic,section,plant,plantActive,canFocus}:{topic:CatalogueEntry;section:SectionId;plant:boolean;plantActive:boolean;canFocus:boolean}){
   const {focused,setFocused}=useFocusMode();
@@ -82,6 +92,7 @@ export function App({build}:{build:BuildInfo}){
   return <HashRouter><ScaffoldShell build={build}><Routes>
     <Route path="/" element={<Home build={build}/>}/>
     <Route path="/topics" element={<CataloguePage build={build}/>}/>
+    <Route path={plantMapPath} element={<PlantMap/>}/>
     <Route path="/lab/:id/:section" element={<TopicPage build={build}/>}/>
     <Route path="/notebook" element={build.mode==='preview'?<ReviewNotebook/>:<Information page="notebook"/>}/>
     <Route path="/help" element={<Information page="help"/>}/>
