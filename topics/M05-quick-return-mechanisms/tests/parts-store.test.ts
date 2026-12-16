@@ -83,10 +83,16 @@ describe('M05 plant session actions', () => {
     expect(s.get()).toEqual(startSnapshot);
   });
   it('a radius chosen in the 2D Experiment starts a new case: stale Undo history is dropped (Codex review of PR 23)', () => {
-    const s = fresh(); chooseValue(s, 'r', 120); // Plant visit: 100 -> 120, history [100]
+    const s = fresh(); chooseValue(s, 'rod', 310); chooseValue(s, 'r', 120); // Plant visit: rod 270 -> 310, crank 100 -> 120
     adoptFromExperiment(s, 80, 0.5);        // 2D Experiment: radius 80
-    expect(s.get()).toMatchObject({ r: 80, theta: 0.5, history: [] });
+    expect(s.get()).toMatchObject({ r: 80, theta: 0.5, history: [], last: 'r' });
     expect(undoChange(s)).toBeNull();       // Undo must not jump back to 100
+  });
+  it('a radius chosen in the 2D Experiment becomes the last change, so the outcome explains the crank and not an earlier rod change (Codex review of PR 28)', () => {
+    const s = fresh(); chooseValue(s, 'rod', 310);
+    expect(s.get().last).toBe('rod');
+    adoptFromExperiment(s, 80, 0);
+    expect(s.get().last).toBe('r');
   });
   it('the 2D Experiment moving only the angle keeps the Plant visit history', () => {
     const s = fresh(); chooseValue(s, 'r', 120);

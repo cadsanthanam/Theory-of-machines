@@ -50,11 +50,11 @@ export function undoChange(store: PlantStore): Change | null {
 }
 /**
  * The 2D Experiment's own choice of crank radius and angle. A new radius starts a new case, so Undo history from the Plant visit
- * (which refers to the old case) is dropped; an unchanged radius only moves the angle.
+ * (which refers to the old case) is dropped and the crank becomes the last change; an unchanged radius only moves the angle.
  */
 export function adoptFromExperiment(store: PlantStore, r: number, theta: number): void {
   const now = store.get();
-  store.set(now.r === r ? { theta } : { r, theta, history: [] });
+  store.set(now.r === r ? { theta } : { r, theta, history: [], last: 'r' }); // the crank is what changed last, so the outcome explains the crank
 }
 /** Select a part. A part behind the cover turns X-ray on so it can be seen (display only). */
 export function selectPart(store: PlantStore, id: PartId | null, hiddenByCover: readonly PartId[]): void {
