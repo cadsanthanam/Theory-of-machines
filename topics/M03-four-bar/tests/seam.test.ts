@@ -26,7 +26,9 @@ describe('M03 review findings on unreachable angles and non-finite input', () =>
     const x = inputOf(lengthSets[0].mm, 3), run = runOf(x);
     const edge = nearestReachable(run, 0)!;
     expect(edge / DEG).toBeCloseTo(21.78678929826181, 9);
-    const q = queryAt(x, edge);
+    // The screen keeps whole angles in degrees: the real round trip radians -> degrees -> radians must still land on the limit (review finding on PR 33).
+    const back = (edge / DEG) * DEG;
+    const q = queryAt(x, back);
     expect(q.status).toBe('event-limited');
     expect(Math.min(q.mu!, Math.PI - q.mu!)).toBeLessThan(1e-9); // coupler and output are collinear: a genuine limit
     expect(nearestReachable(run, 190 * DEG)! / DEG).toBeCloseTo(286.60154959902025, 9); // 190 is in the gap; 286.6 is nearer than 73.4

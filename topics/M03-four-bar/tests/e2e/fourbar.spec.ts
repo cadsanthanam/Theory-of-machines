@@ -58,4 +58,6 @@ test('M03 an unreachable handle angle stops at the real limit, where the links l
   await handle.fill('0');
   await expect(page.getByTestId('observation')).toContainText('The links line up here');
   await expect(handle).toHaveValue('22'); // the limit at 21.79 degrees, shown on the whole-degree handle
+  await page.getByText('More',{exact:true}).click();
+  await expect(page.getByTestId('fb-numbers')).toContainText('0.0°'); // the drawn pose is the aligned one (coupler and output in line), not the old pose
 });

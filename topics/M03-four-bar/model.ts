@@ -103,7 +103,8 @@ export function queryAt(x: FourBarInput, theta: number): Query {
   if (run.status === 'invalid-input' || !run.domain || !run.rolesMm) return { status: run.status === 'invalid-input' ? 'invalid-input' : 'infeasible' };
   const { g, a, b, c } = run.rolesMm, { domain } = run;
   if ((theta === 0 || theta === TAU) && g === a && b !== c) return { status: 'infeasible' };
-  if (!domain.intervals.some(([s, e]) => theta >= s && theta <= e)) return { status: 'infeasible' };
+  // An interval end is an exact stored event: an angle that is one rounding step off it (for example after a round trip through degrees) still belongs to the interval.
+  if (!domain.intervals.some(([s, e]) => (theta >= s || near(s, theta)) && (theta <= e || near(e, theta)))) return { status: 'infeasible' };
   const event = domain.events.find((ev) => near(ev.theta, theta) || (ev.theta === 0 && near(TAU, theta)));
   const A: Pt = [a * Math.cos(theta), a * Math.sin(theta)];
   if (event?.kind === 'coincident') return { status: 'underdetermined' };
