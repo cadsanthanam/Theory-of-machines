@@ -1,6 +1,6 @@
 # M05 — Quick-return mechanisms
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2-pilot | Status: draft (substantive T1 starter, incomplete; section 2A adds the scoped crank-and-slotted-lever pilot model contract) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
 
 Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
 
@@ -9,6 +9,26 @@ Catalogue source/priority N/R1 is provisional. Proposed prerequisites: M02,M04; 
 
 ## 2. Scientific model
 Proposed ownership: Own distinct crank-slotted lever and Whitworth geometry. Candidate core: Uniform driver time ratio equals ratio of stroke driver-angle magnitudes; derive distinct loops. Critical boundaries: Different topologies; zero stroke and actual output extrema. Derive in named SI frames with sign conventions. Complete per-mode input/output tables, default/step/ranges, valid domains and cross-field constraints, branches, invalid/singular/event recovery, bounded method, sampling and tolerances. Exact vs approximate explicitly distinguished. No duplicate upstream solver or renderer science.
+
+### 2A. Pilot model contract: crank and slotted lever only (16 December 2026, draft, preview only)
+
+Authority and scope. The owner delegated the pilot decisions on 16 December 2026 (chapter SSOT 0.6, "Pilot decisions"; chapter SSOT G3). This section is the topic-level contract for `model.ts` and its tests; it covers the crank and slotted lever (CSL) only. Whitworth, the Concepts, Solve and Assessment content, any screen and any release stay outside it. No faculty approval, source or rights gate is lifted: those remain open (chapter OI-05, OI-14).
+
+Provenance. The equations and tolerances below are condensed from the longer draft on branch `authoring/m05` (topic SSOT sections 2.1, 2.2, 2.4 and 5, commit `1470d2a`). That draft is the fuller record; where this section is silent the draft is not authoritative until ported.
+
+Conventions (`M05-xy-ccw-v1`). Origin O is the fixed slot pivot, +x right along the horizontal ram guide, +y up, driver angle theta CCW from +x, SI metres and radians. C = (0, d). Crank pin B = C + r(cos theta, sin theta). Slot centreline is the ray O to B; the rod pin P lies on that ray at fixed distance L from O (not at B). The ram guide is the line y = L. The rod PR has fixed length l and the right-hand assembly is selected explicitly (R_x greater than P_x). Constant driver speed omega.
+
+Inputs and domain (inclusive): d 0.020 to 0.500 m, r 0 to 0.400 m, L 0.020 to 0.300 m, rod l 0.022 to 0.900 m, omega pi/3 to 4 pi rad/s (10 to 120 rpm). Also r/d is 0 or within 0.01 to 0.8, and 1.1 L at most l at most 3 L. Values outside the domain, non-finite or non-numeric are rejected with a reason; nothing is clamped.
+
+Equations. rho = |OB| = sqrt(d^2 + r^2 + 2 d r sin theta); u = B/rho; P = L u; R = (x, L) with x = P_x + sqrt(l^2 - (L - P_y)^2). With k = r/d and alpha = asin k: the ram reverses exactly where the slot is tangent to the driver circle, x_min = H - L k, x_max = H + L k, stroke S = 2 L k, H = sqrt(l^2 - g^2), g = L k^2 / (1 + sqrt(1 - k^2)). Reversal angles theta_max = 2 pi - alpha (ram at x_max) and theta_min = pi + alpha (ram at x_min). Cutting runs from theta_max across theta = 0 to theta_min (driver angle pi + 2 alpha, ram moving toward -x); return runs from theta_min to theta_max (pi - 2 alpha, toward +x). Time ratio Q = (pi + 2 alpha)/(pi - 2 alpha), cutting time (pi + 2 alpha)/omega, return time (pi - 2 alpha)/omega, mean speeds S over those times. Inverse design: k = sin((pi/2)(Q - 1)/(Q + 1)), r = d k, then validated against the domain. Zero crank radius is a valid stationary pose with no distinct strokes; stroke timing, angles and reversals are reported as absent with the reason "No distinct strokes at zero crank radius", never as zero.
+
+Queries. theta must lie in [0, 2 pi]; out-of-range queries are rejected, not wrapped. Evaluation is closed form, O(1), no root search; there is no renderer-owned solver and no second clock.
+
+Acceptance tolerances (from the draft): positions and lengths 1e-10 m absolute plus 1e-8 relative; times 1e-10 s plus 1e-8 relative; angles 1e-9 rad plus 1e-8 relative; ratio 1e-10 plus 1e-8 relative; mean velocities 1e-9 m/s plus 1e-8 relative; closure residuals 1e-9 (normalised). The tests use these.
+
+Verification. `tests/model.test.ts` compares the model with independent cross-check rows F-C0 to F-C5 and F-C8 (`tests/reference-csl.json`, Python with NumPy, SciPy and mpmath, recorded on `authoring/m05`), checks closure residuals over 720 samples, phase labels, rejection of out-of-range queries, and the pilot preset (d 0.200, r 0.100, L 0.180, l 0.270, 30 rpm; ratio 2; r 0.080 gives 1.71 and r 0.120 gives 2.39). The reference rows are an independent calculation, not a human review.
+
+Still open: source rights for any figure or problem (OI-14), the Whitworth stroke dimension (OI-05), faculty approval of every M05 number and figure, and approval to leave preview.
 
 ## 3. Six-section learning design
 Introduction: authentic application and driving task above.
