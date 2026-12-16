@@ -31,7 +31,8 @@ test('M03 a limited input stops at its limit and says so; More shows the length 
   const start=+(await handle.inputValue());
   await handle.fill('0');
   await expect(page.getByTestId('observation')).toContainText('as far as the handle can go');
-  expect(+(await handle.inputValue())).toBe(start); // the refused angle was not applied
+  expect(+(await handle.inputValue())).not.toBe(0); // the refused angle was not applied: the handle stopped at the limit
+  expect(+(await handle.inputValue())).not.toBe(start); // and the linkage moved to it (review finding on PR 31)
   await page.getByText('More',{exact:true}).click();
   await expect(page.getByTestId('fb-sl')).toHaveText('30 + 80 = 110 mm');
   await expect(page.getByTestId('fb-pq')).toHaveText('60 + 70 = 130 mm');
@@ -49,4 +50,14 @@ test('M03 Play turns the crank, and a hidden tab is not needed to pause it',asyn
   const paused=+(await handle.inputValue());
   await page.waitForTimeout(300);
   expect(+(await handle.inputValue())).toBe(paused);
+});
+test('M03 an unreachable handle angle stops at the real limit, where the links line up',async({page})=>{
+  if(mode!=='preview')return;
+  await page.getByLabel('Fixed link',{exact:true}).selectOption('3'); // 70 mm fixed in the first set: reachable arcs 21.8 to 73.4 and 286.6 to 338.2 degrees
+  const handle=page.getByLabel('Handle: input angle');
+  await handle.fill('0');
+  await expect(page.getByTestId('observation')).toContainText('The links line up here');
+  await expect(handle).toHaveValue('22'); // the limit at 21.79 degrees, shown on the whole-degree handle
+  await page.getByText('More',{exact:true}).click();
+  await expect(page.getByTestId('fb-numbers')).toContainText('0.0°'); // the drawn pose is the aligned one (coupler and output in line), not the old pose
 });
