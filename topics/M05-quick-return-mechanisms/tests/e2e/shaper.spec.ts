@@ -66,3 +66,18 @@ test('M05 sections without content say so honestly',async({page})=>{
  await page.goto('/Theory-of-machines/#/lab/M05/solve');
  await expect(page.getByRole('heading',{name:'Draft: not written yet'})).toBeVisible();
 });
+test('M05 a hidden tab pauses playback at once',async({page})=>{
+ if(!await open(page))return;
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Pause'})).toBeVisible();
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));});
+ await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
+});
+test('M05 stage labels stay at least 12 px rendered at 320 px',async({page})=>{
+ if(mode!=='preview')return;
+ await page.setViewportSize({width:320,height:640});
+ await open(page);
+ const sizes=await page.locator('svg.shaper-stage text').evaluateAll(n=>n.map(e=>e.getBoundingClientRect().height));
+ expect(sizes.length).toBeGreaterThan(0);
+ for(const h of sizes)expect(h).toBeGreaterThanOrEqual(12);
+});

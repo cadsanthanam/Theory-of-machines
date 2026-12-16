@@ -35,14 +35,21 @@ const VB={x:-180,y:-40,w:600,h:400};
 const X=(v:number)=>v-VB.x,Y=(v:number)=>VB.h+VB.y-v;
 const seg=(a:{x:number;y:number},b:{x:number;y:number})=>`M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}`;
 
+const MIN_LABEL_PX=12; // rendered label minimum (chapter SSOT U2)
 function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlySet<number>}){
+ // Labels are sized from the measured drawing scale so they stay at least 12 CSS px at any width.
+ const svg=useRef<SVGSVGElement>(null),[scale,setScale]=useState(1);
+ useEffect(()=>{const node=svg.current;if(!node||typeof ResizeObserver==='undefined')return;
+  const observer=new ResizeObserver(([entry])=>{const r=entry?.contentRect;if(r&&r.width>0&&r.height>0)setScale(Math.min(r.width/VB.w,r.height/VB.h));});
+  observer.observe(node);return()=>observer.disconnect();},[]);
+ const label=Math.max(MIN_LABEL_PX/scale,12);
  const p=cslPose(run,theta),at=(q:{x:number;y:number})=>({x:mm(q.x),y:mm(q.y)});
  const O=at(p.O),C=at(p.C),B=at(p.B),P=at(p.P),R=at(p.R),L=mm(run.params.L),rho=mm(p.slotDistance);
  // The slotted lever is a bar from O through the slot pivot, a little beyond the block at B.
  const reach=Math.max(rho,L)+22,tip={x:reach*Math.cos(p.slotAngle),y:reach*Math.sin(p.slotAngle)};
  const guideY=L,half=36,rMm=mm(run.params.r);
- const ground=(q:{x:number;y:number},name:string)=><g key={name}><path d={`M${X(q.x)-14} ${Y(q.y)+24}L${X(q.x)} ${Y(q.y)}L${X(q.x)+14} ${Y(q.y)+24}Z`} fill="var(--surface)" stroke="var(--ground)" strokeWidth="2"/><circle cx={X(q.x)} cy={Y(q.y)} r="5" fill="var(--ground)"/><text x={X(q.x)+20} y={Y(q.y)+(name==='O'?20:-14)}>{name}</text></g>;
- return <svg className="shaper-stage" viewBox={`0 0 ${VB.w} ${VB.h}`} role="img" aria-label="Shaper drive: a crank turns about a fixed pivot and drives a slotted lever, which pushes a ram along a horizontal guide through a connecting rod.">
+ const ground=(q:{x:number;y:number},name:string)=><g key={name}><path d={`M${X(q.x)-14} ${Y(q.y)+24}L${X(q.x)} ${Y(q.y)}L${X(q.x)+14} ${Y(q.y)+24}Z`} fill="var(--surface)" stroke="var(--ground)" strokeWidth="2"/><circle cx={X(q.x)} cy={Y(q.y)} r="5" fill="var(--ground)"/><text fontSize={label} x={X(q.x)+20} y={Y(q.y)+(name==='O'?20:-14)}>{name}</text></g>;
+ return <svg ref={svg} className="shaper-stage" viewBox={`0 0 ${VB.w} ${VB.h}`} role="img" aria-label="Shaper drive: a crank turns about a fixed pivot and drives a slotted lever, which pushes a ram along a horizontal guide through a connecting rod.">
   <defs><pattern id="shaper-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--grid)"/></pattern></defs>
   <rect width={VB.w} height={VB.h} fill="url(#shaper-grid)"/>
   {/* ram guide and the equal-time marks beside it */}
@@ -58,8 +65,6 @@ function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlySet<numb
   <circle cx={X(B.x)} cy={Y(B.y)} r="8" fill="var(--moving)"/>
   <circle cx={X(P.x)} cy={Y(P.y)} r="6" fill="var(--surface)" stroke="var(--output)" strokeWidth="3"/>
   {ground(O,'O')}{ground(C,'C')}
-  {/* key: fixed corner, so no label can collide with the moving parts; mark entries appear with the marks */}
-  <g aria-hidden="true">{[['var(--moving)','Crank','bar'],['var(--coupler)','Slotted lever','bar'],['var(--output)','Rod and ram','bar'],...(marks.size?[['var(--marker)','Mark: cutting stroke','fill'],['var(--marker)','Mark: return stroke','ring']]:[])].map(([c,n,k],i)=><g key={n}>{k==='bar'?<rect x="410" y={266+i*24} width="16" height="10" rx="3" fill={c}/>:<circle cx="418" cy={271+i*24} r="5" fill={k==='fill'?c:'var(--surface)'} stroke={c} strokeWidth="2"/>}<text x="434" y={276+i*24}>{n}</text></g>)}</g>
  </svg>;
 }
 
@@ -84,6 +89,8 @@ export function TryShaper(){
   id=requestAnimationFrame(frame);
   return()=>cancelAnimationFrame(id);
  },[playing,run]);
+ // A hidden tab pauses at once, not on the next animation frame (browsers stop those while hidden).
+ useEffect(()=>{const hide=()=>{if(document.hidden)setPlaying(false);};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide);},[]);
  const clear=()=>setMarks(new Set());
  const choose=(r:number)=>{setPlaying(false);setR(r);set(0);clear();setTouched(false);};
  const reset=()=>{setPlaying(false);set(0);clear();setTouched(false);};
@@ -94,6 +101,7 @@ export function TryShaper(){
  return <section className="try-shaper" data-testid="try-shaper" aria-label="Try the shaper">
   <p className="try-instruction">{instruction}</p>
   <Stage run={run} theta={theta} marks={marks}/>
+  <ul className="shaper-key" aria-label="Key">{[['crank','Crank'],['lever','Slotted lever'],['rod','Rod and ram'],...(marks.size?[['cut','Mark: cutting stroke'],['ret','Mark: return stroke']]:[])].map(([k,n])=><li key={k}><i className={'key-'+k} aria-hidden="true"/>{n}</li>)}</ul>
   <div className="try-handle"><label><span className="try-cue" aria-hidden={touched}>{touched?'':'Drag me'}</span>
    <input type="range" min={0} max={360} step={1} value={deg} aria-label="Handle: crank angle" aria-valuetext={deg+' degrees, '+(pose.phase==='cutting'?'cutting':pose.phase==='returning'?'returning':'at the end of a stroke')}
     onChange={e=>drag(+e.target.value)} onKeyDown={e=>{if(e.key===' '){e.preventDefault();toggle();}}}/></label></div>
