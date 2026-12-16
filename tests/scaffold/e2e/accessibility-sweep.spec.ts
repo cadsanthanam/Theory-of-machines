@@ -2,32 +2,33 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
 
-// Sweep: every M01 section x light/dark x 1366/390/320 px.
+// Sweep: every section of the preview topics M01 and M05 x light/dark x 1366/390/320 px.
 // Checks axe (WCAG 2.x A/AA rules), target size (chapter SSOT X9: 44x44 CSS px) and horizontal overflow.
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
+const topics=['M01','M05'];
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const viewports=[{name:'desktop',width:1366,height:768},{name:'mobile',width:390,height:844},{name:'narrow',width:320,height:640}];
 const themes=['light','dark'] as const;
 
 for(const vp of viewports)for(const theme of themes){
  test(`accessibility sweep ${vp.name} ${theme}`,async({browser})=>{
-  test.skip(mode!=='preview','M01 lesson sections exist only in the preview build');
-  test.setTimeout(120000);
+  test.skip(mode!=='preview','Preview lesson sections exist only in the preview build');
+  test.setTimeout(180000);
   const context=await browser.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:theme});
   const page=await context.newPage();
   const problems:string[]=[];
-  for(const section of sections){
-   await page.goto(`/Theory-of-machines/#/lab/M01/${section}`);
+  for(const topic of topics)for(const section of sections){
+   await page.goto(`/Theory-of-machines/#/lab/${topic}/${section}`);
    await page.waitForSelector('[data-testid=lesson-content]');
    if(section==='experiment')await page.getByText('More',{exact:true}).click(); // open the details so their controls are measured
    const axe=await new AxeBuilder({page}).analyze();
-   for(const v of axe.violations)problems.push(`${section}: axe ${v.id} x${v.nodes.length}`);
+   for(const v of axe.violations)problems.push(`${topic} ${section}: axe ${v.id} x${v.nodes.length}`);
    const small=await page.evaluate(()=>[...document.querySelectorAll('button,a[href],select,input:not([type=hidden]),summary')].filter(e=>{
     const r=e.getBoundingClientRect(),st=getComputedStyle(e);
     return r.width>0&&r.height>0&&st.visibility!=='hidden'&&(r.width<44||r.height<44)&&!e.closest('.sr-only');
    }).map(e=>`${(e.getAttribute('aria-label')||e.textContent||e.tagName).trim().slice(0,30)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
-   for(const s of small)problems.push(`${section}: target under 44 px: ${s}`);
-   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))problems.push(`${section}: horizontal overflow`);
+   for(const s of small)problems.push(`${topic} ${section}: target under 44 px: ${s}`);
+   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))problems.push(`${topic} ${section}: horizontal overflow`);
   }
   await context.close();
   expect(problems).toEqual([]);

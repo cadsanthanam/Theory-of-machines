@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.6 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.7 | 16 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -272,6 +272,11 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - Reference machine and reference devices (OI-11, OI-12): still open. The pilot uses a code-built generic shaper; any claim about a named real machine waits for a source. The earlier textbook-style problem numbers (d = 300, r = 120, ratio 1.71) stay as Solved-problem material and are separate from the preset above.
 - Still open and marked so in the pilot: source rights (OI-14), the Whitworth stroke dimension (OI-05), faculty approval of every M05 figure and number.
 
+**Pilot screen decisions (16 December 2026, step 2; preview only, nothing approved).**
+- M05 joins M01 as an owner-authorised draft in the preview build only (`REVIEW_AUTHORIZED` in the catalogue generator). Production still lists no draft topic.
+- Experiment "Try the shaper": one handle (driver angle), the crank-radius choice (100, 80, 120 mm), Play, Reset, More, Next. Equal-time marks appear only during constant-speed playback and clear on any manual drag (V5). The one number in the entry observation, the time ratio, is the X1 exception justified in the M05 topic SSOT section 2B. Other M05 sections say they are not written; no content is invented.
+- The 3D Plant station, the what-if cards and the other topics are separate steps.
+
 ### M06 (1.6) Double-slider inversions
 
 - Objective `[Source]`: recognise how two sliding pairs can produce elliptical paths, reciprocation and rotary transmission.
@@ -509,3 +514,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.4 | 15 December 2026 | Sign-off version. Owner decisions recorded in section 9A (nine items approved, eight of them in principle pending the master revision). Chapter summary page added as section 5A with AM-17. N7, G2, G3, OI-18 and C0.1 updated. Master v0.9 unchanged; no gate lifted. |
 | 0.5 | 15 December 2026 | Companion plan reference corrected to 1.4. Statuses in C0.1, C0.2 and section 9 updated for master revision 0.10 (proposed). Owner instruction of 15 December 2026 added: no proprietary CAD licence; PV12 asset licence rule and decision 10 in section 9A. |
 | 0.6 | 16 December 2026 | Pilot decisions for M05 recorded under the owner's delegation (generic shaper, crank and slotted lever, preset d 200, r 100, L 180, rod 270, 30 rpm). Preview only; no approval or gate changed. |
+| 0.7 | 16 December 2026 | M05 pilot screen decisions recorded (step 2). Preview only; no approval or gate changed. |
