@@ -238,3 +238,25 @@ test('M05 Plant: the outcome gives the reason for the part just changed, Undo go
  await page.getByText('More',{exact:true}).click();
  await expect(page.getByTestId('plant-stroke')).toHaveText('180.0 mm');
 });
+
+// ---- Realism (plan phase 3): real part shapes stay inside a render budget and release what they build ----
+test('M05 Plant: the detailed machine stays within its render budget and does not leak geometry when the case changes',async({page})=>{
+ test.setTimeout(90000);
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const cost=async()=>JSON.parse(await page.locator('canvas').getAttribute('data-cost')??'{}') as {calls:number;triangles:number;geometries:number};
+ await expect.poll(async()=>(await cost()).calls).toBeGreaterThan(10); // the first frame is empty while the scene loads
+ const first=await cost();
+ expect(first.calls,'draw calls').toBeLessThanOrEqual(80);
+ expect(first.triangles,'triangles').toBeLessThanOrEqual(150000);
+ const pick=page.getByLabel('Part',{exact:true});
+ // Rebuild the case-dependent parts (lever, rod, wheel pin) several times.
+ for(const [part,label] of [['crank','Crank 120 mm'],['lever','Lever 210 mm'],['rod','Rod 310 mm'],['frame','Pivots 240 mm apart'],['crank','Crank 80 mm'],['lever','Lever 150 mm'],['rod','Rod 240 mm'],['frame','Pivots 160 mm apart']] as const){
+  await pick.selectOption(part);
+  await page.getByRole('button',{name:label,exact:true}).click();
+ }
+ await page.waitForTimeout(500);
+ const later=await cost();
+ expect(later.geometries,'geometries after eight rebuilds').toBeLessThanOrEqual(first.geometries+2);
+ expect(later.calls).toBeLessThanOrEqual(80);
+});
