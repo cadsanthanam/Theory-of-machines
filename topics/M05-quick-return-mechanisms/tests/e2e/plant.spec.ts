@@ -162,9 +162,12 @@ test('M05 Plant poster rung: tapping the schematic picks a part with 44 px targe
  }));
  for(const width of [1100,320]){
   await page.setViewportSize({width,height:900});
-  const targets=await measure();
-  expect(targets.map(t=>t.id).sort()).toEqual(['crank','lever','ram','rod']);
-  for(const t of targets){expect(t.w,t.id+' width at '+width).toBeGreaterThanOrEqual(43.5);expect(t.h,t.id+' height at '+width).toBeGreaterThanOrEqual(43.5);}
+  // The stage re-measures its scale after a resize, so poll until the grown targets settle (bounded).
+  await expect.poll(async()=>{
+   const targets=await measure();
+   return targets.length===4&&targets.every(t=>t.w>=43.5&&t.h>=43.5);
+  },{message:'poster targets at '+width,timeout:10000}).toBe(true);
+  expect((await measure()).map(t=>t.id).sort()).toEqual(['crank','lever','ram','rod']);
  }
  await page.setViewportSize({width:1280,height:720});
  await page.locator('[data-part="rod"]').dispatchEvent('click');
