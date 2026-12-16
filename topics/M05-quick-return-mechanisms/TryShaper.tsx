@@ -7,7 +7,7 @@ import {ArrowRight,Pause,Play,RotateCcw} from 'lucide-react';
 import {Button} from '../../src/shared/ui/Button';
 import {cslPose,cslRun} from './model';
 import type {CslParams,CslRun} from './model';
-import {shaperSession} from './plantStore';
+import {adoptFromExperiment,shaperSession} from './plantStore';
 import type {PartId} from './parts';
 
 // Pilot preset (chapter SSOT 0.6): d 200, L 180, rod 270 mm, 30 rpm. The crank radius is the one thing the learner can change.
@@ -67,7 +67,7 @@ export function Stage({run,theta,marks,selected=null,onSelect}:{run:CslRun;theta
   {rMm>0&&<circle cx={X(C.x)} cy={Y(C.y)} r={rMm} fill="none" stroke="var(--grid)" strokeWidth="2" strokeDasharray="6 5"/>}
   <g {...pick('lever')} opacity={fade('lever')}><path d={seg(O,tip)} stroke="var(--coupler)" strokeWidth={selected==='lever'?13:9} strokeLinecap="round"/>{hitLine('lever',O,tip)}</g>
   <g {...pick('rod')} opacity={fade('rod')}><path d={seg(P,R)} stroke="var(--output)" strokeWidth={selected==='rod'?10:6} strokeLinecap="round"/>{hitLine('rod',P,R)}<circle cx={X(P.x)} cy={Y(P.y)} r="6" fill="var(--surface)" stroke="var(--output)" strokeWidth="3"/></g>
-  <g {...pick('ram')} opacity={fade('ram')}><rect x={X(R.x)-half} y={Y(R.y)-half/2} width={2*half} height={Math.max(half,onSelect?target:0)} rx="4" fill={selected==='ram'?'var(--subtle)':'var(--surface)'} stroke="var(--output)" strokeWidth={selected==='ram'?7:4} transform={onSelect&&target>half?`translate(0 ${-(target-half)/2})`:undefined}/></g>
+  <g {...pick('ram')} opacity={fade('ram')}><rect x={X(R.x)-half} y={Y(R.y)-half/2} width={2*half} height={half} rx="4" fill={selected==='ram'?'var(--subtle)':'var(--surface)'} stroke="var(--output)" strokeWidth={selected==='ram'?7:4}/>{onSelect&&<rect data-hit="ram" x={X(R.x)-Math.max(half,target/2)} y={Y(R.y)-Math.max(half/2,target/2)} width={2*Math.max(half,target/2)} height={2*Math.max(half/2,target/2)} fill="transparent"/>}</g>
   <g {...pick('crank')} opacity={fade('crank')}><path d={seg(C,B)} stroke="var(--moving)" strokeWidth={selected==='crank'?11:7} strokeLinecap="round"/>{hitLine('crank',C,B)}<circle cx={X(B.x)} cy={Y(B.y)} r="8" fill="var(--moving)"/></g>
   <g {...pick('frame')} opacity={fade('frame')}>{ground(O,'O')}{ground(C,'C')}</g>
  </svg>;
@@ -77,7 +77,7 @@ export function TryShaper(){
  const [rMm,setR]=useState<number>(()=>shaperSession.get().r),[theta,setTheta]=useState(()=>shaperSession.get().theta),[playing,setPlaying]=useState(false),[touched,setTouched]=useState(false),[marks,setMarks]=useState<ReadonlySet<number>>(()=>new Set());
  const run=useMemo(()=>cslRun(paramsFor(rMm)),[rMm]),thetaRef=useRef(theta);
  // The case and the angle are kept in the shared page session (chapter SSOT N6, X3), so the Plant visit shows the same case.
- useEffect(()=>{shaperSession.set({r:rMm,theta});},[rMm,theta]);
+ useEffect(()=>{adoptFromExperiment(shaperSession,rMm,theta);},[rMm,theta]);
  const set=(t:number)=>{thetaRef.current=t;setTheta(t);};
  // Entry is paused (X8). Playback runs at the model's constant speed, so marks are equal-time (V5).
  useEffect(()=>{

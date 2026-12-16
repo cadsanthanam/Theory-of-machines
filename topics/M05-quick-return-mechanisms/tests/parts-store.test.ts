@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createPlantStore, chooseRadius, HISTORY_LIMIT, resetStation, selectPart, startSnapshot, undoRadius } from '../plantStore';
+import { adoptFromExperiment, createPlantStore, chooseRadius, HISTORY_LIMIT, resetStation, selectPart, startSnapshot, undoRadius } from '../plantStore';
 import { hiddenByCover, partById, partIds, partLook, parts } from '../parts';
 
 const fresh = () => createPlantStore(startSnapshot);
@@ -68,5 +68,16 @@ describe('M05 plant session actions', () => {
   });
   it('the crank choices include the start radius', () => {
     expect(partById('crank').choices.map(c => c.value)).toContain(startSnapshot.r);
+  });
+  it('a radius chosen in the 2D Experiment starts a new case: stale Undo history is dropped (Codex review of PR 23)', () => {
+    const s = fresh(); chooseRadius(s, 120); // Plant visit: 100 -> 120, history [100]
+    adoptFromExperiment(s, 80, 0.5);        // 2D Experiment: radius 80
+    expect(s.get()).toMatchObject({ r: 80, theta: 0.5, history: [] });
+    expect(undoRadius(s)).toBeNull();       // Undo must not jump back to 100
+  });
+  it('the 2D Experiment moving only the angle keeps the Plant visit history', () => {
+    const s = fresh(); chooseRadius(s, 120);
+    adoptFromExperiment(s, 120, 1);
+    expect(s.get()).toMatchObject({ r: 120, theta: 1, history: [100] });
   });
 });

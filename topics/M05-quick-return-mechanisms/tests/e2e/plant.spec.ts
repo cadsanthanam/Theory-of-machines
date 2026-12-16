@@ -154,9 +154,19 @@ test('M05 Plant poster rung: tapping the schematic picks a part with 44 px targe
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,id:string,...rest:unknown[]){return /webgl/.test(id)?null:(original as (...a: unknown[])=>unknown).call(this,id,...rest);} as typeof original;});
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-rung','poster');
- const widths=await page.locator('[data-hit]').evaluateAll(nodes=>nodes.map(n=>{const path=n as SVGGeometryElement;return (path.getScreenCTM()?.a??0)*parseFloat(getComputedStyle(path).strokeWidth);}));
- expect(widths.length).toBe(3);
- for(const w of widths)expect(w).toBeGreaterThanOrEqual(43.5);
+ // Every poster target is at least 44 CSS px in both directions at this width and at a narrow one (U6).
+ const measure=()=>page.locator('[data-hit]').evaluateAll(nodes=>nodes.map(n=>{
+  const el=n as SVGGraphicsElement,scale=el.getScreenCTM()?.a??0;
+  if(el.tagName==='rect'){return {id:el.getAttribute('data-hit'),w:scale*parseFloat(el.getAttribute('width')??'0'),h:scale*parseFloat(el.getAttribute('height')??'0')};}
+  const stroke=scale*parseFloat(getComputedStyle(el).strokeWidth);return {id:el.getAttribute('data-hit'),w:stroke,h:stroke};
+ }));
+ for(const width of [1100,320]){
+  await page.setViewportSize({width,height:900});
+  const targets=await measure();
+  expect(targets.map(t=>t.id).sort()).toEqual(['crank','lever','ram','rod']);
+  for(const t of targets){expect(t.w,t.id+' width at '+width).toBeGreaterThanOrEqual(43.5);expect(t.h,t.id+' height at '+width).toBeGreaterThanOrEqual(43.5);}
+ }
+ await page.setViewportSize({width:1280,height:720});
  await page.locator('[data-part="rod"]').dispatchEvent('click');
  await expect(role(page)).toContainText('Connecting rod.');
  await page.locator('[data-part="crank"]').dispatchEvent('click');

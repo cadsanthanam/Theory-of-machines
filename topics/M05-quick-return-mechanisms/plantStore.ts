@@ -40,6 +40,14 @@ export function undoRadius(store: PlantStore): number | null {
   store.set({ r: previous, theta: 0, history: history.slice(0, -1) });
   return previous;
 }
+/**
+ * The 2D Experiment's own choice of crank radius and angle. A new radius starts a new case, so Undo history from the Plant visit
+ * (which refers to the old case) is dropped; an unchanged radius only moves the angle.
+ */
+export function adoptFromExperiment(store: PlantStore, r: number, theta: number): void {
+  const now = store.get();
+  store.set(now.r === r ? { theta } : { r, theta, history: [] });
+}
 /** Select a part. A part behind the cover turns X-ray on so it can be seen (display only). */
 export function selectPart(store: PlantStore, id: PartId | null, hiddenByCover: readonly PartId[]): void {
   const needsXray = id !== null && hiddenByCover.includes(id) && !store.get().xray;
