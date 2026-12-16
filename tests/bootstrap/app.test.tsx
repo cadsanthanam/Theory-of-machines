@@ -14,7 +14,7 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeTruthy();
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
-  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'3':'0');
+  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'5':'0');
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
@@ -31,12 +31,13 @@ it('renders planned assessment without scientific inputs or grading',()=>{
   expect(screen.getByTestId('topic-placeholder').querySelector('input,button,select,textarea,canvas')).toBeNull();
   expect(localStorage.length).toBe(0);
 });
-it('exposes the frozen M03 review link only in preview mode',()=>{
+it('exposes the frozen M03 review link only in preview mode',async()=>{
   window.location.hash='#/lab/M03/experiment';
   const first=render(<App build={build}/>);
   expect(screen.queryByTestId('legacy-review-link')).toBeNull();first.unmount();
   render(<App build={{...build,mode:'preview'}}/>);
-  expect(screen.getByTestId('legacy-review-link').getAttribute('href')).toBe('./review/m03/#experiment');
+  // In the preview build M03 has a lazy lesson that carries the link (inside More); without it the placeholder carries it.
+  expect((await screen.findByTestId('legacy-review-link')).getAttribute('href')).toBe('./review/m03/#experiment');
   expect(screen.getByTestId('topic-status').textContent).toBe('Preview');
 });
 it('shows no Plant visit link and recovers from sub=plant where no station is declared',()=>{

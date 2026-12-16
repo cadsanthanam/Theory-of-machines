@@ -1,6 +1,9 @@
 import {test,expect as baseExpect} from '@playwright/test';
 import type {Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
+import {cslRun} from '../../model';
+import {parts} from '../../parts';
 const mode=(JSON.parse(readFileSync('dist/build-info.json','utf8')) as {mode:string}).mode;
 // Software WebGL on a shared runner is slow: allow time for the 3D code and a full turn at 30 rpm.
 const expect=baseExpect.configure({timeout:30000});
@@ -18,11 +21,13 @@ test('M05 Plant station opens paused with the five controls and three choices',a
  await expect(station.locator('.try-instruction')).toHaveCount(1);
  await expect(page.getByTestId('plant-outcome')).toHaveText('');
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
- // PV3: Play/Pause, Reset, X-ray, More, Next, plus at most three what-if choices.
+ // PV3: Play/Pause, Reset, X-ray, More, Next, plus the Part selector and at most three what-if choices.
  const controls=station.locator('button,select,a[href],summary');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(8);
+ expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(9);
  await expect(station.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
+ await expect(page.getByTestId('plant-undo')).toHaveCount(0);
+ await expect(page.getByTestId('plant-role')).toHaveText('Tap a part of the machine, or pick one here, to see what it does.');
 });
 test('M05 Plant station: a full turn gives the model outcome, a what-if changes it, X-ray is display only',async({page})=>{
  await page.goto(url);
@@ -83,4 +88,175 @@ test('M05 the same case and angle carry between the 2D Experiment and the Plant 
  // and back: the handle still shows the angle set in the 2D view
  await page.getByRole('link',{name:'Experiment',exact:true}).click();
  await expect(page.getByRole('slider',{name:'Handle: crank angle'})).toHaveValue('90');
+});
+
+// ---- Part picking (plan phase 1): pointer, touch-size, keyboard, Undo, poster ----
+const role=(page:Page)=>page.getByTestId('plant-role');
+type Probe=Record<string,{x:number;y:number;px:number|null}>;
+const probe=async(page:Page):Promise<Probe>=>JSON.parse(await page.locator('canvas').getAttribute('data-parts')??'{}') as Probe;
+// The canvas must be in view and settled before a click: react-three-fiber re-measures the canvas offset after a scroll (debounced),
+// so a click made while it is still scrolling is tested against a stale position. Each attempt is bounded; a real miss still fails.
+const clickPart=async(page:Page,id:string,name:string)=>{
+ for(let attempt=0;attempt<3;attempt++){
+  await page.locator('canvas').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const p=(await probe(page))[id];expect(p,'probe for '+id).toBeTruthy();
+  await page.locator('canvas').click({position:{x:p!.x,y:p!.y}});
+  try{await baseExpect(role(page)).toContainText(name,{timeout:5000});return;}catch(error){if(attempt===2)throw error;}
+ }
+};
+test('M05 Plant: clicking a part in 3D selects it, names it and says what it does; hit targets are at least 44 px',async({page})=>{
+ test.setTimeout(90000); // software WebGL on a shared runner; each click is bounded separately
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await expect.poll(async()=>Object.keys(await probe(page)).length).toBe(6);
+ const parts=await probe(page);
+ // Thin parts have an enlarged invisible target (U6).
+ for(const id of ['lever','rod','ram'])expect(parts[id]!.px,id+' target px').toBeGreaterThanOrEqual(44);
+ await clickPart(page,'ram','Ram.');
+ await clickPart(page,'rod','Connecting rod.');
+ await clickPart(page,'frame','Frame.');
+ await clickPart(page,'cover','Cover.');
+ await expect(page.getByTestId('plant-hint')).toHaveText('Press X-ray to look inside.');
+ // With the cover opaque the crank is hidden; X-ray lets clicks through to it.
+ await page.getByRole('button',{name:'X-ray'}).click();
+ await expect.poll(async()=>(await probe(page)).crank?.px).not.toBeUndefined();
+ await clickPart(page,'crank','Crank.');
+ await expect(page.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
+ await clickPart(page,'lever','Slotted lever.');
+ // A click on empty space deselects. Selection never changes the model: the case is unchanged.
+ await page.locator('canvas').click({position:{x:4,y:4}});
+ await expect(role(page)).toContainText('Tap a part');
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return.');
+});
+test('M05 Plant: keyboard path through the Part list, a change, Undo and Reset station',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const pick=page.getByLabel('Part',{exact:true});
+ await pick.focus();
+ await pick.selectOption('lever');
+ await expect(role(page)).toContainText('Slotted lever.');
+ // A part behind the cover turns X-ray on so it can be seen.
+ await expect(page.getByRole('button',{name:'X-ray'})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('group',{name:'Change the lever length'}).getByRole('button')).toHaveCount(3);
+ await pick.selectOption('ram');
+ await expect(page.getByTestId('plant-hint')).toContainText('Select one of those');
+ await pick.selectOption('crank');
+ await page.getByRole('button',{name:'Crank 120 mm'}).click();
+ await expect(page.getByTestId('plant-undo')).toContainText('Undo (crank back to 100 mm)');
+ await page.getByTestId('plant-undo').click();
+ await expect(page.getByRole('button',{name:'Crank 100 mm (start)'})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByTestId('plant-undo')).toHaveCount(0);
+ await page.getByRole('button',{name:'Crank 80 mm'}).click();
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Crank 100 mm (start)'})).toHaveAttribute('aria-pressed','true');
+ await expect(role(page)).toContainText('Tap a part');
+ await expect(page.getByRole('button',{name:'X-ray'})).toHaveAttribute('aria-pressed','false');
+});
+test('M05 Plant poster rung: tapping the schematic picks a part with 44 px targets, and the same panel works',async({page})=>{
+ await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,id:string,...rest:unknown[]){return /webgl/.test(id)?null:(original as (...a: unknown[])=>unknown).call(this,id,...rest);} as typeof original;});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-rung','poster');
+ // Every poster target is at least 44 CSS px in both directions at this width and at a narrow one (U6).
+ const measure=()=>page.locator('[data-hit]').evaluateAll(nodes=>nodes.map(n=>{
+  const el=n as SVGGraphicsElement,scale=el.getScreenCTM()?.a??0;
+  if(el.tagName==='rect'){return {id:el.getAttribute('data-hit'),w:scale*parseFloat(el.getAttribute('width')??'0'),h:scale*parseFloat(el.getAttribute('height')??'0')};}
+  const stroke=scale*parseFloat(getComputedStyle(el).strokeWidth);return {id:el.getAttribute('data-hit'),w:stroke,h:stroke};
+ }));
+ for(const width of [1100,320]){
+  await page.setViewportSize({width,height:900});
+  // The stage re-measures its scale after a resize, so poll until the grown targets settle (bounded).
+  await expect.poll(async()=>{
+   const targets=await measure();
+   return targets.length===4&&targets.every(t=>t.w>=43.5&&t.h>=43.5);
+  },{message:'poster targets at '+width,timeout:10000}).toBe(true);
+  expect((await measure()).map(t=>t.id).sort()).toEqual(['crank','lever','ram','rod']);
+ }
+ await page.setViewportSize({width:1280,height:720});
+ await page.locator('[data-part="rod"]').dispatchEvent('click');
+ await expect(role(page)).toContainText('Connecting rod.');
+ await page.locator('[data-part="crank"]').dispatchEvent('click');
+ await expect(role(page)).toContainText('Crank.');
+ await page.getByRole('button',{name:'Crank 120 mm'}).click();
+ await page.getByTestId('plant-undo').click();
+ await expect(page.getByRole('button',{name:'Crank 100 mm (start)'})).toHaveAttribute('aria-pressed','true');
+});
+test('M05 Plant: no accessibility violations with a part selected, in 3D and on the poster',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await page.getByLabel('Part',{exact:true}).selectOption('crank');
+ await page.getByRole('button',{name:'Crank 120 mm'}).click();
+ expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
+ await page.getByText('More',{exact:true}).click();
+ await page.getByLabel('View quality').selectOption('poster');
+ await page.locator('[data-part="rod"]').dispatchEvent('click');
+ expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
+});
+
+// ---- What-if choices on every part (plan phase 2) ----
+test('M05 Plant: every choice of crank, lever, rod and frame gives the model numbers and the three-choice limit holds',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await page.getByText('More',{exact:true}).click();
+ const base={r:100,L:180,d:200,rod:270} as Record<string,number>;
+ const pick=page.getByLabel('Part',{exact:true});
+ for(const p of parts.filter(q=>q.param)){
+  await pick.selectOption(p.id);
+  const group=page.getByRole('group',{name:p.changeLabel!});
+  await expect(group.getByRole('button')).toHaveCount(3);
+  for(const c of p.choices){
+   await group.getByRole('button',{name:c.label,exact:true}).click();
+   const now={...base,[p.param!]:c.value};
+   const run=cslRun({d:now.d!/1000,r:now.r!/1000,L:now.L!/1000,rodLength:now.rod!/1000,omega:Math.PI});
+   await expect(page.getByTestId('plant-stroke')).toHaveText((run.stroke*1000).toFixed(1)+' mm');
+   if('ratio' in run.timing)await expect(page.getByTestId('plant-ratio')).toHaveText(run.timing.ratio.toFixed(2));
+   await expect(group.getByRole('button',{name:c.label,exact:true})).toHaveAttribute('aria-pressed','true');
+  }
+  // back to the start value for the next part
+  await group.getByRole('button',{name:/\(start\)/}).click();
+ }
+});
+test('M05 Plant: the outcome gives the reason for the part just changed, Undo goes back, and the 2D Experiment keeps the case',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await page.getByLabel('Part',{exact:true}).selectOption('lever');
+ await page.getByRole('button',{name:'Lever 210 mm'}).click();
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return. The lever length sets the ram stroke (now 210 mm) but not the time ratio.');
+ await page.getByRole('button',{name:'Pause'}).click();
+ await expect(page.getByTestId('plant-undo')).toContainText('Undo (lever back to 180 mm)');
+ // the 2D Experiment shows the same case
+ await page.getByText('More',{exact:true}).click();
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page.getByTestId('try-shaper')).toBeVisible();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('shaper-numbers')).toContainText('210 mm');
+ await page.getByRole('link',{name:'Plant visit',exact:true}).click();
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await page.getByTestId('plant-undo').click();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('plant-stroke')).toHaveText('180.0 mm');
+});
+
+// ---- Realism (plan phase 3): real part shapes stay inside a render budget and release what they build ----
+test('M05 Plant: the detailed machine stays within its render budget and does not leak geometry when the case changes',async({page})=>{
+ test.setTimeout(90000);
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const cost=async()=>JSON.parse(await page.locator('canvas').getAttribute('data-cost')??'{}') as {calls:number;triangles:number;geometries:number};
+ await expect.poll(async()=>(await cost()).calls).toBeGreaterThan(10); // the first frame is empty while the scene loads
+ const first=await cost();
+ expect(first.calls,'draw calls').toBeLessThanOrEqual(80);
+ expect(first.triangles,'triangles').toBeLessThanOrEqual(150000);
+ const pick=page.getByLabel('Part',{exact:true});
+ // Rebuild the case-dependent parts (lever, rod, wheel pin) several times.
+ for(const [part,label] of [['crank','Crank 120 mm'],['lever','Lever 210 mm'],['rod','Rod 310 mm'],['frame','Pivots 240 mm apart'],['crank','Crank 80 mm'],['lever','Lever 150 mm'],['rod','Rod 240 mm'],['frame','Pivots 160 mm apart']] as const){
+  await pick.selectOption(part);
+  await page.getByRole('button',{name:label,exact:true}).click();
+ }
+ await page.waitForTimeout(500);
+ const later=await cost();
+ expect(later.geometries,'geometries after eight rebuilds').toBeLessThanOrEqual(first.geometries+2);
+ expect(later.calls).toBeLessThanOrEqual(80);
 });

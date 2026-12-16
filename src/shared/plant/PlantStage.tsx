@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ACESFilmicToneMapping, PMREMGenerator } from 'three';
+import { NeutralToneMapping, PMREMGenerator } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Rung } from './rungs';
 import { shouldStepDown } from './rungs';
@@ -52,7 +52,7 @@ export default function PlantStage({ rung, playing, label, onContextLost, onSlow
         frameloop={playing ? 'always' : 'demand'}
         dpr={rung === 'full' ? [1, 2] : 1}
         camera={{ position: [2.2, 1.6, 3], fov: 35 }}
-        gl={{ antialias: rung === 'full', toneMapping: ACESFilmicToneMapping }}
+        gl={{ antialias: rung === 'full', toneMapping: NeutralToneMapping }}
         onCreated={({ gl }) => {
           onReady();
           gl.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); onContextLost(); });

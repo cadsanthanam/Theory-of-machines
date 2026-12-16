@@ -7,12 +7,14 @@ import {ArrowRight,Pause,Play,RotateCcw} from 'lucide-react';
 import {Button} from '../../src/shared/ui/Button';
 import {cslPose,cslRun} from './model';
 import type {CslParams,CslRun} from './model';
-import {shaperSession} from './plantStore';
+import {adoptFromExperiment,shaperSession} from './plantStore';
+import type {PartId} from './parts';
 
 // Pilot preset (chapter SSOT 0.6): d 200, L 180, rod 270 mm, 30 rpm. The crank radius is the one thing the learner can change.
 const MM=0.001,TURN=2*Math.PI,STEP=Math.PI/12,MARKS=24;
 export const presets=[{r:100,label:'Crank radius 100 mm (start)'},{r:80,label:'Crank radius 80 mm'},{r:120,label:'Crank radius 120 mm'}] as const;
-const paramsFor=(rMm:number):CslParams=>({d:200*MM,r:rMm*MM,L:180*MM,rodLength:270*MM,omega:Math.PI});
+// d, L and rod come from the shared session (the Plant visit can change them); the 2D Experiment itself offers only the crank radius.
+const paramsFor=(rMm:number,fixed:{d:number;L:number;rod:number}):CslParams=>({d:fixed.d*MM,r:rMm*MM,L:fixed.L*MM,rodLength:fixed.rod*MM,omega:Math.PI});
 const mm=(m:number)=>m/MM;
 
 /** Which stroke an equal-time mark belongs to: a stroke owns the mark where it starts (SSOT 2A). */
@@ -32,18 +34,23 @@ export function observation(run:CslRun,theta:number,marksDone:boolean,playing:bo
 }
 
 // Drawing in millimetres, y up. The fixed viewBox fits every preset's full travel.
-const VB={x:-180,y:-40,w:600,h:400};
+const VB={x:-190,y:-40,w:720,h:450};
 const X=(v:number)=>v-VB.x,Y=(v:number)=>VB.h+VB.y-v;
 const seg=(a:{x:number;y:number},b:{x:number;y:number})=>`M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}`;
 
 const MIN_LABEL_PX=12; // rendered label minimum (chapter SSOT U2)
-export function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlySet<number>}){
+// With `onSelect` (the Plant visit poster rung) the drawing is also a way to pick a part: each part gets a wide invisible target
+// of at least 44 CSS px, and the selected part is emphasised while the others fade. Without it (the 2D Experiment) nothing changes.
+export function Stage({run,theta,marks,selected=null,onSelect}:{run:CslRun;theta:number;marks:ReadonlySet<number>;selected?:PartId|null;onSelect?:(id:PartId)=>void}){
  // Labels are sized from the measured drawing scale so they stay at least 12 CSS px at any width.
  const svg=useRef<SVGSVGElement>(null),[scale,setScale]=useState(1);
  useEffect(()=>{const node=svg.current;if(!node||typeof ResizeObserver==='undefined')return;
   const observer=new ResizeObserver(([entry])=>{const r=entry?.contentRect;if(r&&r.width>0&&r.height>0)setScale(Math.min(r.width/VB.w,r.height/VB.h));});
   observer.observe(node);return()=>observer.disconnect();},[]);
- const label=Math.max(MIN_LABEL_PX/scale,12);
+ const label=Math.max(MIN_LABEL_PX/scale,12),target=Math.max(44/scale,12);
+ const fade=(id:PartId)=>selected!==null&&selected!==id?0.4:1;
+ const pick=(id:PartId)=>onSelect?{'data-part':id,onClick:()=>onSelect(id),style:{cursor:'pointer'}}:{}; // pointer route only; the Part list is the keyboard and screen reader route
+ const hitLine=(id:PartId,a:{x:number;y:number},b:{x:number;y:number})=>onSelect?<path data-hit={id} d={seg(a,b)} stroke="transparent" strokeWidth={target} strokeLinecap="round" pointerEvents="stroke"/>:null;
  const p=cslPose(run,theta),at=(q:{x:number;y:number})=>({x:mm(q.x),y:mm(q.y)});
  const O=at(p.O),C=at(p.C),B=at(p.B),P=at(p.P),R=at(p.R),L=mm(run.params.L),rho=mm(p.slotDistance);
  // The slotted lever is a bar from O through the slot pivot, a little beyond the block at B.
@@ -57,23 +64,22 @@ export function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlyS
   <path d={seg({x:mm(run.ramMin)-half-12,y:guideY-half/2-6},{x:mm(run.ramMax)+half+12,y:guideY-half/2-6})} stroke="var(--ground)" strokeWidth="3"/>
   <path d={seg({x:mm(run.ramMin)-half-12,y:guideY+half/2+6},{x:mm(run.ramMax)+half+12,y:guideY+half/2+6})} stroke="var(--ground)" strokeWidth="3"/>
   {[...marks].map(i=>{const q=cslPose(run,i*STEP),cut=strokeAt(run,i*STEP)==='cutting';return <circle key={i} data-mark={cut?'cutting':'returning'} cx={X(mm(q.ramX))} cy={Y(guideY-half/2-24)} r="5" fill={cut?'var(--marker)':'var(--surface)'} stroke="var(--marker)" strokeWidth="2"/>;})}
-  {/* crank circle, crank, lever, rod, ram */}
+  {/* crank circle, crank, lever, rod, ram; each part is one group so it can be picked and faded as a unit */}
   {rMm>0&&<circle cx={X(C.x)} cy={Y(C.y)} r={rMm} fill="none" stroke="var(--grid)" strokeWidth="2" strokeDasharray="6 5"/>}
-  <path d={seg(O,tip)} stroke="var(--coupler)" strokeWidth="9" strokeLinecap="round"/>
-  <path d={seg(P,R)} stroke="var(--output)" strokeWidth="6" strokeLinecap="round"/>
-  <rect x={X(R.x)-half} y={Y(R.y)-half/2} width={2*half} height={half} rx="4" fill="var(--surface)" stroke="var(--output)" strokeWidth="4"/>
-  <path d={seg(C,B)} stroke="var(--moving)" strokeWidth="7" strokeLinecap="round"/>
-  <circle cx={X(B.x)} cy={Y(B.y)} r="8" fill="var(--moving)"/>
-  <circle cx={X(P.x)} cy={Y(P.y)} r="6" fill="var(--surface)" stroke="var(--output)" strokeWidth="3"/>
-  {ground(O,'O')}{ground(C,'C')}
+  <g {...pick('lever')} opacity={fade('lever')}><path d={seg(O,tip)} stroke="var(--coupler)" strokeWidth={selected==='lever'?13:9} strokeLinecap="round"/>{hitLine('lever',O,tip)}</g>
+  <g {...pick('rod')} opacity={fade('rod')}><path d={seg(P,R)} stroke="var(--output)" strokeWidth={selected==='rod'?10:6} strokeLinecap="round"/>{hitLine('rod',P,R)}<circle cx={X(P.x)} cy={Y(P.y)} r="6" fill="var(--surface)" stroke="var(--output)" strokeWidth="3"/></g>
+  <g {...pick('ram')} opacity={fade('ram')}><rect x={X(R.x)-half} y={Y(R.y)-half/2} width={2*half} height={half} rx="4" fill={selected==='ram'?'var(--subtle)':'var(--surface)'} stroke="var(--output)" strokeWidth={selected==='ram'?7:4}/>{onSelect&&<rect data-hit="ram" x={X(R.x)-Math.max(half,target/2)} y={Y(R.y)-Math.max(half/2,target/2)} width={2*Math.max(half,target/2)} height={2*Math.max(half/2,target/2)} fill="transparent"/>}</g>
+  <g {...pick('crank')} opacity={fade('crank')}><path d={seg(C,B)} stroke="var(--moving)" strokeWidth={selected==='crank'?11:7} strokeLinecap="round"/>{hitLine('crank',C,B)}<circle cx={X(B.x)} cy={Y(B.y)} r="8" fill="var(--moving)"/></g>
+  <g {...pick('frame')} opacity={fade('frame')}>{ground(O,'O')}{ground(C,'C')}</g>
  </svg>;
 }
 
 export function TryShaper(){
  const [rMm,setR]=useState<number>(()=>shaperSession.get().r),[theta,setTheta]=useState(()=>shaperSession.get().theta),[playing,setPlaying]=useState(false),[touched,setTouched]=useState(false),[marks,setMarks]=useState<ReadonlySet<number>>(()=>new Set());
- const run=useMemo(()=>cslRun(paramsFor(rMm)),[rMm]),thetaRef=useRef(theta);
+ const [fixed]=useState(()=>{const {d,L,rod}=shaperSession.get();return {d,L,rod};});
+ const run=useMemo(()=>cslRun(paramsFor(rMm,fixed)),[rMm,fixed]),thetaRef=useRef(theta);
  // The case and the angle are kept in the shared page session (chapter SSOT N6, X3), so the Plant visit shows the same case.
- useEffect(()=>{shaperSession.set({r:rMm,theta});},[rMm,theta]);
+ useEffect(()=>{adoptFromExperiment(shaperSession,rMm,theta);},[rMm,theta]);
  const set=(t:number)=>{thetaRef.current=t;setTheta(t);};
  // Entry is paused (X8). Playback runs at the model's constant speed, so marks are equal-time (V5).
  useEffect(()=>{

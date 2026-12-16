@@ -7,24 +7,35 @@ import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import type { PlantVisitComponent } from '../../src/shared/plant/contract';
 import { cslRun } from './model';
-import { shaperSession } from './plantStore';
+import { hiddenByCover, isPartId, partById, parts } from './parts';
+import type { PartId } from './parts';
+import { chooseValue, resetStation, selectPart, shaperSession, undoChange } from './plantStore';
+import type { CaseKey, CaseValues } from './plantStore';
 import { Stage } from './TryShaper';
 import './lesson.css';
 
 const TURN = 2 * Math.PI, OMEGA = Math.PI; // 30 rpm, the model's constant speed
-const choices = [{ r: 80, label: 'Crank 80 mm' }, { r: 100, label: 'Crank 100 mm (start)' }, { r: 120, label: 'Crank 120 mm' }] as const;
 const loadScene = () => import('./PlantScene');
 const noMarks: ReadonlySet<number> = new Set();
 export const arrive = 'Press Play and watch the ram: it moves forward slowly to cut and comes back faster.';
 export const outcomeFor = (rMm: number, ratio: number) => `With the ${rMm} mm crank, cutting takes about ${ratio.toFixed(1)} times as long as the return.`;
-export const takeAway = 'A longer crank radius makes the return relatively quicker.';
+/** The reason that goes with the outcome, for the part the learner changed last. Every sentence is a property of the model (see tests/what-if.test.ts). */
+export const reasonFor = (last: CaseKey | null, strokeMm: number): string => ({
+  r: 'The crank radius sets how unequal the two strokes are: a longer crank, a quicker return.',
+  L: `The lever length sets the ram stroke (now ${strokeMm} mm) but not the time ratio.`,
+  d: 'The pivot distance sets how unequal the two strokes are: further apart, more nearly equal.',
+  rod: 'The rod length shifts the ram along its guide; the stroke and the time ratio stay the same.',
+})[last ?? 'r'];
+export const takeAway = reasonFor('r', 0);
+const caseOf = (c: CaseValues): CaseValues => ({ r: c.r, L: c.L, d: c.d, rod: c.rod });
+const nameOf: Readonly<Record<CaseKey, string>> = { r: 'crank', L: 'lever', d: 'pivot distance', rod: 'rod' };
 
 const Plant: PlantVisitComponent = () => {
   // The case and the angle live in the shared page session, so the 2D Experiment and this station show the same case.
   const store = shaperSession;
   const snap = useSyncExternalStore(store.subscribe, store.get);
   const [playing, setPlaying] = useState(false), [played, setPlayed] = useState(0);
-  const run = useMemo(() => cslRun({ d: 0.2, r: snap.r / 1000, L: 0.18, rodLength: 0.27, omega: OMEGA }), [snap.r]);
+  const run = useMemo(() => cslRun({ d: snap.d / 1000, r: snap.r / 1000, L: snap.L / 1000, rodLength: snap.rod / 1000, omega: OMEGA }), [snap.d, snap.r, snap.L, snap.rod]);
   // Constant-speed playback, so the elapsed cycle is a real measurement of the model's timing.
   useEffect(() => {
     if (!playing) return;
@@ -43,19 +54,34 @@ const Plant: PlantVisitComponent = () => {
     document.addEventListener('visibilitychange', hide);
     return () => { cancelAnimationFrame(id); document.removeEventListener('visibilitychange', hide); };
   }, [playing, store]);
-  const reset = () => { setPlaying(false); setPlayed(0); store.set({ theta: 0 }); };
-  const choose = (r: number) => { setPlaying(false); setPlayed(0); store.set({ r, theta: 0 }); };
+  const reset = () => { setPlaying(false); setPlayed(0); resetStation(store); };
+  const choose = (key: CaseKey, value: number) => { setPlaying(false); setPlayed(0); chooseValue(store, key, value); };
+  const undo = () => { setPlaying(false); setPlayed(0); undoChange(store); };
+  const select = (id: PartId | null) => selectPart(store, id, hiddenByCover);
+  // The part shown in the panel: the selected one, or the crank (the pilot's one what-if) before anything is selected.
+  const part = partById(snap.selected ?? 'crank'), shown = caseOf(snap);
+  const previous = snap.history[snap.history.length - 1];
   const toggle = () => setPlaying(x => !x);
   const done = played >= TURN && 'ratio' in run.timing;
   const outcome = done && 'ratio' in run.timing ? outcomeFor(snap.r, run.timing.ratio) : '';
-  const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
-  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Ram stroke</dt><dd>{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
+  const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} selected={snap.selected} onSelect={select} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
+  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
     <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} />
-    <p className="try-observation" role="status" data-testid="plant-outcome">{outcome}{done ? ' ' + takeAway : ''}</p>
-    <div className="try-controls" role="group" aria-label="Change the crank radius">
-      {choices.map(c => <Button key={c.r} aria-pressed={snap.r === c.r} tone={snap.r === c.r ? 'primary' : 'secondary'} onClick={() => choose(c.r)}>{c.label}</Button>)}
+    <p className="try-observation" role="status" data-testid="plant-outcome">{outcome}{done ? ' ' + reasonFor(snap.last, Math.round(run.stroke * 1000)) : ''}</p>
+    <div className="plant-panel" data-testid="plant-panel">
+      <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
+        <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
+          <option value="">Choose a part</option>
+          {parts.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+      </div>
+      <p className="plant-role" role="status" data-testid="plant-role">{snap.selected ? <><strong>{part.name}.</strong> {part.role}</> : 'Tap a part of the machine, or pick one here, to see what it does.'}</p>
+      {part.choices.length ? <div className="try-controls" role="group" aria-label={part.changeLabel}>
+        {part.choices.map(c => <Button key={c.value} aria-pressed={part.param ? shown[part.param] === c.value : false} tone={part.param && shown[part.param] === c.value ? 'primary' : 'secondary'} onClick={() => part.param && choose(part.param, c.value)}>{c.label}</Button>)}
+      </div> : <p className="muted" data-testid="plant-hint">{part.hint}</p>}
+      {previous && <Button tone="quiet" className="plant-undo" data-testid="plant-undo" onClick={undo}><RotateCcw size={16} aria-hidden="true" />Undo ({nameOf[previous.key]} back to {previous.value} mm)</Button>}
     </div>
     <div className="try-controls">
       <Button tone="primary" onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>

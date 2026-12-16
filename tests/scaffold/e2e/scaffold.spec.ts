@@ -22,8 +22,8 @@ for(const base of ['/','/Theory-of-machines/']){
         await expect(page.getByTestId('current-section')).toHaveText(label);
         await expect(page.locator('.topic-head')).not.toContainText(new RegExp('\\b'+topic.id+'\\b'));
         await expect(page.locator('.topic-id')).toHaveCount(0);
-        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M02','M03','M05'].includes(topic.id)?'Preview':'Coming soon');
-        if(build.mode==='preview'&&['M01','M02','M05'].includes(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
+        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M02','M03','M04','M05'].includes(topic.id)?'Preview':'Coming soon');
+        if(build.mode==='preview'&&['M01','M02','M03','M04','M05'].includes(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);
         checked++;
       }
@@ -126,6 +126,7 @@ test('preview-only exact M03 bytes and real legacy section navigation',async({pa
     expect(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')).toBe(blob);
   }
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.getByText('More',{exact:true}).click();
   await page.getByTestId('legacy-review-link').click();
   await expect(page).toHaveURL(/\/review\/m03\/#experiment$/);
   await expect(page.locator('section[data-section=experiment]:not([hidden])')).toBeVisible();
