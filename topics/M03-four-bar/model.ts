@@ -30,6 +30,7 @@ export function validateInput(x: FourBarInput): string | null {
   if (![1, 2, 3, 4].includes(x.groundIndex) || ![1, 2, 3, 4].includes(x.inputIndex)) return 'link numbers must be 1 to 4';
   if (x.inputIndex !== wrap(x.groundIndex + 1) && x.inputIndex !== wrap(x.groundIndex - 1)) return 'the input must be a link next to the fixed link';
   if (x.branch !== 1 && x.branch !== -1) return 'branch must be +1 or -1';
+  if (!Number.isFinite(x.couplerU) || !Number.isFinite(x.couplerV)) return 'coupler coordinates must be finite numbers';
   if (!Number.isInteger(Math.round(x.couplerU * 20)) || Math.abs(x.couplerU * 20 - Math.round(x.couplerU * 20)) > 1e-9 || x.couplerU < -1 || x.couplerU > 2) return 'coupler u must be from -1 to 2 in steps of 0.05';
   if (Math.abs(x.couplerV * 20 - Math.round(x.couplerV * 20)) > 1e-9 || x.couplerV < -1 || x.couplerV > 1) return 'coupler v must be from -1 to 1 in steps of 0.05';
   return null;
@@ -133,3 +134,13 @@ export function queryAt(x: FourBarInput, theta: number): Query {
 
 /** Chain label for the chosen lengths: which cyclic neighbour of the fixed link turns fully if any. */
 export const turnsFully = (run: Run): boolean => !!run.domain?.fullAngularCoverage;
+
+/** Nearest reachable input angle (radians) to a requested one, or null when no pose exists. Stops the handle at a real motion limit. */
+export function nearestReachable(run: Run, theta: number): number | null {
+  let best: number | null = null, gap = Infinity;
+  for (const [s, e] of run.domain?.intervals ?? []) {
+    const c = Math.min(Math.max(theta, s), e), d = Math.abs(c - theta);
+    if (d < gap) { gap = d; best = c; }
+  }
+  return best;
+}
