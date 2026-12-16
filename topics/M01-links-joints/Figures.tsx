@@ -15,7 +15,7 @@ export function Assembly({quiz=false}:{quiz?:boolean}={}){
  </svg><figcaption>{quiz?'Identify the rigid groups.':'One fixed link and three moving links. R: turning pair; P: sliding pair.'}</figcaption></figure>;
 }
 export function PairTable(){
- return <div className="joint-scroll"><table className="joint-table"><thead><tr><th>Joint</th><th>Example</th><th>Independent freedoms</th><th>Restraints</th></tr></thead><tbody>{jointKeys.map(j=><tr key={j}><th scope="row">{joints[j].name}</th><td>{pairExamples[j]}</td><td>{joints[j].coords.length}</td><td>{6-joints[j].coords.length}</td></tr>)}</tbody></table></div>;
+ return <div className="joint-scroll" role="region" aria-label="Table of kinematic pairs" tabIndex={0}><table className="joint-table"><thead><tr><th>Joint</th><th>Example</th><th>Independent freedoms</th><th>Restraints</th></tr></thead><tbody>{jointKeys.map(j=><tr key={j}><th scope="row">{joints[j].name}</th><td>{pairExamples[j]}</td><td>{joints[j].coords.length}</td><td>{6-joints[j].coords.length}</td></tr>)}</tbody></table></div>;
 }
 export function ContactFigure(){
  return <figure className="joint-figure"><svg viewBox="0 0 440 160" role="img" aria-label="Spring presses a roller on a cam, while a closed slot retains a roller geometrically.">

@@ -57,3 +57,7 @@ main{min-width:0;padding:16px 20px 24px;scroll-margin-top:calc(var(--header-heig
 @media(min-width:900px){.global-search-trigger{padding-right:68px}}
 
 .notebook-details>div{padding:4px 0;border-bottom:1px solid var(--border)}.notebook-details dt{font-weight:600}.notebook-details dd{margin:2px 0;overflow-wrap:anywhere}.notebook-diagram{max-width:260px;margin:12px 0}.notebook-diagram svg{display:block;width:100%;border:1px solid var(--border)}.notebook-diagram figcaption{font-size:12px}.notebook-print-view{max-width:900px;margin:auto}@media print{.notebook-no-print{display:none!important}.notebook-print-view{color:black;background:white}.notebook-print-view .notebook-diagram{break-inside:avoid}.notebook-print-view dd{white-space:normal}}
+/* Target size (chapter SSOT X9): every standalone control is at least 44x44 CSS px. Inline links inside running text are the only exception. */
+.brand{min-height:44px}.course-heading .icon-button,.rail a{width:44px;height:44px;min-height:44px}.course-family li a{min-height:44px}
+summary{display:list-item;box-sizing:border-box;min-height:44px;padding-block:10px;line-height:24px}
+.eyebrow a,.actions a,.app-footer a,.touch-link{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
