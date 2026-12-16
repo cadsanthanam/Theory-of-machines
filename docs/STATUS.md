@@ -98,3 +98,7 @@ M05 declares `plantVisit` (route `experiment?sub=plant`). `Plant.tsx` (clock, ch
 ## M05 shared session between the 2D Experiment and the Plant visit — 16 December 2026 (development candidate, preview only)
 
 The crank radius and driver angle now live in one page-level session (`shaperSession`), so switching between "Experiment" and "Plant visit" keeps the same case and angle (chapter SSOT N6, X3). Playback pauses on navigation; marks and the Plant outcome restart. New e2e test for the round trip. Found by Codex review of PR 16.
+
+## Theme refresh (design v3.0) — 16 December 2026 (development candidate)
+
+Owner asked for a more modern look. Done with tokens and one extra stylesheet, no new dependency: refreshed palette (indigo accent, cooler neutrals, deeper dark mode), larger radii, layered shadows, translucent header, pill section tabs, gradient primary buttons, gentle hover lift; motion respects prefers-reduced-motion. Kinematic role colours, sizes and layout are unchanged. Contrast of the main token pairs measured at 6.1:1 or better for text and accent, 3.7:1 or better for control borders; axe (including colour contrast) and the 44 px target checks pass across 36 states plus M05 in Chromium. CSS size change within budget. OPEN: not yet seen on real devices or other browsers; brand colour and logo are the owner's to choose.
