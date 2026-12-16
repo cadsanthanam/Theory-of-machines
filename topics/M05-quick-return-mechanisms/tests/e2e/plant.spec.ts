@@ -30,6 +30,7 @@ test('M05 Plant station opens paused with the five controls and three choices',a
  await expect(page.getByTestId('plant-role')).toHaveText('Tap a part of the machine, or pick one here, to see what it does.');
 });
 test('M05 Plant station: a full turn gives the model outcome, a what-if changes it, X-ray is display only',async({page})=>{
+ test.setTimeout(90000); // two full turns in software WebGL: 12 s alone, over 30 s on a loaded shared runner (sync PR 35 run)
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByRole('button',{name:'Play',exact:true}).click();
