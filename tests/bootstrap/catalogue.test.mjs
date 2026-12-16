@@ -53,12 +53,12 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  it('admits only owner-authorised draft topics (M01, M02, M05) to the preview review build',()=>{
-    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M05']);
+  it('admits only owner-authorised draft topics (M01, M02, M03, M05) to the preview review build',()=>{
+    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M03','M05']);
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
-    expect(()=>selectRegistry(cat,[sample('M03')],{mode:'preview',reviewIds:['M03']})).toThrow(/owner-authorized/);
+    expect(()=>selectRegistry(cat,[sample('M04')],{mode:'preview',reviewIds:['M04']})).toThrow(/owner-authorized/);
     expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
   });
   it('rejects cycles, identity and owner API mismatches and unavailable prerequisites',()=>{

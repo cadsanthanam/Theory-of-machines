@@ -123,3 +123,7 @@ Concepts now lead with one-sentence gists and open full text on demand; the auth
 The owner answered a decision card in the project thread (16 December 2026, 10:04Z): "Allow preview-only M02 to M06" rather than waiting for M01 qualification. This is the owner's scope approval for draft-labelled preview builds of M02 to M06, one topic at a time, in `development` and the preview deploy. It lifts the STATUS "do not begin M02" gate and AGENTS rule 4 for preview builds only. It does not qualify M01, does not approve content, sources or rights, and does not permit production release.
 
 Theme fix found by the M02 PR's CI: link and button colours no longer transition (only brightness and shadow do), because a theme switch right after opening the M02 draft page let axe read a half-blended pair (4.24:1). Test added in `modern-design.spec.ts`.
+
+## M03 Experiment and four-bar model — 16 December 2026 (development candidate, preview only)
+
+M03 is registered in the preview build (`REVIEW_AUTHORIZED` now M01, M02, M03, M05; preview registry 4). `model.ts` is the exact four-bar model from the topic SSOT, passing all 24 independent fixtures plus a random closure property test; `TryFourBar.tsx` is the one-screen Experiment. The earlier static demonstration stays reachable from More. Other sections say "Draft: not written yet". Topic SSOT 2A, chapter SSOT 0.11. Not claimed: faculty review, rights, real-device and screen-reader checks.
