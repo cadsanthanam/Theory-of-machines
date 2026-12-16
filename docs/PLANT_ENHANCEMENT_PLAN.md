@@ -1,0 +1,82 @@
+# Plant visit enhancement plan (proposal)
+
+Status: proposal of 16 December 2026 for owner decision. Non-normative: it changes no SSOT, gate or approval. Anything it adds to the spec goes through the chapter SSOT (PV1 to PV14, R1 to R8) in the PR that builds it. Tags: `[Repo]` read from `development` at 16bed44; `[Verified]` read from the npm registry or the package source on 16 December 2026; `[Unverified]` not checked, so check before relying on it.
+
+## 1. Where the plant is now `[Repo]`
+
+One station, a code-built generic shaper (`topics/M05-quick-return-mechanisms/PlantScene.tsx`, 107 lines). It uses box and cylinder primitives, so it fails R3 (the SSOT says so). Light is three.js `RoomEnvironment`, a procedural room, not a bundled map (R5). The learner can pick one of three crank radii, press Play, and toggle X-ray (a faded casing). The shell already has the full, light and poster rungs and a frame-rate probe. Part tapping, the schematic inset and the reference machine (OI-11) are listed as open. Poses come from `model.ts` through a shared store, which is the rule to keep (X3).
+
+## 2. Interaction design (minimal)
+
+Principle: the learner changes a part, not a slider. PV5 allows discrete choices only and X1 allows three what-if cards at a time, so the panel offers three choices for the one part selected.
+
+1. **Select.** Click, tap or keyboard on a part. Hovered part gets an outline and the pointer cursor; selected part is outlined and the others dim slightly. A chip names it with its one-line role (PV6, Concepts wording).
+2. **Change.** A small panel (side card on desktop, bottom sheet on narrow screens) shows at most three choices for that part, for example Crank radius 80, 100, 120 mm. Choosing applies it to the model, the 3D machine and the schematic together, then the one outcome line states the result and reason (PV2).
+3. **Reject honestly.** A choice the model rejects (`validateCsl`, for example rod length outside 1.1 to 3 times L) shows the model's reason and no motion (PV5).
+4. **Undo and reset.** Undo reverts the last change (one level, shown only after a change). Reset station restores the start case. Both live in the existing control row or More, so the five-control rule (PV3) holds.
+5. **Keyboard and touch.** The canvas cannot take focus per mesh. A plain DOM "Parts" list (arrow keys, Enter, Esc) drives the same selection state. Invisible, slightly enlarged hit proxies give 44 px touch targets; a drag moves the camera, a tap selects. The poster rung gets the same panel on the 2D schematic.
+6. **Honest scope.** Only parameters the topic model owns can be what-ifs (M05: d, r, L, rod length, speed). Swapping a cosmetic part (tool type, ram colour) would suggest an effect the model does not have (PV14), so it is excluded. Swapping the drive type (for example crank and slotted lever to Whitworth) needs a second approved model and is a later step.
+7. **Not stored.** Selection, hover and dimming are display state, never in run records.
+
+## 3. Realism reachable with open source only
+
+| Upgrade | How | Cost and rule |
+|---|---|---|
+| Real part shapes (R3), biggest gain | Build each part in code from profiles: `ExtrudeGeometry` with bevels and holes, `LatheGeometry` for shafts and hubs, `InstancedMesh` for bolts, a real slot, dovetail ways, tool post. Moving parts stay parametric so r, L and rod choices rebuild them | No licence or asset. Needs a reference drawing (OI-11) |
+| Colour fidelity | Use `NeutralToneMapping` (exists in three 0.187.0 `[Verified]`) instead of ACES so link colours (X2) are not shifted | One constant |
+| Materials | A small PBR set (painted casting, machined steel, brass) from `MeshStandardMaterial`; bevels give the highlight that reads as metal | Procedural, no textures at first |
+| Light (R5) | Replace `RoomEnvironment` with one bundled CC0 HDRI (1k), loaded with the three `HDRLoader` and PMREM once; keep `RoomEnvironment` for the light rung | Rights record per PV12. Poly Haven licence is `[Unverified]` here (host blocked); verify on its own page at intake |
+| Soft shadow | One directional light, `PCFSoftShadowMap`, 1024 map, shadows updated only while playing (`autoUpdate`/`needsUpdate` exist `[Verified]`), full rung only | Subtle: R5 forbids distracting shadows |
+| Real cutaway | Material clipping planes (`localClippingEnabled` exists `[Verified]`) instead of fading a box | Display only (PV7) |
+| Context | Floor, safety lines, generic nameplate. No maker names (R1) | Restrained (R6) |
+| Post-processing | Not by default. Outline can be done with an inverted-hull mesh, antialiasing with MSAA | See section 4 |
+
+## 4. Tech stack review
+
+Measured with an esbuild probe (minified, gzip level 9) on three 0.187.0 and R3F 9.8.1 as pinned in the repo. This is a probe, not the repo's Vite build, so confirm with `verify-dist` in the PR that adds anything.
+
+| Item | Version, licence `[Verified]` | React 19 and three | Gzip cost over a bare R3F scene (253 KB) | Verdict |
+|---|---|---|---|---|
+| three addons (OrbitControls, GLTFLoader, HDRLoader, OutlinePass) | in three 0.187.0, MIT | n/a | +31 KB (loaders and controls) | **Use**, already a dependency |
+| `@react-three/fiber` | 9.8.1 pinned; 9.8.2 is latest, MIT | peer react `>=19 <19.4`; repo has 19.1.10 | base | **Keep**. Picking uses its built-in pointer events |
+| `@react-three/drei` | 10.7.9, MIT | peer react `^19`, fiber `^9`, three `>=159` | +76 KB (Html, CameraControls, ContactShadows, Edges); +99 KB with Bounds, Outlines, useGLTF too | **Do not add now.** Its defaults fetch from the network (Draco decoder from gstatic, HDRI and matcap from githack, seen in the 10.7.9 source), which breaks D2. Reconsider for one helper only, with local paths |
+| `postprocessing` and `@react-three/postprocessing` | 6.39.6 (Zlib) and 3.2.2 (MIT) | peer three `>=0.168 <0.188`, so it blocks a three upgrade past 0.187 | +104 KB (outline, SMAA); +184 KB with N8AO (ISC) | **Defer.** Only if a measured need remains after phase 4 |
+| Physics (`@react-three/rapier` 2.2.0, `cannon-es` 0.20.0 MIT) | rapier npm licence field is empty, `[Unverified]` | peers match | n/a | **Reject.** Poses are model-owned (X3, master SSOT: no physics engine) |
+| `@react-three/a11y` | 3.0.0, MIT | peer react `>=18`; behaviour on React 19 `[Unverified]` | n/a | **Reject.** The DOM Parts list is simpler and fully ours |
+| `three-mesh-bvh` | 0.10.1, MIT | peer three `>=159` | n/a | **Skip.** About ten meshes need no BVH |
+| `@gltf-transform/cli` and `core` | 4.5.1, MIT | dev tool only | 0 in bundle | **Use only if** phase 5 happens |
+| Blender | GPL-3.0 on PyPI `bpy` 5.3.1 `[Verified]`; effect of the licence on exported files `[Unverified]` | dev tool only | 0 | Optional authoring |
+| CadQuery | 2.8.0, Apache-2.0 on PyPI `[Verified]`; GLB export `[Unverified]` | dev tool only | 0 | Optional authoring, scriptable and reproducible |
+
+Compression: the meshopt and Draco decoders are WebAssembly (the meshopt decoder is, `[Verified]`), which conflicts with the CSP rule (D2: no `unsafe-eval`; WASM policy is open). Use `KHR_mesh_quantization`, which three's `GLTFLoader` supports `[Verified]`, with plain gzip transfer, so no decoder is shipped.
+
+Net: **no new runtime dependency is needed for phases 1 to 4.** The existing 2 MiB gzip lazy cap (`verify-dist`) and the 30 fps target stay unchanged (AM-10).
+
+## 5. Phased PR sequence (each docs-or-code PR to `development`, one concern)
+
+| # | PR | Acceptance checks | Needs |
+|---|---|---|---|
+| 1 | Part registry, picking, outline, DOM Parts list, one-part panel, Undo | Click, tap and keyboard reach the same state; hit proxy at least 44 px projected; axe clean; entry state within X1; a non-plant tab requests no 3D code; the 2D schematic and 3D agree after each choice; rejected choice shows the model reason; fps probe unchanged | Owner: Undo placement |
+| 2 | More M05 choices from the model (L, rod length, d) | Each preset passes `validateCsl`, has a model test and a reference row; outcome sentence per choice | Faculty: preset values and wording (OI-05 stays open) |
+| 3 | Real part shapes in code, material set, Neutral tone mapping | R3 checklist against a named reference; before and after screenshots; kinematic anchors match model joints (R2) | Owner: reference machine (OI-11); faculty recognition review (R8) |
+| 4 | Bundled CC0 HDRI, soft shadow, clipping-plane cutaway, light rung | Asset record (author, source, licence page, hash) on the licences page; lazy gzip within 2 MiB; at least 30 fps median on the recorded reference devices; shadow map idle when paused | Owner: HDRI pick; reference devices (OI-12) |
+| 5 | Optional: authored static casting as quantized GLB (Blender or CadQuery, glTF-Transform) | Provenance and hashes; node names match link IDs; size within budget; no WASM decoder | Only if code-built casting looks inadequate after PR 3 |
+| 6 | Reusable kit for the next station (beam engine, station 3) | Registry, panel and lighting reused unchanged | After a student test of the M05 pilot |
+
+## 6. Risks
+
+- **Scope creep against "no overengineering".** Each PR above stands alone and can be stopped. Realism does not change learning unless it improves recognition (R8 compares with the rejected prototype).
+- **A realistic body implies realism of physics.** Keep the PV14 line in More: ideal rigid links, no loads, friction or cutting forces.
+- **Library defaults leak to the network.** drei's CDN defaults are the known case; a CI check for runtime external URLs should guard every phase.
+- **Version coupling.** `postprocessing` caps three below 0.188 if adopted; R3F 9.8.2 exists but the repo pins 9.8.1, so changing it is a separate reviewed bump.
+- **Touch conflicts.** Drag to orbit versus tap to select; test on real touch devices.
+- **Licences.** HDRI and any texture are `[Unverified]` until checked on the source page; nothing is committed without that record (PV12).
+- **Performance on low-end devices.** The light rung and the existing step-down probe must keep working; real devices are still unrecorded (OI-12).
+- **Unapproved content.** Preset values, outcome sentences and the reference machine are not approved by faculty; the pilot stays labelled draft.
+
+## 7. Decisions requested from the owner
+
+1. Approve phases 1 to 4 with no new runtime dependency (drei and post-processing deferred).
+2. Undo placement: in the panel only after a change (recommended) or in More.
+3. Choose the reference machine for R1 (OI-11) before PR 3.
+4. Choose the HDRI candidate and allow its licence check on the source page before PR 4.
