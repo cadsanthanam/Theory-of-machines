@@ -35,7 +35,7 @@ test('full rung renders a canvas with the shared stage', async ({ page }) => {
   try {
     await expect.poll(async () => (await measure()).canvas?.w ?? 0, { timeout: 15000 }).toBeGreaterThan(200);
   } catch (error) {
-    throw new Error(`Canvas stayed unsized: ${JSON.stringify(await measure())}\n${String(error)}`);
+    throw new Error(`Canvas stayed unsized: ${JSON.stringify(await measure())}`, { cause: error });
   }
   expect(errors).toEqual([]);
 });
