@@ -8,6 +8,11 @@ test('M01 Concepts leads with gists and has two one-tap checks; Recap has a reca
   await expect(page.locator('.concept-gist')).toHaveCount(8);
   await expect(page.locator('.concept-more[open]')).toHaveCount(1);
   // Count the links: wrong answer is not accepted, right answer shows the explanation.
+  // The figure above the check must not state the answer (quiz caption), and no hidden text in it may either.
+  const figure=page.locator('.joint-figure').first();
+  await expect(figure).toContainText('Identify the rigid groups.');
+  await expect(figure).not.toContainText('three moving links');
+  expect(await figure.locator('svg').getAttribute('aria-label')).not.toMatch(/Four links|three|four/i);
   const links=page.locator('.quick-check').first();
   await links.getByLabel('5').check();await expect(links.getByRole('status')).toContainText('Not quite');
   await links.getByLabel('4').check();await expect(links.getByRole('status')).toContainText('Correct');
