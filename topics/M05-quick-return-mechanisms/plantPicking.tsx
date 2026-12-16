@@ -91,9 +91,13 @@ export function PartProbe({ root }: { root: RefObject<Group | null> }) {
     });
     const text = JSON.stringify(out);
     if (gl.domElement.dataset.parts !== text) gl.domElement.dataset.parts = text;
-    // Render cost of the last frame, so a test can hold the station to its budget and catch geometry that is never released.
-    const cost = JSON.stringify({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries });
-    if (gl.domElement.dataset.cost !== cost) gl.domElement.dataset.cost = cost;
+    // Render cost of the frame that is being drawn, so a test can hold the station to its budget and catch geometry that is never released.
+    // useFrame runs before the render, so read after it (next animation frame); a read inside the callback would report the previous render,
+    // which after the environment map loads is a one-call PMREM pass and, with an idle (demand) loop, would never be corrected.
+    requestAnimationFrame(() => {
+      const cost = JSON.stringify({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries });
+      if (gl.domElement.dataset.cost !== cost) gl.domElement.dataset.cost = cost;
+    });
   });
   return null;
 }
