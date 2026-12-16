@@ -131,9 +131,9 @@ export function TryFourBar() {
       if (document.hidden) { setPlaying(false); return; }
       if (last !== null) {
         const step = (SPEED * Math.min(now - last, 100)) / 1000 * dirRef.current, want = degRef.current + step;
-        const wrapped = run.domain!.fullAngularCoverage ? ((want % 360) + 360) % 360 : want;
+        const wrapped = ((want % 360) + 360) % 360; // wrap across the 0/360 seam; the model decides where the real motion limits are
         const probe = queryAt(x, wrapped * DEG);
-        if (wrapped >= 0 && wrapped <= 360 && (probe.status === 'valid' || probe.status === 'event-limited')) { setDeg(wrapped); degRef.current = wrapped; }
+        if ((probe.status === 'valid' || probe.status === 'event-limited')) { setDeg(wrapped); degRef.current = wrapped; }
         else { setPlaying(false); setLimit(true); setDir((v) => (v === 1 ? -1 : 1)); return; }
       }
       last = now; id = requestAnimationFrame(frame);
