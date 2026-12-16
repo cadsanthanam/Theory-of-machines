@@ -36,7 +36,7 @@ const X=(v:number)=>v-VB.x,Y=(v:number)=>VB.h+VB.y-v;
 const seg=(a:{x:number;y:number},b:{x:number;y:number})=>`M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}`;
 
 const MIN_LABEL_PX=12; // rendered label minimum (chapter SSOT U2)
-function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlySet<number>}){
+export function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlySet<number>}){
  // Labels are sized from the measured drawing scale so they stay at least 12 CSS px at any width.
  const svg=useRef<SVGSVGElement>(null),[scale,setScale]=useState(1);
  useEffect(()=>{const node=svg.current;if(!node||typeof ResizeObserver==='undefined')return;

@@ -21,8 +21,10 @@ export interface PlantVisitShellProps {
   /** Lazy module whose default export renders the station's machine inside the shared stage. */
   loadScene: () => Promise<{ default: ComponentType }>;
   playing: boolean;
+  /** Optional station content for the shared More disclosure (numbers, links). */
+  more?: ReactNode;
 }
-export function PlantVisitShell({ title, poster, loadScene, playing }: PlantVisitShellProps) {
+export function PlantVisitShell({ title, poster, loadScene, playing, more }: PlantVisitShellProps) {
   const [rung, setRung] = useState<Rung>(() => startingRung(webgl2Available()));
   const [notice, setNotice] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -49,6 +51,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing }: PlantVisi
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
       <details>
         <summary className="min-h-11 cursor-pointer">More</summary>
+        {more}
         <label className="flex items-center gap-2">View quality
           <select value={rung} onChange={event => { setRung(event.target.value as Rung); setNotice(''); }} className="min-h-11 rounded-md border border-control bg-surface px-2">
             {rungOrder.map(r => <option key={r} value={r}>{rungLabels[r]}</option>)}

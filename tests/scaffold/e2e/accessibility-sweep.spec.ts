@@ -2,11 +2,11 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
 
-// Sweep: every section of the preview topics M01 and M05 x light/dark x 1366/390/320 px.
+// Sweep: every section of the preview topics M01 and M05, plus the M05 Plant station, x light/dark x 1366/390/320 px.
 // Checks axe (WCAG 2.x A/AA rules), target size (chapter SSOT X9: 44x44 CSS px) and horizontal overflow.
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
 const topics=['M01','M05'];
-const sections=['intro','concepts','experiment','solve','assessment','summary'];
+const sections=['intro','concepts','experiment','solve','assessment','summary','experiment?sub=plant'];
 const viewports=[{name:'desktop',width:1366,height:768},{name:'mobile',width:390,height:844},{name:'narrow',width:320,height:640}];
 const themes=['light','dark'] as const;
 
@@ -19,8 +19,9 @@ for(const vp of viewports)for(const theme of themes){
   const problems:string[]=[];
   for(const topic of topics)for(const section of sections){
    await page.goto(`/Theory-of-machines/#/lab/${topic}/${section}`);
-   await page.waitForSelector('[data-testid=lesson-content]');
-   if(section==='experiment')await page.getByText('More',{exact:true}).click(); // open the details so their controls are measured
+   if(section.endsWith('sub=plant')){if(topic!=='M05')continue;await page.waitForSelector('[data-testid=plant-station]');await page.waitForSelector('[data-testid=plant-stage][data-ready=true]');}
+   else await page.waitForSelector('[data-testid=lesson-content]');
+   if(section==='experiment'||section.endsWith('sub=plant'))await page.getByText('More',{exact:true}).click(); // open the details so their controls are measured
    const axe=await new AxeBuilder({page}).analyze();
    for(const v of axe.violations)problems.push(`${topic} ${section}: axe ${v.id} x${v.nodes.length}`);
    const small=await page.evaluate(()=>[...document.querySelectorAll('button,a[href],select,input:not([type=hidden]),summary')].filter(e=>{
