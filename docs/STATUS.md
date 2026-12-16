@@ -121,3 +121,5 @@ Concepts now lead with one-sentence gists and open full text on demand; the auth
 ### Owner decision on M02 to M06 preview builds — 16 December 2026
 
 The owner answered a decision card in the project thread (16 December 2026, 10:04Z): "Allow preview-only M02 to M06" rather than waiting for M01 qualification. This is the owner's scope approval for draft-labelled preview builds of M02 to M06, one topic at a time, in `development` and the preview deploy. It lifts the STATUS "do not begin M02" gate and AGENTS rule 4 for preview builds only. It does not qualify M01, does not approve content, sources or rights, and does not permit production release.
+
+Theme fix found by the M02 PR's CI: link and button colours no longer transition (only brightness and shadow do), because a theme switch right after opening the M02 draft page let axe read a half-blended pair (4.24:1). Test added in `modern-design.spec.ts`.
