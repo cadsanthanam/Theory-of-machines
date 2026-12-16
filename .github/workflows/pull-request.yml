@@ -1,0 +1,65 @@
+name: Pull request checks (no deployment)
+# Runs on pull requests only. It never deploys, publishes or touches the Pages record.
+on:
+  pull_request:
+    branches: [development, main]
+permissions:
+  contents: read
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: verify (${{ matrix.mode }}, chromium)
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [production, preview]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      TOMM_BUILD_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # Same exact-Node install as platform-ci.yml (checksum verified against nodejs.org).
+      - name: Install exact official Node distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          v="$(cat .node-version)"
+          tarball="node-v${v}-linux-x64.tar.xz"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --retry 3 -O "https://nodejs.org/dist/v${v}/$tarball"
+          curl --fail --silent --show-error --retry 3 -O "https://nodejs.org/dist/v${v}/SHASUMS256.txt"
+          grep "  $tarball$" SHASUMS256.txt | sha256sum -c -
+          tar -xJf "$tarball"
+          echo "$RUNNER_TEMP/node-v${v}-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Verify toolchain and install locked dependencies
+        run: |
+          set -euo pipefail
+          node scripts/verify-toolchain.mjs
+          npm ci --no-audit --no-fund
+          git diff --exit-code -- package.json package-lock.json
+      - name: Generate registry, lint and typecheck
+        run: npm run check
+      - name: Unit and property tests
+        run: npm run test
+      - name: Build and verify allowlist, identity and budget
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser tests and accessibility sweep (Chromium)
+        run: ./node_modules/.bin/playwright test --project=chromium --trace off
+      - name: Keep test results on failure
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pr-results-${{ matrix.mode }}
+          path: |
+            w1-evidence/playwright-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
