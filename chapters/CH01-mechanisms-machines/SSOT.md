@@ -525,4 +525,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.7 | 16 December 2026 | M05 pilot screen decisions recorded (step 2). Preview only; no approval or gate changed. |
 | 0.8 | 16 December 2026 | M05 Plant station decisions recorded (step 3). Preview only; no approval or gate changed. |
 | 0.9 | 16 December 2026 | Plant visit entry points recorded (home panel, catalogue and sidebar links, station map); interim departure from N7. Preview only. |
-| 0.10 | 16 December 2026 | M02 Experiment recorded: one-screen "How many hands?" and "Count it" on four shapes, preview only, topic SSOT 0.2-experiment. "Hold this input" (V4) is represented by the handles for now. |
+| 0.10 | 16 December 2026 | M02 Experiment recorded: one-screen "How many hands?" and "Count it" on four shapes, preview only, topic SSOT 0.2-experiment. "Hold this input" (V4) is represented by the handles for now. Owner decision, 16 December 2026 10:04Z (decision card): draft-labelled preview builds of M02 to M06 are allowed now, one topic at a time; this lifts the M02 start gate (STATUS, AGENTS rule 4) for preview builds only, not production. |

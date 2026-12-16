@@ -113,3 +113,11 @@ Owner could not find the tour. Added: home-page panel, catalogue link, sidebar a
 ## M02 Experiment and counting model — 16 December 2026 (development candidate, preview only)
 
 M02 is registered in the preview build (`REVIEW_AUTHORIZED` now M01, M02, M05; preview registry 3). `model.ts` counts nominal planar mobility for the 23 reviewed cases, checked against the independent ledger ported from `harden/m02` (2bf73d18); `TryMobility.tsx` is the one-screen "How many hands?" / "Count it" Experiment on four shapes. Other sections say "Draft: not written yet". Topic SSOT 0.2-experiment, chapter SSOT 0.10. Not claimed: faculty review, rights, real-device and screen-reader checks.
+
+## M01 learning-flow pass — 16 December 2026 (development candidate, preview only)
+
+Concepts now lead with one-sentence gists and open full text on demand; the authored activities A001 and A003 appear as one-tap quick checks under their figures; Recap has a four-prompt recall check; the slider label overlap is fixed. No model, evidence or assessment change. M01 SSOT 0.6. Not claimed: faculty review, screen-reader and real-device checks, true spaced review.
+
+### Owner decision on M02 to M06 preview builds — 16 December 2026
+
+The owner answered a decision card in the project thread (16 December 2026, 10:04Z): "Allow preview-only M02 to M06" rather than waiting for M01 qualification. This is the owner's scope approval for draft-labelled preview builds of M02 to M06, one topic at a time, in `development` and the preview deploy. It lifts the STATUS "do not begin M02" gate and AGENTS rule 4 for preview builds only. It does not qualify M01, does not approve content, sources or rights, and does not permit production release.
