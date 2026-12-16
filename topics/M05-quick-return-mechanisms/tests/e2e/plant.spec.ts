@@ -89,34 +89,39 @@ test('M05 the same case and angle carry between the 2D Experiment and the Plant 
 });
 
 // ---- Part picking (plan phase 1): pointer, touch-size, keyboard, Undo, poster ----
+const role=(page:Page)=>page.getByTestId('plant-role');
 type Probe=Record<string,{x:number;y:number;px:number|null}>;
 const probe=async(page:Page):Promise<Probe>=>JSON.parse(await page.locator('canvas').getAttribute('data-parts')??'{}') as Probe;
-const clickPart=async(page:Page,id:string)=>{const p=(await probe(page))[id];expect(p,'probe for '+id).toBeTruthy();await page.locator('canvas').click({position:{x:p!.x,y:p!.y}});};
-const role=(page:Page)=>page.getByTestId('plant-role');
+// The canvas must be in view and settled before a click: react-three-fiber re-measures the canvas offset after a scroll (debounced),
+// so a click made while it is still scrolling is tested against a stale position. Each attempt is bounded; a real miss still fails.
+const clickPart=async(page:Page,id:string,name:string)=>{
+ for(let attempt=0;attempt<3;attempt++){
+  await page.locator('canvas').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const p=(await probe(page))[id];expect(p,'probe for '+id).toBeTruthy();
+  await page.locator('canvas').click({position:{x:p!.x,y:p!.y}});
+  try{await baseExpect(role(page)).toContainText(name,{timeout:5000});return;}catch(error){if(attempt===2)throw error;}
+ }
+};
 test('M05 Plant: clicking a part in 3D selects it, names it and says what it does; hit targets are at least 44 px',async({page})=>{
+ test.setTimeout(90000); // software WebGL on a shared runner; each click is bounded separately
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect.poll(async()=>Object.keys(await probe(page)).length).toBe(6);
  const parts=await probe(page);
  // Thin parts have an enlarged invisible target (U6).
  for(const id of ['lever','rod','ram'])expect(parts[id]!.px,id+' target px').toBeGreaterThanOrEqual(44);
- await clickPart(page,'ram');
- await expect(role(page)).toContainText('Ram.');
- await clickPart(page,'rod');
- await expect(role(page)).toContainText('Connecting rod.');
- await clickPart(page,'frame');
- await expect(role(page)).toContainText('Frame.');
- await clickPart(page,'cover');
- await expect(role(page)).toContainText('Cover.');
+ await clickPart(page,'ram','Ram.');
+ await clickPart(page,'rod','Connecting rod.');
+ await clickPart(page,'frame','Frame.');
+ await clickPart(page,'cover','Cover.');
  await expect(page.getByTestId('plant-hint')).toHaveText('Press X-ray to look inside.');
  // With the cover opaque the crank is hidden; X-ray lets clicks through to it.
  await page.getByRole('button',{name:'X-ray'}).click();
  await expect.poll(async()=>(await probe(page)).crank?.px).not.toBeUndefined();
- await clickPart(page,'crank');
- await expect(role(page)).toContainText('Crank.');
+ await clickPart(page,'crank','Crank.');
  await expect(page.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
- await clickPart(page,'lever');
- await expect(role(page)).toContainText('Slotted lever.');
+ await clickPart(page,'lever','Slotted lever.');
  // A click on empty space deselects. Selection never changes the model: the case is unchanged.
  await page.locator('canvas').click({position:{x:4,y:4}});
  await expect(role(page)).toContainText('Tap a part');
