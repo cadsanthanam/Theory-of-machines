@@ -76,7 +76,7 @@ test('M05 the same case and angle carry between the 2D Experiment and the Plant 
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(input,'90');
   input.dispatchEvent(new Event('input',{bubbles:true}));
  });
- await page.getByRole('link',{name:'Plant visit'}).click();
+ await page.getByRole('link',{name:'Plant visit',exact:true}).click();
  await expect(page.getByTestId('plant-station')).toBeVisible();
  await expect(page.getByRole('button',{name:'Crank 120 mm'})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
