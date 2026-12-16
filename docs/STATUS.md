@@ -108,3 +108,7 @@ Owner asked for a more modern look. Done with tokens and one extra stylesheet, n
 ## Plant visit entry points — 16 December 2026 (development candidate, preview only)
 
 Owner could not find the tour. Added: home-page panel, catalogue link, sidebar and drawer link, and the station map `#/plant` (eight proposed stations, one open); station page links back to the map. All appear only where a topic declares a Plant visit (preview: M05); production unchanged and `#/plant` is "Page not found" there. Verified in the container, Chromium: unit tests both modes (79), e2e preview and production, accessibility sweep now covers home, catalogue and the map. OPEN: the multi-station walk-through needs approved stations 2 to 8 (sources, heroes, rights); interim departure from N7 recorded in chapter SSOT 0.9.
+
+## M01 learning-flow pass — 16 December 2026 (development candidate, preview only)
+
+Concepts now lead with one-sentence gists and open full text on demand; the authored activities A001 and A003 appear as one-tap quick checks under their figures; Recap has a four-prompt recall check; the slider label overlap is fixed. No model, evidence or assessment change. M01 SSOT 0.6. Not claimed: faculty review, screen-reader and real-device checks, true spaced review.
