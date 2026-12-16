@@ -94,3 +94,7 @@ M05 is registered in the preview build only (`REVIEW_AUTHORIZED = ['M01','M05']`
 ## M05 pilot, step 3: Plant station — 16 December 2026 (development candidate, preview only)
 
 M05 declares `plantVisit` (route `experiment?sub=plant`). `Plant.tsx` (clock, choices, outcome) and `PlantScene.tsx` (code-built 3D shaper from `cslPose`) load lazily through the shared shell; the shell's More disclosure now accepts station content. Entry closure unchanged (123,885 B gzip against 250 KiB); lazy 3D 288,479 B gzip against the 2 MiB cap. Verified in the container, Chromium with software WebGL: `npm run check`, unit tests, 39 e2e in preview (new: station entry and controls, full-turn outcome 2.0 and 2.4, X-ray display only, poster rung with no 3D request, 2D Experiment requests no 3D code, accessibility sweep including the station) and the production run. OPEN: R1 to R8 acceptance review; real-device frame rate and WebGL; part tapping, schematic inset, orbit, still-image captures; clockwise (3D) versus counter-clockwise (2D) drive sense; reference machine OI-11 and devices OI-12; faculty approval.
+
+## M05 shared session between the 2D Experiment and the Plant visit — 16 December 2026 (development candidate, preview only)
+
+The crank radius and driver angle now live in one page-level session (`shaperSession`), so switching between "Experiment" and "Plant visit" keeps the same case and angle (chapter SSOT N6, X3). Playback pauses on navigation; marks and the Plant outcome restart. New e2e test for the round trip. Found by Codex review of PR 16.

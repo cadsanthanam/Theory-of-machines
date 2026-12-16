@@ -7,6 +7,7 @@ import {ArrowRight,Pause,Play,RotateCcw} from 'lucide-react';
 import {Button} from '../../src/shared/ui/Button';
 import {cslPose,cslRun} from './model';
 import type {CslParams,CslRun} from './model';
+import {shaperSession} from './plantStore';
 
 // Pilot preset (chapter SSOT 0.6): d 200, L 180, rod 270 mm, 30 rpm. The crank radius is the one thing the learner can change.
 const MM=0.001,TURN=2*Math.PI,STEP=Math.PI/12,MARKS=24;
@@ -69,8 +70,10 @@ export function Stage({run,theta,marks}:{run:CslRun;theta:number;marks:ReadonlyS
 }
 
 export function TryShaper(){
- const [rMm,setR]=useState<number>(presets[0].r),[theta,setTheta]=useState(0),[playing,setPlaying]=useState(false),[touched,setTouched]=useState(false),[marks,setMarks]=useState<ReadonlySet<number>>(()=>new Set());
- const run=useMemo(()=>cslRun(paramsFor(rMm)),[rMm]),thetaRef=useRef(0);
+ const [rMm,setR]=useState<number>(()=>shaperSession.get().r),[theta,setTheta]=useState(()=>shaperSession.get().theta),[playing,setPlaying]=useState(false),[touched,setTouched]=useState(false),[marks,setMarks]=useState<ReadonlySet<number>>(()=>new Set());
+ const run=useMemo(()=>cslRun(paramsFor(rMm)),[rMm]),thetaRef=useRef(theta);
+ // The case and the angle are kept in the shared page session (chapter SSOT N6, X3), so the Plant visit shows the same case.
+ useEffect(()=>{shaperSession.set({r:rMm,theta});},[rMm,theta]);
  const set=(t:number)=>{thetaRef.current=t;setTheta(t);};
  // Entry is paused (X8). Playback runs at the model's constant speed, so marks are equal-time (V5).
  useEffect(()=>{

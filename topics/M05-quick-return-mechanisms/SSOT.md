@@ -40,6 +40,8 @@ Route `experiment?sub=plant` (manifest `plantVisit`, `loadPlant`; chapter SSOT P
 
 Drive sense: this station drives the crank clockwise (model driver angle 2 pi minus progress), so the long cutting stroke is the forward stroke, away from the pivot, with the tool head at the forward end. The 2D Experiment keeps the model's counter-clockwise convention, where the long stroke moves left. Same model; the two views are not yet reconciled (open). Not built: part tapping (PV6), schematic inset, orbit, map, pass, still-image captures with X-ray overlay (the poster uses the live schematic), R1 to R8 review, frame-rate measurement on real devices (only the automatic step-down is in place). Truthfulness (PV14): idealised kinematics only; no loads, clearances, wear, collision, cutting physics or workpiece. Not approved by faculty.
 
+Shared session (chapter SSOT N6, X3): the crank radius and the driver angle are kept in one module-level session (`shaperSession`, `plantStore.ts`) used by the 2D Experiment and the Plant station, so switching views keeps the same case and angle; playback pauses when a view unmounts, and the marks and the Plant outcome restart. The session lasts for the page load only (nothing is stored).
+
 ## 3. Six-section learning design
 Introduction: authentic application and driving task above.
 Concepts: definitions, annotated figures, signed derivation, misconceptions including Different topologies; zero stroke and actual output extrema.
