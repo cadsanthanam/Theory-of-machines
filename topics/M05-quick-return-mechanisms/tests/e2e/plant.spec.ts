@@ -62,3 +62,25 @@ test('M05 2D Experiment requests no 3D code',async({page})=>{
  await expect(page.getByTestId('try-shaper')).toBeVisible();
  expect(requested.filter(u=>/PlantStage|PlantScene|three/.test(u))).toEqual([]);
 });
+test('M05 the same case and angle carry between the 2D Experiment and the Plant visit',async({page})=>{
+ await page.goto(url);
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await page.getByRole('button',{name:'Crank 120 mm'}).click();
+ await expect(page.getByRole('button',{name:'Crank 120 mm'})).toHaveAttribute('aria-pressed','true');
+ await page.getByText('More',{exact:true}).click();
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page.getByTestId('try-shaper')).toBeVisible();
+ await expect(page.getByLabel('Crank radius')).toHaveValue('120');
+ await page.getByRole('slider',{name:'Handle: crank angle'}).evaluate(el=>{
+  const input=el as HTMLInputElement;
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(input,'90');
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ await page.getByRole('link',{name:'Plant visit'}).click();
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Crank 120 mm'})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
+ // and back: the handle still shows the angle set in the 2D view
+ await page.getByRole('link',{name:'Experiment',exact:true}).click();
+ await expect(page.getByRole('slider',{name:'Handle: crank angle'})).toHaveValue('90');
+});
