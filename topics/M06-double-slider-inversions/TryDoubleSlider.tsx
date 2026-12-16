@@ -9,7 +9,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { locusOf, oldhamAt, oldhamOrbit, trammelAt, yokeAt, yokeStroke } from './model';
 import type { Pt } from './model';
 
-const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45, MM = 1000, START_DEG = 60;
+const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45, MM = 1000, START_DEG = 60, ROD = 12; // ROD: the yoke's drawn rod keeps one length and moves with it
 export type Machine = 'trammel' | 'yoke' | 'oldham';
 export const machines: { id: Machine; label: string }[] = [
   { id: 'trammel', label: 'Elliptical trammel' }, { id: 'yoke', label: 'Scotch yoke' }, { id: 'oldham', label: 'Oldham coupling' }
@@ -70,10 +70,10 @@ function Stage({ m, v, deg }: { m: Machine; v: Size; deg: number }) {
     const [r] = v, p = yokeAt({ r: r / MM }, q), Q: Pt = [p.Q![0] * MM, p.Q![1] * MM], X = p.X! * MM, yb = -52;
     return <svg {...svgProps} aria-label={`Scotch yoke: crank ${r} mm turns about a fixed bearing; its pin slides in a slot in a yoke that can only move sideways. Stroke ${2 * r} mm.`}>
       {frame}
-      <rect x={-72} y={-3} width={144} height={6} rx={3} fill="var(--ground)" />
+      <rect x={-76} y={-3} width={152} height={6} rx={3} fill="var(--ground)" />
       <circle cx={0} cy={0} r={r} fill="none" stroke="var(--grid)" strokeWidth={1} strokeDasharray="4 4" />
       {/* the yoke: a block with a vertical slot, and its rod; it only moves along the guide */}
-      <line x1={X + 14} y1={0} x2={68} y2={0} stroke="var(--output)" strokeWidth={5} strokeLinecap="round" />
+      <line data-testid="yoke-rod" x1={X + 14} y1={0} x2={X + 14 + ROD} y2={0} stroke="var(--output)" strokeWidth={5} strokeLinecap="round" />
       <rect x={X - 14} y={-44} width={28} height={88} rx={3} fill="var(--output)" />
       <rect x={X - 4} y={-38} width={8} height={76} rx={4} fill="var(--stage)" />
       {line([0, 0], Q, 'var(--moving)', 5)}{pin([0, 0])}{pin(Q)}

@@ -63,3 +63,15 @@ test('M06 Play turns the handle and Reset puts everything back',async({page})=>{
   await expect(handle).toHaveValue('60');
   await expect(page.getByTestId('observation')).toHaveText('');
 });
+test('M06 Scotch yoke: the rod moves with the yoke and keeps its length (review finding)',async({page})=>{
+  if(mode!=='preview')return;
+  await page.getByLabel('Machine',{exact:true}).selectOption('yoke');
+  await page.getByLabel('Size',{exact:true}).selectOption('2'); // crank 35 mm: the largest travel
+  const handle=page.getByLabel('Handle: turning angle'),rod=page.getByTestId('yoke-rod');
+  const length=async()=>+(await rod.getAttribute('x2'))!-+(await rod.getAttribute('x1'))!;
+  const lengths:number[]=[],ends:number[]=[];
+  for(const d of ['0','90','180','270']){await handle.fill(d);lengths.push(await length());ends.push(+(await rod.getAttribute('x2'))!);}
+  expect(new Set(lengths.map((n)=>n.toFixed(6))).size).toBe(1);
+  expect(Math.max(...ends)).toBeLessThanOrEqual(76); // inside the drawing
+  expect(Math.max(...ends)-Math.min(...ends)).toBeCloseTo(70,5); // the whole rod travelled the stroke
+});
