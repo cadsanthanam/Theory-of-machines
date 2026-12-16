@@ -58,14 +58,14 @@ test('M05 without WebGL: poster rung with the live schematic, and no 3D code req
  await page.getByRole('button',{name:'Crank 80 mm'}).click();
  await page.getByRole('button',{name:'Play',exact:true}).click();
  await expect(page.getByTestId('plant-outcome')).toContainText('With the 80 mm crank, cutting takes about 1.7 times as long as the return.');
- expect(requested.filter(u=>/PlantStage|PlantScene|three/.test(u))).toEqual([]);
+ expect(requested.filter(u=>/PlantStage|PlantScene|three|\.hdr/.test(u))).toEqual([]);
 });
 test('M05 2D Experiment requests no 3D code',async({page})=>{
  const requested:string[]=[];
  page.on('request',r=>requested.push(r.url()));
  await page.goto('/Theory-of-machines/#/lab/M05/experiment');
  await expect(page.getByTestId('try-shaper')).toBeVisible();
- expect(requested.filter(u=>/PlantStage|PlantScene|three/.test(u))).toEqual([]);
+ expect(requested.filter(u=>/PlantStage|PlantScene|three|\.hdr/.test(u))).toEqual([]);
 });
 test('M05 the same case and angle carry between the 2D Experiment and the Plant visit',async({page})=>{
  await page.goto(url);
@@ -259,4 +259,41 @@ test('M05 Plant: the detailed machine stays within its render budget and does no
  const later=await cost();
  expect(later.geometries,'geometries after eight rebuilds').toBeLessThanOrEqual(first.geometries+2);
  expect(later.calls).toBeLessThanOrEqual(80);
+});
+
+// ---- Light (plan phase 4): bundled studio map, soft shadow on the full rung only, graceful fallback ----
+const environment=(page:Page)=>page.locator('canvas').getAttribute('data-environment');
+test('M05 Plant: the full rung loads the bundled studio map once, from this site, and casts a soft shadow',async({page})=>{
+ const hdr:string[]=[];
+ page.on('response',r=>{if(/\.hdr/.test(r.url()))hdr.push(r.url()+' '+r.status());});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await expect.poll(()=>environment(page)).toBe('studio');
+ expect(hdr.length).toBe(1);
+ expect(hdr[0]).toContain('127.0.0.1:4173/Theory-of-machines/assets/');
+ expect(hdr[0]).toMatch(/ 200$/);
+ await expect(page.locator('canvas')).toHaveAttribute('data-shadows','true');
+});
+test('M05 Plant: if the map cannot load, the procedural room still lights the machine and everything works',async({page})=>{
+ await page.route('**/*.hdr',route=>route.abort());
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await expect.poll(async()=>JSON.parse(await page.locator('canvas').getAttribute('data-cost')??'{"calls":0}').calls).toBeGreaterThan(10);
+ expect(await environment(page)).toBe('room');
+ await page.getByLabel('Part',{exact:true}).selectOption('ram');
+ await expect(role(page)).toContainText('Ram.');
+});
+test('M05 Plant: the lighter view uses no map and no shadow, and requests no map',async({page})=>{
+ const hdr:string[]=[];
+ page.on('request',r=>{if(/\.hdr/.test(r.url()))hdr.push(r.url());});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await expect.poll(()=>environment(page)).toBe('studio'); // the full rung's own load has finished
+ await page.getByText('More',{exact:true}).click();
+ hdr.length=0;
+ await page.getByLabel('View quality').selectOption('light');
+ await expect.poll(()=>environment(page)).toBe('none');
+ await expect(page.locator('canvas')).toHaveAttribute('data-shadows','false');
+ await page.waitForTimeout(500);
+ expect(hdr).toEqual([]);
 });
