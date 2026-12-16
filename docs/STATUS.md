@@ -75,3 +75,7 @@ Owner decision (16 December 2026): the project is greenfield and unshared, so ea
 Mechanism: committed `wrangler.jsonc` (static assets from `dist`, no Worker code, no secrets, no new dependency; `npx wrangler` is fetched by Cloudflare as before). Its build command is `TOMM_BUILD_MODE=preview npm run build`, so the strict `scripts/verify-dist.mjs` allowlist still runs. Preview mode additionally emits `dist/_headers` (noindex, nosniff, no-referrer, permissions policy, frame deny), allowlisted in verify-dist for preview mode only; production mode emits none. A committed config stops wrangler autoconfig, which previously added `dist/.assetsignore` and failed the gate. No content security policy is set yet (OPEN: needs measuring against the 3D stage first).
 
 Gate before merge stays the pull request checks. Cloudflare dashboard (owner): set the production branch to `development` under Settings > Build > Branch control; other branches then run the Preview command instead of deploying. Verified locally only with `wrangler deploy --dry-run` (build, gate and asset read pass); the first real deploy is observed by the owner.
+
+## Branch inventory — 16 December 2026
+
+`docs/BRANCH_INVENTORY.md` groups every remote branch by what it supplies and sets the porting rules (no wholesale merges, provenance in each PR, statuses never upgraded). Deleting branches is proposed, not done; the owner decides.
