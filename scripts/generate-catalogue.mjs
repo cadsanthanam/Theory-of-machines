@@ -87,12 +87,14 @@ export function parseManifest(source,path='topic.ts'){
   if((parsed.refresherPrerequisites??[]).some(x=>!parsed.prerequisites.includes(x)))fail('Refresher must correspond to a prerequisite');
   return parsed;
 }
+// Draft topics the owner has authorised for the preview-only review build (M05: shaper pilot, chapter SSOT AM-11).
+export const REVIEW_AUTHORIZED=['M01','M05'];
 export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[],reviewIds=[]}={}){
   if(!['production','preview'].includes(mode))fail('Unknown build mode');
   if(mode==='production'&&(previewIds.length||reviewIds.length))fail('Preview allowlist in production');
   unique(previewIds,'preview allowlist ID');
   unique(reviewIds,'review allowlist ID');
-  for(const id of reviewIds)if(id!=='M01')fail('No owner-authorized draft review for '+id);
+  for(const id of reviewIds)if(!REVIEW_AUTHORIZED.includes(id))fail('No owner-authorized draft review for '+id);
   const cat=new Map(catalogue.map(x=>[x.id,x]));
   const byId=new Map();
   for(const m of manifests){
@@ -182,5 +184,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const root=fileURLToPath(new URL('../',import.meta.url));
   const mode=process.env.TOMM_BUILD_MODE??'production';
   const previewIds=(process.env.TOMM_PREVIEW_IDS??'').split(',').filter(Boolean);
-  console.log('Generated catalogue/registry',JSON.stringify(generate(root,{mode,previewIds,reviewIds:mode==='preview'?['M01']:[]})));
+  console.log('Generated catalogue/registry',JSON.stringify(generate(root,{mode,previewIds,reviewIds:mode==='preview'?REVIEW_AUTHORIZED:[]})));
 }

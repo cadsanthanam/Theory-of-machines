@@ -30,6 +30,10 @@ Verification. `tests/model.test.ts` compares the model with independent cross-ch
 
 Still open: source rights for any figure or problem (OI-14), the Whitworth stroke dimension (OI-05), faculty approval of every M05 number and figure, and approval to leave preview.
 
+### 2B. Pilot Experiment screen: "Try the shaper" (16 December 2026, draft, preview only)
+
+Implemented in `TryShaper.tsx`; it draws and times the 2A model and solves nothing itself. Entry is paused at driver angle 0 (X8). One handle sets the driver angle (0 to 360 degrees). A manual drag is a position change, not a timing measurement: it shows only the stroke direction ("The ram moves left, cutting.") and clears any marks. Play runs at the model's constant speed (30 rpm) and drops an equal-time mark every 15 degrees of driver angle (24 marks per cycle) on the ram guide; a mark belongs to the stroke that starts at its angle, so the preset gives 16 cutting and 8 return marks. After one full playing cycle the observation is "Cutting takes about {Q to one decimal} times as long as the return: {n} equal-time marks against {24 - n}." The ratio Q is the model's, the counts are the marks'; with the 80 mm what-if the marks (15 against 9) are a 15-degree-quantised view of Q = 1.71. This one number is the minimal value indispensable to the objective that X1 allows. Crank radius choice: 100 mm (start), 80 mm, 120 mm (chapter SSOT 0.6). Exact values (d, r, L, rod, speed, stroke, angles, Q) are under More. Sections other than Experiment show "Draft: not written yet". No storage is written. Not approved by faculty.
+
 ## 3. Six-section learning design
 Introduction: authentic application and driving task above.
 Concepts: definitions, annotated figures, signed derivation, misconceptions including Different topologies; zero stroke and actual output extrema.

@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries } from '../../scripts/generate-catalogue.mjs';
+import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED } from '../../scripts/generate-catalogue.mjs';
 const source=readFileSync('TOPICS.md','utf8'),cat=parseCatalogue(source);
 const sample=(id,status='draft',extra={})=>{
   const c=cat.find(x=>x.id===id);
@@ -52,6 +52,14 @@ describe('metadata-only catalogue',()=>{
     expect(selectRegistry(cat,[draft,ready,released],{mode:'preview',previewIds:['M02']}).map(x=>x.metadata.id)).toEqual(['M02','M03']);
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
+  });
+  it('admits only owner-authorised draft topics (M01, M05) to the preview review build',()=>{
+    expect(REVIEW_AUTHORIZED).toEqual(['M01','M05']);
+    const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
+    expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
+    expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
+    expect(()=>selectRegistry(cat,[sample('M02')],{mode:'preview',reviewIds:['M02']})).toThrow(/owner-authorized/);
+    expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
   });
   it('rejects cycles, identity and owner API mismatches and unavailable prerequisites',()=>{
     expect(()=>selectRegistry(cat,[sample('M01','draft',{prerequisites:['M02']}),sample('M02','draft',{prerequisites:['M01']})])).toThrow(/cycle/);
