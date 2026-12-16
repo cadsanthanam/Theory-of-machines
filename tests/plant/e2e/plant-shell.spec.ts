@@ -1,8 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect as baseExpect } from '@playwright/test';
 import { createServer } from 'vite';
 import type { ViteDevServer } from 'vite';
 
 // Real-browser checks of the shared Plant visit shell through a test-only fixture page.
+// The page is served by a cold Vite dev server, and CI runs two workers on two cores, so the first load of the 3D code can take far longer than the 5 s default.
+const expect = baseExpect.configure({ timeout: 20000 });
 // Chromium only: this runs against a Vite dev server, not the production build.
 test.skip(({ browserName }) => browserName !== 'chromium', 'WebGL fixture runs on Chromium only');
 let server: ViteDevServer, url: string;
@@ -24,7 +26,7 @@ test('full rung renders a canvas with the shared stage', async ({ page }) => {
   await page.goto(url);
   await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
   // The first load on a cold dev server in CI can take longer than 5 s; wait for the stage to report ready before measuring.
-  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('canvas')).toHaveCount(1);
   // Measure the canvas and the stage; if the canvas never gets a size, fail with what the page actually looked like.
   const measure = () => page.evaluate(() => {
@@ -33,7 +35,7 @@ test('full rung renders a canvas with the shared stage', async ({ page }) => {
     return { canvas: canvas ? { w: canvas.width, h: canvas.height } : null, stage: { w: stage.width, h: stage.height }, notice: document.querySelector('[data-testid=plant-notice]')?.textContent ?? '' };
   });
   try {
-    await expect.poll(async () => (await measure()).canvas?.w ?? 0, { timeout: 15000 }).toBeGreaterThan(200);
+    await expect.poll(async () => (await measure()).canvas?.w ?? 0, { timeout: 20000 }).toBeGreaterThan(200);
   } catch (error) {
     throw new Error(`Canvas stayed unsized: ${JSON.stringify(await measure())}`, { cause: error });
   }
@@ -67,7 +69,7 @@ test('context loss falls back to the poster without losing state, and 3D can be 
   await page.getByText('More', { exact: true }).click();
   await page.getByRole('button', { name: 'Try 3D again' }).click();
   // Wait for the stage to be ready (as for the first load) before counting canvases; a slow shared runner needs longer than 5 s.
-  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
+  await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready', 'true');
   await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung', 'full');
   await expect(page.getByTestId('plant-notice')).toHaveText('');
   await expect(page.locator('canvas')).toHaveCount(1);
