@@ -36,3 +36,13 @@
 .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .try-more-body{display:grid;gap:4px;padding-bottom:8px}.try-more-body h2{font-size:14px;line-height:20px;margin:12px 0 4px}.try-more-body .actions{display:flex;gap:8px;flex-wrap:wrap}.try-view{margin-top:12px;padding-top:8px;border-top:1px solid var(--border)}
 @media(max-width:600px){.try-controls .primary-link{margin-left:0}.try-joint .joint-drawing:not(.joint-expanded) .joint-stage{height:260px}}
+
+/* Learning-flow pass: gist first, detail on demand, one-tap checks under figures */
+.concept-gist{font-weight:600;margin:0 0 8px}
+.concept-more>summary,.recall-list summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent);font-size:14px}
+.concept-more p,.recall-list details p{margin:4px 0 12px}
+.recall-list details{border-top:1px solid var(--border)}.recall-list details:last-child{border-bottom:1px solid var(--border)}.recall-list summary{color:var(--text);font-size:16px}
+.quick-check{margin:12px 0;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-control,10px);background:var(--soft)}
+.quick-check legend{font-weight:600;padding:0 6px}.quick-check p{margin:4px 0 8px}
+.quick-options{display:flex;flex-wrap:wrap;gap:8px}.quick-option{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;min-width:56px;padding:0 14px;border:1px solid var(--control-border);border-radius:var(--radius-control,10px);background:var(--surface);cursor:pointer}
+.quick-option.picked{border-color:var(--accent);background:var(--accent-soft)}.quick-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.quick-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--control-border);flex:none}.quick-option.picked .quick-dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}.quick-option:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}

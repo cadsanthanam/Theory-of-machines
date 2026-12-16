@@ -12,6 +12,24 @@ export const concepts=[
  ['Contact and closure','Classify motion, contact geometry and closure separately. Lower pairs have nominal surface contact; higher pairs have nominal line or point contact (for example, cam and roller or gear teeth). Form closure is maintained by geometry; force closure needs a force such as gravity or a spring. A captured roller in a slot may be form-closed; a spring-loaded cam follower is force-closed. Rolling and sliding describe contact motion, not the cylindrical joint type.'],
  ['Screw lead','Lead is the axial advance per revolution. With positive rotation defined to give positive advance, s = Lθ/(2π) for θ in radians, or s = Lθ/360° for θ in degrees. A single-start screw has lead equal to pitch; for multiple starts, lead is the number of starts times pitch. Rotation and advance are coupled: a screw has one independent freedom.']
 ] as const;
+// One-sentence gist per concept, shown first; the full text opens on demand. Each gist restates its own concept text only.
+export const gists:Record<string,string>={
+ 'Links and rigid groups':'Parts that do not move relative to each other count as one link, and the frame is a link too.',
+ 'Other ways to transmit motion':'This laboratory models rigid links only; belts and fluids can also transmit motion.',
+ 'Kinematic pairs and chains':'A pair restricts relative motion between two bodies; pairs joined together make an open or closed chain.',
+ 'Degrees of freedom':'A free body in space has six independent motions; at an ideal joint, f = 6 − c.',
+ 'Lower pairs':'Six ideal pairs: hinge, keyed guide, screw, round sleeve, ball and socket, retained plate.',
+ 'Completely, incompletely and successfully constrained motion':'Geometry can fix the motion completely; a shaft that can slide and turn is incompletely constrained if only rotation is wanted.',
+ 'Contact and closure':'Classify motion, contact geometry and closure separately: geometry or a force keeps the contact.',
+ 'Screw lead':'A screw turns and advances together, s = Lθ/(2π), so it has one independent freedom.'
+};
+// Recap recall prompts, one per objective; answers restate the Concepts text. Not stored (no experiential progress record yet, X6).
+export const recall=[
+ {objective:'LO1',prompt:'What is the difference between a mechanism, a machine and a structure?',answer:'A mechanism guides or transmits motion; a machine transfers or transforms energy to perform useful work; a structure supports loads without intended relative mechanism motion.'},
+ {objective:'LO2',prompt:'Which of the six pairs have more than one freedom?',answer:'The cylindrical pair has two (turn and slide independently); the spherical and planar pairs have three each.'},
+ {objective:'LO3',prompt:'How does form closure differ from force closure?',answer:'Form closure is maintained by geometry; force closure needs a force such as gravity or a spring.'},
+ {objective:'LO4',prompt:'Why does a screw have one freedom although it turns and advances?',answer:'Rotation and advance are coupled by the lead, s = Lθ/(2π), so one coordinate fixes the other.'}
+] as const;
 export const pairExamples:Record<Joint,string>={R:'Door hinge',P:'Keyed carriage',H:'Lead screw and nut',C:'Uncollared round sleeve',S:'Ball and socket',E:'Retained flat sliding pad'};
 type Answer={label:string;options?:readonly string[];value:string|number;tolerance?:number};
 export type Exercise={prompt:string;fields:readonly Answer[];hint:string;explanation:string;case?:JointCase};

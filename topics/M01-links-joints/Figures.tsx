@@ -11,7 +11,7 @@ export function Assembly({quiz=false}:{quiz?:boolean}={}){
  <path d="M115 50L275 105" stroke="var(--coupler)" strokeWidth="13" strokeLinecap="round"/>
  <rect x="250" y="86" width="65" height="33" rx="4" fill="var(--output)"/>
  {[[70,113],[115,50],[275,105]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="5" fill="var(--surface)" stroke="var(--text)" strokeWidth="2"/>)}
- <g fontSize="12" fill="currentColor"><text x="30" y="153">Frame / guide</text><text x="65" y="38">Crank</text><text x="150" y="53">Connecting rod</text><text x="263" y="77">Slider</text><text x="325" y="107">P</text><text x="58" y="103">R</text><text x="122" y="38">R</text><text x="275" y="95">R</text></g>
+ <g fontSize="12" fill="currentColor"><text x="30" y="153">Frame / guide</text><text x="65" y="38">Crank</text><text x="150" y="53">Connecting rod</text><text x="263" y="77">Slider</text><text x="325" y="107">P</text><text x="58" y="103">R</text><text x="122" y="38">R</text><text x="289" y="110" fill="var(--surface)">R</text></g>
  </svg><figcaption>{quiz?'Identify the rigid groups.':'One fixed link and three moving links. R: turning pair; P: sliding pair.'}</figcaption></figure>;
 }
 export function PairTable(){
