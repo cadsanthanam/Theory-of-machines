@@ -7,12 +7,13 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
-import type { Group, PerspectiveCamera } from 'three';
+import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { barGeometry, bushingGeometry, headGeometry, knobGeometry, markRingGeometry, shaftGeometry, spacerGeometry } from './geometry';
-import { BARS, FIXED_PINS, FIXTURE, HAND_PINS, VIEW, pinLayers, pinTopZ, sceneJoints, verticalFov } from './fixtureView';
+import { BARS, FIXED_PINS, FIXTURE, HAND_PINS, VIEW, pinLayers, pinTopZ, sceneJoints, HOME } from './fixtureView';
 import type { BarRole } from './fixtureView';
 import { fixtureSession } from './plantStore';
 import { mechanismOf, sharedPinLetters } from './station';
@@ -111,16 +112,7 @@ function Table() {
 }
 
 export default function PlantScene() {
-  const { camera, size, invalidate } = useThree();
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
-  // The fixed station camera (fixtureView.ts): the same one the backdrop was rendered with. Its width of view is fixed, so its height follows the stage.
-  useEffect(() => {
-    const perspective = camera as PerspectiveCamera;
-    perspective.position.set(...VIEW.eye);
-    perspective.fov = verticalFov(size.width / Math.max(size.height, 1)); perspective.near = 1; perspective.far = 220;
-    perspective.lookAt(...VIEW.target);
-    perspective.updateProjectionMatrix();
-    invalidate();
-  }, [camera, size, invalidate]);
-  return <><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Table /></>;
+  // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Table /></>;
 }

@@ -7,11 +7,12 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
-import type { Group, PerspectiveCamera } from 'three';
+import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
-import { ENGINE, VIEW, poseMm, toScene, verticalFov } from './engineView';
+import { ENGINE, VIEW, poseMm, toScene, HOME } from './engineView';
 import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry, markGeometry, pistonParts, rimGeometry, rodBeamGeometry, rodEndGeometry, shaftGeometry, spokeGeometry, ROD } from './geometry';
 import { engineSession } from './plantStore';
 import { DEG, ROD_MM, innerMm, outerMm } from './station';
@@ -115,16 +116,7 @@ function Engine() {
 }
 
 export default function PlantScene() {
-  const { camera, size, invalidate } = useThree();
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
-  // The fixed station camera (engineView.ts): the same one the backdrop was rendered with. Its width of view is fixed, so its height follows the stage.
-  useEffect(() => {
-    const perspective = camera as PerspectiveCamera;
-    perspective.position.set(...VIEW.eye);
-    perspective.fov = verticalFov(size.width / Math.max(size.height, 1)); perspective.near = 1; perspective.far = 220;
-    perspective.lookAt(...VIEW.target);
-    perspective.updateProjectionMatrix();
-    invalidate();
-  }, [camera, size, invalidate]);
-  return <><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine /></>;
+  // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine /></>;
 }

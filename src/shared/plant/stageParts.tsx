@@ -1,26 +1,36 @@
 // Pieces every rendered station scene needs, so a new station does not copy them (chapter SSOT R5, PV11): the rendered room behind the machine,
 // the soft footprint and the shadow floor, and the baked casting (one glTF mesh with an albedo map and one packed occlusion, roughness and
 // metalness map). Imported only by a station's lazy scene, so a poster visit loads none of it (U7).
-import { useEffect, useLayoutEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { useLoader, useThree } from '@react-three/fiber';
-import { CanvasTexture, ClampToEdgeWrapping, LinearSRGBColorSpace, MeshStandardMaterial, SRGBColorSpace, TextureLoader } from 'three';
+import { CanvasTexture, ClampToEdgeWrapping, Color, LinearSRGBColorSpace, MeshStandardMaterial, SRGBColorSpace, TextureLoader } from 'three';
 import type { Mesh, Texture } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useRung } from './rungContext';
 import { getGrain } from './grain';
+import { plantView } from './viewStore';
 
 /** A hit test that never hits: for display-only meshes (the shadow floor, the footprint) that must not catch a pointer. */
 export const noHit = () => null;
 
-/** The rendered room behind the machine, drawn with the station's fixed camera. A wider stage shows its middle, a narrower one extends the edge rows. */
+/** Plain studio grey behind the machine while the learner looks around: the rendered room fits only the station's home camera. */
+const NEUTRAL = '#cfd5db';
+
+/**
+ * The rendered room behind the machine, drawn with the station's fixed camera. A wider stage shows its middle, a narrower one extends the edge rows.
+ * Once the learner moves the camera away from home (Look around) the room would no longer fit the machine, so it gives way to a plain grey until
+ * Reset view brings the home camera back.
+ */
 export function Backdrop({ url, plateAspect }: { url: string; plateAspect: number }) {
   const { scene, size, invalidate } = useThree();
   const plate = useLoader(TextureLoader, url) as Texture;
+  const away = useSyncExternalStore(plantView.subscribe, () => plantView.get().eye !== null);
   useLayoutEffect(() => {
     plate.colorSpace = SRGBColorSpace; plate.wrapS = plate.wrapT = ClampToEdgeWrapping;
-    scene.background = plate;
+    scene.background = away ? new Color(NEUTRAL) : plate;
+    invalidate();
     return () => { scene.background = null; };
-  }, [plate, scene]);
+  }, [plate, scene, away, invalidate]);
   useLayoutEffect(() => {
     const rep = plateAspect / Math.max(size.width / Math.max(size.height, 1), 0.2);
     plate.matrixAutoUpdate = false; plate.matrix.setUvTransform(0, (1 - rep) / 2, 1, rep, 0, 0, 0);

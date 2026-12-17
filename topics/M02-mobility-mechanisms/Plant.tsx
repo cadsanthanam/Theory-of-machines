@@ -7,6 +7,7 @@ import { ArrowRight, Calculator, Check, PanelTop, RotateCcw, Tag } from 'lucide-
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
+import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/fixture-bay.hdr?url';
 import { FixtureOverlay } from './PlantOverlay';
@@ -34,7 +35,7 @@ const Plant: PlantVisitComponent = () => {
   const pose = poseOf(snap.rig, snap.values[snap.rig]) ?? poseOf(snap.rig, m.handles.map(h => h.start))!;
   const text = outcome(snap), learnedText = learned(snap);
   const shown = snap.limit ? limitText : text;
-  const poster = <div className="p-3"><Stage m={m} pose={pose} showCount={snap.counting} /><p className="muted">Still-image alternative: the live schematic of the same frame. The guess, the hands and the count below work the same way.</p></div>;
+  const poster = <div className="p-3"><Stage m={m} pose={pose} showCount={snap.counting} /><p className="muted">Still-image view: the live schematic of the same frame.</p></div>;
   const shared = m.caseRecord.joints.filter(j => j.type === 'R' && j.members.length > 2).length;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
@@ -62,7 +63,6 @@ const Plant: PlantVisitComponent = () => {
         <div className="fixture-guess" role="group" aria-label="Your guess, optional">
           {GUESSES.map(g => <Button key={g} aria-pressed={rec.guess === g} disabled={tested} tone={rec.guess === g ? 'primary' : 'secondary'} onClick={() => apply(setGuess(snap, g))}>{handsWord(g)}</Button>)}
         </div>
-        <p className="plant-panel-title" aria-hidden="true">Test it</p>
         <p className="muted fixture-prompt">{testPrompt(snap.rig)}</p>
         <div className="fixture-hands">
           {m.handles.length === 0
@@ -87,6 +87,7 @@ const Plant: PlantVisitComponent = () => {
       <Button tone="primary" aria-expanded={snap.counting} onClick={() => apply(toggleCounting(snap))}><Calculator size={16} aria-hidden="true" />Count it</Button>
       <Button onClick={() => resetStation(store)}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
+      <LookAroundButton />
       <Link className="primary-link" to="/lab/M02/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   </section>;

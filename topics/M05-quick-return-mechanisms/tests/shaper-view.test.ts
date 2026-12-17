@@ -32,8 +32,8 @@ describe('shaper station view', () => {
       expect(chip.y, l.id + ' ' + aspect).toBeGreaterThan(0.05); expect(chip.y, l.id).toBeLessThan(1);
     }
   });
-  it('there is a label for each of the six selectable parts', () => {
-    expect(shaperLabels.map(l => l.id).sort()).toEqual(parts.map(p => p.id).sort());
+  it('there is a label for each selectable part except the guard (its name is in the part selector; fewer always-on labels, owner request 17 December 2026)', () => {
+    expect(shaperLabels.map(l => l.id).sort()).toEqual(parts.map(p => p.id).filter(id => id !== 'cover').sort());
   });
   it('the ram stays on one line while the lever length changes, and the pivot moves instead (display placement only)', () => {
     for (const L of [150, 180, 210]) expect(pivotHeight(L) + L / 100).toBeCloseTo(RAM_LINE, 9);

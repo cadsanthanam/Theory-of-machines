@@ -9,14 +9,16 @@
 // Units: 1 unit = 100 mm. Model x right, y up; z toward the viewer. Layers in z, back to front: wheel, lever, rod and ram, guard.
 import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
-import { CanvasTexture, ClampToEdgeWrapping, LinearSRGBColorSpace, Mesh as ThreeMesh, MeshStandardMaterial, Object3D, SRGBColorSpace, TextureLoader } from 'three';
-import type { BufferGeometry, Group, InstancedMesh, PerspectiveCamera, Texture } from 'three';
+import { CanvasTexture, LinearSRGBColorSpace, Mesh as ThreeMesh, MeshStandardMaterial, Object3D, SRGBColorSpace, TextureLoader } from 'three';
+import type { BufferGeometry, Group, InstancedMesh, Texture } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { cslPose, cslRun } from './model';
 import { WHEEL, boltCircle, boltGeometry, bossGeometry, gearRimGeometry, hubGeometry, leverGeometry, pinGeometry, ramBodyGeometry, rodGeometry, slideBlockGeometry, toolHead, wayGeometry, wheelWebGeometry, yokeGeometry } from './geometry';
 import { getGrain } from '../../src/shared/plant/grain';
-import { K, VIEW, WINDOW, modelParams, pivotHeight, verticalFov } from './shaperView';
+import { HOME, K, VIEW, WINDOW, modelParams, pivotHeight } from './shaperView';
+import { Backdrop } from '../../src/shared/plant/stageParts';
+import { ViewRig } from '../../src/shared/plant/ViewRig';
 import castingUrl from './assets/shaper-casting.glb?url';
 import castingBaseUrl from './assets/shaper-casting-base.jpg?url';
 import castingOrmUrl from './assets/shaper-casting-orm.jpg?url';
@@ -92,23 +94,6 @@ function useCasting() {
     for (const m of [parts.frame, parts.cover]) { m.castShadow = true; m.receiveShadow = true; }
   }, [parts, frameMaterial, bezelMaterial]);
   return parts;
-}
-
-/** The rendered room behind the machine, drawn with the station's fixed camera. A wider stage shows its middle, a narrower one extends the edge rows. */
-function Backdrop() {
-  const { scene, size, invalidate } = useThree();
-  const plate = useLoader(TextureLoader, plateUrl) as Texture;
-  useLayoutEffect(() => {
-    plate.colorSpace = SRGBColorSpace; plate.wrapS = plate.wrapT = ClampToEdgeWrapping;
-    scene.background = plate;
-    return () => { scene.background = null; };
-  }, [plate, scene]);
-  useLayoutEffect(() => {
-    const rep = VIEW.plateAspect / Math.max(size.width / Math.max(size.height, 1), 0.2);
-    plate.matrixAutoUpdate = false; plate.matrix.setUvTransform(0, (1 - rep) / 2, 1, rep, 0, 0, 0);
-    invalidate();
-  }, [plate, size, invalidate]);
-  return null;
 }
 
 /** A soft dark footprint under the machine, so the base sits on the floor even where the sun's shadow does not reach (the Lighter rung has no shadow map). */
@@ -259,21 +244,13 @@ function ShadowFloor() {
 
 export default function PlantScene() {
   const store = shaperSession;
-  const { camera, size, invalidate } = useThree();
+  const { invalidate } = useThree();
   // Only the choices that change the geometry re-render the scene; angle and display state are read per frame.
   const r = useSyncExternalStore(store.subscribe, () => store.get().r), L = useSyncExternalStore(store.subscribe, () => store.get().L);
   const d = useSyncExternalStore(store.subscribe, () => store.get().d), rod = useSyncExternalStore(store.subscribe, () => store.get().rod);
   const c = useMemo<CaseValues>(() => ({ r, L, d, rod }), [r, L, d, rod]);
   // While paused the stage draws on demand, so any station change asks for one frame.
   useEffect(() => store.subscribe(() => invalidate()), [store, invalidate]);
-  // The fixed station camera (shaperView.ts): the same one the backdrop was rendered with. Its width of view is fixed, so its height follows the stage.
-  useEffect(() => {
-    const perspective = camera as PerspectiveCamera;
-    perspective.position.set(...VIEW.eye);
-    perspective.fov = verticalFov(size.width / Math.max(size.height, 1)); perspective.near = 1; perspective.far = 220;
-    perspective.lookAt(...VIEW.target);
-    perspective.updateProjectionMatrix();
-    invalidate();
-  }, [camera, size, invalidate]);
-  return <><Backdrop /><ShadowFloor /><Machine c={c} /></>;
+  // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Machine c={c} /></>;
 }
