@@ -34,10 +34,12 @@ export const project = (point: Vec3, aspect: number, view: View = homeView(HOME)
  */
 export const DRIVE = {
   a: { x: 0, y: 8.2 } as const,
-  /** Scene units per millimetre of the model: a 30 mm offset is 4.8 units (480 mm), 16 times life size. */
-  k: 0.16,
+  /** Scene units per millimetre of the model: a 30 mm offset is 3.6 units (360 mm), 12 times life size. */
+  k: 0.12,
   panelZ: -2.2,
-  hubR: 3.3, discR: 3.7, tongue: 0.7, slot: 0.8,
+  hubR: 3.3, discR: 5.2, tongue: 0.7, slot: 0.8,
+  /** Length of each hub's tongue. The disc must reach past a tongue's end for the largest slide (the largest offset, 30 mm, in scene units): discR >= 30 k + tongueLen / 2, checked in tests/geometry.test.ts. */
+  tongueLen: 2.8,
   inHubZ: -1.2, discZ: 0, outHubZ: 1.2,
 } as const;
 

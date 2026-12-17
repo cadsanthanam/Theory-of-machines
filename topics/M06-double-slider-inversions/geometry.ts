@@ -1,29 +1,30 @@
-// Part shapes of the drive line's moving parts, built in code (chapter SSOT R3): a hub with a tongue and an index mark (input and output), the middle disc with a slot
-// on each face, shafts, and the circle drawn on request. Units: 1 unit = 100 mm in the scene. Parts lie in the xy plane and are thick along z; the scene turns and places them.
-import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Path, RingGeometry, Shape, SphereGeometry } from 'three';
+// Part shapes of the drive line's moving parts, built in code (chapter SSOT R3): a hub with a tongue and an index mark (input and output), the middle disc with a groove
+// across each face, shafts, and the circle drawn on request. Units: 1 unit = 100 mm in the scene. Parts lie in the xy plane and are thick along z; the scene turns and places them.
+import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, RingGeometry, Shape, SphereGeometry, Vector2 } from 'three';
 import { DRIVE } from './driveView';
 
-function extrude(shape: Shape, depth: number): ExtrudeGeometry {
+function extrude(shape: Shape | Shape[], depth: number): ExtrudeGeometry {
   const b = Math.min(0.03, depth / 6), g = new ExtrudeGeometry(shape, { depth: depth - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 2, curveSegments: 40 });
   g.translate(0, 0, -(depth - 2 * b) / 2 - 0); // centred on z = 0
   return g;
 }
 const disc = (r: number): Shape => { const s = new Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); return s; };
-/** A disc with a rectangular slot hole of the given length and width along local x (a slot that stops short of the rim). */
-function slotted(r: number, length: number, width: number, along: 'x' | 'y'): Shape {
-  const s = disc(r), h = new Path(), a = length / 2, w = width / 2;
-  if (along === 'x') { h.moveTo(-a, -w); h.lineTo(-a, w); h.lineTo(a, w); h.lineTo(a, -w); } else { h.moveTo(-w, -a); h.lineTo(w, -a); h.lineTo(w, a); h.lineTo(-w, a); }
-  h.closePath(); s.holes.push(h);
-  return s;
+/** A disc layer with a groove of the given width across its whole diameter, along local x or local y: two circular segments. The groove is open at the rim, so a tongue can slide as far as the disc reaches. */
+function grooved(r: number, width: number, along: 'x' | 'y'): Shape[] {
+  const w = width / 2, a = Math.asin(w / r), upper = new Shape(), lower = new Shape();
+  upper.absarc(0, 0, r, a, Math.PI - a, false); upper.closePath();
+  lower.absarc(0, 0, r, Math.PI + a, 2 * Math.PI - a, false); lower.closePath();
+  if (along === 'y') for (const s of [upper, lower]) { const pts = s.getPoints(48).map(p => new Vector2(p.y, -p.x)); s.setFromPoints(pts); }
+  return [upper, lower];
 }
 /** A hub plate: a round flange `thick` deep, centred on z = 0. */
 export const hubGeometry = (thick = 0.5): ExtrudeGeometry => extrude(disc(DRIVE.hubR), thick);
 /** A tongue along local x, `depth` along z, centred on the origin; it rides in a slot of the middle disc. */
-export const tongueGeometry = (depth = 0.85): BoxGeometry => new BoxGeometry(DRIVE.hubR * 2 - 0.6, DRIVE.tongue, depth);
-/** The middle disc in three layers, all centred on z = 0 and `parts` long in z: the back layer with a slot along local x, the thin core, the front layer with a slot along local y. */
+export const tongueGeometry = (depth = 0.85): BoxGeometry => new BoxGeometry(DRIVE.tongueLen, DRIVE.tongue, depth);
+/** The middle disc in three layers, all centred on z = 0 and `parts` long in z: the back layer with a groove along local x, the thin core, the front layer with a groove along local y. */
 export function discParts() {
-  const R = DRIVE.discR, slotLength = DRIVE.hubR * 2 - 0.2, layer = 0.45, core = 0.1;
-  const back = extrude(slotted(R, slotLength, DRIVE.slot, 'x'), layer), front = extrude(slotted(R, slotLength, DRIVE.slot, 'y'), layer), mid = extrude(disc(R), core);
+  const R = DRIVE.discR, layer = 0.45, core = 0.1;
+  const back = extrude(grooved(R, DRIVE.slot, 'x'), layer), front = extrude(grooved(R, DRIVE.slot, 'y'), layer), mid = extrude(disc(R), core);
   back.translate(0, 0, -(core + layer) / 2); front.translate(0, 0, (core + layer) / 2);
   return { back, core: mid, front };
 }
