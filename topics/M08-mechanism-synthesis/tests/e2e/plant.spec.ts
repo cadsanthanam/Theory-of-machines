@@ -184,7 +184,7 @@ test('M08 2D Experiment: the same peg and wiper, an observation after the first 
 test('M08 2D Experiment: the drawing widens so the landing is never clipped at the far corner of the peg range (Codex P2 on PR 60)',async({page})=>{
  await page.goto('/Theory-of-machines/#/lab/M08/experiment');
  const svg=page.locator('svg.fp-stage');
- const box=async()=>{const [x,y,w,h]=(await svg.getAttribute('viewBox'))!.split(' ').map(Number);return {x,y,w,h};};
+ const box=async()=>{const [x=0,y=0,w=0,h=0]=(await svg.getAttribute('viewBox'))!.split(' ').map(Number);return {x,y,w,h};};
  const home=await box();
  await setSlider(page,ACROSS,60);await setSlider(page,UP,-45);await setSlider(page,TURN,100);
  const far=await box();
