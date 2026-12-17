@@ -15,7 +15,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { cslPose, cslRun } from './model';
 import { WHEEL, boltCircle, boltGeometry, bossGeometry, gearRimGeometry, hubGeometry, leverGeometry, pinGeometry, ramBodyGeometry, rodGeometry, slideBlockGeometry, toolHead, wayGeometry, wheelWebGeometry, yokeGeometry } from './geometry';
-import { getGrain } from './grain';
+import { getGrain } from '../../src/shared/plant/grain';
 import { K, VIEW, WINDOW, modelParams, pivotHeight, verticalFov } from './shaperView';
 import castingUrl from './assets/shaper-casting.glb?url';
 import castingBaseUrl from './assets/shaper-casting-base.jpg?url';

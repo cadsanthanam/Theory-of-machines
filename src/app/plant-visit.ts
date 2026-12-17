@@ -5,7 +5,7 @@ import { hasPlantVisit,plantPath } from './course-view';
 export interface PlantStation { readonly number:number; readonly title:string; readonly topicId?:string }
 export const plantStations:readonly PlantStation[]=[
   {number:1,title:'Assembly line'},
-  {number:2,title:'Fixture bay'},
+  {number:2,title:'Fixture bay',topicId:'M02'},
   {number:3,title:'Locomotive shed and beam engine house'},
   {number:4,title:'Engine and pump house'},
   {number:5,title:'Machine shop',topicId:'M05'},

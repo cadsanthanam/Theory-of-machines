@@ -57,12 +57,23 @@ const jsCss=f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path);
 const gzipJsCss=files.filter(f=>jsCss(f)&&closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 // The Plant visit's 3D assets (environment maps, the rendered backdrop, baked castings and their textures; chapter SSOT R5) are loaded only by the 3D stage,
-// never by the entry, and count against the same 3D cap (U7, AM-10). The size is the gzip size of each file as served; a JPEG gains nothing from gzip.
-const gzipAssets=files.filter(f=>/^assets\/[A-Za-z0-9_.-]+\.(?:hdr|jpg|glb)$/.test(f.path)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+// never by the entry. Each station loads its own files lazily and separately (PV10), so the cap that applies (U7, AM-10: 2 MiB extra transfer) is what it costs to
+// open ONE station: all lazy JS/CSS (an upper bound: shared code is counted in full), the shared studio map, and that station's own files. The cap is unchanged;
+// only the way it is measured follows the stations (plant grand plan section 5). A plant asset that no station claims fails the build, so a new station registers here.
+// The size is the gzip size of each file as served; a JPEG gains nothing from gzip.
+const STATION_ASSETS={M02:['fixture-'],M05:['machine-shop','shaper-casting']};
+const baseName=f=>f.path.slice('assets/'.length).replace(/-[A-Za-z0-9_-]{8}\.[a-z]+$/,'');
+const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:hdr|jpg|glb)$/.test(f.path)&&!closure.has(f.path);
+const sharedAsset=f=>baseName(f)==='studio';
+const plantFiles=files.filter(plantAsset);
+for(const f of plantFiles)if(!sharedAsset(f)&&!Object.values(STATION_ASSETS).some(ps=>ps.some(p=>baseName(f).startsWith(p))))throw new Error('Plant asset claimed by no station: '+f.path);
+const sum=list=>list.reduce((n,f)=>n+f.gzipBytes,0);
+const gzipStations=Object.fromEntries(Object.entries(STATION_ASSETS).map(([id,ps])=>[id,gzipLazy+sum(plantFiles.filter(f=>sharedAsset(f)||ps.some(p=>baseName(f).startsWith(p))))]));
+const gzipAssets=Math.max(0,...Object.entries(STATION_ASSETS).map(([id])=>gzipStations[id]-gzipLazy));
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
-if(gzipLazy+gzipAssets>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded (2 MiB gzip)');
+for(const [id,n] of Object.entries(gzipStations))if(n>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded for station '+id+' (2 MiB gzip)');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipAssets,reviewCount,files},null,2)+'\n');
-console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipAssets,reviewCount}));
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipAssets,gzipStations,reviewCount,files},null,2)+'\n');
+console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipAssets,gzipStations,reviewCount}));
