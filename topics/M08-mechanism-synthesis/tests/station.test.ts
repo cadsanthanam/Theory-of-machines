@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import reference from './reference.json';
 import {
-  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, chooseCase, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
+  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, chooseCase, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, motionBox, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
   setPeg, setTurn, startSnapshot, toggleLines, triedCount, turnDeg,
 } from '../station';
 import type { StationSnapshot } from '../station';
@@ -90,5 +90,20 @@ describe('M08 station state and sentences', () => {
     const s = goTo(apply(startSnapshot, toggleLines(startSnapshot)), 10, 0);
     expect(s.lines).toBe(true); expect(linesText(s)).toContain('7.1 mm from that line'); expect(linesText(s)).toContain('cross at (0, 0) mm');
     expect(equation(s)).toContain('2 sin(45.0°) × 10.0 mm = 14.1 mm');
+  });
+});
+
+describe('M08 the drawing fits every allowed trial (Codex P2 on PR 60)', () => {
+  it('the motion box holds both marks at every turn for every corner peg of both cases, including the far corner that lands below the paper', () => {
+    for (const k of CASES) for (const x of PEG_X) for (const y of PEG_Y) {
+      const box = motionBox(k.id, [x, y]);
+      for (let i = 0; i <= 100; i++) for (const p of [marksMm(k.id, [x, y], i / 100).A, marksMm(k.id, [x, y], i / 100).B]) {
+        expect(p[0]).toBeGreaterThanOrEqual(box.x0); expect(p[0]).toBeLessThanOrEqual(box.x1); expect(p[1]).toBeGreaterThanOrEqual(box.y0); expect(p[1]).toBeLessThanOrEqual(box.y1);
+      }
+    }
+    const far = motionBox('source', [60, -45]); expect(far.y0).toBeLessThan(-85); // A lands at (15, -85) mm: the old fixed view stopped at -56
+  });
+  it('the starting peg keeps the home frame: its swing stays inside x -70..70, y -56..68', () => {
+    for (const k of CASES) { const b = motionBox(k.id, START_PEG); expect(b.x0).toBeGreaterThanOrEqual(-70); expect(b.x1).toBeLessThanOrEqual(70); expect(b.y0).toBeGreaterThanOrEqual(-56); expect(b.y1).toBeLessThanOrEqual(68); }
   });
 });

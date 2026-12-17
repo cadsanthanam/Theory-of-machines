@@ -30,13 +30,20 @@ export function centreLine(P: Pt, Q: Pt): CentreLine {
 }
 /** Signed distance of X from the centre line (zero on it): n . (X - mid). */
 export const offLine = (L: CentreLine, X: Pt): number => L.n[0] * (X[0] - L.mid[0]) + L.n[1] * (X[1] - L.mid[1]);
-/** Where the two centre lines cross: the one pivot. Null when the blade is invalid or the lines are parallel (a pure slide, which no pivot at a finite distance can do). */
+/** Where the two centre lines cross: the one pivot. Null when the blade is invalid or it only slides (no turn, so no pivot at a finite distance). Coincident centre lines (both marks on one line through the pivot) are solved from the turn. */
 export function pivotOf(b: Blade): Pt | null {
   if (!validBlade(b)) return null;
   const La = centreLine(b.A1, b.A2), Lb = centreLine(b.B1, b.B2);
   const ca = La.n[0] * La.mid[0] + La.n[1] * La.mid[1], cb = Lb.n[0] * Lb.mid[0] + Lb.n[1] * Lb.mid[1];
   const det = La.n[0] * Lb.n[1] - La.n[1] * Lb.n[0];
-  if (Math.abs(det) < 1e-12) return null;
+  if (Math.abs(det) < 1e-12) {
+    // Parallel centre lines: either a pure slide (no turn, no pivot) or the two lines coincide because both marks lie on one line through the pivot.
+    // A real turn then still has one pivot: from A2 = P + e^(i theta)(A1 - P), P = (A2 - e^(i theta) A1) / (1 - e^(i theta)).
+    const th = turnAngle(b), c = Math.cos(th), s = Math.sin(th), dr = 1 - c, di = -s, den = dr * dr + di * di;
+    if (Math.sqrt(den) < 1e-9) return null;
+    const nr = b.A2[0] - (c * b.A1[0] - s * b.A1[1]), ni = b.A2[1] - (s * b.A1[0] + c * b.A1[1]);
+    return [(nr * dr + ni * di) / den, (ni * dr - nr * di) / den];
+  }
   return [(ca * Lb.n[1] - La.n[1] * cb) / det, (La.n[0] * cb - ca * Lb.n[0]) / det];
 }
 /** A point X carried round pivot P through psi radians counter-clockwise. */
