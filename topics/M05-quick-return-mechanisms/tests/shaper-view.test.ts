@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { RAM_LINE, VIEW, WINDOW, pivotHeight, project, shaperLabels, verticalFov } from '../shaperView';
+import { K, RAM_LINE, VIEW, WINDOW, pivotHeight, project, runFor, shaperLabels, verticalFov } from '../shaperView';
 import { parts } from '../parts';
+import { cslPose } from '../model';
 import type { CaseValues } from '../plantStore';
 import { START_CASE } from '../plantStore';
 import { WHEEL } from '../geometry';
@@ -23,7 +24,7 @@ describe('shaper station view', () => {
   });
   it('every anchor stands inside the stage, and every chip is near enough that the overlay clamp only nudges it', () => {
     for (const aspect of [1.6, 1.2]) for (const l of shaperLabels) {
-      const at = project(l.anchor(START_CASE), aspect), chip = project(l.chip, aspect);
+      const at = project(l.anchor(START_CASE, 0), aspect), chip = project(l.chip, aspect);
       expect(at.x, l.id).toBeGreaterThan(0.02); expect(at.x, l.id).toBeLessThan(0.98);
       expect(at.y, l.id + ' ' + aspect).toBeGreaterThan(0.02); expect(at.y, l.id).toBeLessThan(0.98);
       // PlantOverlay keeps a chip fully on the stage (x by half its width, y within 0.14..0.94), so a chip anchor may sit just outside the edge
@@ -45,6 +46,19 @@ describe('shaper station view', () => {
       expect(cy - WHEEL.radius).toBeGreaterThanOrEqual(WINDOW.bottom);
       expect(oy - 0.55).toBeGreaterThanOrEqual(WINDOW.bottom - 0.01); // the pivot boss
       expect(WHEEL.radius).toBeLessThan((WINDOW.right - WINDOW.left) / 2 + 0.01); // the wheel fits across the window
+    }
+  });
+  it('the ram label stands on the ram body, at the ram line, and follows the ram through the turn', () => {
+    const ram = shaperLabels.find(l => l.id === 'ram')!;
+    for (const c of [START_CASE, cases[0]!, cases[cases.length - 1]!]) {
+      const xs: number[] = [];
+      for (let i = 0; i < 24; i++) {
+        const theta = (i / 24) * 2 * Math.PI, R = cslPose(runFor(c), theta).R, [x, y] = ram.anchor(c, theta);
+        expect(Math.abs(x - R.x * K)).toBeLessThanOrEqual(1); // within the ram body (length 2 about the pin R)
+        expect(Math.abs(y - RAM_LINE)).toBeLessThan(0.28);    // within its height (0.56)
+        xs.push(x);
+      }
+      expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(1); // it moves with the ram
     }
   });
 });

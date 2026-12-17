@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
-import { applyPartLooks } from '../plantPicking';
+import { applyPartLooks, resetLook } from '../plantPicking';
 import type { PartId } from '../parts';
 
 // A part with one mesh, tagged the way <Part> tags its group.
@@ -21,5 +21,20 @@ describe('part display state', () => {
     expect(ram.material.opacity).toBeCloseTo(0.4, 6);              // not selected: faded, even though it is nested
     expect(ram.material.transparent).toBe(true);
     expect(frame.material.opacity).toBeCloseTo(0.4, 6);
+  });
+});
+
+describe('replacing a material', () => {
+  it('draws the selection again on the new material once the cached state is reset', () => {
+    const { group, material } = part('frame');
+    const mesh = group.children[0] as Mesh;
+    applyPartLooks(group, 'frame', null, false);
+    expect(material.emissiveIntensity).toBeGreaterThan(0);
+    const next = new MeshStandardMaterial(); mesh.material = next;       // e.g. the quality rung changed and the casting got a new material
+    applyPartLooks(group, 'frame', null, false);
+    expect(next.emissiveIntensity).toBe(1);                             // skipped: the cache still says "drawn" (the bug)
+    resetLook(group);
+    applyPartLooks(group, 'frame', null, false);
+    expect(next.emissiveIntensity).toBeGreaterThan(0);
   });
 });

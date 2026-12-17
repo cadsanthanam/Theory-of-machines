@@ -27,7 +27,7 @@ export function ShaperOverlay({ playing, onSelect }: { playing: boolean; onSelec
     return { x: Math.min(1 - half, Math.max(half, p.x)), y: Math.min(0.94, Math.max(0.14, p.y)) };
   };
   const items = shaperLabels.map(label => {
-    const at = project(label.anchor(snap), aspect), chip = keep(project(label.chip, aspect), label.text);
+    const at = project(label.anchor(snap, snap.theta), aspect), chip = keep(project(label.chip, aspect), label.text);
     return { label, at, chip };
   });
   return <div ref={ref} className="shaper-overlay" data-testid="shaper-overlay">
