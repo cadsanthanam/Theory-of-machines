@@ -5,6 +5,7 @@
 // The room behind the engine is a rendered backdrop (assets/engine-house-plate.jpg) drawn with the same fixed camera (engineView.ts).
 // The scene owns no solver and no clock: every pose comes from model.ts through poseMm, driven by the station store.
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import type { ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
@@ -39,8 +40,17 @@ const material = {
 } as const;
 const SPOKES = [0, 1, 2, 3, 4].map(k => (k * 2 * Math.PI) / 5);
 
+/**
+ * What the engine needs from a station to draw itself: the crank length, the crank angle and whether the stroke markers show. Station 4 passes its own session;
+ * station 1 (M01, joints) draws the same engine from its own session through this small view, so the two stations show one machine.
+ */
+export interface EngineFeed {
+  readonly get: () => { readonly crank: CrankMm; readonly deg: number; readonly stroke: boolean };
+  readonly subscribe: (listener: () => void) => () => void;
+}
+
 /** Everything that depends on the crank length: the arm, the dead-centre markers. Poses are applied every frame from the store. */
-function Machine({ crank }: { crank: CrankMm }) {
+function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
   const root = useRef<Group>(null), wheel = useRef<Group>(null), pin = useRef<Group>(null), rod = useRef<Group>(null), piston = useRef<Group>(null), gauge = useRef<Group>(null);
   const armLength = crank * ENGINE.k, rodLength = ROD_MM * ENGINE.k;
   const g = useMemo(() => ({
@@ -60,7 +70,7 @@ function Machine({ crank }: { crank: CrankMm }) {
   const xIn = toScene(innerMm(crank), 0)[0], xOut = toScene(outerMm(crank), 0)[0];
 
   useFrame(() => {
-    const snap = engineSession.get(), pose = poseMm(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
+    const snap = feed.get(), pose = poseMm(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
     if (wheel.current) wheel.current.rotation.z = snap.deg * DEG;
     if (pin.current) pin.current.position.set(a[0], a[1], 0);
     if (rod.current) { rod.current.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ENGINE.rodZ); rod.current.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); }
@@ -101,22 +111,24 @@ function Machine({ crank }: { crank: CrankMm }) {
   </group>;
 }
 
-function Engine() {
+/** The engine in its room: the baked casting and the live moving parts. `children` stand in the engine frame (same yaw), for a station's own markers. */
+export function Engine({ feed, children }: { feed: EngineFeed; children?: ReactNode }) {
   const casting = useBakedCasting({ glb: castingUrl, base: castingBaseUrl, orm: castingOrmUrl }, 'frame');
   const footprint = useFootprint();
-  const crank = useSyncExternalStore(engineSession.subscribe, () => engineSession.get().crank);
+  const crank = useSyncExternalStore(feed.subscribe, () => feed.get().crank);
   const { invalidate } = useThree();
   // While paused the stage draws on demand, so any station change asks for one frame.
-  useEffect(() => engineSession.subscribe(() => invalidate()), [invalidate]);
+  useEffect(() => feed.subscribe(() => invalidate()), [feed, invalidate]);
   return <group rotation={[0, VIEW.yaw, 0]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-0.1, 0.02, 0]} scale={[18, 6, 1]} raycast={noHit}><planeGeometry /><meshBasicMaterial map={footprint} transparent opacity={0.55} depthWrite={false} /></mesh>
     <primitive object={casting} scale={10} />
-    <Machine key={crank} crank={crank} />
+    <Machine key={crank} crank={crank} feed={feed} />
+    {children}
   </group>;
 }
 
 export default function PlantScene() {
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
   // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine /></>;
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={engineSession} /></>;
 }
