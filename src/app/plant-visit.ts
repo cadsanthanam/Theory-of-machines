@@ -9,7 +9,7 @@ export const plantStations:readonly PlantStation[]=[
   {number:3,title:'Locomotive shed and beam engine house',topicId:'M03'},
   {number:4,title:'Engine and pump house',topicId:'M04'},
   {number:5,title:'Machine shop',topicId:'M05'},
-  {number:6,title:'Drive line and drawing office'},
+  {number:6,title:'Drive line and drawing office',topicId:'M06'},
   {number:7,title:'Vehicle bay and fixture shop'},
   {number:8,title:'Design office'},
 ];
