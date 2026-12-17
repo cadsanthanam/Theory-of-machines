@@ -21,12 +21,14 @@ describe('shaper station view', () => {
     expect(project([3, 4, 0], 1.6).x).toBeCloseTo(project([3, 4, 0], 1.2).x, 9);
     expect(verticalFov(1.2)).toBeGreaterThan(verticalFov(1.6));
   });
-  it('the machine and every label stand inside the stage on the desktop and the phone shape', () => {
+  it('every anchor stands inside the stage, and every chip is near enough that the overlay clamp only nudges it', () => {
     for (const aspect of [1.6, 1.2]) for (const l of shaperLabels) {
-      for (const p of [project(l.anchor(START_CASE), aspect), project(l.chip, aspect)]) {
-        expect(p.x, l.id).toBeGreaterThan(0.02); expect(p.x, l.id).toBeLessThan(0.98);
-        expect(p.y, l.id + ' ' + aspect).toBeGreaterThan(0.02); expect(p.y, l.id).toBeLessThan(0.98);
-      }
+      const at = project(l.anchor(START_CASE), aspect), chip = project(l.chip, aspect);
+      expect(at.x, l.id).toBeGreaterThan(0.02); expect(at.x, l.id).toBeLessThan(0.98);
+      expect(at.y, l.id + ' ' + aspect).toBeGreaterThan(0.02); expect(at.y, l.id).toBeLessThan(0.98);
+      // PlantOverlay keeps a chip fully on the stage (x by half its width, y within 0.14..0.94), so a chip anchor may sit just outside the edge
+      expect(chip.x, l.id).toBeGreaterThan(-0.1); expect(chip.x, l.id).toBeLessThan(1.1);
+      expect(chip.y, l.id + ' ' + aspect).toBeGreaterThan(0.05); expect(chip.y, l.id).toBeLessThan(1);
     }
   });
   it('there is a label for each of the six selectable parts', () => {
