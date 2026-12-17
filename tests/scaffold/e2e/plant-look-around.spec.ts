@@ -20,6 +20,7 @@ const open=async(page:Page,id:string)=>{
 };
 for(const st of stations){
  test(st.id+' '+st.name+': look around is off by default, then turns, zooms and resets, and the labels follow',async({page})=>{
+  test.setTimeout(90000);
   await open(page,st.id);
   await expect(tools(page)).toHaveCount(0);
   await expect(canvas(page)).not.toHaveAttribute('data-view',/.*/);
@@ -36,8 +37,10 @@ for(const st of stations){
   await page.getByRole('button',{name:'Zoom in'}).click();
   await page.getByRole('button',{name:'Tilt up'}).click();
   // limits: a long run of steps never loses the machine (the stage still draws one canvas and the controls still answer)
-  for(let i=0;i<14;i++)await page.getByRole('button',{name:'Turn right',exact:true}).click();
-  for(let i=0;i<14;i++)await page.getByRole('button',{name:'Zoom in'}).click();
+  // (key presses, not clicks: each click waits for a software-rendered frame; the limits themselves are proved in tests/scaffold/camera.test.ts)
+  await page.getByRole('button',{name:'Zoom in'}).focus();
+  for(let i=0;i<14;i++)await page.keyboard.press('ArrowRight');
+  for(let i=0;i<14;i++)await page.keyboard.press('+');
   await expect(canvas(page)).toHaveAttribute('data-view','moved');
   await page.getByRole('button',{name:'Reset view'}).click();
   await expect(canvas(page)).toHaveAttribute('data-view','home');
@@ -50,6 +53,7 @@ for(const st of stations){
   await expect.poll(()=>chips(page)).toBe(labelsAtHome);
  });
  test(st.id+' '+st.name+': the mouse drags to turn, the wheel zooms and the keys work from the buttons',async({page})=>{
+  test.setTimeout(90000);
   await open(page,st.id);
   await look(page).click();
   await expect(canvas(page)).toHaveAttribute('data-view','home'); // the controls are connected
