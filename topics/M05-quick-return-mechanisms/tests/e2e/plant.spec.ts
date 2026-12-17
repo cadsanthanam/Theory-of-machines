@@ -119,7 +119,7 @@ test('M05 Plant: clicking a part in 3D selects it, names it and says what it doe
  await clickPart(page,'frame','Frame.');
  await clickPart(page,'cover','Cover.');
  await expect(page.getByTestId('plant-hint')).toHaveText('Press X-ray to look inside.');
- // With the cover opaque the crank is hidden; X-ray lets clicks through to it.
+ // The guard glass never catches a click, so the crank behind it is pickable with X-ray on or off (X-ray only clears the glass's reflections).
  await page.getByRole('button',{name:'X-ray'}).click();
  await expect.poll(async()=>(await probe(page)).crank?.px).not.toBeUndefined();
  await clickPart(page,'crank','Crank.');
@@ -264,12 +264,12 @@ test('M05 Plant: the detailed machine stays within its render budget and does no
 
 // ---- Light (plan phase 4): bundled studio map, soft shadow on the full rung only, graceful fallback ----
 const environment=(page:Page)=>page.locator('canvas').getAttribute('data-environment');
-test('M05 Plant: the full rung loads the bundled studio map once, from this site, and casts a soft shadow',async({page})=>{
+test('M05 Plant: the full rung loads the bundled workshop map once, from this site, and casts a soft shadow',async({page})=>{
  const hdr:string[]=[];
  page.on('response',r=>{if(/\.hdr/.test(r.url()))hdr.push(r.url()+' '+r.status());});
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
- await expect.poll(()=>environment(page)).toBe('studio');
+ await expect.poll(()=>environment(page)).toBe('workshop');
  expect(hdr.length).toBe(1);
  expect(hdr[0]).toContain('127.0.0.1:4173/Theory-of-machines/assets/');
  expect(hdr[0]).toMatch(/ 200$/);
@@ -289,7 +289,7 @@ test('M05 Plant: the lighter view uses no map and no shadow, and requests no map
  page.on('request',r=>{if(/\.hdr/.test(r.url()))hdr.push(r.url());});
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
- await expect.poll(()=>environment(page)).toBe('studio'); // the full rung's own load has finished
+ await expect.poll(()=>environment(page)).toBe('workshop'); // the full rung's own load has finished
  await page.getByText('More',{exact:true}).click();
  hdr.length=0;
  await page.getByLabel('View quality').selectOption('light');

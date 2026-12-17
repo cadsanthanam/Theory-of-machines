@@ -57,11 +57,12 @@ export function applyLook(root: Object3D, look: ReturnType<typeof partLook>) {
     const material = mesh.material as MeshStandardMaterial;
     const base: Base = (mesh.userData.base ??= { opacity: material.opacity, emissive: material.emissive.clone(), intensity: material.emissiveIntensity });
     const wasTransparent = material.transparent;
-    material.opacity = base.opacity * look.opacity;
-    material.transparent = base.opacity * look.opacity < 1;
+    const fade = mesh.userData.noFade ? 1 : look.opacity; // a large baked casting is highlighted, never made see-through
+    material.opacity = base.opacity * fade;
+    material.transparent = base.opacity * fade < 1;
     material.depthWrite = !material.transparent;
     if (look.emphasis === 'none') { material.emissive.copy(base.emissive); material.emissiveIntensity = base.intensity; }
-    else { material.emissive.copy(HIGHLIGHT); material.emissiveIntensity = look.emphasis === 'selected' ? 0.55 : 0.25; }
+    else { material.emissive.copy(HIGHLIGHT); material.emissiveIntensity = (look.emphasis === 'selected' ? 0.55 : 0.25) * ((mesh.userData.glow as number | undefined) ?? 1); }
     if (wasTransparent !== material.transparent) material.needsUpdate = true;
     mesh.userData.look = key;
   });
