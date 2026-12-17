@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Box3 } from 'three';
 import { CLAMP, HOME, LABELS, VIEW, armPoint, handlePoint, poseScene, project, toScene } from '../clampView';
-import { HANDLE, armGeometry, handlePlate, linkPlate, padGeometry } from '../geometry';
-import { DIMS, MM, OPEN, OVER, WINDOWS } from '../station';
+import { HANDLE, arcGeometry, armGeometry, handlePlate, linkPlate, padGeometry } from '../geometry';
+import { DIMS, MM, OPEN, OVER, WINDOWS, pinsMm } from '../station';
 
 const k = CLAMP.k;
 const near = (a: number, b: number, tol = 1e-9) => expect(Math.abs(a - b)).toBeLessThan(tol);
@@ -55,5 +55,24 @@ describe('M07 scene geometry follows the model', () => {
       for (const pt of [p.a, p.b, p.c, p.d, p.j, g]) { const q = project(pt, w); expect(q.x).toBeGreaterThan(0.02); expect(q.x).toBeLessThan(0.98); expect(q.y).toBeGreaterThan(0.02); expect(q.y).toBeLessThan(0.98); }
     }
     expect(HOME.eye).toEqual(VIEW.eye); expect(WINDOWS.length).toBe(3);
+  });
+});
+
+describe('M07 guide arcs take the short way round (Codex P2 on PR 58)', () => {
+  const span = (a0: number, a1: number) => { const p = arcGeometry(10, 12, a0, a1).parameters; return { start: p.thetaStart, len: p.thetaLength }; };
+  it('two angles on either side of the atan2 branch cut give the 10 degree arc, not 350', () => {
+    const ten = (10 * Math.PI) / 180, near = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThan(1e-9);
+    const s = span(ten, 2 * Math.PI); // 10 deg and 360 deg: the same circle points as 10 deg and 0 deg
+    near(s.len, ten); near(s.start, 0 + 2 * Math.PI - 2 * Math.PI + 0); // starts at 0 (= 360 deg), runs 10 deg
+    const t = span(2 * Math.PI, ten); near(t.len, ten);
+    const u = span(0.2, 0.5); near(u.start, 0.2); near(u.len, 0.3); // an ordinary arc is unchanged
+    const v = span(0.5, 0.2); near(v.start, 0.2); near(v.len, 0.3); // and the order does not matter
+  });
+  it('the grip guide arc of every window is as short as the window, using the same angles the scene uses (the last window crosses the branch cut)', () => {
+    const ph = (H: number) => { const p = pinsMm(H); return Math.atan2(p.B[1] - DIMS.A[1] * MM, p.B[0] - DIMS.A[0] * MM) + Math.PI; };
+    for (const w of WINDOWS) {
+      const len = span(ph(w.from), ph(w.to)).len, handleTurn = ((w.from - w.to) * Math.PI) / 180;
+      expect(len).toBeLessThan(Math.PI / 2); expect(Math.abs(len - handleTurn)).toBeLessThan(0.05); // the handle turns about A by about the window's size
+    }
   });
 });

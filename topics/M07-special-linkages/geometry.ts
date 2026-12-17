@@ -71,10 +71,12 @@ export const pinHeadGeometry = (): CylinderGeometry => cylZ(5.4, 2.4, 24);
 export const bushingGeometry = (lengthMm: number): CylinderGeometry => cylZ(5.8, lengthMm, 24);
 
 // ---- shown on request: guide arcs and the line of the links ----
-/** A flat ring segment about the origin from angle a0 to a1 (radians, counter-clockwise from +x), between radii r0 and r1 (mm). */
+/** A flat ring segment about the origin between radii r0 and r1 (mm), covering the SHORT way from angle a0 to a1 (radians from +x). The angles may come from atan2 on either side of its branch cut
+ * (for example 10 deg and 360 deg), so the difference is wrapped into (-pi, pi] first: that arc is 10 deg, not 350 (Codex P2 on PR 58). */
 export const arcGeometry = (r0: number, r1: number, a0: number, a1: number): RingGeometry => {
-  const lo = Math.min(a0, a1), len = Math.max(Math.abs(a1 - a0), 1e-3);
-  return new RingGeometry(U(r0), U(r1), 48, 1, lo, len);
+  const d = a1 - a0, wrapped = d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI)); // in [-pi, pi)
+  const start = wrapped >= 0 ? a0 : a0 + wrapped, len = Math.max(Math.abs(wrapped), 1e-3);
+  return new RingGeometry(U(r0), U(r1), 48, 1, start, len);
 };
 export const dotGeometry = (rMm = 4.2): SphereGeometry => new SphereGeometry(U(rMm), 20, 14);
 export const stripGeometry = (lengthMm: number, widthMm = 1.1): BoxGeometry => new BoxGeometry(U(lengthMm), U(widthMm), U(widthMm));
