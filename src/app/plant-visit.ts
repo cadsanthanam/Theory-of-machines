@@ -6,7 +6,7 @@ export interface PlantStation { readonly number:number; readonly title:string; r
 export const plantStations:readonly PlantStation[]=[
   {number:1,title:'Assembly line'},
   {number:2,title:'Fixture bay',topicId:'M02'},
-  {number:3,title:'Locomotive shed and beam engine house'},
+  {number:3,title:'Locomotive shed and beam engine house',topicId:'M03'},
   {number:4,title:'Engine and pump house',topicId:'M04'},
   {number:5,title:'Machine shop',topicId:'M05'},
   {number:6,title:'Drive line and drawing office'},
