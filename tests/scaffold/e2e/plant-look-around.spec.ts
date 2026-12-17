@@ -11,7 +11,8 @@ const stations=[{id:'M01',name:'assembly line'},{id:'M02',name:'fixture bay'},{i
 const canvas=(page:Page)=>page.locator('canvas');
 const tools=(page:Page)=>page.getByTestId('view-tools');
 const look=(page:Page)=>page.getByRole('button',{name:'Look around'});
-const chips=(page:Page)=>page.locator('[data-label]').evaluateAll(n=>n.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.x)+','+Math.round(r.y);}).join(' '));
+// Chip positions are measured from the stage's own corner, so a page that scrolled a few pixels while a button was clicked does not look like a moved label.
+const chips=(page:Page)=>page.locator('[data-label]').evaluateAll(n=>{const s=document.querySelector('[data-testid="plant-stage"]')!.getBoundingClientRect();return n.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.x-s.x)+','+Math.round(r.y-s.y);}).join(' ');});
 const open=async(page:Page,id:string)=>{
  await page.setViewportSize({width:1280,height:900});
  await page.goto('/Theory-of-machines/#/lab/'+id+'/experiment?sub=plant');
