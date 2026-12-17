@@ -120,3 +120,6 @@ The owner asked for a Plant visit that looks like a rendered photograph of a mac
 
 **Realism, within the constraints.** `[Verified]` the room plate already uses depth of field (f/2.2 on the machine). Added, all at zero download weight: a seeded fine-grain bump map made in code (`grain.ts`) on every machine material, so cast enamel and steel lose the clean CG sheen, and a soft vignette over the stage. Considered and not done: post-processing (a new dependency, rejected in the final decision), more baked maps (page weight, the ORM map is already the largest file), normal maps from Blender (a second bake and about 200 KB). `[Unverified]` real-device frame rate with the bump maps.
 
+## 11. Next stations (17 December 2026)
+
+The order of the other seven stations, the teaching loop every station follows and the per-station budget measurement are in [PLANT_GRAND_PLAN.md](PLANT_GRAND_PLAN.md). Station 2 (Fixture bay) is the first built under it. The generic panel, panel drag and grain of sections 8 to 10 now live in `src/shared/plant/`.

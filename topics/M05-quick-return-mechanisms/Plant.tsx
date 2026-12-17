@@ -7,7 +7,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/machine-shop.hdr?url';
-import { FloatingPanel } from './FloatingPanel';
+import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { ShaperOverlay } from './PlantOverlay';
 import { LIGHT } from './shaperView';
 import { cslRun } from './model';

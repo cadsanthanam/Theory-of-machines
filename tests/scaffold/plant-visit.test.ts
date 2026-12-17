@@ -4,10 +4,10 @@ describe('plant visit stations',()=>{
   it('lists the eight proposed stations in chapter order',()=>{
     expect(plantStations.map(s=>s.number)).toEqual([1,2,3,4,5,6,7,8]);
   });
-  it('offers a station only where a topic declares one (preview M05, production none)',()=>{
+  it('offers a station only where a topic declares one (preview M02 and M05, production none)',()=>{
     const preview=process.env.TOMM_BUILD_MODE==='preview';
-    expect(availableStations().map(s=>s.topicId)).toEqual(preview?['M05']:[]);
-    expect(firstStationPath()).toBe(preview?'/lab/M05/experiment?sub=plant':undefined);
+    expect(availableStations().map(s=>s.topicId)).toEqual(preview?['M02','M05']:[]);
+    expect(firstStationPath()).toBe(preview?'/lab/M02/experiment?sub=plant':undefined);
     expect(stationPath(plantStations[0]!)).toBeUndefined();
   });
 });

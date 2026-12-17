@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grainPixels, mulberry32 } from '../grain';
+import { grainPixels, mulberry32 } from '../../src/shared/plant/grain';
 
 describe('the surface grain', () => {
   it('is the same every time (seeded), so a screenshot and a test agree', () => {
