@@ -8,6 +8,9 @@ import type { Pose } from './model';
 import { MM, DEG, inputOf } from './station';
 import type { CrankMm } from './station';
 
+import { homeView, projectFrom } from '../../src/shared/plant/camera';
+import type { Home, View } from '../../src/shared/plant/camera';
+
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
   eye: [5, 10.5, 36] as Vec3,
@@ -23,19 +26,10 @@ export const VIEW = {
 /** Vertical field of view in degrees for a stage of the given aspect (width / height). */
 export const verticalFov = (aspect: number): number => (2 * Math.atan(VIEW.halfTan / aspect) * 180) / Math.PI;
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3): Vec3 => { const n = Math.hypot(...a); return [a[0] / n, a[1] / n, a[2] / n]; };
-const forward = unit(sub(VIEW.target, VIEW.eye)), right = unit(cross(forward, [0, 1, 0])), up = cross(right, forward);
-
-/** Where a point of the engine frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). */
-export function project(point: Vec3, aspect: number): { x: number; y: number } {
-  const c = Math.cos(VIEW.yaw), s = Math.sin(VIEW.yaw);
-  const world: Vec3 = [point[0] * c + point[2] * s, point[1], -point[0] * s + point[2] * c];
-  const v = sub(world, VIEW.eye), depth = dot(v, forward);
-  return { x: (dot(v, right) / (depth * VIEW.halfTan) + 1) / 2, y: (1 - dot(v, up) / (depth * (VIEW.halfTan / aspect))) / 2 };
-}
+/** The station camera as the shared camera arithmetic (src/shared/plant/camera.ts) wants it. */
+export const HOME: Home = { eye: VIEW.eye, target: VIEW.target, halfTan: VIEW.halfTan, yaw: VIEW.yaw };
+/** Where a point of the engine frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). Seen from the home camera, or from `view` while the learner looks around. */
+export const project = (point: Vec3, aspect: number, view: View = homeView(HOME)): { x: number; y: number } => projectFrom(HOME, view, point, aspect);
 
 /**
  * The engine, as built in assets/src/engine.py: the crank pivot O at (-4.2, 10.0) on the back wall of the open crankcase, the cylinder to the right on the
@@ -64,7 +58,7 @@ export function poseMm(crank: CrankMm | number, deg: number): { a: readonly [num
   return { a: [q.A![0] * MM, q.A![1] * MM], b: [q.B![0] * MM, q.B![1] * MM], x: q.x! * MM };
 }
 
-export type PartId = 'crank' | 'rod' | 'piston' | 'cylinder' | 'frame';
+export type PartId = 'crank' | 'rod' | 'piston' | 'frame';
 export interface PartLabel {
   readonly id: PartId;
   readonly text: string;
@@ -74,13 +68,12 @@ export interface PartLabel {
   readonly chip: Vec3;
 }
 const mid = (a: readonly [number, number], b: readonly [number, number]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as const;
-// Chips stand where the floating panel (right 38% of the stage) does not: above the engine and below the deck.
+// Short names, four chips: the three moving links and the frame (the cylinder is part of the frame). Chips stand where the floating panel (right 38% of the stage) does not: above the engine and below the deck.
 export const LABELS: readonly PartLabel[] = [
-  { id: 'crank', text: 'Crank OA · the handle', chip: [-9.2, 15.1, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], ENGINE.armZ + ENGINE.thick / 2); } },
-  { id: 'rod', text: 'Connecting rod AB', chip: [-2.6, 15.1, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], ENGINE.rodZ + ENGINE.thick / 2); } },
-  { id: 'piston', text: 'Piston: the slider B', chip: [4.0, 15.1, 2.6], anchor: p => toScene(p.b[0] + 14, p.b[1], 0.1) },
-  { id: 'cylinder', text: 'Cylinder: the fixed guide', chip: [1.8, 4.0, 2.6], anchor: () => [ENGINE.o.x + 7.2, ENGINE.o.y - ENGINE.wall, 0] },
-  { id: 'frame', text: 'Frame (fixed): counts as one link', chip: [-6.4, 4.0, 2.6], anchor: () => [ENGINE.o.x - 2.2, ENGINE.o.y - 3.0, -0.6] },
+  { id: 'crank', text: 'Crank OA', chip: [-9.2, 15.1, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], ENGINE.armZ + ENGINE.thick / 2); } },
+  { id: 'rod', text: 'Rod AB', chip: [-2.6, 15.1, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], ENGINE.rodZ + ENGINE.thick / 2); } },
+  { id: 'piston', text: 'Piston B', chip: [4.0, 15.1, 2.6], anchor: p => toScene(p.b[0] + 14, p.b[1], 0.1) },
+  { id: 'frame', text: 'Frame (fixed)', chip: [-6.4, 4.0, 2.6], anchor: () => [ENGINE.o.x - 2.2, ENGINE.o.y - 3.0, -0.6] },
 ];
 
 /** The lighting that matches the backdrop: the sun that casts the window patches on its floor (assets/src/house.py), and the light map yaw. */

@@ -18,7 +18,7 @@ export const runFor = (crankMm: number): Run => runOf(inputOf(crankMm));
 export const GUESSES = [1, 2, 3] as const;
 export type Guess = (typeof GUESSES)[number];
 
-export const arrive = 'Turn the crank and watch the piston. How far does it travel between its two end positions?';
+export const arrive = 'Turn the crank and watch the piston.';
 export const caveat = 'Ideal rigid parts and frictionless pins. The cylinder line passes through the crank pivot, as in an in-line engine; with the line moved off the pivot the stroke is no longer twice the crank, and that is not shown here.';
 
 /** Dead centres: the crank at 0 degrees puts the piston furthest out, at 180 degrees furthest in (crank and rod in line). */
@@ -84,7 +84,6 @@ export const guessLabel = (crank: number, g: Guess): string => `${g * crank} mm`
 export function question(crank: CrankMm): string {
   return crank === START_CRANK ? 'With a 40 mm crank, how far does the piston travel between its two ends?' : `A ${crank} mm crank now. How far does the piston travel between its two ends?`;
 }
-export const testPrompt = 'Turn the handle, or press Play, until you have seen the piston stop at each end.';
 export const foundText = (rec: CrankRecord): string => `Ends seen: ${foundCount(rec)} of 2`;
 export function headline(crank: CrankMm): string {
   return `The piston travelled ${strokeMm(crank)} mm between its two ends: twice the ${crank} mm crank.`;

@@ -1,8 +1,10 @@
-import { Component, lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from './rungs';
 import type { Rung } from './rungs';
 import type { PlantSetting } from './contract';
+import { ViewTools } from './ViewTools';
+import { plantView, setLooking } from './viewStore';
 
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
 // The station's state, model and outcome text live in the caller, so switching rung loses nothing.
@@ -38,6 +40,9 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   const Scene = useMemo(() => lazy(loadScene), [loadScene, attempt]);
   // A render error after the context exists is a stopped view (a lost context also throws inside three.js); before it, the 3D code never loaded.
   const [ready, setReady] = useState(false);
+  // The look-around belongs to one visit: leaving the station switches it off.
+  const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
+  useEffect(() => () => setLooking(false), []);
   const fail = useCallback((message: string) => { setRung('poster'); setNotice(message); }, []);
   const stepDown = useCallback(() => { setRung(r => lowerRung(r)); setNotice('The 3D view was slow on this device, so a lighter view is showing.'); }, []);
   return (
@@ -53,6 +58,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
           </StageBoundary>
         )}
         {rung !== 'poster' && overlay}
+        {rung !== 'poster' && looking && <ViewTools />}
       </div>
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
       <details>

@@ -37,10 +37,10 @@ test('M04 Plant station opens paused with a question, three crank choices, an op
  await expect(guess(page).getByRole('button')).toHaveCount(3);
  await expect(guess(page).getByRole('button').nth(1)).toHaveText('80 mm');
  await expect(page.getByTestId('plant-found')).toHaveText('Ends seen: 0 of 2');
- // X1 and PV3: the controls on screen stay few. Show the stroke, Reset, Labels, Next, More, the three cranks, three guesses, Play, the handle, Move and Hide: at most 15.
+ // X1 and PV3: the controls on screen stay few. Show the stroke, Reset, Labels, Next, More, the three cranks, three guesses, Play, the handle, Move, Hide and Look around: at most 16.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(15);
+ expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(16);
 });
 
 test('M04 Plant station: guess, turn to both ends, outcome from the model, then Show the stroke with the equation',async({page})=>{
@@ -108,12 +108,12 @@ test('M04 Plant station: labels toggle, Move and Hide the panel, and the pins sh
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  const labels=page.getByRole('button',{name:'Labels'});
- await expect(page.locator('.engine-chip')).toHaveCount(5);
+ await expect(page.locator('.engine-chip')).toHaveCount(4);
  await expect(page.locator('.engine-pin')).toHaveCount(3);
  await labels.click();
  await expect(page.locator('.engine-chip')).toHaveCount(0);
  await labels.click();
- await expect(page.locator('.engine-chip')).toHaveCount(5);
+ await expect(page.locator('.engine-chip')).toHaveCount(4);
  const panel=page.getByTestId('plant-panel'),grip=page.getByTestId('plant-grip');
  await expect(panel).toBeVisible();
  const before=await panel.boundingBox();
@@ -208,4 +208,18 @@ test('M04 Plant station: the lighting map falls back to the procedural room ligh
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect(page.locator('canvas')).toHaveAttribute('data-environment','room');
  await expect(page.getByTestId('plant-question')).toBeVisible();
+});
+
+// Owner report, 17 December 2026: the engine did not run. A host that reports the page as hidden while it is on screen stopped Play at the first frame.
+test('M04 Plant station: Play keeps turning the engine even when the host reports the page hidden',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});Object.defineProperty(document,'visibilityState',{get:()=>'hidden',configurable:true});});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const angle=async()=>Number(await page.getByRole('slider',{name:HANDLE,exact:true}).inputValue());
+ const start=await angle();
+ await page.getByRole('button',{name:'Play'}).click();
+ await expect(page.getByRole('button',{name:'Pause'})).toBeVisible();
+ await expect.poll(angle,{timeout:25000}).toBeGreaterThan(start+10);
+ await expect(page.getByRole('button',{name:'Pause'})).toBeVisible(); // still running, not stopped by the hidden flag
+ await page.getByRole('button',{name:'Pause'}).click();
 });
