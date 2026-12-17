@@ -39,7 +39,7 @@ function walk(dir){
     if(e.isSymbolicLink())throw new Error('Symlink in build');
     if(e.isDirectory()){walk(p);continue;}
     const name=relative(root,p).split(sep).join('/');
-    const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2|hdr))$/.test(name);
+    const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2|hdr|jpg|glb))$/.test(name);
     const review=mode==='preview'&&(name==='.nojekyll'||name==='_headers'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
     if(!common&&!review)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
@@ -56,12 +56,13 @@ for(const p of closure)if(!files.some(f=>f.path===p))throw new Error('Entry clos
 const jsCss=f=>f.path.startsWith('assets/')&&/\.(js|css)$/.test(f.path);
 const gzipJsCss=files.filter(f=>jsCss(f)&&closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
-// The Plant visit's environment map (chapter SSOT R5) is loaded only by the 3D stage, never by the entry, and counts against the same 3D cap (U7, AM-10).
-const gzipHdr=files.filter(f=>/^assets\/[A-Za-z0-9_.-]+\.hdr$/.test(f.path)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
+// The Plant visit's 3D assets (environment maps, the rendered backdrop, baked castings and their textures; chapter SSOT R5) are loaded only by the 3D stage,
+// never by the entry, and count against the same 3D cap (U7, AM-10). The size is the gzip size of each file as served; a JPEG gains nothing from gzip.
+const gzipAssets=files.filter(f=>/^assets\/[A-Za-z0-9_.-]+\.(?:hdr|jpg|glb)$/.test(f.path)&&!closure.has(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
-if(gzipLazy+gzipHdr>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded (2 MiB gzip)');
+if(gzipLazy+gzipAssets>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded (2 MiB gzip)');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipHdr,reviewCount,files},null,2)+'\n');
-console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipHdr,reviewCount}));
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipAssets,reviewCount,files},null,2)+'\n');
+console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipAssets,reviewCount}));

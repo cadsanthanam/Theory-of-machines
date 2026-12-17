@@ -70,6 +70,17 @@ export function lathe(profile: ReadonlyArray<readonly [number, number]>, segment
 }
 /** Rim ring: a rectangular band with chamfers. */
 export const wheelRimGeometry = () => lathe([[WHEEL.radius - WHEEL.rim, -0.09], [WHEEL.radius - 0.02, -0.09], [WHEEL.radius, -0.07], [WHEEL.radius, 0.07], [WHEEL.radius - 0.02, 0.09], [WHEEL.radius - WHEEL.rim, 0.09], [WHEEL.radius - WHEEL.rim, -0.09]], 64);
+/** The bull gear's toothed ring (frame: wheel axis at the origin, depth 0.18 on z): trapezoid teeth on a root circle, hollow inside. */
+export function gearRimGeometry(teeth = 44, depth = 0.18): ExtrudeGeometry {
+  const tip = WHEEL.radius, root = WHEEL.radius - 0.085, inner = WHEEL.radius - WHEEL.rim, step = (2 * Math.PI) / teeth, s = new Shape();
+  const at = (r: number, a: number) => [r * Math.cos(a), r * Math.sin(a)] as const;
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step, pts = [at(root, a), at(tip, a + 0.14 * step), at(tip, a + 0.36 * step), at(root, a + 0.5 * step)];
+    pts.forEach(([x, y], k) => (i === 0 && k === 0 ? s.moveTo(x, y) : s.lineTo(x, y)));
+  }
+  s.closePath(); s.holes.push(circlePath(0, 0, inner));
+  return bevelled(s, depth, 0.008);
+}
 /** Hub boss with a chamfered nose. */
 export const hubGeometry = () => lathe([[0, -0.1], [WHEEL.hub - 0.04, -0.1], [WHEEL.hub, -0.06], [WHEEL.hub, 0.14], [WHEEL.hub - 0.05, 0.19], [0, 0.19]], 32);
 /** The crank pin: a shouldered pin with a chamfered head, length along z. */

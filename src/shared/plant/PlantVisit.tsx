@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useCallback, useMemo, useState } from 'react
 import type { ComponentType, ReactNode } from 'react';
 import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from './rungs';
 import type { Rung } from './rungs';
+import type { PlantSetting } from './contract';
 
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
 // The station's state, model and outcome text live in the caller, so switching rung loses nothing.
@@ -23,8 +24,12 @@ export interface PlantVisitShellProps {
   playing: boolean;
   /** Optional station content for the shared More disclosure (numbers, links). */
   more?: ReactNode;
+  /** The station's lighting, matched to its rendered backdrop. */
+  setting?: PlantSetting;
+  /** Drawn over the 3D stage on the Full and Lighter rungs only (labels, title bar); the Poster rung has its own content. */
+  overlay?: ReactNode;
 }
-export function PlantVisitShell({ title, poster, loadScene, playing, more }: PlantVisitShellProps) {
+export function PlantVisitShell({ title, poster, loadScene, playing, more, setting, overlay }: PlantVisitShellProps) {
   const [rung, setRung] = useState<Rung>(() => startingRung(webgl2Available()));
   const [notice, setNotice] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -41,12 +46,13 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more }: Pla
         {rung === 'poster' ? <div data-testid="plant-poster" className="size-full overflow-auto">{poster}</div> : (
           <StageBoundary key={attempt} onError={() => fail(ready ? stopped : 'The 3D view could not load. Still images are showing.')}>
             <Suspense fallback={<p role="status" className="p-4">Loading 3D view…</p>}>
-              <Stage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown}>
+              <Stage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown} setting={setting}>
                 <Scene />
               </Stage>
             </Suspense>
           </StageBoundary>
         )}
+        {rung !== 'poster' && overlay}
       </div>
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
       <details>

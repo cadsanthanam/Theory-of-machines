@@ -26,6 +26,7 @@ export function writeThirdPartyNotices(target){
   }
   // Original assets bundled with the application (not third-party software; read relative to this script, so it stays mandatory whatever the working directory): named here so the licences page tells the truth about every bundled asset (chapter SSOT PV12).
   const envProvenance=readFileSync(new URL('../src/shared/plant/assets/PROVENANCE.md',import.meta.url),'utf8').trim();
-  sections.push('='.repeat(70)+'\nORIGINAL ASSETS BUNDLED WITH THE APPLICATION (no third-party material)',envProvenance);
+  const shaperProvenance=readFileSync(new URL('../topics/M05-quick-return-mechanisms/assets/PROVENANCE.md',import.meta.url),'utf8').trim();
+  sections.push('='.repeat(70)+'\nORIGINAL ASSETS BUNDLED WITH THE APPLICATION (no third-party material)',envProvenance,shaperProvenance);
   writeFileSync(target,sections.join('\n\n')+'\n');
 }
