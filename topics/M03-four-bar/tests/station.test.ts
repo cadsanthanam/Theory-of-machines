@@ -51,6 +51,14 @@ describe('the numbers come from the topic model', () => {
     for (let a = arc.from; a <= arc.to + 1e-9; a += 0.05) { const b = beamDeg(60, a); if (b === null) continue; if (prev !== null) acc += ((b - prev + 540) % 360) - 180; else acc = 0; prev = b; unwrapped.push(acc); }
     expect(r.swing).toBeCloseTo(Math.max(...unwrapped) - Math.min(...unwrapped), 0);
   });
+  it('works the crank-dependent sweeps out once per crank length, so Play does not resample the model every frame (review finding)', () => {
+    for (const c of CRANKS) { expect(beamRange(c)).toBe(beamRange(c)); expect(arcOf(c)).toBe(arcOf(c)); }
+    let s = startSnapshot;
+    for (const c of CRANKS) s = testCrank(s, c);
+    const t0 = performance.now();
+    for (let i = 0; i < 200; i++) { outcome(s); learned(s); beamRange(s.crank); }
+    expect(performance.now() - t0).toBeLessThan(200); // 600 calls; about 5 ms of work once cached, seconds if each call resampled the model
+  });
   it('knows where a limit is from the crank angle alone, whatever has been recorded', () => {
     const arc = arcOf(60);
     if (arc.full) throw new Error('expected an arc');

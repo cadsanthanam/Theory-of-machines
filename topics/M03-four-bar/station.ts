@@ -17,7 +17,9 @@ export const isCrank = (n: number): n is CrankMm => (CRANKS as readonly number[]
 /** The crank length where crank + frame equals rod + beam: the borderline (change point). Not shown as a motion here (a pause at the change point is not taught in this station). */
 export const BORDERLINE_MM = ROD_MM + BEAM_MM - FRAME_MM;
 export const inputOf = (crankMm: number): FourBarInput => ({ lengthsMm: [crankMm, ROD_MM, BEAM_MM, FRAME_MM], groundIndex: 4, inputIndex: 1, branch: -1, couplerU: 0.5, couplerV: 0 });
-export const runFor = (crankMm: number): Run => runOf(inputOf(crankMm));
+/** Everything that depends only on the crank length is worked out once per length: Play redraws every frame and must not resample the model each time. */
+const memo = <T>(fn: (crankMm: number) => T): ((crankMm: number) => T) => { const seen = new Map<number, T>(); return (c: number) => { if (!seen.has(c)) seen.set(c, fn(c)); return seen.get(c) as T; }; };
+export const runFor: (crankMm: number) => Run = memo(crankMm => runOf(inputOf(crankMm)));
 
 export type Guess = 'round' | 'part';
 export const GUESSES: readonly Guess[] = ['round', 'part'];
@@ -30,7 +32,8 @@ export const caveat = 'Ideal rigid parts and frictionless pins. A draft: the lin
 /** Where the crank can go from a given angle: the whole circle, or one arc [from, to] in degrees with to - from < 360 (to may exceed 360). */
 export type Arc = { readonly full: true } | { readonly full: false; readonly from: number; readonly to: number };
 const EDGE_INSET = 0.01; // degrees kept off an exact limit, where the model has no pose
-export function arcOf(crankMm: number): Arc {
+export const arcOf: (crankMm: number) => Arc = memo(arcOfUncached);
+function arcOfUncached(crankMm: number): Arc {
   const run = runFor(crankMm);
   if (turnsFully(run)) return { full: true };
   const iv = (run.domain?.intervals ?? []).map(([a, b]) => [a / DEG, b / DEG] as const);
@@ -61,7 +64,8 @@ export function beamDeg(crankMm: number, deg: number): number | null {
 }
 /** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees. The angles are measured from the first pose and
  * unwrapped, so a beam that crosses the 180 degree line of atan2 (the 60 mm crank) still gives its real swing, not a near-full circle. */
-export function beamRange(crankMm: number): { min: number; max: number; swing: number } {
+export const beamRange: (crankMm: number) => { min: number; max: number; swing: number } = memo(beamRangeUncached);
+function beamRangeUncached(crankMm: number): { min: number; max: number; swing: number } {
   const arc = arcOf(crankMm), from = arc.full ? 0 : arc.from, to = arc.full ? 360 : arc.to;
   let ref: number | null = null, lo = Infinity, hi = -Infinity;
   const samples = Math.ceil((to - from) / 0.25);
@@ -109,7 +113,8 @@ const blank: CrankRecord = { guess: null, seen: bit(START_DEG), stops: 0 };
 export const startSnapshot: StationSnapshot = { crank: START_CRANK, deg: START_DEG, records: { 30: blank, 40: blank, 60: blank }, rule: false };
 
 /** Positions the crank can ever stand in, as a bit mask, from the model arc. */
-export function reachableMask(crankMm: number): number {
+export const reachableMask: (crankMm: number) => number = memo(reachableMaskUncached);
+function reachableMaskUncached(crankMm: number): number {
   const arc = arcOf(crankMm);
   if (arc.full) return (1 << BINS) - 1;
   let m = 0;
