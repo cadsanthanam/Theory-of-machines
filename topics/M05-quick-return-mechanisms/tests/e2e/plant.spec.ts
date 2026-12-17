@@ -21,10 +21,11 @@ test('M05 Plant station opens paused with the five controls and three choices',a
  await expect(station.locator('.try-instruction')).toHaveCount(1);
  await expect(page.getByTestId('plant-outcome')).toHaveText('');
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
- // PV3: Play/Pause, Reset, X-ray, More, Next, plus the Part selector and at most three what-if choices.
+ // PV3: Play/Pause, Reset, X-ray, More, Next, plus the Part selector and at most three what-if choices. The owner asked on 17 Dec 2026 for a movable, hideable panel and a way to hide the labels:
+ // Labels, Move and Hide are window controls on top of those nine (SSOT PV3).
  const controls=station.locator('button,select,a[href],summary');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(9);
+ expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(12);
  await expect(station.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
  await expect(page.getByTestId('plant-undo')).toHaveCount(0);
  await expect(page.getByTestId('plant-role')).toHaveText('Tap a part of the machine, or pick one here, to see what it does.');
@@ -297,4 +298,52 @@ test('M05 Plant: the lighter view uses no map and no shadow, and requests no map
  await expect(page.locator('canvas')).toHaveAttribute('data-shadows','false');
  await page.waitForTimeout(500);
  expect(hdr).toEqual([]);
+});
+test('M05 Plant station: the choice panel moves by mouse and keys, stays on the stage, hides, and Undo stays within reach',async({page})=>{
+ test.setTimeout(90000);
+ await page.setViewportSize({width:1280,height:800});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ const panel=page.getByTestId('plant-panel'),grip=page.getByTestId('plant-grip'),host=page.locator('.plant-float-host');
+ const box=async(l:ReturnType<Page['locator']>)=>{const b=await l.boundingBox();if(!b)throw new Error('no box');return b;};
+ const start=await box(panel),g=await box(grip);
+ expect(g.height).toBeGreaterThanOrEqual(44);
+ await expect(page.getByTestId('plant-hide')).toBeVisible();
+ // Mouse: drag the handle to the left and down; the panel follows by the same distance.
+ await page.mouse.move(g.x+g.width/2,g.y+g.height/2);await page.mouse.down();await page.mouse.move(g.x+g.width/2-200,g.y+g.height/2+60,{steps:8});await page.mouse.up();
+ const moved=await box(panel);
+ expect(Math.round(start.x-moved.x)).toBeGreaterThanOrEqual(190);expect(Math.round(moved.y-start.y)).toBeGreaterThanOrEqual(50);
+ // Far outside the stage: the panel stops at the stage edge.
+ const g2=await box(grip),h=await box(host);
+ await page.mouse.move(g2.x+g2.width/2,g2.y+g2.height/2);await page.mouse.down();await page.mouse.move(g2.x+g2.width/2+2000,g2.y+g2.height/2+2000,{steps:6});await page.mouse.up();
+ const edge=await box(panel);
+ expect(edge.x+edge.width).toBeLessThanOrEqual(h.x+h.width+1);expect(edge.y+edge.height).toBeLessThanOrEqual(h.y+h.height+1);
+ // Keyboard: arrows move it, Home puts it back.
+ await grip.focus();await page.keyboard.press('Home');
+ const home=await box(panel);expect(Math.abs(home.x-start.x)).toBeLessThan(2);expect(Math.abs(home.y-start.y)).toBeLessThan(2);
+ await page.keyboard.press('ArrowLeft');
+ const left=await box(panel);expect(Math.round(home.x-left.x)).toBe(20);
+ // A change, then hide the panel: Undo is still there, and a button brings the panel back.
+ await page.getByRole('group',{name:'Change the crank radius'}).getByRole('button',{name:/Crank 120/}).click();
+ await page.getByTestId('plant-hide').click();
+ await expect(panel).toBeHidden();
+ await expect(page.getByRole('button',{name:'Parts and choices'})).toBeVisible();
+ await page.getByTestId('plant-undo-closed').click();
+ await expect(page.getByTestId('plant-undo-closed')).toHaveCount(0);
+ await page.getByRole('button',{name:'Parts and choices'}).click();
+ await expect(panel).toBeVisible();
+ // Labels can be cleared for a better view and brought back.
+ const labels=page.getByRole('button',{name:'Labels',exact:true});
+ await expect(page.locator('.shaper-chip')).toHaveCount(6);
+ await labels.click();await expect(page.locator('.shaper-chip')).toHaveCount(0);await expect(labels).toHaveAttribute('aria-pressed','false');
+ await labels.click();await expect(page.locator('.shaper-chip')).toHaveCount(6);
+});
+test('M05 Plant station: on a phone the panel stays below the stage and shows no window controls',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await expect(page.getByTestId('plant-panel')).toBeVisible();
+ await expect(page.getByTestId('plant-grip')).toBeHidden();
+ await expect(page.getByTestId('plant-hide')).toBeHidden();
+ await expect(page.getByTestId('plant-reopen')).toBeHidden();
 });
