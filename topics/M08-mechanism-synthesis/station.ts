@@ -46,6 +46,15 @@ export function marksMm(id: CaseId, peg: readonly [number, number], t: number): 
   const L = landing(bladeOf(id), mm(peg), turnAngle(bladeOf(id)) * t);
   return { A: [L.A[0] * MM, L.A[1] * MM], B: [L.B[0] * MM, L.B[1] * MM] };
 }
+/** The box (mm) that holds the whole blade, both marks and the peg through the full turn for this peg, with margin. Marks move affinely with the peg for a fixed turn, so the extremes over all pegs are at the corners of the peg range: this box fits every allowed trial (Codex P2 on PR 60). */
+export function motionBox(id: CaseId, peg: readonly [number, number], margin = 8): { x0: number; y0: number; x1: number; y1: number } {
+  let x0 = peg[0], x1 = peg[0], y0 = peg[1], y1 = peg[1];
+  for (let i = 0; i <= 24; i++) {
+    const m = marksMm(id, peg, i / 24);
+    for (const p of [m.A, m.B]) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  }
+  return { x0: x0 - margin, y0: y0 - margin, x1: x1 + margin, y1: y1 + margin };
+}
 /** How far each mark lands from its target after the full turn, mm. */
 export function missMm(id: CaseId, peg: readonly [number, number]): { A: number; B: number } {
   const m = miss(bladeOf(id), mm(peg));
