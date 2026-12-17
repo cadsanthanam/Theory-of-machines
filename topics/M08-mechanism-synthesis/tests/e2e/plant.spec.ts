@@ -181,6 +181,20 @@ test('M08 2D Experiment: the same peg and wiper, an observation after the first 
  expect(requested.filter(u=>/PlantStage|PlantScene|three|\.hdr|pivot-/.test(u))).toEqual([]);
 });
 
+test('M08 2D Experiment: the drawing widens so the landing is never clipped at the far corner of the peg range (Codex P2 on PR 60)',async({page})=>{
+ await page.goto('/Theory-of-machines/#/lab/M08/experiment');
+ const svg=page.locator('svg.fp-stage');
+ const box=async()=>{const [x=0,y=0,w=0,h=0]=(await svg.getAttribute('viewBox'))!.split(' ').map(Number);return {x,y,w,h};};
+ const home=await box();
+ await setSlider(page,ACROSS,60);await setSlider(page,UP,-45);await setSlider(page,TURN,100);
+ const far=await box();
+ expect(far.w).toBeGreaterThan(home.w);expect(far.h).toBeGreaterThan(home.h);
+ // SVG y is flipped: the landed mark A is at (15, -85) mm, that is svg y = 85, which must sit inside the viewBox
+ expect(far.y+far.h).toBeGreaterThan(85);expect(far.y).toBeLessThanOrEqual(home.y);
+ await setSlider(page,ACROSS,-20);await setSlider(page,UP,15);
+ expect(await box()).toEqual(home);
+});
+
 test('M08 Plant station fits a phone: no sideways scroll, panel below the stage, nothing hidden by the stage',async({page})=>{
  await page.setViewportSize({width:360,height:740});
  await page.goto(url);

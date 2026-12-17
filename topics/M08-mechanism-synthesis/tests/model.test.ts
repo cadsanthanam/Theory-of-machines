@@ -59,6 +59,14 @@ describe('M08 model: centre lines and boundaries', () => {
     const slide: Blade = { A1: [0, 0], B1: [0.03, 0], A2: [0.02, 0.01], B2: [0.05, 0.01] };
     expect(validBlade(slide)).toBe(true); expect(pivotOf(slide)).toBeNull(); near(turnAngle(slide), 0);
   });
+  it('both marks on one line through the pivot: the centre lines coincide, the pivot is still found (Codex P2 on PR 60)', () => {
+    const b: Blade = { A1: [0.02, 0], B1: [0.04, 0], A2: [0, 0.02], B2: [0, 0.04] };
+    expect(validBlade(b)).toBe(true); near(turnAngle(b) / DEG, 90, 1e-9);
+    const c = pivotOf(b)!; near(c[0], 0); near(c[1], 0);
+    const half: Blade = { A1: [0.02, 0], B1: [0.04, 0], A2: [-0.02, 0], B2: [-0.04, 0] }; // half turn about the origin
+    const h = pivotOf(half)!; near(h[0], 0); near(h[1], 0);
+    near(missFormula(b, [0.01, 0.01])!, 2 * Math.sin(Math.PI / 4) * Math.hypot(0.01, 0.01));
+  });
   it('invalid blades are refused: a stretched blade, a mark that does not move, a non-finite number', () => {
     expect(pivotOf({ A1: [0, 0], B1: [0.03, 0], A2: [0, 0.02], B2: [0, 0.06] })).toBeNull();
     expect(validBlade({ A1: [0, 0], B1: [0.03, 0], A2: [0, 0], B2: [0.03, 0] })).toBe(false);

@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw, Ruler } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
-import { CASES, MM, PEG_X, PEG_Y, caseOf, marksMm, missMm, outcome, pivotMm, setPeg, setTurn, turnDeg, chooseCase, toggleLines, foundText, readout } from './station';
+import { CASES, MM, motionBox, PEG_X, PEG_Y, caseOf, marksMm, missMm, outcome, pivotMm, setPeg, setTurn, turnDeg, chooseCase, toggleLines, foundText, readout } from './station';
 import type { CaseId, StationSnapshot } from './station';
 import { pivotSession, resetStation } from './plantStore';
 import './lesson.css';
@@ -14,14 +14,22 @@ import './lesson.css';
 const SWING_SECONDS = 2.4; // the wiper turns the full way in about two and a half seconds
 type P = readonly [number, number];
 /** The paper seen from above, in drawing mm with y up (SVG y is flipped here). One frame, so the stage does not jump when the peg moves. */
-const VIEW = { x: -70, y: -56, w: 140, h: 124 };
+const HOME_VIEW = { x: -70, y: -56, w: 140, h: 124 };
+/** The home frame, widened (same aspect) only when this peg's full swing would leave it, so the landing is never clipped; for ordinary pegs the frame stays put. */
+function viewFor(snap: StationSnapshot) {
+  const box = motionBox(snap.case, snap.peg), H = HOME_VIEW, a = H.w / H.h;
+  const x0 = Math.min(H.x, box.x0), x1 = Math.max(H.x + H.w, box.x1), y0 = Math.min(H.y, box.y0), y1 = Math.max(H.y + H.h, box.y1);
+  let w = x1 - x0, h = y1 - y0; if (w / h < a) w = h * a; else h = w / a;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return w <= H.w + 1e-9 && h <= H.h + 1e-9 ? H : { x: cx - w / 2, y: cy - h / 2, w, h };
+}
 const PAPER = { x: [-65, 65] as const, y: [-50, 60] as const };
 const bladeMm = (id: CaseId) => { const b = caseOf(id).blade, p = (q: P): P => [q[0] * MM, q[1] * MM]; return { A1: p(b.A1), B1: p(b.B1), A2: p(b.A2), B2: p(b.B2) }; };
 const mid = (p: P, q: P): P => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
 const deg = (a: P, b: P) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
 
 export function Stage({ snap, line = snap.lines }: { snap: StationSnapshot; line?: boolean }) {
-  const b = bladeMm(snap.case), th = turnDeg(snap.case) * snap.turn, Y = (n: number) => -n, len = Math.hypot(b.B1[0] - b.A1[0], b.B1[1] - b.A1[1]), full = snap.turn >= 0.999;
+  const VIEW = viewFor(snap), b = bladeMm(snap.case), th = turnDeg(snap.case) * snap.turn, Y = (n: number) => -n, len = Math.hypot(b.B1[0] - b.A1[0], b.B1[1] - b.A1[1]), full = snap.turn >= 0.999;
   const m = marksMm(snap.case, snap.peg, snap.turn), c = pivotMm(snap.case);
   // A blade as a rounded bar from just before mark A to just after mark B, drawn along +x from the origin (placed by transform below).
   const bar = (fill: string, stroke?: string, dash?: string) => <rect x={-4} y={-2.4} width={len + 8} height={4.8} rx={2} fill={fill} stroke={stroke ?? 'none'} strokeWidth={0.7} strokeDasharray={dash} />;
