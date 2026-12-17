@@ -1,0 +1,19 @@
+# Sources of the drive line station's rendered assets
+
+Original work of this repository, written for the Plant visit. No photograph, scan, downloaded model, texture or AI-generated image is used: every shape is a primitive built in code, every material is procedural.
+
+| Script | Makes |
+|---|---|
+| `house.py` | `drive-house-plate.jpg` (the rendered empty drive-line bay seen by the fixed station camera) and `pano.exr`, the lighting map rendered from the same room |
+| `drive.py` | `drive-casting.glb` (geometry, one UV atlas) with `drive-casting-base.jpg` (albedo) and `drive-casting-orm.jpg` (R occlusion, G roughness, B metalness) |
+| `../../../M05-quick-return-mechanisms/assets/src/tohdr.py` | `drive-house.hdr` from `pano.exr` (Radiance RGBE, 256 x 128, highlights clamped at 30) |
+
+Tool: Blender 5.3.1 as the `bpy` Python wheel (PyPI), Cycles on CPU, OpenImageDenoise, AgX view transform for the plate. The helpers in the shaper's `common.py` convert the station's three.js frame (1 unit = 100 mm, y up) to Blender metres. Same building, windows and sun as the other plant stations; the camera differs.
+
+```
+pip install --target /tmp/bpylib bpy==5.3.1 numpy pillow
+PYTHONPATH=/tmp/bpylib python3 house.py <outdir> 1.0 64               # plate.png and pano.exr
+PYTHONPATH=/tmp/bpylib python3 ../../../M05-quick-return-mechanisms/assets/src/tohdr.py <outdir>/pano.exr <outdir>/drive-house.hdr 30 2
+PYTHONPATH=/tmp/bpylib python3 drive.py <outdir> 1536 32               # casting.glb, casting-base.jpg, casting-orm.jpg
+```
+Then convert `plate.png` to `drive-house-plate.jpg` (JPEG quality 82), re-save the ORM map at JPEG quality 80, and name the files as in `PROVENANCE.md`. The camera (`EYE`, `TARGET`, `H_HALF_TAN`, `PLATE_ASPECT` in `house.py`) and the sun must equal `VIEW` and `LIGHT` in `../../driveView.ts`; the input shaft axis A and the panel face in `drive.py` must equal `DRIVE` there (`a`, `panelZ`). Cycles sampling is not bit-reproducible, so the files are checked by hash (`../PROVENANCE.md`, `tests/bootstrap/plant-drive-assets.test.mjs`), not regenerated in CI.
