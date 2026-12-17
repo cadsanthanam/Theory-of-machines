@@ -16,8 +16,8 @@ test('the plant visit is easy to find and reach',async({page})=>{
  await expect(page.getByRole('heading',{name:'Visit the plant'})).toBeVisible();
  const items=page.getByRole('list',{name:'Plant stations'}).getByRole('listitem');
  await expect(items).toHaveCount(8);
- await expect(page.getByRole('link',{name:'Enter the station'})).toHaveCount(6);
- await expect(page.getByRole('list',{name:'Plant stations'}).getByText('Coming soon',{exact:true})).toHaveCount(2);
+ await expect(page.getByRole('link',{name:'Enter the station'})).toHaveCount(7);
+ await expect(page.getByRole('list',{name:'Plant stations'}).getByText('Coming soon',{exact:true})).toHaveCount(1);
  await page.getByRole('link',{name:'Enter the station'}).first().click();
  await expect(page.getByTestId('plant-station')).toBeVisible();
 });
