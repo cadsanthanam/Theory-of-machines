@@ -2,6 +2,8 @@
 // Pure data and arithmetic, no three.js and no React, so the labels work out where to stand without the 3D code and a unit test checks the projection.
 // The backdrop (a rendered room, assets/machine-shop-plate.jpg) was rendered with exactly this camera (assets/src/room.py), so the floor, walls and
 // the live machine agree in perspective. Units: 1 unit = 100 mm; machine frame x right, y up, z toward the viewer, floor at y = 0.
+import { cslPose, cslRun } from './model';
+import type { CslRun } from './model';
 import type { CaseValues } from './plantStore';
 import type { PartId } from './parts';
 
@@ -42,11 +44,25 @@ export const pivotHeight = (leverMm: number): number => RAM_LINE - leverMm / 100
 /** The casting's window (assets/src/casting.py): x -1.95 to 2.0, y 1.9 to 7.4, its interior wall at z -0.6, the guard glass at z 1.07. */
 export const WINDOW = { cx: 0.02, cy: 4.65, width: 3.75, height: 5.3, wall: -0.6, glass: 1.07, left: -1.95, right: 2, bottom: 1.9, top: 7.4 } as const;
 
+/** Metres of the model to scene units (1 unit = 100 mm). */
+export const K = 10;
+/** The model's parameters for a case (lengths in metres). */
+export const modelParams = (c: CaseValues) => ({ d: c.d / 1000, r: c.r / 1000, L: c.L / 1000, rodLength: c.rod / 1000, omega: Math.PI });
+let lastRun: { key: string; run: CslRun } | undefined;
+/** The model run for a case, kept for the next call: the labels ask for it on every frame of the animation. */
+export function runFor(c: CaseValues): CslRun {
+  const key = `${c.r}|${c.L}|${c.d}|${c.rod}`;
+  if (lastRun?.key !== key) lastRun = { key, run: cslRun(modelParams(c)) };
+  return lastRun.run;
+}
+/** The ram's centre x at a driver angle, in scene units: the model's rod end R (the ram frame's origin), plus the half of the ram that carries the tool. */
+const ramX = (c: CaseValues, theta: number) => cslPose(runFor(c), theta).R.x * K + 0.6;
+
 export interface ShaperLabel {
   readonly id: PartId;
   readonly text: string;
-  /** Where the leader line ends, on the part, for the case on show. */
-  readonly anchor: (c: CaseValues) => Vec3;
+  /** Where the leader line ends, on the part, for the case and the driver angle on show (the ram moves, so its label follows it). */
+  readonly anchor: (c: CaseValues, theta: number) => Vec3;
   /** Where the label chip stands, in the machine frame. */
   readonly chip: Vec3;
 }
@@ -56,7 +72,7 @@ export const shaperLabels: readonly ShaperLabel[] = [
   { id: 'crank', text: 'Crank (bull gear)', anchor: c => [-0.8, wheelCentre(c) + 0.8, 0], chip: [-9.6, 7.6, 1] },
   { id: 'lever', text: 'Slotted lever', anchor: c => [0.05, pivotHeight(c.L) + 0.75, 0.1], chip: [-9.6, 4.9, 1] },
   { id: 'rod', text: 'Connecting rod', anchor: () => [1.3, RAM_LINE, 0.3], chip: [5.2, 9.2, 1] },
-  { id: 'ram', text: 'Ram', anchor: () => [5.4, 6.1, 0.5], chip: [10.8, 9.6, 1] },
+  { id: 'ram', text: 'Ram', anchor: (c, theta) => [ramX(c, theta), RAM_LINE + 0.1, 0.5], chip: [10.8, 9.6, 1] },
   { id: 'frame', text: 'Frame', anchor: () => [5.8, 0.5, 3.3], chip: [10.8, 0.4, 3.5] },
 ];
 

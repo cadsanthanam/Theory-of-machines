@@ -15,19 +15,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { cslPose, cslRun } from './model';
 import { WHEEL, boltCircle, boltGeometry, bossGeometry, gearRimGeometry, hubGeometry, leverGeometry, pinGeometry, ramBodyGeometry, rodGeometry, slideBlockGeometry, toolHead, wayGeometry, wheelWebGeometry, yokeGeometry } from './geometry';
-import { VIEW, WINDOW, pivotHeight, verticalFov } from './shaperView';
+import { K, VIEW, WINDOW, modelParams, pivotHeight, verticalFov } from './shaperView';
 import castingUrl from './assets/shaper-casting.glb?url';
 import castingBaseUrl from './assets/shaper-casting-base.jpg?url';
 import castingOrmUrl from './assets/shaper-casting-orm.jpg?url';
 import plateUrl from './assets/machine-shop-plate.jpg?url';
 import { hiddenByCover } from './parts';
 import type { PartId } from './parts';
-import { Hit, Part, PartCtx, PartProbe, Probe, applyPartLooks, noHit } from './plantPicking';
+import { Hit, Part, PartCtx, PartProbe, Probe, applyPartLooks, noHit, resetLook } from './plantPicking';
 import type { PartContext } from './plantPicking';
 import { selectPart, shaperSession } from './plantStore';
 import type { CaseValues } from './plantStore';
 
-const K = 10; // metres to scene units
 // Material classes (R4): painted casting, formed sheet, machined steel, and the role colours of the three moving links (X2).
 const paint = { crank: '#2559DB', lever: '#0F766E', ram: '#7C3AED' };
 const material = {
@@ -39,7 +38,6 @@ const material = {
   tool: { color: '#E2A12B', metalness: 0.9, roughness: 0.3 },
   dark: { color: '#1E293B', metalness: 0.3, roughness: 0.7 },
 } as const;
-const params = (c: CaseValues) => ({ d: c.d / 1000, r: c.r / 1000, L: c.L / 1000, rodLength: c.rod / 1000, omega: Math.PI });
 const Z = { wheel: -0.3, lever: 0, rod: 0.2 };
 
 /** Builds geometry once per dependency change and disposes it when replaced or unmounted (GPU memory, repeated mounting). */
@@ -85,6 +83,7 @@ function useCasting() {
   useLayoutEffect(() => {
     // The casting is authored in metres; the scene works in units of 100 mm. The two selectable meshes never fade (only the guard glass does) and glow gently when selected.
     parts.frame.material = frameMaterial; parts.cover.material = bezelMaterial;
+    resetLook(parts.frame); resetLook(parts.cover); // new materials: the cached display state belongs to the old ones, so it is drawn again
     parts.frame.userData.noFade = parts.cover.userData.noFade = true; parts.frame.userData.glow = 0.2; parts.cover.userData.glow = 0.45;
     for (const m of [parts.frame, parts.cover]) { m.castShadow = true; m.receiveShadow = true; }
   }, [parts, frameMaterial, bezelMaterial]);
@@ -121,7 +120,7 @@ function useFootprint(): Texture {
 }
 
 function Machine({ c }: { c: CaseValues }) {
-  const run = useMemo(() => cslRun(params(c)), [c]);
+  const run = useMemo(() => cslRun(modelParams(c)), [c]);
   const root = useRef<Group>(null), hovered = useRef<PartId | null>(null);
   const wheel = useRef<Group>(null), lever = useRef<Group>(null), rod = useRef<Group>(null), ram = useRef<Group>(null), pinP = useRef<Group>(null), block = useRef<Group>(null);
   const d = run.params.d * K, r = run.params.r * K, L = run.params.L * K, rodLen = run.params.rodLength * K, oy = pivotHeight(c.L);
