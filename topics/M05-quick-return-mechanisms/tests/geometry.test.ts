@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Box3 } from 'three';
 import type { BufferGeometry, Path } from 'three';
-import { ROD, WHEEL, boltCircle, boltGeometry, bossGeometry, coverRimGeometry, hubGeometry, leverGeometry, leverShape, LEVER, pinGeometry, plateGeometry, ramBodyGeometry, rodGeometry, rodShape, slideBlockGeometry, toolHead, wayGeometry, wheelRimGeometry, wheelWebGeometry, yokeGeometry } from '../geometry';
+import { ROD, WHEEL, boltCircle, gearRimGeometry, boltGeometry, bossGeometry, coverRimGeometry, hubGeometry, leverGeometry, leverShape, LEVER, pinGeometry, plateGeometry, ramBodyGeometry, rodGeometry, rodShape, slideBlockGeometry, toolHead, wayGeometry, wheelRimGeometry, wheelWebGeometry, yokeGeometry } from '../geometry';
 
 const box = (g: BufferGeometry) => { g.computeBoundingBox(); return g.boundingBox as Box3; };
 const bounds = (path: Path) => { const pts = path.getPoints(24); return { minX: Math.min(...pts.map(p => p.x)), maxX: Math.max(...pts.map(p => p.x)), minY: Math.min(...pts.map(p => p.y)), maxY: Math.max(...pts.map(p => p.y)) }; };
@@ -65,5 +65,11 @@ describe('shaper part geometry', () => {
     const pts = boltCircle(6, 0.5, 1, 2);
     expect(pts.length).toBe(6);
     for (const [x, y] of pts) expect(Math.hypot(x - 1, y - 2)).toBeCloseTo(0.5, 9);
+  });
+  it('the bull gear ring has teeth on the wheel radius and a hollow inside the rim', () => {
+    const g = gearRimGeometry(); expect(finite(g)).toBe(true);
+    const b = box(g); expect(b.max.x).toBeCloseTo(WHEEL.radius, 1); expect(b.max.z - b.min.z).toBeCloseTo(0.18, 2);
+    // more teeth, more triangles: the profile really changes with the tooth count
+    expect(gearRimGeometry(60).getAttribute('position').count).toBeGreaterThan(g.getAttribute('position').count);
   });
 });
