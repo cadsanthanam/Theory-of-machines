@@ -68,6 +68,11 @@ export function applyLook(root: Object3D, look: ReturnType<typeof partLook>) {
   });
 }
 
+/** Forget the display state cached on a mesh, for when its material is replaced (the cache is keyed on the look alone, not on the material). */
+export function resetLook(mesh: Object3D) {
+  mesh.traverse(node => { delete node.userData.look; delete node.userData.base; });
+}
+
 /** Display state for every tagged part, wherever it sits under `root` (a part may be wrapped in an untagged group, such as the mechanism offset). */
 export function applyPartLooks(root: Object3D, selected: PartId | null, hovered: PartId | null, xray: boolean) {
   root.traverse(node => {

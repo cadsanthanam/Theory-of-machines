@@ -22,8 +22,19 @@
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-shaper .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
+  /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel-bar{display:flex;align-items:stretch;gap:6px;margin:-4px -4px 0}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-grip{flex:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font:600 13px/1 inherit;color:inherit;background:transparent;border:1px dashed var(--border);border-radius:10px;cursor:grab;touch-action:none;user-select:none}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:active{cursor:grabbing}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
+  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
+  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
+.try-shaper .plant-panel-bar,.try-shaper .plant-reopen{display:none}
 .shaper-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:shaper/inline-size}
+.shaper-overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 80% at 50% 46%,transparent 58%,rgba(10,16,28,.24) 100%)} /* a soft vignette, as a camera lens gives */
 .shaper-leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .shaper-leaders line{stroke:#1e293b;stroke-width:1.25;stroke-opacity:.85;vector-effect:non-scaling-stroke}
 .shaper-leaders circle{fill:#fff;stroke:#1e293b;stroke-width:1.5}

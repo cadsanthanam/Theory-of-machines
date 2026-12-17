@@ -1,12 +1,13 @@
 // M05 Plant visit: one station, a generic shaper drive (chapter SSOT PV1 to PV14, pilot decisions 0.6 and 0.7). Preview only.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Eye, Pause, Play, RotateCcw } from 'lucide-react';
+import { ArrowRight, Eye, Pause, PanelTop, Play, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/machine-shop.hdr?url';
+import { FloatingPanel } from './FloatingPanel';
 import { ShaperOverlay } from './PlantOverlay';
 import { LIGHT } from './shaperView';
 import { cslRun } from './model';
@@ -40,6 +41,8 @@ const Plant: PlantVisitComponent = () => {
   const store = shaperSession;
   const snap = useSyncExternalStore(store.subscribe, store.get);
   const [playing, setPlaying] = useState(false), [played, setPlayed] = useState(0);
+  const [panelOpen, setPanelOpen] = useState(true), [labelsOn, setLabelsOn] = useState(true); // display only: the learner clears the view of the machine
+  const host = useRef<HTMLDivElement>(null);
   const run = useMemo(() => cslRun({ d: snap.d / 1000, r: snap.r / 1000, L: snap.L / 1000, rodLength: snap.rod / 1000, omega: OMEGA }), [snap.d, snap.r, snap.L, snap.rod]);
   // Constant-speed playback, so the elapsed cycle is a real measurement of the model's timing.
   useEffect(() => {
@@ -73,9 +76,9 @@ const Plant: PlantVisitComponent = () => {
   const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
-    <div className="plant-float-host">
-    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay playing={playing} onSelect={select} />} />
-    <div className="plant-panel" data-testid="plant-panel">
+    <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
+    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay playing={playing} labels={labelsOn} onSelect={select} />} />
+    <FloatingPanel hostRef={host} onHide={() => setPanelOpen(false)}>
       <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
         <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
           <option value="">Choose a part</option>
@@ -88,12 +91,18 @@ const Plant: PlantVisitComponent = () => {
         {part.choices.map(c => <Button key={c.value} aria-pressed={part.param ? shown[part.param] === c.value : false} tone={part.param && shown[part.param] === c.value ? 'primary' : 'secondary'} onClick={() => part.param && choose(part.param, c.value)}>{c.label}</Button>)}
       </div> : <p className="muted" data-testid="plant-hint">{part.hint}</p>}
       {previous && <Button tone="quiet" className="plant-undo" data-testid="plant-undo" onClick={undo}><RotateCcw size={16} aria-hidden="true" />Undo ({nameOf[previous.key]} back to {previous.value} mm)</Button>}
+    </FloatingPanel>
+    {/* While the panel is hidden this small group stands in its place: it brings the panel back, and Undo stays within reach. Shown only where the panel floats. */}
+    <div className="plant-reopen" data-testid="plant-reopen">
+      <Button onClick={() => setPanelOpen(true)}><PanelTop size={16} aria-hidden="true" />Parts and choices</Button>
+      {previous && <Button tone="quiet" data-testid="plant-undo-closed" onClick={undo}><RotateCcw size={16} aria-hidden="true" />Undo</Button>}
     </div>
     </div>
     <p className="try-observation" role="status" data-testid="plant-outcome">{outcome}{done ? ' ' + reasonFor(snap.last, Math.round(run.stroke * 1000)) : ''}</p>
     <div className="try-controls">
       <Button tone="primary" onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
+      <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>
       <Link className="primary-link" to="/lab/M05/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
