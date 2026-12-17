@@ -1,0 +1,196 @@
+// M03 Plant station, "Beam engine house": the teaching loop as pure state and sentences (guess, test, explain, what did you learn).
+// No React, no three.js and no clock, so the poster rung and the unit tests load none of the 3D code. Every angle comes from model.ts
+// (a four-bar with the frame fixed and the crank as input); this file only decides what the station asks, accepts and says.
+// Kinematics only (chapter SSOT PV14). DRAFT: the link-to-machine mapping (OI-02), the 40 and 60 mm cranks (OI-06) and the hero machine (OI-11) are
+// proposals, not sourced data. Only 30, 60, 70, 80 mm (chapter SSOT M03, Grashof check 30 + 80 < 60 + 70) is a source value.
+import { domainOf, queryAt, roles, runOf, turnsFully } from './model';
+import type { FourBarInput, Run } from './model';
+
+export const DEG = Math.PI / 180;
+/** Frame (fixed, between the crank shaft O and the beam pivot D), rod (coupler AB) and beam (rocker DB), in mm. */
+export const FRAME_MM = 80, ROD_MM = 60, BEAM_MM = 70;
+export const START_CRANK = 30, START_DEG = 60;
+/** 30 mm: source (chapter SSOT M03). 40 mm: proposal, still turns. 60 mm: proposal, beyond the Grashof limit (OI-06). */
+export const CRANKS = [30, 40, 60] as const;
+export type CrankMm = (typeof CRANKS)[number];
+export const isCrank = (n: number): n is CrankMm => (CRANKS as readonly number[]).includes(n);
+/** The crank length where crank + frame equals rod + beam: the borderline (change point). Not shown as a motion here (a pause at the change point is not taught in this station). */
+export const BORDERLINE_MM = ROD_MM + BEAM_MM - FRAME_MM;
+export const inputOf = (crankMm: number): FourBarInput => ({ lengthsMm: [crankMm, ROD_MM, BEAM_MM, FRAME_MM], groundIndex: 4, inputIndex: 1, branch: -1, couplerU: 0.5, couplerV: 0 });
+export const runFor = (crankMm: number): Run => runOf(inputOf(crankMm));
+
+export type Guess = 'round' | 'part';
+export const GUESSES: readonly Guess[] = ['round', 'part'];
+export const guessLabel = (g: Guess): string => (g === 'round' ? 'All the way round' : 'Only part of the way');
+
+export const arrive = 'Turn the crank and watch the beam.';
+export const caveat = 'Ideal rigid parts and frictionless pins. A draft: the link lengths other than the 30 mm crank case are proposals, and this is not a measured engine.';
+
+// ---- reachable crank angles, from the model ----
+/** Where the crank can go from a given angle: the whole circle, or one arc [from, to] in degrees with to - from < 360 (to may exceed 360). */
+export type Arc = { readonly full: true } | { readonly full: false; readonly from: number; readonly to: number };
+const EDGE_INSET = 0.01; // degrees kept off an exact limit, where the model has no pose
+export function arcOf(crankMm: number): Arc {
+  const run = runFor(crankMm);
+  if (turnsFully(run)) return { full: true };
+  const iv = (run.domain?.intervals ?? []).map(([a, b]) => [a / DEG, b / DEG] as const);
+  if (iv.length === 0) return { full: false, from: START_DEG, to: START_DEG };
+  const first = iv[0]!, last = iv[iv.length - 1]!;
+  // 0 and 360 are the same angle: an interval that ends at 360 continues in the one that starts at 0.
+  if (iv.length > 1 && first[0] < 1e-9 && Math.abs(last[1] - 360) < 1e-9) return { full: false, from: last[0] + EDGE_INSET, to: first[1] + 360 - EDGE_INSET };
+  return { full: false, from: first[0] + EDGE_INSET, to: first[1] - EDGE_INSET };
+}
+const wrap = (d: number) => ((d % 360) + 360) % 360;
+/** The nearest angle the crank can stand at for this crank length (used when the crank length changes under the current angle). */
+export function reachableDeg(crankMm: number, deg: number): number {
+  const arc = arcOf(crankMm);
+  if (arc.full) return wrap(deg);
+  const d = wrap(deg), cand = [d, d + 360].filter(x => x >= arc.from && x <= arc.to);
+  if (cand[0] !== undefined) return wrap(cand[0]);
+  const edges = [arc.from, arc.to];
+  return wrap(edges.reduce((best, e) => (Math.abs(wrap(e - d + 180) - 180) < Math.abs(wrap(best - d + 180) - 180) ? e : best)));
+}
+
+// ---- numbers from the model ----
+/** Beam direction in degrees in the frame's own axes (frame pivot D at (frame, 0), crank shaft O at the origin), or null when there is no pose. */
+export function beamDeg(crankMm: number, deg: number): number | null {
+  const q = queryAt(inputOf(crankMm), wrap(deg) * DEG);
+  if (!q.B || (q.status !== 'valid' && q.status !== 'event-limited')) return null;
+  const { g } = roles(inputOf(crankMm));
+  return Math.atan2(q.B[1], q.B[0] - g) / DEG;
+}
+/** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees. */
+export function beamRange(crankMm: number): { min: number; max: number; swing: number } {
+  const arc = arcOf(crankMm), from = arc.full ? 0 : arc.from, to = arc.full ? 360 : arc.to;
+  let min = Infinity, max = -Infinity;
+  for (let a = from; a <= to + 1e-9; a += 0.25) {
+    const b = beamDeg(crankMm, a);
+    if (b !== null) { min = Math.min(min, b); max = Math.max(max, b); }
+  }
+  return { min, max, swing: max - min };
+}
+export const swingDeg = (crankMm: number): number => Math.round(beamRange(crankMm).swing);
+/** How far a crank that cannot turn fully does swing, in degrees. */
+export const crankSwingDeg = (crankMm: number): number => { const a = arcOf(crankMm); return a.full ? 360 : Math.round(a.to - a.from + 2 * EDGE_INSET); };
+export const turnsAll = (crankMm: number): boolean => arcOf(crankMm).full;
+
+// ---- state ----
+const BINS = 12; // the circle in 30 degree positions: a turning crank is "tested" when it has stood in every one
+export interface CrankRecord {
+  /** The learner's optional guess; null when none was made. Never marked right or wrong in colour or score. */
+  readonly guess: Guess | null;
+  /** Bit mask of the 30 degree positions the crank has stood in (bit n = n * 30 to n * 30 + 30 degrees). */
+  readonly seen: number;
+  /** Bit mask of the limits the crank has run up against: 1 = the lower end of its arc, 2 = the upper end. */
+  readonly stops: number;
+}
+export interface StationSnapshot {
+  readonly crank: CrankMm;
+  /** The crank angle in degrees, 0 to 360, from the frame line OD towards the rod pin. */
+  readonly deg: number;
+  readonly records: Readonly<Record<CrankMm, CrankRecord>>;
+  /** Show the rule: the reachable arc of the crank pin in the scene and the arithmetic below. Display only. */
+  readonly rule: boolean;
+}
+const bit = (deg: number) => 1 << (Math.floor(wrap(deg) / 30) % BINS);
+const blank: CrankRecord = { guess: null, seen: bit(START_DEG), stops: 0 };
+export const startSnapshot: StationSnapshot = { crank: START_CRANK, deg: START_DEG, records: { 30: blank, 40: blank, 60: blank }, rule: false };
+
+/** Positions the crank can ever stand in, as a bit mask, from the model arc. */
+export function reachableMask(crankMm: number): number {
+  const arc = arcOf(crankMm);
+  if (arc.full) return (1 << BINS) - 1;
+  let m = 0;
+  for (let a = arc.from; a <= arc.to; a += 0.5) m |= bit(a);
+  return m | bit(arc.to);
+}
+const stopsNeeded = (crankMm: number): number => (arcOf(crankMm).full ? 0 : 3);
+export const isTested = (rec: CrankRecord, crank: CrankMm): boolean => (rec.seen & reachableMask(crank)) === reachableMask(crank) && (rec.stops & stopsNeeded(crank)) === stopsNeeded(crank);
+export const testedCount = (s: StationSnapshot): number => CRANKS.filter(c => isTested(s.records[c], c)).length;
+export const allTested = (s: StationSnapshot): boolean => testedCount(s) === CRANKS.length;
+const popcount = (n: number): number => { let c = 0; for (let x = n; x; x >>= 1) c += x & 1; return c; };
+export const positionsSeen = (rec: CrankRecord): number => popcount(rec.seen);
+export const stopsSeen = (rec: CrankRecord): number => popcount(rec.stops);
+
+// ---- state changes: each returns a patch for the store ----
+/** Choose a crank length. The angle stays where it is if the new crank can stand there, else moves to its nearest reachable angle. */
+export function chooseCrank(s: StationSnapshot, crank: CrankMm): Partial<StationSnapshot> {
+  if (crank === s.crank) return {};
+  const deg = reachableDeg(crank, s.deg), rec = s.records[crank];
+  const seen = rec.seen | bit(deg);
+  return { crank, deg, records: seen === rec.seen ? s.records : { ...s.records, [crank]: { ...rec, seen } } };
+}
+/** An optional guess, allowed until the test is done. Choosing it again clears it. */
+export function setGuess(s: StationSnapshot, guess: Guess): Partial<StationSnapshot> {
+  const rec = s.records[s.crank];
+  if (isTested(rec, s.crank)) return {};
+  return { records: { ...s.records, [s.crank]: { ...rec, guess: rec.guess === guess ? null : guess } } };
+}
+/** Turn the crank towards an angle, the way a real crank moves: by the short way, never across a limit. A request beyond a limit stops AT the limit and records it. */
+export function turnTo(s: StationSnapshot, degrees: number): Partial<StationSnapshot> {
+  const rec = s.records[s.crank], arc = arcOf(s.crank);
+  const delta = ((wrap(degrees) - s.deg + 540) % 360) - 180; // signed short way, -180 to 180
+  let at = s.deg, stops = rec.stops, target = s.deg + delta;
+  if (!arc.full) {
+    const c = [s.deg, s.deg + 360].find(x => x >= arc.from - 1e-6 && x <= arc.to + 1e-6) ?? arc.from; // where the crank stands on the arc
+    at = c; target = c + delta;
+    if (target < arc.from) { target = arc.from; stops |= 1; }
+    if (target > arc.to) { target = arc.to; stops |= 2; }
+  }
+  const moved = target - at, deg = wrap(target);
+  let seen = rec.seen | bit(deg);
+  // A turn of up to a quarter circle is one continuous motion: every position on the way was passed. A bigger jump counts only where it lands.
+  if (Math.abs(moved) <= 90) { const n = Math.ceil(Math.abs(moved) / 5); for (let i = 1; i < n; i++) seen |= bit(at + (moved * i) / n); }
+  if (Math.abs(deg - s.deg) < 1e-9 && seen === rec.seen && stops === rec.stops) return {};
+  return { deg, records: seen === rec.seen && stops === rec.stops ? s.records : { ...s.records, [s.crank]: { ...rec, seen, stops } } };
+}
+export const toggleRule = (s: StationSnapshot): Partial<StationSnapshot> => ({ rule: !s.rule });
+
+// ---- sentences, all from the model ----
+/** The question the station asks for each crank. The two what-ifs say what changed, so the guess is about that change. */
+export function question(crank: CrankMm): string {
+  return crank === START_CRANK ? 'With a 30 mm crank, will it turn all the way round?' : `A ${crank} mm crank now. Will it turn all the way round?`;
+}
+export const foundText = (rec: CrankRecord): string => `Positions seen: ${positionsSeen(rec)}${rec.stops ? `, stops reached: ${stopsSeen(rec)}` : ''}`;
+export function headline(crank: CrankMm): string {
+  return turnsAll(crank)
+    ? `The ${crank} mm crank turned all the way round, and the beam rocked through ${swingDeg(crank)}°.`
+    : `The ${crank} mm crank could only swing ${crankSwingDeg(crank)}° and stopped where the rod and beam line up. Neither it nor the beam turns all the way round.`;
+}
+/** Whether the guess matched, in plain words. Empty when no guess was made. Neutral in tone: a miss is information, not a failure. */
+export function guessLine(rec: CrankRecord, crank: CrankMm): string {
+  if (rec.guess === null) return '';
+  const said = rec.guess === 'round' ? 'all the way round' : 'only part of the way';
+  const matched = (rec.guess === 'round') === turnsAll(crank);
+  return matched ? `You guessed ${said}: that matches.` : `You guessed ${said}; it ${turnsAll(crank) ? 'turned all the way round' : 'stopped part of the way'}. Show the rule explains why.`;
+}
+/** How the beam swing differs from the start crank. Empty for the start crank, and when either crank cannot turn fully. */
+export function compareLine(crank: CrankMm): string {
+  if (crank === START_CRANK || !turnsAll(crank) || !turnsAll(START_CRANK)) return '';
+  const d = swingDeg(crank) - swingDeg(START_CRANK);
+  return `Compared with the ${START_CRANK} mm crank: the beam swings ${Math.abs(d)}° ${d >= 0 ? 'more' : 'less'}.`;
+}
+/** The outcome line after the test. Empty before the test is done. */
+export function outcome(s: StationSnapshot): string {
+  if (!isTested(s.records[s.crank], s.crank)) return '';
+  return [headline(s.crank), guessLine(s.records[s.crank], s.crank), compareLine(s.crank)].filter(Boolean).join(' ');
+}
+/** The one line of arithmetic behind the answer, for the rule on request: shortest + longest against the other two (Grashof), from the lengths in use. */
+export function equation(crank: CrankMm): string {
+  const sorted = [crank, ROD_MM, BEAM_MM, FRAME_MM].sort((a, b) => a - b);
+  const [s0, s1, s2, s3] = sorted as [number, number, number, number], sl = s0 + s3, pq = s1 + s2, less = sl < pq;
+  const verdict = less ? 'so the shortest link, the crank next to the frame, can turn all the way round' : sl === pq ? 'the borderline' : 'so no link can turn all the way round';
+  return `shortest + longest = ${s0} + ${s3} = ${sl} mm; other two = ${s1} + ${s2} = ${pq} mm; ${sl} ${less ? '<' : sl === pq ? '=' : '>'} ${pq}, ${verdict}`;
+}
+/** What did you learn: shown when all three cranks are tested. Draft wording of the chapter's M03 take-away `[New]`, limited to what this station shows. */
+export function learned(s: StationSnapshot): string {
+  if (!allTested(s)) return '';
+  const parts = CRANKS.map(c => (turnsAll(c) ? `${c} mm turned all the way round (beam ${swingDeg(c)}°)` : `${c} mm swung only ${crankSwingDeg(c)}° and stopped`));
+  return `You found: ${parts.join('; ')}. The link lengths decide it: the crank can turn fully only while crank + frame stays below rod + beam. The borderline here is a ${BORDERLINE_MM} mm crank (${BORDERLINE_MM} + ${FRAME_MM} = ${ROD_MM} + ${BEAM_MM}), not shown.`;
+}
+/** How far the learner is. */
+export const progressText = (s: StationSnapshot): string => `Cranks tested: ${testedCount(s)} of ${CRANKS.length}`;
+export const titleFor = (crank: CrankMm): string => `${crank} mm crank`;
+/** Used by tests: the classification the model gives each crank. */
+export const classificationOf = (crank: CrankMm): string => runFor(crank).classification;
+export const domainDeg = (crank: CrankMm): readonly (readonly [number, number])[] => (domainOf(roles(inputOf(crank))).intervals).map(([a, b]) => [a / DEG, b / DEG] as const);

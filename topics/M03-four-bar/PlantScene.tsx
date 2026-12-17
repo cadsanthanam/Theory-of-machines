@@ -1,0 +1,120 @@
+// 3D scene of the beam engine house (chapter SSOT PV11, R2, R3, R5). Two kinds of part:
+//  - the static engine (bedplate, samson post with the pivot housing, the round crank housing plate with its bolted rim) is one baked casting, authored in Blender
+//    from primitives (assets/src/beam.py) and exported as a glTF with an albedo map and an occlusion/roughness/metalness map;
+//  - the moving parts (crank arm with its hand knob, connecting rod, beam with its counterweight) are built in code from the topic model's poses (geometry.ts).
+// The room behind the engine is a rendered backdrop (assets/beam-house-plate.jpg) drawn with the same fixed camera (beamView.ts).
+// The scene owns no solver and no clock: every pose comes from model.ts through poseMm, driven by the station store.
+import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { Mesh as ThreeMesh } from 'three';
+import type { Group } from 'three';
+import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { ViewRig } from '../../src/shared/plant/ViewRig';
+import { getGrain } from '../../src/shared/plant/grain';
+import { useRung } from '../../src/shared/plant/rungContext';
+import { BEAM, HOME, O_SCENE, VIEW, poseOr, toScene } from './beamView';
+import { armGeometry, arcGeometry, beamBossGeometry, beamEyeGeometry, beamGeometry, bushingGeometry, eyeGeometry, hubGeometry, knobGeometry, rodWebGeometry, shaftGeometry, stopGeometry, weightGeometry, ROD } from './geometry';
+import { beamSession } from './plantStore';
+import { BEAM_MM, DEG, FRAME_MM, ROD_MM, arcOf } from './station';
+import type { CrankMm } from './station';
+import castingUrl from './assets/beam-casting.glb?url';
+import castingBaseUrl from './assets/beam-casting-base.jpg?url';
+import castingOrmUrl from './assets/beam-casting-orm.jpg?url';
+import plateUrl from './assets/beam-house-plate.jpg?url';
+
+// Role colours (chapter SSOT X2): crank (input) blue, rod (coupler) teal, beam (rocker, output) violet. Materials by class (R4), all with the same fine grain.
+const grain = getGrain();
+const grained = <T extends object>(m: T, bumpScale: number) => ({ ...m, bumpMap: grain, bumpScale });
+const material = {
+  crank: grained({ color: '#2559DB', metalness: 0.2, roughness: 0.4 }, 0.3),
+  rod: grained({ color: '#0F766E', metalness: 0.25, roughness: 0.4 }, 0.3),
+  beam: grained({ color: '#7C3AED', metalness: 0.25, roughness: 0.4 }, 0.3),
+  iron: grained({ color: '#3A3D42', metalness: 0.8, roughness: 0.5 }, 0.25),
+  steel: grained({ color: '#C9D0D8', metalness: 1, roughness: 0.28 }, 0.2),
+  brass: grained({ color: '#B9853A', metalness: 1, roughness: 0.3 }, 0.2),
+  knob: grained({ color: '#FACC15', metalness: 0.1, roughness: 0.45 }, 0.3),
+  mark: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.85 },
+} as const;
+
+/** Everything that depends on the crank length: the arm, the pin path. Poses are applied every frame from the store. */
+function Machine({ crank }: { crank: CrankMm }) {
+  const root = useRef<Group>(null), arm = useRef<Group>(null), pin = useRef<Group>(null), rod = useRef<Group>(null), beam = useRef<Group>(null), path = useRef<Group>(null);
+  const armLength = crank * BEAM.k, rodLength = ROD_MM * BEAM.k, beamArm = BEAM_MM * BEAM.k, tail = beamArm * BEAM.tail;
+  const g = useMemo(() => {
+    const a = arcOf(crank), a0 = a.full ? 0 : a.from * DEG + BEAM.rho, a1 = a.full ? 2 * Math.PI : a.to * DEG + BEAM.rho;
+    return {
+      arm: armGeometry(armLength), hub: hubGeometry(), shaft: shaftGeometry(BEAM.armZ - 0.2, BEAM.armZ + 0.4, 0.34), cap: shaftGeometry(BEAM.armZ + 0.12, BEAM.armZ + 0.3, 0.5),
+      pin: shaftGeometry(BEAM.armZ - 0.1, 0.56, 0.22), knob: knobGeometry(0.5),
+      web: rodWebGeometry(rodLength - 0.4), eye: eyeGeometry(ROD.eyeR, ROD.hole), bush: bushingGeometry(ROD.hole + 0.1, 0.17),
+      beam: beamGeometry(beamArm, tail), boss: beamBossGeometry(), beamEye: beamEyeGeometry(), weight: weightGeometry(),
+      pivot: shaftGeometry(-0.7, BEAM.beamZ + 0.45, 0.3), bpin: shaftGeometry(BEAM.rodZ - 0.2, BEAM.beamZ + 0.4, 0.2),
+      arc: arcGeometry(armLength, a0, a1), stop: stopGeometry(),
+    };
+  }, [armLength, rodLength, beamArm, tail, crank]);
+  useEffect(() => () => { Object.values(g).forEach(x => x.dispose()); }, [g]);
+  useEffect(() => {
+    root.current?.traverse(node => { const m = node as ThreeMesh; if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
+  }, [crank]);
+  const arcInfo = useMemo(() => arcOf(crank), [crank]);
+  const stops = useMemo(() => (arcInfo.full ? [] : [arcInfo.from, arcInfo.to].map(d => { const a = d * DEG + BEAM.rho; return { a, x: O_SCENE[0] + armLength * Math.cos(a), y: O_SCENE[1] + armLength * Math.sin(a) }; })), [arcInfo, armLength]);
+
+  useFrame(() => {
+    const snap = beamSession.get(), pose = poseOr(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
+    if (arm.current) arm.current.rotation.z = snap.deg * DEG + BEAM.rho;
+    if (pin.current) pin.current.position.set(a[0], a[1], 0);
+    if (rod.current) { rod.current.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, BEAM.rodZ); rod.current.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); }
+    if (beam.current) beam.current.rotation.z = pose.beam;
+    if (path.current) path.current.visible = snap.rule;
+  });
+  const D = toScene(FRAME_MM, 0), bPin = useRef<Group>(null);
+  useFrame(() => { const pose = poseOr(crank, beamSession.get().deg), b = toScene(pose.b[0], pose.b[1]); if (bPin.current) bPin.current.position.set(b[0], b[1], 0); });
+  return <group ref={root}>
+    <group ref={arm} position={[O_SCENE[0], O_SCENE[1], BEAM.armZ]}>
+      <mesh geometry={g.hub}><meshStandardMaterial {...material.iron} /></mesh>
+      <mesh geometry={g.arm} position={[0, 0, 0.02]}><meshStandardMaterial {...material.crank} /></mesh>
+    </group>
+    <mesh geometry={g.shaft} position={[O_SCENE[0], O_SCENE[1], 0]}><meshStandardMaterial {...material.steel} /></mesh>
+    <mesh geometry={g.cap} position={[O_SCENE[0], O_SCENE[1], 0]}><meshStandardMaterial {...material.steel} /></mesh>
+    <group ref={pin}>
+      <mesh geometry={g.pin}><meshStandardMaterial {...material.steel} /></mesh>
+      <mesh geometry={g.knob}><meshStandardMaterial {...material.knob} /></mesh>
+    </group>
+    <group ref={rod}>
+      <mesh geometry={g.web}><meshStandardMaterial {...material.rod} /></mesh>
+      {[-1, 1].map(s => <group key={s} position={[(s * rodLength) / 2, 0, 0]}><mesh geometry={g.eye}><meshStandardMaterial {...material.rod} /></mesh><mesh geometry={g.bush}><meshStandardMaterial {...material.brass} /></mesh></group>)}
+    </group>
+    <group ref={beam} position={[D[0], D[1], BEAM.beamZ]}>
+      <mesh geometry={g.beam}><meshStandardMaterial {...material.beam} /></mesh>
+      <mesh geometry={g.boss}><meshStandardMaterial {...material.beam} /></mesh>
+      <group position={[beamArm, 0, 0]}><mesh geometry={g.beamEye}><meshStandardMaterial {...material.beam} /></mesh></group>
+      <group position={[-tail, 0, 0]}><mesh geometry={g.weight}><meshStandardMaterial {...material.iron} /></mesh></group>
+    </group>
+    <mesh geometry={g.pivot} position={[D[0], D[1], 0]}><meshStandardMaterial {...material.steel} /></mesh>
+    <group ref={bPin}><mesh geometry={g.bpin}><meshStandardMaterial {...material.steel} /></mesh></group>
+    {/* the rule: the path of the crank pin about the shaft (a full ring, or the arc it can reach with a stop at each end); shown on request */}
+    <group ref={path} visible={false}>
+      <mesh geometry={g.arc} position={[O_SCENE[0], O_SCENE[1], BEAM.armZ - 0.3]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>
+      {stops.map((s, i) => <mesh key={i} geometry={g.stop} position={[s.x, s.y, BEAM.armZ - 0.3]} rotation={[0, 0, s.a]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>)}
+    </group>
+  </group>;
+}
+
+function Engine() {
+  const casting = useBakedCasting({ glb: castingUrl, base: castingBaseUrl, orm: castingOrmUrl }, 'frame');
+  const footprint = useFootprint();
+  const crank = useSyncExternalStore(beamSession.subscribe, () => beamSession.get().crank);
+  const { invalidate } = useThree();
+  // While paused the stage draws on demand, so any station change asks for one frame.
+  useEffect(() => beamSession.subscribe(() => invalidate()), [invalidate]);
+  return <group rotation={[0, VIEW.yaw, 0]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3.6, 0.02, -0.2]} scale={[21, 7, 1]} raycast={noHit}><planeGeometry /><meshBasicMaterial map={footprint} transparent opacity={0.55} depthWrite={false} /></mesh>
+    <primitive object={casting} scale={10} />
+    <Machine key={crank} crank={crank} />
+  </group>;
+}
+
+export default function PlantScene() {
+  useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
+  // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine /></>;
+}

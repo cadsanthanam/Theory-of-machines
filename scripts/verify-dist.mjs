@@ -61,7 +61,7 @@ const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f
 // open ONE station: all lazy JS/CSS (an upper bound: shared code is counted in full), the shared studio map, and that station's own files. The cap is unchanged;
 // only the way it is measured follows the stations (plant grand plan section 5). A plant asset that no station claims fails the build, so a new station registers here.
 // The size is the gzip size of each file as served; a JPEG gains nothing from gzip.
-const STATION_ASSETS={M02:['fixture-'],M04:['engine-'],M05:['machine-shop','shaper-casting']};
+const STATION_ASSETS={M02:['fixture-'],M03:['beam-'],M04:['engine-'],M05:['machine-shop','shaper-casting']};
 const baseName=f=>f.path.slice('assets/'.length).replace(/-[A-Za-z0-9_-]{8}\.[a-z]+$/,'');
 const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:hdr|jpg|glb)$/.test(f.path)&&!closure.has(f.path);
 const sharedAsset=f=>baseName(f)==='studio';
