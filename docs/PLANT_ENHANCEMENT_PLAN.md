@@ -114,3 +114,9 @@ The owner asked for a Plant visit that looks like a rendered photograph of a mac
 
 **Not verified.** Real-device frame rate (software WebGL only); Firefox and WebKit; screen readers; the Blender-output licence position above; faculty recognition review (R8).
 
+## 10. Movable panel and surface realism (17 December 2026, owner request, preview only)
+
+**Movable, hideable panel (owner: learners may want to close the bubble or move it for a better view of the plant).** The floating choice panel has a Move handle (mouse and touch drag with pointer capture, arrow keys 20 px or 60 px with Shift, Home to put it back) and a Hide button, both 44 px targets. The shift is limited so the panel stays on the stage, also when the stage or the panel changes size (`panelDrag.ts`, unit tested; e2e covers drag, edge limit, keys, hide, Undo while hidden). While hidden, a Parts and choices button stands in its place, with Undo when there is something to undo; Reset station was already in the control row. A Labels toggle hides the leader-line labels. Move and Hide exist only where the panel floats (not on a phone, not in the still-image view), where the panel stays below the stage as before. This adds window controls to PV3's five; PV3 now says so.
+
+**Realism, within the constraints.** `[Verified]` the room plate already uses depth of field (f/2.2 on the machine). Added, all at zero download weight: a seeded fine-grain bump map made in code (`grain.ts`) on every machine material, so cast enamel and steel lose the clean CG sheen, and a soft vignette over the stage. Considered and not done: post-processing (a new dependency, rejected in the final decision), more baked maps (page weight, the ORM map is already the largest file), normal maps from Blender (a second bake and about 200 KB). `[Unverified]` real-device frame rate with the bump maps.
+
