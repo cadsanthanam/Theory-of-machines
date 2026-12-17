@@ -1,10 +1,12 @@
 // M05 Plant visit: one station, a generic shaper drive (chapter SSOT PV1 to PV14, pilot decisions 0.6 and 0.7). Preview only.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, Pause, PanelTop, Play, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
+import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/machine-shop.hdr?url';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
@@ -45,23 +47,11 @@ const Plant: PlantVisitComponent = () => {
   const host = useRef<HTMLDivElement>(null);
   const run = useMemo(() => cslRun({ d: snap.d / 1000, r: snap.r / 1000, L: snap.L / 1000, rodLength: snap.rod / 1000, omega: OMEGA }), [snap.d, snap.r, snap.L, snap.rod]);
   // Constant-speed playback, so the elapsed cycle is a real measurement of the model's timing.
-  useEffect(() => {
-    if (!playing) return;
-    let id = 0, last: number | null = null;
-    const frame = (now: number) => {
-      if (document.hidden) { setPlaying(false); return; }
-      if (last !== null) {
-        const step = OMEGA * Math.min(now - last, 100) / 1000;
-        store.set({ theta: (store.get().theta - step + TURN) % TURN }); // clockwise
-        setPlayed(p => p + step);
-      }
-      last = now; id = requestAnimationFrame(frame);
-    };
-    id = requestAnimationFrame(frame);
-    const hide = () => { if (document.hidden) setPlaying(false); };
-    document.addEventListener('visibilitychange', hide);
-    return () => { cancelAnimationFrame(id); document.removeEventListener('visibilitychange', hide); };
-  }, [playing, store]);
+  usePlayClock(playing, seconds => {
+    const step = OMEGA * seconds;
+    store.set({ theta: (store.get().theta - step + TURN) % TURN }); // clockwise
+    setPlayed(p => p + step);
+  });
   const reset = () => { setPlaying(false); setPlayed(0); resetStation(store); };
   const choose = (key: CaseKey, value: number) => { setPlaying(false); setPlayed(0); chooseValue(store, key, value); };
   const undo = () => { setPlaying(false); setPlayed(0); undoChange(store); };
@@ -77,7 +67,7 @@ const Plant: PlantVisitComponent = () => {
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay playing={playing} labels={labelsOn} onSelect={select} />} />
+    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay labels={labelsOn} onSelect={select} />} />
     <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
       <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
         <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
@@ -103,6 +93,7 @@ const Plant: PlantVisitComponent = () => {
       <Button tone="primary" onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
+      <LookAroundButton />
       <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>
       <Link className="primary-link" to="/lab/M05/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>

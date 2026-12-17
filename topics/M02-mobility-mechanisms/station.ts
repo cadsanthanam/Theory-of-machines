@@ -16,7 +16,7 @@ export const RIGS: readonly RigInfo[] = [
 export const rigById = (id: RigId): RigInfo => RIGS.find(r => r.id === id)!;
 export const GUESSES = [0, 1, 2] as const;
 
-export const arrive = 'How many hands does it take to hold every bar still? Guess if you like, then test it.';
+export const arrive = 'How many hands does it take to hold every bar still?';
 export const caveat = 'This is a nominal count for ordinary independent constraints. Special shapes, such as bars lined up straight, can move or lock differently.';
 
 export interface RigRecord {

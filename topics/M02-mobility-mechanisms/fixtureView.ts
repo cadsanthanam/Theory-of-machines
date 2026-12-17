@@ -6,6 +6,9 @@ import { poseOf } from './mechanisms';
 import type { Pose } from './mechanisms';
 import type { RigId } from './station';
 
+import { homeView, projectFrom } from '../../src/shared/plant/camera';
+import type { Home, View } from '../../src/shared/plant/camera';
+
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
   eye: [7, 12.9, 36] as Vec3,
@@ -21,19 +24,10 @@ export const VIEW = {
 /** Vertical field of view in degrees for a stage of the given aspect (width / height). */
 export const verticalFov = (aspect: number): number => (2 * Math.atan(VIEW.halfTan / aspect) * 180) / Math.PI;
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3): Vec3 => { const n = Math.hypot(...a); return [a[0] / n, a[1] / n, a[2] / n]; };
-const forward = unit(sub(VIEW.target, VIEW.eye)), right = unit(cross(forward, [0, 1, 0])), up = cross(right, forward);
-
-/** Where a point of the table frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). */
-export function project(point: Vec3, aspect: number): { x: number; y: number } {
-  const c = Math.cos(VIEW.yaw), s = Math.sin(VIEW.yaw);
-  const world: Vec3 = [point[0] * c + point[2] * s, point[1], -point[0] * s + point[2] * c];
-  const v = sub(world, VIEW.eye), depth = dot(v, forward);
-  return { x: (dot(v, right) / (depth * VIEW.halfTan) + 1) / 2, y: (1 - dot(v, up) / (depth * (VIEW.halfTan / aspect))) / 2 };
-}
+/** The station camera as the shared camera arithmetic (src/shared/plant/camera.ts) wants it. */
+export const HOME: Home = { eye: VIEW.eye, target: VIEW.target, halfTan: VIEW.halfTan, yaw: VIEW.yaw };
+/** Where a point of the table frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). Seen from the home camera, or from `view` while the learner looks around. */
+export const project = (point: Vec3, aspect: number, view: View = homeView(HOME)): { x: number; y: number } => projectFrom(HOME, view, point, aspect);
 
 /**
  * The fixture, as built in assets/src/table.py: the fixed pins A and D (E in the five-bar) sit on two pedestals on the upright plate at height

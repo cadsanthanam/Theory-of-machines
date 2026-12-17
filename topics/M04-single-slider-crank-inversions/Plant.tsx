@@ -1,18 +1,20 @@
 // M04 Plant visit: station 4, the engine and pump house (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only.
 // The learner guesses how far the piston travels, turns the crank to see both ends, and reads the stroke that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
+import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/engine-house.hdr?url';
 import { EngineOverlay } from './PlantOverlay';
 import { LIGHT } from './engineView';
 import { engineSession, resetStation } from './plantStore';
-import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, strokeMm, testPrompt, toggleStroke, turnTo } from './station';
+import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, strokeMm, toggleStroke, turnTo } from './station';
 import { Stage } from './TrySliderCrank';
 import './lesson.css';
 
@@ -32,21 +34,9 @@ const Plant: PlantVisitComponent = () => {
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
   const turn = (deg: number) => apply(turnTo(store.get(), deg));
   // Constant-speed playback; every step goes through turnTo, so passing a dead centre while playing counts like dragging past it.
-  useEffect(() => {
-    if (!playing) return;
-    let id = 0, last: number | null = null;
-    const frame = (now: number) => {
-      if (document.hidden) { setPlaying(false); return; }
-      if (last !== null) store.set(turnTo(store.get(), store.get().deg + (SPEED * Math.min(now - last, 100)) / 1000));
-      last = now; id = requestAnimationFrame(frame);
-    };
-    id = requestAnimationFrame(frame);
-    const hide = () => { if (document.hidden) setPlaying(false); };
-    document.addEventListener('visibilitychange', hide);
-    return () => { cancelAnimationFrame(id); document.removeEventListener('visibilitychange', hide); };
-  }, [playing, store]);
+  usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
   const text = outcome(snap), learnedText = learned(snap), x = inputOf(crank), run = runFor(crank);
-  const poster = <div className="p-3"><Stage x={x} run={run} deg={snap.deg} /><p className="muted">Still-image alternative: the live schematic of the same engine. The guess, the handle and the stroke below work the same way.</p></div>;
+  const poster = <div className="p-3"><Stage x={x} run={run} deg={snap.deg} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
     <dl className="engine-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{crank} mm</dd></div><div><dt>Rod</dt><dd>{ROD_MM} mm</dd></div><div><dt>Piston pin, from the crank pivot</dt><dd data-testid="plant-x">{sliderMm(crank, snap.deg).toFixed(1)} mm</dd></div><div><dt>Stroke</dt><dd data-testid="plant-stroke-number">{strokeMm(crank)} mm</dd></div></dl>
@@ -74,8 +64,6 @@ const Plant: PlantVisitComponent = () => {
         <div className="engine-guess" role="group" aria-label="Your guess, optional">
           {GUESSES.map(g => <Button key={g} aria-pressed={rec.guess === g} disabled={tested} tone={rec.guess === g ? 'primary' : 'secondary'} onClick={() => apply(setGuess(snap, g))}>{guessLabel(crank, g)}</Button>)}
         </div>
-        <p className="plant-panel-title" aria-hidden="true">Test it</p>
-        <p className="muted engine-prompt">{testPrompt}</p>
         <label className="try-handle"><span className="engine-hand-name">Handle: crank angle</span>
           <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>
         <div className="engine-test-row"><Button tone="primary" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="engine-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
@@ -96,6 +84,7 @@ const Plant: PlantVisitComponent = () => {
       <Button tone="primary" aria-expanded={snap.stroke} onClick={() => apply(toggleStroke(snap))}><Ruler size={16} aria-hidden="true" />Show the stroke</Button>
       <Button onClick={() => { setPlaying(false); resetStation(store); }}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(v => !v)}><Tag size={16} aria-hidden="true" />Labels</Button>
+      <LookAroundButton />
       <Link className="primary-link" to="/lab/M04/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   </section>;

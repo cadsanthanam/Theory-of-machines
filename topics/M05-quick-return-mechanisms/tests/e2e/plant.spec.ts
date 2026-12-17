@@ -25,7 +25,7 @@ test('M05 Plant station opens paused with the five controls and three choices',a
  // Labels, Move and Hide are window controls on top of those nine (SSOT PV3).
  const controls=station.locator('button,select,a[href],summary');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(12);
+ expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(13);
  await expect(station.getByRole('group',{name:'Change the crank radius'}).getByRole('button')).toHaveCount(3);
  await expect(page.getByTestId('plant-undo')).toHaveCount(0);
  await expect(page.getByTestId('plant-role')).toHaveText('Tap a part of the machine, or pick one here, to see what it does.');
@@ -335,9 +335,9 @@ test('M05 Plant station: the choice panel moves by mouse and keys, stays on the 
  await expect(panel).toBeVisible();
  // Labels can be cleared for a better view and brought back.
  const labels=page.getByRole('button',{name:'Labels',exact:true});
- await expect(page.locator('.shaper-chip')).toHaveCount(6);
+ await expect(page.locator('.shaper-chip')).toHaveCount(5);
  await labels.click();await expect(page.locator('.shaper-chip')).toHaveCount(0);await expect(labels).toHaveAttribute('aria-pressed','false');
- await labels.click();await expect(page.locator('.shaper-chip')).toHaveCount(6);
+ await labels.click();await expect(page.locator('.shaper-chip')).toHaveCount(5);
 });
 test('M05 Plant station: on a phone the panel stays below the stage and shows no window controls',async({page})=>{
  await page.setViewportSize({width:390,height:844});

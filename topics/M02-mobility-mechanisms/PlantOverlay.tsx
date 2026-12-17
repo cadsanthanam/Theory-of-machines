@@ -2,11 +2,11 @@
 // and pin letters. Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Factory } from 'lucide-react';
+import { plantView } from '../../src/shared/plant/viewStore';
 import { poseOf } from './mechanisms';
 import { labelsFor, project, pinTopZ, toScene } from './fixtureView';
 import { fixtureSession } from './plantStore';
-import { mechanismOf, progressText, rigById, sharedPinLetters } from './station';
+import { mechanismOf, sharedPinLetters } from './station';
 
 export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,6 +21,8 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+  // Looking around (the shared view store): the labels follow the moving camera; the stage then shows each name at its part, without leader lines.
+  const look = useSyncExternalStore(plantView.subscribe, plantView.get), view = look.eye && look.target ? { eye: look.eye, target: look.target } : undefined, away = view !== undefined;
   const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
   // Chips stay inside the stage on narrow screens; the leader line still ends on the bar.
   const keep = (p: { x: number; y: number }, text: string) => {
@@ -29,23 +31,18 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
   };
   const pose = poseOf(snap.rig, snap.values[snap.rig]) ?? poseOf(snap.rig, mechanismOf(snap.rig).handles.map(h => h.start))!;
   const items = labelsFor(snap.rig).map(label => {
-    const at = project(label.anchor(pose), aspect), chip = keep(project(label.chip, aspect), label.text);
+    const at = project(label.anchor(pose), aspect, view), chip = away ? keep({ x: at.x, y: at.y - 0.07 }, label.text) : keep(project(label.chip, aspect), label.text);
     return { label, at, chip };
   });
   const shared = new Set(sharedPinLetters(snap.rig));
-  const pinTags = Object.entries(pose.joints).map(([id, p]) => ({ id, at: project(toScene(p, pinTopZ(snap.rig, id) + 0.3), aspect) }));
+  const pinTags = Object.entries(pose.joints).map(([id, p]) => ({ id, at: project(toScene(p, pinTopZ(snap.rig, id) + 0.3), aspect, view) }));
   return <div ref={ref} className="fixture-overlay" data-testid="fixture-overlay">
-    {labels && <svg className="fixture-leaders" aria-hidden="true" focusable="false">
+    {labels && !away && <svg className="fixture-leaders" aria-hidden="true" focusable="false">
       {items.map(({ label, at, chip }) => <g key={label.id}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
         <circle cx={pct(at.x)} cy={pct(at.y)} r="4.5" />
       </g>)}
     </svg>}
-    <div className="fixture-bar" aria-hidden="true">
-      <span className="fixture-brand"><Factory size={20} />TOMM lab</span>
-      <span className="fixture-title"><strong>Plant visit: fixture bay</strong><small>Fixture bay &gt; {rigById(snap.rig).title}</small></span>
-    </div>
-    <div className="fixture-status" aria-hidden="true"><span className={snap.counting ? 'is-on' : undefined} />{progressText(snap)}<small>Ideal bars, no loads</small></div>
     {pinTags.map(({ id, at }) => <div key={id} className={'fixture-pin' + (snap.counting && shared.has(id) ? ' is-shared' : '')} data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
     {labels && items.map(({ label, chip }) => <div key={label.id} className="fixture-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
   </div>;

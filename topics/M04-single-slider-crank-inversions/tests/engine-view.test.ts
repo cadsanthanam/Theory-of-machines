@@ -50,12 +50,12 @@ describe('the engine on the stage', () => {
 
 describe('the labels', () => {
   it('has one for each part, each with an anchor that lands on the stage and a chip inside it', () => {
-    expect(LABELS.map(l => l.id).sort()).toEqual(['crank', 'cylinder', 'frame', 'piston', 'rod']);
+    expect(LABELS.map(l => l.id).sort()).toEqual(['crank', 'frame', 'piston', 'rod']);
     for (const l of LABELS) for (const d of [0, 90, 180, 270]) {
       const at = project(l.anchor(poseMm(40, d)), 1.6), chip = project(l.chip, 1.6);
       expect(at.x, l.id).toBeGreaterThan(0); expect(at.x, l.id).toBeLessThan(1); expect(at.y, l.id).toBeGreaterThan(0); expect(at.y, l.id).toBeLessThan(1);
       expect(chip.x, l.id).toBeGreaterThan(0.02); expect(chip.x, l.id).toBeLessThan(0.74);
     }
   });
-  it('has text that matches the model names', () => { expect(LABELS.find(l => l.id === 'crank')!.text).toContain('Crank OA'); expect(LABELS.find(l => l.id === 'rod')!.text).toContain('rod AB'); });
+  it('has text that matches the model names', () => { expect(LABELS.find(l => l.id === 'crank')!.text).toContain('Crank OA'); expect(LABELS.find(l => l.id === 'rod')!.text).toContain('Rod AB'); });
 });

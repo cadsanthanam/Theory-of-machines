@@ -7,6 +7,9 @@ import type { CslRun } from './model';
 import type { CaseValues } from './plantStore';
 import type { PartId } from './parts';
 
+import { homeView, projectFrom } from '../../src/shared/plant/camera';
+import type { Home, View } from '../../src/shared/plant/camera';
+
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
   eye: [4.8, 9.5, 36] as Vec3,
@@ -22,19 +25,10 @@ export const VIEW = {
 /** Vertical field of view in degrees for a stage of the given aspect (width / height). */
 export const verticalFov = (aspect: number): number => (2 * Math.atan(VIEW.halfTan / aspect) * 180) / Math.PI;
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3): Vec3 => { const n = Math.hypot(...a); return [a[0] / n, a[1] / n, a[2] / n]; };
-const forward = unit(sub(VIEW.target, VIEW.eye)), right = unit(cross(forward, [0, 1, 0])), up = cross(right, forward);
-
-/** Where a point of the machine frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). */
-export function project(point: Vec3, aspect: number): { x: number; y: number } {
-  const c = Math.cos(VIEW.yaw), s = Math.sin(VIEW.yaw);
-  const world: Vec3 = [point[0] * c + point[2] * s, point[1], -point[0] * s + point[2] * c];
-  const v = sub(world, VIEW.eye), depth = dot(v, forward);
-  return { x: (dot(v, right) / (depth * VIEW.halfTan) + 1) / 2, y: (1 - dot(v, up) / (depth * (VIEW.halfTan / aspect))) / 2 };
-}
+/** The station camera as the shared camera arithmetic (src/shared/plant/camera.ts) wants it. */
+export const HOME: Home = { eye: VIEW.eye, target: VIEW.target, halfTan: VIEW.halfTan, yaw: VIEW.yaw };
+/** Where a point of the machine frame lands on a stage of the given aspect, as fractions of its width and height (0, 0 is top left). Seen from the home camera, or from `view` while the learner looks around. */
+export const project = (point: Vec3, aspect: number, view: View = homeView(HOME)): { x: number; y: number } => projectFrom(HOME, view, point, aspect);
 
 /** Height of the ram line above the floor. The mechanism is placed so the ram stays here for every lever length (display placement only). */
 export const RAM_LINE = 4.6;
@@ -68,10 +62,9 @@ export interface ShaperLabel {
 }
 const wheelCentre = (c: CaseValues) => pivotHeight(c.L) + c.d / 100;
 export const shaperLabels: readonly ShaperLabel[] = [
-  { id: 'cover', text: 'Guard', anchor: () => [-1.95, 7.35, 1.2], chip: [-9.6, 10.2, 1] },
-  { id: 'crank', text: 'Crank (bull gear)', anchor: c => [-0.8, wheelCentre(c) + 0.8, 0], chip: [-9.6, 7.6, 1] },
-  { id: 'lever', text: 'Slotted lever', anchor: c => [0.05, pivotHeight(c.L) + 0.75, 0.1], chip: [-9.6, 4.9, 1] },
-  { id: 'rod', text: 'Connecting rod', anchor: () => [1.3, RAM_LINE, 0.3], chip: [5.2, 9.2, 1] },
+  { id: 'crank', text: 'Crank', anchor: c => [-0.8, wheelCentre(c) + 0.8, 0], chip: [-9.6, 7.6, 1] },
+  { id: 'lever', text: 'Lever', anchor: c => [0.05, pivotHeight(c.L) + 0.75, 0.1], chip: [-9.6, 4.9, 1] },
+  { id: 'rod', text: 'Rod', anchor: () => [1.3, RAM_LINE, 0.3], chip: [5.2, 9.2, 1] },
   { id: 'ram', text: 'Ram', anchor: (c, theta) => [ramX(c, theta), RAM_LINE + 0.1, 0.5], chip: [10.8, 9.6, 1] },
   { id: 'frame', text: 'Frame', anchor: () => [5.8, 0.5, 3.3], chip: [10.8, 0.4, 3.5] },
 ];
