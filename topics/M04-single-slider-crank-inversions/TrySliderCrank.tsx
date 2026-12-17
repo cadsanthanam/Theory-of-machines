@@ -1,18 +1,20 @@
 // M04 Experiment, "Turn the crank" (chapter SSOT M04, X1, X8): one screen, one instruction, the stage, one handle,
 // one observation after an action, a few controls. Every position comes from model.ts; this file draws and times, it solves nothing.
 // "Fix a different link" is not built: the inversion-to-machine mapping is still open (chapter SSOT OI-02).
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { queryAt, runOf } from './model';
 import type { Pt, Run, SliderCrankInput } from './model';
+import { CRANKS, MM, ROD_MM, START_CRANK, START_DEG, inputOf as stationInput, isCrank } from './station';
+import { engineSession } from './plantStore';
 
-const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45, MM = 1000, ROD_MM = 140, START_DEG = 60;
+const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45;
 // Chapter SSOT M04: r = 40 mm (source, checked), r = 30 mm (source), r = 50 mm (new, OI-06); rod 140 mm.
-export const crankChoicesMm = [30, 40, 50] as const;
+export const crankChoicesMm = CRANKS;
 export const instruction = 'Turn the handle and watch the piston slide to and fro.';
-export const inputOf = (crankMm: number): SliderCrankInput => ({ r: crankMm / MM, l: ROD_MM / MM, e: 0, branch: 1 });
+export const inputOf = (crankMm: number): SliderCrankInput => stationInput(crankMm);
 
 /** True when crank and rod line up (0 or 180 degrees for the centred chain): a dead centre. */
 export const atDeadCentre = (deg: number) => { const m = ((deg % 180) + 180) % 180; return m < 0.5 || m > 179.5; };
@@ -68,12 +70,16 @@ export function Stage({ x, run, deg }: { x: SliderCrankInput; run: Run; deg: num
 }
 
 export function TrySliderCrank() {
-  const [crank, setCrank] = useState<number>(40), [deg, setDeg] = useState(START_DEG), [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false);
+  // The crank and the angle live in the page session shared with the Plant visit, so both views show the same engine (chapter SSOT N6, X3).
+  const snap = useSyncExternalStore(engineSession.subscribe, engineSession.get), crank: number = snap.crank, deg = snap.deg;
+  const [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false);
+  const setCrank = (c: number) => { if (isCrank(c)) engineSession.set({ crank: c }); };
+  const setDeg = (d: number) => engineSession.set({ deg: d });
   const x = useMemo(() => inputOf(crank), [crank]), run = useMemo(() => runOf(x), [x]);
   const degRef = useRef(deg);
   degRef.current = deg;
   const move = (d: number) => { setTouched(true); setPlaying(false); setDeg(d); };
-  const reset = () => { setPlaying(false); setDeg(START_DEG); setTouched(false); setCrank(40); };
+  const reset = () => { setPlaying(false); engineSession.set({ deg: START_DEG, crank: START_CRANK }); setTouched(false); };
   // Entry is paused (X8). The rod is longer than every crank offered, so the crank always turns all the way round.
   useEffect(() => {
     if (!playing) return;
