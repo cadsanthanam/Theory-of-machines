@@ -46,7 +46,7 @@ const Plant: PlantVisitComponent = () => {
   const poster = <div className="p-3"><Stage H={H} line={snap.line} /><p className="muted">Still-image view: the live schematic of the same clamp, seen from the side.</p></div>;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
-    <dl className="clamp-numbers" data-testid="plant-numbers"><div><dt>Handle angle from the stop</dt><dd>{Math.round(H)}°</dd></div><div><dt>Jaw above its lowest point</dt><dd data-testid="plant-rise">{riseMm(H).toFixed(1)} mm</dd></div><div><dt>Jaw movement per degree of handle</dt><dd data-testid="plant-per-degree">{perDegree(H).toFixed(2)} mm</dd></div><div><dt>Angle at the handle pin B</dt><dd data-testid="plant-angle-b">{angleAtB(H).toFixed(1)}°</dd></div></dl>
+    <dl className="clamp-numbers" data-testid="plant-numbers"><div><dt>Handle angle from the stop</dt><dd>{Math.round(H)}°</dd></div><div><dt>Jaw distance along its arc from its lowest point</dt><dd data-testid="plant-rise">{riseMm(H).toFixed(1)} mm</dd></div><div><dt>Jaw movement per degree of handle</dt><dd data-testid="plant-per-degree">{perDegree(H).toFixed(2)} mm</dd></div><div><dt>Angle at the handle pin B</dt><dd data-testid="plant-angle-b">{angleAtB(H).toFixed(1)}°</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="clamp-status-list" data-testid="plant-status-list">
       <li>The jaw positions are the M07 model&rsquo;s: a four-bar (handle crank, link, clamp arm) closed by geometry. Unit tests check every pose against an independent 50-digit calculation, and the arm&rsquo;s turn per handle turn against a numerical derivative.</li>
@@ -87,7 +87,7 @@ const Plant: PlantVisitComponent = () => {
       <h2>Show dead centre</h2>
       <p>The amber line runs from the handle pivot A to the link pin C. When the handle pin B lies on it, the three pins are in line: the angle at B is 180°, the arm stops turning, and that is the lowest the jaw goes. Now the angle at B is <strong data-testid="line-angle">{angleAtB(H).toFixed(1)}°</strong> and the jaw moves <strong data-testid="line-rate">{perDegree(H).toFixed(2)} mm</strong> for each degree of handle.</p>
       {WINDOWS.every(w => isTested(snap.records[w.id])) ? <p data-testid="line-windows">{WINDOWS.map(w => windowLine(w.id)).join(' ')}</p> : <p className="muted">Lower the handle through each window to fill in the numbers.</p>}
-      <p>Past the dead centre, on the stop {OVER}° further, the jaw has come back up <strong data-testid="line-over">{overRiseMm().toFixed(1)} mm</strong>.</p>
+      <p>Past the dead centre, on the stop {OVER}° further, the jaw has come back <strong data-testid="line-over">{overRiseMm().toFixed(1)} mm</strong> along its arc.</p>
       <details><summary>Show the equation</summary><p data-testid="line-equation">{equation(H)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}

@@ -1,11 +1,12 @@
 // M07 Experiment, "Try the toggle clamp" (chapter SSOT M07, X1, X8): one handle, the clamp seen from the side, one observation after an action.
 // Every position comes from model.ts through station.ts; this file draws and times, it solves nothing. Only the toggle is built; the Watt straight line and the steering geometry wait for sources (OI-04).
 // The same Stage is the still-image view of the Plant visit station.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw, Ruler } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
-import { DIMS, MM, OPEN, OVER, angleAtB, perDegree, pinsMm, riseMm } from './station';
+import { DIMS, MM, OPEN, OVER, angleAtB, perDegree, pinsMm, riseMm, turnTo } from './station';
+import { clampSession } from './plantStore';
 import { CLAMP } from './clampView';
 
 const MIN_LABEL_PX = 12, SPEED = 24, START = OPEN;
@@ -34,7 +35,7 @@ export function Stage({ H, line = false }: { H: number; line?: boolean }) {
   const lbl = (q: P, t: string) => <text x={q[0] + 6} y={Y(q[1]) - 7} fontSize={fs} fontWeight={700} fill="var(--text)">{t}</text>;
   const plateY = -60; // the bedplate top, 60 mm below D
   const ext = (a: P, b: P, m: number): P => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [b[0] + ((b[0] - a[0]) / d) * m, b[1] + ((b[1] - a[1]) / d) * m]; };
-  const label = `Toggle clamp seen from the side: a handle pivoted at A turns a link that pulls the clamp arm, pivoted at D, down onto the workpiece. Handle at ${Math.round(H)} degrees from its stop, jaw ${riseMm(H).toFixed(1)} millimetres above its lowest point.`;
+  const label = `Toggle clamp seen from the side: a handle pivoted at A turns a link that pulls the clamp arm, pivoted at D, down onto the workpiece. Handle at ${Math.round(H)} degrees from its stop, jaw ${riseMm(H).toFixed(1)} millimetres along its arc from its lowest point.`;
   return <svg ref={svg} className="tg-stage" viewBox={`${VIEW.x} ${-(VIEW.y + VIEW.h)} ${VIEW.w} ${VIEW.h}`} role="img" aria-label={label}>
     <rect x={VIEW.x} y={-(VIEW.y + VIEW.h)} width={VIEW.w} height={VIEW.h} fill="var(--stage)" />
     <rect x={-150} y={Y(plateY)} width={380} height={14} fill="var(--ground)" />
@@ -52,11 +53,14 @@ export function Stage({ H, line = false }: { H: number; line?: boolean }) {
 }
 
 export function TryToggle() {
-  const [H, setH] = useState(START), [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false), [line, setLine] = useState(false);
+  // The handle is the Plant visit's handle (chapter SSOT N6, X3): one session, so moving it here moves it there. Play, the cue and the dead-centre line are presentation only and stay local.
+  const store = clampSession, H = useSyncExternalStore(store.subscribe, () => store.get().handle);
+  const setH = (h: number) => store.set(turnTo(store.get(), h));
+  const [playing, setPlaying] = useState(false), [touched, setTouched] = useState(() => clampSession.get().handle !== START), [line, setLine] = useState(false);
   const hRef = useRef(H), dir = useRef(-1);
   hRef.current = H;
   const move = (h: number) => { setTouched(true); setPlaying(false); setH(h); };
-  const reset = () => { setPlaying(false); setH(START); setTouched(false); setLine(false); dir.current = -1; };
+  const reset = () => { setPlaying(false); store.set({ handle: START }); setTouched(false); setLine(false); dir.current = -1; };
   // Entry is paused (X8). Play lowers the handle to the stop and lifts it again.
   useEffect(() => {
     if (!playing) return;
@@ -74,7 +78,7 @@ export function TryToggle() {
     return () => cancelAnimationFrame(id);
   }, [playing]);
   useEffect(() => { const hide = () => { if (document.hidden) setPlaying(false); }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide); }, []);
-  const observation = touched ? `The jaw is ${riseMm(H).toFixed(1)} mm above its lowest point and moves ${perDegree(H).toFixed(2)} mm for each degree of handle here.${H <= OVER + 10 ? ' The links are nearly in a line, so the jaw barely moves.' : ''}` : '';
+  const observation = touched ? `The jaw has moved ${riseMm(H).toFixed(1)} mm along its arc from its lowest point and moves ${perDegree(H).toFixed(2)} mm for each degree of handle here.${H <= OVER + 10 ? ' The links are nearly in a line, so the jaw barely moves.' : ''}` : '';
   return <section className="try-toggle" data-testid="try-toggle" aria-label="Try the toggle clamp">
     <p className="try-instruction">Lower the handle and watch the jaw.</p>
     <Stage H={H} line={line} />
@@ -91,7 +95,7 @@ export function TryToggle() {
     <details className="try-more"><summary>More</summary><div className="try-more-body">
       <dl className="tg-numbers" data-testid="tg-numbers">
         <div><dt>Handle angle from the stop</dt><dd data-testid="tg-handle">{Math.round(H)}°</dd></div>
-        <div><dt>Jaw above its lowest point</dt><dd data-testid="tg-rise">{riseMm(H).toFixed(1)} mm</dd></div>
+        <div><dt>Jaw distance along its arc from its lowest point</dt><dd data-testid="tg-rise">{riseMm(H).toFixed(1)} mm</dd></div>
         <div><dt>Jaw movement per degree of handle</dt><dd data-testid="tg-rate">{perDegree(H).toFixed(2)} mm</dd></div>
         <div><dt>Angle at the handle pin B</dt><dd data-testid="tg-angle">{angleAtB(H).toFixed(1)}°</dd></div>
       </dl>

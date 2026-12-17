@@ -42,7 +42,7 @@ export interface TogglePose {
   B?: Pt; C?: Pt; J?: Pt;
   /** Handle crank angle phi, link angle gamma (B to C) and arm angle theta, radians from +x. */
   phi?: number; gamma?: number; theta?: number;
-  /** How far J has risen above its lowest position, measured along its own circular path (m): the arc D-radius times the arm's turn from the dead centre. Zero at the dead centre, rises either side. */
+  /** How far J has travelled from its lowest position (the dead centre), measured along its own circular path (m): arc length, not height: the arc D-radius times the arm's turn from the dead centre. Zero at the dead centre, rises either side. */
   rise?: number;
   /** Angle at B between the crank (B to A) and the link (B to C), radians in [0, pi]: pi when the three pins are in line. */
   toggleAngle?: number;

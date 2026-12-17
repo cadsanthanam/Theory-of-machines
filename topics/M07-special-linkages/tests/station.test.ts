@@ -86,10 +86,10 @@ describe('M07 station state and sentences', () => {
   });
   it('the outcome line for a window states the model number; the comparison and the guess wait for all three windows', () => {
     let s = lower(startSnapshot, 'middle');
-    expect(outcome(s)).toBe('With the handle going from 60° to 50°, the jaw moved 21.6 mm.');
-    s = lower(s, 'opening'); expect(outcome(s)).toBe('With the handle going from 100° to 90°, the jaw moved 13.7 mm.');
+    expect(outcome(s)).toBe('With the handle going from 60° to 50°, the jaw moved 21.6 mm along its arc.');
+    s = lower(s, 'opening'); expect(outcome(s)).toBe('With the handle going from 100° to 90°, the jaw moved 13.7 mm along its arc.');
     s = lower(s, 'last');
-    expect(allTested(s)).toBe(true); expect(outcome(s)).toBe('With the handle going from 15° to 5°, the jaw moved 3.9 mm. It moved most in the middle and least in the last 10° before the links line up.');
+    expect(allTested(s)).toBe(true); expect(outcome(s)).toBe('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up.');
   });
   it('the guess line is neutral, empty without a guess, and says which window moved the jaw most', () => {
     expect(guessLine(doAll(startSnapshot))).toBe('');
@@ -106,7 +106,7 @@ describe('M07 station state and sentences', () => {
     expect(text).not.toMatch(/force|press hard|grip/i); // kinematics only (PV14)
   });
   it('the live readout and Show dead centre are display only', () => {
-    expect(readout(60)).toMatch(/^Handle 60° · Jaw \d+\.\d mm up$/);
+    expect(readout(60)).toMatch(/^Handle 60° · Jaw \d+\.\d mm along its arc$/);
     expect(toggleLine(startSnapshot)).toEqual({ line: true }); expect(toggleLine({ ...startSnapshot, line: true })).toEqual({ line: false });
   });
   it('no sentence of the station claims a force or an infinite effect (PV14)', () => {

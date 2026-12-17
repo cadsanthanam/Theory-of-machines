@@ -44,7 +44,7 @@ test('M07 Plant station opens paused with a question, three windows, an optional
  await expect(guess(page).getByRole('button')).toHaveCount(3);
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 0 of 2');
  await expect(page.getByTestId('plant-prompt')).toHaveText('Lower the handle from 60° to 50°.');
- await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm up');
+ await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm along its arc');
  // X1 and PV3: the controls on screen stay few. Show dead centre, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
@@ -61,8 +61,8 @@ test('M07 Plant station: guess, lower the handle through the middle window, outc
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 1 of 2');
  await expect(outcome(page)).toHaveText(''); // part of the window is not the whole test
  await setSlider(page,HANDLE,55);await setSlider(page,HANDLE,50);
- await expect(page.getByTestId('plant-readout')).toHaveText('Handle 50° · Jaw 68.0 mm up');
- await expect(outcome(page)).toHaveText('With the handle going from 60° to 50°, the jaw moved 21.6 mm.');
+ await expect(page.getByTestId('plant-readout')).toHaveText('Handle 50° · Jaw 68.0 mm along its arc');
+ await expect(outcome(page)).toHaveText('With the handle going from 60° to 50°, the jaw moved 21.6 mm along its arc.');
  // the guess is locked once a window is tested, and says nothing about it until all three are done
  await expect(guess(page).getByRole('button',{name:'Guess: Middle'})).toBeDisabled();
 });
@@ -73,15 +73,15 @@ test('M07 Plant station: all three windows, then the comparison, the guess line 
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await guess(page).getByRole('button',{name:'Guess: Last 10° before the links line up'}).click();
  await doAll(page);
- await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show dead centre explains why.');
+ await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show dead centre explains why.');
  await expect(page.getByTestId('plant-learned')).toContainText('13.7 mm, 21.6 mm, 3.9 mm');
- await expect(page.getByTestId('plant-learned')).toContainText('on the stop, 5° further, it has come back up 0.8 mm');
+ await expect(page.getByTestId('plant-learned')).toContainText('on the stop, 5° further, it has come back 0.8 mm');
  await expect(page.getByTestId('plant-learned')).toContainText('Draft wording, faculty review pending.');
  await page.getByRole('button',{name:'Reset',exact:true}).click();
  await expect(page.getByTestId('plant-learned')).toHaveCount(0);
  await expect(outcome(page)).toHaveText('');
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 0 of 2');
- await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm up');
+ await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm along its arc');
  await expect(guess(page).getByRole('button',{name:'Guess: Middle'})).toBeEnabled();
 });
 
@@ -102,7 +102,7 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await windowButton(page,'Last 10°').click();
  await expect(page.getByTestId('plant-prompt')).toHaveText('Lower the handle from 15° to 5°.');
- await expect(page.getByTestId('plant-readout')).toHaveText('Handle 15° · Jaw 3.9 mm up');
+ await expect(page.getByTestId('plant-readout')).toHaveText('Handle 15° · Jaw 3.9 mm along its arc');
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 1 of 2');
  await setSlider(page,HANDLE,5);
  await page.getByRole('button',{name:'Show dead centre'}).click();
@@ -186,7 +186,7 @@ test('M07 2D Experiment: one handle, an observation after the first move, and no
  await expect(page.getByTestId('try-toggle')).toBeVisible();
  await expect(page.getByTestId('observation')).toHaveText('');
  await setSlider(page,HANDLE,50);
- await expect(page.getByTestId('observation')).toContainText('The jaw is 68.0 mm above its lowest point');
+ await expect(page.getByTestId('observation')).toContainText('The jaw has moved 68.0 mm along its arc from its lowest point');
  await setSlider(page,HANDLE,10);
  await expect(page.getByTestId('observation')).toContainText('The links are nearly in a line, so the jaw barely moves.');
  await page.getByText('More',{exact:true}).click();
@@ -204,7 +204,7 @@ test('M07 Plant station fits a phone: no sideways scroll, panel below the stage,
  expect(p.y).toBeGreaterThanOrEqual(s.y+s.height-1); // below the stage, not over it
  await expect(page.getByTestId('plant-grip')).toBeHidden();
  await doAll(page);
- await expect(outcome(page)).toContainText('With the handle going from 15° to 5°, the jaw moved 3.9 mm.');
+ await expect(outcome(page)).toContainText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc.');
 });
 
 test('M07 Plant station: no accessibility violations in 3D with Show dead centre open, and on the poster',async({page})=>{
@@ -237,4 +237,20 @@ test('M07 Plant station: Play keeps moving the handle even when the host reports
  await expect(page.getByRole('button',{name:'Pause'})).toBeVisible();
  await expect.poll(angle,{timeout:25000}).toBeLessThan(start-8);
  await page.getByRole('button',{name:'Pause'}).click();
+});
+
+test('M07: the handle is one session across the 2D Experiment and the Plant visit (N6, X3)',async({page})=>{
+ await page.goto(url);
+ await expect(stage(page)).toBeVisible();
+ await setSlider(page,HANDLE,50);
+ await expect(page.getByTestId('plant-readout')).toHaveText('Handle 50° · Jaw 68.0 mm along its arc');
+ await page.getByText('More',{exact:true}).click();
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page.getByTestId('try-toggle')).toBeVisible();
+ await expect(page.getByRole('slider',{name:HANDLE,exact:true})).toHaveValue('50');
+ await expect(page.getByTestId('observation')).toContainText('The jaw has moved 68.0 mm along its arc from its lowest point');
+ await setSlider(page,HANDLE,20);
+ await page.getByRole('link',{name:'Plant visit',exact:true}).first().click();
+ await expect(stage(page)).toBeVisible();
+ await expect(page.getByTestId('plant-readout')).toHaveText(/^Handle 20° · /);
 });

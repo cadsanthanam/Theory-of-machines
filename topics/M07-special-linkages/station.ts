@@ -31,7 +31,7 @@ export const caveat = 'Ideal rigid parts, no friction, no flexing. The station s
 
 // ---- numbers from the model ----
 const pose = (H: number) => toggleAt(DIMS, modelDeg(H) * DEG);
-/** How far the jaw is above its lowest point at handle angle H, in mm along its own path. */
+/** How far the jaw point has travelled along its own circular path from its lowest position (the dead centre) at handle angle H, in mm. This is arc length, not height. */
 export const riseMm = (H: number): number => (pose(H).rise ?? 0) * MM;
 /** How far the jaw moves while the handle is turned from H1 to H2, in mm along its path (always positive). */
 export const travelMm = (H1: number, H2: number): number => Math.abs(riseMm(H1) - riseMm(H2));
@@ -48,7 +48,7 @@ export function pinsMm(H: number): { A: readonly [number, number]; B: readonly [
   const p = pose(H);
   return { A: [DIMS.A[0] * MM, DIMS.A[1] * MM], B: [p.B![0] * MM, p.B![1] * MM], C: [p.C![0] * MM, p.C![1] * MM], J: [p.J![0] * MM, p.J![1] * MM], theta: p.theta! };
 }
-/** How far the jaw has come back up when the handle sits on its stop, past the dead centre, in mm. */
+/** How far back along its arc the jaw has come when the handle sits on its stop, past the dead centre, in mm. */
 export const overRiseMm = (): number => riseMm(0);
 export const armRadiusMm = (): number => Math.hypot(DIMS.c[0], DIMS.c[1]) * MM;
 
@@ -104,11 +104,11 @@ export const toggleLine = (s: StationSnapshot): Partial<StationSnapshot> => ({ l
 export const question = 'The handle turns the same 10° at three places in its swing. Where does the jaw move the most?';
 export const windowPrompt = (id: WindowId): string => { const w = winOf(id); return `Lower the handle from ${w.from}° to ${w.to}°.`; };
 export const foundText = (rec: WindowRecord): string => `Ends reached: ${endsReached(rec)} of 2`;
-/** Live readout: the handle angle and how high the jaw is above its lowest point, from the model. */
-export const readout = (H: number): string => `Handle ${Math.round(H)}° · Jaw ${riseMm(H).toFixed(1)} mm up`;
+/** Live readout: the handle angle and how far the jaw has travelled along its arc from its lowest point, from the model. */
+export const readout = (H: number): string => `Handle ${Math.round(H)}° · Jaw ${riseMm(H).toFixed(1)} mm along its arc`;
 export function windowLine(id: WindowId): string {
   const w = winOf(id);
-  return `With the handle going from ${w.from}° to ${w.to}°, the jaw moved ${windowTravel(id).toFixed(1)} mm.`;
+  return `With the handle going from ${w.from}° to ${w.to}°, the jaw moved ${windowTravel(id).toFixed(1)} mm along its arc.`;
 }
 /** Which window moved the jaw most, and the least. */
 export function ranking(): { most: WindowId; least: WindowId } {
@@ -141,6 +141,6 @@ export function equation(H: number): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const nums = WINDOWS.map(w => `${windowTravel(w.id).toFixed(1)} mm`).join(', ');
-  return `The same 10° of handle moved the jaw ${nums} (opening end, middle, last 10°). The nearer the links come to a straight line, the less the jaw moves for the same turn of the handle. The jaw is lowest where they line up; on the stop, 5° further, it has come back up ${overRiseMm().toFixed(1)} mm.`;
+  return `The same 10° of handle moved the jaw ${nums} (opening end, middle, last 10°). The nearer the links come to a straight line, the less the jaw moves for the same turn of the handle. The jaw is lowest where they line up; on the stop, 5° further, it has come back ${overRiseMm().toFixed(1)} mm along its arc.`;
 }
 export const progressText = (s: StationSnapshot): string => `Windows tested: ${testedCount(s)} of ${WINDOWS.length}`;
