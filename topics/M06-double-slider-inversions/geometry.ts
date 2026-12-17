@@ -10,12 +10,15 @@ function extrude(shape: Shape | Shape[], depth: number): ExtrudeGeometry {
 }
 const disc = (r: number): Shape => { const s = new Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); return s; };
 /** A disc layer with a groove of the given width across its whole diameter, along local x or local y: two circular segments. The groove is open at the rim, so a tongue can slide as far as the disc reaches. */
-function grooved(r: number, width: number, along: 'x' | 'y'): Shape[] {
-  const w = width / 2, a = Math.asin(w / r), upper = new Shape(), lower = new Shape();
-  upper.absarc(0, 0, r, a, Math.PI - a, false); upper.closePath();
-  lower.absarc(0, 0, r, Math.PI + a, 2 * Math.PI - a, false); lower.closePath();
-  if (along === 'y') for (const s of [upper, lower]) { const pts = s.getPoints(48).map(p => new Vector2(p.y, -p.x)); s.setFromPoints(pts); }
-  return [upper, lower];
+export function grooved(r: number, width: number, along: 'x' | 'y'): Shape[] {
+  const w = width / 2, a = Math.asin(w / r);
+  // Each circular segment is built as a fresh shape from its outline points (Path.setFromPoints appends to what a shape already holds, so a shape is never reused).
+  const outline = (from: number, to: number): Shape => {
+    const pts: Vector2[] = [];
+    for (let i = 0; i <= 48; i++) { const t = from + ((to - from) * i) / 48, x = r * Math.cos(t), y = r * Math.sin(t); pts.push(along === 'x' ? new Vector2(x, y) : new Vector2(y, -x)); }
+    return new Shape(pts); // closed by the extrusion: the last point joins the first along the groove edge
+  };
+  return [outline(a, Math.PI - a), outline(Math.PI + a, 2 * Math.PI - a)];
 }
 /** A hub plate: a round flange `thick` deep, centred on z = 0. */
 export const hubGeometry = (thick = 0.5): ExtrudeGeometry => extrude(disc(DRIVE.hubR), thick);

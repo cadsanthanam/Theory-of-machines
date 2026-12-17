@@ -1,7 +1,7 @@
 // Clearance of the drive line's moving parts (Codex review of PR 54): each hub's tongue must stay inside the middle disc's groove for every offset offered and
 // every input angle, so the picture shows parts sliding in their grooves and never passing through solid material. Pure arithmetic on the station's numbers.
 import { describe, expect, it } from 'vitest';
-import { discParts, tongueGeometry } from '../geometry';
+import { discParts, grooved, tongueGeometry } from '../geometry';
 import { DRIVE, poseScene } from '../driveView';
 import { DEG, OFFSETS } from '../station';
 
@@ -39,5 +39,21 @@ describe('the tongues slide inside the disc grooves', () => {
   it('the hub (a plate of radius hubR) stays on the back panel with the disc at the largest offset', () => {
     const p = poseScene(30, 0), panelHalf = 8.75;
     expect(Math.abs(p.b[0] - DRIVE.a.x) + DRIVE.hubR).toBeLessThanOrEqual(panelHalf);
+  });
+  it('each groove is empty and the rest of the disc is whole: two segments whose outlines hold only their own points, with the area of the disc less the groove strip', () => {
+    for (const along of ['x', 'y'] as const) {
+      const shapes = grooved(DRIVE.discR, DRIVE.slot, along);
+      expect(shapes).toHaveLength(2);
+      let area = 0;
+      for (const s of shapes) {
+        const pts = s.getPoints(48);
+        expect(pts.length, 'only the 49 outline points (no leftover contour)').toBeLessThanOrEqual(50);
+        for (const p of pts) expect(Math.abs(along === 'x' ? p.y : p.x), 'no outline point inside the groove').toBeGreaterThanOrEqual(DRIVE.slot / 2 - 1e-9);
+        let a2 = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i]!, q = pts[(i + 1) % pts.length]!; a2 += p.x * q.y - q.x * p.y; }
+        area += Math.abs(a2) / 2;
+      }
+      const R = DRIVE.discR, w = DRIVE.slot / 2, strip = 2 * (w * Math.sqrt(R * R - w * w) + R * R * Math.asin(w / R)); // the strip |y| < w across the disc
+      expect(Math.abs(area - (Math.PI * R * R - strip))).toBeLessThan(0.1); // a 48-sided outline is within 0.1 of the arc's area
+    }
   });
 });
