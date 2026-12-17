@@ -7,6 +7,9 @@ import { ArrowRight, Calculator, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { MECHANISMS, counted, mechanismById, poseOf } from './mechanisms';
 import type { Mechanism, MechanismId, Pose } from './mechanisms';
+import { fixtureSession } from './plantStore';
+import { RIGS, chooseRig, moveHand, startValues } from './station';
+import type { RigId } from './station';
 
 export const instruction = 'Drag the handle and watch which bars move.';
 const VIEWS: Record<MechanismId, { x: number; y: number; w: number; h: number }> = {
@@ -59,16 +62,28 @@ export function Stage({ m, pose, showCount }: { m: Mechanism; pose: Pose; showCo
   </svg>;
 }
 
+// The frame and the hand angles of the three frames on the fixture table are shared with the Plant visit (chapter SSOT N6, X3): the same session
+// holds them, so switching views keeps the frame. The triangle exists only here, so it is kept apart.
+const isRig = (id: MechanismId): id is RigId => RIGS.some((r) => r.id === id);
 export function TryMobility() {
-  const [id, setId] = useState<MechanismId>('fourbar'), m = mechanismById(id);
-  const [values, setValues] = useState<number[]>(() => m.handles.map((h) => h.start)), [touched, setTouched] = useState(false), [limit, setLimit] = useState(false), [counting, setCounting] = useState(false);
+  const [id, setId] = useState<MechanismId>(() => fixtureSession.get().rig), m = mechanismById(id);
+  const [values, setValues] = useState<number[]>(() => (isRig(id) ? [...fixtureSession.get().values[id]] : m.handles.map((h) => h.start))), [touched, setTouched] = useState(false), [limit, setLimit] = useState(false), [counting, setCounting] = useState(false);
   const pose = poseOf(id, values) ?? poseOf(id, m.handles.map((h) => h.start))!, c = counted(m);
-  const choose = (next: MechanismId) => { const nm = mechanismById(next); setId(next); setValues(nm.handles.map((h) => h.start)); setTouched(false); setLimit(false); setCounting(false); };
-  const reset = () => { setValues(m.handles.map((h) => h.start)); setTouched(false); setLimit(false); };
+  const choose = (next: MechanismId) => {
+    const nm = mechanismById(next);
+    setId(next); setTouched(false); setLimit(false); setCounting(false);
+    if (isRig(next)) { fixtureSession.set(chooseRig(fixtureSession.get(), next)); setValues([...fixtureSession.get().values[next]]); } else setValues(nm.handles.map((h) => h.start));
+  };
+  const reset = () => {
+    setValues(m.handles.map((h) => h.start)); setTouched(false); setLimit(false);
+    if (isRig(id)) fixtureSession.set({ values: { ...fixtureSession.get().values, [id]: startValues(id) }, limit: false });
+  };
   const move = (i: number, v: number) => {
     setTouched(true);
     const next = values.map((x, k) => (k === i ? v : x));
-    if (poseOf(id, next)) { setValues(next); setLimit(false); } else setLimit(true); // refuse an impossible closure and say so
+    if (!poseOf(id, next)) { setLimit(true); return; } // refuse an impossible closure and say so
+    setValues(next); setLimit(false);
+    if (isRig(id)) fixtureSession.set(moveHand(fixtureSession.get(), i, v));
   };
   const shared = [...sharedPins(m)];
   return <section className="try-mobility" data-testid="try-mobility" aria-label="How many hands">

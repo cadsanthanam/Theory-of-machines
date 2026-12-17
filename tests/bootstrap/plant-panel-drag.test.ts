@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampOffset, keyMove, STEP, BIG_STEP } from '../panelDrag';
+import { clampOffset, keyMove, STEP, BIG_STEP } from '../../src/shared/plant/panelDrag';
 
 const host = { left: 100, top: 50, width: 800, height: 500 };
 const base = { left: 580, top: 130, width: 300, height: 260 }; // the panel where the layout puts it, before any shift
