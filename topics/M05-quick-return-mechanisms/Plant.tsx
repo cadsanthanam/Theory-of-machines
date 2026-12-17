@@ -78,7 +78,7 @@ const Plant: PlantVisitComponent = () => {
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
     <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay playing={playing} labels={labelsOn} onSelect={select} />} />
-    <FloatingPanel hostRef={host} onHide={() => setPanelOpen(false)}>
+    <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
       <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
         <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
           <option value="">Choose a part</option>

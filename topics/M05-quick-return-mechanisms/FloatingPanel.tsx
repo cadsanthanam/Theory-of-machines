@@ -6,9 +6,15 @@ import { GripHorizontal, X } from 'lucide-react';
 import { clampOffset, keyMove } from './panelDrag';
 import type { Offset } from './panelDrag';
 
-interface Props { hostRef: RefObject<HTMLElement | null>; children: ReactNode; onHide: () => void }
+interface Props {
+  hostRef: RefObject<HTMLElement | null>;
+  /** The part of the host the panel must stay on: the stage itself, not the notice and the More disclosure that the host also holds below it. */
+  stageSelector: string;
+  children: ReactNode;
+  onHide: () => void;
+}
 
-export function FloatingPanel({ hostRef, children, onHide }: Props) {
+export function FloatingPanel({ hostRef, stageSelector, children, onHide }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const offset = useRef<Offset>({ x: 0, y: 0 });
   const drag = useRef<{ id: number; sx: number; sy: number; from: Offset } | null>(null);
@@ -16,23 +22,23 @@ export function FloatingPanel({ hostRef, children, onHide }: Props) {
 
   // Move to `want`, limited to the stage. The layout position is the panel's box without its current shift.
   const place = useCallback((want: Offset) => {
-    const host = hostRef.current, panel = panelRef.current;
+    const host = hostRef.current, panel = panelRef.current, stage = host?.querySelector(stageSelector) ?? null;
     let next = want;
-    if (host && panel && panel.offsetParent !== null) {
-      const h = host.getBoundingClientRect(), p = panel.getBoundingClientRect();
+    if (stage && panel && panel.offsetParent !== null) {
+      const h = stage.getBoundingClientRect(), p = panel.getBoundingClientRect();
       next = clampOffset(want, { left: p.left - offset.current.x, top: p.top - offset.current.y, width: p.width, height: p.height }, h);
     }
     offset.current = next; setShift(next);
-  }, [hostRef]);
+  }, [hostRef, stageSelector]);
 
   // A smaller stage or a taller panel (another part chosen) must not leave the panel off the stage.
   useEffect(() => {
-    const host = hostRef.current, panel = panelRef.current;
-    if (!host || !panel || typeof ResizeObserver === 'undefined') return;
+    const host = hostRef.current, panel = panelRef.current, stage = host?.querySelector(stageSelector);
+    if (!stage || !panel || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(() => place(offset.current));
-    observer.observe(host); observer.observe(panel);
+    observer.observe(stage); observer.observe(panel);
     return () => observer.disconnect();
-  }, [hostRef, place]);
+  }, [hostRef, stageSelector, place]);
 
   const down = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
