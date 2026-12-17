@@ -51,7 +51,7 @@ export function observationFor(c: Classification, touched: boolean, atLimit: boo
 const label = (c: Classification) => c === 'crank-rocker' ? 'crank-rocker' : c === 'double-crank' ? 'double-crank' : c === 'double-rocker' ? 'double-rocker' : c === 'non-Grashof' ? 'not Grashof: all links rock' : c;
 
 /** Fixed drawing frame for one choice of lengths, fixed link and input: bounds of every reachable pose, so the stage does not jump. */
-function bounds(x: FourBarInput, run: Run) {
+export function bounds(x: FourBarInput, run: Run) {
   const pts: Pt[] = [[0, 0], [run.rolesMm!.g, 0]];
   for (const [s, e] of run.domain!.intervals) for (let k = 0; k <= 36; k++) {
     const q = queryAt(x, s + ((e - s) * k) / 36);

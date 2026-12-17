@@ -8,7 +8,7 @@ Status: proposal of 17 December 2026 for owner decision. Non-normative: it chang
 |---|---|---|
 | 1 Assembly line | M01 | Deferred by the chapter SSOT (N8, section 6): a bench that repeats "Try a joint" in 3D is not a real machine. Not built |
 | 2 Fixture bay | M02 | **Built in this change** (preview only) |
-| 3 Locomotive shed and beam engine house | M03 | Not built. Model and 2D Experiment exist |
+| 3 Locomotive shed and beam engine house | M03 | **Built** (preview only, draft), beam engine as a crank-rocker only. Model and 2D Experiment exist |
 | 4 Engine and pump house | M04 | **Built** (preview only), in-line engine only. Model and 2D Experiment exist |
 | 5 Machine shop | M05 | Built, benchmark of the visual standard (photoreal shaper, PR 37 to 43) |
 | 6 Drive line and drawing office | M06 | Not built. Model and 2D Experiment exist |
@@ -56,7 +56,7 @@ Each row is one pull request into `development`, then a sync to `main` when CI i
 | B | Student and device test of stations 2 and 5 (not code): guess then test, phone width, a real frame rate | Owner and a few learners (OI-12) |
 | C | Station 4, Engine and pump house, in-line engine only. **Built**, preview only; the owner left the order to the agent (17 December 2026), so it started before row B | OI-06 for r = 50 shown as draft |
 | D | Station 5 pedagogy upgrade to the same loop | Owner approval of the pattern |
-| E | Station 3, Beam engine | OI-02, OI-06, OI-11 closed by faculty |
+| E | Station 3, Beam engine. **Built**, preview only, as a draft (17 December 2026, owner "go"): link mapping, the 40 and 60 mm cranks and the setting are proposals | OI-02, OI-06, OI-11 closed by faculty to make it more than a draft |
 | F | Station 6, Oldham drive line | OI-03, OI-06, OI-08 closed |
 | G | Station 1, Assembly line, reusing the station 4 engine | M01 gate; OI-09, OI-10 |
 | H | Chapter summary page (map, full walk, Spot the mechanism; chapter SSOT section 5A) | At least three stations |

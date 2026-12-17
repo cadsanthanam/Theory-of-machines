@@ -15,3 +15,75 @@
 .try-fourbar .fb-lengths{display:grid;gap:4px;font-size:14px}.try-fourbar .fb-lengths select{min-height:44px;max-width:100%}
 .try-fourbar .fb-earlier,.fourbar-draft a[data-testid=legacy-review-link]{display:inline-flex;align-items:center;min-height:44px}
 .try-fourbar .try-more-body{grid-template-columns:minmax(0,1fr)}.try-fourbar .fb-lengths select{width:100%}.try-fourbar .fb-numbers div{flex-wrap:wrap}.try-fourbar .fb-numbers dd{overflow-wrap:anywhere}
+/* ---- beam engine house station: guess, test and explain, inside the floating panel (same pattern as the fixture bay) ---- */
+.try-beam{max-width:820px;margin:0 auto}.try-beam .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
+.try-beam .try-handle{margin:10px 0 2px}.try-beam .try-handle label{display:block}
+.try-beam .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-beam .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
+.try-beam .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
+.try-beam .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-beam .try-controls select{min-height:44px;max-width:100%}
+.try-beam .try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
+.try-beam .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-beam .try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.try-beam .try-more-body{display:grid;gap:4px;padding-bottom:8px}.beam-numbers{margin:0}.beam-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.beam-numbers dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.try-beam .try-controls .primary-link{margin-left:0}}
+.try-beam .plant-panel{display:grid;gap:6px;margin:6px 0 10px}.try-beam .plant-part-pick{display:flex;align-items:center;gap:8px;font-weight:600}.try-beam .plant-part-pick select{min-height:44px;max-width:100%}.try-beam .plant-role{margin:0;min-height:44px;font-size:15px;line-height:22px}
+
+/* ---- Plant visit: the shaper in its workshop (overlay over the 3D stage, floating choice panel) ---- */
+.try-beam .plant-panel{margin:6px 0 10px;position:relative;z-index:2}
+.try-beam .plant-panel-title{margin:0;font-size:13px;font-weight:700;color:inherit}
+.try-beam .plant-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.try-beam .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
+@media(min-width:761px){
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-beam .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
+  /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel-bar{display:flex;align-items:stretch;gap:6px;margin:-4px -4px 0}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-grip{flex:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font:600 13px/1 inherit;color:inherit;background:transparent;border:1px dashed var(--border);border-radius:10px;cursor:grab;touch-action:none;user-select:none}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:active{cursor:grabbing}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
+  .try-beam .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
+  .try-beam .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+}
+.try-beam .plant-panel-bar,.try-beam .plant-reopen{display:none}
+.beam-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:beam/inline-size}
+.beam-overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 80% at 50% 46%,transparent 58%,rgba(10,16,28,.24) 100%)} /* a soft vignette, as a camera lens gives */
+.beam-leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.beam-leaders line{stroke:#1e293b;stroke-width:1.25;stroke-opacity:.85;vector-effect:non-scaling-stroke}
+.beam-leaders circle{fill:#fff;stroke:#1e293b;stroke-width:1.5}
+.beam-leaders .is-selected line,.beam-leaders .is-selected circle{stroke:#2559db;stroke-width:2;stroke-opacity:1}
+.beam-chip{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.14);border-radius:10px;padding:4px 12px;min-height:28px;display:flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.beam-chip::after{content:"";position:absolute;inset:-8px}
+.beam-chip.is-selected{background:#2559db;color:#fff;border-color:#2559db}
+@container beam (max-width:600px){
+  .beam-chip{font-size:11px;padding:2px 8px;min-height:22px}.beam-chip::after{inset:-11px}
+}
+/* ---- fixture bay: guess, test and explain, inside the floating panel ---- */
+.try-beam .beam-cranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.try-beam .beam-cranks button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal;display:flex;align-items:center;justify-content:center;gap:4px}
+.try-beam .beam-guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.try-beam .beam-guess button{min-height:44px;padding:4px 6px;font-size:13px;white-space:normal}
+.try-beam .beam-question{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.try-beam .beam-hands{display:grid;gap:2px}.try-beam .beam-hands .try-handle{margin:0}
+.try-beam .beam-hands input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-beam .beam-hand-name{display:block;font-size:13px;font-weight:600}
+.try-beam .beam-push{min-height:44px}
+.try-beam .beam-learned{margin:6px 0 8px;padding:10px 14px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:15px;line-height:22px}
+.try-beam .beam-learned small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+.try-beam .beam-count{margin:8px 0;padding:12px 16px}.try-beam .beam-count h2{margin:0 0 6px;font-size:18px}.try-beam .beam-count p{margin:4px 0}.try-beam .beam-count summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.try-beam .beam-status-list{margin:0;padding-left:18px;font-size:14px;line-height:20px}
+.beam-pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;color:#0f172a;border:1.5px solid #0f172a;box-shadow:0 2px 6px rgba(15,23,42,.25)}
+.beam-pin.is-shared{background:#f59e0b;border-color:#92400e}
+.beam-leaders line{stroke:#1e293b}
+.try-beam .plant-panel-title+.plant-panel-title{margin-top:2px}
+.try-beam .beam-prompt{margin:0;font-size:13px;line-height:18px;color:inherit}
+@media(min-width:761px){.try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{width:min(310px,38%);margin-top:12%}}
+@container beam (max-width:520px){
+  .beam-chip,.beam-leaders{display:none}
+  .beam-pin{width:18px;height:18px;font-size:11px}
+}
+.try-beam .beam-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-beam .beam-found{font-size:13px;font-weight:600}
+.beam-rule-note{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
+.beam-pin{background:#fff}
+
