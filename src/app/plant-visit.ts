@@ -11,7 +11,7 @@ export const plantStations:readonly PlantStation[]=[
   {number:5,title:'Machine shop',topicId:'M05'},
   {number:6,title:'Drive line and drawing office',topicId:'M06'},
   {number:7,title:'Vehicle bay and fixture shop',topicId:'M07'},
-  {number:8,title:'Design office'},
+  {number:8,title:'Design office',topicId:'M08'},
 ];
 export const plantMapPath='/plant';
 export const stationPath=(s:PlantStation)=>s.topicId?plantPath(s.topicId):undefined;
