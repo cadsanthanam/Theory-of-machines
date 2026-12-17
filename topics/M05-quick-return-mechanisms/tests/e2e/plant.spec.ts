@@ -304,7 +304,7 @@ test('M05 Plant station: the choice panel moves by mouse and keys, stays on the 
  await page.setViewportSize({width:1280,height:800});
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
- const panel=page.getByTestId('plant-panel'),grip=page.getByTestId('plant-grip'),host=page.locator('.plant-float-host');
+ const panel=page.getByTestId('plant-panel'),grip=page.getByTestId('plant-grip');
  const box=async(l:ReturnType<Page['locator']>)=>{const b=await l.boundingBox();if(!b)throw new Error('no box');return b;};
  const start=await box(panel),g=await box(grip);
  expect(g.height).toBeGreaterThanOrEqual(44);
@@ -313,14 +313,15 @@ test('M05 Plant station: the choice panel moves by mouse and keys, stays on the 
  await page.mouse.move(g.x+g.width/2,g.y+g.height/2);await page.mouse.down();await page.mouse.move(g.x+g.width/2-200,g.y+g.height/2+60,{steps:8});await page.mouse.up();
  const moved=await box(panel);
  expect(Math.round(start.x-moved.x)).toBeGreaterThanOrEqual(190);expect(Math.round(moved.y-start.y)).toBeGreaterThanOrEqual(50);
- // Far outside the stage: the panel stops at the stage edge.
- const g2=await box(grip),h=await box(host);
+ // Far outside the stage, with the More disclosure open below it: the panel stops at the edge of the stage, not of the whole block.
+ await page.getByText('More',{exact:true}).click();
+ const g2=await box(grip),h=await box(stage(page));
  await page.mouse.move(g2.x+g2.width/2,g2.y+g2.height/2);await page.mouse.down();await page.mouse.move(g2.x+g2.width/2+2000,g2.y+g2.height/2+2000,{steps:6});await page.mouse.up();
  const edge=await box(panel);
  expect(edge.x+edge.width).toBeLessThanOrEqual(h.x+h.width+1);expect(edge.y+edge.height).toBeLessThanOrEqual(h.y+h.height+1);
  // Keyboard: arrows move it, Home puts it back.
  await grip.focus();await page.keyboard.press('Home');
- const home=await box(panel);expect(Math.abs(home.x-start.x)).toBeLessThan(2);expect(Math.abs(home.y-start.y)).toBeLessThan(2);
+ const home=await box(panel);expect(await panel.evaluate(n=>[n.style.getPropertyValue('--px'),n.style.getPropertyValue('--py')])).toEqual(['0px','0px']); // the page layout moved when More opened, so compare the shift, not the position
  await page.keyboard.press('ArrowLeft');
  const left=await box(panel);expect(Math.round(home.x-left.x)).toBe(20);
  // A change, then hide the panel: Undo is still there, and a button brings the panel back.
