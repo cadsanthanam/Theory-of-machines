@@ -68,6 +68,14 @@ export function applyLook(root: Object3D, look: ReturnType<typeof partLook>) {
   });
 }
 
+/** Display state for every tagged part, wherever it sits under `root` (a part may be wrapped in an untagged group, such as the mechanism offset). */
+export function applyPartLooks(root: Object3D, selected: PartId | null, hovered: PartId | null, xray: boolean) {
+  root.traverse(node => {
+    const id = node.userData.part as PartId | undefined;
+    if (id) applyLook(node, partLook(id, selected, hovered, xray));
+  });
+}
+
 /** Test hooks on the canvas element: `data-parts` (where each part can be hit, in CSS pixels) and `data-cost` (draw calls, triangles, geometries). */
 export function PartProbe({ root }: { root: RefObject<Group | null> }) {
   const { camera, size, gl } = useThree();

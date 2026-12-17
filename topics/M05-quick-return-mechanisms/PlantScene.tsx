@@ -20,9 +20,9 @@ import castingUrl from './assets/shaper-casting.glb?url';
 import castingBaseUrl from './assets/shaper-casting-base.jpg?url';
 import castingOrmUrl from './assets/shaper-casting-orm.jpg?url';
 import plateUrl from './assets/machine-shop-plate.jpg?url';
-import { hiddenByCover, partLook } from './parts';
+import { hiddenByCover } from './parts';
 import type { PartId } from './parts';
-import { Hit, Part, PartCtx, PartProbe, Probe, applyLook, noHit } from './plantPicking';
+import { Hit, Part, PartCtx, PartProbe, Probe, applyPartLooks, noHit } from './plantPicking';
 import type { PartContext } from './plantPicking';
 import { selectPart, shaperSession } from './plantStore';
 import type { CaseValues } from './plantStore';
@@ -165,10 +165,7 @@ function Machine({ c }: { c: CaseValues }) {
     }
     if (ram.current) ram.current.position.set(R.x, R.y, Z.rod);
     // Display state: highlight, fade and X-ray, from the pure rule in parts.ts.
-    root.current?.children.forEach(child => {
-      const id = child.userData.part as PartId | undefined;
-      if (id) applyLook(child, partLook(id, snap.selected, hovered.current, snap.xray));
-    });
+    if (root.current) applyPartLooks(root.current, snap.selected, hovered.current, snap.xray);
   });
 
   // The machine is turned a little about the vertical axis so its right-hand side faces the viewer (shaperView.ts, VIEW.yaw).
