@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.14 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.15 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -267,6 +267,16 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - What-if `[New]`: longer crank (stroke is 2r for a fully rotating inline slider-crank); rod shorter than crank (full rotation unavailable, some assemblies may remain feasible; reject impossible configurations); ground another chain link (display the corresponding approved ideal inversion, not a literal conversion of the same physical engine into a pump `[Verify]`).
 - Take-away `[New]`: same chain, different fixed link, different machine.
 - Open: SR-01 names pendulum/Bull engine (source link 4 fixed), oscillating-cylinder engine (source link 3 fixed), and historical Gnome engine (source crank link 2 fixed) `[Notes]`. These source labels are not universal IDs; verify against each figure and establish the common chain mapping before captions or model use. The Gnome is not a Wankel.
+
+
+**Pilot Plant station decisions (17 December 2026, owner request "implement any order", preview only, nothing approved).**
+- Station built: station 4, Engine and pump house, in-line slider-crank only (grand plan row C). Order of stations is the agent's choice under the owner's words of 17 December 2026; station 1 stays deferred (N8).
+- Hero and setting: a cutaway single-cylinder teaching engine on a pedestal, drawn 2.4 times life size, in a generic engine house. Setting `[No source]`, shapes `[Source]` as above; no named engine. The mechanism is the M04 model's frame-fixed chain (crank OA, rod AB, slider B on a guide through the crank pivot); nothing is solved in the renderer.
+- Loop (PV15): guess the stroke (1, 2 or 3 crank lengths, optional), turn the handle or press Play until both ends of the travel have been seen, read the outcome line and the comparison with the 40 mm crank, open Show the stroke for the markers and the equation. When 30, 40 and 50 mm are all tested a "What did you learn" line gives the take-away `[New]`: the stroke is twice the crank length.
+- The one hands-on change is the crank length (three choices, X1), as the SSOT what-ifs say: a longer crank. The rod-shorter-than-crank what-if and the offset guide are not shown (the model supports them; the UI does not offer them, as in the Experiment). "Ground another chain link" is not built (OI-02).
+- Wording is draft, from model numbers only; no force, pressure, speed or load is shown or implied (PV14). The 50 mm crank is a proposal (OI-06) and is marked as such in More.
+- The crank length and angle are held in one session shared with the 2D Experiment (N6).
+- Not done: "Fix a different link" and the hand pump and oscillating-cylinder exhibits, faculty review (OI-08 covers the setting), real-device frame rate (OI-12), and the 37-to-20 mapping.
 
 ### M05 (1.5) Quick-return mechanisms
 
@@ -542,3 +552,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.12 | 16 December 2026 | M04 Experiment recorded: one-screen "Turn the crank" (crank 30, 40, 50 mm; rod 140 mm; stroke and dead centres), preview only, topic SSOT 2A; "Fix a different link" not built (OI-02). |
 | 0.13 | 16 December 2026 | M06 Experiment recorded: one-screen "Trace the path" for the elliptical trammel (axes 120 by 60 mm and the midpoint circle), Scotch yoke (r 15, 25, 35 mm) and Oldham coupling (offsets 10, 20, 30 mm: proposals, OI-06), preview only, topic SSOT 2A; no inversion mapping between the machines (OI-03); optional 3D exploded Oldham view not built. |
 | 0.14 | 17 December 2026 | Station 2 (Fixture bay) pilot decisions recorded under M02; PV15 teaching loop added; AM-10 measurement clarified per station (for owner confirmation). Preview only; no approval or gate changed. |
+| 0.15 | 17 December 2026 | Station 4 (Engine and pump house, in-line engine only) pilot decisions recorded under M04, preview only; owner left the order of stations to the agent. No approval or gate changed. |
