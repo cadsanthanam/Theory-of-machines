@@ -75,9 +75,17 @@ test('M04 Plant station: Play passes both ends by itself, and what did you learn
  test.setTimeout(120000);
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
+ // Play is timed by the page clock, which software WebGL slows, so the test starts it just short of each end and waits for the crossing, not for a full turn.
+ await setSlider(page,HANDLE,100);await setSlider(page,HANDLE,175); // neither moves passes an end
+ await expect(page.getByTestId('plant-found')).toHaveText('Ends seen: 0 of 2');
  await page.getByRole('button',{name:'Play'}).click();
  await expect(page.getByRole('button',{name:'Pause'})).toBeVisible();
- await expect(outcome(page)).toContainText('The piston travelled 80 mm',{timeout:25000}); // a full turn at 45 degrees a second takes 8 s
+ await expect(page.getByTestId('plant-found')).toHaveText('Ends seen: 1 of 2',{timeout:25000}); // playback passed 180 degrees by itself
+ await page.getByRole('button',{name:'Pause'}).click();
+ await setSlider(page,HANDLE,345); // a long jump counts only where it lands, so 0 is not seen yet
+ await expect(page.getByTestId('plant-found')).toHaveText('Ends seen: 1 of 2');
+ await page.getByRole('button',{name:'Play'}).click();
+ await expect(outcome(page)).toContainText('The piston travelled 80 mm',{timeout:25000}); // playback passed 0 degrees by itself
  await page.getByRole('button',{name:'Pause'}).click();
  for(const c of ['30 mm','50 mm']){
   await page.getByRole('group',{name:'Change the crank'}).getByRole('button',{name:c}).click();
