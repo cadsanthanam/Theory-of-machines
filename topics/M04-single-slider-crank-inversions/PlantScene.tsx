@@ -1,0 +1,130 @@
+// 3D scene of the engine and pump house (chapter SSOT PV11, R2, R3, R5). Two kinds of part:
+//  - the static engine (pedestal, open crankcase, the cylinder as a half shell cut away toward the viewer with its fins, the head with plug and exhaust) is one
+//    baked casting, authored in Blender from primitives (assets/src/engine.py) and exported as a glTF with an albedo map and an occlusion/roughness/metalness map;
+//  - the moving parts (crank arm with its flywheel and hand knob, connecting rod, cut-away piston) are built in code from the topic model's poses (geometry.ts).
+// The room behind the engine is a rendered backdrop (assets/engine-house-plate.jpg) drawn with the same fixed camera (engineView.ts).
+// The scene owns no solver and no clock: every pose comes from model.ts through poseMm, driven by the station store.
+import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { Mesh as ThreeMesh } from 'three';
+import type { Group, PerspectiveCamera } from 'three';
+import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { getGrain } from '../../src/shared/plant/grain';
+import { useRung } from '../../src/shared/plant/rungContext';
+import { ENGINE, VIEW, poseMm, toScene, verticalFov } from './engineView';
+import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry, markGeometry, pistonParts, rimGeometry, rodBeamGeometry, rodEndGeometry, shaftGeometry, spokeGeometry, ROD } from './geometry';
+import { engineSession } from './plantStore';
+import { DEG, ROD_MM, innerMm, outerMm } from './station';
+import type { CrankMm } from './station';
+import castingUrl from './assets/engine-casting.glb?url';
+import castingBaseUrl from './assets/engine-casting-base.jpg?url';
+import castingOrmUrl from './assets/engine-casting-orm.jpg?url';
+import plateUrl from './assets/engine-house-plate.jpg?url';
+
+// Role colours (chapter SSOT X2): crank (input) blue, rod (coupler) teal, piston (slider, output) violet. Materials by class (R4), all with the same fine grain.
+const grain = getGrain();
+const grained = <T extends object>(m: T, bumpScale: number) => ({ ...m, bumpMap: grain, bumpScale });
+const material = {
+  crank: grained({ color: '#2559DB', metalness: 0.2, roughness: 0.4 }, 0.3),
+  rod: grained({ color: '#0F766E', metalness: 0.25, roughness: 0.4 }, 0.3),
+  piston: grained({ color: '#7C3AED', metalness: 0.25, roughness: 0.4 }, 0.3),
+  iron: grained({ color: '#3A3D42', metalness: 0.8, roughness: 0.5 }, 0.25),
+  steel: grained({ color: '#C9D0D8', metalness: 1, roughness: 0.28 }, 0.2),
+  brass: grained({ color: '#B9853A', metalness: 1, roughness: 0.3 }, 0.2),
+  ring: grained({ color: '#1F2328', metalness: 0.6, roughness: 0.5 }, 0.2),
+  knob: grained({ color: '#FACC15', metalness: 0.1, roughness: 0.45 }, 0.3),
+  cut: { color: '#C81E14', metalness: 0, roughness: 0.45 },
+  mark: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5 },
+} as const;
+const SPOKES = [0, 1, 2, 3, 4].map(k => (k * 2 * Math.PI) / 5);
+
+/** Everything that depends on the crank length: the arm, the dead-centre markers. Poses are applied every frame from the store. */
+function Machine({ crank }: { crank: CrankMm }) {
+  const root = useRef<Group>(null), wheel = useRef<Group>(null), pin = useRef<Group>(null), rod = useRef<Group>(null), piston = useRef<Group>(null), gauge = useRef<Group>(null);
+  const armLength = crank * ENGINE.k, rodLength = ROD_MM * ENGINE.k;
+  const g = useMemo(() => ({
+    arm: armGeometry(armLength), rim: rimGeometry(), spoke: spokeGeometry(), hub: hubGeometry(), shaft: shaftGeometry(-0.9, ENGINE.armZ + 0.3, 0.36), cap: shaftGeometry(ENGINE.armZ + 0.15, ENGINE.armZ + 0.3, 0.5),
+    pin: shaftGeometry(ENGINE.armZ - 0.1, 0.34, 0.3), knob: knobGeometry(0.42),
+    beam: rodBeamGeometry(rodLength - 0.6), big: rodEndGeometry(ROD.bigR, ROD.bigHole), small: rodEndGeometry(ROD.smallR, ROD.smallHole), bigBush: bushingGeometry(ROD.bigHole + 0.1, 0.3), smallBush: bushingGeometry(ROD.smallHole + 0.1, 0.18),
+    piston: pistonParts(), mark: markGeometry(),
+    bar: gaugeGeometry(Math.max((outerMm(crank) - innerMm(crank)) * ENGINE.k, 0.1)),
+  }), [armLength, rodLength, crank]);
+  useEffect(() => () => {
+    const list = [g.arm, g.rim, g.spoke, g.hub, g.shaft, g.cap, g.pin, g.knob, g.beam, g.big, g.small, g.bigBush, g.smallBush, g.mark, g.bar, g.piston.skirt, g.piston.crown, g.piston.pin, ...g.piston.rings, ...g.piston.cut];
+    list.forEach(x => x.dispose());
+  }, [g]);
+  useEffect(() => {
+    root.current?.traverse(node => { const m = node as ThreeMesh; if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
+  }, [crank]);
+  const xIn = toScene(innerMm(crank), 0)[0], xOut = toScene(outerMm(crank), 0)[0];
+
+  useFrame(() => {
+    const snap = engineSession.get(), pose = poseMm(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
+    if (wheel.current) wheel.current.rotation.z = snap.deg * DEG;
+    if (pin.current) pin.current.position.set(a[0], a[1], 0);
+    if (rod.current) { rod.current.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ENGINE.rodZ); rod.current.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); }
+    if (piston.current) piston.current.position.set(b[0], b[1], 0);
+    if (gauge.current) gauge.current.visible = snap.stroke;
+  });
+  const O = toScene(0, 0);
+  return <group ref={root}>
+    <group ref={wheel} position={[O[0], O[1], ENGINE.armZ]}>
+      <mesh geometry={g.rim}><meshStandardMaterial {...material.iron} /></mesh>
+      <mesh geometry={g.hub}><meshStandardMaterial {...material.iron} /></mesh>
+      {SPOKES.map((a, i) => <mesh key={i} geometry={g.spoke} rotation={[0, 0, a]}><meshStandardMaterial {...material.iron} /></mesh>)}
+      <mesh geometry={g.arm} position={[0, 0, 0.02]}><meshStandardMaterial {...material.crank} /></mesh>
+    </group>
+    <mesh geometry={g.shaft} position={[O[0], O[1], 0]}><meshStandardMaterial {...material.steel} /></mesh>
+    <mesh geometry={g.cap} position={[O[0], O[1], 0]}><meshStandardMaterial {...material.steel} /></mesh>
+    <group ref={pin}>
+      <mesh geometry={g.pin}><meshStandardMaterial {...material.steel} /></mesh>
+      <mesh geometry={g.knob}><meshStandardMaterial {...material.knob} /></mesh>
+    </group>
+    <group ref={rod}>
+      <mesh geometry={g.beam}><meshStandardMaterial {...material.rod} /></mesh>
+      <group position={[-rodLength / 2, 0, 0]}><mesh geometry={g.big}><meshStandardMaterial {...material.rod} /></mesh><mesh geometry={g.bigBush}><meshStandardMaterial {...material.brass} /></mesh></group>
+      <group position={[rodLength / 2, 0, 0]}><mesh geometry={g.small}><meshStandardMaterial {...material.rod} /></mesh><mesh geometry={g.smallBush}><meshStandardMaterial {...material.brass} /></mesh></group>
+    </group>
+    <group ref={piston}>
+      <mesh geometry={g.piston.skirt}><meshStandardMaterial {...material.piston} /></mesh>
+      <mesh geometry={g.piston.crown}><meshStandardMaterial {...material.piston} /></mesh>
+      {g.piston.rings.map((r, i) => <mesh key={i} geometry={r}><meshStandardMaterial {...material.ring} /></mesh>)}
+      <mesh geometry={g.piston.pin}><meshStandardMaterial {...material.steel} /></mesh>
+      {g.piston.cut.map((c, i) => <mesh key={i} geometry={c} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.cut} /></mesh>)}
+    </group>
+    {/* the stroke gauge: a bar between the two dead centres and an upright marker at each, standing in front of the cylinder; shown on request */}
+    <group ref={gauge} visible={false}>
+      <mesh geometry={g.bar} position={[(xIn + xOut) / 2, ENGINE.o.y - 2.9, 0.9]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>
+      {[xIn, xOut].map(x => <mesh key={x} geometry={g.mark} position={[x, ENGINE.o.y - 0.5, 0.9]} scale={[1, 1.35, 1]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>)}
+    </group>
+  </group>;
+}
+
+function Engine() {
+  const casting = useBakedCasting({ glb: castingUrl, base: castingBaseUrl, orm: castingOrmUrl }, 'frame');
+  const footprint = useFootprint();
+  const crank = useSyncExternalStore(engineSession.subscribe, () => engineSession.get().crank);
+  const { invalidate } = useThree();
+  // While paused the stage draws on demand, so any station change asks for one frame.
+  useEffect(() => engineSession.subscribe(() => invalidate()), [invalidate]);
+  return <group rotation={[0, VIEW.yaw, 0]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-0.1, 0.02, 0]} scale={[18, 6, 1]} raycast={noHit}><planeGeometry /><meshBasicMaterial map={footprint} transparent opacity={0.55} depthWrite={false} /></mesh>
+    <primitive object={casting} scale={10} />
+    <Machine key={crank} crank={crank} />
+  </group>;
+}
+
+export default function PlantScene() {
+  const { camera, size, invalidate } = useThree();
+  useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
+  // The fixed station camera (engineView.ts): the same one the backdrop was rendered with. Its width of view is fixed, so its height follows the stage.
+  useEffect(() => {
+    const perspective = camera as PerspectiveCamera;
+    perspective.position.set(...VIEW.eye);
+    perspective.fov = verticalFov(size.width / Math.max(size.height, 1)); perspective.near = 1; perspective.far = 220;
+    perspective.lookAt(...VIEW.target);
+    perspective.updateProjectionMatrix();
+    invalidate();
+  }, [camera, size, invalidate]);
+  return <><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine /></>;
+}
