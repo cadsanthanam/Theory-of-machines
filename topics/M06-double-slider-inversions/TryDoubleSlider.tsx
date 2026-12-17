@@ -40,7 +40,7 @@ const VIEWS: Record<Machine, { x: number; y: number; w: number; h: number }> = {
   trammel: { x: -108, y: -108, w: 216, h: 216 }, yoke: { x: -76, y: -64, w: 152, h: 132 }, oldham: { x: -78, y: -66, w: 186, h: 132 }
 };
 
-function Stage({ m, v, deg }: { m: Machine; v: Size; deg: number }) {
+export function Stage({ m, v, deg }: { m: Machine; v: Size; deg: number }) {
   const svg = useRef<SVGSVGElement>(null), [scale, setScale] = useState(1), view = VIEWS[m];
   useEffect(() => {
     const node = svg.current;

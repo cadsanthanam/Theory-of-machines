@@ -4,12 +4,12 @@ import { hasPlantVisit,plantPath } from './course-view';
 // declares a Plant visit in its manifest (master U1); every other station is listed as coming, never presented as available.
 export interface PlantStation { readonly number:number; readonly title:string; readonly topicId?:string }
 export const plantStations:readonly PlantStation[]=[
-  {number:1,title:'Assembly line'},
+  {number:1,title:'Assembly line',topicId:'M01'},
   {number:2,title:'Fixture bay',topicId:'M02'},
   {number:3,title:'Locomotive shed and beam engine house',topicId:'M03'},
   {number:4,title:'Engine and pump house',topicId:'M04'},
   {number:5,title:'Machine shop',topicId:'M05'},
-  {number:6,title:'Drive line and drawing office'},
+  {number:6,title:'Drive line and drawing office',topicId:'M06'},
   {number:7,title:'Vehicle bay and fixture shop'},
   {number:8,title:'Design office'},
 ];

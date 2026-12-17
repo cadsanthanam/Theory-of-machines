@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.17 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.19 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -231,6 +231,12 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - Take-away `[New]`: a joint is defined by the motion it allows.
 - Open: the existing M01 topic SSOT and lesson cover six ideal joints with four objectives `[Repo]` and predate this structure; reconciliation is required (OI-10). A model with a ternary or quaternary link has no source geometry `[No source]`. "Name the parts" needs a linkage model owned by a later topic (OI-09).
 
+**Pilot Plant station decisions (17 December 2026, owner "proceed with next station", preview only, DRAFT, nothing approved).**
+- Station built: station 1, Assembly line, as a draft that reverses the "deferred, no station at first release" line above (N8) at the owner's word of 17 December 2026 that both station 4 and station 1 are to be implemented. N8's reason (a bench that repeats "Try a joint" in 3D is not a real machine) is met by using a real machine: the station 4 engine, drawn by station 4's own scene and assets (no new rendered files).
+- Joints (proposal, OI-09, OI-10, OI-11): crank pin (crank and connecting rod), piston pin (rod and piston), piston in its cylinder (piston and frame). The main bearing is not offered (it repeats the crank pin). Joint kinds come from the M01 model (revolute, prismatic); the motion of each joint comes from the M04 slider-crank model (crank 40 mm, rod 140 mm `[Source]`, in line).
+- Loop (PV15): choose a joint, guess how its two parts can move relative to each other (only turn, only slide, or both; optional), turn the crank or press Play, read the outcome (the relative turn in degrees and the relative slide in mm over one crank turn, and the M01 pair with its freedoms and restraints), open Show the joint type (name, allowed motion, 6 minus freedoms). What did you learn appears after all three joints.
+- Not done: a rigidly bolted joint (two parts acting as one link; the M01 model has no zero-freedom pair), the cam and spring follower, the windscreen wiper, "Name the parts" (OI-09), faculty review (OI-08), real-device frame rate (OI-12), force or speed of any kind (PV14).
+
 ### M02 (1.2) Mobility and mechanisms
 
 - Objective `[Source]`: count links and joints correctly, determine nominal planar mobility and explain what the number means.
@@ -324,6 +330,13 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - What-if `[New]`: increase parallel-shaft offset within an approved range (middle disc slides further; ideal output speed unchanged `[Source]`); set offset to zero (relative sliding ceases); move the trammel tracing point to the midpoint (circle `[Source]`); change Scotch yoke crank radius (inline stroke 2r, `[Source]`).
 - Take-away `[New]`: two sliding pairs can trace, reciprocate or transmit rotation.
 - Open: SR-01 asks for double-slider inversions and mentions elliptical trammels `[Notes]`, but no complete verified fixed-link mapping or detailed Oldham/Scotch yoke geometry was located in the introductory text. No inversion view until sourced. Oldham disc-centre circle diameter equal to offset remains `[No source]` `[Verify]`.
+
+**Pilot Plant station decisions (17 December 2026, owner "ok proceed and implement the next task in production", preview only, DRAFT, nothing approved).**
+- Station built: station 6, Drive line and drawing office, the Oldham drive line only (grand plan row F). The elliptical trammel and the Scotch yoke are in the 2D Experiment, not in the station; no inversion view (OI-03). Built as a draft like stations 3 and 4 although OI-03, OI-06 and OI-08 are open: every value or choice not in the sources above is marked as a proposal in the station's More and in the topic SSOT 2B. The agent chose it as the next station because its model and 2D Experiment already exist and it needs no new source (station 1 is deferred by N8; stations 7 and 8 have no model).
+- Offsets: 10 mm (start) and 30 mm are the 2D Experiment's proposals (OI-06); 0 mm is the chapter's "offset zero" what-if.
+- Hero and setting: a generic teaching drive line (motor flange on a back panel, input hub, middle disc, output hub, bolted rails), drawn larger than life, seen along the shafts, in the same building as the other stations. Setting `[No source]`; no named coupling.
+- Loop (PV15): guess whether the output shaft turns at the same speed as the input (optional, two choices), turn the input shaft or press Play, read the outcome (the output shaft turned exactly as far as the input; how far the middle disc slid; the circle of its centre), open Show the circle (the path of the disc centre and its equation). The circle diameter equal to the offset stays `[No source]` `[Verify]`.
+- Not done: faculty review (OI-08), real-device frame rate (OI-12), the 10 and 30 mm offsets (OI-06), the setting, the trammel, Scotch yoke and any inversion view (OI-03), force, torque, backlash or wear of any kind (PV14).
 
 ### M07 (1.7) Special linkages
 
@@ -564,3 +577,5 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.15 | 17 December 2026 | Station 4 (Engine and pump house, in-line engine only) pilot decisions recorded under M04, preview only; owner left the order of stations to the agent. No approval or gate changed. |
 | 0.16 | 17 December 2026 | Owner requests (17 December 2026): the Play clock of the Plant visit no longer stops on a hidden-page flag and keeps real speed on slow frames (250 ms cap instead of 100 ms); Look around added to the three stations (PV4 amended: limited turn, zoom and move); less always-on text: title bar and status pill removed, chips 5 to 4 (engine) and 6 to 5 (shaper), shorter instruction copy. Preview only; no approval or gate changed. |
 | 0.17 | 17 December 2026 | Station 3 (Locomotive shed and beam engine house, beam engine as a crank-rocker only) pilot decisions recorded under M03, preview only, draft with unsourced values marked as proposals; owner said "go". No approval or gate changed. |
+| 0.18 | 17 December 2026 | Station 6 (Drive line and drawing office, Oldham drive line only) pilot decisions recorded under M06, preview only, draft with unsourced values marked as proposals; owner asked for the next task in production. No approval or gate changed. |
+| 0.19 | 17 December 2026 | Station 1 (Assembly line, on the station 4 engine) pilot decisions recorded under M01, preview only, draft; reverses the N8 deferral at the owner's word. No approval or gate changed. |
