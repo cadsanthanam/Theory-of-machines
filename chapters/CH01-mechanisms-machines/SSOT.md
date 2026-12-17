@@ -1,6 +1,6 @@
 # Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
 
-Revision 0.19 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.20 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -347,6 +347,12 @@ For each topic: the objective, the Experiment activities, the station, the what-
 - Take-away `[New]`: geometry shapes the path and the motion transfer.
 - Open: SR-01 contains the toggle principle and Watt's indicator mechanism `[Notes]`; the separate Watt straight-line geometry, Peaucellier–Lipkin and steering examples still require faculty-approved sources. Prior toggle and Watt dimensions have not been requalified. Opening toggle is recommended, not approved. Never infer actual output force or infinite force from kinematics alone.
 
+**Pilot Plant station decisions (17 December 2026, owner: "think of best possible, intuitive, easy to understand ... implement with great detail" for the remaining virtual labs, preview only, DRAFT, nothing approved).**
+- Station built: station 7, Vehicle bay and fixture shop, the toggle clamp only (grand plan row I). Watt straight line and steering are not in the station and not built (no approved source, OI-04). The model and the station logic were written for this station from textbook four-bar kinematics (circle-circle closure) and are checked against an independent 50-digit calculation; every dimension, the stop angle and the three handle windows are marked as proposals in the station's More and in the topic SSOT 2B.
+- Hero: a hold-down hand toggle clamp on a bench, drawn larger than life. Setting `[No source]`; no named product.
+- Loop (PV15): optional guess (where in the handle's swing does the jaw move most), move the handle or press Play, read the jaw rise from the model, test three windows of the handle's swing, open Show dead centre (the line angle, jaw rate per handle degree, the stop past dead centre, the equation). Only displacement is shown: the station never states or implies a clamp force (the chapter's "Never infer actual output force" rule and PV14).
+- Not done: faculty review (OI-04, OI-06, OI-08), real-device frame rate (OI-12), Watt and steering, any force claim.
+
 ### M08 (1.8) Mechanism synthesis
 
 - Objective `[Source]`: choose or construct a simple mechanism that meets a stated motion requirement. Enrichment.
@@ -579,3 +585,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.17 | 17 December 2026 | Station 3 (Locomotive shed and beam engine house, beam engine as a crank-rocker only) pilot decisions recorded under M03, preview only, draft with unsourced values marked as proposals; owner said "go". No approval or gate changed. |
 | 0.18 | 17 December 2026 | Station 6 (Drive line and drawing office, Oldham drive line only) pilot decisions recorded under M06, preview only, draft with unsourced values marked as proposals; owner asked for the next task in production. No approval or gate changed. |
 | 0.19 | 17 December 2026 | Station 1 (Assembly line, on the station 4 engine) pilot decisions recorded under M01, preview only, draft; reverses the N8 deferral at the owner's word. No approval or gate changed. |
+| 0.20 | 17 December 2026 | Station 7 (Vehicle bay and fixture shop, toggle clamp only) pilot decisions recorded under M07, preview only, draft with a station model written for it and unsourced values marked as proposals; owner asked for the remaining stations to be implemented in detail. No approval or gate changed. |

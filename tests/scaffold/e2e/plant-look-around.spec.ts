@@ -7,7 +7,7 @@ const expect=baseExpect.configure({timeout:30000});
 test.skip(({browserName})=>browserName!=='chromium','WebGL runs on Chromium only');
 test.skip(mode!=='preview','The Plant stations exist only in the preview build');
 // Owner request, 17 December 2026 (chapter SSOT PV4): the learner can turn, zoom and move the camera like a 3D viewer, within limits, with Reset view.
-const stations=[{id:'M01',name:'assembly line'},{id:'M02',name:'fixture bay'},{id:'M03',name:'beam engine'},{id:'M04',name:'engine'},{id:'M05',name:'shaper'},{id:'M06',name:'drive line'}];
+const stations=[{id:'M01',name:'assembly line'},{id:'M02',name:'fixture bay'},{id:'M03',name:'beam engine'},{id:'M04',name:'engine'},{id:'M05',name:'shaper'},{id:'M06',name:'drive line'},{id:'M07',name:'toggle clamp'}];
 const canvas=(page:Page)=>page.locator('canvas');
 const tools=(page:Page)=>page.getByTestId('view-tools');
 const look=(page:Page)=>page.getByRole('button',{name:'Look around'});

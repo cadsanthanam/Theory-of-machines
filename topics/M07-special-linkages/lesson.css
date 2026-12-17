@@ -1,0 +1,96 @@
+.toggle-lesson{min-width:0}.toggle-draft{max-width:640px;margin:0 auto}
+.try-toggle{max-width:820px;margin:0 auto}.try-toggle .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
+.tg-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.tg-stage{max-height:calc(100vh - 330px);min-height:240px}.tg-stage text{fill:var(--text)}.tg-key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:20px}.tg-key li{display:flex;align-items:center;gap:6px}.tg-key i{display:inline-block;width:16px;height:10px;border-radius:3px}.key-crank{background:var(--moving)}.key-lever{background:var(--coupler)}.key-rod{background:var(--output)}.key-cut,.key-ret{width:12px!important;height:12px!important;border-radius:50%!important;border:2px solid var(--marker);box-sizing:border-box}.key-cut{background:var(--marker)}.key-ret{background:var(--surface)}
+.try-toggle .try-handle{margin:10px 0 2px}.try-toggle .try-handle label{display:block}
+.try-toggle .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-toggle .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
+.try-toggle .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
+.try-toggle .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-toggle .try-controls select{min-height:44px;max-width:100%}
+.try-toggle .try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
+.try-toggle .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-toggle .try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.try-toggle .try-more-body{display:grid;gap:4px;padding-bottom:8px}.tg-numbers{margin:0}.tg-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.tg-numbers dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.try-toggle .try-controls .primary-link{margin-left:0}}
+.tg-key .key-ground{background:var(--ground)}.tg-key .key-in{background:var(--moving)}.tg-key .key-co{background:var(--coupler)}.tg-key .key-out{background:var(--output)}.tg-key .key-arc{background:var(--success);opacity:.6}
+.try-toggle .tg-crank{display:grid;gap:4px;font-size:14px}.try-toggle .tg-crank select{min-height:44px;max-width:100%}
+.try-toggle .tg-earlier,.toggle-draft a[data-testid=legacy-review-link]{display:inline-flex;align-items:center;min-height:44px}
+.try-toggle .try-more-body{grid-template-columns:minmax(0,1fr)}.try-toggle .tg-crank select{width:100%}.try-toggle .tg-numbers div{flex-wrap:wrap}.try-toggle .tg-numbers dd{overflow-wrap:anywhere}
+/* ---- drive line station: guess, test and explain, inside the floating panel (same pattern as the fixture bay) ---- */
+.try-clamp{max-width:820px;margin:0 auto}.try-clamp .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
+.try-clamp .try-handle{margin:10px 0 2px}.try-clamp .try-handle label{display:block}
+.try-clamp .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-clamp .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
+.try-clamp .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
+.try-clamp .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-clamp .try-controls select{min-height:44px;max-width:100%}
+.try-clamp .try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
+.try-clamp .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-clamp .try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.try-clamp .try-more-body{display:grid;gap:4px;padding-bottom:8px}.clamp-numbers{margin:0}.clamp-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.clamp-numbers dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.try-clamp .try-controls .primary-link{margin-left:0}}
+.try-clamp .plant-panel{display:grid;gap:6px;margin:6px 0 10px}.try-clamp .plant-part-pick{display:flex;align-items:center;gap:8px;font-weight:600}.try-clamp .plant-part-pick select{min-height:44px;max-width:100%}.try-clamp .plant-role{margin:0;min-height:44px;font-size:15px;line-height:22px}
+
+/* ---- Plant visit: the shaper in its workshop (overlay over the 3D stage, floating choice panel) ---- */
+.try-clamp .plant-panel{margin:6px 0 10px;position:relative;z-index:2}
+.try-clamp .plant-panel-title{margin:0;font-size:13px;font-weight:700;color:inherit}
+.try-clamp .plant-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.try-clamp .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
+@media(min-width:761px){
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-clamp .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
+  /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-panel-bar{display:flex;align-items:stretch;gap:6px;margin:-4px -4px 0}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-grip{flex:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font:600 13px/1 inherit;color:inherit;background:transparent;border:1px dashed var(--border);border-radius:10px;cursor:grab;touch-action:none;user-select:none}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:active{cursor:grabbing}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+  .try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
+  .try-clamp .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
+  .try-clamp .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+}
+.try-clamp .plant-panel-bar,.try-clamp .plant-reopen{display:none}
+.clamp-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:clamp/inline-size}
+.clamp-overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 80% at 50% 46%,transparent 58%,rgba(10,16,28,.24) 100%)} /* a soft vignette, as a camera lens gives */
+.clamp-leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.clamp-leaders line{stroke:#1e293b;stroke-width:1.25;stroke-opacity:.85;vector-effect:non-scaling-stroke}
+.clamp-leaders circle{fill:#fff;stroke:#1e293b;stroke-width:1.5}
+.clamp-leaders .is-selected line,.clamp-leaders .is-selected circle{stroke:#2559db;stroke-width:2;stroke-opacity:1}
+.clamp-chip{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.14);border-radius:10px;padding:4px 12px;min-height:28px;display:flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.clamp-chip::after{content:"";position:absolute;inset:-8px}
+.clamp-chip.is-selected{background:#2559db;color:#fff;border-color:#2559db}
+@container clamp (max-width:600px){
+  .clamp-chip{font-size:11px;padding:2px 8px;min-height:22px}.clamp-chip::after{inset:-11px}
+}
+/* ---- fixture bay: guess, test and explain, inside the floating panel ---- */
+.try-clamp .clamp-offsets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.try-clamp .clamp-offsets button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal;display:flex;align-items:center;justify-content:center;gap:4px}
+.try-clamp .clamp-guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.try-clamp .clamp-guess button{min-height:44px;padding:4px 6px;font-size:13px;white-space:normal}
+.try-clamp .clamp-question{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.try-clamp .clamp-hands{display:grid;gap:2px}.try-clamp .clamp-hands .try-handle{margin:0}
+.try-clamp .clamp-hands input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-clamp .clamp-hand-name{display:block;font-size:13px;font-weight:600}
+.try-clamp .clamp-push{min-height:44px}
+.try-clamp .clamp-learned{margin:6px 0 8px;padding:10px 14px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:15px;line-height:22px}
+.try-clamp .clamp-learned small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+.try-clamp .clamp-count{margin:8px 0;padding:12px 16px}.try-clamp .clamp-count h2{margin:0 0 6px;font-size:18px}.try-clamp .clamp-count p{margin:4px 0}.try-clamp .clamp-count summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.try-clamp .clamp-status-list{margin:0;padding-left:18px;font-size:14px;line-height:20px}
+.clamp-pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;color:#0f172a;border:1.5px solid #0f172a;box-shadow:0 2px 6px rgba(15,23,42,.25)}
+.clamp-pin.is-shared{background:#f59e0b;border-color:#92400e}
+.clamp-leaders line{stroke:#1e293b}
+.try-clamp .plant-panel-title+.plant-panel-title{margin-top:2px}
+.try-clamp .clamp-prompt{margin:0;font-size:13px;line-height:18px;color:inherit}
+@media(min-width:761px){.try-clamp .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{width:min(310px,38%);margin-top:12%}}
+@container clamp (max-width:520px){
+  .clamp-chip,.clamp-leaders{display:none}
+  .clamp-pin{width:18px;height:18px;font-size:11px}
+}
+.try-clamp .clamp-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-clamp .clamp-found{font-size:13px;font-weight:600}
+.clamp-rule-note{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
+.clamp-pin{background:#fff}
+
+
+.try-clamp .clamp-windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.try-clamp .clamp-windows button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.try-clamp .clamp-windows button small{font-size:11px;font-weight:500;opacity:.85}
+.try-clamp .clamp-readout{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.try-clamp .clamp-prompt{margin:0;font-size:13px;line-height:18px}
+.tg-stage .tg-note{font-size:11px}

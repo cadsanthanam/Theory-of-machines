@@ -12,7 +12,7 @@ Status: proposal of 17 December 2026 for owner decision. Non-normative: it chang
 | 4 Engine and pump house | M04 | **Built** (preview only), in-line engine only. Model and 2D Experiment exist |
 | 5 Machine shop | M05 | Built, benchmark of the visual standard (photoreal shaper, PR 37 to 43) |
 | 6 Drive line and drawing office | M06 | **Built** (preview only, draft), Oldham drive line only. Model and 2D Experiment exist |
-| 7 Vehicle bay and fixture shop | M07 | Not built. No topic code, no approved source (OI-04) |
+| 7 Vehicle bay and fixture shop | M07 | **Built** (preview only, draft), toggle clamp only; model written for the station from textbook kinematics, dimensions are proposals (17 December 2026) |
 | 8 Design office | M08 | Not built. No topic code, no approved source (OI-04) |
 
 **Which station comes first.** Station 1 is the first on the map and it is deliberately empty. The chapter SSOT says "no station at first release" and names the engine cutaway of station 4 as the likely later hero, which needs the M04 model approved (OI-09, OI-11). So the first station that can be built now is station 2, the fixture bay. It uses an M02 model that is already tested (23 reviewed cases, independent reference), a one-screen 2D Experiment that already exists, and only `[Source]` shapes. This is the reading used in this change; it can be reversed by the owner's word.
@@ -43,7 +43,7 @@ For each station: machine, topic and misconception, the one hands-on change, ass
 | 4 | Single-cylinder engine cutaway, in-line only `[New]` | M04. Rotation becomes reciprocation, stroke is 2r. Misconception: stroke equals crank radius; piston speed is uniform | Longer crank (r 30, 40, 50 mm); the two dead centres | Rendered engine house (shared with 3 if one bay), baked block, code-built crank, rod, piston | OI-02 for any inversion (not in this station), OI-06 for r = 50. Inversions wait for sources |
 | 5 | Shaper `[Source]` `[Notes]` | M05. Equal distance, unequal time. Misconception: the return takes as long as the cut | Crank, lever, rod, pivot choices | Done | Pedagogy upgrade (guess, feedback, learned line) is a follow-up on this station once the pattern is approved |
 | 6 | Oldham drive line `[New]` | M06. Two sliding pairs can transmit rotation between offset shafts. Misconception: offset shafts need a speed change or a flexible part | Increase the shaft offset within an approved range; offset zero | Rendered drive line, baked housing and shafts, code-built discs | OI-03 (no inversion view), OI-06 (offsets), OI-08. The disc-centre circle diameter is `[No source]` `[Verify]` |
-| 7 | Toggle clamp `[New]` | M07. Geometry shapes the motion transfer. Misconception: kinematics gives clamp force | Start the toggle from a more bent position | Rendered fixture shop | OI-04 (sources), OI-06 (dimensions); no model |
+| 7 | Toggle clamp `[New]` | M07. Geometry shapes the motion transfer. Misconception: kinematics gives clamp force | Start the toggle from a more bent position | Rendered fixture shop | OI-04 (sources), OI-06 (dimensions). Built as a draft: the model and every dimension are proposals |
 | 8 | Wiper design fixture `[New]` | M08. Synthesis starts from the motion you need | Move the pivot; show the centre lines | Rendered design office (2D illustration may be enough) | OI-04; no model |
 
 ## 4. Order and pull request sequence
@@ -60,7 +60,8 @@ Each row is one pull request into `development`, then a sync to `main` when CI i
 | F | Station 6, Oldham drive line. **Built**, preview only, as a draft (17 December 2026, owner "implement the next task in production"): the 10 and 30 mm offsets and the setting are proposals | OI-03, OI-06, OI-08 closed by faculty to make it more than a draft |
 | G | Station 1, Assembly line, reusing the station 4 engine. **Built**, preview only, as a draft (17 December 2026, owner "proceed with next station"): the machine and the three joints are proposals | M01 gate; OI-09, OI-10, OI-11 closed by faculty to make it more than a draft |
 | H | Chapter summary page (map, full walk, Spot the mechanism; chapter SSOT section 5A) | At least three stations |
-| I, J | Stations 7 and 8 | OI-04 sources approved; models written first |
+| I | Station 7, Toggle clamp. **Built**, preview only, as a draft (17 December 2026, owner asked for the remaining stations in detail): the model, dimensions, stop angle and handle windows are proposals | OI-04, OI-06, OI-08 closed by faculty to make it more than a draft |
+| J | Station 8 | OI-04 sources approved, or built as a draft the same way |
 
 If E or F is blocked longer than C, the order of C, D, E, F can change without cost: each station is independent apart from the shared kit.
 

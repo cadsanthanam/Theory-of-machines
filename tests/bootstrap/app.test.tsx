@@ -14,7 +14,7 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeTruthy();
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
-  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'6':'0');
+  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'7':'0');
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
@@ -40,12 +40,12 @@ it('exposes the frozen M03 review link only in preview mode',async()=>{
   expect((await screen.findByTestId('legacy-review-link')).getAttribute('href')).toBe('./review/m03/#experiment');
   expect(screen.getByTestId('topic-status').textContent).toBe('Preview');
 });
-it('shows no Plant visit link and recovers from sub=plant where no station is declared (M07 has none in any build)',()=>{
-  window.location.hash='#/lab/M07/experiment';
+it('shows no Plant visit link and recovers from sub=plant where no station is declared (M08 has none in any build)',()=>{
+  window.location.hash='#/lab/M08/experiment';
   const first=render(<App build={build}/>);
   expect(screen.getAllByRole('link').filter(a=>a.closest('nav[aria-label="Learning sections"]')).map(a=>a.textContent)).toEqual(['Overview','Concepts','Experiment','Solved problems','Assessment','Recap']);
   first.unmount();
-  window.location.hash='#/lab/M07/experiment?sub=plant';
+  window.location.hash='#/lab/M08/experiment?sub=plant';
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Page not found'})).toBeTruthy();
 });
