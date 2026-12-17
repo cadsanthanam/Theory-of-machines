@@ -99,6 +99,12 @@ test('M03 Plant station: Play stops at a limit of the 60 mm crank, and the next 
  await page.getByRole('button',{name:'Play'}).click();
  await expect.poll(angle,{timeout:25000}).toBeLessThan(130); // reversed
  await page.getByRole('button',{name:'Pause'}).click();
+ // already standing at the limit (reached with the handle): Play goes the other way at once, not after a second press
+ await setSlider(page,HANDLE,120);await setSlider(page,HANDLE,140);
+ expect(await angle()).toBe(136);
+ await page.getByRole('button',{name:'Play'}).click();
+ await expect.poll(angle,{timeout:25000}).toBeLessThan(130);
+ await page.getByRole('button',{name:'Pause'}).click();
  await crankGroup(page).getByRole('button',{name:'30 mm'}).click();
  const before=await angle();
  await page.getByRole('button',{name:'Play'}).click();

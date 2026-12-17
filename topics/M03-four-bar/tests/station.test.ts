@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, equation, foundText, guessLine, headline, inputOf, isTested, learned, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
 import type { CrankMm, StationSnapshot } from '../station';
 import { queryAt } from '../model';
 
@@ -40,6 +40,21 @@ describe('the numbers come from the topic model', () => {
       expect(Math.max(Math.abs(r.min), Math.abs(r.max))).toBeCloseTo(Math.max(near, far), 1);
     }
     expect(CRANKS.slice(0, 2).map(swingDeg)).toEqual([52, 70]);
+  });
+  it('the beam swing of the 60 mm crank is its real swing, not a wrapped near-circle (review finding)', () => {
+    const r = beamRange(60);
+    expect(r.swing).toBeGreaterThan(60); expect(r.swing).toBeLessThan(180);
+    // Independent check: at each limit the rod and beam are in line, so B lies on the line through D and A at distance beam from D; sample the swing from poses of the model across the arc.
+    const arc = arcOf(60);
+    if (arc.full) throw new Error('expected an arc');
+    const unwrapped: number[] = []; let prev: number | null = null, acc = 0;
+    for (let a = arc.from; a <= arc.to + 1e-9; a += 0.05) { const b = beamDeg(60, a); if (b === null) continue; if (prev !== null) acc += ((b - prev + 540) % 360) - 180; else acc = 0; prev = b; unwrapped.push(acc); }
+    expect(r.swing).toBeCloseTo(Math.max(...unwrapped) - Math.min(...unwrapped), 0);
+  });
+  it('knows where a limit is from the crank angle alone, whatever has been recorded', () => {
+    const arc = arcOf(60);
+    if (arc.full) throw new Error('expected an arc');
+    expect(limitAt(60, arc.to % 360)).toBe('high'); expect(limitAt(60, arc.from % 360)).toBe('low'); expect(limitAt(60, 60)).toBeNull(); expect(limitAt(30, 100)).toBeNull();
   });
   it('gives a pose at every angle a turning crank can reach and none across the dead zone of the 60 mm crank', () => {
     for (let d = 0; d < 360; d += 7) expect(beamDeg(30, d)).not.toBeNull();

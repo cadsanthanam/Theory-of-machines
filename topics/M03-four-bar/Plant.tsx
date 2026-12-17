@@ -14,7 +14,7 @@ import environmentUrl from './assets/beam-house.hdr?url';
 import { BeamOverlay } from './PlantOverlay';
 import { LIGHT } from './beamView';
 import { beamSession, resetStation } from './plantStore';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, equation, foundText, guessLabel, inputOf, isTested, learned, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
 import { Stage, bounds } from './TryFourBar';
 import { queryAt } from './model';
 import './lesson.css';
@@ -39,8 +39,15 @@ const Plant: PlantVisitComponent = () => {
     const before = store.get();
     store.set(turnTo(before, before.deg + dir * SPEED * seconds));
     const after = store.get();
-    if (!turnsAll(before.crank) && after.records[before.crank].stops !== before.records[before.crank].stops) { setPlaying(false); setDir(d => (d === 1 ? -1 : 1)); }
+    // Reached the limit in the direction of travel (read from where the crank stands, not from the test record): stop, and the next Play goes the other way.
+    const at = limitAt(after.crank, after.deg);
+    if ((at === 'high' && dir === 1) || (at === 'low' && dir === -1)) { setPlaying(false); setDir(d => (d === 1 ? -1 : 1)); }
   });
+  // Starting Play while already standing at the limit it would run into: go the other way at once.
+  const togglePlay = () => {
+    if (!playing) { const at = limitAt(crank, snap.deg); if ((at === 'high' && dir === 1) || (at === 'low' && dir === -1)) setDir(-dir as 1 | -1); }
+    setPlaying(p => !p);
+  };
   const text = outcome(snap), learnedText = learned(snap), x = inputOf(crank), run = runFor(crank);
   const poster = <div className="p-3"><Stage run={run} q={queryAt(x, snap.deg * DEG)} view={bounds(x, run)} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
   const range = beamRange(crank);
@@ -74,7 +81,7 @@ const Plant: PlantVisitComponent = () => {
         </div>
         <label className="try-handle"><span className="beam-hand-name">Handle: crank angle</span>
           <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>
-        <div className="beam-test-row"><Button tone="primary" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="beam-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
+        <div className="beam-test-row"><Button tone="primary" onClick={togglePlay}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="beam-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
       </FloatingPanel>
       {/* While the panel is hidden this small group stands in its place and brings it back. Shown only where the panel floats. */}
       <div className="plant-reopen" data-testid="plant-reopen"><Button onClick={() => setPanelOpen(true)}><PanelTop size={16} aria-hidden="true" />Guess and test</Button></div>

@@ -59,19 +59,31 @@ export function beamDeg(crankMm: number, deg: number): number | null {
   const { g } = roles(inputOf(crankMm));
   return Math.atan2(q.B[1], q.B[0] - g) / DEG;
 }
-/** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees. */
+/** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees. The angles are measured from the first pose and
+ * unwrapped, so a beam that crosses the 180 degree line of atan2 (the 60 mm crank) still gives its real swing, not a near-full circle. */
 export function beamRange(crankMm: number): { min: number; max: number; swing: number } {
   const arc = arcOf(crankMm), from = arc.full ? 0 : arc.from, to = arc.full ? 360 : arc.to;
-  let min = Infinity, max = -Infinity;
-  for (let a = from; a <= to + 1e-9; a += 0.25) {
-    const b = beamDeg(crankMm, a);
-    if (b !== null) { min = Math.min(min, b); max = Math.max(max, b); }
+  let ref: number | null = null, lo = Infinity, hi = -Infinity;
+  const samples = Math.ceil((to - from) / 0.25);
+  for (let i = 0; i <= samples; i++) { // evenly spaced, the last one exactly at the end of the range (the beam moves fastest there)
+    const b = beamDeg(crankMm, from + ((to - from) * i) / samples);
+    if (b === null) continue;
+    ref ??= b;
+    const d = ((b - ref + 540) % 360) - 180; // signed difference from the first pose, -180 to 180
+    lo = Math.min(lo, d); hi = Math.max(hi, d);
   }
-  return { min, max, swing: max - min };
+  return { min: (ref ?? 0) + lo, max: (ref ?? 0) + hi, swing: hi - lo };
 }
 export const swingDeg = (crankMm: number): number => Math.round(beamRange(crankMm).swing);
 /** How far a crank that cannot turn fully does swing, in degrees. */
 export const crankSwingDeg = (crankMm: number): number => { const a = arcOf(crankMm); return a.full ? 360 : Math.round(a.to - a.from + 2 * EDGE_INSET); };
+/** Is the crank standing at a limit of its range: the lower end or the upper end of its arc? Always null for a crank that turns fully. Independent of the test record. */
+export function limitAt(crankMm: number, deg: number): 'low' | 'high' | null {
+  const arc = arcOf(crankMm);
+  if (arc.full) return null;
+  const near = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180) < 1e-6;
+  return near(deg, arc.from) ? 'low' : near(deg, arc.to) ? 'high' : null;
+}
 export const turnsAll = (crankMm: number): boolean => arcOf(crankMm).full;
 
 // ---- state ----
