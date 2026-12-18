@@ -10,13 +10,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { ENGINE, VIEW, poseMm, toScene, HOME } from './engineView';
 import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry, markGeometry, pistonParts, rimGeometry, rodBeamGeometry, rodEndGeometry, shaftGeometry, spokeGeometry, ROD } from './geometry';
 import { engineSession } from './plantStore';
-import { DEG, ROD_MM, innerMm, outerMm } from './station';
+import { DEG, ROD_MM, innerMm, outerMm, turnTo } from './station';
 import type { CrankMm } from './station';
 import castingUrl from './assets/engine-casting.glb?url';
 import castingBaseUrl from './assets/engine-casting-base.jpg?url';
@@ -47,7 +48,11 @@ const SPOKES = [0, 1, 2, 3, 4].map(k => (k * 2 * Math.PI) / 5);
 export interface EngineFeed {
   readonly get: () => { readonly crank: CrankMm; readonly deg: number; readonly stroke: boolean };
   readonly subscribe: (listener: () => void) => () => void;
+  /** Turn the crank to an angle in degrees. When a station gives this, the learner can take hold of the yellow knob on the crank pin and turn the engine by hand (plan item P2-1). */
+  readonly turn?: (degrees: number) => void;
 }
+/** The yellow knob: where it sits in front of the crank pin (knobGeometry starts at z = 0.42 and is 0.54 deep) and how big it is. */
+const KNOB = { z: 0.42, mid: 0.69, radius: 0.4 } as const;
 
 /** Everything that depends on the crank length: the arm, the dead-centre markers. Poses are applied every frame from the store. */
 function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
@@ -55,7 +60,7 @@ function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
   const armLength = crank * ENGINE.k, rodLength = ROD_MM * ENGINE.k;
   const g = useMemo(() => ({
     arm: armGeometry(armLength), rim: rimGeometry(), spoke: spokeGeometry(), hub: hubGeometry(), shaft: shaftGeometry(-0.9, ENGINE.armZ + 0.3, 0.36), cap: shaftGeometry(ENGINE.armZ + 0.15, ENGINE.armZ + 0.3, 0.5),
-    pin: shaftGeometry(ENGINE.armZ - 0.1, 0.34, 0.3), knob: knobGeometry(0.42),
+    pin: shaftGeometry(ENGINE.armZ - 0.1, 0.34, 0.3), knob: knobGeometry(KNOB.z),
     beam: rodBeamGeometry(rodLength - 0.6), big: rodEndGeometry(ROD.bigR, ROD.bigHole), small: rodEndGeometry(ROD.smallR, ROD.smallHole), bigBush: bushingGeometry(ROD.bigHole + 0.1, 0.3), smallBush: bushingGeometry(ROD.smallHole + 0.1, 0.18),
     piston: pistonParts(), mark: markGeometry(),
     bar: gaugeGeometry(Math.max((outerMm(crank) - innerMm(crank)) * ENGINE.k, 0.1)),
@@ -90,6 +95,8 @@ function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
     <group ref={pin}>
       <mesh geometry={g.pin}><meshStandardMaterial {...material.steel} /></mesh>
       <mesh geometry={g.knob}><meshStandardMaterial {...material.knob} /></mesh>
+      {/* the hand on the machine: an invisible target on the knob. It only reads the pointer's angle about the crank pivot and passes it on; the station's turnTo does the rest. */}
+      {feed.turn && <group position={[0, 0, KNOB.mid]}><TurnGrab frame={root} pivot={[O[0], O[1]]} planeZ={KNOB.mid} gripRadius={KNOB.radius} deadRadius={0.5} angle={() => feed.get().deg} onTurn={feed.turn} /></group>}
     </group>
     <group ref={rod}>
       <mesh geometry={g.beam}><meshStandardMaterial {...material.rod} /></mesh>
@@ -127,8 +134,11 @@ export function Engine({ feed, children }: { feed: EngineFeed; children?: ReactN
   </group>;
 }
 
+/** Station 4's own feed: the page session, plus the hand on the knob. A drag goes through the same turnTo as the slider and Play, so passing a dead centre by hand counts the same. */
+const handFeed: EngineFeed = { get: engineSession.get, subscribe: engineSession.subscribe, turn: degrees => engineSession.set(turnTo(engineSession.get(), degrees)) };
+
 export default function PlantScene() {
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
   // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={engineSession} /></>;
+  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={handFeed} /></>;
 }

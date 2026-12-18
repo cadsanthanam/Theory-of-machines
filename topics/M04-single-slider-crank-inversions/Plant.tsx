@@ -1,7 +1,7 @@
 // M04 Plant visit: station 4, the engine and pump house (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only.
 // The learner guesses how far the piston travels, turns the crank to see both ends, and reads the stroke that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
@@ -9,6 +9,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/engine-house.hdr?url';
@@ -34,6 +35,8 @@ const Plant: PlantVisitComponent = () => {
   const rec = snap.records[snap.crank], tested = isTested(rec), crank = snap.crank;
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
   const turn = (deg: number) => apply(turnTo(store.get(), deg));
+  // A hand on the knob takes over from Play, as the slider does.
+  useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   // Constant-speed playback; every step goes through turnTo, so passing a dead centre while playing counts like dragging past it.
   usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
   const text = outcome(snap), learnedText = learned(snap), x = inputOf(crank), run = runFor(crank);
