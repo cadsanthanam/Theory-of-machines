@@ -16,7 +16,7 @@ import environmentUrl from './assets/clamp-shop.hdr?url';
 import { ClampOverlay } from './PlantOverlay';
 import { LIGHT } from './clampView';
 import { clampSession, resetStation } from './plantStore';
-import { OPEN, OVER, WINDOWS, angleAtB, arrive, caveat, chooseWindow, equation, foundText, guessLabel, isTested, learned, outcome, overRiseMm, perDegree, question, readout, riseMm, setGuess, toggleLine, turnTo, windowLine, windowPrompt } from './station';
+import { OPEN, OVER, WINDOWS, angleAtB, arrive, caveat, chooseWindow, equation, foundText, ghostLine, guessLabel, isTested, learned, outcome, overRiseMm, perDegree, question, rateLine, rateShare, readout, riseMm, setGuess, toggleLine, turnTo, windowLine, windowPrompt } from './station';
 import type { WindowId } from './station';
 import { Stage } from './TryToggle';
 import './lesson.css';
@@ -90,6 +90,9 @@ const Plant: PlantVisitComponent = () => {
     {snap.line && <div className="clamp-count panel" data-testid="line-panel">
       <h2>Show dead centre</h2>
       <p>The amber line runs from the handle pivot A to the link pin C. When the handle pin B lies on it, the three pins are in line: the angle at B is 180°, the arm stops turning, and that is the lowest the jaw goes. Now the angle at B is <strong data-testid="line-angle">{angleAtB(H).toFixed(1)}°</strong> and the jaw moves <strong data-testid="line-rate">{perDegree(H).toFixed(2)} mm</strong> for each degree of handle.</p>
+      <p data-testid="line-ghost">{ghostLine} <small>Draft wording, faculty review pending.</small></p>
+      <div className="clamp-rate" aria-hidden="true" data-testid="line-rate-bar" data-share={rateShare(H).toFixed(3)}><span style={{ width: `${(rateShare(H) * 100).toFixed(1)}%` }} /></div>
+      <p className="muted" data-testid="line-rate-text">{rateLine(H)}</p>
       {WINDOWS.every(w => isTested(snap.records[w.id])) ? <p data-testid="line-windows">{WINDOWS.map(w => windowLine(w.id)).join(' ')}</p> : <p className="muted">Lower the handle through each window to fill in the numbers.</p>}
       <p>Past the dead centre, on the stop {OVER}° further, the jaw has come back <strong data-testid="line-over">{overRiseMm().toFixed(1)} mm</strong> along its arc.</p>
       <details><summary>Show the equation</summary><p data-testid="line-equation">{equation(H)}</p></details>

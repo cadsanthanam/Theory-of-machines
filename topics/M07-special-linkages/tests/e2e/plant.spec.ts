@@ -105,8 +105,18 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await expect(page.getByTestId('plant-readout')).toHaveText('Handle 15° · Jaw 3.9 mm along its arc');
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 1 of 2');
  await setSlider(page,HANDLE,5);
+ // nothing extra on the clamp until it is asked for (X1): no ghost pose yet
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
  await page.getByRole('button',{name:'Show dead centre'}).click();
  await expect(page.getByTestId('line-angle')).toHaveText('180.0°');
+ // the faint clamp stands at the dead centre, and the rate bar is empty there
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','1');
+ await expect(page.getByTestId('line-ghost')).toContainText('The faint clamp stands at the dead centre, handle at 5°');
+ await expect(page.getByTestId('line-rate-bar')).toHaveAttribute('data-share','0.000');
+ await expect(page.getByTestId('line-rate-text')).toHaveText('Jaw movement per degree of handle: 0.00 mm here; the most anywhere in the swing is 2.25 mm, with the handle at 45°.');
+ await setSlider(page,HANDLE,45);
+ await expect(page.getByTestId('line-rate-bar')).toHaveAttribute('data-share','1.000');
+ await setSlider(page,HANDLE,5);
  await expect(page.getByTestId('line-rate')).toHaveText('0.00 mm');
  await expect(page.getByTestId('line-over')).toHaveText('0.8 mm');
  await page.getByText('Show the equation').click();
