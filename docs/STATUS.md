@@ -149,3 +149,39 @@ M06 is registered in the preview build (`REVIEW_AUTHORIZED` now M01 to M06; prev
 ## Plant visit: engine runs on slow devices, Look around, less text — 17 December 2026 (development candidate, preview only)
 
 Owner request (17 December 2026): the engine did not run for them, pan/zoom/rotate like a 3D viewer, and less text. Cause found for the first: Play used a 100 ms frame cap (a device that draws 4 to 10 frames a second ran the machine at a quarter speed or less: measured 12 deg/s against 45 at 1920 by 1080, device scale 2, software WebGL) and stopped itself when the page reported `document.hidden`. One shared clock (`src/shared/plant/usePlayClock.ts`, 250 ms cap, no hidden stop) now drives the engine and shaper Play buttons. The owner's own browser and GPU were not available, so this is the measured cause, not a confirmed match. Look around: `camera.ts` (pure limits and projection), `ViewRig.tsx` (OrbitControls), `ViewTools.tsx`, `viewStore.ts`; chapter SSOT 0.16 (PV3, PV4). Text: title bars and status pills removed, shorter chips and instructions. Tests: `tests/scaffold/camera.test.ts`, `play-clock.test.tsx`, `e2e/plant-look-around.spec.ts`, and the M04 hidden-host Play test.
+
+## Chapter 1 audit, phase 0 truth fixes — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): asked for an audit of all stations and Chapter 1 topics as a master build plan, then "can you proceed with identified enhancements". The audit and plan are in `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (non-normative). Phase 0 of that plan is implemented at commit `0100c56`; everything stays preview-only draft content and no approval or gate changed.
+
+| Plan item | What changed | Evidence |
+|---|---|---|
+| P0-1 (A-01, A-02, A-21) | Station 7 learned line takes its ordering from `ranking()` and says "less and less" only over the last part of the swing (the rate peaks near 45° of handle); the Experiment's dead centre names A, B and C; "moves" for "pulls" | `topics/M07-special-linkages/tests/station.test.ts` |
+| P0-2 (A-04, A-05) | Station 3 beam swing adds the two exact limit poses in closed form: the 60 mm crank shows 125° (exact 124.79°), was 124°. Learned line and Experiment state the general shortest + longest rule | `topics/M03-four-bar/tests/station.test.ts` (two-triangle check to 0.01°) |
+| P0-5, P0-6 (A-03, A-08, A-09, A-10, A-20) | Stations 1, 2, 6 and the double-rocker line say only what is shown; station 2's equation panel bridges the plane count to station 1's count in space | the three `station.test.ts`, `fourbar.spec.ts` |
+| P0-7 (A-17) | A station's Next opens written Solved problems (M01 only), else the next station, else the station map; never a "Draft: not written yet" page. `src/app/plant-visit.ts` `stationExit`, `src/app/StationNext.tsx` | `tests/scaffold/plant-visit.test.ts` (reads each `Lab.tsx`), `plant-visit-entry.spec.ts` |
+| P0-3 (C-03) | The accessibility sweep visits all eight stations with their panels open. It found two faults, both fixed: station 8's three sliders (36 px, now 44 px) and the still-image view, a scrollable region that could not take keyboard focus (now a labelled, focusable region) | `tests/scaffold/e2e/accessibility-sweep.spec.ts` |
+| P0-4 (C-01, C-02) | `Build verified` and `w1-evidence/dist-manifest.json` also record `servedStations`: text at gzip size, binary files at raw size, the shared studio map only for a station with no light map of its own. The 2 MiB cap and its gzip method (master Q2) are unchanged | `tests/bootstrap/station-transfer.test.mjs` |
+| P0-9 (A-16, A-18) | Chapter SSOT 0.22: Oldham circle retagged `[Checked]` (source still open); a `[Verify]` note on the steering symbol | chapter SSOT change log |
+
+Checks run on `0100c56` in a cloud container (Node 24.23.0, Chromium, software WebGL): `npm run check` clean; unit tests 598 passed in preview mode and 598 in production mode; browser suite 200 passed and 1 skipped on the preview build, 50 passed and 151 skipped on the production build; both builds verified. Not run: Firefox, WebKit, real devices, screen readers.
+
+Transfer record of the preview build at `0100c56` (bytes, on top of the entry bundle):
+
+| Station | `gzipStations` (the capped figure) | `servedStations` (record only) |
+|---|---|---|
+| M01, M04 | 1,437,112 | 1,985,549 |
+| M02 | 1,595,245 | 2,169,459 |
+| M03 | 1,265,961 | 1,788,523 |
+| M05 | 1,415,301 | 2,038,231 |
+| M06 | 1,005,624 | 1,297,581 |
+| M07 | 1,018,187 | 1,196,688 |
+| M08 | 948,151 | 1,171,577 |
+
+Both columns count all lazy code (433,255 bytes) as an upper bound; measured by hand for the audit, one station loads about 300,000 bytes of it. With that upper bound the as-served record of M02 is above 2 MiB (2,097,152) and M05 is 97 percent of it; with the measured code M02 is 97 percent. This is the case for plan item P1-1 (ship `.glb` and `.hdr` compressed).
+
+Observed, not diagnosed: in the 390 px and 320 px sweeps the fourth station opened in one page session (M04) showed the still-image view instead of the 3D stage. The container has software WebGL only, so this says nothing yet about real devices; it is a question for the walk-plan spike (P1-3).
+
+Still open from phase 0: P0-8 (engineering term second in each "Show the ..." panel) waits on faculty items F-2 and F-3. The M09 summary rows for A-01 and A-15 live in pull request 65 (`topics/M09-chapter-summary/summary.ts`) and must be corrected there or after it merges. All wording remains draft, faculty review pending.
+
+Next permissible action: owner review of this pull request; then phase 1 (P1-1 to P1-3) and phase 2 (hands on the machine, station 4 first) of the plan, each as its own pull request into `development`.
