@@ -70,7 +70,7 @@ export const LABELS: readonly PartLabel[] = [
   { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 14.6, 2.6],
     role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits a slot in the middle disc.', reach: () => [] },
   { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 14.9, 2.6],
-    role: 'The middle disc has a slot on each face, a quarter turn apart. It slides on the two tongues as the shafts turn.',
+    role: 'The middle disc has a slot on each face, a quarter turn apart. When the two shafts are set apart, it slides on the two tongues as they turn.',
     // the part of the disc that shows around the output hub: four short pieces from the hub's edge to the disc's rim
     reach: (o, d) => { const c = poseScene(o, d).c, a = DRIVE.hubR + 0.4, b = DRIVE.discR; return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([x, y]) => [[c[0] + x * a, c[1] + y * a, 0.3], [c[0] + x * b, c[1] + y * b, 0.3]] as [Vec3, Vec3]); } },
   { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 14.6, 2.6],
