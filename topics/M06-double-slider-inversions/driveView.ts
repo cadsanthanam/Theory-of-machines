@@ -7,6 +7,7 @@ import type { OffsetMm } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
+import type { PartInfo } from '../../src/shared/plant/partPick';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -59,14 +60,28 @@ export interface PartLabel {
   readonly anchor: (offset: number, deg: number) => Vec3;
   /** Where the label chip stands, in the machine frame. */
   readonly chip: Vec3;
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  readonly role: string;
+  /** Where the part can be tapped besides its anchor: line pieces on it in the machine frame, for the pose on show (plan item P2-4). */
+  readonly reach: (offset: number, deg: number) => readonly (readonly [Vec3, Vec3])[];
 }
 // Short names, four chips: the three moving parts and the frame. Chips stand where the floating panel (right 38% of the stage) does not: above and beside the machine.
 export const LABELS: readonly PartLabel[] = [
-  { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 14.6, 2.6] },
-  { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 14.9, 2.6] },
-  { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 14.6, 2.6] },
-  { id: 'frame', text: 'Frame (fixed)', anchor: () => [-6.2, 3.0, DRIVE.panelZ + 0.3], chip: [-5.6, 2.2, 2.6] },
+  { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 14.6, 2.6],
+    role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits a slot in the middle disc.', reach: () => [] },
+  { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 14.9, 2.6],
+    role: 'The middle disc has a slot on each face, a quarter turn apart. When the two shafts are set apart, it slides on the two tongues as they turn.',
+    // the part of the disc that shows around the output hub: four short pieces from the hub's edge to the disc's rim
+    reach: (o, d) => { const c = poseScene(o, d).c, a = DRIVE.hubR + 0.4, b = DRIVE.discR; return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([x, y]) => [[c[0] + x * a, c[1] + y * a, 0.3], [c[0] + x * b, c[1] + y * b, 0.3]] as [Vec3, Vec3]); } },
+  { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 14.6, 2.6],
+    role: 'The output hub is fixed on the output shaft. Its tongue fits the other slot of the middle disc, so the disc turns it.',
+    // across the front face of the hub, through the output shaft
+    reach: o => { const b = toScene(o, 0, DRIVE.outHubZ + 0.3), r = DRIVE.hubR * 0.7; return [[[b[0] - r, b[1], b[2]], [b[0] + r, b[1], b[2]]]]; } },
+  { id: 'frame', text: 'Frame (fixed)', anchor: () => [-6.2, 3.0, DRIVE.panelZ + 0.3], chip: [-5.6, 2.2, 2.6],
+    role: 'The frame does not move. It carries the two shafts.', reach: () => [] },
 ];
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The lighting that matches the backdrop: the sun that casts the window patches on its floor (assets/src/house.py), and the light map yaw. */
 export const LIGHT = {

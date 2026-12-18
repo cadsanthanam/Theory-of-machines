@@ -3,8 +3,9 @@
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HandHint } from '../../src/shared/plant/HandHint';
+import { PickRing, chipPick, usePartTap } from '../../src/shared/plant/PartPick';
 import { plantView } from '../../src/shared/plant/viewStore';
-import { CLAMP, LABELS, poseScene, project } from './clampView';
+import { CLAMP, LABELS, PARTS, poseScene, project } from './clampView';
 import { clampSession } from './plantStore';
 
 export function ClampOverlay({ labels = true }: { labels?: boolean }) {
@@ -32,17 +33,21 @@ export function ClampOverlay({ labels = true }: { labels?: boolean }) {
     const at = project(label.anchor(snap.handle), aspect, view), chip = away ? keep({ x: at.x, y: at.y - 0.07 }, label.text) : keep(project(label.chip, aspect), label.text);
     return { label, at, chip };
   });
+  // Tap a part to name it (PV6): the tap is matched against each part's reach on the stage, a target at least 44 px across, for the pose and the camera on show.
+  const picked = usePartTap(ref, PARTS, () => items.map(i => ({ id: i.label.id, pieces: [[i.at, i.at], ...i.label.reach(snap.handle).map(([a, b]) => [project(a, aspect, view), project(b, aspect, view)] as const)] })));
+  const ring = items.find(i => i.label.id === picked)?.at;
   const pose = poseScene(snap.handle, CLAMP.layers.ear[1] + 2);
   const pins = [{ id: 'A', p: pose.a }, { id: 'B', p: pose.b }, { id: 'C', p: pose.c }, { id: 'D', p: pose.d }].map(({ id, p }) => ({ id, at: project(p, aspect, view) }));
   return <div ref={ref} className="clamp-overlay" data-testid="clamp-overlay">
     <HandHint text="Drag the black grip to move the handle" />
     {labels && !away && <svg className="clamp-leaders" aria-hidden="true" focusable="false">
-      {items.map(({ label, at, chip }) => <g key={label.id}>
+      {items.map(({ label, at, chip }) => <g key={label.id} data-anchor={label.id} className={picked === label.id ? 'is-selected' : undefined}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
         <circle cx={pct(at.x)} cy={pct(at.y)} r="4.5" />
       </g>)}
     </svg>}
     {pins.map(({ id, at }) => <div key={id} className="clamp-pin" data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
-    {labels && items.map(({ label, chip }) => <div key={label.id} className="clamp-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {labels && items.map(({ label, chip }) => <div key={label.id} {...chipPick('clamp-chip', PARTS, picked, label.id)} data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {ring && <PickRing x={ring.x} y={ring.y} />}
   </div>;
 }
