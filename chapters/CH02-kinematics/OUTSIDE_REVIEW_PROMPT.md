@@ -114,4 +114,4 @@ Computed independently by two methods that agree (vector-loop equations and fini
 
 ---
 
-After the answers come back: they are compared claim by claim with the reference calculation in `reference/ch02_reference.py`, and the topic-wise plan is rewritten from the result.
+Used on 18 December 2026. Two answers came back; they were compared claim by claim with the reference calculation in `reference/ch02_reference.py`, and the plan was rewritten from the result (`MASTER_PLAN.md` draft 1.3, section 13). That section also lists four places where this prompt was loose (collect the arrows, the 0.26 ratio, the meaning of "lever 180", and angles given without the assembly); correct them before the prompt is used again.
