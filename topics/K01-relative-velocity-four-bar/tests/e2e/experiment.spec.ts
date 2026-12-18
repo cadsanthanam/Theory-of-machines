@@ -67,7 +67,7 @@ test('K01 Play runs in slow motion with its own badge and Pause stops it', async
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady 10 rad/s');
 });
 
-test('K01 Collect the arrows: a pure translation into a closed triangle (KV4), then Next leads to the draft third activity', async ({ page }) => {
+test('K01 Collect the arrows: a pure translation into a closed triangle (KV4), then Next leads to the third activity', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.getByTestId('vel-next').click();
   await expect(page.getByTestId('vel-instruction')).toHaveText('Press Collect the arrows.');
@@ -85,7 +85,7 @@ test('K01 Collect the arrows: a pure translation into a closed triangle (KV4), t
   expect(len(pole, await pair(page, 'vA', 'data-tip'))).toBeCloseTo(before.lenA, 1);
   expect(len(await pair(page, 'vBA', 'data-start'), await pair(page, 'vBA', 'data-tip'))).toBeCloseTo(before.lenBA, 1);
   await page.getByTestId('vel-next').click();
-  await expect(page.getByText('Draft: not built yet')).toBeVisible();
+  await expect(page.getByTestId('build-caption')).toHaveText('Draw the velocity of A, starting at o. Its length is 0.30 m/s. Choose its link and way.');
 });
 
 test('K01 under reduced motion Collect the arrows is a cut', async ({ page }) => {

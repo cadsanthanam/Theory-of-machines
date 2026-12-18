@@ -1,15 +1,17 @@
-// K01 Experiment, activities 1 and 2 of the topic SSOT 3.2: "See the speed arrows" and "Collect the arrows".
+// K01 Experiment, activities 1 and 2 of the topic SSOT 3.2: "See the speed arrows" and "Collect the arrows"; activity 3 is TryBuild.tsx.
 // One stage, one instruction, one handle, one observation after an action (X1, KF12). Every number comes from model.ts through
-// view.ts; this file draws and times and solves nothing. Activity 3 (build the triangle) waits for the construction kit (CK-3).
+// view.ts; this file draws and times and solves nothing. Activity 3 (build the triangle) is TryBuild.tsx, on the construction kit (CK-3).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
-import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
+import { Arrow, ScaleBar } from '../../src/shared/kinematics/ArrowKit';
 import { collectProgress, COLLECT_MS, formatSpeed, lerp2, lengthOf } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
+import { Name, Rig, out } from './Rig';
+import { TryBuild } from './TryBuild';
 import {
-  COLLECT_LABEL, DEG, FRAME_MM, INSTRUCTION_1, INSTRUCTION_2, OBSERVATION_2, OMEGA, PLAY_DEG_PER_S, POLE, PRESET, SCALE_BAR_AT, SPEED_NOTE, STAGE, START_DEG,
+  COLLECT_LABEL, DEG, INSTRUCTION_1, INSTRUCTION_2, OBSERVATION_2, OMEGA, PLAY_DEG_PER_S, POLE, PRESET, SCALE_BAR_AT, SPEED_NOTE, STAGE, START_DEG,
   at, badge, observation1, poseAt, stageScale, stateSentence, toStage
 } from './view';
 
@@ -18,20 +20,11 @@ const TAU_DEG = 360;
 const wrap = (d: number) => ((d % TAU_DEG) + TAU_DEG) % TAU_DEG;
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** The offset of length d from point q to point p, pointing away from q (a label placed outside a shape). */
-const out = (p: Vec, q: Vec, d: number): Vec => { const x = p[0] - q[0], y = p[1] - q[1], n = Math.hypot(x, y) || 1; return [(x / n) * d, (y / n) * d]; };
-
-/** A joint name with a lowered number, for example O2. */
-const Name = ({ base, sub, x, y, fs, anchor = 'start' }: { base: string; sub?: string; x: number; y: number; fs: number; anchor?: 'start' | 'middle' | 'end' }) =>
-  <text x={x} y={y} fontSize={fs} fill="var(--text)" fontWeight={600} textAnchor={anchor} {...halo(fs / 13)}>{base}{sub ? <tspan fontSize={fs * 0.75} dy={fs * 0.28}>{sub}</tspan> : null}</text>;
-
 interface StageProps { deg: number; step: Step; progress: number; pxPerUnit: number; onGrab: (e: ReactPointerEvent<SVGCircleElement>) => void; onMove: (e: ReactPointerEvent<SVGCircleElement>) => void; onRelease: (e: ReactPointerEvent<SVGCircleElement>) => void; svg: React.RefObject<SVGSVGElement | null>; pose: { A: Vec; B: Vec } }
 
 function Stage({ deg, step, progress, pxPerUnit, onGrab, onMove, onRelease, svg, pose }: StageProps) {
   const scale = useMemo(() => stageScale(), []), u = 1 / pxPerUnit, fs = 13 * u;
-  const v = at(deg), O: Vec = [0, 0], D: Vec = [FRAME_MM, 0], As = toStage(pose.A), Bs = toStage(pose.B), Os = toStage(O), Ds = toStage(D);
-  const thick = 4;
-  const sup = (p: Vec) => <path d={`M${p[0] - 7} ${p[1] + 12}L${p[0]} ${p[1]}L${p[0] + 7} ${p[1] + 12}Z`} fill="var(--surface)" stroke="var(--ground)" strokeWidth={1.2} />;
+  const v = at(deg), As = toStage(pose.A), Bs = toStage(pose.B);
   const vA = v.vA ?? ([0, 0] as Vec), vB = v.vB, vBA = v.vBA, showBA = step >= 2;
   // KV4: v_A and v_B go to the pole o; v_BA goes to the head of v_A, so that o-a, a-b, o-b reads v_B = v_A + v_BA.
   const aHead: Vec = [POLE[0] + vA[0] * scale.unitsPer, POLE[1] - vA[1] * scale.unitsPer];
@@ -42,16 +35,7 @@ function Stage({ deg, step, progress, pxPerUnit, onGrab, onMove, onRelease, svg,
   return <svg ref={svg} className="vel-stage" viewBox={`${STAGE.x} ${STAGE.y} ${STAGE.w} ${STAGE.h}`} role="img" data-testid="vel-stage" data-ready="true"
     aria-label={`Four-bar linkage with crank ${PRESET[0]} mm, coupler ${PRESET[1]} mm, rocker ${PRESET[2]} mm and frame ${PRESET[3]} mm, with its velocity arrows. The numbers are in the table under More.`}>
     <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} fill="var(--stage)" />
-    <circle cx={0} cy={0} r={PRESET[0]} fill="none" stroke="var(--grid)" strokeWidth={1.5} strokeDasharray="5 5" />
-    <line x1={Os[0]} y1={Os[1]} x2={Ds[0]} y2={Ds[1]} stroke="var(--ground)" strokeWidth={thick} strokeLinecap="round" />
-    {sup(Os)}{sup(Ds)}
-    <line x1={Os[0]} y1={Os[1]} x2={As[0]} y2={As[1]} stroke="var(--text)" strokeWidth={thick + 1} strokeLinecap="round" />
-    <line x1={As[0]} y1={As[1]} x2={Bs[0]} y2={Bs[1]} stroke="var(--ground)" strokeWidth={thick} strokeLinecap="round" />
-    <line x1={Ds[0]} y1={Ds[1]} x2={Bs[0]} y2={Bs[1]} stroke="var(--ground)" strokeWidth={thick} strokeLinecap="round" />
-    {[Os, Ds, Bs].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={4} fill="var(--surface)" stroke="var(--text)" strokeWidth={1.5} />)}
-    <circle cx={As[0]} cy={As[1]} r={5.5} fill="var(--surface)" stroke="var(--accent)" strokeWidth={3} data-testid="vel-handle-dot" />
-    <Name base="O" sub="2" x={Os[0] - 22} y={Os[1] + 22} fs={fs} /><Name base="O" sub="4" x={Ds[0] + 8} y={Ds[1] + 22} fs={fs} />
-    <Name base="A" x={As[0] + out(As, Os, 20 * u)[0]} y={As[1] + out(As, Os, 20 * u)[1] + 4 * u} fs={fs} anchor="middle" /><Name base="B" x={Bs[0] + 9} y={Bs[1] - 9} fs={fs} />
+    <Rig pose={pose} u={u} handle />
     {step === 2 && progress > 0 ? <g aria-hidden="true">
       <circle cx={POLE[0]} cy={POLE[1]} r={3.5} fill="var(--text)" />
       {(() => {
@@ -130,10 +114,7 @@ export function TryVelocity() {
   const drag = (e: ReactPointerEvent<SVGCircleElement>) => { if (!dragging.current) return; const a = angleOf(e); if (a !== null) move(a); };
   const release = (e: ReactPointerEvent<SVGCircleElement>) => { dragging.current = false; e.currentTarget.releasePointerCapture?.(e.pointerId); };
 
-  if (step === 3) return <section className="try-velocity" data-testid="try-velocity" aria-label="Build the triangle">
-    <section className="panel vel-draft"><h2>Draft: not built yet</h2><p>Building the triangle yourself comes next. The first two activities are ready to try.</p>
-      <Button onClick={() => { reset(); setStep(1); }}><RotateCcw size={16} aria-hidden="true" />Start again</Button></section>
-  </section>;
+  if (step === 3) return <TryBuild />;
 
   const sentence = step === 1 ? (touched ? observation1() : '') : (collected && progress >= 1 ? OBSERVATION_2 : '');
   const state = stateSentence(v);
