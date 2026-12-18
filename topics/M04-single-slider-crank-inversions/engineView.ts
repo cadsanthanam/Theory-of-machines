@@ -5,7 +5,7 @@
 // The engine is a cutaway teaching model drawn larger than life: the model's millimetres are scaled by ENGINE.k into scene units.
 import { queryAt } from './model';
 import type { Pose } from './model';
-import { MM, DEG, inputOf } from './station';
+import { MM, DEG, STEP_DEG, inputOf, runFor } from './station';
 import type { CrankMm } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
@@ -56,6 +56,23 @@ export const toScene = (xMm: number, yMm: number, z = 0): Vec3 => [ENGINE.o.x + 
 export function poseMm(crank: CrankMm | number, deg: number): { a: readonly [number, number]; b: readonly [number, number]; x: number } {
   const q = queryAt(inputOf(crank), deg * DEG) as Pose;
   return { a: [q.A![0] * MM, q.A![1] * MM], b: [q.B![0] * MM, q.B![1] * MM], x: q.x! * MM };
+}
+
+/** One pose of the chain kept on show while the learner turns the crank: which end of the travel it is, the crank angle and the pin positions in model millimetres. */
+export interface GhostPose { readonly end: 'out' | 'in'; readonly deg: number; readonly a: readonly [number, number]; readonly b: readonly [number, number]; readonly x: number }
+/**
+ * The two dead-centre poses for a crank, for the faint second engine drawn inside "Show the stroke" (plan item P2-3). The angles are the model's own
+ * (runOf: the crank angles of the furthest-out and furthest-in piston), not typed in here, and the poses come from the same poseMm as the live parts.
+ */
+export function ghostPoses(crank: CrankMm | number): readonly GhostPose[] {
+  const run = runFor(crank);
+  return ([['out', run.qMax!], ['in', run.qMin!]] as const).map(([end, q]) => { const deg = q / DEG; return { end, deg, ...poseMm(crank, deg) }; });
+}
+/** Where the piston pin stands at each equal step of crank angle over the half turn from the outer end to the inner end (mm from the crank pivot), from the model. */
+export function stepMarks(crank: CrankMm | number): readonly { readonly deg: number; readonly x: number }[] {
+  const out: { deg: number; x: number }[] = [];
+  for (let deg = 0; deg <= 180; deg += STEP_DEG) out.push({ deg, x: poseMm(crank, deg).x });
+  return out;
 }
 
 export type PartId = 'crank' | 'rod' | 'piston' | 'frame';

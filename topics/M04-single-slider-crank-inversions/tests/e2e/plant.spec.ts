@@ -60,8 +60,14 @@ test('M04 Plant station: guess, turn to both ends, outcome from the model, then 
  await expect(outcome(page)).toContainText('and 100 mm with it folded back');
  // the guess is locked once the test is done
  await expect(guess(page).getByRole('button',{name:'80 mm'})).toBeDisabled();
+ // nothing extra on the engine until it is asked for (X1): no ghost poses yet
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
  await page.getByRole('button',{name:'Show the stroke'}).click();
  await expect(page.getByTestId('stroke-mm')).toHaveText('80 mm');
+ // the faint engine stands at both ends, and the ticks' sentence reads the steps from the model
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','2');
+ await expect(page.getByTestId('stroke-ghosts')).toContainText('The faint crank, rod and piston stand at the two ends');
+ await expect(page.getByTestId('stroke-ghosts')).toContainText('3.9 mm between 150 and 180 degrees, 21.5 mm between 60 and 90 degrees');
  await expect(page.getByTestId('stroke-out')).toHaveText('180 mm');
  await expect(page.getByTestId('stroke-in')).toHaveText('100 mm');
  await expect(page.getByTestId('engine-stroke')).toHaveText('Stroke 80 mm');
@@ -69,6 +75,7 @@ test('M04 Plant station: guess, turn to both ends, outcome from the model, then 
  await expect(page.getByTestId('stroke-equation')).toHaveText('stroke = (rod + crank) − (rod − crank) = (140 + 40) − (140 − 40) = 180 − 100 = 80 mm = 2 × 40 mm');
  await page.getByRole('button',{name:'Show the stroke'}).click();
  await expect(page.getByTestId('engine-stroke')).toHaveCount(0);
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
 });
 
 test('M04 Plant station: Play passes both ends by itself, and what did you learn appears after all three cranks',async({page})=>{

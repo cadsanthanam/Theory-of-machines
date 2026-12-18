@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { queryAt, runOf } from '../model';
-import { CRANKS, DEG, GUESSES, ROD_MM, allTested, chooseCrank, compareLine, endsLine, equation, foundText, guessLabel, guessLine, headline, innerMm, inputOf, isTested, learned, outcome, outerMm, progressText, question, runFor, setGuess, sliderMm, startSnapshot, strokeMm, testedCount, toggleStroke, turnTo } from '../station';
+import { CRANKS, DEG, GUESSES, ROD_MM, allTested, chooseCrank, compareLine, endsLine, equation, foundText, guessLabel, guessLine, headline, innerMm, inputOf, isTested, learned, outcome, outerMm, progressText, question, runFor, setGuess, sliderMm, startSnapshot, stepTravel, stepsLine, strokeMm, testedCount, toggleStroke, turnTo } from '../station';
 import type { CrankMm, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -123,4 +123,23 @@ describe('the sentences', () => {
     expect(testedCount(s)).toBe(0);
   });
   it('choosing the crank already on show changes nothing', () => expect(chooseCrank(startSnapshot, 40)).toEqual({}));
+});
+
+describe('equal steps of the crank, unequal steps of the piston (the ticks inside Show the stroke)', () => {
+  // Reference values worked outside the code from x = r cos q + sqrt(l^2 - r^2 sin^2 q), rod 140 mm (Python, double precision).
+  const reference: Record<number, number[]> = { 30: [4.825, 12.607, 15.82, 14.18, 9.355, 3.213], 40: [6.795, 17.558, 21.483, 18.517, 11.724, 3.923], 50: [8.949, 22.916, 27.368, 22.632, 13.687, 4.449] };
+  it('gives the six 30 degree steps from the model, and they add up to the stroke', () => {
+    for (const c of CRANKS) {
+      const steps = stepTravel(c);
+      expect(steps.map(s => [s.from, s.to])).toEqual([[0, 30], [30, 60], [60, 90], [90, 120], [120, 150], [150, 180]]);
+      steps.forEach((s, i) => expect(s.mm, `${c} mm step ${i}`).toBeCloseTo(reference[c]![i]!, 3));
+      expect(steps.reduce((a, s) => a + s.mm, 0)).toBeCloseTo(strokeMm(c), 9);
+    }
+  });
+  it('says so in one sentence, naming the smallest and the largest step and no speed', () => {
+    expect(stepsLine(40)).toBe('The small ticks on the bar show the piston pin at every 30 degrees of crank. Equal steps of the crank do not move the piston by equal amounts: 3.9 mm between 150 and 180 degrees, 21.5 mm between 60 and 90 degrees.');
+    expect(stepsLine(30)).toContain('3.2 mm between 150 and 180 degrees, 15.8 mm between 60 and 90 degrees');
+    expect(stepsLine(50)).toContain('4.4 mm between 150 and 180 degrees, 27.4 mm between 60 and 90 degrees');
+    for (const c of CRANKS) expect(stepsLine(c)).not.toMatch(/speed|fast|slow|force|time/i);
+  });
 });
