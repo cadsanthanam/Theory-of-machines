@@ -1,0 +1,280 @@
+====================================================================================================
+K01 / K05 preset: beam-engine four-bar of station 3 (crank 30, rod 60, beam 70, frame 80 mm), crank 10 rad/s
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=0 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(30.000, 0.000) mm  B=(42.000, -58.788) mm
+    vA=0.3000 m/s  vB=0.4200 m/s  vBA=0.3600 m/s  w3=-6.0000 rad/s  w4=-6.0000 rad/s
+    aA=3.0000  aB=2.8691  aB_n=2.5200  aB_t=1.3717  aBA_n=2.1600  aBA_t=3.7232 m/s2  al3=+62.054  al4=-19.596 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(25.981, 15.000) mm  B=(26.380, -44.999) mm
+    vA=0.3000 m/s  vB=0.3386 m/s  vBA=0.0677 m/s  w3=-1.1276 rad/s  w4=-4.8369 rad/s
+    aA=3.0000  aB=3.5785  aB_n=1.6377  aB_t=3.1818  aBA_n=0.0763  aBA_t=5.8986 m/s2  al3=+98.310  al4=+45.454 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(15.000, 25.981) mm  B=(18.757, -33.901) mm
+    vA=0.3000 m/s  vB=0.1837 m/s  vBA=0.1712 m/s  w3=+2.8529 rad/s  w4=-2.6243 rad/s
+    aA=3.0000  aB=2.5010  aB_n=0.4821  aB_t=2.4541  aBA_n=0.4884  aBA_t=3.1471 m/s2  al3=+52.451  al4=+35.059 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=90 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(0.000, 30.000) mm  B=(15.793, -27.884) mm
+    vA=0.3000 m/s  vB=0.0798 m/s  vBA=0.2780 m/s  w3=+4.6337 rad/s  w4=-1.1398 rad/s
+    aA=3.0000  aB=1.6382  aB_n=0.0909  aB_t=1.6357  aBA_n=1.2883  aBA_t=1.1134 m/s2  al3=+18.556  al4=+23.367 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=120 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(-15.000, 25.981) mm  B=(15.000, -25.981) mm
+    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=-0.0000 rad/s
+    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=-3.608  al4=+21.651 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=180 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(-30.000, 0.000) mm  B=(19.091, -34.498) mm
+    vA=0.3000 m/s  vB=0.1909 m/s  vBA=0.1636 m/s  w3=+2.7273 rad/s  w4=+2.7273 rad/s
+    aA=3.0000  aB=2.0432  aB_n=0.5207  aB_t=1.9758  aBA_n=0.4463  aBA_t=2.1012 m/s2  al3=-35.020  al4=+28.225 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=240 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(-15.000, -25.981) mm  B=(37.268, -55.443) mm
+    vA=0.3000 m/s  vB=0.3031 m/s  vBA=0.0402 m/s  w3=-0.6701 rad/s  w4=+4.3299 rad/s
+    aA=3.0000  aB=1.3254  aB_n=1.3124  aB_t=0.1854  aBA_n=0.0269  aBA_t=1.6745 m/s2  al3=-27.908  al4=-2.649 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=300 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(15.000, -25.981) mm  B=(58.998, -66.775) mm
+    vA=0.3000 m/s  vB=0.0980 m/s  vBA=0.2446 m/s  w3=-4.0774 rad/s  w4=+1.3998 rad/s
+    aA=3.0000  aB=4.2137  aB_n=0.1372  aB_t=4.2115  aBA_n=0.9975  aBA_t=2.5663 m/s2  al3=-42.772  al4=-60.165 rad/s2
+  beam stops (w4 = 0) at crank angles (deg): 120.00, 311.81
+    at 120.00 deg: beam direction -158.21 deg, vB=0.00000 m/s, al4=+21.651 rad/s2, aB=1.5155 m/s2 (normal part 0.00000), w3=+5.0000
+    at 311.81 deg: beam direction -106.60 deg, vB=0.00000 m/s, al4=-75.467 rad/s2, aB=5.2827 m/s2 (normal part 0.00000), w3=-5.0000
+  max +w4: crank 236.12 deg, w4=+4.3388 rad/s, beam-end speed 0.3037 m/s, al4=-0.0000
+  max -w4: crank 5.48 deg, w4=-6.0925 rad/s, beam-end speed 0.4265 m/s, al4=+0.0000
+  doubling the crank speed at 60 deg: vB 0.1837 -> 0.3674 (x2.000); aB 2.5010 -> 10.0040 (x4.000)
+[K01 what-if crank 40] four-bar a=40 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(20.000, 34.641) mm  B=(14.663, -25.121) mm
+    vA=0.4000 m/s  vB=0.1876 m/s  vBA=0.2802 m/s  w3=+4.6701 rad/s  w4=-2.6796 rad/s
+    aA=4.0000  aB=2.8747  aB_n=0.5026  aB_t=2.8304  aBA_n=1.3086  aBA_t=3.3819 m/s2  al3=+56.365  al4=+40.435 rad/s2
+    crank 40: largest |w4| 10.0132 rad/s at about 1.2 deg -> beam-end speed 0.7009 m/s
+    crank 30: largest |w4| 6.0925 rad/s at about 5.5 deg -> beam-end speed 0.4265 m/s
+  coupler midpoint speed at 60 deg (velocity image, midpoint of ab): 0.2336 m/s
+  K04 four-bar at 60 deg: I24=(16.63, 0.00) mm, I13=(-37.58, -65.09) mm; w4/w2 from I24 = -0.2624, from the loop -0.2624; w3 from I13 = 2.8529 vs |w3| 2.8529
+====================================================================================================
+K01 starter hand-check (topic SSOT section 5): A=(.1,0) B=(.2,.1) O4=(.2,0), w2=2
+    w3=-2.0000 w4=-2.0000 vB=(+0.2000, -0.0000) m/s
+Starter hand-checks of K02 to K07 (each topic SSOT, section 5)
+    K02 r=.05 l=.15 theta=90 deg w=10: xdot=-0.5000 m/s (starter -0.5), rod w=-0.0000 (starter 0)
+    K03 rod r=(.2,0) vA=(.1,0) w=3: vB=(+0.1000, +0.6000) m/s (starter (.1,.6))
+    K04 four links: 6 centres (starter six); w=2, distance .15 m: 0.30 m/s (starter .30)
+    K05 r=(.1,0) w=4 alpha=3: a=(-1.6000, +0.3000) m/s2 (starter (-1.6,.3))
+    K06 r=.05 l=.15 theta=0 w=10: a=-6.6666667 m/s2 (starter -6.6666667)
+    K07 w=3k vrel=.2i: Coriolis=(-0.0000, +1.2000) m/s2 (starter +1.2 j)
+====================================================================================================
+K02 / K06 preset: engine of station 4 (crank 40, rod 140 mm, in line), crank 100 rad/s
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=0 deg, w=100 rad/s, alpha=0
+    x=180.000 mm  vA=4.0000 m/s  vB=-0.0000 m/s  w3=-28.5714 rad/s  aB=-514.286 m/s2  al3=-0.00 rad/s2
+    short formula: vB=-0.0000 m/s  aB=-514.286 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=30 deg, w=100 rad/s, alpha=0
+    x=173.205 mm  vA=4.0000 m/s  vB=-2.5000 m/s  w3=-25.0000 rad/s  aB=-405.949 m/s2  al3=+1353.16 rad/s2
+    short formula: vB=-2.4949 m/s  aB=-403.553 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=45 deg, w=100 rad/s, alpha=0
+    x=165.397 mm  vA=4.0000 m/s  vB=-3.4119 m/s  w3=-20.6284 rad/s  aB=-285.326 m/s2  al3=+1975.06 rad/s2
+    short formula: vB=-3.3999 m/s  aB=-282.843 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=60 deg, w=100 rad/s, alpha=0
+    x=155.647 mm  vA=4.0000 m/s  vB=-3.9749 m/s  w3=-14.7442 rad/s  aB=-142.946 m/s2  al3=+2498.25 rad/s2
+    short formula: vB=-3.9590 m/s  aB=-142.857 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=90 deg, w=100 rad/s, alpha=0
+    x=134.164 mm  vA=4.0000 m/s  vB=-4.0000 m/s  w3=-0.0000 rad/s  aB=+119.257 m/s2  al3=+2981.42 rad/s2
+    short formula: vB=-4.0000 m/s  aB=+114.286 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=120 deg, w=100 rad/s, alpha=0
+    x=115.647 mm  vA=4.0000 m/s  vB=-2.9533 m/s  w3=+14.7442 rad/s  aB=+257.054 m/s2  al3=+2498.25 rad/s2
+    short formula: vB=-2.9692 m/s  aB=+257.143 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=180 deg, w=100 rad/s, alpha=0
+    x=100.000 mm  vA=4.0000 m/s  vB=-0.0000 m/s  w3=+28.5714 rad/s  aB=+285.714 m/s2  al3=+0.00 rad/s2
+    short formula: vB=-0.0000 m/s  aB=+285.714 m/s2
+[K02/K06] slider-crank r=40 l=140 mm (n=3.5), theta=270 deg, w=100 rad/s, alpha=0
+    x=134.164 mm  vA=4.0000 m/s  vB=+4.0000 m/s  w3=+0.0000 rad/s  aB=+119.257 m/s2  al3=-2981.42 rad/s2
+    short formula: vB=+4.0000 m/s  aB=+114.286 m/s2
+  crank 30: peak piston speed 3.0682 m/s = 1.0227 x crank-pin speed, at crank 78.40 deg; angle between crank and rod there 89.48 deg; piston 45.1% of the stroke from the outer end; acceleration there +0.000 m/s2
+            rod perpendicular to crank at 77.91 deg; outer-end acc -364.29, inner-end acc +235.71 m/s2; r w^2 (1 +/- r/l) = 364.29, 235.71
+  crank 40: peak piston speed 4.1610 m/s = 1.0402 x crank-pin speed, at crank 75.14 deg; angle between crank and rod there 88.83 deg; piston 44.0% of the stroke from the outer end; acceleration there +0.000 m/s2
+            rod perpendicular to crank at 74.05 deg; outer-end acc -514.29, inner-end acc +285.71 m/s2; r w^2 (1 +/- r/l) = 514.29, 285.71
+  crank 50: peak piston speed 5.3133 m/s = 1.0627 x crank-pin speed, at crank 72.26 deg; angle between crank and rod there 87.85 deg; piston 43.1% of the stroke from the outer end; acceleration there +0.000 m/s2
+            rod perpendicular to crank at 70.35 deg; outer-end acc -678.57, inner-end acc +321.43 m/s2; r w^2 (1 +/- r/l) = 678.57, 321.43
+  piston acceleration is zero at crank angles (deg): 75.14, 284.86
+  rod 100 mm (n=2.5): largest error of the short formulas over a turn: acceleration 14.574 m/s2 = 3.64% of r w^2; velocity 0.0458 m/s = 1.14% of r w
+  rod 140 mm (n=3.5): largest error of the short formulas over a turn: acceleration 4.971 m/s2 = 1.24% of r w^2; velocity 0.0159 m/s = 0.40% of r w
+  rod 200 mm (n=5): largest error of the short formulas over a turn: acceleration 1.650 m/s2 = 0.41% of r w^2; velocity 0.0053 m/s = 0.13% of r w
+  closed forms for piston velocity, piston acceleration and rod angular velocity agree with the loop solution over a turn to 7.1e-16 (relative)
+  closed form for the slotted lever's angular velocity, w r (r + d sin th)/(d^2 + r^2 + 2 d r sin th), agrees over a turn to 7.1e-16 (relative)
+  standard gravity 9.80665 m/s2: outer-end piston acceleration 52.44 g, crank end 29.13 g
+  beam engine: crank turns 191.81 deg while the beam swings one way and 168.19 deg the other; time ratio 1.140
+  at 90 deg: piston speed 4.0000 = crank-pin speed 4.0000 m/s, rod w3 = -1.83e-15 (the rod's centre I13 is at infinity)
+  K04 engine at 30 deg: I13=(173.21, 100.00) mm; |w3| from I13 = 25.0000 vs 25.0000; piston speed from I13 = 2.5000; I24=(0, 25.00) mm, piston speed w x O-I24 = 2.5000 vs 2.5000 m/s
+  K04 engine at 60 deg: I13=(155.65, 269.59) mm; |w3| from I13 = 14.7442 vs 14.7442; piston speed from I13 = 3.9749; I24=(0, 39.75) mm, piston speed w x O-I24 = 3.9749 vs 3.9749 m/s
+====================================================================================================
+K03 / K07 preset: shaper of station 5 (d 200, r 100, L 180, rod 270 mm), crank pi rad/s = 30 rev/min
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=0 deg, w=+3.14159 rad/s
+    OB=223.607 mm  crank pin speed=0.3142 m/s  slide along slot=+0.2810 m/s  across slot=+0.1405 m/s  lever w=+0.6283 rad/s
+    ram x=349.829 mm  ram v=-0.0976 m/s  ram a=-0.4137 m/s2  rod w=-0.1878 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.0883 (toward O) + tangential +0.5297 + slide acc -0.3531 (along slot) + Coriolis +0.3531 (across slot); lever alpha=+2.3687 rad/s2
+    closure residual of the five-part sum: 2.22e-16 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=30 deg, w=+3.14159 rad/s
+    OB=264.575 mm  crank pin speed=0.3142 m/s  slide along slot=+0.2057 m/s  across slot=+0.2375 m/s  lever w=+0.8976 rad/s
+    ram x=328.737 mm  ram v=-0.1507 m/s  ram a=-0.2386 m/s2  rod w=-0.1960 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2132 (toward O) + tangential +0.2769 + slide acc -0.5329 (along slot) + Coriolis +0.3692 (across slot); lever alpha=+1.0466 rad/s2
+    closure residual of the five-part sum: 1.24e-16 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=60 deg, w=+3.14159 rad/s
+    OB=290.931 mm  crank pin speed=0.3142 m/s  slide along slot=+0.1080 m/s  across slot=+0.2950 m/s  lever w=+1.0140 rad/s
+    ram x=300.922 mm  ram v=-0.1795 m/s  ram a=-0.1104 m/s2  rod w=-0.1162 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2992 (toward O) + tangential +0.1202 + slide acc -0.6277 (along slot) + Coriolis +0.2190 (across slot); lever alpha=+0.4133 rad/s2
+    closure residual of the five-part sum: 2.48e-16 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=90 deg, w=+3.14159 rad/s
+    OB=300.000 mm  crank pin speed=0.3142 m/s  slide along slot=+0.0000 m/s  across slot=+0.3142 m/s  lever w=+1.0472 rad/s
+    ram x=270.000 mm  ram v=-0.1885 m/s  ram a=-0.0000 m/s2  rod w=-0.0000 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.3290 (toward O) + tangential +0.0000 + slide acc -0.6580 (along slot) + Coriolis +0.0000 (across slot); lever alpha=+0.0000 rad/s2
+    closure residual of the five-part sum: 0.00e+00 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=150 deg, w=+3.14159 rad/s
+    OB=264.575 mm  crank pin speed=0.3142 m/s  slide along slot=-0.2057 m/s  across slot=+0.2375 m/s  lever w=+0.8976 rad/s
+    ram x=210.899 mm  ram v=-0.1546 m/s  ram a=+0.2123 m/s2  rod w=+0.1960 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2132 (toward O) + tangential -0.2769 + slide acc -0.5329 (along slot) + Coriolis -0.3692 (across slot); lever alpha=-1.0466 rad/s2
+    closure residual of the five-part sum: 1.24e-16 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=210 deg, w=+3.14159 rad/s
+    OB=173.205 mm  crank pin speed=0.3142 m/s  slide along slot=-0.3142 m/s  across slot=-0.0000 m/s  lever w=-0.0000 rad/s
+    ram x=178.921 mm  ram v=+0.0000 m/s  ram a=+0.9343 m/s2  rod w=-0.0000 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.0000 (toward O) + tangential -0.9870 + slide acc +0.0000 (along slot) + Coriolis +0.0000 (across slot); lever alpha=-5.6982 rad/s2
+    closure residual of the five-part sum: 5.55e-17 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=270 deg, w=+3.14159 rad/s
+    OB=100.000 mm  crank pin speed=0.3142 m/s  slide along slot=-0.0000 m/s  across slot=-0.3142 m/s  lever w=-3.1416 rad/s
+    ram x=270.000 mm  ram v=+0.5655 m/s  ram a=+0.0000 m/s2  rod w=-0.0000 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.9870 (toward O) + tangential -0.0000 + slide acc +1.9739 (along slot) + Coriolis +0.0000 (across slot); lever alpha=-0.0000 rad/s2
+    closure residual of the five-part sum: 4.93e-32 m/s2
+[K03/K07] slotted lever d=200 r=100 L=180 rod=270 mm, theta=330 deg, w=+3.14159 rad/s
+    OB=173.205 mm  crank pin speed=0.3142 m/s  slide along slot=+0.3142 m/s  across slot=-0.0000 m/s  lever w=-0.0000 rad/s
+    ram x=358.921 mm  ram v=+0.0000 m/s  ram a=-0.8423 m/s2  rod w=+0.0000 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.0000 (toward O) + tangential +0.9870 + slide acc +0.0000 (along slot) + Coriolis -0.0000 (across slot); lever alpha=+5.6982 rad/s2
+    closure residual of the five-part sum: 1.11e-16 m/s2
+  crank 80: peak cutting speed 0.1616 m/s at 90.00 deg; peak return speed 0.3770 m/s at 270.00 deg; peak ratio 2.333; time ratio 1.710; stroke 144.0 mm
+            lever w at mid-cut +0.8976 (= w r/(d+r) = 0.8976), at mid-return -2.0944 (= -w r/(d-r) = -2.0944); ratio (d+r)/(d-r) = 2.333; ram stops at 203.58, 336.42 deg; mean cut speed 0.1141, mean return 0.1951 m/s
+  crank 100: peak cutting speed 0.1885 m/s at 90.00 deg; peak return speed 0.5655 m/s at 270.00 deg; peak ratio 3.000; time ratio 2.000; stroke 180.0 mm
+            lever w at mid-cut +1.0472 (= w r/(d+r) = 1.0472), at mid-return -3.1416 (= -w r/(d-r) = -3.1416); ratio (d+r)/(d-r) = 3.000; ram stops at 210.00, 330.00 deg; mean cut speed 0.1350, mean return 0.2700 m/s
+  crank 120: peak cutting speed 0.2121 m/s at 90.00 deg; peak return speed 0.8482 m/s at 270.00 deg; peak ratio 4.000; time ratio 2.388; stroke 216.0 mm
+            lever w at mid-cut +1.1781 (= w r/(d+r) = 1.1781), at mid-return -4.7124 (= -w r/(d-r) = -4.7124); ratio (d+r)/(d-r) = 4.000; ram stops at 216.87, 323.13 deg; mean cut speed 0.1532, mean return 0.3659 m/s
+  K07 Coriolis part is zero at crank angles (deg): 90.00, 210.00, 270.00, 330.00
+    extreme between 0 and 90 deg: Coriolis +0.3905 m/s2 at 16.20 deg (slide +0.2440 m/s, lever w +0.8003 rad/s)
+    extreme between 90 and 210 deg: Coriolis -0.3905 m/s2 at 163.80 deg (slide -0.2440 m/s, lever w +0.8003 rad/s)
+    extreme between 210 and 270 deg: Coriolis +0.8618 m/s2 at 248.65 deg (slide -0.2026 m/s, lever w -2.1265 rad/s)
+    extreme between 270 and 330 deg: Coriolis -0.8618 m/s2 at 291.35 deg (slide +0.2026 m/s, lever w -2.1265 rad/s)
+  reversing the motor at the same crank position:
+    30 deg: forward slide +0.2057, lever w +0.8976, Coriolis +0.3692, ram v -0.1507, ram a -0.2386 | reversed slide -0.2057, lever w -0.8976, Coriolis +0.3692, ram v +0.1507, ram a -0.2386
+    300 deg: forward slide +0.2535, lever w -1.4974, Coriolis -0.7591, ram v +0.2404, ram a -2.2433 | reversed slide -0.2535, lever w +1.4974, Coriolis -0.7591, ram v -0.2404, ram a -2.2433
+  K07 Experiment preset: arm 2 rad/s, block sliding 0.5 m/s, 0.3 m from the pivot: Coriolis 2 w v = 2.0 m/s2; arm point normal w^2 r = 1.2 m/s2
+====================================================================================================
+K04 station: toggle clamp of station 7
+[K04 clamp] H=105 deg: B=(88.56,-11.51) C=(19.28,30.47) mm; I24 is 51.19 mm from D along DA (A is at 85.38), so 34.18 mm from A; arm/handle speed ratio from the centre -0.6678, by differences -0.6678; jaw 1.224 mm per handle degree
+[K04 clamp] H=100 deg: B=(85.79,-11.88) C=(17.42,31.57) mm; I24 is 50.04 mm from D along DA (A is at 85.38), so 35.33 mm from A; arm/handle speed ratio from the centre -0.7061, by differences -0.7061; jaw 1.294 mm per handle degree
+[K04 clamp] H=90 deg: B=(80.21,-11.88) C=(13.16,33.57) mm; I24 is 47.57 mm from D along DA (A is at 85.38), so 37.81 mm from A; arm/handle speed ratio from the centre -0.7948, by differences -0.7948; jaw 1.457 mm per handle degree
+[K04 clamp] H=60 deg: B=(64.65,-6.21) C=(-4.63,35.76) mm; I24 is 40.03 mm from D along DA (A is at 85.38), so 45.35 mm from A; arm/handle speed ratio from the centre -1.1330, by differences -1.1330; jaw 2.076 mm per handle degree
+[K04 clamp] H=55 deg: B=(62.43,-4.51) C=(-8.22,35.11) mm; I24 is 39.13 mm from D along DA (A is at 85.38), so 46.25 mm from A; arm/handle speed ratio from the centre -1.1820, by differences -1.1820; jaw 2.166 mm per handle degree
+[K04 clamp] H=50 deg: B=(60.37,-2.63) C=(-11.85,34.05) mm; I24 is 38.51 mm from D along DA (A is at 85.38), so 46.87 mm from A; arm/handle speed ratio from the centre -1.2170, by differences -1.2170; jaw 2.230 mm per handle degree
+[K04 clamp] H=30 deg: B=(54.00,6.48) C=(-24.50,26.45) mm; I24 is 41.98 mm from D along DA (A is at 85.38), so 43.40 mm from A; arm/handle speed ratio from the centre -1.0339, by differences -1.0339; jaw 1.895 mm per handle degree
+[K04 clamp] H=15 deg: B=(51.49,14.44) C=(-29.24,21.10) mm; I24 is 59.44 mm from D along DA (A is at 85.38), so 25.94 mm from A; arm/handle speed ratio from the centre -0.4363, by differences -0.4363; jaw 0.800 mm per handle degree
+[K04 clamp] H=10 deg: B=(51.12,17.21) C=(-29.82,20.27) mm; I24 is 70.64 mm from D along DA (A is at 85.38), so 14.73 mm from A; arm/handle speed ratio from the centre -0.2086, by differences -0.2086; jaw 0.382 mm per handle degree
+[K04 clamp] H=6 deg: B=(51.00,19.44) C=(-29.99,20.01) mm; I24 is 82.13 mm from D along DA (A is at 85.38), so 3.25 mm from A; arm/handle speed ratio from the centre -0.0396, by differences -0.0396; jaw 0.072 mm per handle degree
+[K04 clamp] H=5.001 deg: B=(51.00,20.00) C=(-30.00,20.00) mm; I24 is 85.37 mm from D along DA (A is at 85.38), so 0.00 mm from A; arm/handle speed ratio from the centre -0.0000, by differences -0.0000; jaw 0.000 mm per handle degree
+  K04 Experiment wheel: radius 0.1 m, centre 1 m/s -> w = 10 rad/s; top 2 m/s; contact 0 m/s; rim point level with the centre 1.4142 m/s
+====================================================================================================
+SOLVED AND PRACTICE CASES (new numbers written for this plan)
+-- K01
+[K01-W1 (station machine, 120 rev/min)] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=12.5664 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(25.981, 15.000) mm  B=(26.380, -44.999) mm
+    vA=0.3770 m/s  vB=0.4255 m/s  vBA=0.0850 m/s  w3=-1.4170 rad/s  w4=-6.0783 rad/s
+    aA=4.7374  aB=5.6510  aB_n=2.5862  aB_t=5.0245  aBA_n=0.1205  aBA_t=9.3147 m/s2  al3=+155.245  al4=+71.778 rad/s2
+[K01-W2] four-bar a=50 b=120 c=100 g=150 mm, theta2=45 deg, w2=8 rad/s, alpha2=0 rad/s2, branch=1
+    A=(35.355, 35.355) mm  B=(136.993, 99.150) mm
+    vA=0.4000 m/s  vB=0.0981 m/s  vBA=0.3490 m/s  w3=-2.9084 rad/s  w4=+0.9813 rad/s
+    aA=3.2000  aB=4.5056  aB_n=0.0963  aB_t=4.5046  aBA_n=1.0151  aBA_t=2.5042 m/s2  al3=+20.868  al4=+45.046 rad/s2
+[K01-P1] four-bar a=40 b=110 c=80 g=120 mm, theta2=70 deg, w2=12 rad/s, alpha2=0 rad/s2, branch=1
+    A=(13.681, 37.588) mm  B=(115.235, 79.858) mm
+    vA=0.4800 m/s  vB=0.3741 m/s  vBA=0.2020 m/s  w3=-1.8360 rad/s  w4=+4.6764 rad/s
+    aA=5.7600  aB=4.2852  aB_n=1.7495  aB_t=3.9119  aBA_n=0.3708  aBA_t=3.8731 m/s2  al3=+35.210  al4=+48.898 rad/s2
+[K01-P2] four-bar a=60 b=150 c=90 g=160 mm, theta2=300 deg, w2=9.42478 rad/s, alpha2=0 rad/s2, branch=1
+    A=(30.000, -51.962) mm  B=(110.070, 74.880) mm
+    vA=0.5655 m/s  vB=0.5481 m/s  vBA=0.0399 m/s  w3=+0.2661 rad/s  w4=-6.0895 rad/s
+    aA=5.3296  aB=5.3593  aB_n=3.3373  aB_t=4.1933  aBA_n=0.0106  aBA_t=9.4734 m/s2  al3=-63.156  al4=-46.592 rad/s2
+-- K02
+[K02-W1 (station machine, 1200 rev/min)] slider-crank r=40 l=140 mm (n=3.5), theta=45 deg, w=125.664 rad/s, alpha=0
+    x=165.397 mm  vA=5.0265 m/s  vB=-4.2875 m/s  w3=-25.9224 rad/s  aB=-450.568 m/s2  al3=+3118.89 rad/s2
+    short formula: vB=-4.2724 m/s  aB=-446.647 m/s2
+[K02-W2] slider-crank r=60 l=240 mm (n=4), theta=60 deg, w=31.4159 rad/s, alpha=0
+    x=264.307 mm  vA=1.8850 m/s  vB=-1.8414 m/s  w3=-4.0224 rad/s  aB=-22.213 m/s2  al3=+215.29 rad/s2
+    short formula: vB=-1.8365 m/s  aB=-22.207 m/s2
+    rubbing speed at the crank pin, 30 mm dia: 0.5316 m/s (relative angular speed 35.4383 rad/s)
+    rubbing speed at the piston pin, 20 mm dia: 0.0402 m/s (relative angular speed 4.0224 rad/s)
+[K02-P1] slider-crank r=50 l=200 mm (n=4), theta=120 deg, w=40 rad/s, alpha=0
+    x=170.256 mm  vA=2.0000 m/s  vB=-1.5103 m/s  w3=+5.1215 rad/s  aB=+49.991 m/s2  al3=+349.01 rad/s2
+    short formula: vB=-1.5155 m/s  aB=+50.000 m/s2
+[K02-P2] slider-crank r=75 l=300 mm (n=4), theta=30 deg, w=62.8319 rad/s, alpha=0
+    x=362.599 mm  vA=4.7124 m/s  vB=-2.8704 m/s  w3=-13.7110 rad/s  aB=-294.612 m/s2  al3=+473.70 rad/s2
+    short formula: vB=-2.8663 m/s  aB=-293.431 m/s2
+-- K03
+[K03-W1 (station machine)] slotted lever d=200 r=100 L=180 rod=270 mm, theta=120 deg, w=+3.14159 rad/s
+    OB=290.931 mm  crank pin speed=0.3142 m/s  slide along slot=-0.1080 m/s  across slot=+0.2950 m/s  lever w=+1.0140 rad/s
+    ram x=239.052 mm  ram v=-0.1801 m/s  ram a=+0.0998 m/s2  rod w=+0.1162 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2992 (toward O) + tangential -0.1202 + slide acc -0.6277 (along slot) + Coriolis -0.2190 (across slot); lever alpha=-0.4133 rad/s2
+    closure residual of the five-part sum: 2.78e-16 m/s2
+[K03-W2] slotted lever d=240 r=90 L=300 rod=400 mm, theta=45 deg, w=+4.18879 rad/s
+    OB=310.237 mm  crank pin speed=0.3770 m/s  slide along slot=+0.2062 m/s  across slot=+0.3156 m/s  lever w=+1.0172 rad/s
+    ram x=461.489 mm  ram v=-0.2977 m/s  ram a=-0.4974 m/s2  rod w=-0.1565 rad/s
+    crank pin acc=1.5791 m/s2 = lever point normal 0.3210 (toward O) + tangential +0.4443 + slide acc -1.0009 (along slot) + Coriolis +0.4196 (across slot); lever alpha=+1.4320 rad/s2
+    closure residual of the five-part sum: 0.00e+00 m/s2
+[K03-P1] slotted lever d=300 r=120 L=300 rod=420 mm, theta=240 deg, w=+4 rad/s
+    OB=205.052 mm  crank pin speed=0.4800 m/s  slide along slot=-0.3511 m/s  across slot=-0.3273 m/s  lever w=-1.5960 rad/s
+    ram x=332.012 mm  ram v=+0.4622 m/s  ram a=+3.7208 m/s2  rod w=-0.3337 rad/s
+    crank pin acc=1.9200 m/s2 = lever point normal 0.5223 (toward O) + tangential -2.5254 + slide acc +1.8314 (along slot) + Coriolis +1.1208 (across slot); lever alpha=-12.3158 rad/s2
+    closure residual of the five-part sum: 4.00e-16 m/s2
+[K03-P2] slotted lever d=160 r=60 L=220 rod=320 mm, theta=300 deg, w=+6.28319 rad/s
+    OB=112.126 mm  crank pin speed=0.3770 m/s  slide along slot=+0.2690 m/s  across slot=-0.2641 m/s  lever w=-2.3558 rad/s
+    ram x=378.762 mm  ram v=+0.4959 m/s  ram a=-5.9684 m/s2  rod w=+0.4335 rad/s
+    crank pin acc=2.3687 m/s2 = lever point normal 0.6223 (toward O) + tangential +2.9573 + slide acc +2.2820 (along slot) + Coriolis -1.2673 (across slot); lever alpha=+26.3751 rad/s2
+    closure residual of the five-part sum: 4.97e-16 m/s2
+-- K04
+[K04-W1 (engine, 30 deg, 100 rad/s)] I24 is 25.00 mm from O on the line at right angles to the stroke: piston speed 2.5000 m/s; I13=(173.21, 100.00) mm, A to I13 160.00 mm, rod speed 25.0000 rad/s
+[K04-W2 (beam engine, 60 deg, 10 rad/s)] I24 is 16.63 mm from O2 and 63.37 mm from O4 on the frame line: w4 = 10 x 16.63/63.37 = 2.6243 rad/s (loop method 2.6243)
+[K04-P1 (four-bar 50,120,100,150 at 45 deg, 8 rad/s)] I24 at x=-20.97 mm from O2: w4 = +0.9813 rad/s (loop method +0.9813)
+[K04-P2 (wheel radius 0.3 m rolling at 2 m/s)] w = 6.6667 rad/s; top of the rim 4.0 m/s; a rim point level with the centre 2.8284 m/s; centres for 4 links 6, for 6 links 15
+-- K05
+[K05-W1 (station machine)] four-bar a=30 b=60 c=70 g=80 mm, theta2=120 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
+    A=(-15.000, 25.981) mm  B=(15.000, -25.981) mm
+    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=-0.0000 rad/s
+    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=-3.608  al4=+21.651 rad/s2
+[K05-W2] four-bar a=50 b=120 c=100 g=150 mm, theta2=45 deg, w2=8 rad/s, alpha2=0 rad/s2, branch=1
+    A=(35.355, 35.355) mm  B=(136.993, 99.150) mm
+    vA=0.4000 m/s  vB=0.0981 m/s  vBA=0.3490 m/s  w3=-2.9084 rad/s  w4=+0.9813 rad/s
+    aA=3.2000  aB=4.5056  aB_n=0.0963  aB_t=4.5046  aBA_n=1.0151  aBA_t=2.5042 m/s2  al3=+20.868  al4=+45.046 rad/s2
+[K05-P1 (crank speeding up)] four-bar a=50 b=120 c=100 g=150 mm, theta2=45 deg, w2=8 rad/s, alpha2=20 rad/s2, branch=1
+    A=(35.355, 35.355) mm  B=(136.993, 99.150) mm
+    vA=0.4000 m/s  vB=0.0981 m/s  vBA=0.3490 m/s  w3=-2.9084 rad/s  w4=+0.9813 rad/s
+    aA=3.3526  aB=4.7509  aB_n=0.0963  aB_t=4.7499  aBA_n=1.0151  aBA_t=1.6316 m/s2  al3=+13.597  al4=+47.499 rad/s2
+[K05-P2] four-bar a=40 b=110 c=80 g=120 mm, theta2=70 deg, w2=12 rad/s, alpha2=0 rad/s2, branch=1
+    A=(13.681, 37.588) mm  B=(115.235, 79.858) mm
+    vA=0.4800 m/s  vB=0.3741 m/s  vBA=0.2020 m/s  w3=-1.8360 rad/s  w4=+4.6764 rad/s
+    aA=5.7600  aB=4.2852  aB_n=1.7495  aB_t=3.9119  aBA_n=0.3708  aBA_t=3.8731 m/s2  al3=+35.210  al4=+48.898 rad/s2
+-- K06
+[K06-W1 (station machine)] slider-crank r=40 l=140 mm (n=3.5), theta=45 deg, w=100 rad/s, alpha=0
+    x=165.397 mm  vA=4.0000 m/s  vB=-3.4119 m/s  w3=-20.6284 rad/s  aB=-285.326 m/s2  al3=+1975.06 rad/s2
+    short formula: vB=-3.3999 m/s  aB=-282.843 m/s2
+[K06-W2] slider-crank r=60 l=240 mm (n=4), theta=60 deg, w=31.4159 rad/s, alpha=0
+    x=264.307 mm  vA=1.8850 m/s  vB=-1.8414 m/s  w3=-4.0224 rad/s  aB=-22.213 m/s2  al3=+215.29 rad/s2
+    short formula: vB=-1.8365 m/s  aB=-22.207 m/s2
+[K06-P1] slider-crank r=50 l=200 mm (n=4), theta=120 deg, w=40 rad/s, alpha=0
+    x=170.256 mm  vA=2.0000 m/s  vB=-1.5103 m/s  w3=+5.1215 rad/s  aB=+49.991 m/s2  al3=+349.01 rad/s2
+    short formula: vB=-1.5155 m/s  aB=+50.000 m/s2
+[K06-P2 (crank speeding up)] slider-crank r=50 l=200 mm (n=4), theta=120 deg, w=40 rad/s, alpha=200
+    x=170.256 mm  vA=2.0000 m/s  vB=-1.5103 m/s  w3=+5.1215 rad/s  aB=+42.440 m/s2  al3=+374.62 rad/s2
+-- K07
+[K07-W1 (station machine)] slotted lever d=200 r=100 L=180 rod=270 mm, theta=30 deg, w=+3.14159 rad/s
+    OB=264.575 mm  crank pin speed=0.3142 m/s  slide along slot=+0.2057 m/s  across slot=+0.2375 m/s  lever w=+0.8976 rad/s
+    ram x=328.737 mm  ram v=-0.1507 m/s  ram a=-0.2386 m/s2  rod w=-0.1960 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2132 (toward O) + tangential +0.2769 + slide acc -0.5329 (along slot) + Coriolis +0.3692 (across slot); lever alpha=+1.0466 rad/s2
+    closure residual of the five-part sum: 1.24e-16 m/s2
+[K07-W2] slotted lever d=240 r=90 L=300 rod=400 mm, theta=45 deg, w=+4.18879 rad/s
+    OB=310.237 mm  crank pin speed=0.3770 m/s  slide along slot=+0.2062 m/s  across slot=+0.3156 m/s  lever w=+1.0172 rad/s
+    ram x=461.489 mm  ram v=-0.2977 m/s  ram a=-0.4974 m/s2  rod w=-0.1565 rad/s
+    crank pin acc=1.5791 m/s2 = lever point normal 0.3210 (toward O) + tangential +0.4443 + slide acc -1.0009 (along slot) + Coriolis +0.4196 (across slot); lever alpha=+1.4320 rad/s2
+    closure residual of the five-part sum: 0.00e+00 m/s2
+[K07-P1] slotted lever d=300 r=120 L=300 rod=420 mm, theta=240 deg, w=+4 rad/s
+    OB=205.052 mm  crank pin speed=0.4800 m/s  slide along slot=-0.3511 m/s  across slot=-0.3273 m/s  lever w=-1.5960 rad/s
+    ram x=332.012 mm  ram v=+0.4622 m/s  ram a=+3.7208 m/s2  rod w=-0.3337 rad/s
+    crank pin acc=1.9200 m/s2 = lever point normal 0.5223 (toward O) + tangential -2.5254 + slide acc +1.8314 (along slot) + Coriolis +1.1208 (across slot); lever alpha=-12.3158 rad/s2
+    closure residual of the five-part sum: 4.00e-16 m/s2
+    K07-P2 turning arm: w = -3 rad/s (clockwise), block moving inward at 0.4 m/s, 0.25 m out: Coriolis magnitude 2.40 m/s2, arm-point normal part 2.25 m/s2
+====================================================================================================
+Largest relative disagreement between the two methods: velocity-level 3.52e-09, acceleration-level 6.93e-07
