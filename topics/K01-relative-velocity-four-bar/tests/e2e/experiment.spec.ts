@@ -17,6 +17,7 @@ test('K01 entry state: paused at 90 degrees, two arrows, a printed scale, no obs
   await expect(page.getByTestId('vel-slider')).toHaveValue('90');
   await expect(page.locator('[data-arrow]')).toHaveCount(2);
   await expect(page.locator('[data-scale-bar]')).toHaveAttribute('data-scale-bar', '0.2');
+  await expect(page.getByTestId('vel-note')).toHaveText('Shown for a crank speed of 10 rad/s'); // KV5, beside the scale bar
   await expect(page.locator('.vel-controls').getByRole('button')).toHaveCount(3); // Play, Reset this, Next
   await expect(page.locator('.vel-handle input')).toHaveCount(1);
 });
@@ -99,4 +100,19 @@ test('K01 other sections say they are not written yet instead of inventing conte
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/K01/concepts');
   await expect(page.getByText('Draft: not written yet')).toBeVisible();
+});
+
+test('K01 nothing drawn on the stage is clipped at the narrowest width (320 px)', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 700 });
+  const inside = async () => page.getByTestId('vel-stage').evaluate((svg: SVGSVGElement) => {
+    const s = svg.getBoundingClientRect(); const bad: string[] = [];
+    for (const t of svg.querySelectorAll('text')) { const r = t.getBoundingClientRect(); if (r.width && (r.left < s.left - 0.5 || r.right > s.right + 0.5 || r.top < s.top - 0.5 || r.bottom > s.bottom + 0.5)) bad.push(t.textContent ?? ''); }
+    return bad;
+  });
+  expect(await inside()).toEqual([]);
+  for (const deg of ['0', '90', '180', '270']) { await page.getByTestId('vel-slider').fill(deg); expect(await inside()).toEqual([]); }
+  await page.getByTestId('vel-next').click(); await page.getByTestId('vel-collect').click();
+  await expect(page.getByTestId('vel-observation')).toContainText('close a triangle');
+  expect(await inside()).toEqual([]);
 });

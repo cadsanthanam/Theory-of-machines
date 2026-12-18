@@ -65,7 +65,7 @@ function Stage({ deg, step, progress, pxPerUnit, onGrab, onMove, onRelease, svg,
     <Arrow at={startA} vec={vA} scale={scale} kind="v" base="v" sub="A" pxPerUnit={pxPerUnit} />
     {vB ? <Arrow at={startB} vec={vB} scale={scale} kind="v" base="v" sub="B" pxPerUnit={pxPerUnit} labelAt="mid" /> : null}
     {showBA && vBA ? <Arrow at={startBA} vec={vBA} scale={scale} kind="v" base="v" sub="BA" pxPerUnit={pxPerUnit} labelAt="mid" /> : null}
-    <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s" pxPerUnit={pxPerUnit} note={SPEED_NOTE} />
+    <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s" pxPerUnit={pxPerUnit} />
     {/* the handle: an invisible 44 px target on the crank pin (drag), the slider below does the same by keys */}
     <circle className="vel-hit" cx={As[0]} cy={As[1]} r={22 * u} data-testid="vel-hit" onPointerDown={onGrab} onPointerMove={onMove} onPointerUp={onRelease} onPointerCancel={onRelease} />
   </svg>;
@@ -145,6 +145,7 @@ export function TryVelocity() {
     <p className="vel-instruction" data-testid="vel-instruction">{step === 1 ? INSTRUCTION_1 : INSTRUCTION_2}</p>
     <p className="vel-badge" data-testid="vel-badge" role="status">{badge(playing)}</p>
     <Stage deg={deg} step={step} progress={progress} pxPerUnit={pxPerUnit} onGrab={grab} onMove={drag} onRelease={release} svg={svg} pose={pose} />
+    <p className="vel-note" data-testid="vel-note">{SPEED_NOTE}</p>
     <div className="vel-handle"><label><span className="vel-cue" aria-hidden={touched}>{touched ? '' : 'Drag the crank pin, or use the slider'}</span>
       <input type="range" min={0} max={360} step={1} value={Math.round(deg)} aria-label="Crank angle" aria-valuetext={Math.round(deg) + ' degrees'} data-testid="vel-slider"
         onChange={(e) => move(+e.target.value)}
