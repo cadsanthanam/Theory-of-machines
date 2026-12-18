@@ -52,6 +52,7 @@ const swing=async(page:Page,to:number,steps=12)=>{
 };
 
 test('M08 Plant station: the peg is placed by hand and the wiper is turned by its blade; the full turn counts as a try',async({page})=>{
+ test.setTimeout(90000); // several drags in a row: every pointer move draws a frame, and on the shared runner's software WebGL the whole test takes past the 30 s default
  await ready(page);
  await expect(page.getByTestId('plant-hand-hint')).toHaveText('Drag the peg to place it, the blade to turn the wiper');
  await expect(page.getByTestId('plant-outcome')).toHaveText('');

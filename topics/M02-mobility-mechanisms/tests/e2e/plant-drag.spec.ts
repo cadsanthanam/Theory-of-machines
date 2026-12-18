@@ -50,6 +50,7 @@ test('M02 Plant station: dragging pin B with the mouse turns the bar, and the te
 });
 
 test('M02 Plant station: on the five-bar each hand pin turns its own bar, and a braced frame offers nothing to drag',async({page})=>{
+ test.setTimeout(90000); // several drags in a row: every pointer move draws a frame, and on the shared runner's software WebGL the whole test takes past the 30 s default
  await ready(page);
  await page.getByRole('button',{name:'Swap for a five-bar'}).click();
  await expect(page.locator('.fixture-pin[data-pin="E"]')).toBeVisible();

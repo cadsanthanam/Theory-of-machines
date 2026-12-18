@@ -32,6 +32,7 @@ const dragBy=async(page:Page,turn:number,steps=12)=>{
 };
 
 test('M01 Plant station: dragging the knob on the crank pin turns the crank, and a full turn by hand completes the joint test',async({page})=>{
+ test.setTimeout(90000); // several drags in a row: every pointer move draws a frame, and on the shared runner's software WebGL the whole test takes past the 30 s default
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect(page.locator('canvas')).toHaveAttribute('data-grab-px',/\d+/);

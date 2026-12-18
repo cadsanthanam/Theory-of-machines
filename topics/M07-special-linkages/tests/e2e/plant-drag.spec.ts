@@ -38,6 +38,7 @@ const dragTo=async(page:Page,to:number,steps=12)=>{
 };
 
 test('M07 Plant station: lowering the handle by its grip moves it through the window, and the test completes as with the slider',async({page})=>{
+ test.setTimeout(90000); // several drags in a row: every pointer move draws a frame, and on the shared runner's software WebGL the whole test takes past the 30 s default
  await ready(page);
  await expect(page.getByTestId('plant-hand-hint')).toHaveText('Drag the black grip to move the handle');
  await expect(page.getByTestId('plant-outcome')).toHaveText('');
@@ -53,6 +54,7 @@ test('M07 Plant station: lowering the handle by its grip moves it through the wi
 });
 
 test('M07 Plant station: a hand cannot push the handle past its stop or lift it past fully open',async({page})=>{
+ test.setTimeout(90000); // several drags in a row: every pointer move draws a frame, and on the shared runner's software WebGL the whole test takes past the 30 s default
  await ready(page);
  await dragTo(page,20,16);
  await dragTo(page,-30,10); // 30 degrees beyond the stop
