@@ -62,13 +62,15 @@ export function ShadowFloor() {
 
 /**
  * A glTF loader for a casting that the build ships gzipped (plan item P1-1): it fetches the file, inflates it when it is gzip data, and hands the bytes
- * to three.js's own GLTFLoader. Same result as GLTFLoader on the plain file; a failed download is reported the same way, so the still images take over.
+ * to three.js's own GLTFLoader. Same result as GLTFLoader on the plain file; a failed download or an unreadable file is reported the same way, so the still images take over.
  */
 export class InflatingGLTFLoader extends Loader<GLTF> {
   override load(url: string, onLoad: (gltf: GLTF) => void, _onProgress?: (event: ProgressEvent) => void, onError?: (error: unknown) => void): void {
     this.manager.itemStart(url);
     const fail = (error: unknown) => { onError?.(error); this.manager.itemError(url); this.manager.itemEnd(url); };
-    fetchInflated(url).then(buffer => new GLTFLoader(this.manager).parse(buffer, LoaderUtils.extractUrlBase(url), gltf => { onLoad(gltf); this.manager.itemEnd(url); }, fail), fail);
+    // parse() reports most faults through its error callback but throws at once on data that is not glTF at all (a host's error page sent with
+    // status 200), as GLTFLoader.load guards against. The catch after the parse step turns that into the same load error; each fault reaches fail once.
+    fetchInflated(url).then(buffer => new GLTFLoader(this.manager).parse(buffer, LoaderUtils.extractUrlBase(url), gltf => { onLoad(gltf); this.manager.itemEnd(url); }, fail)).catch(fail);
   }
 }
 
