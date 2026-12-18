@@ -1,12 +1,12 @@
 # Chapter 2 master plan: Kinematics, velocity and acceleration (K01 to K07)
 
-Draft 1.0 | 18 December 2026 | Proposal for owner and faculty review | Non-normative
+Draft 1.1 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 records the owner's decision KD-1 and changes nothing else
 
 This document plans Chapter 2 topic by topic: what each topic teaches, what the learner does in the Experiment tab and in the Plant visit, which numbers appear, how each is checked, and the order of the build. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: `development` at `86cbdc5` (18 December 2026).
 
 ## 0. How to read this plan
 
-**0.1 What "Chapter 2" means here.** The repository defines one chapter per topic family (master P2: "an optional chapter SSOT ... one per topic family") and lists the families in the order Mechanisms, Kinematics, Gears, Cams, Friction and drives, Dynamics and vibrations (`src/shared/catalogue.ts:5`). Chapter 1 is the Mechanisms family (M01 to M08). This plan therefore takes Chapter 2 to be the **Kinematics family, K01 to K07** `[Repo]`. No file in the repository uses the words "Chapter 2", and the syllabus is not approved (`TOPICS.md`: "Formal syllabus approval pending"), so this reading is the repository's own structure and not a syllabus fact. If the syllabus splits velocity and acceleration into two chapters, sections 6.1 to 6.4 and 6.5 to 6.7 separate cleanly (owner decision KD-1).
+**0.1 What "Chapter 2" means here.** The repository defines one chapter per topic family (master P2: "an optional chapter SSOT ... one per topic family") and lists the families in the order Mechanisms, Kinematics, Gears, Cams, Friction and drives, Dynamics and vibrations (`src/shared/catalogue.ts:5`). Chapter 1 is the Mechanisms family (M01 to M08). This plan therefore takes Chapter 2 to be the **Kinematics family, K01 to K07** `[Repo]`. No file in the repository uses the words "Chapter 2", and the syllabus is not approved (`TOPICS.md`: "Formal syllabus approval pending"), so this reading is the repository's own structure and not a syllabus fact. **The owner confirmed it on 18 December 2026 (decision KD-1): Chapter 2 is Kinematics, K01 to K07.** The syllabus itself is still not approved; if it later splits velocity and acceleration into two chapters, sections 6.1 to 6.4 and 6.5 to 6.7 separate cleanly.
 
 **0.2 Evidence tags.** Every fact carries one.
 
@@ -836,7 +836,7 @@ No effort estimates in time are given; none can be supported. Size: S one file g
 | # | Pull request | Size | Waits on | Verification |
 |---|---|---|---|---|
 | CK-0 | This plan and the reference run | S | - | Reference script run; numbers cross-checked |
-| CK-1 | Chapter SSOT `chapters/CH02-kinematics/SSOT.md` from section 4; status pointer | S | Owner decisions KD-1 to KD-7 | Document review |
+| CK-1 | Chapter SSOT `chapters/CH02-kinematics/SSOT.md` from section 4; status pointer | S | Owner decisions KD-2 to KD-7 (KD-1 is decided) | Document review |
 | CK-2 | Arrow kit and diagram view (section 5) | L | CK-1 | Unit: arrow length and direction against input to 0.5° and 1 px; Collect the arrows preserves each vector; reduced motion; contrast in both themes |
 | CK-3 | Construction kit | L | CK-1 | Unit: KC4 marking on synthetic constructions; keyboard route end to end; axe |
 | CK-4 | Instruments for stations | M | CK-2 | Harness test as `tests/plant/`: arrow follows a moving anchor; Poster rung shows the same vectors |
@@ -894,7 +894,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 
 | ID | Decision | Recommendation |
 |---|---|---|
-| KD-1 | Is Chapter 2 the Kinematics family, K01 to K07? | Yes; it is how the repository is already organised |
+| KD-1 | Is Chapter 2 the Kinematics family, K01 to K07? | **Decided: yes** (owner, 18 December 2026, decision card in the project thread). It was the recommendation: it is how the repository is already organised |
 | KD-2 | Second visit to the same four machines, with no new machine? | Yes. Lowest cost, and attention goes to the new idea. A new hero can be added later per station (PV13) |
 | KD-3 | Finish K01 to K07 before D01 to D03, or keep master Q3's interleaving? | Finish the chapter first; needs a one-line queue amendment in the master |
 | KD-4 | Second-visit order by machine (7.2) or by topic number? | By machine |
