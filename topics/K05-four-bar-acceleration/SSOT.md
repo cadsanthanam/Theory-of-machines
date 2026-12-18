@@ -189,7 +189,7 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 |---|---|
 | Rocker end at a stop | "The rocker end is still for this instant, and it is still accelerating: it is about to turn back." |
 | Part toward the pivot is zero | "There is no part toward the pivot, because the point is not moving." |
-| Singular (KV9) | "At this position the coupler and the rocker lie in one line, so the two accelerations cannot be found from the diagram." |
+| Singular (KV9) | "The coupler and the rocker lie in one line here, so their accelerations cannot be found." |
 | Infeasible angle | "The crank cannot turn to this angle with these links." |
 
 ### 4.1 Plant visit station (draft; the bench kit and the 2D rung are chapter parts, CK-2 to CK-4)

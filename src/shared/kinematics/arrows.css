@@ -1,0 +1,4 @@
+/* Chapter 2 arrow colours (chapter SSOT KV1). Hue from the first review's colour-blind palette (hex values not checked against a source);
+   the light-theme orange and purple are darkened from it so every arrow reaches 3:1 on the stage (tests/scaffold/kinematics-arrows.test.ts). */
+:root{--arrow-v:#0072B2;--arrow-a:#D55E00;--arrow-an:#009E73;--arrow-at:#B87F00;--arrow-ac:#B76C96;--arrow-chip-bg:#FFFFFF}
+:root[data-theme=dark]{--arrow-v:#0072B2;--arrow-a:#D55E00;--arrow-an:#009E73;--arrow-at:#E69F00;--arrow-ac:#CC79A7;--arrow-chip-bg:#0F1730}
