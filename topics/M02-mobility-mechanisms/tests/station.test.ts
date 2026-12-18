@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { counted, mechanismById } from '../mechanisms';
-import { GUESSES, RIGS, allTested, chooseRig, compareLine, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, planeNote, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
+import { GUESSES, RIGS, allTested, chooseRig, compareLine, dragHand, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, planeNote, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
 import type { RigId, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -70,6 +70,44 @@ describe('the test', () => {
     s = apply(s, chooseRig(s, 'braced'));
     s = apply(s, chooseRig(s, 'fourbar'));
     expect(s.values.fourbar[0]).toBe(120);
+  });
+});
+
+describe('a hand on the machine (dragHand)', () => {
+  it('moves the four-bar crank to the angle asked, in whole degrees, and counts as a move', () => {
+    const s = apply(startSnapshot, dragHand(startSnapshot, 0, 90.4));
+    expect(s.values.fourbar).toEqual([90]);
+    expect(isTested(s.records.fourbar, 'fourbar')).toBe(true);
+  });
+  it('takes the short way round and wraps a crank that turns fully', () => {
+    let s = apply(startSnapshot, moveHand(startSnapshot, 0, 350));
+    s = apply(s, dragHand(s, 0, 10));
+    expect(s.values.fourbar).toEqual([10]);
+    s = apply(s, dragHand(s, 0, 359.6)); // rounds to 360, which is 0 on the slider
+    expect(s.values.fourbar).toEqual([0]);
+    s = apply(s, dragHand(s, 0, 350));
+    expect(s.values.fourbar).toEqual([350]);
+  });
+  it('keeps a five-bar hand inside its own range', () => {
+    let s = apply(startSnapshot, chooseRig(startSnapshot, 'fivebar'));
+    s = apply(s, dragHand(s, 1, 200)); // the right hand goes from 110 towards 200 and stops at its end, 180
+    expect(s.values.fivebar).toEqual([70, 180]);
+    s = apply(s, dragHand(s, 0, 340)); // the left hand goes from 70 the short way towards 340 (through 0) and stops at 0
+    expect(s.values.fivebar).toEqual([0, 180]);
+  });
+  it('refuses a reach the bars cannot make, in the same words as the slider', () => {
+    let s = apply(startSnapshot, chooseRig(startSnapshot, 'fivebar'));
+    s = apply(s, moveHand(s, 1, 30));
+    const refused = dragHand(s, 0, 150);
+    expect(refused).toEqual(moveHand(s, 0, 150));
+    expect(refused).toEqual({ limit: true });
+  });
+  it('changes nothing for the same angle, a hand that does not exist or a rigid frame', () => {
+    expect(dragHand(startSnapshot, 0, 60.2)).toEqual({});
+    expect(dragHand(startSnapshot, 1, 90)).toEqual({});
+    const braced = apply(startSnapshot, chooseRig(startSnapshot, 'braced'));
+    expect(dragHand(braced, 0, 90)).toEqual({});
+    expect(dragHand(startSnapshot, 0, Number.NaN)).toEqual({});
   });
 });
 

@@ -74,6 +74,17 @@ export function moveHand(s: StationSnapshot, index: number, degrees: number): Pa
   const rec = s.records[s.rig], moved = rec.moved.map((m, i) => m || (i === index && degrees !== startValues(s.rig)[index]));
   return { values: { ...s.values, [s.rig]: next }, records: { ...s.records, [s.rig]: { ...rec, moved } }, limit: false };
 }
+/**
+ * A hand on the machine itself (plan item P2-2): move hand `index` towards an angle by the short way, in whole degrees as the slider gives them.
+ * A crank that turns all the way round wraps; any other hand stays inside its own range. The move itself is moveHand, so an impossible reach is refused in the same words.
+ */
+export function dragHand(s: StationSnapshot, index: number, degrees: number): Partial<StationSnapshot> {
+  const h = mechanismOf(s.rig).handles[index];
+  if (!h || !Number.isFinite(degrees)) return {};
+  const now = s.values[s.rig][index] ?? h.start, delta = ((((degrees - now) % 360) + 540) % 360) - 180, want = Math.round(now + delta);
+  const to = h.max - h.min >= 359 ? ((((want - h.min) % 360) + 360) % 360) + h.min : Math.min(h.max, Math.max(h.min, want));
+  return to === now ? {} : moveHand(s, index, to);
+}
 /** The test for a rigid frame: push on it. Nothing moves, and that is the observation. */
 export function pushFrame(s: StationSnapshot): Partial<StationSnapshot> {
   const rec = s.records[s.rig];
