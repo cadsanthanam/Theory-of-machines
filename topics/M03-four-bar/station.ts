@@ -215,7 +215,7 @@ export function equation(crank: CrankMm): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const parts = CRANKS.map(c => (turnsAll(c) ? `${c} mm turned all the way round (beam ${swingDeg(c)}°)` : `${c} mm swung only ${crankSwingDeg(c)}° and stopped`));
-  return `You found: ${parts.join('; ')}. The link lengths decide it: when shortest + longest is less than the other two together, the shortest link can turn all the way round; when it is more, no link can. On this engine the ${FRAME_MM} mm frame is the longest link and no link is shorter than the crank, so the check is crank + ${FRAME_MM} against ${ROD_MM} + ${BEAM_MM}. The borderline is a ${BORDERLINE_MM} mm crank (${BORDERLINE_MM} + ${FRAME_MM} = ${ROD_MM} + ${BEAM_MM}), not shown.`;
+  return `You found: ${parts.join('; ')}. The link lengths decide it: when shortest + longest is less than the other two together, the shortest link can turn all the way round relative to the two links joined to it; when it is more, no link can. On this engine the ${FRAME_MM} mm frame is the longest link and no link is shorter than the crank, so the check is crank + ${FRAME_MM} against ${ROD_MM} + ${BEAM_MM}. The borderline is a ${BORDERLINE_MM} mm crank (${BORDERLINE_MM} + ${FRAME_MM} = ${ROD_MM} + ${BEAM_MM}), not shown.`;
 }
 /** How far the learner is. */
 export const progressText = (s: StationSnapshot): string => `Cranks tested: ${testedCount(s)} of ${CRANKS.length}`;

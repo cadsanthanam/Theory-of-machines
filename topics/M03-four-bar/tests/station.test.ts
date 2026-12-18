@@ -176,7 +176,7 @@ describe('the test: positions for a turning crank, both limits for a rocking one
     expect(text).toContain('40 mm turned all the way round (beam 70°)');
     expect(text).toContain('60 mm swung only 272° and stopped');
     expect(text).toContain('50 mm crank (50 + 80 = 60 + 70)');
-    expect(text).toContain('when shortest + longest is less than the other two together, the shortest link can turn all the way round; when it is more, no link can');
+    expect(text).toContain('when shortest + longest is less than the other two together, the shortest link can turn all the way round relative to the two links joined to it; when it is more, no link can');
     expect(text).toContain('the check is crank + 80 against 60 + 70');
     expect(text).not.toMatch(/only while crank \+ frame/);
   });

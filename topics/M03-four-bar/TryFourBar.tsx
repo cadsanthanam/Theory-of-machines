@@ -174,7 +174,7 @@ export function TryFourBar() {
         <div><dt>This chain</dt><dd data-testid="fb-class">{label(run.classification)}</dd></div>
         {shown.mu !== undefined && <div><dt>Angle between coupler and output</dt><dd>{(shown.mu / DEG).toFixed(1)}°</dd></div>}
       </dl>
-      <p>If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round. Which links turn depends on which link is fixed.</p>
+      <p data-testid="fb-rule">If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead.</p>
       <a className="fb-earlier" data-testid="legacy-review-link" href={reviewHref('experiment')}>Try the earlier four-bar demonstration</a>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; positions only, no forces or speeds. The order of the four links around the loop is a proposal. Draft content, faculty review pending.</p></details>
     </div></details>
