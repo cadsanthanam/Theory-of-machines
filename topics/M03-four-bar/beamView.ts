@@ -4,8 +4,8 @@
 // stations (their cameras differ). Units: 1 unit = 100 mm in the scene; x right, y up, z toward the viewer, floor at y = 0.
 // The engine is a teaching model drawn larger than life: the model's millimetres are scaled by BEAM.k and turned by BEAM.rho into scene units.
 import { queryAt } from './model';
-import { DEG, FRAME_MM, inputOf } from './station';
-import type { CrankMm } from './station';
+import { DEG, FRAME_MM, beamRange, endPoses, inputOf } from './station';
+import type { CrankMm, EndPose } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
@@ -66,6 +66,16 @@ export function poseMm(crank: CrankMm | number, deg: number): BeamPose | null {
 }
 /** The poses a station frame can fall back on: the pose, or the start pose when the model has none (never happens inside the reachable arc). */
 export const poseOr = (crank: CrankMm | number, deg: number): BeamPose => poseMm(crank, deg) ?? poseMm(crank, 60)!;
+
+/** The end poses on show inside "Show the rule" (station.ts endPoses), as poses of the chain from the same poseMm as the live parts. */
+export function ghostPoses(crank: CrankMm | number): readonly (BeamPose & EndPose)[] {
+  return endPoses(crank).flatMap(e => { const p = poseMm(crank, e.deg); return p ? [{ ...e, ...p }] : []; });
+}
+/** The path of the rod pin B about the beam pivot D, as scene angles (radians, counter-clockwise from +x): from one end of the beam's swing to the other. From the model's beam range. */
+export function swingArc(crank: CrankMm | number): { readonly from: number; readonly to: number } {
+  const r = beamRange(crank);
+  return { from: r.min * DEG + BEAM.rho, to: r.max * DEG + BEAM.rho };
+}
 
 export type PartId = 'crank' | 'rod' | 'beam' | 'frame';
 export interface PartLabel {

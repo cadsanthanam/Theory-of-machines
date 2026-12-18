@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, limitBeamDeg, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, endPoses, endsLine, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, limitBeamDeg, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
 import type { CrankMm, StationSnapshot } from '../station';
 import { queryAt } from '../model';
+import { BEAM, ghostPoses, poseMm, swingArc } from '../beamView';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
 /** Turn the handle the way a learner does: steps of 10 degrees (or toward a limit) many times. */
@@ -213,5 +214,57 @@ describe('guess and sentences', () => {
   });
   it('toggles the rule display', () => {
     expect(apply(startSnapshot, toggleRule(startSnapshot)).rule).toBe(true);
+  });
+});
+
+describe('the end poses kept on show inside Show the rule (plan item P2-3)', () => {
+  const cross = (u: readonly [number, number], v: readonly [number, number]) => u[0] * v[1] - u[1] * v[0];
+  // Reference values worked outside the code (Python, double precision) from the triangle O, B, D with OB = rod + crank and |rod - crank|.
+  const reference: Record<number, { stretched: number; folded: number }> = { 30: { stretched: 360 - 48.1897, folded: 180 - 60 }, 40: { stretched: 360 - 44.0486, folded: 180 - 53.5764 } };
+  it('for a crank that turns fully: the two poses with crank and rod in one line, which are the two ends of the beam\u2019s swing', () => {
+    for (const c of [30, 40] as const) {
+      const ends = endPoses(c), range = beamRange(c);
+      expect(ends.map(e => e.kind)).toEqual(['stretched', 'folded']);
+      expect(ends[0]!.deg).toBeCloseTo(reference[c]!.stretched, 3); expect(ends[1]!.deg).toBeCloseTo(reference[c]!.folded, 3);
+      for (const e of ends) {
+        const q = queryAt(inputOf(c), e.deg * DEG), A = q.A!, B = q.B!;
+        expect(q.status).toBe('valid');
+        expect(Math.abs(cross(A, [B[0] - A[0], B[1] - A[1]])) / (c * ROD_MM)).toBeLessThan(1e-9); // O, A and B in one line
+        expect(Math.hypot(B[0], B[1])).toBeCloseTo(e.kind === 'stretched' ? ROD_MM + c : ROD_MM - c, 9);
+      }
+      // the beam is at the two ends of its sampled range there, and nowhere beyond them
+      const at = ends.map(e => beamDeg(c, e.deg)!);
+      expect(Math.max(...at)).toBeCloseTo(range.max, 3); expect(Math.min(...at)).toBeCloseTo(range.min, 3);
+      expect(Math.max(...at) - Math.min(...at)).toBeGreaterThanOrEqual(range.swing - 1e-9);
+    }
+  });
+  it('for the crank that cannot: the model\u2019s two exact limits, where rod and beam are in one line', () => {
+    const ends = endPoses(60), arc = arcOf(60);
+    expect(ends.map(e => e.kind)).toEqual(['stop', 'stop']);
+    if (arc.full) throw new Error('the 60 mm crank must not turn fully');
+    expect(ends[0]!.deg).toBeCloseTo(arc.from - 0.01, 9); expect(ends[1]!.deg).toBeCloseTo(arc.to - 360 + 0.01, 9);
+    expect(ends[1]!.deg).toBeCloseTo(135.951374, 5); expect(ends[0]!.deg).toBeCloseTo(360 - 135.951374, 5); // acos((60^2 + 80^2 - 130^2) / (2 x 60 x 80))
+    for (const e of ends) {
+      const q = queryAt(inputOf(60), e.deg * DEG), A = q.A!, B = q.B!;
+      expect(q.status).toBe('event-limited');
+      expect(Math.abs(cross([B[0] - A[0], B[1] - A[1]], [FRAME_MM - B[0], -B[1]])) / (ROD_MM * BEAM_MM)).toBeLessThan(1e-9); // A, B and D in one line
+      expect(Math.hypot(FRAME_MM - A[0], A[1])).toBeCloseTo(ROD_MM + BEAM_MM, 9);
+      expect(beamDeg(60, e.deg)!).toBeCloseTo(limitBeamDeg(60, e.deg), 6);
+    }
+  });
+  it('draws each ghost from the same pose as the live parts, and the amber arc over exactly the beam\u2019s range', () => {
+    for (const c of CRANKS) {
+      const ghosts = ghostPoses(c);
+      expect(ghosts).toHaveLength(2);
+      for (const g of ghosts) { const live = poseMm(c, g.deg)!; expect(g.a).toEqual(live.a); expect(g.b).toEqual(live.b); expect(g.beam).toBe(live.beam); }
+      const arc = swingArc(c), range = beamRange(c);
+      expect((arc.to - arc.from) / DEG).toBeCloseTo(range.swing, 9); expect(arc.from).toBeCloseTo(range.min * DEG + BEAM.rho, 12);
+    }
+  });
+  it('says what is in line, and gives the swing the outcome gives', () => {
+    expect(endsLine(30)).toBe('The faint engine stands at the two ends of the beam\u2019s swing. At both, the crank and the rod are in one line: stretched out at one end, folded over each other at the other. The amber arc at the beam\u2019s end is the path of the rod pin B: 52° of swing.');
+    expect(endsLine(40)).toContain('70° of swing');
+    expect(endsLine(60)).toBe('The faint engine stands at the two stops. At both, the rod and the beam are in one line, so the crank can go no further. The amber arc at the beam\u2019s end is the path of the rod pin B: 125° of swing.');
+    for (const c of CRANKS) expect(endsLine(c)).not.toMatch(/speed|fast|slow|force|time/i);
   });
 });

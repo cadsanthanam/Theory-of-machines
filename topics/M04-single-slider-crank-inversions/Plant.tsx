@@ -16,7 +16,7 @@ import environmentUrl from './assets/engine-house.hdr?url';
 import { EngineOverlay } from './PlantOverlay';
 import { LIGHT } from './engineView';
 import { engineSession, resetStation } from './plantStore';
-import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, strokeMm, toggleStroke, turnTo } from './station';
+import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, stepsLine, strokeMm, toggleStroke, turnTo } from './station';
 import { Stage } from './TrySliderCrank';
 import './lesson.css';
 
@@ -81,6 +81,7 @@ const Plant: PlantVisitComponent = () => {
       <h2>Show the stroke</h2>
       <p>The two ends of the travel are marked on the engine. Crank and rod in line, pointing out: <strong data-testid="stroke-out">{outerMm(crank)} mm</strong> from the crank pivot. Folded back: <strong data-testid="stroke-in">{innerMm(crank)} mm</strong>.</p>
       <p>Stroke: <strong data-testid="stroke-mm">{strokeMm(crank)} mm</strong>, which is 2 × {crank} mm.</p>
+      <p data-testid="stroke-ghosts">The faint crank, rod and piston stand at the two ends, so you can compare the moving parts with them as you turn. {stepsLine(crank)} <small>Draft wording, faculty review pending.</small></p>
       <details><summary>Show the equation</summary><p data-testid="stroke-equation">{equation(crank)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}

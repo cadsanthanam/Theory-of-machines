@@ -4,7 +4,7 @@
 // stations. Units: 1 unit = 100 mm in the scene; x right, y up, z toward the viewer, floor at y = 0. The clamp is drawn 6 times life size and seen from the side.
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
-import { DIMS, MM, pinsMm } from './station';
+import { DIMS, MM, OVER, pinsMm } from './station';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -46,6 +46,8 @@ export function poseScene(H: number, zMm = 0): PoseScene {
   const phi = Math.atan2(p.B[1] - A[1], p.B[0] - A[0]), gamma = Math.atan2(p.C[1] - p.B[1], p.C[0] - p.B[0]);
   return { a: toScene(A[0], A[1], zMm), b: toScene(p.B[0], p.B[1], zMm), c: toScene(p.C[0], p.C[1], zMm), d: toScene(0, 0, zMm), j: toScene(p.J[0], p.J[1], zMm), theta: p.theta, gamma, phi };
 }
+/** The pose kept on show as a faint clamp inside "Show dead centre" (plan item P2-3): the dead centre itself, handle at OVER degrees, from the same poseScene as the live parts. */
+export const ghostPose = (zMm = 0): PoseScene => poseScene(OVER, zMm);
 /** A point given in the arm's own frame (mm: x along the arm from D toward the jaw, y across it, positive to the arm's left) as a scene point at depth zMm. */
 export function armPoint(H: number, lx: number, ly: number, zMm = 0): Vec3 {
   const t = pinsMm(H).theta, c = Math.cos(t), s = Math.sin(t);

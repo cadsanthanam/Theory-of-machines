@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ENGINE, LABELS, LIGHT, VIEW, poseMm, project, toScene, verticalFov } from '../engineView';
+import { ENGINE, LABELS, LIGHT, VIEW, ghostPoses, poseMm, project, stepMarks, toScene, verticalFov } from '../engineView';
+import type { GhostPose } from '../engineView';
 import { queryAt } from '../model';
-import { CRANKS, DEG, inputOf } from '../station';
+import { CRANKS, DEAD_CENTRES, DEG, ROD_MM, STEP_DEG, innerMm, inputOf, outerMm, sliderMm } from '../station';
 
 describe('the fixed camera', () => {
   it('puts the point the camera looks at near the middle of the stage', () => {
@@ -58,4 +59,38 @@ describe('the labels', () => {
     }
   });
   it('has text that matches the model names', () => { expect(LABELS.find(l => l.id === 'crank')!.text).toContain('Crank OA'); expect(LABELS.find(l => l.id === 'rod')!.text).toContain('Rod AB'); });
+});
+
+describe('the ghost engine and the step ticks (plan item P2-3)', () => {
+  it('stands at the model\'s two dead centres for every crank: piston pin at rod + crank and rod - crank, at the angles the station counts as the ends', () => {
+    for (const c of CRANKS) {
+      const [out, inn] = ghostPoses(c) as [GhostPose, GhostPose];
+      expect(out.end).toBe('out'); expect(inn.end).toBe('in');
+      expect(out.deg).toBeCloseTo(DEAD_CENTRES.out, 9); expect(inn.deg).toBeCloseTo(DEAD_CENTRES.in, 9);
+      expect(out.x).toBeCloseTo(ROD_MM + c, 9); expect(inn.x).toBeCloseTo(ROD_MM - c, 9);
+      expect(out.x).toBeCloseTo(outerMm(c), 9); expect(inn.x).toBeCloseTo(innerMm(c), 9);
+    }
+  });
+  it('is the same pose the live parts take at that angle, with pivot, crank pin and piston pin in one line', () => {
+    for (const c of CRANKS) for (const g of ghostPoses(c)) {
+      const live = poseMm(c, g.deg);
+      expect(g.a[0]).toBe(live.a[0]); expect(g.a[1]).toBe(live.a[1]); expect(g.b[0]).toBe(live.b[0]); expect(g.b[1]).toBe(live.b[1]);
+      expect(Math.abs(g.a[0] * g.b[1] - g.a[1] * g.b[0])).toBeLessThan(1e-9); // cross product of OA and OB: zero when in line
+      expect(Math.hypot(g.a[0], g.a[1])).toBeCloseTo(c, 9); expect(Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1])).toBeCloseTo(ROD_MM, 9);
+    }
+  });
+  it('bounds the live piston pin: no crank angle puts it outside the two ghosts', () => {
+    for (const c of CRANKS) { const [out, inn] = ghostPoses(c) as [GhostPose, GhostPose]; for (let d = 0; d <= 360; d += 1) { const x = poseMm(c, d).x; expect(x).toBeLessThanOrEqual(out.x + 1e-9); expect(x).toBeGreaterThanOrEqual(inn.x - 1e-9); } }
+  });
+  it('puts a tick at the model\'s piston pin for every 30 degrees from the outer end to the inner end', () => {
+    for (const c of CRANKS) {
+      const marks = stepMarks(c);
+      expect(marks.map(m => m.deg)).toEqual([0, 30, 60, 90, 120, 150, 180]); expect(STEP_DEG).toBe(30);
+      for (const m of marks) expect(m.x).toBeCloseTo(sliderMm(c, m.deg), 9);
+      expect(marks[0]!.x).toBeCloseTo(outerMm(c), 9); expect(marks[6]!.x).toBeCloseTo(innerMm(c), 9);
+      for (let i = 1; i < marks.length; i++) expect(marks[i]!.x).toBeLessThan(marks[i - 1]!.x); // moving in all the way
+      // independent of the code path: x = r cos q + sqrt(l^2 - r^2 sin^2 q)
+      for (const m of marks) expect(m.x).toBeCloseTo(c * Math.cos(m.deg * DEG) + Math.sqrt(ROD_MM ** 2 - (c * Math.sin(m.deg * DEG)) ** 2), 9);
+    }
+  });
 });

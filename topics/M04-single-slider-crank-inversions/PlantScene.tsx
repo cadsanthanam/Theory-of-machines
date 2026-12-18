@@ -14,8 +14,8 @@ import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
-import { ENGINE, VIEW, poseMm, toScene, HOME } from './engineView';
-import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry, markGeometry, pistonParts, rimGeometry, rodBeamGeometry, rodEndGeometry, shaftGeometry, spokeGeometry, ROD } from './geometry';
+import { ENGINE, VIEW, ghostPoses, poseMm, stepMarks, toScene, HOME } from './engineView';
+import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry, markGeometry, pistonParts, rimGeometry, rodBeamGeometry, rodEndGeometry, shaftGeometry, spokeGeometry, tickGeometry, ROD } from './geometry';
 import { engineSession } from './plantStore';
 import { DEG, ROD_MM, innerMm, outerMm, turnTo } from './station';
 import type { CrankMm } from './station';
@@ -38,6 +38,9 @@ const material = {
   knob: grained({ color: '#FACC15', metalness: 0.1, roughness: 0.45 }, 0.3),
   cut: { color: '#C81E14', metalness: 0, roughness: 0.45 },
   mark: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5 },
+  // The ghost engine at a dead centre: see-through, unlit, in the marker colour. It writes no depth and is pushed a hair back, so where the live part stands
+  // in the same place the live part is what shows.
+  ghost: { color: '#F59E0B', transparent: true, opacity: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 },
 } as const;
 const SPOKES = [0, 1, 2, 3, 4].map(k => (k * 2 * Math.PI) / 5);
 
@@ -62,17 +65,21 @@ function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
     arm: armGeometry(armLength), rim: rimGeometry(), spoke: spokeGeometry(), hub: hubGeometry(), shaft: shaftGeometry(-0.9, ENGINE.armZ + 0.3, 0.36), cap: shaftGeometry(ENGINE.armZ + 0.15, ENGINE.armZ + 0.3, 0.5),
     pin: shaftGeometry(ENGINE.armZ - 0.1, 0.34, 0.3), knob: knobGeometry(KNOB.z),
     beam: rodBeamGeometry(rodLength - 0.6), big: rodEndGeometry(ROD.bigR, ROD.bigHole), small: rodEndGeometry(ROD.smallR, ROD.smallHole), bigBush: bushingGeometry(ROD.bigHole + 0.1, 0.3), smallBush: bushingGeometry(ROD.smallHole + 0.1, 0.18),
-    piston: pistonParts(), mark: markGeometry(),
+    piston: pistonParts(), mark: markGeometry(), tick: tickGeometry(),
     bar: gaugeGeometry(Math.max((outerMm(crank) - innerMm(crank)) * ENGINE.k, 0.1)),
   }), [armLength, rodLength, crank]);
   useEffect(() => () => {
-    const list = [g.arm, g.rim, g.spoke, g.hub, g.shaft, g.cap, g.pin, g.knob, g.beam, g.big, g.small, g.bigBush, g.smallBush, g.mark, g.bar, g.piston.skirt, g.piston.crown, g.piston.pin, ...g.piston.rings, ...g.piston.cut];
+    const list = [g.arm, g.rim, g.spoke, g.hub, g.shaft, g.cap, g.pin, g.knob, g.beam, g.big, g.small, g.bigBush, g.smallBush, g.mark, g.tick, g.bar, g.piston.skirt, g.piston.crown, g.piston.pin, ...g.piston.rings, ...g.piston.cut];
     list.forEach(x => x.dispose());
   }, [g]);
   useEffect(() => {
     root.current?.traverse(node => { const m = node as ThreeMesh; if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
   }, [crank]);
   const xIn = toScene(innerMm(crank), 0)[0], xOut = toScene(outerMm(crank), 0)[0];
+  // On request only: the chain at both dead centres and the piston pin at equal steps of crank angle, all from the model (engineView.ts).
+  const ghosts = useMemo(() => ghostPoses(crank).map(p => ({ end: p.end, turn: p.deg * DEG, a: toScene(p.a[0], p.a[1]), b: toScene(p.b[0], p.b[1]) })), [crank]);
+  const ticks = useMemo(() => stepMarks(crank).slice(1, -1).map(m => toScene(m.x, 0)[0]), [crank]);
+  const { gl } = useThree();
 
   useFrame(() => {
     const snap = feed.get(), pose = poseMm(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
@@ -81,6 +88,8 @@ function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
     if (rod.current) { rod.current.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ENGINE.rodZ); rod.current.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); }
     if (piston.current) piston.current.position.set(b[0], b[1], 0);
     if (gauge.current) gauge.current.visible = snap.stroke;
+    const shown = snap.stroke ? String(ghosts.length) : '0';
+    if (gl.domElement.dataset.ghosts !== shown) gl.domElement.dataset.ghosts = shown; // for the tests: how many ghost poses are on show
   });
   const O = toScene(0, 0);
   return <group ref={root}>
@@ -114,6 +123,21 @@ function Machine({ crank, feed }: { crank: CrankMm; feed: EngineFeed }) {
     <group ref={gauge} visible={false}>
       <mesh geometry={g.bar} position={[(xIn + xOut) / 2, ENGINE.o.y - 2.9, 0.9]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>
       {[xIn, xOut].map(x => <mesh key={x} geometry={g.mark} position={[x, ENGINE.o.y - 0.5, 0.9]} scale={[1, 1.35, 1]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>)}
+      {/* the piston pin at every 30 degrees of crank between the two ends: short ticks standing on the bar */}
+      {ticks.map(x => <mesh key={x} geometry={g.tick} position={[x, ENGINE.o.y - 2.9 + 0.2, 0.9]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>)}
+      {/* the ghost engine: crank arm, rod and piston standing at each dead centre, so the two ends stay in view while the live parts move between them */}
+      {ghosts.map(p => <group key={p.end}>
+        <mesh geometry={g.arm} position={[O[0], O[1], ENGINE.armZ + 0.02]} rotation={[0, 0, p.turn]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        <group position={[(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2, ENGINE.rodZ]} rotation={[0, 0, Math.atan2(p.b[1] - p.a[1], p.b[0] - p.a[0])]}>
+          <mesh geometry={g.beam} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+          <mesh geometry={g.big} position={[-rodLength / 2, 0, 0]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+          <mesh geometry={g.small} position={[rodLength / 2, 0, 0]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        </group>
+        <group position={[p.b[0], p.b[1], 0]}>
+          <mesh geometry={g.piston.skirt} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+          <mesh geometry={g.piston.crown} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        </group>
+      </group>)}
     </group>
   </group>;
 }
