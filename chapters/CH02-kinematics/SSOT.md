@@ -262,7 +262,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | FK-15 | Which textbook's notation and terms the students are examined on (letters of the diagram points, pole o and o', names of the dead centres). The first review asks this first; the second names two textbooks. None was opened here | Notation everywhere; with FK-2 and FK-7 |
 | FK-16 | The plain-word definitions (KF11), the part names (KF2), the "Where it is used" sentences (KF10) and the wording of the dot lesson (KF1) | Release of any K station |
 
-**Owner decisions still open:** KD-9 (build each station in 2D first and model one rig for review before the other four), KD-10 (bench walk order 2.2, 2.1, 2.3, 2.4, 2.6, 2.5, 2.7 with display order unchanged), KD-11 (whether the bench could come before the Experiment; the plan recommends not now). Statements in section 3 that depend on them (KS5, 7.2 of the plan) are proposals until they are decided.
+**Owner decisions of 18 December 2026, 16:16 UTC (delegated to the assistant, closed on the plan's recommendations):** KD-9 yes (build each station in 2D first and model one rig for review before the other four), KD-10 yes (bench walk order 2.2, 2.1, 2.3, 2.4, 2.6, 2.5, 2.7 as a hint and walk order only; display order unchanged), KD-11 not now (the tab order stays). No owner decision is open in this file; the faculty items FK-1 to FK-16 are open and gate publishing, not building.
 
 **Not verified:** the colour values of KV1, the learning-design advice behind 3.6, the textbook names and terms, every size and frame-rate figure (none was measured), the five-student results (none exist).
 
@@ -296,7 +296,7 @@ KD-4 fell away with KD-2.
 
 **C10.1 Build order.** K01, K02, K05, K06, K04, K03, K07, each as one topic vertical slice under master Q3 and Q4 (one topic at a time), after the chapter's own shared parts: arrow kit and diagram view (CK-2), construction kit (CK-3), strobe bench kit (CK-4). The 42-item pull request sequence, with sizes and what each waits on, is in the plan, section 8.2.
 
-**C10.2 Waits.** No implementation of any K topic starts before: this file is approved; AM-K1 is adopted; the owner gives an explicit go-ahead for Chapter 2 (none has been given); the Chapter 1 gate recorded in `docs/STATUS.md` permits it; the M05 turning convention (Chapter 1 audit A-13) is closed for K03 and K07; reference devices exist for the frame-rate and legibility checks (X-4).
+**C10.2 Waits.** No implementation of any K topic starts before: this file is approved; AM-K1 is adopted; the owner gives an explicit go-ahead for Chapter 2 (given 18 December 2026, 16:16 UTC: "proceed with chapter 2 build"; the first code is K01 slice b); the assistant reads that go-ahead, with the delegated decisions, as covering the build of K01, K02, K05, K06 and K04 on this draft SSOT, not as approval of this file or of AM-K1 (not needed before K04, because master Q3 already places K01, K02, K05 and K06 before D01), and not as release; the Chapter 1 gate recorded in `docs/STATUS.md` permits it; the M05 turning convention (Chapter 1 audit A-13) is closed for K03 and K07; reference devices exist for the frame-rate and legibility checks (X-4).
 
 **C10.3 Student evidence.** The first five-student test (Q11) is on K01 before K02 to K07 are built.
 

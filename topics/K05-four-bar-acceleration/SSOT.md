@@ -236,7 +236,7 @@ Expected values are computed by `reference/ch02_reference.py`, never by the appl
 | K05-F12 | K05-W2: 50/120/100/150 mm, 45°, 8 rad/s, open | a_A 3.2; a_B 4.51 (toward pivot 0.0963, along path 4.5); relative toward A 1.02, across coupler 2.5 m/s²; α3 +20.9, α4 +45 rad/s² | `ch02_reference.py` | Solved problem answer (KM3) |
 | K05-F13 | K05-P1: as W2 with α2 = 20 rad/s², open | a_A 3.35; a_B 4.75 (toward pivot 0.0963, along path 4.75); relative toward A 1.02, across coupler 1.63 m/s²; α3 +13.6, α4 +47.5 rad/s² | `ch02_reference.py` | Solved problem answer (KM3) |
 | K05-F14 | K05-P2: 40/110/80/120 mm, 70°, 12 rad/s, open | a_A 5.76; a_B 4.29 (toward pivot 1.75, along path 3.91); relative toward A 0.371, across coupler 3.87 m/s²; α3 +35.2, α4 +48.9 rad/s² | `ch02_reference.py` | Solved problem answer (KM3) |
-| K05-F15 | Four-bar 40/30/50/60 mm, open, crank 104.4775° (coupler and rocker in one line) | status `singular`; same determinant as K01-F18 | Determinant zero, `ch02_reference.py` | Singular |
+| K05-F15 | Four-bar 40/30/50/60 mm, open, crank arccos(-1/4) = 104.4775° (taken exactly, not rounded; coupler and rocker in one line) | status `singular`; same determinant as K01-F18 | Determinant zero, `ch02_reference.py` | Singular |
 | K05-F16 | Four-bar 50/40/30/100 mm, crank 90° | status `infeasible` | No assembly, `ch02_reference.py`; M03 `[Repo]` | Boundary |
 | K05-F17 | Lengths 8, 60, 70, 80 mm | status `invalid-input` (M03 message) | M03 `validateInput` `[Repo]` | Invalid input and recovery |
 
