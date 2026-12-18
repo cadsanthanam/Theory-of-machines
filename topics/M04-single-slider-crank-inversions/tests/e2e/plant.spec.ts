@@ -210,8 +210,11 @@ test('M04 Plant station: no accessibility violations in 3D with the stroke open,
 });
 
 test('M04 Plant station: the lighting map falls back to the procedural room light if the house map fails',async({page})=>{
- await page.route('**/*.hdr',route=>route.abort());
+ // the light map is shipped gzipped as <name>.hdr-<hash>.gz (plan item P1-1); the count shows that the request was really made and stopped
+ let stopped=0;
+ await page.route(/\.hdr-[\w-]{8}\.gz$/,route=>{stopped+=1;return route.abort();});
  await page.goto(url);
+ await expect.poll(()=>stopped).toBe(1);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect(page.locator('canvas')).toHaveAttribute('data-environment','room');
  await expect(page.getByTestId('plant-question')).toBeVisible();

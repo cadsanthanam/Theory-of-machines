@@ -11,15 +11,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } fro
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { CanvasTexture, LinearSRGBColorSpace, Mesh as ThreeMesh, MeshStandardMaterial, Object3D, SRGBColorSpace, TextureLoader } from 'three';
 import type { BufferGeometry, Group, InstancedMesh, Texture } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { cslPose, cslRun } from './model';
 import { WHEEL, boltCircle, boltGeometry, bossGeometry, gearRimGeometry, hubGeometry, leverGeometry, pinGeometry, ramBodyGeometry, rodGeometry, slideBlockGeometry, toolHead, wayGeometry, wheelWebGeometry, yokeGeometry } from './geometry';
 import { getGrain } from '../../src/shared/plant/grain';
 import { HOME, K, VIEW, WINDOW, modelParams, pivotHeight } from './shaperView';
-import { Backdrop } from '../../src/shared/plant/stageParts';
+import { Backdrop, InflatingGLTFLoader } from '../../src/shared/plant/stageParts';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
-import castingUrl from './assets/shaper-casting.glb?url';
+import castingUrl from './assets/shaper-casting.glb?gz';
 import castingBaseUrl from './assets/shaper-casting-base.jpg?url';
 import castingOrmUrl from './assets/shaper-casting-orm.jpg?url';
 import plateUrl from './assets/machine-shop-plate.jpg?url';
@@ -67,7 +66,7 @@ function Bolts({ points, z, radius = 0.06 }: { points: ReadonlyArray<readonly [n
 
 /** The loaded casting: one material for the baked maps (albedo, and occlusion/roughness/metalness packed in one image), one mesh per selectable part. */
 function useCasting() {
-  const gltf = useLoader(GLTFLoader, castingUrl);
+  const gltf = useLoader(InflatingGLTFLoader, castingUrl); // the casting is shipped gzipped (plan item P1-1)
   const [base, orm] = useLoader(TextureLoader, [castingBaseUrl, castingOrmUrl]) as [Texture, Texture];
   const rung = useRung();
   const { gl } = useThree();

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
 import { entryClosure } from './entry-closure.mjs';
@@ -40,10 +40,13 @@ function walk(dir){
     if(e.isSymbolicLink())throw new Error('Symlink in build');
     if(e.isDirectory()){walk(p);continue;}
     const name=relative(root,p).split(sep).join('/');
-    const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2|hdr|jpg|glb))$/.test(name);
+    const common=/^(?:index\.html|build-info\.json|robots\.txt|third-party-notices\.txt|assets\/[A-Za-z0-9_.-]+\.(?:js|css|woff2|jpg)|assets\/[A-Za-z0-9_.-]+\.(?:glb|hdr)-[A-Za-z0-9_-]{8}\.gz)$/.test(name);
     const review=mode==='preview'&&(name==='.nojekyll'||name==='_headers'||Object.keys(legacy).some(x=>name==='review/m03/'+x));
     if(!common&&!review)throw new Error('Unexpected W2 build artifact '+name);
     const bytes=readFileSync(p);
+    // Castings and light maps are shipped gzipped by the build (vite.gz-assets.ts; plan item P1-1): a plain .glb or .hdr in dist fails above, and each
+    // gzipped one must inflate to what its name says, so a wrong file can never reach the stage.
+    if(name.endsWith('.gz')){const inner=gunzipSync(bytes),magic=/\.glb-[A-Za-z0-9_-]{8}\.gz$/.test(name)?'glTF':'#?';if(inner.subarray(0,magic.length).toString('latin1')!==magic)throw new Error('Gzipped plant asset is not what its name says '+name);}
     files.push({path:name,sha256:sha(bytes),bytes:bytes.length,gzipBytes:gzipSync(bytes).length});
   }
 }
@@ -62,9 +65,10 @@ const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f
 // open ONE station: all lazy JS/CSS (an upper bound: shared code is counted in full), the shared studio map, and that station's own files. The cap is unchanged;
 // only the way it is measured follows the stations (plant grand plan section 5). A plant asset that no station claims fails the build, so a new station registers here.
 // The cap is checked against the gzip size of each file (master SSOT Q2); a JPEG gains nothing from gzip. Q2 also asks for the actual transfer to be recorded:
-// servedStations is that record (text at gzip size, binary files at raw size, as the review host sends them; scripts/station-transfer.mjs). It is not a gate.
+// servedStations is that record (text at gzip size, binary files at their size on disk, as the review host sends them; scripts/station-transfer.mjs). It is not a gate.
+// Since plan item P1-1 the castings and light maps are gzipped by the build, so the two figures differ only by the lazy code counted in full and the studio map.
 const STATION_ASSETS={M01:['engine-'],M02:['fixture-'],M03:['beam-'],M04:['engine-'],M05:['machine-shop','shaper-casting'],M06:['drive-'],M07:['clamp-'],M08:['pivot-']};
-const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:hdr|jpg|glb)$/.test(f.path)&&!closure.has(f.path);
+const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:jpg|gz)$/.test(f.path)&&!closure.has(f.path);
 const sharedAsset=isShared;
 const plantFiles=files.filter(plantAsset);
 for(const f of plantFiles)if(!sharedAsset(f)&&!Object.values(STATION_ASSETS).some(ps=>ps.some(p=>baseName(f).startsWith(p))))throw new Error('Plant asset claimed by no station: '+f.path);

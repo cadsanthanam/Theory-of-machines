@@ -269,3 +269,42 @@ Checks, container only (Chromium with software WebGL): `npm run check` clean; un
 Not done, not claimed: the W0 spike of P1-3 (arrival time, release of textures on leaving a station, code loaded), whose results belong in the walk plan of pull request 66; any figure from a real device (the owner's device session, OI-12); station 2, which has no Play and therefore shows no figure; frames drawn while dragging or looking around, which are drawn on demand and are not measured.
 
 Next permissible action: owner review; then the owner opens two stations on each reference device, presses Play and reads the line (plan D.3).
+
+## Chapter 1 plan, phase 1: castings and light maps shipped compressed (P1-1) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan item P1-1 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (findings C-01, O-7). Owner decision 3 of the plan (the method) was not answered separately; this follows the plan's recommendation, gzip inside the file, and is a one-commit change to undo.
+
+Why. The review hosts compress text but send `.glb` and `.hdr` files as they are (checked on the live host on 18 December 2026), so a casting of 636,100 bytes that gzip brings to about 152,000 travelled at full size. Station 2 really transferred about 2.18 MB against a gzip-method figure of 1.61 MB.
+
+What changed. A build now gzips every casting and light map itself and the stage inflates them in the browser, whatever the host does.
+- Build: `vite.gz-assets.ts`, a small Vite plugin for imports that end in `?gz`. In a build it emits the file gzipped at level 9 as `assets/<name>.glb-<hash>.gz` (or `.hdr-<hash>.gz`); on the dev server and in unit tests the import gives the plain file. The source files in the repository are unchanged, so every recorded asset hash holds (`PROVENANCE.md` files untouched).
+- Browser: `src/shared/plant/inflate.ts`. The first bytes decide, not the file name: gzip data is inflated, anything else is used as it is (the dev server, or a host that already undid the compression). The browser's own `DecompressionStream` does the work where it exists; otherwise the inflate routine that ships with three.js (`three/addons/libs/fflate.module.js`) is loaded, only then. No new dependency.
+- Loaders: `InflatingGLTFLoader` (`stageParts.tsx`) fetches, inflates and hands the bytes to three.js's own `GLTFLoader.parse`; the light map goes through `HDRLoader.createDataTexture`. A failed download is reported as before, so the room light or the still images take over as before.
+- Gate: `scripts/verify-dist.mjs` no longer accepts a plain `.glb` or `.hdr` in `dist`, and checks that every gzipped one inflates to what its name says. The 2 MiB cap and its gzip method (master Q2) are unchanged. `scripts/station-transfer.mjs` reads the new names.
+
+Measured, preview build, bytes (before is a build of `5946f82`, after is this change):
+
+| Station | `servedStations` before | after | less | `gzipStations` (the capped figure) before | after |
+|---|---|---|---|---|---|
+| M01 | 1,997,530 | 1,446,974 | 550,556 | 1,449,093 | 1,435,439 |
+| M02 | 2,181,440 | 1,627,398 | 554,042 | 1,607,226 | 1,598,277 |
+| M03 | 1,800,504 | 1,285,136 | 515,368 | 1,277,942 | 1,263,926 |
+| M04 | 1,997,530 | 1,446,974 | 550,556 | 1,449,093 | 1,435,439 |
+| M05 | 2,050,212 | 1,472,673 | 577,539 | 1,427,282 | 1,418,182 |
+| M06 | 1,309,562 | 1,037,700 | 271,862 | 1,017,605 | 1,012,879 |
+| M07 | 1,208,669 | 1,033,927 | 174,742 | 1,030,168 | 1,027,528 |
+| M08 | 1,183,558 | 973,781 | 209,777 | 960,132 | 957,000 |
+
+Both figures still count all lazy code in full (447,774 bytes, an upper bound; it grew by about 2.5 kB, the fallback inflate routine and the loader). The served figure and the capped figure are now within 4 percent of each other on every station. The plan's acceptance for P1-1 (station 2 falls by at least 400 KB as served, no new dependency) is met.
+
+The picture is the same. Each of the eight stations was opened from this build and from the live site (the old loaders) in the same Chromium with software rendering, and the two canvas images compared pixel by pixel at 818 by 511: no pixel differs on any station. This comparison also found the one place that needed a second change: station 5 loads its casting in its own scene file, not through the shared helper.
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 661 passed in the preview build and 661 in the production build (7 new in `tests/scaffold/plant-inflate.test.ts`: both inflate routes give back a real casting and a real light map byte for byte, plain data passes through, a missing file is an error, and a scan of the sources that no casting or light map is imported as a plain URL or handed to three.js's own fetching loaders); e2e, full preview run: 233 passed, 1 failed, 1 skipped (13.3 min); production build: 50 passed, 185 skipped. Two tests are new (`tests/scaffold/e2e/plant-gz.spec.ts`: the files arrive gzipped with no Content-Encoding and the station is drawn from them; the same with `DecompressionStream` removed, through the fallback). The one failure was a station 5 test that stops the light map by its file name, `**/*.hdr`, which the new name no longer matches. The same pattern stood in the other seven stations' tests, where it had stopped nothing and the test still passed, because the room light is on show for a moment before the map arrives. All eight now stop `<name>.hdr-<hash>.gz` and also prove that the request was made and stopped; re-run: 8 passed. The whole suite was not run a second time in the container after that correction to the tests; the pull request's pipeline runs it. On the development server, which serves the plain files, station 4 was opened and drew with its own light map.
+
+WebP textures (O-8), measured as an indication only, not adopted. Re-encoding the 21 station JPEG files (4,530,884 bytes together) with WebP gave 1,554,972 bytes at quality 80 and 2,803,058 at quality 90. This is not yet a basis for a decision: the files were re-encoded from JPEG and not from the lossless renders, the quality settings are not matched to the JPEGs', no picture was compared by eye, and the packed occlusion, roughness and metalness maps carry data, not colour, so loss shows differently there. If the owner wants it, the right test is to re-export from the Blender sources and compare each station by eye (plan O-8, owner decision 3).
+
+Not done, not claimed: mesh quantisation (not needed for the acceptance figure); Firefox, WebKit, any real device; a browser old enough to lack `DecompressionStream` was imitated by removing it in Chromium, not run for real; the time the inflate takes on a slow phone was not measured (in this container it is not noticeable; the frame-time line does not cover loading).
+
+Review fix after the merge into `development` (18 December 2026, found by the review bot on the sync pull request, confirmed before it was changed). The casting loader passed download errors on, but a file that arrived and was not a casting at all (a host's error page sent with status 200) made three.js's `parse` throw at once, and that was not passed on: the station stayed on "Loading 3D view" and did not fall back to its still images. three.js's own `GLTFLoader.load` guards against this and the first version of the loader had lost that guard. The loader now reports it as a load error, once. Tests that failed before the change: two unit tests (a web page in place of the casting, plain and gzipped) and one end-to-end test on station 4 (the still-image view appears, with its notice); two more unit tests cover a cut-off casting and cut-off gzip data, which were already reported. Checks: `npm run check` clean; unit tests 665 passed in each build mode; the three tests of `tests/scaffold/e2e/plant-gz.spec.ts` pass on a preview build; the full end-to-end suite was not re-run in the container for this change (the pipeline runs it). The light map path was read again: its faults were already caught, and the room light stays.
+
+Next permissible action: owner review; then P1-2 (owner decision 4) and the items that wait on owner decisions.

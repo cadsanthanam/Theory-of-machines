@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import type { BuildInfo } from './src/app/build-info';
+import { gzAssets } from './vite.gz-assets';
 const sha=(value:Buffer|string)=>createHash('sha256').update(value).digest('hex');
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 if(!/^[0-9a-f]{40}$/.test(commit)||(process.env.GITHUB_SHA&&process.env.GITHUB_SHA!==commit))throw new Error('Build commit mismatch');
@@ -17,7 +18,7 @@ const buildId=sha(JSON.stringify({commit,lockSha256,catalogueSha256,registrySha2
 const info:BuildInfo={commit,buildId,lockSha256,catalogueSha256,mode};
 export default defineConfig({
   base:'./',
-  plugins:[react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});}}],
+  plugins:[gzAssets(),react(),tailwindcss(),{name:'tomm-build-identity',generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(info,null,2)+'\n'});}}],
   define:{__TOMM_BUILD_INFO__:JSON.stringify(info)},
   build:{sourcemap:false,emptyOutDir:true}
 });
