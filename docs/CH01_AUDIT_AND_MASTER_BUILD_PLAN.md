@@ -324,6 +324,8 @@ Progress, 18 December 2026 (owner: "proceed with identified enhancements"): P0-1
 
 Not a pull request: the owner opens two stations on each reference device and sends the readout (OI-12).
 
+Progress, 18 December 2026: the frame-time readout of P1-3 is implemented (`src/shared/plant/frameStats.ts`; the line is under More on every station's 3D views, in the preview build). It measures while the machine runs on Play, when the stage draws every frame; station 2 has no Play and shows no figure. The W0 spike of P1-3 (arrival time, release of textures on leaving, code loaded) is not done: its results belong in `docs/PLANT_WALK_PLAN.md`, which is in pull request 66 and not yet on `development`. P1-1 and P1-2 wait on owner decisions 3 and 4.
+
 ### D.4 Phase 2: hands on the machine
 
 Progress, 18 December 2026: P2-1 is implemented, and P2-2 on stations 1, 2, 3, 7 and 8. Station 6 is left out: its input hub is hidden behind the middle disc from the station's camera, so it needs a visible grip on the input side first. The record is in `docs/STATUS.md`. The table below is the plan as audited. P2-3 is implemented on stations 4, 3 and 7 (ghost poses, the 30 degree ticks, the rod pin's path, the rate bar), each inside its "Show the ..." panel; the marks on station 5's ram are left to P2-5, which rebuilds that station's loop and waits on owner decision 6. The "equal-time marks" of the table are built as equal steps of crank angle, since no station has time or speed (PV14). P2-4 is implemented on stations 1 to 4 and 6 to 8: a tap is matched on the stage against each part's reach (a pure function in `src/shared/plant/picking.ts`, no hit meshes in the scene), the keyboard route is a list in More, and on station 1 the tap chooses the joint.
