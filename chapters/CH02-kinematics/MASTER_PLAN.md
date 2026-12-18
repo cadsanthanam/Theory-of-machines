@@ -1,6 +1,6 @@
 # Chapter 2 master plan: Kinematics, velocity and acceleration (K01 to K07)
 
-Draft 1.1 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 records the owner's decision KD-1 and changes nothing else
+Draft 1.2 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 recorded the owner's decision KD-1. Draft 1.2 records the owner's decision KD-2 (no whole machines; section 0.5) and puts the Plant visit parts on hold; no number, objective or Experiment activity is changed
 
 This document plans Chapter 2 topic by topic: what each topic teaches, what the learner does in the Experiment tab and in the Plant visit, which numbers appear, how each is checked, and the order of the build. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: `development` at `86cbdc5` (18 December 2026).
 
@@ -22,11 +22,31 @@ This document plans Chapter 2 topic by topic: what each topic teaches, what the 
 
 **0.4 What this plan does not do.** It writes no lesson text for release, builds nothing, and approves nothing. Wording shown in quotation marks is draft `[New]` wording so that nothing is left to be invented during the build; faculty may change every sentence.
 
+**0.5 Owner direction of 18 December 2026 (13:29 UTC): basic mechanisms only.** The owner decided KD-2 against this plan's recommendation. The Chapter 2 Plant visit is **not** to show the whole Chapter 1 machines, because the entire machine may dilute the core ideas of velocity and acceleration. It is to be a **new experience built on the basic mechanisms only**: pedagogically the best available, technically accurate, best in class for interface and experience, and simple, planned topic by topic. Before the replan the owner wants suggestions from other AI systems; the self-contained prompt for that is [`OUTSIDE_REVIEW_PROMPT.md`](OUTSIDE_REVIEW_PROMPT.md). What the new Plant visit is (a bay of bare rigs, a second 2D experience, or something else) is **open**; this draft proposes nothing in its place, so that the outside answers are not steered.
+
+Until the replan, read the rest of this document as follows.
+
+| Part | State after the owner's direction |
+|---|---|
+| Topics K01 to K07, their order, objectives, wrong ideas, science, sign convention (headings 1 to 6 of each topic in section 6) | Stand |
+| Section 1: the paragraph "The one design decision that shapes everything" and the column "Machine (existing station)" | **Superseded** |
+| Section 3, the six design principles | Stand as positions to be tested; read "machine" as "mechanism". They are item 8 of the outside prompt, offered for criticism |
+| Preset link lengths, declared speeds and every `[Derived]` number | Stand. They are properties of the mechanism (four-bar 30/60/70/80 mm, slider-crank 40/140 mm, crank and slotted lever 200/100/180/270 mm), not of the machine that was drawn around it. Read "beam engine", "engine", "shaper" and "toggle clamp" in a table of numbers as the name of that mechanism's preset. KD-7 (speeds) is still open |
+| Experiment activities (heading 7 of each topic), solved problems, assessment blueprint, recap | Stand. The Experiment was already the bare mechanism in 2D |
+| Rules KN, KV, KC, KM; KS2 to KS6; quality bar (section 9) | Stand as proposals; KS2, KS5 and KS6 are re-read in the replan |
+| Rule KS1 (second visit, same machines) | **Superseded** |
+| Plant visit tables (heading 8 of each topic): the "Machine" row and every sentence that names a machine or a machine part (beam, piston, ram, handle, jaw) | **On hold.** The question, the wrong idea and the numbers stand; the scene, the action and the wording are replanned on the basic mechanism |
+| Chapter level 7.2 (order by machine), 7.3 (plant map row "Second visit"), 7.4 (transfer budget equal to the machine's) | **Superseded**; KD-4 falls away |
+| Build sequence: dependencies X-1, X-3 and X-5, pull request CK-4, the station slices (e) and CK-40 | **On hold.** They were sized for overlays on existing scenes. A new scene per mechanism is new work that is not estimated here |
+| Risks (section 10) that concern reused machines | To be rewritten in the replan |
+
+Next step: the owner collects outside answers with the prompt; each claim in them is checked against `reference/ch02_reference.py`; then section 4.4, heading 8 of each topic, and sections 1, 7 and 8 are rewritten topic by topic.
+
 ## 1. The chapter in one page
 
 **The chapter's question.** Chapter 1 asked "how does it move?". Chapter 2 asks "**how fast, and how quickly does that change?**" for the same machines.
 
-**The one design decision that shapes everything.** The learner goes back to machines already met in Chapter 1 and this time carries instruments: an arrow that shows a point's velocity, and later a second arrow that shows its acceleration. No new machine has to be understood first, so all attention goes to the new idea. The same four machines carry all seven topics.
+**The one design decision that shapes everything.** *Superseded by the owner's decision of 18 December 2026 (section 0.5): no whole machines. Kept for the record.* The learner goes back to machines already met in Chapter 1 and this time carries instruments: an arrow that shows a point's velocity, and later a second arrow that shows its acceleration. No new machine has to be understood first, so all attention goes to the new idea. The same four machines carry all seven topics.
 
 | No. | ID | Title `[Repo]` | The learner's question `[New]` | Machine (existing station) | The one idea | The wrong idea it removes `[Memory]` |
 |---|---|---|---|---|---|---|
@@ -142,7 +162,7 @@ The sliding velocity and sliding acceleration of K03 and K07 use the velocity an
 
 ### 4.4 Stations (changes to PV1 to PV15)
 
-**KS1. Second visit, same machines.** A K station is an existing Chapter 1 machine with a new overlay. It reuses that machine's scene, casting, room plate and environment files without change, as station 1 already reuses the engine of station 4 (`topics/M01-links-joints/Plant.tsx:15-18` `[Repo]`). A K station adds no casting, texture or room file.
+**KS1. Second visit, same machines.** *Superseded by the owner's decision of 18 December 2026 (section 0.5): no whole machines. Kept for the record.* A K station is an existing Chapter 1 machine with a new overlay. It reuses that machine's scene, casting, room plate and environment files without change, as station 1 already reuses the engine of station 4 (`topics/M01-links-joints/Plant.tsx:15-18` `[Repo]`). A K station adds no casting, texture or room file.
 
 **KS2. Instruments.** Three overlay parts, built in code: an arrow at a point (KV1 to KV3), a hold mark that keeps the largest value seen so far in the present case, and a pair of ticks on the crank circle where a chosen quantity is zero. They are annotations, not machine parts, so R3 (real part shapes) does not apply to them; they are never drawn so as to look like part of the machine.
 
@@ -802,7 +822,7 @@ Over one turn the Coriolis part is zero at 90°, 210°, 270° and 330°. Its ext
 | Second visit | The seven stations, one Next control |
 | Read the arrows | One item per topic (heading 11): four candidate arrows on a station machine, one correct, unmarked, free retry |
 
-**7.2 Order of the second visit** (decision KD-4). Recommended: by machine, so each machine is loaded once and the acceleration question follows the velocity question on the same machine.
+**7.2 Order of the second visit** (decision KD-4). *Superseded, with 7.3 and 7.4, by section 0.5.* Recommended: by machine, so each machine is loaded once and the acceleration question follows the velocity question on the same machine.
 
 | Stop | Machine | Stations in order |
 |---|---|---|
@@ -836,7 +856,7 @@ No effort estimates in time are given; none can be supported. Size: S one file g
 | # | Pull request | Size | Waits on | Verification |
 |---|---|---|---|---|
 | CK-0 | This plan and the reference run | S | - | Reference script run; numbers cross-checked |
-| CK-1 | Chapter SSOT `chapters/CH02-kinematics/SSOT.md` from section 4; status pointer | S | Owner decisions KD-2 to KD-7 (KD-1 is decided) | Document review |
+| CK-1 | Chapter SSOT `chapters/CH02-kinematics/SSOT.md` from section 4; status pointer | S | Owner decisions KD-3, KD-5, KD-6, KD-7 and the replan of section 0.5 (KD-1 and KD-2 are decided; KD-4 falls away) | Document review |
 | CK-2 | Arrow kit and diagram view (section 5) | L | CK-1 | Unit: arrow length and direction against input to 0.5° and 1 px; Collect the arrows preserves each vector; reduced motion; contrast in both themes |
 | CK-3 | Construction kit | L | CK-1 | Unit: KC4 marking on synthetic constructions; keyboard route end to end; axe |
 | CK-4 | Instruments for stations | M | CK-2 | Harness test as `tests/plant/`: arrow follows a moving anchor; Poster rung shows the same vectors |
@@ -895,9 +915,9 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | ID | Decision | Recommendation |
 |---|---|---|
 | KD-1 | Is Chapter 2 the Kinematics family, K01 to K07? | **Decided: yes** (owner, 18 December 2026, decision card in the project thread). It was the recommendation: it is how the repository is already organised |
-| KD-2 | Second visit to the same four machines, with no new machine? | Yes. Lowest cost, and attention goes to the new idea. A new hero can be added later per station (PV13) |
+| KD-2 | Second visit to the same four machines, with no new machine? | **Decided: no** (owner, 18 December 2026, 13:29 UTC). No whole machines; a new experience on the basic mechanisms only (section 0.5). The recommendation here was yes and is withdrawn |
 | KD-3 | Finish K01 to K07 before D01 to D03, or keep master Q3's interleaving? | Finish the chapter first; needs a one-line queue amendment in the master |
-| KD-4 | Second-visit order by machine (7.2) or by topic number? | By machine |
+| KD-4 | Second-visit order by machine (7.2) or by topic number? | Falls away with KD-2. The order of the new visit is part of the replan |
 | KD-5 | A five-student test per topic as part of "done" (Q11)? | Yes, starting with K01 before the other six are built |
 | KD-6 | K07 prerequisites K03 and K05, replacing K02 and K05? | Yes |
 | KD-7 | Declared speeds 10 rad/s (beam engine), 100 rad/s (engine), 30 rev/min (shaper)? | Yes as drafts, pending FK-1 |
