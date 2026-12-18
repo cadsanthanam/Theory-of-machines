@@ -1,6 +1,6 @@
 # TOMM — Topic backlog (planning only)
 
-Revision 0.3 | All 52 entries carried forward from v0.1 §3; seed for metadata-only navigation scaffold under A3/Q4. No topic is approved or implemented by this list. R1/R2/R3 are priority groups, not batch release gates. N=notes coverage identified, P=prototype, E=extension or missing content; this is a provisional source classification, not a complete source audit. Formal syllabus approval pending. Topics may be added or reprioritized without duplicating the runtime registry.
+Revision 0.4 | 52 entries carried forward from v0.1 §3 plus M09 (Chapter summary, owner request 18 December 2026, draft); seed for metadata-only navigation scaffold under A3/Q4. No topic is approved or implemented by this list. R1/R2/R3 are priority groups, not batch release gates. N=notes coverage identified, P=prototype, E=extension or missing content; this is a provisional source classification, not a complete source audit. Formal syllabus approval pending. Topics may be added or reprioritized without duplicating the runtime registry.
 
 | ID / title | Source / priority | Interaction and outputs (candidate) | Learner task (candidate) |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Revision 0.3 | All 52 entries carried forward from v0.1 §3; seed for metadata-o
 | M06 Double-slider inversions | N(partial)+E/R2 | Elliptical trammel, Scotch yoke, Oldham coupling; trajectories and constraints | Predict locus and explain motion conversion |
 | M07 Special linkages | E/R3 | Watt, approximate/exact straight-line linkages, toggle and steering geometry | Compare path error and mechanical advantage |
 | M08 Mechanism synthesis | E/R3 | Two/three-position guided synthesis, candidate feasibility, workspace | Meet motion specification without singularity |
+| M09 Chapter summary: mechanisms at work | New/summary | Chapter map, full plant walk through stations 1 to 8, match the machine to its idea; summarises M01 to M08 tab by tab, no content of its own | Recall each topic's key idea and match each machine to it |
 | K01 Relative velocity: four-bar | N/R1 | Scaled space and velocity polygons, analytic vectors, angular velocities | Construct missing vector and calculate output speed |
 | K02 Slider-crank velocity | N/R1 | Position, velocity, rod angular speed, rubbing speed, point velocity | Solve source-style piston and pin problem |
 | K03 Compound linkage velocity | N/R2 | Six-bar/toggle/offset slider, vector constraints | Construct full polygon with correct direction |
@@ -57,4 +58,4 @@ Revision 0.3 | All 52 entries carried forward from v0.1 §3; seed for metadata-o
 | V04 Vibration isolation | E/R3 | Force/base excitation, transmissibility and isolation | Select stiffness/damping for a specified frequency band |
 | V05 Two-DOF vibration | E/R3 | Coupled masses, modal frequencies and shapes, absorber | Identify modes and antiresonance |
 
-**Counts:** 52 (12 first-priority, 29 core-completion candidates, 11 enrichment candidates). Scaffold every entry, then complete M01, M02, M03 in order (retain M03 as existing pilot); K01 and D01 validate graphical and advanced numerical workflows; no public topic may have unavailable required prerequisites unless equivalent refresher is included and approved. D/V share the Dynamics & vibrations family. Exact dependencies and required/core status are set in individual topic SSOTs.
+**Counts:** 53: the 52 original entries (12 first-priority, 29 core-completion candidates, 11 enrichment candidates) plus M09, the Chapter 1 summary (owner request of 18 December 2026; it carries no priority group). Scaffold every entry, then complete M01, M02, M03 in order (retain M03 as existing pilot); K01 and D01 validate graphical and advanced numerical workflows; no public topic may have unavailable required prerequisites unless equivalent refresher is included and approved. D/V share the Dynamics & vibrations family. Exact dependencies and required/core status are set in individual topic SSOTs.

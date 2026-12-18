@@ -3,8 +3,8 @@ import { catalogue,destinations,filterTopics,findTopic,groupTopics,hasPlantVisit
 import { sections } from '../../src/shared/catalogue';
 it('exposes all canonical topic-section paths exactly once',()=>{
   const routes=catalogue.flatMap(t=>sections.map(s=>topicPath(t.id,s)));
-  expect(routes.length).toBe(312);expect(new Set(routes).size).toBe(312);
-  expect(groupTopics(catalogue).map(g=>g.topics.length)).toEqual([8,7,7,5,8,17]);
+  expect(routes.length).toBe(318);expect(new Set(routes).size).toBe(318);
+  expect(groupTopics(catalogue).map(g=>g.topics.length)).toEqual([9,7,7,5,8,17]);
   expect(Object.keys(sectionLabels)).toEqual([...sections]);
 });
 it('searches titles and IDs case-insensitively without using candidate tasks',()=>{
@@ -15,7 +15,7 @@ it('searches titles and IDs case-insensitively without using candidate tasks',()
 });
 it('distinguishes only the authorized review from planned routes',()=>{
   expect(catalogue.every(t=>topicStatus(t,'production')==='Coming soon')).toBe(true);
-  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08']:['M03']);
+  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','M09']:['M03']);
   expect(reviewHref('solve')).toBe('./review/m03/#solve');
 });
 it('does not silently alias unknown topics or sections',()=>{
@@ -33,5 +33,5 @@ it('adds a Plant visit link after Experiment only where a station is declared',(
   expect(seven[3]).toEqual({key:'plant',label:'Plant visit',path:'/lab/M05/experiment?sub=plant'});
   expect(plantPath('M05')).toBe(seven[3]!.path);
   // Only the owner-authorised pilot station exists, and only in the preview build.
-  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08']:[]);
+  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','M09']:[]);
 });

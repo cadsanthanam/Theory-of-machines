@@ -1,0 +1,37 @@
+/* M09 Chapter summary: presentation only. Colours and spacing come from the shared tokens; no content or model lives here. */
+.summary-lesson{min-width:0}.summary-lesson .panel{margin-bottom:16px}
+.summary-draft{font-size:13px;line-height:19px;margin:12px 0 0}
+.summary-missing{margin:6px 0 0}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.summary-grid .panel{margin-bottom:0}
+.summary-grid h3,.summary-list h3,.chapter-map h3{margin:0 0 6px;font-size:17px;line-height:24px}
+.summary-grid p{margin:6px 0}
+.summary-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}.summary-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0}.summary-list p{margin:4px 0}
+.summary-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.chapter-map{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chapter-map li{display:flex;gap:12px;align-items:flex-start;margin:0}.chapter-map .map-body{min-width:0}.chapter-map p{margin:4px 0}.map-takeaway{font-weight:600}
+.chapter-map a,.summary-list a,.summary-grid a{display:inline-flex;align-items:center;min-height:44px}
+.map-number,.walk-number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--subtle,var(--stage));font-weight:700;flex:none}
+.map-number{background:var(--accent);color:var(--on-accent)}
+.recap-facts{display:grid;gap:8px;margin:8px 0}.recap-facts div{display:grid;gap:2px}.recap-facts dt{font-size:13px;font-weight:700;color:var(--muted)}.recap-facts dd{margin:0}
+.check-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}.check-list li{margin:0}.check-list label{display:block;font-weight:600;margin-bottom:6px}
+.check-list select{display:block;width:100%;min-height:44px;max-width:100%}.check-feedback{min-height:22px;margin:8px 0 0}
+.check-feedback[data-verdict=right]{color:var(--success)}
+/* the walk */
+.walk{min-width:0}.walk-map{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.walk-map li{margin:0}
+.walk-map a{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'n name' 'n status';gap:0 8px;align-items:center;min-height:56px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none}
+.walk-number{grid-area:n}.walk-name{grid-area:name;font-size:13px;line-height:17px;font-weight:600;overflow-wrap:anywhere}.walk-status{grid-area:status;font-size:12px;color:var(--muted)}
+.walk-here a{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.walk-done .walk-number{background:var(--success);color:var(--on-accent)}
+.walk-progress{margin:4px 0 12px;font-size:14px}
+.walk-head h2{margin:8px 0 4px;font-size:20px;line-height:28px}.walk-head h2:focus{outline:2px solid var(--accent);outline-offset:2px}
+.walk-nav{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.walk-nav .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media(max-width:900px){.walk-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.summary-grid,.chapter-map{grid-template-columns:minmax(0,1fr)}}
+/* On a phone the map is two rows of four numbered stops (names and state stay for screen readers; the heading below names the current one). */
+@media(max-width:700px){
+  .walk-map{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .walk-map a{display:grid;place-items:center;padding:4px 0;min-height:44px}
+  .walk-map .walk-name,.walk-map .walk-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
+@media print{.summary-lesson .actions,.summary-links{display:none}}

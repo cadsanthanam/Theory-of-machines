@@ -12,9 +12,9 @@ const sample=(id,status='draft',extra={})=>{
 };
 const manifestSource=m=>'export const metadata = '+JSON.stringify(m.metadata)+' as const;\nexport const load = () => import("./Lab");';
 describe('metadata-only catalogue',()=>{
-  it('preserves 52 unique IDs, exact counts, order and no candidate content',()=>{
-    expect(cat.length).toBe(52);
-    expect(Object.fromEntries(['M','K','G','C','F','D','V'].map(k=>[k,cat.filter(x=>x.id.startsWith(k)).length]))).toEqual({M:8,K:7,G:7,C:5,F:8,D:12,V:5});
+  it('preserves 53 unique IDs, exact counts, order and no candidate content',()=>{
+    expect(cat.length).toBe(53);
+    expect(Object.fromEntries(['M','K','G','C','F','D','V'].map(k=>[k,cat.filter(x=>x.id.startsWith(k)).length]))).toEqual({M:9,K:7,G:7,C:5,F:8,D:12,V:5});
     expect(cat[0].id).toBe('M01');expect(cat.at(-1).id).toBe('V05');
     for(const x of cat)expect(Object.keys(x).sort()).toEqual(['family','id','title']);
   });
@@ -53,8 +53,8 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  it('admits only owner-authorised draft topics (M01, M02, M03, M04, M05, M06, M07, M08) to the preview review build',()=>{
-    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M03','M04','M05','M06','M07','M08']);
+  it('admits only owner-authorised draft topics (M01 to M09) to the preview review build',()=>{
+    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M03','M04','M05','M06','M07','M08','M09']);
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
@@ -73,7 +73,7 @@ describe('metadata-only catalogue',()=>{
       mkdirSync(join(root,'topics/M01-test-m01'),{recursive:true});
       writeFileSync(join(root,'TOPICS.md'),source);
       writeFileSync(join(root,'topics/M01-test-m01/topic.ts'),manifestSource(sample('M01')));
-      expect(generate(root)).toEqual({catalogueCount:52,eligibleCount:0,mode:'production'});
+      expect(generate(root)).toEqual({catalogueCount:53,eligibleCount:0,mode:'production'});
       const first=readFileSync(join(root,'src/course-catalogue.ts'),'utf8');
       expect(readFileSync(join(root,'src/topic-registry.ts'),'utf8')).not.toContain('topics/M01');
       generate(root);expect(readFileSync(join(root,'src/course-catalogue.ts'),'utf8')).toBe(first);

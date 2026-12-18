@@ -81,7 +81,7 @@ test('refined global navigation, focus and notebook preserve state',async({page}
  await page.setViewportSize({width:1366,height:768});
  await trigger.click();
  const search=page.getByRole('dialog',{name:'Search course topics'});
- await expect(search.getByRole('option')).toHaveCount(52);
+ await expect(search.getByRole('option')).toHaveCount(53);
  await search.getByRole('combobox').fill('G06');await expect(search.getByRole('option')).toHaveCount(1);
  await search.getByRole('combobox').press('Enter');await expect(page).toHaveURL(/#\/lab\/G06\/intro$/);
  await page.getByRole('button',{name:'Search topics'}).focus();

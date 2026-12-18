@@ -9,7 +9,7 @@ const sectionList=[['intro','Overview'],['concepts','Concepts'],['experiment','E
 for(const base of ['/','/Theory-of-machines/']){
   test('all 312 canonical section routes at '+base,async({page},testInfo)=>{
     test.setTimeout(180000);
-    expect(topics.length).toBe(52);
+    expect(topics.length).toBe(53);
     const errors:string[]=[],failed:string[]=[],external:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>failed.push(r.url()));
@@ -22,15 +22,15 @@ for(const base of ['/','/Theory-of-machines/']){
         await expect(page.getByTestId('current-section')).toHaveText(label);
         await expect(page.locator('.topic-head')).not.toContainText(new RegExp('\\b'+topic.id+'\\b'));
         await expect(page.locator('.topic-id')).toHaveCount(0);
-        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08'].includes(topic.id)?'Preview':'Coming soon');
-        if(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08'].includes(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
+        await expect(page.getByTestId('topic-status')).toHaveText(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08','M09'].includes(topic.id)?'Preview':'Coming soon');
+        if(build.mode==='preview'&&['M01','M02','M03','M04','M05','M06','M07','M08','M09'].includes(topic.id)){await expect(page.getByTestId('lesson-content')).toBeVisible();await expect(page.getByTestId('topic-placeholder')).toHaveCount(0);}else await expect(page.getByTestId('topic-placeholder').locator('input,button,select,textarea,canvas')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Learning sections'}).locator('a[aria-current="page"]')).toHaveText(label);
         checked++;
       }
     }
     await page.reload();
     await expect(page.getByTestId('current-section')).toHaveText('Recap');
-    expect(checked).toBe(312);
+    expect(checked).toBe(318);
     expect(errors).toEqual([]);expect(failed).toEqual([]);expect(external).toEqual([]);
     expect(await page.evaluate(()=>localStorage.length)).toBe(0);
     await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,checked,errors,failed,external}),contentType:'application/json'});
@@ -40,7 +40,7 @@ for(const base of ['/','/Theory-of-machines/']){
 test('catalogue search, history, legacy links, recovery and information pages',async({page})=>{
   await page.goto('/Theory-of-machines/#/topics');
   const main=page.getByRole('main');
-  await expect(main.locator('[data-topic-id]')).toHaveCount(52);
+  await expect(main.locator('[data-topic-id]')).toHaveCount(53);
   await main.getByLabel('Search topics').fill('G06');
   await expect(main.locator('[data-topic-id]')).toHaveCount(1);
   await main.locator('[data-topic-id=G06]').click();
