@@ -12,7 +12,7 @@ import { namePart, plantPick } from '../../src/shared/plant/partPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/fixture-bay.hdr?url';
+import environmentUrl from './assets/fixture-bay.hdr?gz';
 import { FixtureOverlay } from './PlantOverlay';
 import { LIGHT, partsFor } from './fixtureView';
 import { counted, poseOf } from './mechanisms';

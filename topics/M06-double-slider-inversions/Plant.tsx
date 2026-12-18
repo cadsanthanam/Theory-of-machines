@@ -12,7 +12,7 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/drive-house.hdr?url';
+import environmentUrl from './assets/drive-house.hdr?gz';
 import { DriveOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './driveView';
 import { driveSession, resetStation } from './plantStore';

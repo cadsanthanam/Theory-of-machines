@@ -13,7 +13,7 @@ import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/beam-house.hdr?url';
+import environmentUrl from './assets/beam-house.hdr?gz';
 import { BeamOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './beamView';
 import { beamSession, resetStation } from './plantStore';

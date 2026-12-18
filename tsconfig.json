@@ -32,6 +32,7 @@
     "topics/**/*.tsx",
     "tests/bootstrap/**/*.ts",
     "vite.config.ts",
+    "vite.gz-assets.ts",
     "vitest.config.ts",
     "playwright.config.ts",
     "tests/scaffold/**/*.ts",

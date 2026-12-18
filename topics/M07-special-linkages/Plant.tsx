@@ -13,7 +13,7 @@ import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/clamp-shop.hdr?url';
+import environmentUrl from './assets/clamp-shop.hdr?gz';
 import { ClampOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './clampView';
 import { clampSession, resetStation } from './plantStore';

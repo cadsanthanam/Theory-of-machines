@@ -18,7 +18,7 @@ import { BLADE, armGeometry, barGeometry, bladeGeometry, dotGeometry, gridGeomet
 import { BOARD, BOARD_ROT, HOME, VIEW } from './pivotView';
 import { pivotSession } from './plantStore';
 import { MM, caseOf, dragTurn, marksMm, pivotMm, setPeg, turnDeg } from './station';
-import castingUrl from './assets/pivot-casting.glb?url';
+import castingUrl from './assets/pivot-casting.glb?gz';
 import castingBaseUrl from './assets/pivot-casting-base.jpg?url';
 import castingOrmUrl from './assets/pivot-casting-orm.jpg?url';
 import plateUrl from './assets/pivot-office-plate.jpg?url';

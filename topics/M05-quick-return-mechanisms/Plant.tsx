@@ -9,7 +9,7 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/machine-shop.hdr?url';
+import environmentUrl from './assets/machine-shop.hdr?gz';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { ShaperOverlay } from './PlantOverlay';
 import { LIGHT } from './shaperView';

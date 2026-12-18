@@ -16,7 +16,7 @@ import { DRIVE, HOME, VIEW, poseScene } from './driveView';
 import { centreGeometry, circleGeometry, discParts, hubGeometry, markGeometry, shaftGeometry, tongueGeometry } from './geometry';
 import { driveSession } from './plantStore';
 import { DEG, outputDeg } from './station';
-import castingUrl from './assets/drive-casting.glb?url';
+import castingUrl from './assets/drive-casting.glb?gz';
 import castingBaseUrl from './assets/drive-casting-base.jpg?url';
 import castingOrmUrl from './assets/drive-casting-orm.jpg?url';
 import plateUrl from './assets/drive-house-plate.jpg?url';
