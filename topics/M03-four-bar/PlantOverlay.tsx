@@ -2,7 +2,7 @@
 // Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { plantHand } from '../../src/shared/plant/drag';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { BEAM, LABELS, poseOr, project, toScene } from './beamView';
 import { beamSession } from './plantStore';
@@ -35,10 +35,8 @@ export function BeamOverlay({ labels = true }: { labels?: boolean }) {
     return { label, at, chip };
   });
   const pins = [{ id: 'O', p: toScene(0, 0, 0.9) }, { id: 'A', p: toScene(pose.a[0], pose.a[1], 1.15) }, { id: 'B', p: toScene(pose.b[0], pose.b[1], 0.9) }, { id: 'D', p: toScene(FRAME_MM, 0, 0.9 + BEAM.beamZ) }].map(({ id, p }) => ({ id, at: project(p, aspect, view) }));
-  // One short hint that the crank pin can be taken hold of (the pin letter A stands on its yellow knob). It retires at the first drag and stands down while the learner looks around.
-  const handUsed = useSyncExternalStore(plantHand.subscribe, () => plantHand.get().used);
   return <div ref={ref} className="beam-overlay" data-testid="beam-overlay">
-    {!handUsed && !look.looking && <div className="beam-hint" data-testid="beam-hint" aria-hidden="true">Drag pin A to turn the crank</div>}
+    <HandHint text="Drag pin A to turn the crank" />
     {labels && !away && <svg className="beam-leaders" aria-hidden="true" focusable="false">
       {items.map(({ label, at, chip }) => <g key={label.id}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />

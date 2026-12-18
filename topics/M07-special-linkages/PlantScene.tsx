@@ -9,13 +9,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { CLAMP, HOME, VIEW, poseScene } from './clampView';
 import { armGeometry, arcGeometry, bushingGeometry, dotGeometry, gripGeometry, handlePlate, linkPlate, nutGeometry, padGeometry, pinGeometry, pinHeadGeometry, spindleGeometry, stripGeometry, yokeGeometry, HANDLE } from './geometry';
 import { clampSession } from './plantStore';
-import { DIMS, MM, isTested, pinsMm, winOf } from './station';
+import { DEG, DIMS, MM, isTested, pinsMm, turnTo, winOf } from './station';
 import castingUrl from './assets/clamp-casting.glb?url';
 import castingBaseUrl from './assets/clamp-casting-base.jpg?url';
 import castingOrmUrl from './assets/clamp-casting-orm.jpg?url';
@@ -37,6 +38,11 @@ const material = {
 const k = CLAMP.k, Z = (mm: number) => mm * k;
 const L = CLAMP.layers, mid = (l: readonly [number, number]) => (l[0] + l[1]) / 2;
 const GUIDE_Z = Z(34);
+/** The rubber grip of the handle, in the handle's own frame (mm): its middle along the handle, and the radius of the hand target on it. */
+const GRIP = { at: (HANDLE.plateTo - 6 + HANDLE.gripTo) / 2, radius: 20, dead: 30 } as const;
+/** The hand on the handle (plan item P2-2): the handle crank's angle now, and a turn towards the pointer by the short way. The crank angle and the handle angle H differ by a constant (model.ts), so the change is the same. */
+const handleDeg = (): number => poseScene(clampSession.get().handle).phi / DEG;
+const handTurn = (degrees: number): void => { const s = clampSession.get(), delta = ((degrees - poseScene(s.handle).phi / DEG + 540) % 360) - 180; clampSession.set(turnTo(s, s.handle + delta)); };
 
 /** A pin along z with a round head at each end; `outer` is the z of the outermost plate it passes through (mm). */
 function Pin({ outer, position = [0, 0, 0] }: { outer: number; position?: readonly [number, number, number] }) {
@@ -106,6 +112,8 @@ function Machine() {
       {[-1, 1].map(s => <mesh key={s} geometry={g.handlePlate} position={[0, 0, s * Z(mid(L.handle))]}><meshStandardMaterial {...material.handle} /></mesh>)}
       <mesh geometry={g.yoke} position={[Z(HANDLE.plateTo - 4.5), 0, 0]}><meshStandardMaterial {...material.handle} /></mesh>
       <mesh geometry={g.grip}><meshStandardMaterial {...material.rubber} /></mesh>
+      {/* an invisible target on the grip: the pointer's angle about the handle pivot A goes to the station's turnTo, which keeps the handle between the stop and fully open, exactly as for the slider */}
+      <group position={[Z(GRIP.at), 0, 0]}><TurnGrab frame={root} pivot={[p0.a[0], p0.a[1]]} planeZ={0} gripRadius={Z(GRIP.radius)} deadRadius={Z(GRIP.dead)} angle={handleDeg} onTurn={handTurn} /></group>
       <Pin outer={L.ear[1]} />
       <Pin outer={L.handle[1]} position={[Z(DIMS.a * MM), 0, 0]} />
     </group>

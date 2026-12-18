@@ -74,8 +74,6 @@
 .try-beam .beam-count{margin:8px 0;padding:12px 16px}.try-beam .beam-count h2{margin:0 0 6px;font-size:18px}.try-beam .beam-count p{margin:4px 0}.try-beam .beam-count summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .try-beam .beam-status-list{margin:0;padding-left:18px;font-size:14px;line-height:20px}
 .beam-pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;color:#0f172a;border:1.5px solid #0f172a;box-shadow:0 2px 6px rgba(15,23,42,.25)}
-/* the one-line hint that the crank pin can be dragged: bottom left of the stage, clear of the floating panel; it never takes a click */
-.beam-hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#0f172a;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;line-height:18px;box-shadow:0 2px 6px rgba(15,23,42,.3);pointer-events:none}
 .beam-pin.is-shared{background:#f59e0b;border-color:#92400e}
 .beam-leaders line{stroke:#1e293b}
 .try-beam .plant-panel-title+.plant-panel-title{margin-top:2px}

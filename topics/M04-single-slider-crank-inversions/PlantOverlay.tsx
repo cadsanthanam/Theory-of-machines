@@ -2,7 +2,7 @@
 // on request, the stroke bracket. Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { plantHand } from '../../src/shared/plant/drag';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { ENGINE, LABELS, poseMm, project, toScene } from './engineView';
 import { engineSession } from './plantStore';
@@ -23,8 +23,6 @@ export function EngineOverlay({ labels = true }: { labels?: boolean }) {
   }, []);
   // Looking around (the shared view store): the labels follow the moving camera; the stage then shows each name at its part, without leader lines.
   const look = useSyncExternalStore(plantView.subscribe, plantView.get), view = look.eye && look.target ? { eye: look.eye, target: look.target } : undefined, away = view !== undefined;
-  // One short hint that the crank pin can be taken hold of (the pin letter A stands on its yellow knob). It retires at the first drag and stands down while the learner looks around (the drag then moves the camera).
-  const handUsed = useSyncExternalStore(plantHand.subscribe, () => plantHand.get().used);
   const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
   // Chips stay inside the stage on narrow screens; the leader line still ends on the part.
   const keep = (p: { x: number; y: number }, text: string) => {
@@ -50,7 +48,7 @@ export function EngineOverlay({ labels = true }: { labels?: boolean }) {
     </svg>}
     {pins.map(({ id, at }) => <div key={id} className="engine-pin" data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
     {labels && items.map(({ label, chip }) => <div key={label.id} className="engine-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
-    {!handUsed && !look.looking && <div className="engine-hint" data-testid="engine-hint" aria-hidden="true">Drag pin A to turn the crank</div>}
+    <HandHint text="Drag pin A to turn the crank" />
     {snap.stroke && <div className="engine-stroke" data-testid="engine-stroke" aria-hidden="true" style={{ left: pct(middle.x), top: pct(Math.min(0.92, middle.y)) }}>{stroke}</div>}
   </div>;
 }

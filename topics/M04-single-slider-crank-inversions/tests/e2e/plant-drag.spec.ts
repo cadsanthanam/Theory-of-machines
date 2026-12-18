@@ -39,13 +39,13 @@ const dragBy=async(page:Page,turn:number,steps=12)=>{
 
 test('M04 Plant station: dragging the knob with the mouse turns the crank, and passing both dead centres by hand completes the test',async({page})=>{
  await ready(page);
- await expect(page.getByTestId('engine-hint')).toHaveText('Drag pin A to turn the crank');
+ await expect(page.getByTestId('plant-hand-hint')).toHaveText('Drag pin A to turn the crank');
  await expect(page.getByTestId('plant-outcome')).toHaveText('');
  const before=await angle(page);
  await dragBy(page,90);
  // The crank followed the hand: a quarter turn counter-clockwise, to within what the perspective of the view and a 1 degree slider allow.
  await expect.poll(async()=>apart(await angle(page),before+90)).toBeLessThan(8);
- await expect(page.getByTestId('engine-hint')).toHaveCount(0); // the hint retires at the first drag
+ await expect(page.getByTestId('plant-hand-hint')).toHaveCount(0); // the hint retires at the first drag
  // On round the circle by hand, in quarter turns, so the crank passes both dead centres: the same record as with the slider.
  for(let i=0;i<4;i++)await dragBy(page,90);
  await expect(page.getByTestId('plant-outcome')).toContainText('The piston travelled 80 mm between its two ends');
@@ -55,7 +55,7 @@ test('M04 Plant station: while looking around, a drag on the knob moves the came
  await ready(page);
  const before=await angle(page);
  await page.getByRole('button',{name:'Look around'}).click();
- await expect(page.getByTestId('engine-hint')).toHaveCount(0);
+ await expect(page.getByTestId('plant-hand-hint')).toHaveCount(0);
  const {a,points}=await arc(page,60);
  await page.mouse.move(a.x,a.y);await page.mouse.down();
  for(const p of points)await page.mouse.move(p.x,p.y);

@@ -35,12 +35,12 @@ test('M01 Plant station: dragging the knob on the crank pin turns the crank, and
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect(page.locator('canvas')).toHaveAttribute('data-grab-px',/\d+/);
- await expect(page.getByTestId('engine-hint')).toHaveText('Drag the yellow knob to turn the crank');
+ await expect(page.getByTestId('plant-hand-hint')).toHaveText('Drag the yellow knob to turn the crank');
  await expect(page.getByTestId('plant-outcome')).toHaveText('');
  const before=await angle(page);
  await dragBy(page,90);
  await expect.poll(async()=>apart(await angle(page),before+90)).toBeLessThan(4);
- await expect(page.getByTestId('engine-hint')).toHaveCount(0);
+ await expect(page.getByTestId('plant-hand-hint')).toHaveCount(0);
  for(let i=0;i<4;i++)await dragBy(page,90);
  await expect(page.getByTestId('plant-outcome')).not.toHaveText('');
  await dragBy(page,-45,6); // away from the 0/360 end of the slider before the key press below

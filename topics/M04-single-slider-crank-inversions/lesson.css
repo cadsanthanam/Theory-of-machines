@@ -86,6 +86,4 @@
 }
 .try-engine .engine-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-engine .engine-found{font-size:13px;font-weight:600}
 .engine-stroke{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
-/* the one-line hint that the knob can be dragged: bottom left of the stage, clear of the floating panel; it never takes a click */
-.engine-hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#0f172a;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;line-height:18px;box-shadow:0 2px 6px rgba(15,23,42,.3);pointer-events:none}
 .engine-pin{background:#fff}

@@ -2,6 +2,7 @@
 // Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { CLAMP, LABELS, poseScene, project } from './clampView';
 import { clampSession } from './plantStore';
@@ -34,6 +35,7 @@ export function ClampOverlay({ labels = true }: { labels?: boolean }) {
   const pose = poseScene(snap.handle, CLAMP.layers.ear[1] + 2);
   const pins = [{ id: 'A', p: pose.a }, { id: 'B', p: pose.b }, { id: 'C', p: pose.c }, { id: 'D', p: pose.d }].map(({ id, p }) => ({ id, at: project(p, aspect, view) }));
   return <div ref={ref} className="clamp-overlay" data-testid="clamp-overlay">
+    <HandHint text="Drag the black grip to move the handle" />
     {labels && !away && <svg className="clamp-leaders" aria-hidden="true" focusable="false">
       {items.map(({ label, at, chip }) => <g key={label.id}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
