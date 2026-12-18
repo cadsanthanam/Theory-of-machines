@@ -3,9 +3,10 @@
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HandHint } from '../../src/shared/plant/HandHint';
+import { PickRing, chipPick, usePartTap } from '../../src/shared/plant/PartPick';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { poseOf } from './mechanisms';
-import { labelsFor, project, pinTopZ, toScene } from './fixtureView';
+import { labelsFor, partsFor, project, pinTopZ, toScene } from './fixtureView';
 import { fixtureSession } from './plantStore';
 import { mechanismOf, sharedPinLetters } from './station';
 
@@ -35,6 +36,10 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
     const at = project(label.anchor(pose), aspect, view), chip = away ? keep({ x: at.x, y: at.y - 0.07 }, label.text) : keep(project(label.chip, aspect), label.text);
     return { label, at, chip };
   });
+  // Tap a part to name it (PV6): the tap is matched against each bar's reach on the stage, a target at least 44 px across, for the pose and the camera on show.
+  const parts = partsFor(snap.rig);
+  const picked = usePartTap(ref, parts, () => items.map(i => ({ id: i.label.id, pieces: [[i.at, i.at], ...i.label.reach(pose).map(([a, b]) => [project(a, aspect, view), project(b, aspect, view)] as const)] })));
+  const ring = items.find(i => i.label.id === picked)?.at;
   const shared = new Set(sharedPinLetters(snap.rig));
   const pinTags = Object.entries(pose.joints).map(([id, p]) => ({ id, at: project(toScene(p, pinTopZ(snap.rig, id) + 0.3), aspect, view) }));
   // One short hint that a hand pin can be taken hold of (the pin letter stands on its yellow knob). A rigid frame has no hand pin and no hint.
@@ -42,12 +47,13 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
   return <div ref={ref} className="fixture-overlay" data-testid="fixture-overlay">
     {hands > 0 && <HandHint text={hands === 1 ? 'Drag pin B to turn the bar' : 'Drag pin B or pin D to turn a bar'} />}
     {labels && !away && <svg className="fixture-leaders" aria-hidden="true" focusable="false">
-      {items.map(({ label, at, chip }) => <g key={label.id}>
+      {items.map(({ label, at, chip }) => <g key={label.id} data-anchor={label.id} className={picked === label.id ? 'is-selected' : undefined}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
         <circle cx={pct(at.x)} cy={pct(at.y)} r="4.5" />
       </g>)}
     </svg>}
     {pinTags.map(({ id, at }) => <div key={id} className={'fixture-pin' + (snap.counting && shared.has(id) ? ' is-shared' : '')} data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
-    {labels && items.map(({ label, chip }) => <div key={label.id} className="fixture-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {labels && items.map(({ label, chip }) => <div key={label.id} {...chipPick('fixture-chip', parts, picked, label.id)} data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {ring && <PickRing x={ring.x} y={ring.y} />}
   </div>;
 }

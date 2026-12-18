@@ -8,6 +8,7 @@ import type { RigId } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
+import type { PartInfo } from '../../src/shared/plant/partPick';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -89,6 +90,15 @@ export interface BarLabel {
   readonly anchor: (pose: Pose) => Vec3;
   /** Where the label chip stands, in the table frame. */
   readonly chip: Vec3;
+  /** One plain sentence on what the part is, shown when the learner taps it (chapter SSOT PV6). Built from the rig's own data (its pins, which are fixed, which carry a hand). Draft wording `[New]`. */
+  readonly role: string;
+  /** Where the part can be tapped besides its anchor: line pieces along it in the table frame, for the pose on show (plan item P2-4). */
+  readonly reach: (pose: Pose) => readonly (readonly [Vec3, Vec3])[];
+}
+/** What a bar is, in one sentence, from the rig's data: its two pins, which of them is fixed to the plate and which carries a hand knob. */
+export function barRole(rig: RigId, b: BarDef): string {
+  const ends = [b.from, b.to], fixed = ends.filter(e => FIXED_PINS[rig].includes(e)), hand = b.role === 'input' ? ends.filter(e => HAND_PINS[rig].includes(e)) : []; // the knob at a pin turns the input bar it ends, not the bar joined to it there
+  return [`A rigid bar pinned at ${b.from} and ${b.to}. It counts as one link.`, fixed.length ? `Pin ${fixed.join(' and ')} is fixed to the plate.` : '', hand.length ? `A hand moves the bar by pin ${hand.join(' and ')}.` : ''].filter(Boolean).join(' ');
 }
 const mid = (pose: Pose, a: string, b: string, z: number): Vec3 => {
   const p = pose.joints[a]!, q = pose.joints[b]!;
@@ -100,9 +110,14 @@ export function labelsFor(rig: RigId): readonly BarLabel[] {
   const bars = BARS[rig].map<BarLabel>(b => ({
     id: b.id, text: b.name, chip: CHIPS[b.id],
     anchor: pose => mid(pose, b.from, b.to, FIXTURE.layerZ[b.layer]! + FIXTURE.thick / 2),
+    role: barRole(rig, b),
+    reach: pose => [[toScene(pose.joints[b.from]!, FIXTURE.layerZ[b.layer]!), toScene(pose.joints[b.to]!, FIXTURE.layerZ[b.layer]!)]],
   }));
-  return [...bars, { id: 'frame', text: 'Frame (fixed): counts as one link', anchor: () => [-3.2, FIXTURE.tableTop, 2.4], chip: [-3.4, 5.4, 2.6] }];
+  return [...bars, { id: 'frame', text: 'Frame (fixed): counts as one link', anchor: () => [-3.2, FIXTURE.tableTop, 2.4], chip: [-3.4, 5.4, 2.6],
+    role: `The plate does not move. It carries the fixed pins ${FIXED_PINS[rig].join(' and ')}.`, reach: () => [] }];
 }
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+export const partsFor = (rig: RigId): readonly PartInfo[] => labelsFor(rig).map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The pose of a rig for the hand angles on show. The poses are the topic model's; this only scales them into the scene. */
 export function sceneJoints(rig: RigId, values: readonly number[]): Readonly<Record<string, Vec3>> | null {

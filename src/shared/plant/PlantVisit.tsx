@@ -4,6 +4,7 @@ import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from 
 import type { Rung } from './rungs';
 import type { PlantSetting } from './contract';
 import { ViewTools } from './ViewTools';
+import { plantPick } from './partPick';
 import { plantView, setLooking } from './viewStore';
 
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
@@ -43,6 +44,9 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   // The look-around belongs to one visit: leaving the station switches it off.
   const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
   useEffect(() => () => setLooking(false), []);
+  // The part the learner asked about (a tap on the machine, or the list in More) is named in one line under the stage; the choice belongs to one visit.
+  const part = useSyncExternalStore(plantPick.subscribe, () => plantPick.get().part);
+  useEffect(() => () => plantPick.set({ part: null }), []);
   const fail = useCallback((message: string) => { setRung('poster'); setNotice(message); }, []);
   const stepDown = useCallback(() => { setRung(r => lowerRung(r)); setNotice('The 3D view was slow on this device, so a lighter view is showing.'); }, []);
   return (
@@ -61,6 +65,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
         {rung !== 'poster' && looking && <ViewTools />}
       </div>
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
+      <p role="status" data-testid="plant-part-line" className="text-sm">{part && <><strong>{part.name}.</strong> {part.role}</>}</p>
       <details>
         <summary className="min-h-11 cursor-pointer">More</summary>
         {more}

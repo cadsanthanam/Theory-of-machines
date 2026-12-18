@@ -7,6 +7,7 @@ import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
@@ -14,7 +15,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/pivot-office.hdr?url';
 import { PivotOverlay } from './PlantOverlay';
-import { LIGHT } from './pivotView';
+import { LIGHT, PARTS } from './pivotView';
 import { resetStation } from './plantStore';
 import { CASES, GUESSES, PEG_X, PEG_Y, arrive, caveat, equation, foundText, guessLabel, guessLine, learned, linesText, outcome, question, readout, setGuess, setTurn, swungAny, triedCount } from './station';
 import { Stage, usePivotSession } from './TryPivot';
@@ -52,6 +53,7 @@ const Plant: PlantVisitComponent = () => {
       <li>Guided four-bar synthesis and the third position are not built (no validated cases).</li>
     </ul>
     <p>{caveat}</p>
+    <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M08/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-pivot" data-testid="plant-station" aria-label="Wiper design station">
