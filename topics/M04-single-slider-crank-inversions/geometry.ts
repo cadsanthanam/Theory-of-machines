@@ -76,3 +76,5 @@ export function pistonParts() {
 export const markGeometry = (): BoxGeometry => new BoxGeometry(0.08, 3.6, 0.08);
 /** The stroke gauge: a flat bar between the two dead centres, `length` long. */
 export const gaugeGeometry = (length: number): BoxGeometry => new BoxGeometry(length, 0.16, 0.16);
+/** A tick on the stroke gauge: a short upright bar, for the piston pin at one step of crank angle. */
+export const tickGeometry = (): BoxGeometry => new BoxGeometry(0.05, 0.5, 0.05);

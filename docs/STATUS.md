@@ -213,3 +213,25 @@ Follow-up on the same day: the first pipeline run with the drag tests (`e41cba1`
 Not claimed: any real device. Touch was exercised through the browser's touch emulation only, so the feel of a finger drag against page scroll on a phone (the risk named in the plan, D.10) is still to be checked on hardware (OI-12). No screen-reader run; Firefox and WebKit not run. On a narrow stage the 44 px targets of station 8's peg and blade can overlap when the peg is near the blade; the nearer target takes the press (not measured on a device). The hint wording is draft `[New]`.
 
 Next permissible action: owner review; then P2-3 (ghosts and traces on request) and P2-4 (tap a part to name it), and station 6 once an input grip is chosen.
+
+## Chapter 1 plan, phase 2: ghosts, ticks and a rate bar on request (P2-3) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements", then "proceed as per the suggested fix/implementation". Plan item P2-3 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`: the poses that explain each station's outcome stay on the machine while the learner moves it. Three stations have it. Draft, preview only; not faculty-reviewed.
+
+| Station | Shown only inside | What appears on the machine | What the panel adds |
+|---|---|---|---|
+| 4 (M04 engine) | "Show the stroke" | A faint crank arm, rod and piston at both dead centres; five ticks on the stroke bar, the piston pin at every 30 degrees of crank | One sentence from the model: equal steps of the crank, unequal steps of the piston (40 mm crank: 3.9 mm between 150 and 180 degrees, 21.5 mm between 60 and 90 degrees) |
+| 3 (M03 beam engine) | "Show the rule" | A faint crank arm, rod and beam at two end poses; an amber arc for the path of the rod pin B over the beam's whole swing | Turning cranks: the two ends of the beam's swing, crank and rod in one line. The 60 mm crank: the two stops, rod and beam in one line |
+| 7 (M07 toggle clamp) | "Show dead centre" | A faint handle, link and clamp arm at the dead centre (handle at 5 degrees) | A bar: jaw movement per degree of handle now, against the most anywhere in the swing (2.25 mm per degree with the handle at 45 degrees) |
+
+How it is held to the rules. Nothing new is on the stage on entry (X1): every item above sits inside the station's existing "Show the ..." switch, and an e2e test reads the stage before and after. The scene solves nothing (X3): each ghost pose is the model's pose at an angle the model or a closed form names, drawn through the same view function as the live parts; unit tests check that the ghost equals the live pose at that angle and that the named pins are in one line. Positions only (PV14): the plan's "equal-time marks" are built as equal steps of crank angle, and the rate bar is millimetres of jaw per degree of handle, not a speed and not a force. The ghost takes no pointer, so the drag targets of P2-1 and P2-2 are unchanged.
+
+One thing the work showed. For the 60 mm crank of station 3 the beam's swing does not run from stop to stop: one end of the swing is a stop, the other is the pose with crank and rod in one line, between the stops. The sentence for that crank therefore names the stops and the arc separately. The ghost poses there are the model's exact limits (its domain events), not the 0.01 degree inset the handle uses.
+
+Not done: the marks on station 5's ram. They belong with P2-5, which rebuilds that station's loop and waits on owner decision 6.
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 626 passed in the preview build and 626 in the production build (13 new); e2e 221 passed, 1 skipped in the preview build (12.2 minutes; the three stations' existing "Show the ..." tests now also read the stage before, during and after) and 50 passed, 172 skipped in the production build. Station sizes after the change (gzip budget method, bytes): M01 and M04 1,443,552; M02 1,601,685; M03 1,272,401; M05 1,421,741; M06 1,012,064; M07 1,024,627; M08 954,591 (cap 2,097,152).
+
+Not claimed: any real device, a screen reader, Firefox or WebKit. Whether the ghosts read clearly was judged from container screenshots only (1280 px, and 390 px for stations 3 and 4). All new sentences are draft `[New]` wording for faculty review (OI-04, OI-06).
+
+Next permissible action: owner review; then P2-4 (tap a part to name it), and station 6's drag once an input grip is chosen.

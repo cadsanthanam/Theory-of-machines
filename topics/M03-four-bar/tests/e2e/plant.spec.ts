@@ -58,12 +58,19 @@ test('M03 Plant station: guess, turn all the way round, outcome from the model, 
  await expect(outcome(page)).toContainText('You guessed only part of the way; it turned all the way round. Show the rule explains why.');
  // the guess is locked once the test is done
  await expect(guess(page).getByRole('button',{name:'All the way round'})).toBeDisabled();
+ // nothing extra on the engine until it is asked for (X1): no ghost poses yet
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
  await page.getByRole('button',{name:'Show the rule'}).click();
  await expect(page.getByTestId('rule-class')).toHaveText('crank-rocker');
+ // the faint engine stands at both ends of the beam's swing
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','2');
+ await expect(page.getByTestId('rule-ghosts')).toContainText('the crank and the rod are in one line');
+ await expect(page.getByTestId('rule-ghosts')).toContainText('52° of swing');
  await page.getByText('Show the equation').click();
  await expect(page.getByTestId('rule-equation')).toHaveText('shortest + longest = 30 + 80 = 110 mm; other two = 60 + 70 = 130 mm; 110 < 130, so the shortest link, the crank next to the frame, can turn all the way round');
  await page.getByRole('button',{name:'Show the rule'}).click();
  await expect(page.getByTestId('rule-panel')).toHaveCount(0);
+ await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
 });
 
 test('M03 Plant station: the 60 mm crank stops at its limits, cannot be dragged across the gap, and is tested when both are reached',async({page})=>{
@@ -83,6 +90,8 @@ test('M03 Plant station: the 60 mm crank stops at its limits, cannot be dragged 
  await page.getByRole('button',{name:'Show the rule'}).click();
  await expect(page.getByTestId('rule-class')).toHaveText('non-Grashof');
  await expect(page.getByTestId('rule-swing')).toHaveText('272°');
+ await expect(page.getByTestId('rule-ghosts')).toContainText('The faint engine stands at the two stops. At both, the rod and the beam are in one line');
+ await expect(page.getByTestId('rule-ghosts')).toContainText('125° of swing');
 });
 
 test('M03 Plant station: Play stops at a limit of the 60 mm crank, and the next Play goes the other way; Play on a turning crank keeps going',async({page})=>{

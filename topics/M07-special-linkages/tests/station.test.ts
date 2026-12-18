@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import reference from './reference.json';
 import {
-  OPEN, OVER, WINDOWS, allTested, angleAtB, chooseWindow, equation, foundText, guessLabel, guessLine, isTested, learned, outcome, overRiseMm, perDegree, ranking, readout, riseMm, setGuess,
+  OPEN, OVER, WINDOWS, allTested, angleAtB, chooseWindow, equation, foundText, ghostLine, guessLabel, guessLine, isTested, learned, outcome, overRiseMm, peakPerDegree, perDegree, pinsMm, ranking, rateLine, rateShare, readout, riseMm, setGuess,
   startSnapshot, testedCount, toggleLine, travelMm, turnTo, windowLine, windowTravel, zetaDeg,
 } from '../station';
 import type { StationSnapshot } from '../station';
+import { ghostPose, poseScene } from '../clampView';
 
 // Independent rises (mm along the jaw's path) from the 50-digit reference, keyed by the handle's turn from the dead centre.
 const ref: Record<number, number> = Object.fromEntries((reference.poses as { hDeg: number; rise: number }[]).map(r => [r.hDeg, r.rise * 1000]));
@@ -125,5 +126,28 @@ describe('M07 station state and sentences', () => {
   it('no sentence of the station claims a force or an infinite effect (PV14)', () => {
     const all = [outcome(doAll(startSnapshot)), learned(doAll(startSnapshot)), windowLine('last'), equation(60)].join(' ');
     expect(all).not.toMatch(/\bforce|infinite|clamping pressure|torque/i);
+  });
+});
+
+describe('the faint clamp and the rate bar inside Show dead centre (plan item P2-3)', () => {
+  it('stands the ghost at the dead centre: the same pose as the live parts at 5 degrees, pins A, B and C in one line, the jaw at its lowest', () => {
+    const g = ghostPose(), live = poseScene(OVER);
+    expect(g).toEqual(live);
+    const p = pinsMm(OVER), ab = [p.B[0] - p.A[0], p.B[1] - p.A[1]] as const, bc = [p.C[0] - p.B[0], p.C[1] - p.B[1]] as const;
+    expect(Math.abs(ab[0] * bc[1] - ab[1] * bc[0]) / (Math.hypot(...ab) * Math.hypot(...bc))).toBeLessThan(1e-9);
+    near(angleAtB(OVER), 180, 1e-9); near(riseMm(OVER), 0, 1e-9);
+    for (let H = 0; H <= OPEN; H += 1) expect(riseMm(H)).toBeGreaterThanOrEqual(riseMm(OVER) - 1e-12); // nowhere lower than the ghost
+    expect(ghostLine).toBe('The faint clamp stands at the dead centre, handle at 5°, with the three pins A, B and C in one line.');
+  });
+  it('scales the bar by the largest rate in the swing: 2.25 mm per degree at 45.3 degrees (independent central difference in Python)', () => {
+    const peak = peakPerDegree();
+    near(peak.mm, 2.2532089691, 1e-6); near(peak.H, 45.3, 1e-9);
+    for (let H = 0; H <= OPEN; H += 0.5) { expect(perDegree(H)).toBeLessThanOrEqual(peak.mm + 1e-12); expect(rateShare(H)).toBeGreaterThanOrEqual(0); expect(rateShare(H)).toBeLessThanOrEqual(1); }
+    near(rateShare(OVER), 0, 1e-9); near(rateShare(45.3), 1, 1e-12); near(rateShare(60), 2.0763360206 / 2.2532089691, 1e-6); near(rateShare(OPEN), 1.2237158522 / 2.2532089691, 1e-6);
+  });
+  it('says the same in words, with no speed or force', () => {
+    expect(rateLine(OVER)).toBe('Jaw movement per degree of handle: 0.00 mm here; the most anywhere in the swing is 2.25 mm, with the handle at 45°.');
+    expect(rateLine(60)).toContain('2.08 mm here');
+    expect(rateLine(60) + ghostLine).not.toMatch(/speed|fast|slow|force|press/i);
   });
 });

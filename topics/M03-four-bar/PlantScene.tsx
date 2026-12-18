@@ -13,7 +13,7 @@ import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
-import { BEAM, HOME, O_SCENE, VIEW, poseOr, toScene } from './beamView';
+import { BEAM, HOME, O_SCENE, VIEW, ghostPoses, poseOr, swingArc, toScene } from './beamView';
 import { armGeometry, arcGeometry, beamBossGeometry, beamEyeGeometry, beamGeometry, bushingGeometry, eyeGeometry, hubGeometry, knobGeometry, rodWebGeometry, shaftGeometry, stopGeometry, weightGeometry, ROD } from './geometry';
 import { beamSession } from './plantStore';
 import { BEAM_MM, DEG, FRAME_MM, ROD_MM, arcOf, turnTo } from './station';
@@ -35,6 +35,9 @@ const material = {
   brass: grained({ color: '#B9853A', metalness: 1, roughness: 0.3 }, 0.2),
   knob: grained({ color: '#FACC15', metalness: 0.1, roughness: 0.45 }, 0.3),
   mark: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.85 },
+  // The ghost engine at an end pose: see-through, unlit, in the marker colour. It writes no depth and is pushed a hair back, so where the live part stands
+  // in the same place the live part is what shows.
+  ghost: { color: '#F59E0B', transparent: true, opacity: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 },
 } as const;
 
 /** Everything that depends on the crank length: the arm, the pin path. Poses are applied every frame from the store. */
@@ -51,7 +54,7 @@ function Machine({ crank }: { crank: CrankMm }) {
       web: rodWebGeometry(rodLength - 0.4), eye: eyeGeometry(ROD.eyeR, ROD.hole), bush: bushingGeometry(ROD.hole + 0.1, 0.17),
       beam: beamGeometry(beamArm, tail), boss: beamBossGeometry(), beamEye: beamEyeGeometry(), weight: weightGeometry(),
       pivot: shaftGeometry(-0.7, BEAM.beamZ + 0.45, 0.3), bpin: shaftGeometry(BEAM.rodZ - 0.2, BEAM.beamZ + 0.4, 0.2),
-      arc: arcGeometry(armLength, a0, a1), stop: stopGeometry(),
+      arc: arcGeometry(armLength, a0, a1), stop: stopGeometry(), swing: arcGeometry(beamArm, swingArc(crank).from, swingArc(crank).to),
     };
   }, [armLength, rodLength, beamArm, tail, crank]);
   useEffect(() => () => { Object.values(g).forEach(x => x.dispose()); }, [g]);
@@ -61,6 +64,10 @@ function Machine({ crank }: { crank: CrankMm }) {
   const arcInfo = useMemo(() => arcOf(crank), [crank]);
   const stops = useMemo(() => (arcInfo.full ? [] : [arcInfo.from, arcInfo.to].map(d => { const a = d * DEG + BEAM.rho; return { a, x: O_SCENE[0] + armLength * Math.cos(a), y: O_SCENE[1] + armLength * Math.sin(a) }; })), [arcInfo, armLength]);
 
+  // On request only (plan item P2-3): the chain at its two end poses, from the model (beamView.ts ghostPoses). Nothing is solved here.
+  const ghosts = useMemo(() => ghostPoses(crank).map(p => { const a = toScene(p.a[0], p.a[1]), b = toScene(p.b[0], p.b[1]); return { key: p.deg, turn: p.deg * DEG + BEAM.rho, a, b, beam: p.beam }; }), [crank]);
+  const { gl } = useThree();
+
   useFrame(() => {
     const snap = beamSession.get(), pose = poseOr(crank, snap.deg), a = toScene(pose.a[0], pose.a[1]), b = toScene(pose.b[0], pose.b[1]);
     if (arm.current) arm.current.rotation.z = snap.deg * DEG + BEAM.rho;
@@ -68,6 +75,8 @@ function Machine({ crank }: { crank: CrankMm }) {
     if (rod.current) { rod.current.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, BEAM.rodZ); rod.current.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); }
     if (beam.current) beam.current.rotation.z = pose.beam;
     if (path.current) path.current.visible = snap.rule;
+    const shown = snap.rule ? String(ghosts.length) : '0';
+    if (gl.domElement.dataset.ghosts !== shown) gl.domElement.dataset.ghosts = shown; // for the tests: how many ghost poses are on show
   });
   const D = toScene(FRAME_MM, 0), bPin = useRef<Group>(null);
   useFrame(() => { const pose = poseOr(crank, beamSession.get().deg), b = toScene(pose.b[0], pose.b[1]); if (bPin.current) bPin.current.position.set(b[0], b[1], 0); });
@@ -102,6 +111,20 @@ function Machine({ crank }: { crank: CrankMm }) {
     <group ref={path} visible={false}>
       <mesh geometry={g.arc} position={[O_SCENE[0], O_SCENE[1], BEAM.armZ - 0.3]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>
       {stops.map((s, i) => <mesh key={i} geometry={g.stop} position={[s.x, s.y, BEAM.armZ - 0.3]} rotation={[0, 0, s.a]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>)}
+      {/* the path of the rod pin B about the beam pivot: the beam's whole swing, in front of the beam's end */}
+      <mesh geometry={g.swing} position={[D[0], D[1], BEAM.beamZ + 0.25]} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.mark} /></mesh>
+      {/* the ghost engine: crank arm, rod and beam standing at each end pose, so they stay in view while the live parts move */}
+      {ghosts.map(p => <group key={p.key}>
+        <mesh geometry={g.arm} position={[O_SCENE[0], O_SCENE[1], BEAM.armZ + 0.02]} rotation={[0, 0, p.turn]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        <group position={[(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2, BEAM.rodZ]} rotation={[0, 0, Math.atan2(p.b[1] - p.a[1], p.b[0] - p.a[0])]}>
+          <mesh geometry={g.web} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+          {[-1, 1].map(s => <mesh key={s} geometry={g.eye} position={[(s * rodLength) / 2, 0, 0]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>)}
+        </group>
+        <group position={[D[0], D[1], BEAM.beamZ]} rotation={[0, 0, p.beam]}>
+          <mesh geometry={g.beam} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+          <mesh geometry={g.beamEye} position={[beamArm, 0, 0]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        </group>
+      </group>)}
     </group>
   </group>;
 }
