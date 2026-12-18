@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode;
-test.beforeEach(async ({ page }) => { await page.goto('/Theory-of-machines/#/lab/K01/experiment'); await expect(page.getByTestId('vel-stage')).toBeVisible(); });
+// K01 is in the preview review build only; in production the route is not admitted and each test returns at once.
+test.beforeEach(async ({ page }) => { if (mode !== 'preview') return; await page.goto('/Theory-of-machines/#/lab/K01/experiment'); await expect(page.getByTestId('vel-stage')).toBeVisible(); });
 
 const arrow = (page: Page, label: string) => page.locator(`[data-arrow][data-label="${label}"]`);
 const pair = async (page: Page, label: string, attr: 'data-start' | 'data-tip') => ((await arrow(page, label).getAttribute(attr)) ?? '').split(',').map(Number) as [number, number];
