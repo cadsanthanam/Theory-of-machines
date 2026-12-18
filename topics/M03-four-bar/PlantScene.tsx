@@ -18,7 +18,7 @@ import { armGeometry, arcGeometry, beamBossGeometry, beamEyeGeometry, beamGeomet
 import { beamSession } from './plantStore';
 import { BEAM_MM, DEG, FRAME_MM, ROD_MM, arcOf, turnTo } from './station';
 import type { CrankMm } from './station';
-import castingUrl from './assets/beam-casting.glb?url';
+import castingUrl from './assets/beam-casting.glb?gz';
 import castingBaseUrl from './assets/beam-casting-base.jpg?url';
 import castingOrmUrl from './assets/beam-casting-orm.jpg?url';
 import plateUrl from './assets/beam-house-plate.jpg?url';

@@ -3,9 +3,11 @@
 // metalness map). Imported only by a station's lazy scene, so a poster visit loads none of it (U7).
 import { useEffect, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { useLoader, useThree } from '@react-three/fiber';
-import { CanvasTexture, ClampToEdgeWrapping, Color, LinearSRGBColorSpace, MeshStandardMaterial, SRGBColorSpace, TextureLoader } from 'three';
+import { CanvasTexture, ClampToEdgeWrapping, Color, LinearSRGBColorSpace, Loader, LoaderUtils, MeshStandardMaterial, SRGBColorSpace, TextureLoader } from 'three';
 import type { Mesh, Texture } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { fetchInflated } from './inflate';
 import { useRung } from './rungContext';
 import { getGrain } from './grain';
 import { plantView } from './viewStore';
@@ -58,9 +60,21 @@ export function ShadowFloor() {
   return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow raycast={noHit}><planeGeometry args={[120, 120]} /><shadowMaterial opacity={0.42} transparent /></mesh>;
 }
 
+/**
+ * A glTF loader for a casting that the build ships gzipped (plan item P1-1): it fetches the file, inflates it when it is gzip data, and hands the bytes
+ * to three.js's own GLTFLoader. Same result as GLTFLoader on the plain file; a failed download is reported the same way, so the still images take over.
+ */
+export class InflatingGLTFLoader extends Loader<GLTF> {
+  override load(url: string, onLoad: (gltf: GLTF) => void, _onProgress?: (event: ProgressEvent) => void, onError?: (error: unknown) => void): void {
+    this.manager.itemStart(url);
+    const fail = (error: unknown) => { onError?.(error); this.manager.itemError(url); this.manager.itemEnd(url); };
+    fetchInflated(url).then(buffer => new GLTFLoader(this.manager).parse(buffer, LoaderUtils.extractUrlBase(url), gltf => { onLoad(gltf); this.manager.itemEnd(url); }, fail), fail);
+  }
+}
+
 /** The loaded casting: the named mesh of the glTF with one material for the baked maps. The casting is authored in metres; scale it 10 to scene units (1 unit = 100 mm). */
 export function useBakedCasting(urls: { glb: string; base: string; orm: string }, meshName: string, glow = 0.2): Mesh {
-  const gltf = useLoader(GLTFLoader, urls.glb);
+  const gltf = useLoader(InflatingGLTFLoader, urls.glb);
   const [base, orm] = useLoader(TextureLoader, [urls.base, urls.orm]) as [Texture, Texture];
   const rung = useRung();
   const { gl } = useThree();

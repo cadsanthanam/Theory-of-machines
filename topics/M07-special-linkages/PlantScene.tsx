@@ -17,7 +17,7 @@ import { CLAMP, HOME, VIEW, ghostPose, poseScene } from './clampView';
 import { armGeometry, arcGeometry, bushingGeometry, dotGeometry, gripGeometry, handlePlate, linkPlate, nutGeometry, padGeometry, pinGeometry, pinHeadGeometry, spindleGeometry, stripGeometry, yokeGeometry, HANDLE } from './geometry';
 import { clampSession } from './plantStore';
 import { DEG, DIMS, MM, isTested, pinsMm, turnTo, winOf } from './station';
-import castingUrl from './assets/clamp-casting.glb?url';
+import castingUrl from './assets/clamp-casting.glb?gz';
 import castingBaseUrl from './assets/clamp-casting-base.jpg?url';
 import castingOrmUrl from './assets/clamp-casting-orm.jpg?url';
 import plateUrl from './assets/clamp-shop-plate.jpg?url';

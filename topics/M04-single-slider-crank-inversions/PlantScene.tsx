@@ -19,7 +19,7 @@ import { armGeometry, bushingGeometry, gaugeGeometry, hubGeometry, knobGeometry,
 import { engineSession } from './plantStore';
 import { DEG, ROD_MM, innerMm, outerMm, turnTo } from './station';
 import type { CrankMm } from './station';
-import castingUrl from './assets/engine-casting.glb?url';
+import castingUrl from './assets/engine-casting.glb?gz';
 import castingBaseUrl from './assets/engine-casting-base.jpg?url';
 import castingOrmUrl from './assets/engine-casting-orm.jpg?url';
 import plateUrl from './assets/engine-house-plate.jpg?url';
