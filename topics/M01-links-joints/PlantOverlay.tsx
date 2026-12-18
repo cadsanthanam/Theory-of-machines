@@ -2,6 +2,7 @@
 // from assistive technology: the controls below the stage are the keyboard and screen reader route, and the same facts are in the text the page shows (PV3).
 // The look comes from station 4's overlay styles (the same engine, the same stage).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { plantHand } from '../../src/shared/plant/drag';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { poseMm, project, toScene } from '../M04-single-slider-crank-inversions/engineView';
 import type { Vec3 } from '../M04-single-slider-crank-inversions/engineView';
@@ -43,7 +44,10 @@ export function JointOverlay({ labels = true }: { labels?: boolean }) {
     const at = project(PLACE[j.id].anchor(pose), aspect, view), chip = away ? keep({ x: at.x, y: at.y - 0.07 }, j.name) : keep(project(PLACE[j.id].chip, aspect), j.name);
     return { j, at, chip, selected: snap.joint === j.id };
   });
+  // One short hint that the crank can be turned on the engine itself. It retires at the first drag and stands down while the learner looks around.
+  const handUsed = useSyncExternalStore(plantHand.subscribe, () => plantHand.get().used);
   return <div ref={ref} className="engine-overlay" data-testid="joint-overlay">
+    {!handUsed && !look.looking && <div className="engine-hint" data-testid="engine-hint" aria-hidden="true">Drag the yellow knob to turn the crank</div>}
     {labels && !away && <svg className="engine-leaders" aria-hidden="true" focusable="false">
       {items.map(({ j, at, chip, selected }) => <g key={j.id} className={selected ? 'is-selected' : undefined}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
