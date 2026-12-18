@@ -7,6 +7,7 @@ import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
@@ -14,7 +15,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/clamp-shop.hdr?url';
 import { ClampOverlay } from './PlantOverlay';
-import { LIGHT } from './clampView';
+import { LIGHT, PARTS } from './clampView';
 import { clampSession, resetStation } from './plantStore';
 import { OPEN, OVER, WINDOWS, angleAtB, arrive, caveat, chooseWindow, equation, foundText, ghostLine, guessLabel, isTested, learned, outcome, overRiseMm, perDegree, question, rateLine, rateShare, readout, riseMm, setGuess, toggleLine, turnTo, windowLine, windowPrompt } from './station';
 import type { WindowId } from './station';
@@ -60,6 +61,7 @@ const Plant: PlantVisitComponent = () => {
       <li>The Watt straight line and the steering geometry are not built here (no approved source, OI-04).</li>
     </ul>
     <p>{caveat}</p>
+    <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M07/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-clamp" data-testid="plant-station" aria-label="Toggle clamp station">

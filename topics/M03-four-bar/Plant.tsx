@@ -7,6 +7,7 @@ import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
@@ -14,7 +15,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/beam-house.hdr?url';
 import { BeamOverlay } from './PlantOverlay';
-import { LIGHT } from './beamView';
+import { LIGHT, PARTS } from './beamView';
 import { beamSession, resetStation } from './plantStore';
 import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, endsLine, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
 import { Stage, bounds } from './TryFourBar';
@@ -68,6 +69,7 @@ const Plant: PlantVisitComponent = () => {
       <li>The 2D experiment of this topic uses its own length sets and fixed links; it does not share this station&rsquo;s crank.</li>
     </ul>
     <p>{caveat}</p>
+    <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M03/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-beam" data-testid="plant-station" aria-label="Beam engine house station">

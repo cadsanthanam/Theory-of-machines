@@ -3,8 +3,9 @@
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HandHint } from '../../src/shared/plant/HandHint';
+import { PickRing, chipPick, usePartTap } from '../../src/shared/plant/PartPick';
 import { plantView } from '../../src/shared/plant/viewStore';
-import { ENGINE, LABELS, poseMm, project, toScene } from './engineView';
+import { ENGINE, LABELS, PARTS, poseMm, project, toScene } from './engineView';
 import { engineSession } from './plantStore';
 import { innerMm, outerMm, strokeMm } from './station';
 
@@ -34,6 +35,9 @@ export function EngineOverlay({ labels = true }: { labels?: boolean }) {
     const at = project(label.anchor(pose), aspect, view), chip = away ? keep({ x: at.x, y: at.y - 0.07 }, label.text) : keep(project(label.chip, aspect), label.text);
     return { label, at, chip };
   });
+  // Tap a part to name it (PV6): the tap is matched against each part's reach on the stage, a target at least 44 px across, for the pose and the camera on show.
+  const picked = usePartTap(ref, PARTS, () => items.map(i => ({ id: i.label.id, pieces: [[i.at, i.at], ...i.label.reach(pose).map(([a, b]) => [project(a, aspect, view), project(b, aspect, view)] as const)] })));
+  const ring = items.find(i => i.label.id === picked)?.at;
   const pins = [{ id: 'O', p: toScene(0, 0, 0.9) }, { id: 'A', p: toScene(pose.a[0], pose.a[1], 1.15) }, { id: 'B', p: toScene(pose.b[0], pose.b[1], 0.9) }].map(({ id, p }) => ({ id, at: project(p, aspect, view) }));
   // The stroke bracket: under the cylinder, from one dead centre to the other, with its length in the middle.
   const yBar = ENGINE.o.y - 2.9, ends = [outerMm(snap.crank), innerMm(snap.crank)].map(mm => project([toScene(mm, 0)[0], yBar, 0.9], aspect, view));
@@ -41,13 +45,14 @@ export function EngineOverlay({ labels = true }: { labels?: boolean }) {
   const stroke = `Stroke ${strokeMm(snap.crank)} mm`;
   return <div ref={ref} className="engine-overlay" data-testid="engine-overlay">
     {labels && !away && <svg className="engine-leaders" aria-hidden="true" focusable="false">
-      {items.map(({ label, at, chip }) => <g key={label.id}>
+      {items.map(({ label, at, chip }) => <g key={label.id} data-anchor={label.id} className={picked === label.id ? 'is-selected' : undefined}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />
         <circle cx={pct(at.x)} cy={pct(at.y)} r="4.5" />
       </g>)}
     </svg>}
     {pins.map(({ id, at }) => <div key={id} className="engine-pin" data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
-    {labels && items.map(({ label, chip }) => <div key={label.id} className="engine-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {labels && items.map(({ label, chip }) => <div key={label.id} {...chipPick('engine-chip', PARTS, picked, label.id)} data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    {ring && <PickRing x={ring.x} y={ring.y} />}
     <HandHint text="Drag pin A to turn the crank" />
     {snap.stroke && <div className="engine-stroke" data-testid="engine-stroke" aria-hidden="true" style={{ left: pct(middle.x), top: pct(Math.min(0.92, middle.y)) }}>{stroke}</div>}
   </div>;
