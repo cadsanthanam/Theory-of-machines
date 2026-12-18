@@ -2,6 +2,7 @@
 // on request, the stroke bracket. Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { ENGINE, LABELS, poseMm, project, toScene } from './engineView';
 import { engineSession } from './plantStore';
@@ -47,6 +48,7 @@ export function EngineOverlay({ labels = true }: { labels?: boolean }) {
     </svg>}
     {pins.map(({ id, at }) => <div key={id} className="engine-pin" data-pin={id} aria-hidden="true" style={{ left: pct(at.x), top: pct(at.y) }}>{id}</div>)}
     {labels && items.map(({ label, chip }) => <div key={label.id} className="engine-chip" data-label={label.id} aria-hidden="true" style={{ left: pct(chip.x), top: pct(chip.y) }}>{label.text}</div>)}
+    <HandHint text="Drag pin A to turn the crank" />
     {snap.stroke && <div className="engine-stroke" data-testid="engine-stroke" aria-hidden="true" style={{ left: pct(middle.x), top: pct(Math.min(0.92, middle.y)) }}>{stroke}</div>}
   </div>;
 }

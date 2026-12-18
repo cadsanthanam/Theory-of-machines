@@ -92,7 +92,7 @@ export const readout = (deg: number): string => `Input ${Math.round(wrap(deg))}Â
 export function headline(offset: OffsetMm): string {
   return offset === 0
     ? 'With the shafts in line the output shaft turned exactly with the input, and the middle disc did not slide at all: the circle of its centre shrinks to a point.'
-    : `The output shaft turned exactly as far as the input, all the way round, with the shafts ${offset} mm apart. The middle disc slid up to ${slideMaxMm(offset)} mm along each slot, and its centre went twice round a circle ${circleMm(offset)} mm across for each turn.`;
+    : `The output shaft turned exactly as far as the input, all the way round, with the shafts ${offset} mm apart. The middle disc slid up to ${slideMaxMm(offset)} mm either way along each slot (${2 * slideMaxMm(offset)} mm end to end), and its centre went twice round a circle ${circleMm(offset)} mm across for each turn.`;
 }
 /** Whether the guess matched, in plain words. Empty when no guess was made. Neutral in tone: a miss is information, not a failure. */
 export function guessLine(rec: OffsetRecord): string {

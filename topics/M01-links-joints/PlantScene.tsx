@@ -14,10 +14,14 @@ import { ENGINE, HOME, VIEW, poseMm, toScene } from '../M04-single-slider-crank-
 import plateUrl from '../M04-single-slider-crank-inversions/assets/engine-house-plate.jpg?url';
 import { innerMm, outerMm } from '../M04-single-slider-crank-inversions/station';
 import { jointSession } from './plantStore';
-import { CRANK_MM } from './station';
+import { CRANK_MM, turnTo } from './station';
 
 // Station 4's engine at its start crank, driven by this station's angle. The stroke markers are not used here.
-const feed: EngineFeed = { get: () => ({ crank: CRANK_MM, deg: jointSession.get().deg, stroke: false }), subscribe: jointSession.subscribe };
+// The learner can take hold of the knob on the crank pin (plan item P2-2): the drag goes through this station's own turnTo, as its slider and Play do.
+const feed: EngineFeed = {
+  get: () => ({ crank: CRANK_MM, deg: jointSession.get().deg, stroke: false }), subscribe: jointSession.subscribe,
+  turn: degrees => jointSession.set(turnTo(jointSession.get(), degrees)),
+};
 const amber = { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.6, metalness: 0, roughness: 0.5 } as const;
 
 /** The chosen joint, marked in amber: a ring round the pin of a turning joint, a bar along the line the piston slides on for the sliding one. */

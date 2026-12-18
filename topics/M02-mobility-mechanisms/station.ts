@@ -74,6 +74,17 @@ export function moveHand(s: StationSnapshot, index: number, degrees: number): Pa
   const rec = s.records[s.rig], moved = rec.moved.map((m, i) => m || (i === index && degrees !== startValues(s.rig)[index]));
   return { values: { ...s.values, [s.rig]: next }, records: { ...s.records, [s.rig]: { ...rec, moved } }, limit: false };
 }
+/**
+ * A hand on the machine itself (plan item P2-2): move hand `index` towards an angle by the short way, in whole degrees as the slider gives them.
+ * A crank that turns all the way round wraps; any other hand stays inside its own range. The move itself is moveHand, so an impossible reach is refused in the same words.
+ */
+export function dragHand(s: StationSnapshot, index: number, degrees: number): Partial<StationSnapshot> {
+  const h = mechanismOf(s.rig).handles[index];
+  if (!h || !Number.isFinite(degrees)) return {};
+  const now = s.values[s.rig][index] ?? h.start, delta = ((((degrees - now) % 360) + 540) % 360) - 180, want = Math.round(now + delta);
+  const to = h.max - h.min >= 359 ? ((((want - h.min) % 360) + 360) % 360) + h.min : Math.min(h.max, Math.max(h.min, want));
+  return to === now ? {} : moveHand(s, index, to);
+}
 /** The test for a rigid frame: push on it. Nothing moves, and that is the observation. */
 export function pushFrame(s: StationSnapshot): Partial<StationSnapshot> {
   const rec = s.records[s.rig];
@@ -127,6 +138,8 @@ export function equation(rig: RigId): string {
   const c = counted(mechanismOf(rig));
   return `3 × (${c.n} − 1) − 2 × ${c.j1} = ${c.freeCoordinates} − ${c.constraints} = ${c.mobility}`;
 }
+/** Bridges this station's count in the plane to Station 1's count in space, shown with the equation (audit A-10). Draft wording, a proposal for faculty review. */
+export const planeNote = 'This count is in the plane: a free bar has 3 freedoms and a pin joint takes away 2, leaving 1. Station 1 counted the same kind of joint in space: 6 freedoms, 5 taken away, 1 left.';
 /** What the test asks the learner to do for this frame. */
 export function testPrompt(rig: RigId): string {
   const n = mechanismOf(rig).handles.length;
@@ -136,7 +149,7 @@ export function testPrompt(rig: RigId): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const hands = RIGS.map(r => `${r.title.toLowerCase()} ${handsNeeded(r.id)}`).join(', ');
-  return `You found: ${hands}. Mobility is the number of independent inputs, or hands, needed to fix every bar. A bar helps only if it adds more freedom than its joints take away.`;
+  return `You found: ${hands}. Mobility is the number of independent inputs, or hands, needed to fix every bar. In the plane each new bar adds 3 freedoms and each new pin joint takes away 2.`;
 }
 /** Chips on the rig row: how far the learner is. */
 export const progressText = (s: StationSnapshot): string => `Frames tested: ${testedCount(s)} of ${RIGS.length}`;

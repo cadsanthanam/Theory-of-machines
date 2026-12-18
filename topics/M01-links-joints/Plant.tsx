@@ -1,13 +1,15 @@
 // M01 Plant visit: station 1, the assembly line (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
 // The learner picks a joint of the station 4 engine, guesses how its two parts can move relative to each other, turns the crank to watch, and reads the joint type that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
+import { StationNext } from '../../src/app/StationNext';
+import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from '../M04-single-slider-crank-inversions/assets/engine-house.hdr?url';
@@ -36,6 +38,8 @@ const Plant: PlantVisitComponent = () => {
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
   const turn = (deg: number) => apply(turnTo(store.get(), deg));
   // Constant-speed playback; every step goes through turnTo, so playing counts like dragging.
+  // A hand on the knob takes over from Play, as the slider does.
+  useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
   const text = outcome(snap), learnedText = learned(snap), pair = pairOf(joint);
   const poster = <div className="p-3"><Stage x={inputOf(CRANK_MM)} run={runFor(CRANK_MM)} deg={snap.deg} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
@@ -87,7 +91,7 @@ const Plant: PlantVisitComponent = () => {
       <Button onClick={() => { setPlaying(false); resetStation(store); }}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(v => !v)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
-      <Link className="primary-link" to="/lab/M01/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
+      <StationNext topicId="M01" />
     </div>
   </section>;
 };

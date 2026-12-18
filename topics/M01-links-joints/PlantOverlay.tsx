@@ -2,6 +2,7 @@
 // from assistive technology: the controls below the stage are the keyboard and screen reader route, and the same facts are in the text the page shows (PV3).
 // The look comes from station 4's overlay styles (the same engine, the same stage).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { poseMm, project, toScene } from '../M04-single-slider-crank-inversions/engineView';
 import type { Vec3 } from '../M04-single-slider-crank-inversions/engineView';
@@ -44,6 +45,7 @@ export function JointOverlay({ labels = true }: { labels?: boolean }) {
     return { j, at, chip, selected: snap.joint === j.id };
   });
   return <div ref={ref} className="engine-overlay" data-testid="joint-overlay">
+    <HandHint text="Drag the yellow knob to turn the crank" />
     {labels && !away && <svg className="engine-leaders" aria-hidden="true" focusable="false">
       {items.map(({ j, at, chip, selected }) => <g key={j.id} className={selected ? 'is-selected' : undefined}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />

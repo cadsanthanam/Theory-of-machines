@@ -156,6 +156,6 @@ export function equation(id: JointId): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const parts = JOINTS.map(j => (allowedOf(j.id) === 'turn' ? `${j.name.toLowerCase()}: only turns (${Math.round(rangeOf(j.id).turn)}°)` : `${j.name.toLowerCase()}: only slides (${Math.round(rangeOf(j.id).slide)} mm)`)).join('; ');
-  return `You found: ${parts}. Each joint allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.`;
+  return `You found: ${parts}. Each of these three joints allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.`;
 }
 export const progressText = (s: StationSnapshot): string => `Joints tested: ${testedCount(s)} of ${JOINTS.length}`;

@@ -2,6 +2,7 @@
 // and pin letters. Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { poseOf } from './mechanisms';
 import { labelsFor, project, pinTopZ, toScene } from './fixtureView';
@@ -36,7 +37,10 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
   });
   const shared = new Set(sharedPinLetters(snap.rig));
   const pinTags = Object.entries(pose.joints).map(([id, p]) => ({ id, at: project(toScene(p, pinTopZ(snap.rig, id) + 0.3), aspect, view) }));
+  // One short hint that a hand pin can be taken hold of (the pin letter stands on its yellow knob). A rigid frame has no hand pin and no hint.
+  const hands = mechanismOf(snap.rig).handles.length;
   return <div ref={ref} className="fixture-overlay" data-testid="fixture-overlay">
+    {hands > 0 && <HandHint text={hands === 1 ? 'Drag pin B to turn the bar' : 'Drag pin B or pin D to turn a bar'} />}
     {labels && !away && <svg className="fixture-leaders" aria-hidden="true" focusable="false">
       {items.map(({ label, at, chip }) => <g key={label.id}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />

@@ -1,13 +1,15 @@
 // M07 Plant visit: station 7, the toggle clamp (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
-// The learner guesses where in the handle's swing the jaw moves most, lowers the handle through three 10 degree windows, and reads why: the nearer the links come to a straight line, the less the jaw moves.
+// The learner guesses where in the handle's swing the jaw moves most, lowers the handle through three 10 degree windows, and reads what the numbers show: the jaw moves most in mid-swing, then less and less as the links come into a straight line, and stops where they line up.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
+import { StationNext } from '../../src/app/StationNext';
+import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/clamp-shop.hdr?url';
@@ -36,6 +38,8 @@ const Plant: PlantVisitComponent = () => {
   const rec = snap.records[snap.window], testedAny = WINDOWS.some(w => isTested(snap.records[w.id]));
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
   const turn = (h: number) => apply(turnTo(store.get(), h));
+  // A hand on the handle takes over from Play, as the slider does.
+  useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   // Constant-speed playback; every step goes through turnTo, so playing counts like dragging.
   usePlayClock(playing, seconds => {
     const s = store.get(); let h = s.handle + dir.current * SPEED * seconds;
@@ -96,7 +100,7 @@ const Plant: PlantVisitComponent = () => {
       <Button onClick={() => { setPlaying(false); dir.current = -1; resetStation(store); }}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(v => !v)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
-      <Link className="primary-link" to="/lab/M07/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
+      <StationNext topicId="M07" />
     </div>
   </section>;
 };
