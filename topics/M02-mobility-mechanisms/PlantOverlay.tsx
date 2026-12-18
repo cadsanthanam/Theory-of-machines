@@ -4,7 +4,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HandHint } from '../../src/shared/plant/HandHint';
 import { PickRing, chipPick, usePartTap } from '../../src/shared/plant/PartPick';
-import { namePart, plantPick } from '../../src/shared/plant/partPick';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { poseOf } from './mechanisms';
 import { labelsFor, partsFor, project, pinTopZ, toScene } from './fixtureView';
@@ -41,8 +40,6 @@ export function FixtureOverlay({ labels = true }: { labels?: boolean }) {
   const parts = partsFor(snap.rig);
   const picked = usePartTap(ref, parts, () => items.map(i => ({ id: i.label.id, pieces: [[i.at, i.at], ...i.label.reach(pose).map(([a, b]) => [project(a, aspect, view), project(b, aspect, view)] as const)] })));
   const ring = items.find(i => i.label.id === picked)?.at;
-  // Another rig has other bars: a bar named before is named again from the new rig's list, or let go of when the new rig has no such bar.
-  useEffect(() => { const id = plantPick.get().part?.id; if (id) namePart(partsFor(snap.rig), id); }, [snap.rig]);
   const shared = new Set(sharedPinLetters(snap.rig));
   const pinTags = Object.entries(pose.joints).map(([id, p]) => ({ id, at: project(toScene(p, pinTopZ(snap.rig, id) + 0.3), aspect, view) }));
   // One short hint that a hand pin can be taken hold of (the pin letter stands on its yellow knob). A rigid frame has no hand pin and no hint.

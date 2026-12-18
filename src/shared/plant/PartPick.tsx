@@ -22,16 +22,24 @@ export function useStageTap(anchor: RefObject<HTMLElement | null>, onTap: (at: P
     if (!stage) return;
     let down: { id: number; x: number; y: number } | null = null;
     const onDown = (event: PointerEvent) => { down = event.isPrimary && event.button === 0 && event.target instanceof HTMLCanvasElement ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null; };
+    const far = (event: PointerEvent, start: { x: number; y: number }) => Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_SLOP_PX;
+    // Once the pointer has gone further than a tap allows, the press is a drag for good, even when it comes back to where it began before the release.
+    // The window hears the move wherever the pointer is, also outside the stage and while a part or the camera holds the pointer.
+    const onMove = (event: PointerEvent) => { if (down && down.id === event.pointerId && far(event, down)) down = null; };
     const onUp = (event: PointerEvent) => {
       const start = down;
       down = null;
-      if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_SLOP_PX) return;
+      if (!start || start.id !== event.pointerId || far(event, start)) return;
       const r = stage.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) latest.current([event.clientX - r.left, event.clientY - r.top], { w: r.width, h: r.height });
     };
     const onCancel = () => { down = null; };
     stage.addEventListener('pointerdown', onDown, true); stage.addEventListener('pointerup', onUp, true); stage.addEventListener('pointercancel', onCancel, true);
-    return () => { stage.removeEventListener('pointerdown', onDown, true); stage.removeEventListener('pointerup', onUp, true); stage.removeEventListener('pointercancel', onCancel, true); };
+    window.addEventListener('pointermove', onMove, true);
+    return () => {
+      stage.removeEventListener('pointerdown', onDown, true); stage.removeEventListener('pointerup', onUp, true); stage.removeEventListener('pointercancel', onCancel, true);
+      window.removeEventListener('pointermove', onMove, true);
+    };
   }, [anchor]);
 }
 

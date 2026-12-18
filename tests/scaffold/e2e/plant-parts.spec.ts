@@ -102,3 +102,38 @@ test('M01 Plant station: a tap on a joint of the engine chooses it, as its butto
  await page.getByTestId('plant-reopen').getByRole('button').click();
  await expect(pressed('Piston in its cylinder')).toHaveAttribute('aria-pressed','true');
 });
+
+test('M04 Plant station: a press that wanders off and comes back to where it began is a drag, not a tap',async({page})=>{
+ await open(page,'M04');
+ // the frame's dot: nothing there can be dragged, so without the rule this press and release would name the frame
+ const at=await anchor(page,'frame');
+ await page.mouse.move(at.x,at.y);await page.mouse.down();
+ await page.mouse.move(at.x+80,at.y+60,{steps:5});await page.mouse.move(at.x+2,at.y+1,{steps:5});
+ await page.mouse.up();
+ await expect(page.getByTestId('plant-pick-ring')).toHaveCount(0);
+ await expect(line(page)).toHaveText('');
+ // a plain tap at the same place still names it
+ await page.mouse.click(at.x,at.y);
+ await expect(line(page)).toContainText('Frame');
+});
+
+test('M02 still-image view: a named part is named again from the new frame when the frame changes, and let go of when the new frame has no such bar',async({page})=>{
+ await page.goto(url('M02'));
+ await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-ready','true');
+ await page.getByText('More',{exact:true}).click();
+ await page.getByLabel('View quality').selectOption('poster');
+ await expect(page.getByTestId('plant-poster')).toBeVisible();
+ const select=page.getByTestId('plant-part-select');
+ await select.selectOption('frame');
+ await expect(line(page)).toContainText('fixed pins A and D');
+ await page.getByRole('button',{name:'Swap for a five-bar'}).click();
+ await expect(line(page)).toContainText('fixed pins A and E'); // the five-bar's plate carries A and E
+ await expect(select).toHaveValue('frame');
+ // the brace BD exists only on the braced frame
+ await page.getByRole('button',{name:'Add a brace'}).click();
+ await select.selectOption('BD');
+ await expect(line(page)).toContainText('BD');
+ await page.getByRole('button',{name:'Swap for a five-bar'}).click();
+ await expect(line(page)).toHaveText('');
+ await expect(select).toHaveValue('');
+});

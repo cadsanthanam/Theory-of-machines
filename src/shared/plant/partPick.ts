@@ -8,5 +8,5 @@ export interface PartInfo { readonly id: string; readonly name: string; readonly
 export const plantPick = createStore<{ part: PartInfo | null }>({ part: null });
 /** Name the part with this id from a station's list, or clear the choice when there is none (a tap on nothing, the "None" entry). */
 export const namePart = (parts: readonly PartInfo[], id: string | null): void => plantPick.set({ part: parts.find(p => p.id === id) ?? null });
-/** How far a pointer may move between down and up and still be a tap, in pixels. Further than this is a drag: of a part, of the camera, or of the page. */
+/** How far a pointer may stray from where it went down, at any moment before it comes up, and still be a tap, in pixels. Further than this is a drag: of a part, of the camera, or of the page. */
 export const TAP_SLOP_PX = 8;
