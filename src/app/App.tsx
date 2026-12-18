@@ -39,7 +39,7 @@ function PlantMap(){
     <p>Watch a real machine work, look inside it, change one part and see what happens. The visit is optional: every topic is complete without it.</p>
     <ol className="plant-map" aria-label="Plant stations">{plantStations.map(st=>{const path=stationPath(st),open=availableStations().includes(st);return <li key={st.number} className={open?'plant-open':'plant-soon'}><span className="plant-number" aria-hidden="true">{st.number}</span><span className="plant-title">Station {st.number}: {st.title}</span>{open&&path?<Link className="primary-link" to={path}>Enter the station</Link>:<span className="plant-status">Coming soon</span>}</li>;})}</ol>
     <p className="muted">One station is open so far. Others open as each is approved.</p>
-    <div className="actions"><Link to="/topics">Skip the visit: browse course topics</Link></div></>;
+    <div className="actions">{hasPlantVisit('M09')&&<Link className="primary-link" to={plantPath('M09')}>Walk all eight stations in one visit</Link>}<Link to="/topics">Skip the visit: browse course topics</Link></div></>;
 }
 function CataloguePage({build}:{build:BuildInfo}){
   return <><h1>Course catalogue</h1><p>Find a topic by name or browse a subject area. Lessons marked Coming soon are not yet available.</p>{firstStationPath()&&<p><Link className="touch-link" to={plantMapPath}>Virtual plant visit: see the stations</Link></p>}<div className="panel catalogue-panel"><CourseNav mode={build.mode} showAll/></div></>;

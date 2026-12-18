@@ -1,6 +1,6 @@
-# Chapter 1 SSOT: Mechanisms and Machines (M01–M08)
+# Chapter 1 SSOT: Mechanisms and Machines (M01–M09)
 
-Revision 0.21 | 17 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
+Revision 0.22 | 18 December 2026 | Status: **draft; chapter rules approved in principle by the owner (section 9A); master revision 0.10, proposed in the pull request that carries this revision, adopts the amendments when the owner merges it; even then this file authorises structure only, not topic science, sources, rights, assets, a pilot start or a release** | Baseline: master v0.9, repository HEAD `d7635ffbcda28aca2d7a58a4852ffee0c9cb7775` (master approval commit `9d1650b89e953338ab0683c961940ea8b42be85e`), read for revision 0.1 and HEAD re-checked for revision 0.3 | Faculty approval: pending
 
 Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.4, explains the reasoning, roadmap and decisions. This file states proposed rules. Revision 0.2 and its change log were supplied by the owner; they were prepared outside this repository with access to the private lecture notes. The change log, which holds the note locators, stays in the project files and is not in Git.
 
@@ -196,7 +196,7 @@ The rung is chosen from measured capability, not from a guess about the device. 
 
 Owner decision of 15 December 2026 (section 9A, item 9). The page ties the eight topics together. It is deliberately small.
 
-**CS1. One page, not a topic.** One page per chapter at the proposed route `#/chapter/M` (AM-17). It has no six-tab structure, adds no catalogue entry and leaves the 52-topic and 312-route counts unchanged. It is reached from the Mechanisms family in the catalogue and from the named Next step of the last released topic's Recap.
+**CS1. One page, not a topic. Superseded for the preview draft by 5A.1 (owner request of 18 December 2026): the summary is now the topic M09.** One page per chapter at the proposed route `#/chapter/M` (AM-17). It has no six-tab structure, adds no catalogue entry and leaves the 52-topic and 312-route counts unchanged. It is reached from the Mechanisms family in the catalogue and from the named Next step of the last released topic's Recap.
 
 **CS2. Three parts only, in this order.**
 
@@ -217,6 +217,17 @@ Owner decision of 15 December 2026 (section 9A, item 9). The page ties the eight
 **CS7. Clutter.** X1 applies. The page has no dashboard, progress chart, certificate or chapter score. The one progress indication of X6 is enough.
 
 **CS8. Other chapters.** This file governs Chapter 1 only. Whether every chapter gets a summary page is a master decision (AM-17). A chapter without stations would have the map and Spot the mechanism only.
+
+### 5A.1 Owner request of 18 December 2026: the summary is a topic, M09 (preview only, DRAFT, nothing approved)
+
+The owner asked for one final topic in Chapter 1, named appropriately, that summarises all the topics, with "the same tab arrangement" as the other topics, each of the six tabs summarising the matching tabs of M01 to M08, and with the plant visit combined into one visit for the whole chapter. This replaces CS1 and the "no catalogue entry" part of CS1, and so the "one page" form of 5A. What changes and what does not:
+
+- **Topic.** M09, "Chapter summary: mechanisms at work", family Mechanisms, after M08 in `TOPICS.md`. The catalogue is 53 entries and the section routes are 318 (53 × 6). The master still says 52 and 312 (U1, U2, STATUS baseline table); the change to the master is a PROPOSAL for the owner (AM-17 amended: a chapter summary topic per family, not a page). Until the master is amended, M09 is listed in the preview build only (`REVIEW_AUTHORIZED`); production offers no draft topic. The proposed route `#/chapter/M` is not built.
+- **Six tabs, each a summary of the same tab in M01 to M08** (CS2's three parts become tabs): Overview is the chapter map (one take-away per topic, the CS2 "chapter map"); Concepts gives, per topic, what it explains (the objective above) and its rule; Experiment lists the eight experiments with links to the topic experiment and its station; Solved problems and Assessment list what each topic has written and link to it; Assessment also holds "Match the machine to its idea" (CS2 "Spot the mechanism", reshaped: eight items, one per topic, unmarked, free retry, no score, no timer, no record, CS5, X7); Recap is one card per topic with key idea, rule and station.
+- **Plant visit link (Experiment tab, `sub=plant`) is the full plant walk** (CS2 "full plant walk", CS3): a floor map of stations 1 to 8 with a tick per station, any station can be opened and Next station follows the order 1 to 8, and the station shown is the component the topic itself opens, reading the same session (CS3: no machine, asset, model, what-if or camera path of its own). Only one station is mounted at a time and nothing is fetched before a station is opened, so each station keeps the cost that `verify-dist` measures for it (2 MiB cap, AM-10); a learner who walks all eight downloads each station once, one after the other, never together. A tick means the station's own "What did you learn" line was reached (PV15). The shaper (station 5) has no such line yet (pre-PV15), so it ticks as "Tried" once the crank has been turned or a what-if chosen. The station's own links ("Open the 2D experiment", "All plant stations", "Next: Solved problems") leave the walk for the topic, as they do everywhere; the walk adds Next station.
+- **CS4 holds.** The summary states no fact of its own. Take-aways and objectives are the `[New]` and `[Source]` lines of section 6; each rule and each "what the station shows" sentence is checked by a unit test against the station or model that computes it. All wording is draft, faculty review pending (OI-18).
+- **CS6 does not hold as written.** CS6 says a part appears only when it has at least two approved entries. Here a tab that a topic has not written (M02 to M08 have written the Experiment and the Plant visit only; M01 has written all six) shows one line, "Not written yet in this topic", and a link only where the topic has the tab. No placeholder content is made up. The line goes when the topic writes the tab. Faculty or the owner may prefer to hide the tab until at least two topics have written it.
+- **Open (owner or faculty):** the name; whether the end check may ever be scored; take-away and rule wording (OI-18); the master amendment; whether the catalogue page should list M09 apart from the eight topics; whether the home and sidebar "Virtual plant visit" entries should open the walk (they still open station 1 and the station map; the map links to the walk).
 
 ## 6. Topic register
 
@@ -489,7 +500,7 @@ Each item blocks the work named in the last column until closed by the named par
 | OI-15 | Cam model ownership (C01) and contact assumptions; use a clearly labelled conceptual comparison if dynamic contact is not qualified. | Owner, science reviewer | That activity |
 | OI-16 | Approve 37-to-20 mapping (section 6A), deferred content and actual syllabus coverage. | Faculty, owner | Final topic content freeze and chapter acceptance |
 | OI-17 | Repository baseline. Done for this revision: HEAD, master clauses, gates, the M01 manifest and the dependency facts were read from the repository and the npm registry on 15 December 2026, and HEAD was unchanged at re-check. Remaining: repeat the check at the commit where a master revision is adopted. | Owner, engineering reviewer | Master and chapter adoption |
-| OI-18 | Chapter summary page: approved in principle (section 9A, item 9); rules in section 5A. Remaining: each topic SSOT authors its take-away sentence and one Spot the mechanism item; the route needs AM-17. | Faculty for the items; owner for AM-17 | The chapter page |
+| OI-18 | Chapter summary: approved in principle as a page (section 9A, item 9; rules in section 5A); the owner asked on 18 December 2026 for a topic instead (5A.1, M09, draft). Remaining: each topic SSOT authors its take-away sentence and one Spot the mechanism item; the route needs AM-17. | Faculty for the items; owner for AM-17 | The chapter page |
 
 ## 9. Proposed amendments to master v0.9
 
@@ -593,3 +604,4 @@ Student tests are formative. Record observed usability and concept-transfer resu
 | 0.19 | 17 December 2026 | Station 1 (Assembly line, on the station 4 engine) pilot decisions recorded under M01, preview only, draft; reverses the N8 deferral at the owner's word. No approval or gate changed. |
 | 0.20 | 17 December 2026 | Station 7 (Vehicle bay and fixture shop, toggle clamp only) pilot decisions recorded under M07, preview only, draft with a station model written for it and unsourced values marked as proposals; owner asked for the remaining stations to be implemented in detail. No approval or gate changed. |
 | 0.21 | 17 December 2026 | Station 8 (Design office, the two-position pivot case only) pilot decisions recorded under M08, preview only, draft with a station model written for it and unsourced values marked as proposals; completes stations 1 to 8 as drafts. No approval or gate changed. |
+| 0.22 | 18 December 2026 | Chapter summary built as topic M09 (owner request): section 5A.1 supersedes CS1 for the preview draft, OI-18 updated. Catalogue 53, routes 318 (master amendment proposed, not made). Draft, preview only. No approval or gate changed. |

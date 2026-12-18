@@ -11,7 +11,7 @@ A free browser-based engineering learning platform. The currently verified publi
 - [Current project state](docs/STATUS.md) — actual milestones, blockers, evidence and next allowed work.
 - [Repository map](docs/REPOSITORY_MAP.md) — module ownership and placement.
 - [Local development and gated release](docs/LOCAL_DEVELOPMENT.md) — Windows and Linux/WSL commands.
-- [Topic catalogue](TOPICS.md) — 52 planning entries, not an approved syllabus or release registry.
+- [Topic catalogue](TOPICS.md) — 53 planning entries, not an approved syllabus or release registry.
 - [Topic template](topics/TOPIC_TEMPLATE.md) — non-normative template for one topic SSOT.
 
 ## Quick start (Windows PowerShell)
