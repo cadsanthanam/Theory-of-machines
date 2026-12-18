@@ -189,3 +189,25 @@ Observed, not diagnosed: in the 390 px and 320 px sweeps the fourth station open
 Still open from phase 0: P0-8 (engineering term second in each "Show the ..." panel) waits on faculty items F-2 and F-3. The M09 summary rows for A-01 and A-15 live in pull request 65 (`topics/M09-chapter-summary/summary.ts`) and must be corrected there or after it merges. All wording remains draft, faculty review pending.
 
 Next permissible action: owner review of this pull request; then phase 1 (P1-1 to P1-3) and phase 2 (hands on the machine, station 4 first) of the plan, each as its own pull request into `development`.
+
+## Chapter 1 plan, phase 2: hands on the machine (P2-1, P2-2) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan items P2-1 and P2-2 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`: the learner takes hold of the moving part on the 3D machine itself, with mouse, pen or finger. Six of the eight stations have it. Draft, preview only; not faculty-reviewed.
+
+| Station | What is taken hold of | Where the value goes |
+|---|---|---|
+| 4 (M04 engine) and 1 (M01, same engine) | The crank pin: the yellow knob under pin letter A (station 1: "the yellow knob") | Each station's own `turnTo` |
+| 3 (M03 beam engine) | The crank pin, pin letter A | `turnTo`; the 60 mm crank stops at its limit under the hand and the stop is recorded |
+| 7 (M07 toggle clamp) | The black rubber grip of the handle | `turnTo`; the handle stays between the stop and fully open |
+| 2 (M02 fixture) | The hand pins: B, and in the five-bar also D | New `dragHand` (short way, whole degrees, a five-bar hand inside its range), then the same `moveHand` as the slider; an impossible reach is refused in the same words |
+| 8 (M08 wiper design) | The peg (placed on the board) and the blade (turned about the peg) | `setPeg`; new `dragTurn`, then the same `setTurn` as the slider, so a full turn by hand counts as a try |
+
+Shared code, `src/shared/plant/`: `drag.ts` (pure arithmetic: ray onto the mechanism plane, angle about a pivot, grab offsets for a turn and for a slide; the store `plantHand`), `PlaneGrab.tsx` (the invisible target: pointer capture, at least 44 px on screen, page scroll held off only while a finger is on the target, stands down while Look around is on), `TurnGrab.tsx` and `SlideGrab` built on it, `HandHint.tsx` (one line over the stage that names the part, gone after the first drag). The scene still solves nothing (X3): every drag ends in the station's own state change, the one its slider calls. The sliders and keys are unchanged and remain the equal route (X9). A grab pauses Play.
+
+Station 6 (M06 drive line) is not done. From the station's camera the input hub is hidden behind the middle disc; the part in reach is the output hub. Turning the output by hand would contradict the station's instruction ("Turn the input shaft and watch the output shaft") and its question. It needs a visible grip on the input side first (a design choice, not made here).
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 613 passed in the preview build and 613 in the production build (15 new: drag arithmetic, `dragHand`, `dragTurn`); e2e 221 passed, 1 skipped in the preview build (11.8 minutes; 25 new tests across the six stations: mouse drag to the station's outcome, the limit or range, Look around takes the drag, touch without page scroll and a target of at least 44 px, keyboard route after a drag) and 50 passed, 172 skipped in the production build. Station sizes after the change (gzip budget method, bytes): M01 and M04 1,441,457; M02 1,599,590; M03 1,270,306; M05 1,419,646; M06 1,009,969; M07 1,022,532; M08 952,496 (cap 2,097,152).
+
+Not claimed: any real device. Touch was exercised through the browser's touch emulation only, so the feel of a finger drag against page scroll on a phone (the risk named in the plan, D.10) is still to be checked on hardware (OI-12). No screen-reader run; Firefox and WebKit not run. On a narrow stage the 44 px targets of station 8's peg and blade can overlap when the peg is near the blade; the nearer target takes the press (not measured on a device). The hint wording is draft `[New]`.
+
+Next permissible action: owner review; then P2-3 (ghosts and traces on request) and P2-4 (tap a part to name it), and station 6 once an input grip is chosen.

@@ -326,6 +326,8 @@ Not a pull request: the owner opens two stations on each reference device and se
 
 ### D.4 Phase 2: hands on the machine
 
+Progress, 18 December 2026: P2-1 is implemented, and P2-2 on stations 1, 2, 3, 7 and 8. Station 6 is left out: its input hub is hidden behind the middle disc from the station's camera, so it needs a visible grip on the input side first. The record is in `docs/STATUS.md`. The table below is the plan as audited.
+
 | ID | Goal | Files | Size | Depends on | New tests | Acceptance |
 |---|---|---|---|---|---|---|
 | P2-1 | Shared drag-on-the-machine helper (pointer ray to the mechanism plane, angle about a pivot, capture, cancel on Look around) and station 4's crank | `src/shared/plant/` (new module), `topics/M04-*/PlantScene.tsx`, `Plant.tsx` | M | None | Unit on the ray-to-angle mathematics; e2e drag by mouse and by touch; keyboard route unchanged | Dragging the crank pin calls the same `turnTo` as the slider; the slider stays; no model code in the scene (X3) |
