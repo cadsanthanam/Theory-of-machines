@@ -108,6 +108,16 @@ export function setTurn(s: StationSnapshot, t: number): Partial<StationSnapshot>
   const found = hit && !s.found[s.case] ? { ...s.found, [s.case]: true } : s.found;
   return { turn: 1, tried, found };
 }
+/**
+ * A hand on the blade itself (plan item P2-2): turn the wiper towards an angle by the short way. The angle is counted like the wiper's own turn, in degrees from its
+ * first position, signed as the case turns. The move itself is setTurn, so the wiper stays between its first position and the full turn and a full turn by hand counts as a try.
+ */
+export function dragTurn(s: StationSnapshot, degrees: number): Partial<StationSnapshot> {
+  const full = turnDeg(s.case);
+  if (!Number.isFinite(degrees) || Math.abs(full) < 1e-9) return {};
+  const now = full * s.turn, delta = ((((degrees - now) % 360) + 540) % 360) - 180;
+  return setTurn(s, (now + delta) / full);
+}
 export function chooseCase(s: StationSnapshot, id: CaseId): Partial<StationSnapshot> { return id === s.case ? {} : { case: id, peg: START_PEG, turn: 0, lines: s.lines }; }
 /** An optional guess, allowed until the wiper has been swung once. Choosing it again clears it. */
 export function setGuess(s: StationSnapshot, guess: Guess): Partial<StationSnapshot> {

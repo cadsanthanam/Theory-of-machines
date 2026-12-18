@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { angleAbout, dragTo, plantHand, rayOnPlane, startGrab } from '../../src/shared/plant/drag';
+import { angleAbout, dragTo, plantHand, rayOnPlane, slideTo, startGrab, startSlide } from '../../src/shared/plant/drag';
 
 describe('dragging a turning part on the machine: the arithmetic (plan item P2-1)', () => {
   it('finds where a ray meets the mechanism plane', () => {
@@ -42,5 +42,15 @@ describe('dragging a turning part on the machine: the arithmetic (plan item P2-1
   });
   it('the hand store starts with no hand on the machine', () => {
     expect(plantHand.get()).toEqual({ dragging: false, used: false });
+  });
+});
+
+describe('dragging a part that is placed on the plane: the arithmetic (plan item P2-2)', () => {
+  it('keeps the part where it stood under the pointer, so it does not jump to the pointer', () => {
+    const slide = startSlide([3, -2], [3.4, -1.5]);
+    expect(slideTo(slide, [3.4, -1.5])).toEqual([3, -2]);
+    const moved = slideTo(slide, [5.4, 0.5]);
+    expect(moved[0]).toBeCloseTo(5, 12);
+    expect(moved[1]).toBeCloseTo(0, 12);
   });
 });

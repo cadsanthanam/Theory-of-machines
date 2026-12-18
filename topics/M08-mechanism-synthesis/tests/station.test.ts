@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import reference from './reference.json';
 import {
-  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, chooseCase, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, motionBox, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
+  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, chooseCase, dragTurn, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, motionBox, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
   setPeg, setTurn, startSnapshot, toggleLines, triedCount, turnDeg,
 } from '../station';
 import type { StationSnapshot } from '../station';
@@ -90,6 +90,30 @@ describe('M08 station state and sentences', () => {
     const s = goTo(apply(startSnapshot, toggleLines(startSnapshot)), 10, 0);
     expect(s.lines).toBe(true); expect(linesText(s)).toContain('7.1 mm from that line'); expect(linesText(s)).toContain('cross at (0, 0) mm');
     expect(equation(s)).toContain('2 sin(45.0°) × 10.0 mm = 14.1 mm');
+  });
+});
+
+describe('M08 a hand on the blade (dragTurn)', () => {
+  it('turns the wiper to the share of the full turn the angle asks for', () => {
+    const s = apply(startSnapshot, dragTurn(startSnapshot, turnDeg('source') / 2));
+    near(s.turn, 0.5);
+    expect(triedCount(s)).toBe(0);
+  });
+  it('cannot go back past the first position or on past the full turn, and the full turn by hand counts as a try', () => {
+    expect(dragTurn(startSnapshot, 350)).toEqual({}); // 10 degrees the wrong way from the first position: nothing moves
+    let s = apply(startSnapshot, dragTurn(startSnapshot, 45));
+    s = apply(s, dragTurn(s, 120)); // 30 degrees beyond the 90 degree turn
+    expect(s.turn).toBe(1);
+    expect(triedCount(s)).toBe(1);
+    expect(s).toEqual(swing(apply(startSnapshot, setTurn(startSnapshot, 0.5)))); // the same record as with the slider
+  });
+  it('follows the sign of the case and ignores a value that is not a number', () => {
+    for (const c of CASES) {
+      const s0 = apply(startSnapshot, chooseCase(startSnapshot, c.id)), full = turnDeg(c.id);
+      const s = apply(s0, dragTurn(s0, (((full * 0.25) % 360) + 360) % 360));
+      near(s.turn, 0.25);
+    }
+    expect(dragTurn(startSnapshot, Number.NaN)).toEqual({});
   });
 });
 

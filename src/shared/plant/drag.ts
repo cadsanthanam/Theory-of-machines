@@ -1,7 +1,8 @@
-// Pure arithmetic for dragging a turning part on the machine itself (docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md, plan item P2-1).
+// Pure arithmetic for dragging a part on the machine itself: one that turns about a pivot, or one that is placed on the mechanism plane
+// (docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md, plan items P2-1, P2-2).
 // No three.js and no React import, so it is unit-tested without a renderer and the poster rung loads none of it.
-// The scene supplies the pointer's ray in the mechanism's own frame; this file turns it into an angle about a pivot. It solves no mechanism:
-// the angle goes to the station's own turnTo, exactly as the slider's value does (chapter SSOT X3).
+// The scene supplies the pointer's ray in the mechanism's own frame; this file turns it into an angle about a pivot or a point of the plane.
+// It solves no mechanism: the value goes to the station's own state change, exactly as the slider's value does (chapter SSOT X3).
 import { createStore } from './store';
 
 export type Vec2 = readonly [number, number];
@@ -32,6 +33,12 @@ export interface Grab { readonly offset: number }
 export const startGrab = (partDeg: number, pointerDeg: number): Grab => ({ offset: wrap360(partDeg - pointerDeg) });
 /** The part's angle (0 to 360) for where the pointer is now. */
 export const dragTo = (grab: Grab, pointerDeg: number): number => wrap360(pointerDeg + grab.offset);
+
+/** A slide remembers where the part stood from the pointer when it was taken hold of, so a part that is placed on the plane does not jump to the pointer. */
+export interface Slide { readonly dx: number; readonly dy: number }
+export const startSlide = (part: Vec2, pointer: Vec2): Slide => ({ dx: part[0] - pointer[0], dy: part[1] - pointer[1] });
+/** The part's place for where the pointer is now. */
+export const slideTo = (slide: Slide, pointer: Vec2): Vec2 => [pointer[0] + slide.dx, pointer[1] + slide.dy];
 
 /**
  * Whether a hand is on the machine. `dragging` lets the page pause Play the moment a part is taken hold of; `used` turns true at the first drag,
