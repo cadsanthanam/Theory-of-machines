@@ -1,0 +1,20 @@
+.vel-lesson{min-width:0}.vel-draft{max-width:640px;margin:0 auto}
+.try-velocity{max-width:900px;margin:0 auto}.try-velocity .vel-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 6px}
+.try-velocity .vel-step{margin:0 0 4px;font-size:13px;color:var(--muted,inherit)}
+.try-velocity .vel-badge{display:inline-block;margin:0 0 6px;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:600}
+.vel-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage);touch-action:none}
+.vel-stage text{fill:var(--text)}.vel-stage [data-arrow] text{fill:currentColor}
+.vel-stage .vel-hit{cursor:grab;fill:transparent}.vel-stage .vel-hit:active{cursor:grabbing}
+.try-velocity .vel-note{margin:6px 0 0;font-size:13px;line-height:18px}
+.try-velocity .vel-handle{margin:4px 0 2px}.try-velocity .vel-handle label{display:block}
+.try-velocity .vel-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.try-velocity .vel-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
+.try-velocity .vel-observation{min-height:28px;margin:4px 0 4px;font-size:15px;line-height:22px}
+.try-velocity .vel-state{margin:0 0 8px;font-size:15px;line-height:22px;font-weight:600}
+.try-velocity .vel-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.try-velocity .vel-controls .vel-next{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
+.try-velocity .vel-more{margin-top:12px;border-top:1px solid var(--border)}.try-velocity .vel-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.try-velocity .vel-more-body{display:grid;gap:8px;padding-bottom:8px;grid-template-columns:minmax(0,1fr)}
+.vel-numbers{margin:0}.vel-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;flex-wrap:wrap}.vel-numbers dd{margin:0;font-variant-numeric:tabular-nums}
+.try-velocity .vel-point{display:grid;gap:4px;font-size:14px}.try-velocity .vel-point select{min-height:44px;max-width:100%}
+@media(max-width:600px){.try-velocity .vel-controls .vel-next{margin-left:0}}

@@ -87,8 +87,9 @@ export function parseManifest(source,path='topic.ts'){
   if((parsed.refresherPrerequisites??[]).some(x=>!parsed.prerequisites.includes(x)))fail('Refresher must correspond to a prerequisite');
   return parsed;
 }
-// Draft topics the owner has authorised for the preview-only review build (M05: shaper pilot, chapter SSOT AM-11).
-export const REVIEW_AUTHORIZED=['M01','M02','M03','M04','M05','M06','M07','M08'];
+// Draft topics the owner has authorised for the preview-only review build (M05: shaper pilot, chapter SSOT AM-11;
+// K01: owner word of 18 December 2026, "yes i approve, proceed and implement chapter 2", so that Chapter 2 can be seen in the review build).
+export const REVIEW_AUTHORIZED=['M01','M02','M03','M04','M05','M06','M07','M08','K01'];
 export function selectRegistry(catalogue,manifests,{mode='production',previewIds=[],reviewIds=[]}={}){
   if(!['production','preview'].includes(mode))fail('Unknown build mode');
   if(mode==='production'&&(previewIds.length||reviewIds.length))fail('Preview allowlist in production');
