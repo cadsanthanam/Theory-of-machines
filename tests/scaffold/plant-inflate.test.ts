@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { fetchInflated, inflate, isGzip } from '../../src/shared/plant/inflate';
+import { InflatingGLTFLoader } from '../../src/shared/plant/stageParts';
 
 // Castings and light maps are shipped gzipped and inflated in the browser (plan item P1-1). Both ways of inflating must give back the file exactly.
 const exact = (b: Buffer): ArrayBuffer => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
@@ -36,6 +37,38 @@ describe('plant assets shipped gzipped', () => {
     vi.stubGlobal('fetch', async (url: string) => (url === '/a.gz' ? new Response(zipped) : new Response('no', { status: 404 })));
     expect(same(await fetchInflated('/a.gz'), lightMap)).toBe(true);
     await expect(fetchInflated('/missing.gz')).rejects.toThrow('HTTP 404');
+  });
+});
+
+// A file that arrives but cannot be read (a host's error page sent with status 200, a cut-off download) must end as a load error, once,
+// so that the station falls back to its still images. Without that the loader never answers and the station stays on "Loading 3D view".
+describe('a casting that arrives but cannot be read is a load error', () => {
+  const load = (body: BodyInit) => new Promise<{ loaded: number; errors: unknown[] }>(resolve => {
+    vi.stubGlobal('fetch', async () => new Response(body));
+    const seen = { loaded: 0, errors: [] as unknown[] };
+    new InflatingGLTFLoader().load('/assets/casting.glb-abcdefgh.gz', () => { seen.loaded += 1; }, undefined, error => { seen.errors.push(error); });
+    setTimeout(() => resolve(seen), 200);
+  });
+  it('a web page sent in place of the casting', async () => {
+    const seen = await load('<!doctype html><title>Not found</title>');
+    expect(seen.loaded).toBe(0);
+    expect(seen.errors).toHaveLength(1);
+  });
+  it('the same page, gzipped', async () => {
+    const seen = await load(exact(gzipSync(Buffer.from('<!doctype html><title>Not found</title>'))));
+    expect(seen.loaded).toBe(0);
+    expect(seen.errors).toHaveLength(1);
+  });
+  it('a casting cut off after its first bytes', async () => {
+    const seen = await load(exact(casting.subarray(0, 16)));
+    expect(seen.loaded).toBe(0);
+    expect(seen.errors).toHaveLength(1);
+  });
+  it('gzip data cut off part way', async () => {
+    const zipped = gzipSync(casting);
+    const seen = await load(exact(zipped.subarray(0, zipped.length >> 1)));
+    expect(seen.loaded).toBe(0);
+    expect(seen.errors).toHaveLength(1);
   });
 });
 
