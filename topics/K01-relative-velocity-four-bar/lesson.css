@@ -5,7 +5,8 @@
 .vel-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage);touch-action:none}
 .vel-stage text{fill:var(--text)}.vel-stage [data-arrow] text{fill:currentColor}
 .vel-stage .vel-hit{cursor:grab;fill:transparent}.vel-stage .vel-hit:active{cursor:grabbing}
-.try-velocity .vel-handle{margin:10px 0 2px}.try-velocity .vel-handle label{display:block}
+.try-velocity .vel-note{margin:6px 0 0;font-size:13px;line-height:18px}
+.try-velocity .vel-handle{margin:4px 0 2px}.try-velocity .vel-handle label{display:block}
 .try-velocity .vel-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
 .try-velocity .vel-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
 .try-velocity .vel-observation{min-height:28px;margin:4px 0 4px;font-size:15px;line-height:22px}
