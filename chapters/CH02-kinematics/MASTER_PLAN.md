@@ -1,6 +1,6 @@
 # Chapter 2 master plan: Kinematics, velocity and acceleration (K01 to K07)
 
-Draft 1.5 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 recorded the owner's decision KD-1; draft 1.2 decision KD-2 (no whole machines); draft 1.3 a first replan from two outside reviews. Draft 1.4 follows the owner's direction of 18 December 2026, 15:09 UTC: the first review's design (the strobe bench) is the base, and the second review's ideas are taken where they are better (section 13). Rule 4.4, KV1, KV5, KV6, heading 8 of every topic and sections 1, 7, 8, 10, 11 and 13 are rewritten; no objective, Experiment activity or solved case is changed Draft 1.5 finishes the alignment that draft 1.4 left open (13.7): the four-bar tables of K01, K04 and K05 are regenerated in the open assembly, the slider-crank stroke ends carry the stop names of KV6, and five Experiment activities that repeated a station are re-cut to explain instead of find.
+Draft 1.6 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 recorded the owner's decision KD-1; draft 1.2 decision KD-2 (no whole machines); draft 1.3 a first replan from two outside reviews. Draft 1.4 follows the owner's direction of 18 December 2026, 15:09 UTC: the first review's design (the strobe bench) is the base, and the second review's ideas are taken where they are better (section 13). Rule 4.4, KV1, KV5, KV6, heading 8 of every topic and sections 1, 7, 8, 10, 11 and 13 are rewritten; no objective, Experiment activity or solved case is changed Draft 1.5 finishes the alignment that draft 1.4 left open (13.7): the four-bar tables of K01, K04 and K05 are regenerated in the open assembly, the slider-crank stroke ends carry the stop names of KV6, and five Experiment activities that repeated a station are re-cut to explain instead of find. Draft 1.6 answers the owner's request of 15:33 UTC for a more intuitive, less cluttered, visually richer design that a slow learner can follow: new rule 4.6 (KF1 to KF13), the seven outcome lines rewritten to the new sentence limits, quality rows Q13 to Q15, decision KD-12, record 13.8.
 
 This document plans Chapter 2 topic by topic: what each topic teaches, what the learner does in the Experiment tab and in the Plant visit, which numbers appear, how each is checked, and the order of the build. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: `development` at `86cbdc5` (18 December 2026).
 
@@ -29,10 +29,11 @@ This document plans Chapter 2 topic by topic: what each topic teaches, what the 
 | 13:29 | No whole Chapter 1 machines in the Chapter 2 Plant visit, because the entire machine may dilute velocity and acceleration. A new experience on the basic mechanisms only: pedagogically the best available, technically accurate, best in class for interface and experience, simple, planned topic by topic. Get suggestions from other AI systems first | KD-2; prompt in [`OUTSIDE_REVIEW_PROMPT.md`](OUTSIDE_REVIEW_PROMPT.md) |
 | 14:33, 14:35 | Two outside answers supplied (the first cut off inside K05) | Draft 1.3 |
 | 15:09 | The first answer supplied in full, with the direction: **use the first answer as the better idea, and take the second answer's ideas wherever they are best** | This draft; section 13 says, item by item, which answer each part comes from |
+| 15:33 | Check for enhancements and improvements in the visualisation and the lab visits: learning friendly, intuitive, easy for even a slow learner, less cluttered, visually rich | Rule 4.6; the seven outcome lines; Q13 to Q15; KD-12; record 13.8 |
 
-What drafts 1.4 and 1.5 change, and what they leave alone.
+What drafts 1.4 to 1.6 change, and what they leave alone.
 
-| Part | State in draft 1.5 |
+| Part | State in draft 1.6 |
 |---|---|
 | Topics K01 to K07, objectives, wrong ideas, science (headings 1 to 6 of each topic in section 6) | Unchanged |
 | Preset link lengths, declared speeds and every `[Derived]` number | Unchanged. They are properties of the mechanism (four-bar 30/60/70/80 mm, slider-crank 40/140 mm, crank and slotted lever 200/100/180/270 mm), not of the machine that was drawn around it. Where headings 5, 7 and 9 still say "engine" or "shaper", read the name of that mechanism's preset; "piston" is the slider and "tool" the ram. The four-bar presets of K01, K04 and K05 are now called the four-bar rig, and the slider-crank presets of K02, K04 and K06 the slider-crank rig. KD-7 (speeds) is still open |
@@ -41,6 +42,7 @@ What drafts 1.4 and 1.5 change, and what they leave alone.
 | Rules KN, KC, KM | Unchanged |
 | Rules KV | KV1 (visual language), KV5 (slow motion and mode badge), KV6 (assembly, zero, names of the stops) rewritten; KV4 and KV7 made exact (13.4) |
 | Rule 4.4 (stations) | **Rewritten**: KS1 to KS10 |
+| Rule 4.6 (learning-friendliness) | **New** in draft 1.6: KF1 to KF13. The Outcome line of each station table is rewritten to KF3 and has a Why? row; nothing else in the station tables changes in this draft |
 | Plant visit (heading 8 of each topic) | **Rewritten** as a strobe bench station, one table per topic |
 | Sections 1, 5, 7, 8, 10, 11 | **Rewritten** where they concern the stations. KD-4 falls away; KD-8 to KD-11 and FK-11 to FK-15 are new |
 
@@ -50,7 +52,7 @@ Earlier designs are in the history of this file: whole machines at commit `43cd8
 
 **The chapter's question.** Chapter 1 asked "how does it move?". Chapter 2 asks "**how fast, and how quickly does that change?**" for the same mechanisms, now taken out of their machines.
 
-**The one design decision that shapes everything (draft 1.4).** The Plant visit of this chapter is a **strobe bench**: one real machined mechanism on a dark bedplate with an etched millimetre scale, and nothing else, watched through flashes at equal times. Where the dots are wide apart the point is fast. Where they crowd it is slow. Where they turn back on themselves it has stopped and is accelerating. The bedplate itself is the measuring instrument: there are no dials, screens or wiring `[New; first review]`.
+**The one design decision that shapes everything (draft 1.4).** The Plant visit of this chapter is a **strobe bench**: one real machined mechanism on a dark bedplate with an etched millimetre scale, and nothing else, watched through flashes at equal times. Where the dots are wide apart the point is fast. Where they crowd it is slow. Where they turn back on themselves it has stopped and is accelerating. The bedplate itself is the measuring instrument: there are no dials, screens or wiring `[New; first review]`. Draft 1.6 adds a layer of learning-friendliness rules for a first-time or slow learner (KF1 to KF13, rule 4.6): short sentences, one caption at a time, a short lesson on reading the dots, named parts, a hint ladder, a slow replay and the same controls in the same place.
 
 | Tab | The learner's job | What is on screen |
 |---|---|---|
@@ -165,7 +167,7 @@ The sliding velocity and sliding acceleration of K03 and K07 use the velocity an
 
 **KV7. Rounding.** Speeds in m/s to two decimals. Accelerations in m/s² to three significant figures below 1000 and to the whole number from 1000 up. Angular speeds in rad/s to two decimals. Angular accelerations in rad/s² to three significant figures. Angles to whole degrees in sentences and one decimal in More. Ratios to two decimals. The before-and-after velocity pair of KS2 shows its two speeds, their change and the time to three significant figures, because they are small by design. Every displayed number is formatted from the model's value at display time; no sentence contains a typed-in result.
 
-**KV8. Numbers on entry (the X1 exception).** X1 allows "an explicitly justified essential value". In this chapter the quantity the question is about is essential, so the outcome line may carry at most two numbers with units. Everything else (tables, equations, other points) stays in More.
+**KV8. Numbers on entry (the X1 exception).** X1 allows "an explicitly justified essential value". In this chapter the quantity the question is about is essential, so the outcome line may carry at most two numbers with units. Everything else (tables, equations, other points) stays in More. Counted and enforced as KF3 says; draft 1.5's seven outcome lines did not meet it and are rewritten in draft 1.6.
 
 **KV9. Singular positions.** Where the rate equations have no unique solution (the 2 x 2 system's determinant is zero), no arrow is invented: the model returns `singular`, the arrows of the affected link are hidden, and one sentence says why. None of the presets in section 6 reaches such a position `[Derived]`; the rule covers later cases.
 
@@ -204,7 +206,7 @@ The sliding velocity and sliding acceleration of K03 and K07 use the velocity an
 
 The marks are annotations, not parts of the rig, so R3 (real part shapes) does not apply to them. At most one kind of arrow is on the rig when the action starts (KV1), and a second appears only as a result.
 
-**KS3. Loop.** PV15 without change: one question on arrival, an optional unmarked guess from three options, one hands-on action, one outcome line from the model, a reason with the equation on request, and a "What did you learn" line after the station's cases. The learner must be able to finish the visit without opening an equation. The station is labelled "Optional, about 2 minutes" on its tab (first review: seven tabs for each of seven topics tire a learner who studies alone).
+**KS3. Loop.** PV15 without change (its learner-facing form, the aids around it and the sentence limits are KF1 to KF8, KF12 and KF3 in 4.6): one question on arrival, an optional unmarked guess from three options, one hands-on action, one outcome line from the model, a reason with the equation on request, and a "What did you learn" line after the station's cases. The learner must be able to finish the visit without opening an equation. The station is labelled "Optional, about 2 minutes" on its tab (first review: seven tabs for each of seven topics tire a learner who studies alone).
 
 **KS4. Truthfulness (PV14 extended).** The stations of this chapter show speeds and accelerations of an ideal rigid model at a declared constant input speed. They state no force, load, stress, power, wear or comfort, and use no word that implies one ("leverage", "push", "pull", "whip"). An acceleration may be compared with standard gravity (9.80665 m/s²) as a size only, and only in More.
 
@@ -239,6 +241,26 @@ The graph is acyclic. No K model recomputes a position: each calls the M model a
 **KM2. Closed form only.** Every rate is the solution of a 2 x 2 linear system or an explicit formula. No numerical differentiation, root search or time stepping runs in the application. Peak values over a turn are found on a fixed grid of 3600 crank positions followed by a golden-section refinement, bounded at 200 iterations, computed once per case and cached.
 
 **KM3. Fixtures.** Each topic's `tests/reference.json` is cut from `reference/ch02_reference_output.txt`, which was produced without the application's code (master: "never derive fixtures from eventual production model"). Model tests compare against it at 1 x 10⁻⁹ relative to the natural scale (r ω for velocities, r ω² for accelerations).
+
+### 4.6 Learning-friendliness rules (draft 1.6)
+
+Owner request, 18 December 2026, 15:33 UTC: enhancements to the visualisation and the lab visits so that they are intuitive and easy even for a slow learner, less cluttered and visually rich. The plan's seven station tables were read the way a first-time, slow learner would meet them, and the counts in 13.8 were taken. They show that the tables of draft 1.5 broke the plan's own number rule and carried more text than one screen can take. The rules below answer each finding. All are `[New]` proposals; the general advice behind them (less text, one thing at a time, words next to the thing they describe) is recalled from learning-design guidance and no source was opened here `[Memory]`. None is tested with students. They apply equally to the 2D Poster rung (KS5), where KF9 is replaced by flat shading.
+
+| Rule | The problem it fixes | What it says |
+|---|---|---|
+| **KF1. Read the dots, once.** | All seven stations rest on reading the gaps between dots as speed, and nothing teaches it | The first bench visit in the chapter opens with a short, skippable demonstration: a ball on a rail leaves a dot at equal times. Even gaps: steady. Widening gaps: speeding up. Crowding gaps: slowing. One dot on another: stopped. Two captions at most ("Wide gaps: fast." "Close gaps: slow."). A "How to read the dots" button brings it back. It uses the kit's own dot mark and adds no file |
+| **KF2. Name the parts on sight.** | The questions say crank, coupler, rocker, slider, frame and slot; a newcomer may not know which part is which | Each rig shows its part names as small labels with leader lines until the first action, and a Names button keeps them available. The names are those of Chapter 1 |
+| **KF3. Words first, numbers second, short sentences.** | Six of the seven outcome lines of draft 1.5 carried three to eight quantities against the limit of two (KV8); the longest sentence had 31 words | The outcome line is plain words with at most two quantities (a figure with a unit, or a multiplier word such as half, twice, three times; "zero" and "no" are not counted), at most three sentences, each at most 20 words, at most 40 words in all. A **Why?** tap opens the reasons and the other numbers. The question and the learned line keep the 20-word sentence limit. Enforced by a string test (Q13). The seven outcome lines are rewritten in this draft and each has a Why? row |
+| **KF4. One caption at a time, beside what it describes.** | The "What appears" rows run to 73 to 139 words per station, with several marks to take in at once | Each step is one short caption with a leader line to its mark, shown alone. Run pauses by itself at each of at most three key moments and Next continues. Five kinds of mark are counted: dots and ticks, arrows, position marks (flags, outlines, stop marks, zero rings), bars, and lines (construction lines, chalk, painted arcs). At most one new kind appears per step; only the newest kind and the one before it are at full strength, older kinds fade to 40 percent and return on a tap; a Clear marks button removes them all. The rows of the seven tables are the content of the steps; their grouping into captions is done in each station's slice e |
+| **KF5. Look here, and a short hint ladder.** | After a run a slow learner may not see which gap, arrow or flag is the point | After the action a ring marks the one place the question is about (a static ring under reduced motion). If nothing has been done for 15 seconds a Hint button appears: hint 1 says where to look; hint 2 pulses the handle and says what to do. Nothing is marked and nothing is lost by asking |
+| **KF6. Replay slowly.** | The key moment goes by once, in a run of two seconds or less | After the first run a Replay at quarter speed and a time slider appear; the marks build up as the slider moves. Under reduced motion the replay moves in steps |
+| **KF7. Say where we are.** | A learner may not know what to do next or whether it counts | Four labelled dots under the stage, the loop of KS3 in plain words: Guess, Try, Look, Remember, with the current one lit. The first screen says once: "Nothing here is marked. Take your time." |
+| **KF8. The same picture means the same thing, and words carry the picture.** | Colour alone is not a cue (master U6) and a caption that says "the flag" does not point at a flag | Each kind of mark keeps its colour and shape on every station and in the Experiment (KV1). A word in a caption that names a mark carries that mark's small picture inline (the flag, the dots, the speed arrow) |
+| **KF9. Richness without files.** | Flat code-built shapes read as boxes (risk in section 10) and the three planes of links are invisible in the front view | Soft contact shadows on the bedplate; the three planes of links tinted a little, the front plane lightest, so their order reads in the front view; steel against bronze for pins and blocks; highlights on the bevels. All generated in code; no texture or model file is added. The shadows are the first thing cut if the frame floor fails: CK-4 prints the frame time with and without them |
+| **KF10. One everyday line.** | A rig with nothing around it can feel abstract | One sentence in More, "Where it is used", names a Chapter 1 machine that uses the mechanism, with a link to its station: 2.1 and 2.5 the beam engine, 2.2 and 2.6 the engine, 2.3 and 2.7 the shaper, 2.4 a wheel rolling on a road. No photographs: the repository bars uncleared figures (AGENTS rule 5). Code-drawn icons only. The whole machines stay out of the Plant visit itself (KD-2) |
+| **KF11. Plain words, defined on tap.** | Terms such as extended stop, coupler, flash or Coriolis are new, and a second-language reader may stop at them | Each new term is underlined at first use and opens a one-sentence plain definition with a small picture. A chapter glossary in More lists them. An examination term appears beside the plain word only after FK-15 names the textbook |
+| **KF12. The same controls in the same place.** | A learner who hunts for the buttons is not reading the picture | One control strip under the stage on every station and every device: Run, Step back, Step forward, Reset, then the station's one action button, each at least 44 px, never moving between stations. Proposed minimum sizes, not measured: text 16 px, dots 8 px across, arrow lines 3 px, letter discs 20 px. They are checked on the reference devices (X-4) and with the students (KD-5) |
+| **KF13. A hint ladder for the constructions (KC3).** | The construction is the hardest step of the chapter for a slow learner | In the Experiment and in Solved problems each construction step has three hints on request: say the step in plain words; highlight the tool and the link to use; show the correct line faint. Using them costs nothing in the Experiment. Assessment offers none |
 
 ## 5. Shared parts to build once
 
@@ -323,7 +345,8 @@ Over one turn: the rocker end stops at 48.19° (crank and coupler extended in on
 | Guess (unmarked) | The same speed / Always slower / It stops, and it also goes faster |
 | The one action | Press Run one turn, or drag the crank pin once round. Keys: the arrow keys step 5°, Space runs and pauses |
 | What appears, in order | 1. Strobe dots every 0.02 s at A and at B. The dots at A are evenly spaced, 6.0 mm apart. The dots at B bunch at both ends of its arc and stretch to 8.4 mm near the bottom of the crank's sweep. 2. With them, one velocity arrow on A (constant length) and one on B (growing and shrinking), to the printed scale 10 mm = 0.10 m/s. 3. When the turn is complete: a dashed outline of the rig where B was fastest (crank at 355°), and a stop mark at each stop (crank at 48° and 240°) |
-| Outcome line | "The crank pin moves at a steady 0.30 m/s. The rocker end changes speed all the way: 0 m/s at both stops, and up to 0.43 m/s, faster than the crank pin itself." |
+| Outcome line | "The crank pin moves at a steady 0.30 m/s. The rocker end keeps changing speed: it stops twice a turn and, at its fastest, is quicker than the pin." |
+| Why? (on tap) | "At its fastest the rocker end moves at 0.43 m/s, against the crank pin's 0.30 m/s. It stops at 48° and 240° of crank turn, where crank and coupler lie in one straight line." |
 | What-if cards | Double the crank speed: "The gaps between dots double. 0.60 m/s at the pin, 0.85 m/s at the rocker's fastest. The stops are at the same crank angles." Jump to a stop: "Crank and coupler are in one straight line. Pin A still moves at 0.30 m/s. The rocker end is still: for this instant the coupler is turning about B." Reverse the crank: "Every arrow turns round. The speeds are the same: 0.43 m/s at the fastest." |
 | Connect | Continue to Experiment: the same linkage at the same crank angle, where the two arrows are slid to one start point and the side that joins their heads is found (KS9, KV4) |
 | What did you learn (draft) | "The two ends of one rigid link need not move at the same speed. A steady crank gives an unsteady rocker: it stops where the crank and the coupler are in one line." |
@@ -417,7 +440,8 @@ At the quarter turn the piston's speed equals the pin's speed exactly and the ro
 | Guess | At mid-stroke, slower than the pin / At mid-stroke, the same as the pin / Before mid-stroke, faster than the pin |
 | The one action | Drag the crank pin, or press Run half turn, from the extended stop (0°) to the folded stop (180°) |
 | What appears, in order | 1. Strobe ticks every 0.002 s beside the rail. The widest gap falls before the mid-stroke line. 2. A velocity arrow on the slider and the speed bar under the rail: the bar passes the 4.00 notch with the crank at 61°, reaches 4.16 at 75°, and is back at exactly 4.00 at 90°. 3. A red and white flag locks on the rail where the slider was fastest, 35 mm from the extended stop, short of the mid-stroke line at 40 mm. 4. Three small marks light in turn on the rail: fastest (75°), mid-stroke (82°), crank at 90° |
-| Outcome line | "The slider reaches its top speed, 4.16 m/s, with the crank at 75°: before mid-stroke, and faster than the crank pin's 4.00 m/s. At 90° the rod stops turning for an instant and both move at 4.00 m/s." |
+| Outcome line | "The slider is fastest before the middle of its stroke. There it moves at 4.16 m/s, a little faster than the crank pin at 4.00 m/s." |
+| Why? (on tap) | "That happens with the crank at 75°. At 90° the rod stops turning for an instant, and the slider and the pin both move at 4.00 m/s." |
 | What-if cards | Shorter rod, 100 mm: "Top speed 4.31 m/s, and earlier: crank at 71°. More rod slant, more overshoot." Longer rod, 280 mm: "Top speed 4.04 m/s with the crank at 82°. With a long rod the overshoot almost disappears." Snap to 90°: "The rod is moving without turning. Slider speed = crank pin speed = 4.00 m/s. The slider is 46 mm from the extended stop, already past mid-stroke." |
 | Connect | Continue to Experiment: the same mechanism at 75° and at 90°, to build the triangle o, a, b and see why the side for the slider can be longer than the side for the pin |
 | What did you learn (draft) | "The slider stops at both ends of its stroke and is fastest before mid-stroke, not at it. There it moves a little faster than the crank pin." |
@@ -506,10 +530,11 @@ In this model both top speeds fall exactly at mid-stroke (90° and 270°).
 | Guess | The same speed / Top speed 2 times / Top speed 3 times |
 | The one action | Press Run one full cycle, or drag the crank pin once round |
 | What appears, in order | 1. Forward stroke: solid ticks above the rail, close together, 16 gaps; the ruler shows the block far from O4, up to 300 mm. 2. Return stroke: hollow ticks below the rail, wide apart, 8 gaps over the same 180 mm; the block is close to O4, down to 100 mm. 3. The crank ring is painted as the crank goes, in the same two patterns: 240° and 120°. 4. Two markers at the middle of the rail: top forward speed 0.19 m/s, top return speed 0.57 m/s |
-| Outcome line | "The return takes half the time of the forward stroke: 120° of the crank's turn against 240°. Its top speed, 0.57 m/s, is 3 times the forward top speed, 0.19 m/s. On the return the crank pin is 3 times closer to the lever's pivot: 100 mm against 300 mm." |
+| Outcome line | "The return stroke takes half the time of the forward stroke, and its top speed is three times as great." |
+| Why? (on tap) | "The forward stroke uses 240° of the crank's turn and the return 120°. Top speeds: 0.19 m/s forward, 0.57 m/s on the return. When the lever stands upright the block is 300 mm from its pivot in the forward stroke and 100 mm in the return: one third as far, so the lever turns three times as fast." |
 | What-if cards | Shorter crank, 60 mm: "Return 145°, forward 215°. Top speeds 0.13 and 0.24 m/s: 1.86 times. A shorter crank makes the quick return weaker." Compare the middles: switches between the middle of the forward stroke (block 300 mm from O4) and the middle of the return (100 mm). Lever only: hides the rod and the ram: "The lever alone already swings 3 times as fast on the way back: 3.14 against 1.05 rad/s." |
 | Connect | Continue to Experiment: the same crank angle, where the pin's velocity is split into a part along the slot and a part across it |
-| What did you learn (draft) | "A steady crank does not give a steady ram. The return uses a smaller part of the turn and is faster, because there the crank pin passes close to the lever's pivot." |
+| What did you learn (draft) | "A steady crank does not give a steady ram. The return uses a smaller part of the turn and is faster. There the crank pin passes close to the lever's pivot." |
 | Different from the Experiment | The bench compares two whole strokes: time, top speed and the reason. It does not mention the two coincident points at the block; the Experiment does |
 | Cut first if it must be simpler | The Lever only card |
 | Never said | "Speed ratio" without saying which: the average speeds differ by 2 (0.135 and 0.270 m/s), the top speeds by 3. No "pushes", "leverage" or "moment arm" (KS4) |
@@ -598,7 +623,8 @@ The ratios equal the M07 model's own `armPerHandle` to four decimals `[Run]`. Th
 | Guess | The hub / The point touching the track / It is not turning about any point |
 | The one action | Drag the Test Pin onto the point you think is still for this instant, then press Nudge: the wheel rolls 5° |
 | What appears, in order | 1. Short velocity arrows at the dots: P 0.00, C 1.00, S 1.41, T 2.00 m/s. 2. Two dotted lines at right angles to the arrows of T and S; they meet at P. 3. Arcs centred on the Test Pin are laid over the short traces of the dots: with the pin at P every trace lies on its arc; with the pin at the hub the arcs cut across the traces |
-| Outcome line | "For this instant the whole wheel is turning about the point that touches the track. That point's speed is 0 m/s, and no pin holds it. The top of the wheel moves at 2.00 m/s, twice the centre's 1.00 m/s." |
+| Outcome line | "For this instant the whole wheel turns about the point that touches the track. No pin holds that point, and it is not moving. The top of the wheel moves twice as fast as the centre." |
+| Why? (on tap) | "The contact point's speed is 0 m/s, the centre's 1.00 m/s and the top's 2.00 m/s. Each point's speed is the wheel's turning speed times its distance from the contact point." |
 | What-if cards | Slider-crank rig, crank at 60°: "Lines at right angles to the velocities of the rod's two ends meet in empty space, 270 mm above the slider. The rod is turning about that point, at 14.7 rad/s." Four-bar rig, crank at 300°: "The coupler's line meets the frame line 16.63 mm from the crank pivot and 63.37 mm from the rocker pivot. Rocker turning speed / crank turning speed = 16.63 / 63.37 = 0.26, and they turn opposite ways." Show the centre moving: steps the rig on in 30° steps and leaves a mark at each place the centre has been |
 | Connect | Continue to Experiment: all six centres of a four-link mechanism and the rule that three of them lie on one line |
 | What did you learn (draft) | "At each instant a moving part turns about one point. That point need not be a pin, need not be on the part, and it moves as the mechanism moves." |
@@ -680,7 +706,8 @@ At 20 rad/s and 90°: a_B = 8.18 m/s², exactly four times 2.05. At 20 rad/s the
 | Guess | Yes, zero / Small, less than the crank pin's / Large, more than the crank pin's |
 | The one action | Press Step across the stop, or drag the crank pin from 38° to 58° |
 | What appears, in order | 1. The strobe dots on the rocker's arc close up to one point and set off back the other way; the velocity arrow on B shrinks to 0.00 m/s and turns round. 2. The velocity 5° before the stop and the velocity 5° after it are brought to one start point; the arrow from the first head to the second is the change of velocity. 3. At the stop, with the speed at 0, the acceleration arrow appears on B: double-headed, at right angles to the rocker, pointing back along the arc, 5.28 m/s². A small mark on pin A shows its 3.00 m/s² for comparison. 4. On request, Why it is not zero: along the straight line of crank and coupler, the crank pin's 3.00 m/s² and the coupler's 1.50 m/s² point the same way and add up |
-| Outcome line | "At the stop the rocker end's speed is 0 m/s, yet its acceleration is 5.28 m/s², more than the crank pin's 3.00 m/s², because its velocity is turning round right there." |
+| Outcome line | "At the stop the rocker end has no speed, yet it accelerates: 5.28 m/s², more than the pin's 3.00 m/s²." |
+| Why? (on tap) | "The speed is zero but the velocity is turning round, and a velocity that is changing is an acceleration. Step 4 shows how the crank pin's 3.00 m/s² and the coupler's 1.50 m/s² add up along the straight line of crank and coupler." |
 | What-if cards | The other stop, 240°: "Speed 0 again. Acceleration 1.52 m/s²: not zero, but smaller, because here the two parts along the line point opposite ways." Double the crank speed: "5.28 becomes 21.1 m/s²: four times, not twice." The crank pin: "Pin A never changes speed, 0.30 m/s, yet it has 3.00 m/s² toward the crank pivot: its velocity keeps turning." |
 | Connect | Continue to Experiment: a position in mid-swing, where the rocker end has a part toward its pivot as well, and the diagram is built from the pole o' |
 | What did you learn (draft) | "No speed does not mean no acceleration, and steady speed does not mean no acceleration. Acceleration is how fast the velocity is changing, in size or in direction." |
@@ -780,10 +807,11 @@ The acceleration diagram is built by the learner in Solved problems (KC1), not h
 | Guess | At the fastest point / At both stops, equally / At the extended stop |
 | The one action | Press Run one full turn, or drag the crank pin from 0° to 180° |
 | What appears, in order | 1. At the extended stop: velocity 0.00 m/s; the acceleration bar is at its longest, 514 m/s², toward the crank. 2. At the fastest point (75°): velocity at its longest, 4.16 m/s; the acceleration bar shrinks to 0 and changes direction, exactly at the flag. 3. At the folded stop: velocity 0.00 m/s; acceleration 286 m/s², visibly less than at the extended stop. 4. Left on the rail: a flag at each stop with its value, and a zero ring at the fastest point |
-| Outcome line | "The slider's acceleration is zero where its speed is greatest, and greatest where its speed is zero: 514 m/s² at the extended stop and 286 m/s² at the folded stop." |
+| Outcome line | "The slider's acceleration is greatest where it stops and zero where its speed is greatest. At the two stops it is 514 and 286 m/s²." |
+| Why? (on tap) | "At the fastest point, with the crank at 75°, the speed is 4.16 m/s and the acceleration is zero: the speed is neither rising nor falling there. The two stops differ because the rod's slant adds to the crank pin's 400 m/s² at one stop and takes from it at the other." |
 | What-if cards | Snap to the fastest point: "4.16 m/s on the upper bar, 0 m/s² on the lower." Longer rod, 280 mm: "457 and 343 m/s²: with a longer rod the two stops become more alike." Double the crank speed: "2057 m/s² at the extended stop: four times." |
 | Connect | Continue to Experiment: the acceleration diagram o', a', b', and the short formula compared with the exact value |
-| What did you learn (draft) | "The slider's acceleration is greatest at the ends of its stroke, where its speed is zero, and it is not the same at the two ends. Where the speed is greatest the acceleration is zero." |
+| What did you learn (draft) | "The slider's acceleration is greatest at the ends of its stroke, where its speed is zero. It is not the same at the two ends. Where the speed is greatest the acceleration is zero." |
 | Different from the Experiment | The bench sets velocity and acceleration side by side on one stroke. The diagram and the short formula are the Experiment's (activity 3 already compares the formula; the review's "overlay short formula" card is not repeated here) |
 | Cut first if it must be simpler | The longer-rod card |
 | Kept out of the sentence | The comparison with free fall (52 times) is in More only (KS4). "Zero acceleration at top speed" is said for this straight-line motion only; on a curved path a point at top speed still has the part toward the centre (second review) |
@@ -868,7 +896,8 @@ Over one turn the Coriolis part is zero at 90°, 210°, 270° and 330°. Its ext
 | Guess | Whenever the arm turns / Only when the arm turns and the block slides / It points along the arm |
 | The one action | Press Run sweep, or move the time slider from 0 to 0.50 s |
 | What appears, in order | 1. The chalk leaves a spiral on the plate, with a dot every 0.05 s; the dots get further apart as the block moves out. 2. An arrow appears on the block at right angles to the arm, on the side the arm is turning toward: double-headed, ring at its start, square corner mark, 2.00 m/s². Beside it, smaller and dashed, the part toward the pivot. 3. On request, the rule: the slide arrow is turned a quarter turn the way the arm spins and lands on the new arrow |
-| Outcome line | "The extra acceleration, 2.00 m/s², appears only when the arm turns and the block slides at the same time. It points at 90° to the arm: the slide arrow turned 90° the way the arm spins. It is called the Coriolis acceleration." |
+| Outcome line | "The extra acceleration, 2.00 m/s², appears only when the arm turns and the block slides at the same time. It points across the arm. It is called the Coriolis acceleration." |
+| Why? (on tap) | "It points at right angles to the arm: turn the slide arrow a quarter turn the way the arm spins and it lands on the new arrow. Its size is 2 x 2.00 rad/s x 0.50 m/s = 2.00 m/s²." |
 | What-if cards | Lock the block: "The arm still turns. The chalk draws a circle. The arrow across the arm drops to 0.00 m/s². Only the part toward the pivot is left." Stop the arm: "The block still slides. The chalk draws a straight line with even dots. No acceleration at all." Slide inward: "Still 2.00 m/s², but turned to the other side of the arm." |
 | Connect | Continue to Experiment: the same rule on the crank and slotted lever, where the part is zero four times in a turn and reaches 0.86 m/s², and reversing the crank leaves it unchanged |
 | What did you learn (draft) | "A Coriolis acceleration appears only when a point slides along a link that is turning. No sliding, or no turning, and it is gone. Its size is 2 x the link's angular speed x the sliding speed, and it acts across the slot." |
@@ -941,7 +970,7 @@ No effort estimates in time are given; none can be supported. Size: S one file g
 | CK-40 | Chapter page `#/chapter/K`, plant map second row, bench walk order (KD-10) | M | All stations | e2e walk of seven stations; honest availability |
 | CK-41 | Chapter acceptance record | S | X-4, student test | Section 9 checklist filled with evidence |
 
-Forty-two pull requests, as before; CK-4 is now size L, and each slice e now builds a rig instead of an overlay, which is more work per station than drafts 1.0 to 1.2 assumed and is not estimated. The topic order K01, K02, K05, K06, K04, K03, K07 is master Q3's order for the K topics. The second review advises building 2.5, 2.2 and 2.7 first as prototypes; 2.5 needs the rig and the model of K01, so the order here already gives 2.1, 2.2, 2.5 as the first three, and the five-student test (KD-5) is the point at which the strobe bench idea is kept or changed. Both reviews name the same three stations for that test: 2.2, 2.5 and 2.7. Master Q3 places D01 to D03 between K06 and K04; whether Chapter 2 is finished first is decision KD-3.
+Forty-two pull requests, as before. The shared aids of 4.6 (KF1, KF2, KF5 to KF9, KF12) are parts of the bench kit and are built in CK-4; KF13 belongs to the construction kit, CK-3; the sentence limits are tested in each station's slices c and e (Q13). Both kits grow and are not estimated; CK-4 is now size L, and each slice e now builds a rig instead of an overlay, which is more work per station than drafts 1.0 to 1.2 assumed and is not estimated. The topic order K01, K02, K05, K06, K04, K03, K07 is master Q3's order for the K topics. The second review advises building 2.5, 2.2 and 2.7 first as prototypes; 2.5 needs the rig and the model of K01, so the order here already gives 2.1, 2.2, 2.5 as the first three, and the five-student test (KD-5) is the point at which the strobe bench idea is kept or changed. Both reviews name the same three stations for that test: 2.2, 2.5 and 2.7. Master Q3 places D01 to D03 between K06 and K04; whether Chapter 2 is finished first is decision KD-3.
 
 **8.3 What can start without faculty.** CK-1 to CK-4 contain no learner science. Slices b (models) can be built and tested against the reference run. Slices a, c, d and e carry learner wording and numbers and stay "draft" on screen until the faculty items close, as the Chapter 1 stations do.
 
@@ -962,7 +991,10 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | Q9 | Station transfer and station code size printed; within 2 MiB | `verify-dist` |
 | Q10 | Both build modes pass unit tests; Chromium e2e in preview | Pipeline run id |
 | Q11 | Five students, alone, think aloud through Experiment then station; each answers the topic's question before and after | **Not something a build can show.** Owner decision KD-5; protocol in the chapter SSOT |
-| Q12 | Frame rate on the reference devices with the marks on; the marks legible at 320 px width | X-4 |
+| Q12 | Frame rate on the reference devices with the marks on, and with the shadows of KF9 on and off; the marks legible at 320 px width | X-4 |
+| Q13 | Reading limits (KF3): outcome line at most 3 sentences, at most 20 words each and 40 in all, at most two quantities; question and learned lines at most 20 words a sentence | Unit test over every station sentence in every case it can appear in |
+| Q14 | Marks (KF4): at most one new kind of mark per step; at most two kinds at full strength at any moment; Clear marks removes all | e2e count test per station, on the Poster rung and the 3D rung |
+| Q15 | Aids present (KF1, KF2, KF5 to KF7, KF12): the dot lesson shows once and can be reopened; labels show until the first action; the Hint button appears after 15 s; Replay and the slider exist after the first run; the four step dots show; the control strip is in the same place at three widths | e2e, with a position comparison across the seven stations |
 
 ## 10. Risks
 
@@ -983,6 +1015,8 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | A difference too small to see on a phone (4.16 against 4.00 m/s) | The flag, the notch on the speed bar and the mid-stroke line carry it, not the eye (2.2) |
 | Two correct solutions appear to disagree; names of the dead centres reversed | Assembly, zero and stop names stated (KV6); FK-7, FK-11 |
 | Small Coriolis values (below 1 m/s²) look negligible beside 514 m/s² | Scales are per station (KV2); on the slotted arm the Coriolis part (2.00) is larger than the part toward the pivot (0.20 to 1.20) throughout `[Derived]` |
+| The learning aids become the clutter | One caption at a time, older marks fade, hints only on request (KF4, KF5); counted in Q14 and Q15 |
+| A slow learner is never tested with the design | KD-5 asks for at least two students who find the subject hard; the aids are cut or kept by what they do |
 | Scope grows to more rigs or a pin-jointed six-bar | Five rigs for seven topics (KS1); G-07 |
 | K topics start before Chapter 1 gates | Section 0; nothing here authorises a start |
 
@@ -996,13 +1030,14 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | KD-2 | Second visit to the same four machines, with no new machine? | **Decided: no** (owner, 18 December 2026, 13:29 UTC). No whole machines; a new experience on the basic mechanisms only (section 0.5). The recommendation here was yes and is withdrawn |
 | KD-3 | Finish K01 to K07 before D01 to D03, or keep master Q3's interleaving? | Finish the chapter first; needs a one-line queue amendment in the master |
 | KD-4 | Second-visit order by machine (7.2) or by topic number? | Falls away with KD-2. Replaced by KD-10 |
-| KD-5 | A five-student test per topic as part of "done" (Q11)? | Yes, starting with K01 before the other six are built |
+| KD-5 | A five-student test per topic as part of "done" (Q11)? | Yes, starting with K01 before the other six are built. At least two of the five should be students who find the subject hard (draft 1.6) |
 | KD-6 | K07 prerequisites K03 and K05, replacing K02 and K05? | Yes |
 | KD-7 | Declared speeds 10 rad/s (four-bar), 100 rad/s (slider-crank), 30 rev/min (crank and slotted lever)? | Yes as drafts, pending FK-1 |
 | KD-8 | Is the strobe bench of draft 1.4 (section 1, rule 4.4, heading 8 of each topic) the Plant visit of Chapter 2? | Yes. It is the owner's direction (basic mechanisms only; the first review as the base), and both reviews reached the same split of the two tabs |
 | KD-9 | Build each station in 2D first (the Poster rung), and model one rig for the owner's eye before the other four? | Yes. The learning is settled before any part is modelled, and the look is judged once, early |
 | KD-10 | Bench walk in the first review's order (2.2, 2.1, 2.3, 2.4, 2.6, 2.5, 2.7), topic IDs and display order unchanged? | Yes, as a hint and a walk order only (7.2); the five-student test can overturn it |
 | KD-11 | Should a K topic offer the strobe bench **before** the Experiment (the first review's question)? | Not now. The tab order is a Chapter 1 rule (N1); changing it for one chapter is a navigation change of its own. Ask the five students which they opened first |
+| KD-12 | Adopt the learning-friendliness rules KF1 to KF13 (4.6) as part of the strobe bench design? | Yes. You asked for them (15:33 UTC). They add shared-kit work to CK-4 and CK-3, which is the cost; each can be cut on its own if the five-student test shows it does not help |
 
 ### 11.2 Faculty items
 
@@ -1023,6 +1058,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | FK-13 | The questions of the seven stations (section 1) and every draft sentence of the station tables | Release of any K station |
 | FK-14 | Whether "where the 2 comes from" (K07 Experiment activity 2) is taught at this level | K07 Concepts |
 | FK-15 | Which textbook's notation and terms the students are examined on (letters of the diagram points, pole o and o', names of the dead centres). The first review asks this first; the second names two textbooks. None was opened here | Notation everywhere; with FK-2 and FK-7 |
+| FK-16 | The plain-word definitions (KF11), the part names (KF2), the "Where it is used" sentences (KF10) and the wording of the dot lesson (KF1) | Release of any K station |
 
 ## 12. Honest limits
 
@@ -1032,7 +1068,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 - Assessment items are specified by type and count, not written.
 - Nothing was built, so no claim is made about frame rate, code size, legibility of the dots on a phone, whether a code-built rig looks real enough, or whether students learn more this way.
 - The strobe bench is the first outside review's design with parts of the second, merged here at the owner's direction. Neither review ran anything with students; the learning research the first cites and the textbooks both name were not opened or checked. The first review's opening lines (its Part A, before the interaction designer's paragraph) did not reach this plan in the full file; they are known only from the earlier, differently worded paste.
-- The design positions of section 3 are untested with students.
+- The design positions of section 3 and the learning-friendliness rules of 4.6 are untested with students. The sentence limits (20 words, 40 words, two quantities), the 15-second hint delay, the quarter-speed replay and the minimum sizes of KF12 are proposals, not measured values.
 
 ## 13. Outside review record (18 December 2026)
 
@@ -1137,6 +1173,32 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | "Outer end" and "crank end" in K02 and K06 | The stop names of KV6 | Replaced with "extended stop" and "folded stop" |
 
 Also open: the K04 Overview and its solved cases still use the toggle linkage of Chapter 1 as their example. It is a bare linkage there, not a machine view, so the owner's direction does not forbid it, but the station no longer leads to it (FK-13).
+
+**13.8 Learning-friendliness review (owner request of 15:33 UTC).** The seven station tables of draft 1.5 were read as a first-time, slow learner would meet them, and counted with a small script over the table text (words split on spaces; quantities as KF3 defines them; the figures counted before were figures with units, so multiplier words such as "half" made the true counts slightly higher).
+
+| Station | Quantities in the outcome line, before and after | Longest outcome sentence, words, before and after | Outcome line, words, before and after | Words in "What appears", steps |
+|---|---|---|---|---|
+| 2.1 | 3 and 2 | 24 and 20 | 33 and 29 | 101, 3 |
+| 2.2 | 5 and 2 | 23 and 16 | 38 and 26 | 100, 4 |
+| 2.3 | 8 and 2 | 19 and 20 | 50 and 20 | 88, 4 |
+| 2.4 | 3 and 1 | 15 and 14 | 40 and 36 | 73, 3 |
+| 2.5 | 3 and 2 | 31 and 20 | 31 and 20 | 139, 4 |
+| 2.6 | 2 and 2 | 30 and 15 | 30 and 25 | 84, 4 |
+| 2.7 | 3 and 1 | 19 and 19 | 42 and 30 | 90, 3 |
+
+Findings: six of the seven outcome lines broke the limit of two quantities that the plan itself set (KV8); two outcome sentences ran to 30 words or more; each station asks the learner to take in 73 to 139 words of "what appears" in three or four steps. No number in the outcome lines changed: the numbers that left the outcome line are in the Why? rows, and each was taken from the station's own tables or from section 5 of its topic. In the rewrite, 2.3's "3 times closer" became "one third as far" (100 mm against 300 mm), which is what the numbers say. Two learned lines (2.3, 2.6) were split to meet the 20-word limit.
+
+**Considered and not adopted.**
+
+| Idea | Reason |
+|---|---|
+| Speed shown as a colour ramp along the trace | A second code for what the dots already say; colour would carry meaning that must not rest on colour (master U6); more clutter, not less |
+| Ghost images of the whole link at every flash | Clear on the slider-crank, a thicket on the four-bar; the dots at the marked points say the same |
+| A live graph of speed against crank angle | Reading a graph is a second skill; it belongs to a Solved problems or Experiment item if faculty want it |
+| Photographs of real machines | Uncleared figures are barred (AGENTS rule 5), and the whole-machine view was ruled out (KD-2) |
+| Narration and sound | The owner deferred sound earlier in the project; a script and a voice would also need review |
+| Points, badges or streaks | Nothing in a K station is marked; they would turn a look into a test |
+| A "check yourself" question after the learned line | A fourth interaction in a two-minute station; the what-if cards already let the learner test a guess |
 
 ## Appendix A. Files read
 
