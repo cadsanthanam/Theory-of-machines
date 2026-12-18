@@ -49,3 +49,14 @@ test('M04 Plant station: a browser without DecompressionStream draws the same st
  expect(seen.filter(s=>/fflate/i.test(s.path)&&s.status===200)).toHaveLength(1);
  expect(errors).toEqual([]);
 });
+// A host can answer for a missing file with a web page and status 200. That is not a casting: the station must give up on 3D and show its still images,
+// not wait for ever on "Loading 3D view".
+test('M04 Plant station: a web page sent in place of the casting ends in the still-image view',async({page})=>{
+ let sent=0;
+ await page.route(/\.glb-[\w-]{8}\.gz$/,route=>{sent+=1;return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Not found</title>'});});
+ await page.goto(url);
+ await expect.poll(()=>sent).toBeGreaterThanOrEqual(1);
+ await expect(page.getByTestId('plant-stage')).toHaveAttribute('data-rung','poster');
+ await expect(page.getByTestId('plant-poster')).toBeVisible();
+ await expect(page.getByTestId('plant-notice')).not.toHaveText('');
+});
