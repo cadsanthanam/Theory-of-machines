@@ -14,6 +14,7 @@ import math
 DEG = math.pi / 180.0
 TAU = 2.0 * math.pi
 WORST = {"vel": 0.0, "acc": 0.0}  # largest disagreement between methods A and B, relative
+OPEN = +1  # four-bar assembly of the chapter presets: B above the frame line (plan rule KV6)
 
 
 def cross_k(v):
@@ -95,7 +96,9 @@ def roots(f, n=7200):
 
 # --------------------------------------------------------------------------------------
 # Four-bar: O2 = (0,0), O4 = (g,0), crank a (O2A), coupler b (AB), rocker c (O4B).
-# branch = -1 puts B on the right-hand side of the directed line A -> O4 (the assembly the beam-engine station uses).
+# branch = -1 puts B on the right-hand side of the directed line A -> O4 (the mirror assembly, B below the frame
+# line, which the Chapter 1 beam-engine station uses). branch = +1 is the open assembly with B above the frame line,
+# the chapter convention of MASTER_PLAN.md rule KV6 from draft 1.5 (OPEN below).
 # --------------------------------------------------------------------------------------
 def fourbar_pose(a, b, c, g, th, branch=-1):
     A = (a * math.cos(th), a * math.sin(th))
@@ -311,40 +314,41 @@ def tog_report(H):
 # ======================================================================================
 if __name__ == "__main__":
     print("=" * 100)
-    print("K01 / K05 preset: beam-engine four-bar of station 3 (crank 30, rod 60, beam 70, frame 80 mm), crank 10 rad/s")
+    print("K01 / K05 preset: four-bar rig (crank 30, coupler 60, rocker 70, frame 80 mm), open assembly, crank 10 rad/s")
     a, b, c, g, w2 = 0.030, 0.060, 0.070, 0.080, 10.0
     for th in (0, 30, 60, 90, 120, 180, 240, 300):
-        fourbar_report("K01/K05", a, b, c, g, th, w2)
-    f4 = lambda th: fourbar_rates(a, b, c, g, th, w2)["w4"]
+        fourbar_report("K01/K05", a, b, c, g, th, w2, branch=OPEN)
+    f4 = lambda th: fourbar_rates(a, b, c, g, th, w2, branch=OPEN)["w4"]
     lim = roots(f4)
     print("  beam stops (w4 = 0) at crank angles (deg):", ", ".join(f"{x/DEG:.2f}" for x in lim))
     for x in lim:
-        r = fourbar_rates(a, b, c, g, x, w2)
+        r = fourbar_rates(a, b, c, g, x, w2, branch=OPEN)
         beam = math.atan2(r["B"][1], r["B"][0] - g) / DEG
         print(f"    at {x/DEG:.2f} deg: beam direction {beam:.2f} deg, vB={norm(r['vB']):.5f} m/s, al4={r['al4']:+.3f} rad/s2, aB={norm(r['aB']):.4f} m/s2 (normal part {norm(r['aBn']):.5f}), w3={r['w3']:+.4f}")
     xs = [TAU * i / 3600 for i in range(3600)]
     for sign, name in ((1, "max +w4"), (-1, "max -w4")):
         x0 = max(xs, key=lambda t: sign * f4(t))
         xm, fm = golden_max(lambda t: sign * f4(t), x0 - 0.01, x0 + 0.01)
-        r = fourbar_rates(a, b, c, g, xm, w2)
+        r = fourbar_rates(a, b, c, g, xm, w2, branch=OPEN)
         print(f"  {name}: crank {xm/DEG:.2f} deg, w4={sign*fm:+.4f} rad/s, beam-end speed {norm(r['vB']):.4f} m/s, al4={r['al4']:+.4f}")
-    r1, r2 = fourbar_rates(a, b, c, g, 60 * DEG, 10.0), fourbar_rates(a, b, c, g, 60 * DEG, 20.0)
+    r1, r2 = fourbar_rates(a, b, c, g, 60 * DEG, 10.0, branch=OPEN), fourbar_rates(a, b, c, g, 60 * DEG, 20.0, branch=OPEN)
     print(f"  doubling the crank speed at 60 deg: vB {norm(r1['vB']):.4f} -> {norm(r2['vB']):.4f} (x{norm(r2['vB'])/norm(r1['vB']):.3f}); aB {norm(r1['aB']):.4f} -> {norm(r2['aB']):.4f} (x{norm(r2['aB'])/norm(r1['aB']):.3f})")
     for crank in (0.040,):
-        fourbar_report("K01 what-if crank 40", crank, b, c, g, 60, w2)
-        fx = lambda th: fourbar_rates(crank, b, c, g, th, w2)["w4"]
+        fourbar_report("K01 what-if crank 40", crank, b, c, g, 60, w2, branch=OPEN)
+        fx = lambda th: fourbar_rates(crank, b, c, g, th, w2, branch=OPEN)["w4"]
         x0 = max(xs, key=lambda t: abs(fx(t)))
         print(f"    crank 40: largest |w4| {abs(fx(x0)):.4f} rad/s at about {x0/DEG:.1f} deg -> beam-end speed {abs(fx(x0))*c:.4f} m/s")
     x0 = max(xs, key=lambda t: abs(f4(t)))
     print(f"    crank 30: largest |w4| {abs(f4(x0)):.4f} rad/s at about {x0/DEG:.1f} deg -> beam-end speed {abs(f4(x0))*c:.4f} m/s")
     # velocity image check: coupler midpoint
-    r = fourbar_rates(a, b, c, g, 60 * DEG, w2)
+    r = fourbar_rates(a, b, c, g, 60 * DEG, w2, branch=OPEN)
     vM = add(r["vA"], mul(0.5, r["vBA"]))
     print(f"  coupler midpoint speed at 60 deg (velocity image, midpoint of ab): {norm(vM):.4f} m/s")
-    # instantaneous centres of the four-bar at 60 deg
+    # instantaneous centres of the four-bar at 300 deg (open assembly; the mirror case of 60 deg)
+    r = fourbar_rates(a, b, c, g, 300 * DEG, w2, branch=OPEN)
     I24 = line_x(r["A"], r["B"], (0, 0), (g, 0))
     I13 = line_x((0, 0), r["A"], (g, 0), r["B"])
-    print(f"  K04 four-bar at 60 deg: I24=({I24[0]*1e3:.2f}, {I24[1]*1e3:.2f}) mm, I13=({I13[0]*1e3:.2f}, {I13[1]*1e3:.2f}) mm; w4/w2 from I24 = {I24[0]/(I24[0]-g):+.4f}, from the loop {r['w4']/w2:+.4f}; w3 from I13 = {norm(r['vA'])/norm(sub(r['A'], I13)):.4f} vs |w3| {abs(r['w3']):.4f}")
+    print(f"  K04 four-bar at 300 deg: I24=({I24[0]*1e3:.2f}, {I24[1]*1e3:.2f}) mm, I13=({I13[0]*1e3:.2f}, {I13[1]*1e3:.2f}) mm; w4/w2 from I24 = {I24[0]/(I24[0]-g):+.4f}, from the loop {r['w4']/w2:+.4f}; w3 from I13 = {norm(r['vA'])/norm(sub(r['A'], I13)):.4f} vs |w3| {abs(r['w3']):.4f}")
     note("vel", I24[0] / (I24[0] - g), r["w4"] / w2, 1.0)
 
     print("=" * 100)
@@ -458,7 +462,7 @@ if __name__ == "__main__":
     print("SOLVED AND PRACTICE CASES (new numbers written for this plan)")
     rpm = lambda n: n * TAU / 60
     print("-- K01")
-    fourbar_report("K01-W1 (station machine, 120 rev/min)", a, b, c, g, 30, rpm(120))
+    fourbar_report("K01-W1 (four-bar rig, 120 rev/min)", a, b, c, g, 30, rpm(120), branch=OPEN)
     r = fourbar_report("K01-W2", 0.050, 0.120, 0.100, 0.150, 45, 8.0, branch=+1)
     fourbar_report("K01-P1", 0.040, 0.110, 0.080, 0.120, 70, 12.0, branch=+1)
     fourbar_report("K01-P2", 0.060, 0.150, 0.090, 0.160, 300, rpm(90), branch=+1)
@@ -479,16 +483,16 @@ if __name__ == "__main__":
     I24 = line_x(s["A"], s["B"], (0, 0), (0, 1))
     I13 = line_x((0, 0), s["A"], s["B"], add(s["B"], (0, 1)))
     print(f"[K04-W1 (engine, 30 deg, 100 rad/s)] I24 is {abs(I24[1])*1e3:.2f} mm from O on the line at right angles to the stroke: piston speed {100.0*abs(I24[1]):.4f} m/s; I13=({I13[0]*1e3:.2f}, {I13[1]*1e3:.2f}) mm, A to I13 {norm(sub(s['A'], I13))*1e3:.2f} mm, rod speed {norm(s['vA'])/norm(sub(s['A'], I13)):.4f} rad/s")
-    r = fourbar_rates(a, b, c, g, 60 * DEG, 10.0)
+    r = fourbar_rates(a, b, c, g, 300 * DEG, 10.0, branch=OPEN)
     I24 = line_x(r["A"], r["B"], (0, 0), (g, 0))
-    print(f"[K04-W2 (beam engine, 60 deg, 10 rad/s)] I24 is {I24[0]*1e3:.2f} mm from O2 and {abs(I24[0]-g)*1e3:.2f} mm from O4 on the frame line: w4 = 10 x {I24[0]*1e3:.2f}/{abs(I24[0]-g)*1e3:.2f} = {10.0*abs(I24[0]/(I24[0]-g)):.4f} rad/s (loop method {abs(r['w4']):.4f})")
+    print(f"[K04-W2 (four-bar rig, 300 deg, 10 rad/s)] I24 is {I24[0]*1e3:.2f} mm from O2 and {abs(I24[0]-g)*1e3:.2f} mm from O4 on the frame line: w4 = 10 x {I24[0]*1e3:.2f}/{abs(I24[0]-g)*1e3:.2f} = {10.0*abs(I24[0]/(I24[0]-g)):.4f} rad/s (loop method {abs(r['w4']):.4f})")
     r = fourbar_rates(0.050, 0.120, 0.100, 0.150, 45 * DEG, 8.0, branch=+1)
     I24 = line_x(r["A"], r["B"], (0, 0), (0.150, 0))
     print(f"[K04-P1 (four-bar 50,120,100,150 at 45 deg, 8 rad/s)] I24 at x={I24[0]*1e3:.2f} mm from O2: w4 = {8.0*I24[0]/(I24[0]-0.150):+.4f} rad/s (loop method {r['w4']:+.4f})")
     note("vel", 8.0 * I24[0] / (I24[0] - 0.150), r["w4"], 8.0)
     print(f"[K04-P2 (wheel radius 0.3 m rolling at 2 m/s)] w = {2/0.3:.4f} rad/s; top of the rim {2*2:.1f} m/s; a rim point level with the centre {2*math.sqrt(2):.4f} m/s; centres for 4 links {4*3//2}, for 6 links {6*5//2}")
     print("-- K05")
-    fourbar_report("K05-W1 (station machine)", a, b, c, g, 120, 10.0)
+    fourbar_report("K05-W1 (four-bar rig, folded stop)", a, b, c, g, 240, 10.0, branch=OPEN)
     fourbar_report("K05-W2", 0.050, 0.120, 0.100, 0.150, 45, 8.0, branch=+1)
     fourbar_report("K05-P1 (crank speeding up)", 0.050, 0.120, 0.100, 0.150, 45, 8.0, branch=+1, al2=20.0)
     fourbar_report("K05-P2", 0.040, 0.110, 0.080, 0.120, 70, 12.0, branch=+1)

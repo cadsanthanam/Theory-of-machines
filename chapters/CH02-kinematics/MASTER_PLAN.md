@@ -1,6 +1,6 @@
 # Chapter 2 master plan: Kinematics, velocity and acceleration (K01 to K07)
 
-Draft 1.4 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 recorded the owner's decision KD-1; draft 1.2 decision KD-2 (no whole machines); draft 1.3 a first replan from two outside reviews. Draft 1.4 follows the owner's direction of 18 December 2026, 15:09 UTC: the first review's design (the strobe bench) is the base, and the second review's ideas are taken where they are better (section 13). Rule 4.4, KV1, KV5, KV6, heading 8 of every topic and sections 1, 7, 8, 10, 11 and 13 are rewritten; no objective, Experiment activity or solved case is changed
+Draft 1.5 | 18 December 2026 | Proposal for owner and faculty review | Non-normative | Draft 1.1 recorded the owner's decision KD-1; draft 1.2 decision KD-2 (no whole machines); draft 1.3 a first replan from two outside reviews. Draft 1.4 follows the owner's direction of 18 December 2026, 15:09 UTC: the first review's design (the strobe bench) is the base, and the second review's ideas are taken where they are better (section 13). Rule 4.4, KV1, KV5, KV6, heading 8 of every topic and sections 1, 7, 8, 10, 11 and 13 are rewritten; no objective, Experiment activity or solved case is changed Draft 1.5 finishes the alignment that draft 1.4 left open (13.7): the four-bar tables of K01, K04 and K05 are regenerated in the open assembly, the slider-crank stroke ends carry the stop names of KV6, and five Experiment activities that repeated a station are re-cut to explain instead of find.
 
 This document plans Chapter 2 topic by topic: what each topic teaches, what the learner does in the Experiment tab and in the Plant visit, which numbers appear, how each is checked, and the order of the build. It changes no SSOT, gate, approval or code. Nothing in it authorises implementation; the master `SSOT.md` and the gates in `docs/STATUS.md` prevail. Baseline read: `development` at `86cbdc5` (18 December 2026).
 
@@ -30,14 +30,14 @@ This document plans Chapter 2 topic by topic: what each topic teaches, what the 
 | 14:33, 14:35 | Two outside answers supplied (the first cut off inside K05) | Draft 1.3 |
 | 15:09 | The first answer supplied in full, with the direction: **use the first answer as the better idea, and take the second answer's ideas wherever they are best** | This draft; section 13 says, item by item, which answer each part comes from |
 
-What draft 1.4 changes, and what it leaves alone.
+What drafts 1.4 and 1.5 change, and what they leave alone.
 
-| Part | State in draft 1.4 |
+| Part | State in draft 1.5 |
 |---|---|
 | Topics K01 to K07, objectives, wrong ideas, science (headings 1 to 6 of each topic in section 6) | Unchanged |
-| Preset link lengths, declared speeds and every `[Derived]` number | Unchanged. They are properties of the mechanism (four-bar 30/60/70/80 mm, slider-crank 40/140 mm, crank and slotted lever 200/100/180/270 mm), not of the machine that was drawn around it. In headings 5, 7 and 9 read "beam engine", "engine", "shaper" and "station linkage" as the name of that mechanism's preset, "beam end" as the rocker end B, "piston" as the slider, "tool" as the ram, "outer end" as the extended stop and "crank end" as the folded stop. KD-7 (speeds) is still open |
-| Four-bar angles in headings 5, 7 and 9 of K01, K04 and K05 | **Still in the mirror assembly** of drafts 1.0 to 1.3. The chapter convention is now the textbook assembly (KV6). Until those tables are regenerated, apply the conversion rule of KV6 to them. Headings 8 (the stations) are already in the new convention |
-| Experiment activities (heading 7), solved problems, assessment blueprint, recap | Unchanged in this draft. Four activities overlap a station and are to be re-cut once KD-8 is decided (13.7) |
+| Preset link lengths, declared speeds and every `[Derived]` number | Unchanged. They are properties of the mechanism (four-bar 30/60/70/80 mm, slider-crank 40/140 mm, crank and slotted lever 200/100/180/270 mm), not of the machine that was drawn around it. Where headings 5, 7 and 9 still say "engine" or "shaper", read the name of that mechanism's preset; "piston" is the slider and "tool" the ram. The four-bar presets of K01, K04 and K05 are now called the four-bar rig, and the slider-crank presets of K02, K04 and K06 the slider-crank rig. KD-7 (speeds) is still open |
+| Four-bar angles in headings 5, 7 and 9 of K01, K04 and K05 | **Regenerated in the open assembly** in draft 1.5 (KV6). Where an angle had to change, the case was kept: the K01 and K05 Experiments start at 90°, the entry of station 2.1; the K04 ratio case is at 300°; K05-W1 is at the folded stop, 240°. K01-W1 keeps 30° and so has new answers |
+| Experiment activities (heading 7), solved problems, assessment blueprint, recap | Five activities that repeated a station are re-cut in draft 1.5 (13.7): K02 activity 2, K04 activities 1 and 2, K06 activity 2, K07 activity 1. Solved problems change only where an angle changed (above). The stroke ends of K02 and K06 are named extended stop and folded stop |
 | Rules KN, KC, KM | Unchanged |
 | Rules KV | KV1 (visual language), KV5 (slow motion and mode badge), KV6 (assembly, zero, names of the stops) rewritten; KV4 and KV7 made exact (13.4) |
 | Rule 4.4 (stations) | **Rewritten**: KS1 to KS10 |
@@ -158,8 +158,8 @@ The sliding velocity and sliding acceleration of K03 and K07 use the velocity an
 
 **KV6. Sign convention `K-xy-ccw-v1`.** x to the right, y up, angles and angular rates counter-clockwise positive, SI units in the model. Learner sentences give sizes with direction in words ("toward the crank shaft", "clockwise"), not signed numbers. Signed values appear only in More and in Solved problems. **Assembly and zero of each preset** (both reviews asked for this; the first asked for the textbook assembly).
 
-- *Four-bar, chapter convention from draft 1.4:* crank pivot O2 at the origin, rocker pivot O4 at (80, 0) mm, the **open assembly with B above the frame line**, crank angle from the line O2 to O4, counter-clockwise. This is the figure a student draws on paper `[Memory]`. The M03 model takes the assembly as an input (`branch: 1 | -1`, `topics/M03-four-bar/model.ts` `[Repo]`), so no model change is needed. In it the rocker end stops at 48.19° (crank and coupler extended) and 240.00° (folded) and is fastest at 354.52° `[Derived]`.
-- *Conversion rule for the tables not yet regenerated* (headings 5, 7 and 9 of K01, K04 and K05, which were computed with B below the frame line): the textbook crank angle is **360° minus the angle printed there**. Every size (speed, acceleration, distance) is unchanged. The signs of ω3 and ω4 are unchanged; the signs of α3 and α4 are reversed; x-components of velocity and y-components of acceleration change sign `[Derived at 30°, 140° and 300°]`. So the printed stops 120.00° and 311.81° are 240.00° and 48.19°, and the printed 60° case is the textbook 300° case.
+- *Four-bar, chapter convention from draft 1.4, all tables from draft 1.5:* crank pivot O2 at the origin, rocker pivot O4 at (80, 0) mm, the **open assembly with B above the frame line**, crank angle from the line O2 to O4, counter-clockwise. This is the figure a student draws on paper `[Memory]`. The M03 model takes the assembly as an input (`branch: 1 | -1`, `topics/M03-four-bar/model.ts` `[Repo]`), so no model change is needed. In it the rocker end stops at 48.19° (crank and coupler extended) and 240.00° (folded) and is fastest at 354.52° `[Derived]`.
+- *The Chapter 1 beam engine* (station 3 and its model input, `branch: -1` in `topics/M03-four-bar/station.ts` `[Repo]`) shows the same linkage in the mirror assembly, B below the frame line. Every table of this plan is in the open assembly from draft 1.5 (reference script, `branch=+1`). To compare with Chapter 1 or with drafts 1.0 to 1.4 of this plan: the crank angle there is **360° minus** the angle here; every size is the same; the signs of ω3 and ω4 are the same; the signs of α3 and α4 are reversed `[Derived at 30°, 140° and 300°]`. So the mirror stops 120.00° and 311.81° are the open 240.00° and 48.19°.
 - *Slider-crank:* crank angle from the position with crank and rod in one line and the slider farthest from the crank, counter-clockwise. The two ends of the stroke are named for what is seen: **extended stop** (0°) and **folded stop** (180°). The first review states that the textbooks used in India name the extended stop the inner dead centre and the folded stop the outer dead centre, the opposite of the wording in this plan's prompt; no textbook was opened here, so the textbook names are not printed anywhere until faculty confirm them (FK-7).
 - *Crank and slotted lever* (M05 convention `[Repo]`): lever pivot O at the origin, crank centre at (0, 200) mm, crank angle from +x counter-clockwise, L = 180 mm is the distance from the lever pivot to the rod pin and **not** the length of the lever, the ram pin moves on the horizontal line 180 mm above O, and the rod lies to the right.
 
@@ -171,7 +171,7 @@ The sliding velocity and sliding acceleration of K03 and K07 use the velocity an
 
 ### 4.3 Constructions (master L3 applied)
 
-**KC1. Where.** Experiment activity 3 of K01 and K05 (unmarked, free retry). Solved problems of K01, K02, K03, K05, K06, K07 (guided, with feedback per step). Assessment (marked on geometry).
+**KC1. Where.** Experiment activity 3 of K01 and K05, and activity 2 of K04 with the one tool it needs (unmarked, free retry). Solved problems of K01, K02, K03, K05, K06, K07 (guided, with feedback per step). Assessment (marked on geometry).
 
 **KC2. Tools, and no others.** Draw a vector of known size and direction from a point. Draw a line through a point parallel to, or at right angles to, a chosen link. Mark the crossing of two lines. Measure a side. Undo and redo. Each tool has a keyboard and form equivalent: choose the start point, choose "parallel to" or "at right angles to" and the link from lists, type a length.
 
@@ -288,28 +288,28 @@ Common to all seven:
 - v_B = ω4 k x r_BO4; v_BA = ω3 k x r_BA; a point P on AB at fraction u from A has v_P = v_A + u v_BA (the velocity image).
 - Status `singular` when r_BA is parallel to r_BO4 (KV9). Not reached by the two presets below `[Derived]`.
 
-**5. Preset and reference numbers.** Beam-engine four-bar of station 3: crank 30, rod 60, beam 70, frame 80 mm (30, 60, 70, 80 is the Chapter 1 source case; `topics/M03-four-bar/station.ts`), branch as the station, start at 60°. Declared crank speed 10 rad/s counter-clockwise `[New]`.
+**5. Preset and reference numbers.** Four-bar rig: crank 30, coupler 60, rocker 70, frame 80 mm (30, 60, 70, 80 is the Chapter 1 source case of the beam engine, `topics/M03-four-bar/station.ts`), open assembly with B above the frame line (KV6), start at 90° (the entry position of station 2.1). Declared crank speed 10 rad/s counter-clockwise `[New]`.
 
 | Crank angle | v_A (m/s) | v_B (m/s) | v_BA (m/s) | ω3 (rad/s) | ω4 (rad/s) |
 |---|---|---|---|---|---|
 | 0° | 0.30 | 0.42 | 0.36 | -6.00 | -6.00 |
-| 30° | 0.30 | 0.34 | 0.07 | -1.13 | -4.84 |
-| 60° (start) | 0.30 | 0.18 | 0.17 | +2.85 | -2.62 |
-| 90° | 0.30 | 0.08 | 0.28 | +4.63 | -1.14 |
-| 120° | 0.30 | 0.00 | 0.30 | +5.00 | 0.00 |
+| 30° | 0.30 | 0.19 | 0.38 | -6.37 | -2.66 |
+| 60° | 0.30 | 0.10 | 0.24 | -4.08 | +1.40 |
+| 90° (start) | 0.30 | 0.25 | 0.13 | -2.17 | +3.61 |
+| 120° | 0.30 | 0.30 | 0.04 | -0.67 | +4.33 |
 | 180° | 0.30 | 0.19 | 0.16 | +2.73 | +2.73 |
-| 240° | 0.30 | 0.30 | 0.04 | -0.67 | +4.33 |
-| 300° | 0.30 | 0.10 | 0.24 | -4.08 | +1.40 |
+| 240° (folded stop) | 0.30 | 0.00 | 0.30 | +5.00 | 0.00 |
+| 300° | 0.30 | 0.18 | 0.17 | +2.85 | -2.62 |
 
-Over one turn: the beam end stops at 120.00° and 311.81° (crank and rod in one line). Its greatest speed is 0.43 m/s at 5.48° one way and 0.30 m/s at 236.12° the other. The crank turns 191.81° while the beam swings one way and 168.19° the other. With the 40 mm crank the greatest beam-end speed is 0.70 m/s. Rod midpoint at 60°: 0.23 m/s. At 20 rad/s and 60°: v_B = 0.3674 m/s, exactly twice 0.1837.
+Over one turn: the rocker end stops at 48.19° (crank and coupler extended in one line) and 240.00° (folded in one line). Its greatest speed is 0.43 m/s at 354.52° one way and 0.30 m/s at 123.88° the other. The crank turns 191.81° while the rocker swings one way and 168.19° the other. With the 40 mm crank the greatest rocker-end speed is 0.70 m/s. Coupler midpoint at 90°: 0.27 m/s. At 20 rad/s and 90°: v_B = 0.5048 m/s, exactly twice 0.2524. All values regenerated in draft 1.5 from the reference script with `branch=+1` `[Derived]`.
 
-**6. Overview and Concepts (blocks to write, in order).** Overview: the beam engine, one question ("The crank turns steadily. Does the beam?"). Concepts: C1 speed of a point on a turning link, with ω = 2πN/60; C2 direction at right angles, and why (the link cannot stretch); C3 relative velocity in words, then v_B = v_A + v_BA; C4 the velocity triangle, side by side with the linkage; C5 reading ω3 and ω4 from the triangle; C6 velocity image; C7 what changes with speed and what does not.
+**6. Overview and Concepts (blocks to write, in order).** Overview: the four-bar rig, the linkage of the Chapter 1 beam engine, one question ("The crank turns steadily. Does the rocker?"). Concepts: C1 speed of a point on a turning link, with ω = 2πN/60; C2 direction at right angles, and why (the link cannot stretch); C3 relative velocity in words, then v_B = v_A + v_BA; C4 the velocity triangle, side by side with the linkage; C5 reading ω3 and ω4 from the triangle; C6 velocity image; C7 what changes with speed and what does not.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation (from the model) | More |
 |---|---|---|---|---|---|
-| 1 | See the speed arrows | "Turn the blue crank and watch the two arrows." | Crank pin; Play | "Each arrow stays at right angles to its own link. Pin A always moves at 0.30 m/s. The beam end B changes between 0 and 0.43 m/s." | Table of the five quantities; "Why at right angles?" |
+| 1 | See the speed arrows | "Turn the blue crank and watch the two arrows." | Crank pin; Play | "Each arrow stays at right angles to its own link. Pin A always moves at 0.30 m/s. The rocker end B changes between 0 and 0.43 m/s." | Table of the five quantities; "Why at right angles?" |
 | 2 | Collect the arrows | "Press Collect the arrows." | Crank pin; action button Collect the arrows | "The arrows close a triangle. The third side is how B moves as seen from A, and it is at right angles to the rod." | v_B = v_A + v_BA; Add a point on the rod (velocity image) |
 | 3 | Build the triangle | "Draw the velocity of A, then the two lines that fix B." | Construction tools (KC2); action button Compare | "Your triangle gives v_B = {measured} m/s. The model gives {exact} m/s." | Steps as text; ω3 = v_BA / AB, ω4 = v_B / O4B |
 
@@ -335,7 +335,7 @@ Over one turn: the beam end stops at 120.00° and 311.81° (crank and rod in one
 
 | ID | Given | Answers |
 |---|---|---|
-| K01-W1 | Station linkage, crank at 30°, 120 rev/min (12.57 rad/s) | v_A 0.38, v_B 0.43, v_BA 0.09 m/s; ω3 -1.42, ω4 -6.08 rad/s |
+| K01-W1 | Four-bar rig, crank at 30°, 120 rev/min (12.57 rad/s) | v_A 0.38, v_B 0.23, v_BA 0.48 m/s; ω3 -8.01, ω4 -3.34 rad/s |
 | K01-W2 | Crank 50, rod 120, rocker 100, frame 150 mm; 45°; 8 rad/s; B above the frame line | v_A 0.40, v_B 0.10, v_BA 0.35 m/s; ω3 -2.91, ω4 +0.98 rad/s |
 | K01-P1 | 40, 110, 80, 120 mm; 70°; 12 rad/s; B above the frame line | v_A 0.48, v_B 0.37, v_BA 0.20 m/s; ω3 -1.84, ω4 +4.68 rad/s |
 | K01-P2 | 60, 150, 90, 160 mm; 300°; 90 rev/min; B above the frame line | v_A 0.57, v_B 0.55, v_BA 0.04 m/s; ω3 +0.27, ω4 -6.09 rad/s |
@@ -365,7 +365,7 @@ W1 teaches the rev/min conversion. Each is solved twice in the lesson: by constr
 
 **3. Wrong ideas addressed `[Memory]`.** (a) The piston is fastest in the middle of its stroke. (b) The piston can never move faster than the crank pin. (c) The piston is fastest at the quarter turn. (d) The piston moves like the crank pin's shadow, the same going out as coming back.
 
-**4. Science.** In-line slider-crank, crank r, rod l, n = l / r, crank angle θ from the outer dead centre, piston position x from the crank shaft.
+**4. Science.** In-line slider-crank, crank r, rod l, n = l / r, crank angle θ from the extended stop (crank and rod in one line, slider farthest from the crank shaft; KV6), piston position x from the crank shaft.
 
 - x = r cos θ + √(l² - r² sin² θ).
 - Piston velocity (negative is toward the crank shaft): v = -r ω [sin θ + sin θ cos θ / √(n² - sin² θ)].
@@ -375,21 +375,21 @@ W1 teaches the rev/min conversion. Each is solved twice in the lesson: by constr
 
 The three closed forms agree with the loop solution to 7 x 10⁻¹⁶ over a turn `[Derived]`.
 
-**5. Preset and reference numbers.** Engine of station 4: crank 40, rod 140 mm (n = 3.5), in line, start at 60° (`topics/M04-*/station.ts`). Declared speed 100 rad/s `[New]` (about 955 rev/min).
+**5. Preset and reference numbers.** Slider-crank rig, the linkage of the Chapter 1 engine of station 4: crank 40, rod 140 mm (n = 3.5), in line, start at 60° (`topics/M04-*/station.ts`). Declared speed 100 rad/s `[New]` (about 955 rev/min).
 
 | Crank angle | Piston position (mm) | Piston speed (m/s) | Rod ω3 (rad/s) |
 |---|---|---|---|
-| 0° | 180.0 | 0.00 | -28.57 |
+| 0° (extended stop) | 180.0 | 0.00 | -28.57 |
 | 30° | 173.2 | 2.50 | -25.00 |
 | 45° | 165.4 | 3.41 | -20.63 |
 | 60° (start) | 155.6 | 3.97 | -14.74 |
 | 90° | 134.2 | 4.00 | 0.00 |
 | 120° | 115.6 | 2.95 | +14.74 |
-| 180° | 100.0 | 0.00 | +28.57 |
+| 180° (folded stop) | 100.0 | 0.00 | +28.57 |
 
 The crank pin moves at 4.00 m/s throughout. Greatest piston speed, and where:
 
-| Crank | Greatest piston speed (m/s) | As a multiple of the pin's speed | Crank angle | Angle between crank and rod there | Piston's place in the stroke, from the outer end |
+| Crank | Greatest piston speed (m/s) | As a multiple of the pin's speed | Crank angle | Angle between crank and rod there | Piston's place in the stroke, from the extended stop |
 |---|---|---|---|---|---|
 | 30 mm | 3.07 | 1.02 | 78.40° | 89.48° | 45.1 % |
 | 40 mm | 4.16 | 1.04 | 75.14° | 88.83° | 44.0 % |
@@ -404,7 +404,7 @@ At the quarter turn the piston's speed equals the pin's speed exactly and the ro
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | Watch the piston's speed | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The piston stops at both ends of its stroke. The crank pin never changes speed." | Table; Collect the arrows |
-| 2 | Find the fastest point | "Turn the crank until the piston's arrow is longest." | Crank pin; a hold mark keeps the longest arrow; action button Clear the mark | "Fastest at 75° of crank turn: 4.16 m/s, a little faster than the crank pin (4.00 m/s). The rod is then almost at right angles to the crank." Shown once the crank has been within 2° of the peak | The formula; "Why faster than the pin?": piston speed = ω x OM, where M is the point where the rod's line meets the line through the crank shaft at right angles to the stroke; OM is longest, 41.6 mm, at 75° |
+| 2 | Why faster than the pin | "Collect the arrows at the fastest point." | Crank pin, opening at 75°, the fastest point found in station 2.2 (KS9); action button Collect the arrows | "In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is almost at right angles to the crank, so the rod's side is short and tips the slider's side past the pin's." | Piston speed = ω x OM, where M is the point where the rod's line meets the line through the crank shaft at right angles to the stroke; OM is longest, 41.6 mm, at 75°. The finding itself (where the fastest point is) belongs to station 2.2 |
 | 3 | Build the triangle | "Draw the pin's velocity, then the two lines that fix the piston's." | Construction tools; Compare | "Your triangle gives {measured} m/s. The model gives {exact} m/s." | Steps as text |
 
 **8. Plant visit: station 2.2, Strobe bench, slider-crank rail.** Base: first review. From the second review: the three places that look alike (fastest, mid-stroke, crank at 90°) are shown as three places; the flag settles on the model's maximum.
@@ -536,7 +536,7 @@ All four sets lie inside the M05 model's stated domain (r/d between 0.01 and 0.8
 
 ### 6.4 K04 Instantaneous centres (2.4)
 
-**1. Identity.** Prerequisites M02, M03, K01 (starter). Owns centre location and ratios (KM1). No construction-kit dependency: the two lines are drawn by the app on request and the learner reads the crossing.
+**1. Identity.** Prerequisites M02, M03, K01 (starter). Owns centre location and ratios (KM1). Uses one tool of the construction kit (a line through a point at right angles to an arrow) in activity 2, from draft 1.5; the bench (2.4) gives the meaning of the centre and the Experiment the method.
 
 **2. Objectives.**
 
@@ -557,7 +557,7 @@ Each ratio from a centre agrees with the loop solution of K01 and K02 `[Derived]
 
 *Wheel (activity 1)* `[New]`: radius 100 mm, centre moving at 1.00 m/s, so 10 rad/s. Contact point 0.00, centre 1.00, rim point level with the centre 1.41, top 2.00 m/s.
 
-*Engine (activity 2)*, station 4 preset at 100 rad/s:
+*Slider-crank rig (activity 2)* at 100 rad/s:
 
 | Crank angle | Rod's centre I13 (mm, from the crank shaft) | A to I13 (mm) | Rod speed from it (rad/s) | I24 above the crank shaft (mm) | Piston speed = 100 x that (m/s) |
 |---|---|---|---|---|---|
@@ -565,7 +565,7 @@ Each ratio from a centre agrees with the loop solution of K01 and K02 `[Derived]
 | 60° | (155.6, 269.6) | 271.3 | 14.74 | 39.7 | 3.97 |
 | 90° | At infinity | - | 0.00 | 40.0 | 4.00 |
 
-*Beam-engine four-bar (activity 3)* at 60° and 10 rad/s: I24 is 16.63 mm from the crank shaft and 63.37 mm from the beam pivot, so ω4 = 10 x 16.63 / 63.37 = 2.62 rad/s, opposite in sense to the crank; I13 is at (-37.6, -65.1) mm and gives ω3 = 2.85 rad/s.
+*Four-bar rig (activity 3)* at 300° and 10 rad/s, open assembly: I24 is 16.63 mm from the crank pivot and 63.37 mm from the rocker pivot, so ω4 = 10 x 16.63 / 63.37 = 2.62 rad/s, opposite in sense to the crank; I13 is at (-37.6, 65.1) mm and gives ω3 = 2.85 rad/s. At 60° I24 lies 13.02 mm outside the crank pivot, on the side away from the rocker pivot, and ω4 = 1.40 rad/s in the same sense as the crank.
 
 *Toggle clamp (station)*, station 7 dimensions (`topics/M07-*/station.ts`: handle pivot A, arm pivot D, 85.38 mm apart; handle angle H, 5° = the three pins in line):
 
@@ -585,9 +585,9 @@ The ratios equal the M07 model's own `armPerHandle` to four decimals `[Run]`. Th
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
-| 1 | The still point of a rolling wheel | "Roll the wheel and watch the four arrows." | Wheel; Play | "The point touching the ground is not moving. The top moves at twice the centre's speed." | Speed = ω x distance from the still point; values |
-| 2 | Find the rod's still point | "Press Draw the two lines, then turn the crank." | Crank pin; action button Draw the two lines | "For this instant the rod is turning about the crossing point. At the quarter turn the lines never meet: the rod is not turning at all." | I13, distances, ω3; link to K02 |
-| 3 | Three centres in one line | "Press Extend the rod's line to the frame line." | Crank pin; action button Extend the rod's line | "Beam speed / crank speed = 16.6 / 63.4 = 0.26." | All six centres listed; N = n (n - 1) / 2; the same rule on the engine gives the piston speed |
+| 1 | Speed from the still point | "Roll the wheel. Then press Measure from the contact point." | Wheel; action button Measure from the contact point | "Every point of the wheel moves at the wheel's turning speed times its distance from the contact point: 10 rad/s x 0.141 m = 1.41 m/s at the rim point level with the centre, 10 rad/s x 0.200 m = 2.00 m/s at the top." | Values at any rim point the learner taps; that the contact point is still is the finding of station 2.4 |
+| 2 | Construct the rod's still point | "Draw a line through each end of the rod at right angles to its velocity, and mark where they cross." | Construction tool "at right angles to" (KC2); action button Compare | "Your point gives the rod a turning speed of {measured} rad/s. The model gives {exact} rad/s." At the quarter turn: "Your two lines are parallel. They never cross: the rod is not turning at this instant." | I13, distances, ω3; link to K02 |
+| 3 | Three centres in one line | "Press Extend the rod's line to the frame line." | Crank pin; action button Extend the rod's line | "Rocker turning speed / crank turning speed = 16.6 / 63.4 = 0.26." | All six centres listed; N = n (n - 1) / 2; the same rule on the engine gives the piston speed |
 
 **8. Plant visit: station 2.4, Strobe bench, the turn centre.** Base: first review. From the second review: the centre a link turns about is kept apart from the crossing that gives a ratio between two links; not all centres are shown. Always in the flat front view, with no Tilt view (KS7).
 
@@ -611,8 +611,8 @@ The ratios equal the M07 model's own `armPerHandle` to four decimals `[Run]`. Th
 
 | ID | Given | Answers |
 |---|---|---|
-| K04-W1 | Station engine at 30°, 100 rad/s | I24 25.00 mm above the crank shaft: piston 2.50 m/s. I13 at (173.21, 100.00) mm, 160.00 mm from A: rod 25.00 rad/s |
-| K04-W2 | Station four-bar at 60°, 10 rad/s | I24 16.63 mm from O2, 63.37 mm from O4: ω4 = 2.62 rad/s, opposite to the crank |
+| K04-W1 | Slider-crank rig at 30°, 100 rad/s | I24 25.00 mm above the crank shaft: piston 2.50 m/s. I13 at (173.21, 100.00) mm, 160.00 mm from A: rod 25.00 rad/s |
+| K04-W2 | Four-bar rig at 300°, 10 rad/s | I24 16.63 mm from O2, 63.37 mm from O4: ω4 = 2.62 rad/s, opposite to the crank |
 | K04-P1 | Four-bar 50, 120, 100, 150 mm at 45°, 8 rad/s (K01-W2) | I24 20.97 mm from O2 on the far side from O4: ω4 = 0.98 rad/s, same sense as the crank |
 | K04-P2 | Wheel of radius 0.3 m rolling at 2 m/s; and counting | 6.67 rad/s; top 4.0 m/s; rim point level with the centre 2.83 m/s; 6 centres for four links, 15 for six |
 
@@ -648,26 +648,26 @@ The ratios equal the M07 model's own `armPerHandle` to four decimals `[Run]`. Th
 
 **5. Preset and reference numbers.** K01 preset; crank at a steady 10 rad/s (α2 = 0). a_A = 3.00 m/s² toward the crank shaft throughout.
 
-| Crank angle | a_B (m/s²) | Toward the pivot | Along the path | Relative part toward A | Relative part across the rod | α3 (rad/s²) | α4 (rad/s²) |
+| Crank angle | a_B (m/s²) | Toward the pivot | Along the path | Relative part toward A | Relative part across the coupler | α3 (rad/s²) | α4 (rad/s²) |
 |---|---|---|---|---|---|---|---|
-| 0° | 2.87 | 2.52 | 1.37 | 2.16 | 3.72 | +62.1 | -19.6 |
-| 60° (start) | 2.50 | 0.482 | 2.45 | 0.488 | 3.15 | +52.5 | +35.1 |
-| 90° | 1.64 | 0.0909 | 1.64 | 1.29 | 1.11 | +18.6 | +23.4 |
-| 120° (beam end stopped) | 1.52 | 0.000 | 1.52 | 1.50 | 0.217 | -3.61 | +21.7 |
-| 180° | 2.04 | 0.521 | 1.98 | 0.446 | 2.10 | -35.0 | +28.2 |
-| 300° | 4.21 | 0.137 | 4.21 | 0.998 | 2.57 | -42.8 | -60.2 |
-| 311.81° (beam end stopped) | 5.28 | 0.000 | 5.28 | 1.50 | 2.77 | -46.1 | -75.5 |
+| 0° | 2.87 | 2.52 | 1.37 | 2.16 | 3.72 | -62.1 | +19.6 |
+| 48.19° (rocker end stopped, extended) | 5.28 | 0.000 | 5.28 | 1.50 | 2.77 | +46.1 | +75.5 |
+| 60° | 4.21 | 0.137 | 4.21 | 0.998 | 2.57 | +42.8 | +60.2 |
+| 90° (start) | 2.05 | 0.910 | 1.83 | 0.282 | 1.86 | +31.0 | +26.2 |
+| 180° | 2.04 | 0.521 | 1.98 | 0.446 | 2.10 | +35.0 | -28.2 |
+| 240° (rocker end stopped, folded) | 1.52 | 0.000 | 1.52 | 1.50 | 0.217 | +3.61 | -21.7 |
+| 300° | 2.50 | 0.482 | 2.45 | 0.488 | 3.15 | -52.5 | -35.1 |
 
-At 20 rad/s and 60°: a_B = 10.0 m/s², exactly four times. At 20 rad/s the two stopped-end values are 6.06 and 21.1 m/s². The two stopped-end values differ by a factor of 3.49.
+At 20 rad/s and 90°: a_B = 8.18 m/s², exactly four times 2.05. At 20 rad/s the two stopped-end values are 21.1 and 6.06 m/s². The two stopped-end values differ by a factor of 3.49. Regenerated in draft 1.5 in the open assembly `[Derived]`.
 
-**6. Overview and Concepts.** Overview: the beam engine again; "The beam end stops and comes back. What made it come back?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
+**6. Overview and Concepts.** Overview: the four-bar rig again; "The rocker end stops and comes back. What made it come back?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | A steady crank still accelerates | "Turn the crank. Then press Twice the speed." | Crank pin (crank and pin only on the stage); action button Twice the speed | "The pin's speed never changes, but its direction does. Its acceleration points to the centre: 3.00 m/s². At twice the speed it is four times as large: 12.0 m/s²." | ω² r; show the velocity arrow |
-| 2 | Two parts at the beam end | "Turn the crank and watch the two parts at B." | Crank pin; action button Show the sum | "Where the beam end stops, the part toward the pivot vanishes. The part along the path does not: 1.52 m/s² at one end of the swing and 5.28 m/s² at the other." | Table of heading 5 |
+| 2 | Two parts at the rocker end | "Turn the crank and watch the two parts at B." | Crank pin; action button Show the sum | "Where the rocker end stops, the part toward the pivot vanishes. The part along the path does not: 5.28 m/s² at one end of the swing and 1.52 m/s² at the other." | Table of heading 5 |
 | 3 | Build the acceleration diagram | "Draw the three known parts, then the two lines that fix B." | Construction tools; Compare | "Your diagram gives a_B = {measured} m/s². The model gives {exact} m/s²." | Steps as text; α3, α4 |
 
 **8. Plant visit: station 2.5, Strobe bench, four-bar turnaround.** Base: first review. From the second review: the change of velocity is shown before the acceleration arrow; the crank pin card.
@@ -692,7 +692,7 @@ At 20 rad/s and 60°: a_B = 10.0 m/s², exactly four times. At 20 rad/s the two 
 
 | ID | Given | Answers |
 |---|---|---|
-| K05-W1 | Station linkage at 120°, steady 10 rad/s | a_A 3.00; a_B 1.52 m/s², all of it along the path; α3 -3.61, α4 +21.7 rad/s² |
+| K05-W1 | Four-bar rig at the folded stop, 240°, steady 10 rad/s | a_A 3.00; a_B 1.52 m/s², all of it along the path; α3 +3.61, α4 -21.7 rad/s² |
 | K05-W2 | K01-W2 linkage and position, steady 8 rad/s | a_A 3.20; a_B 4.51 m/s² (toward pivot 0.0963, along path 4.50); α3 +20.9, α4 +45.0 rad/s² |
 | K05-P1 | As W2, but the crank is also speeding up at 20 rad/s² | a_A 3.35; a_B 4.75 m/s²; α3 +13.6, α4 +47.5 rad/s² |
 | K05-P2 | K01-P1 linkage and position, steady 12 rad/s | a_A 5.76; a_B 4.29 m/s² (toward pivot 1.75, along path 3.91); α3 +35.2, α4 +48.9 rad/s² |
@@ -701,7 +701,7 @@ Each K05 problem continues a K01 problem, so the learner reuses a velocity trian
 
 **10. Assessment blueprint.** LO1: draw both parts at a point given ω and α. LO2: choose the true statement for a described instant. LO3: complete a part-built diagram. LO4: predict after a speed change.
 
-**11. Recap.** Take-away (draft): "Acceleration has a part toward the pivot, set by the speed, and a part along the path, set by how the speed is changing." Read-the-arrows item: four n and t pairs at a stopped beam end, one correct.
+**11. Recap.** Take-away (draft): "Acceleration has a part toward the pivot, set by the speed, and a part along the path, set by how the speed is changing." Read-the-arrows item: four n and t pairs at a stopped rocker end, one correct.
 
 **12. Tests and open items.** Fixtures as tabled. Properties: at the two stop angles the part toward the pivot is zero; doubling ω2 multiplies every acceleration by four. Open: FK-1, FK-4.
 
@@ -720,13 +720,13 @@ Each K05 problem continues a K01 problem, so the learner reuses a velocity trian
 | LO3 | Relate zero acceleration to greatest speed |
 | LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio |
 
-**3. Wrong ideas addressed `[Memory]`.** (a) Acceleration is greatest where speed is greatest. (b) The piston has no acceleration at a dead centre because it is at rest. (c) The two ends of the stroke are alike. (d) The short formula is exact.
+**3. Wrong ideas addressed `[Memory]`.** (a) Acceleration is greatest where speed is greatest. (b) The piston has no acceleration at a stop because it is at rest there. (c) The two ends of the stroke are alike. (d) The short formula is exact.
 
 **4. Science.** Signs as K02 (negative is toward the crank shaft).
 
 - Exact: a = -r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² - sin² θ)^(3/2)].
 - Short `[Memory]`: a ≈ -r ω² (cos θ + cos 2θ / n).
-- At the outer dead centre the size is r ω² (1 + 1/n), at the crank end r ω² (1 - 1/n), both exact.
+- At the extended stop the size is r ω² (1 + 1/n), at the folded stop r ω² (1 - 1/n), both exact: the crank pin's r ω² plus or minus the rod's part toward A, ω3² l = r ω² / n.
 - With the crank speeding up at α: a_A gains a part α r along its path and the same two equations are solved (problem K06-P2).
 
 The exact form agrees with the loop solution to 7 x 10⁻¹⁶ `[Derived]`.
@@ -735,17 +735,17 @@ The exact form agrees with the loop solution to 7 x 10⁻¹⁶ `[Derived]`.
 
 | Crank angle | Piston acceleration, exact (m/s²) | Short formula (m/s²) | Direction |
 |---|---|---|---|
-| 0° (outer end) | 514 | 514 | Toward the crank shaft |
+| 0° (extended stop) | 514 | 514 | Toward the crank shaft |
 | 30° | 406 | 404 | Toward the crank shaft |
 | 60° | 143 | 143 | Toward the crank shaft |
 | 75.14° (to two decimals; the zero is at 75.139°) | 0 | 3.33 | Exact value is zero here |
 | 90° | 119 | 114 | Away from the crank shaft |
 | 120° | 257 | 257 | Away from the crank shaft |
-| 180° (crank end) | 286 | 286 | Away from the crank shaft |
+| 180° (folded stop) | 286 | 286 | Away from the crank shaft |
 
-Zero at 75.14° and 284.86°, the positions of greatest piston speed. In units of standard gravity: 52.4 at the outer end, 29.1 at the crank end.
+Zero at 75.14° and 284.86°, the positions of greatest piston speed. In units of standard gravity: 52.4 at the extended stop, 29.1 at the folded stop.
 
-| Case | Outer end (m/s²) | Crank end (m/s²) |
+| Case | Extended stop (m/s²) | Folded stop (m/s²) |
 |---|---|---|
 | Crank 30 mm | 364 | 236 |
 | Crank 40 mm | 514 | 286 |
@@ -758,14 +758,14 @@ Zero at 75.14° and 284.86°, the positions of greatest piston speed. In units o
 | 140 mm | 3.5 | 1.24 % |
 | 200 mm | 5 | 0.41 % |
 
-**6. Overview and Concepts.** Overview: the engine; "The piston stops at each end. Is that where nothing is happening?" Concepts: C1 the acceleration diagram of the slider-crank; C2 the formula; C3 the two dead centres and the rod's angle; C4 zero acceleration at greatest speed; C5 the short formula and its error; C6 a crank that is speeding up.
+**6. Overview and Concepts.** Overview: the engine; "The piston stops at each end. Is that where nothing is happening?" Concepts: C1 the acceleration diagram of the slider-crank; C2 the formula; C3 the two stops and the rod's part toward the crank pin; C4 zero acceleration at greatest speed; C5 the short formula and its error; C6 a crank that is speeding up.
 
 **7. Experiment.**
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | The piston's acceleration through a turn | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°." | Table; show the velocity arrow |
-| 2 | The two ends are not alike | "Press Outer end, then Crank end." | Two position buttons (one action control, two states) | "Outer end 514 m/s². Crank end 286 m/s². The rod's angle makes the difference: r ω² (1 + r/l) against r ω² (1 - r/l)." | The two expressions with numbers |
+| 2 | The two parts at each stop | "Press Extended stop, then Folded stop, and collect the arrows at each." | Two position buttons (one action control, two states); action button Collect the arrows | "At both stops the crank pin's acceleration is 400 m/s² toward the crank shaft, and the rod adds a part of 114 m/s² along its own line, toward the crank pin. At the extended stop the two point the same way; at the folded stop they point opposite ways." | r ω² (1 + r/l) and r ω² (1 - r/l) with numbers. That the two stops differ, 514 against 286 m/s², is the finding of station 2.6 |
 | 3 | Short formula against exact | "Choose a rod length and turn the crank." | Rod 100, 140 or 200 mm; two arrows, exact and short | "With the 140 mm rod the short formula is out by about 1.24 % of r ω² at most. With the 100 mm rod, about 3.64 %." | Both formulas |
 
 The acceleration diagram is built by the learner in Solved problems (KC1), not here, to keep three activities.
@@ -793,16 +793,16 @@ The acceleration diagram is built by the learner in Solved problems (KC1), not h
 
 | ID | Given | Answers |
 |---|---|---|
-| K06-W1 | Station engine at 45°, steady 100 rad/s | 285 m/s² toward the crank shaft (short formula 283); rod α3 1975 rad/s² |
+| K06-W1 | Slider-crank rig at 45°, steady 100 rad/s | 285 m/s² toward the crank shaft (short formula 283); rod α3 1975 rad/s² |
 | K06-W2 | K02-W2 engine and position, 300 rev/min | 22.2 m/s² toward the crank shaft (short formula 22.2); α3 215 rad/s² |
 | K06-P1 | K02-P1 engine and position, steady 40 rad/s | 50.0 m/s² away from the crank shaft (short formula 50.0); α3 349 rad/s² |
 | K06-P2 | As P1, but the crank is also speeding up at 200 rad/s² | 42.4 m/s² away from the crank shaft; α3 375 rad/s² |
 
-**10. Assessment blueprint.** LO1: one diagram, one formula calculation. LO2: calculate both dead-centre values for unseen r, l, N. LO3: choose where acceleration is zero on a speed sketch. LO4: decide from n whether the short formula is within a stated error.
+**10. Assessment blueprint.** LO1: one diagram, one formula calculation. LO2: calculate the values at both stops for unseen r, l, N. LO3: choose where acceleration is zero on a speed sketch. LO4: decide from n whether the short formula is within a stated error.
 
-**11. Recap.** Take-away (draft): "The piston's acceleration is greatest where it stops and zero where it is fastest; the outer end is the harder of the two." Read-the-arrows item: four acceleration arrows at the outer end, one correct in direction and relative size.
+**11. Recap.** Take-away (draft): "The piston's acceleration is greatest where it stops and zero where it is fastest; it is larger at the extended stop than at the folded stop." Read-the-arrows item: four acceleration arrows at the extended stop, one correct in direction and relative size.
 
-**12. Tests and open items.** Fixtures as tabled. Properties: dead-centre values equal r ω² (1 ± r/l); the zero of acceleration coincides with the peak of K02's speed to 10⁻⁶ rad. Open: FK-1, FK-4, FK-7 (wording "outer end" and "crank end" against the notes' terms for the dead centres).
+**12. Tests and open items.** Fixtures as tabled. Properties: the values at the two stops equal r ω² (1 ± r/l); the zero of acceleration coincides with the peak of K02's speed to 10⁻⁶ rad. Open: FK-1, FK-4, FK-7 (the names "extended stop" and "folded stop" against the notes' terms for the dead centres).
 
 ---
 
@@ -854,7 +854,7 @@ Over one turn the Coriolis part is zero at 90°, 210°, 270° and 330°. Its ext
 
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
-| 1 | Slide on a turning arm | "Push the block outward or inward. Then press Turn the other way." | Block (the direction pushed sets the slide's direction); action button Turn the other way | "Coriolis part 2 x 2 x 0.5 = 2.00 m/s², at right angles to the arm. Turn the slide arrow a quarter turn the way the arm is turning: that is its direction." | The four combinations side by side |
+| 1 | Which way does it point? | "Point the Coriolis arrow on the block, then press Check. Four cases." | Arrow head on the block (drag to point it); action button Check, which then moves to the next case: slide outward or inward, arm turning either way | "Turn the slide arrow a quarter turn the way the arm is turning: that is its direction. The size is 2 x 2 x 0.5 = 2.00 m/s² in all four cases." | The four cases side by side. Whether the part exists at all is the question of station 2.7 |
 | 2 | Where the 2 comes from | "Press Next reason." | Action button Next reason (two presses) | "One ω v because the slide arrow is being turned with the arm. One more ω v because, further out, the arm carries the block faster. Together 2 ω v." | The two terms in symbols |
 | 3 | Find it in the shaper | "Turn the crank and watch the Coriolis arrow at the block." | Crank pin; action button Show all five parts | "The Coriolis part is zero four times in a turn: twice where the lever stops, twice where the block stops sliding." | Table of heading 5; the five parts closing on the pin's acceleration |
 
@@ -935,7 +935,7 @@ No effort estimates in time are given; none can be supported. Size: S one file g
 | CK-10 to CK-14 | K02 slices a to e | M each | K01 | As K01 |
 | CK-15 to CK-19 | K05 slices a to e | M each | K01 | As K01 |
 | CK-20 to CK-24 | K06 slices a to e | M each | K02 | As K01 |
-| CK-25 to CK-29 | K04 slices a to e | M each | K01, K02 | As K01 (no construction slice dependency) |
+| CK-25 to CK-29 | K04 slices a to e | M each | K01, K02, CK-3 (c) | As K01 |
 | CK-30 to CK-34 | K03 slices a to e | M each | K01, K02, X-2 | As K01 |
 | CK-35 to CK-39 | K07 slices a to e | M each | K03, K05, X-2 | As K01 |
 | CK-40 | Chapter page `#/chapter/K`, plant map second row, bench walk order (KD-10) | M | All stations | e2e walk of seven stations; honest availability |
@@ -1048,7 +1048,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | Marks (KS2) | Strobe dots at equal times; peak-hold flag; guess before the flag unlocks; chalk trace | "Seen so far" against the model's maximum; the velocity pair | Slotted lever flashes every 1/12 s instead of 0.05 s, for whole counts |
 | Visual language (KV1) | The whole table: heads, lines, marks, letters, colours; the 8 px rule | Never two unlabelled arrows of different quantities on one point | Colours accepted only after the contrast check |
 | Slow motion and modes (KV5) | The 1/20 badge at 100 rad/s; the mode badge | "Move the crank to choose its position" | Factors for the other rigs are new |
-| Convention (KV6) | Open assembly with B above the frame line; extended and folded stop | State assembly and zero everywhere | Older tables carry a conversion rule until regenerated |
+| Convention (KV6) | Open assembly with B above the frame line; extended and folded stop | State assembly and zero everywhere | All tables regenerated in the open assembly in draft 1.5; a comparison rule with Chapter 1's mirror assembly stays in KV6 |
 | 2.1 | Question, entry, action, dots and arrows, outcome, three cards, cuts | Carry the position into the Experiment | Wording: "the coupler is turning about B" for the review's "without pushing it" |
 | 2.2 | Rail, badge, mid-stroke line, notch, flag, outcome, three cards | Fastest, mid-stroke and 90° as three marks | The bar passes the notch at 61°, not at 75° (13.5) |
 | 2.3 | Ticks above and below the rail, lever ruler, top-speed markers, outcome, three cards | The two arcs of the crank's turn; average against top speed | The review's own alternative layout is used (rod pin on a rear boss at 180 mm), because its preferred 360 mm lever is outside the M05 model (FK-12) |
@@ -1124,17 +1124,17 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | A printable true-scale sheet for pencil work | Both | Worth doing, but it is a Solved problems item (slice d), not part of a station |
 | The learning research cited by the first review; the textbooks named by both | Both | Not opened or checked here; they carry no weight in this plan |
 
-**13.7 Overlap and regeneration that this draft leaves open.** The Experiment activities were written when the station was a whole machine. With the bench doing the finding, some now repeat a station and should be re-cut so that the Experiment keeps to its own job (arrows, diagram, construction). This is not done in draft 1.4, because it depends on KD-8.
+**13.7 Overlap and regeneration, done in draft 1.5.** The Experiment activities were written when the station was a whole machine. With the bench doing the finding, five of them repeated a station; each is re-cut so that the Experiment keeps to its own job (arrows, diagram, construction).
 
-| Item | Repeats or conflicts with | Proposed in the next draft |
+| Item | Repeated or conflicted with | Done in draft 1.5 |
 |---|---|---|
-| K02 activity 2, Find the fastest point | Station 2.2 | Start at the fastest point found on the bench and collect the arrows there |
-| K04 activity 1, The still point of a rolling wheel | Station 2.4, entry | Keep the arrows and the rule "speed = turning speed x distance from the still point"; drop the finding |
-| K04 activity 2, Find the rod's still point | Station 2.4, second card | Turn it into the learner's own construction of that point |
-| K06 activity 2, The two ends are not alike | Station 2.6 | Keep the two parts of the acceleration at each end; drop the comparison of sizes |
-| K07 activity 1, Slide on a turning arm | Station 2.7 | Keep the four combinations of directions as a drawing exercise; the existence question is the bench's |
-| Four-bar tables in headings 5, 7 and 9 of K01, K04, K05, and the reference output | The convention of KV6 | Regenerate in the open assembly with the reference script (its `branch` argument), and re-run the check of every table cell |
-| "Outer end" and "crank end" in headings 5, 7 and 9 of K02 and K06 | The stop names of KV6 | Replace with "extended stop" and "folded stop" |
+| K02 activity 2, Find the fastest point | Station 2.2 | Now "Why faster than the pin": opens at the fastest point found on the bench and collects the arrows there |
+| K04 activity 1, The still point of a rolling wheel | Station 2.4, entry | Now "Speed from the still point": keeps the arrows and the rule speed = turning speed x distance from the contact point |
+| K04 activity 2, Find the rod's still point | Station 2.4, second card | Now "Construct the rod's still point" with one construction tool (KC1, KC2); K04 slice c waits on CK-3 |
+| K06 activity 2, The two ends are not alike | Station 2.6 | Now "The two parts at each stop": the crank pin's 400 m/s² and the rod's 114 m/s², the same way at one stop and opposite at the other |
+| K07 activity 1, Slide on a turning arm | Station 2.7 | Now "Which way does it point?": the four cases of direction as a pointing exercise |
+| Four-bar tables in headings 5, 7 and 9 of K01, K04, K05, and the reference output | The convention of KV6 | Regenerated with `branch=+1`; the reference output is regenerated; positions at the eight tabled angles equal the M03 model's `queryAt` with `branch: 1` `[Run]` |
+| "Outer end" and "crank end" in K02 and K06 | The stop names of KV6 | Replaced with "extended stop" and "folded stop" |
 
 Also open: the K04 Overview and its solved cases still use the toggle linkage of Chapter 1 as their example. It is a bare linkage there, not a machine view, so the owner's direction does not forbid it, but the station no longer leads to it (FK-13).
 
@@ -1151,4 +1151,4 @@ python3 ch02_reference.py > ch02_reference_output.txt
 
 Python standard library only. The last line of the output reports the largest disagreement between the two methods. `[Run]` on 18 December 2026: velocity level 3.52 x 10⁻⁹, acceleration level 6.93 x 10⁻⁷ (the size expected of the finite-difference step, not of the closed forms).
 
-`[Run]` Positions were also compared with the application's own models (`queryAt` of M03 and M04, `cslRun` and `cslPose` of M05, `toggleAt` and `armPerHandle` of M07) at 16 poses by loading the TypeScript files under Node 22 with type stripping: every coordinate agreed to the three decimals printed, the M05 run reported reversals at 210° and 330° and a time ratio of 2, and `armPerHandle` returned -0.6678, -1.1820, -0.4363 and -0.0396 at handle angles 105°, 55°, 15° and 6°, as the reference does. That comparison is a one-off check, not a repository test.
+`[Run]` Positions were also compared with the application's own models (`queryAt` of M03 and M04, `cslRun` and `cslPose` of M05, `toggleAt` and `armPerHandle` of M07) at 16 poses by loading the TypeScript files under Node 22 with type stripping: every coordinate agreed to the three decimals printed, the M05 run reported reversals at 210° and 330° and a time ratio of 2, and `armPerHandle` returned -0.6678, -1.1820, -0.4363 and -0.0396 at handle angles 105°, 55°, 15° and 6°, as the reference does. That comparison was made in the mirror assembly (`branch: -1`). After the switch to the open assembly in draft 1.5 the four-bar positions were compared again at 0°, 30°, 60°, 90°, 120°, 180°, 240° and 300° with `branch: 1`: every coordinate agreed to three decimals `[Run]`. Both comparisons are one-off checks, not repository tests.

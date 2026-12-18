@@ -1,51 +1,51 @@
 ====================================================================================================
-K01 / K05 preset: beam-engine four-bar of station 3 (crank 30, rod 60, beam 70, frame 80 mm), crank 10 rad/s
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=0 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(30.000, 0.000) mm  B=(42.000, -58.788) mm
+K01 / K05 preset: four-bar rig (crank 30, coupler 60, rocker 70, frame 80 mm), open assembly, crank 10 rad/s
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=0 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(30.000, 0.000) mm  B=(42.000, 58.788) mm
     vA=0.3000 m/s  vB=0.4200 m/s  vBA=0.3600 m/s  w3=-6.0000 rad/s  w4=-6.0000 rad/s
-    aA=3.0000  aB=2.8691  aB_n=2.5200  aB_t=1.3717  aBA_n=2.1600  aBA_t=3.7232 m/s2  al3=+62.054  al4=-19.596 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(25.981, 15.000) mm  B=(26.380, -44.999) mm
-    vA=0.3000 m/s  vB=0.3386 m/s  vBA=0.0677 m/s  w3=-1.1276 rad/s  w4=-4.8369 rad/s
-    aA=3.0000  aB=3.5785  aB_n=1.6377  aB_t=3.1818  aBA_n=0.0763  aBA_t=5.8986 m/s2  al3=+98.310  al4=+45.454 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(15.000, 25.981) mm  B=(18.757, -33.901) mm
-    vA=0.3000 m/s  vB=0.1837 m/s  vBA=0.1712 m/s  w3=+2.8529 rad/s  w4=-2.6243 rad/s
-    aA=3.0000  aB=2.5010  aB_n=0.4821  aB_t=2.4541  aBA_n=0.4884  aBA_t=3.1471 m/s2  al3=+52.451  al4=+35.059 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=90 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(0.000, 30.000) mm  B=(15.793, -27.884) mm
-    vA=0.3000 m/s  vB=0.0798 m/s  vBA=0.2780 m/s  w3=+4.6337 rad/s  w4=-1.1398 rad/s
-    aA=3.0000  aB=1.6382  aB_n=0.0909  aB_t=1.6357  aBA_n=1.2883  aBA_t=1.1134 m/s2  al3=+18.556  al4=+23.367 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=120 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(-15.000, 25.981) mm  B=(15.000, -25.981) mm
-    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=-0.0000 rad/s
-    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=-3.608  al4=+21.651 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=180 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(-30.000, 0.000) mm  B=(19.091, -34.498) mm
-    vA=0.3000 m/s  vB=0.1909 m/s  vBA=0.1636 m/s  w3=+2.7273 rad/s  w4=+2.7273 rad/s
-    aA=3.0000  aB=2.0432  aB_n=0.5207  aB_t=1.9758  aBA_n=0.4463  aBA_t=2.1012 m/s2  al3=-35.020  al4=+28.225 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=240 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(-15.000, -25.981) mm  B=(37.268, -55.443) mm
-    vA=0.3000 m/s  vB=0.3031 m/s  vBA=0.0402 m/s  w3=-0.6701 rad/s  w4=+4.3299 rad/s
-    aA=3.0000  aB=1.3254  aB_n=1.3124  aB_t=0.1854  aBA_n=0.0269  aBA_t=1.6745 m/s2  al3=-27.908  al4=-2.649 rad/s2
-[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=300 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(15.000, -25.981) mm  B=(58.998, -66.775) mm
+    aA=3.0000  aB=2.8691  aB_n=2.5200  aB_t=1.3717  aBA_n=2.1600  aBA_t=3.7232 m/s2  al3=-62.054  al4=+19.596 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(25.981, 15.000) mm  B=(57.258, 66.203) mm
+    vA=0.3000 m/s  vB=0.1863 m/s  vBA=0.3823 m/s  w3=-6.3711 rad/s  w4=-2.6618 rad/s
+    aA=3.0000  aB=6.1913  aB_n=0.4960  aB_t=6.1714  aBA_n=2.4355  aBA_t=2.1185 m/s2  al3=+35.308  al4=+88.163 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(15.000, 25.981) mm  B=(58.998, 66.775) mm
     vA=0.3000 m/s  vB=0.0980 m/s  vBA=0.2446 m/s  w3=-4.0774 rad/s  w4=+1.3998 rad/s
-    aA=3.0000  aB=4.2137  aB_n=0.1372  aB_t=4.2115  aBA_n=0.9975  aBA_t=2.5663 m/s2  al3=-42.772  al4=-60.165 rad/s2
-  beam stops (w4 = 0) at crank angles (deg): 120.00, 311.81
-    at 120.00 deg: beam direction -158.21 deg, vB=0.00000 m/s, al4=+21.651 rad/s2, aB=1.5155 m/s2 (normal part 0.00000), w3=+5.0000
-    at 311.81 deg: beam direction -106.60 deg, vB=0.00000 m/s, al4=-75.467 rad/s2, aB=5.2827 m/s2 (normal part 0.00000), w3=-5.0000
-  max +w4: crank 236.12 deg, w4=+4.3388 rad/s, beam-end speed 0.3037 m/s, al4=-0.0000
-  max -w4: crank 5.48 deg, w4=-6.0925 rad/s, beam-end speed 0.4265 m/s, al4=+0.0000
-  doubling the crank speed at 60 deg: vB 0.1837 -> 0.3674 (x2.000); aB 2.5010 -> 10.0040 (x4.000)
-[K01 what-if crank 40] four-bar a=40 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(20.000, 34.641) mm  B=(14.663, -25.121) mm
-    vA=0.4000 m/s  vB=0.1876 m/s  vBA=0.2802 m/s  w3=+4.6701 rad/s  w4=-2.6796 rad/s
-    aA=4.0000  aB=2.8747  aB_n=0.5026  aB_t=2.8304  aBA_n=1.3086  aBA_t=3.3819 m/s2  al3=+56.365  al4=+40.435 rad/s2
-    crank 40: largest |w4| 10.0132 rad/s at about 1.2 deg -> beam-end speed 0.7009 m/s
-    crank 30: largest |w4| 6.0925 rad/s at about 5.5 deg -> beam-end speed 0.4265 m/s
-  coupler midpoint speed at 60 deg (velocity image, midpoint of ab): 0.2336 m/s
-  K04 four-bar at 60 deg: I24=(16.63, 0.00) mm, I13=(-37.58, -65.09) mm; w4/w2 from I24 = -0.2624, from the loop -0.2624; w3 from I13 = 2.8529 vs |w3| 2.8529
+    aA=3.0000  aB=4.2137  aB_n=0.1372  aB_t=4.2115  aBA_n=0.9975  aBA_t=2.5663 m/s2  al3=+42.772  al4=+60.165 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=90 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(0.000, 30.000) mm  B=(49.960, 63.227) mm
+    vA=0.3000 m/s  vB=0.2524 m/s  vBA=0.1301 m/s  w3=-2.1680 rad/s  w4=+3.6055 rad/s
+    aA=3.0000  aB=2.0457  aB_n=0.9100  aB_t=1.8321  aBA_n=0.2820  aBA_t=1.8591 m/s2  al3=+30.984  al4=+26.173 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=120 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(-15.000, 25.981) mm  B=(37.268, 55.443) mm
+    vA=0.3000 m/s  vB=0.3031 m/s  vBA=0.0402 m/s  w3=-0.6701 rad/s  w4=+4.3299 rad/s
+    aA=3.0000  aB=1.3254  aB_n=1.3124  aB_t=0.1854  aBA_n=0.0269  aBA_t=1.6745 m/s2  al3=+27.908  al4=+2.649 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=180 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(-30.000, 0.000) mm  B=(19.091, 34.498) mm
+    vA=0.3000 m/s  vB=0.1909 m/s  vBA=0.1636 m/s  w3=+2.7273 rad/s  w4=+2.7273 rad/s
+    aA=3.0000  aB=2.0432  aB_n=0.5207  aB_t=1.9758  aBA_n=0.4463  aBA_t=2.1012 m/s2  al3=+35.020  al4=-28.225 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=240 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(-15.000, -25.981) mm  B=(15.000, 25.981) mm
+    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=+0.0000 rad/s
+    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=+3.608  al4=-21.651 rad/s2
+[K01/K05] four-bar a=30 b=60 c=70 g=80 mm, theta2=300 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(15.000, -25.981) mm  B=(18.757, 33.901) mm
+    vA=0.3000 m/s  vB=0.1837 m/s  vBA=0.1712 m/s  w3=+2.8529 rad/s  w4=-2.6243 rad/s
+    aA=3.0000  aB=2.5010  aB_n=0.4821  aB_t=2.4541  aBA_n=0.4884  aBA_t=3.1471 m/s2  al3=-52.451  al4=-35.059 rad/s2
+  beam stops (w4 = 0) at crank angles (deg): 48.19, 240.00
+    at 48.19 deg: beam direction 106.60 deg, vB=0.00000 m/s, al4=+75.467 rad/s2, aB=5.2827 m/s2 (normal part 0.00000), w3=-5.0000
+    at 240.00 deg: beam direction 158.21 deg, vB=0.00000 m/s, al4=-21.651 rad/s2, aB=1.5155 m/s2 (normal part 0.00000), w3=+5.0000
+  max +w4: crank 123.88 deg, w4=+4.3388 rad/s, beam-end speed 0.3037 m/s, al4=+0.0000
+  max -w4: crank 354.52 deg, w4=-6.0925 rad/s, beam-end speed 0.4265 m/s, al4=-0.0000
+  doubling the crank speed at 60 deg: vB 0.0980 -> 0.1960 (x2.000); aB 4.2137 -> 16.8550 (x4.000)
+[K01 what-if crank 40] four-bar a=40 b=60 c=70 g=80 mm, theta2=60 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(20.000, 34.641) mm  B=(69.087, 69.144) mm
+    vA=0.4000 m/s  vB=0.1876 m/s  vBA=0.2802 m/s  w3=-4.6701 rad/s  w4=+2.6796 rad/s
+    aA=4.0000  aB=5.2765  aB_n=0.5026  aB_t=5.2525  aBA_n=1.3086  aBA_t=3.5463 m/s2  al3=+59.105  al4=+75.035 rad/s2
+    crank 40: largest |w4| 10.0132 rad/s at about 358.8 deg -> beam-end speed 0.7009 m/s
+    crank 30: largest |w4| 6.0925 rad/s at about 354.5 deg -> beam-end speed 0.4265 m/s
+  coupler midpoint speed at 60 deg (velocity image, midpoint of ab): 0.1866 m/s
+  K04 four-bar at 300 deg: I24=(16.63, 0.00) mm, I13=(-37.58, 65.09) mm; w4/w2 from I24 = -0.2624, from the loop -0.2624; w3 from I13 = 2.8529 vs |w3| 2.8529
 ====================================================================================================
 K01 starter hand-check (topic SSOT section 5): A=(.1,0) B=(.2,.1) O4=(.2,0), w2=2
     w3=-2.0000 w4=-2.0000 vB=(+0.2000, -0.0000) m/s
@@ -173,10 +173,10 @@ K04 station: toggle clamp of station 7
 ====================================================================================================
 SOLVED AND PRACTICE CASES (new numbers written for this plan)
 -- K01
-[K01-W1 (station machine, 120 rev/min)] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=12.5664 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(25.981, 15.000) mm  B=(26.380, -44.999) mm
-    vA=0.3770 m/s  vB=0.4255 m/s  vBA=0.0850 m/s  w3=-1.4170 rad/s  w4=-6.0783 rad/s
-    aA=4.7374  aB=5.6510  aB_n=2.5862  aB_t=5.0245  aBA_n=0.1205  aBA_t=9.3147 m/s2  al3=+155.245  al4=+71.778 rad/s2
+[K01-W1 (four-bar rig, 120 rev/min)] four-bar a=30 b=60 c=70 g=80 mm, theta2=30 deg, w2=12.5664 rad/s, alpha2=0 rad/s2, branch=1
+    A=(25.981, 15.000) mm  B=(57.258, 66.203) mm
+    vA=0.3770 m/s  vB=0.2341 m/s  vBA=0.4804 m/s  w3=-8.0062 rad/s  w4=-3.3449 rad/s
+    aA=4.7374  aB=9.7770  aB_n=0.7832  aB_t=9.7455  aBA_n=3.8460  aBA_t=3.3453 m/s2  al3=+55.756  al4=+139.222 rad/s2
 [K01-W2] four-bar a=50 b=120 c=100 g=150 mm, theta2=45 deg, w2=8 rad/s, alpha2=0 rad/s2, branch=1
     A=(35.355, 35.355) mm  B=(136.993, 99.150) mm
     vA=0.4000 m/s  vB=0.0981 m/s  vBA=0.3490 m/s  w3=-2.9084 rad/s  w4=+0.9813 rad/s
@@ -227,14 +227,14 @@ SOLVED AND PRACTICE CASES (new numbers written for this plan)
     closure residual of the five-part sum: 4.97e-16 m/s2
 -- K04
 [K04-W1 (engine, 30 deg, 100 rad/s)] I24 is 25.00 mm from O on the line at right angles to the stroke: piston speed 2.5000 m/s; I13=(173.21, 100.00) mm, A to I13 160.00 mm, rod speed 25.0000 rad/s
-[K04-W2 (beam engine, 60 deg, 10 rad/s)] I24 is 16.63 mm from O2 and 63.37 mm from O4 on the frame line: w4 = 10 x 16.63/63.37 = 2.6243 rad/s (loop method 2.6243)
+[K04-W2 (four-bar rig, 300 deg, 10 rad/s)] I24 is 16.63 mm from O2 and 63.37 mm from O4 on the frame line: w4 = 10 x 16.63/63.37 = 2.6243 rad/s (loop method 2.6243)
 [K04-P1 (four-bar 50,120,100,150 at 45 deg, 8 rad/s)] I24 at x=-20.97 mm from O2: w4 = +0.9813 rad/s (loop method +0.9813)
 [K04-P2 (wheel radius 0.3 m rolling at 2 m/s)] w = 6.6667 rad/s; top of the rim 4.0 m/s; a rim point level with the centre 2.8284 m/s; centres for 4 links 6, for 6 links 15
 -- K05
-[K05-W1 (station machine)] four-bar a=30 b=60 c=70 g=80 mm, theta2=120 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=-1
-    A=(-15.000, 25.981) mm  B=(15.000, -25.981) mm
-    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=-0.0000 rad/s
-    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=-3.608  al4=+21.651 rad/s2
+[K05-W1 (four-bar rig, folded stop)] four-bar a=30 b=60 c=70 g=80 mm, theta2=240 deg, w2=10 rad/s, alpha2=0 rad/s2, branch=1
+    A=(-15.000, -25.981) mm  B=(15.000, 25.981) mm
+    vA=0.3000 m/s  vB=0.0000 m/s  vBA=0.3000 m/s  w3=+5.0000 rad/s  w4=+0.0000 rad/s
+    aA=3.0000  aB=1.5155  aB_n=0.0000  aB_t=1.5155  aBA_n=1.5000  aBA_t=0.2165 m/s2  al3=+3.608  al4=-21.651 rad/s2
 [K05-W2] four-bar a=50 b=120 c=100 g=150 mm, theta2=45 deg, w2=8 rad/s, alpha2=0 rad/s2, branch=1
     A=(35.355, 35.355) mm  B=(136.993, 99.150) mm
     vA=0.4000 m/s  vB=0.0981 m/s  vBA=0.3490 m/s  w3=-2.9084 rad/s  w4=+0.9813 rad/s
