@@ -26,6 +26,8 @@ export interface SummaryRow {
   readonly shows: string;
   /** The machine in the station, with its article, for the end check: "At the machine shop you watch a shaping machine." */
   readonly machine: string;
+  /** Whether the 2D Experiment and the station read and write the same session (same case in both). Tests read each Try*.tsx. */
+  readonly sharesCase: boolean;
   /** Which of the four written tabs the topic itself has (tests read each Lab.tsx). The Experiment and Plant visit exist for all eight. */
   readonly written: readonly WrittenTab[];
 }
@@ -38,6 +40,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Turn the crank and watch the joint.',
     rule: 'restraints = 6 − freedoms: a pin joint leaves only turning, a slider leaves only sliding.',
     shows: 'Each joint of the engine allows exactly one motion: it only turns or only slides.',
+    sharesCase: false,
     machine: 'an engine cutaway with three joints', written: ['concepts', 'solve', 'assessment', 'summary'],
   },
   {
@@ -47,6 +50,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'How many hands does it take to hold every bar still?',
     rule: 'F = 3 × (n − 1) − 2 × j₁, a nominal count for ordinary independent planar constraints.',
     shows: 'The number of hands needed to hold every bar still is the mobility of the frame.',
+    sharesCase: true,
     machine: 'pin-jointed frames on a fixture table', written: [],
   },
   {
@@ -56,6 +60,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Turn the crank and watch the beam.',
     rule: 'The crank can turn fully only while shortest + longest is less than the other two links added.',
     shows: 'Whether the crank turns all the way round is decided by the link lengths.',
+    sharesCase: false,
     machine: 'a beam engine', written: [],
   },
   {
@@ -65,6 +70,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Turn the crank and watch the piston.',
     rule: 'stroke = 2 × crank length, for the in-line slider-crank.',
     shows: 'In the in-line engine the piston always travels twice the crank length between its two ends.',
+    sharesCase: true,
     machine: 'a single-cylinder engine', written: [],
   },
   {
@@ -74,6 +80,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Press Play and watch the ram: it moves forward slowly to cut and comes back faster.',
     rule: 'time ratio = cutting time ÷ return time = cutting crank angle ÷ return crank angle, at constant crank speed.',
     shows: 'The ram travels the same distance each way, but cutting takes longer than the return.',
+    sharesCase: true,
     machine: 'a shaping machine', written: [],
   },
   {
@@ -83,6 +90,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Turn the input shaft and watch the output shaft.',
     rule: 'The centre of the middle disc moves on a circle of diameter e, the offset of the shafts, twice per turn.',
     shows: 'The output shaft turns exactly with the input shaft while the middle disc slides along its two slots.',
+    sharesCase: false,
     machine: 'an Oldham drive line', written: [],
   },
   {
@@ -92,6 +100,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Lower the handle and watch the jaw.',
     rule: 'arm turn per handle turn = a sin β ÷ (r sin ζ); it is zero when the links line up.',
     shows: 'The nearer the links come to a straight line, the less the jaw moves for the same turn of the handle.',
+    sharesCase: true,
     machine: 'a toggle clamp', written: [],
   },
   {
@@ -101,6 +110,7 @@ export const rows: readonly SummaryRow[] = [
     lookFor: 'Move the peg, then swing the wiper.',
     rule: 'The pivot is where the centre line of A1 and A2 crosses the centre line of B1 and B2.',
     shows: 'Two set positions of a rigid blade allow exactly one pivot.',
+    sharesCase: true,
     machine: 'a wiper blade on a design board', written: [],
   },
 ];

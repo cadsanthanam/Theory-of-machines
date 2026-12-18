@@ -106,6 +106,18 @@ describe('written tabs match the topic labs', () => {
   });
 });
 
+describe('which stations share a case with their experiment', () => {
+  it('matches the Try screens: a station shares its case only where the experiment reads the station session', () => {
+    const tries: Record<string, string> = { M01: 'TryJoint', M02: 'TryMobility', M03: 'TryFourBar', M04: 'TrySliderCrank', M05: 'TryShaper', M06: 'TryDoubleSlider', M07: 'TryToggle', M08: 'TryPivot' };
+    const stationSession = /\b(fixture|engine|shaper|clamp|pivot)Session\b/;
+    for (const r of rows) {
+      const text = readFileSync(`topics/${dirs[r.id]}/${tries[r.id]}.tsx`, 'utf8');
+      expect(r.sharesCase, r.id).toBe(stationSession.test(text));
+    }
+    expect(rows.filter(r => r.sharesCase).map(r => r.id)).toEqual(['M02', 'M04', 'M05', 'M07', 'M08']);
+  });
+});
+
 describe('the end check', () => {
   it('shows each topic once, in an order that differs from the chapter order, with one distinct answer each', () => {
     expect([...checkOrder].sort()).toEqual(rows.map(r => r.id));

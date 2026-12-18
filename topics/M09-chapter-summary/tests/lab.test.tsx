@@ -33,6 +33,8 @@ describe('the six tabs', () => {
     const list = within(screen.getByTestId('experiment-list'));
     expect(list.getAllByRole('link', { name: 'Open the experiment' }).map(a => a.getAttribute('href'))).toEqual(rows.map(r => `/lab/${r.id}/experiment`));
     expect(list.getAllByRole('link', { name: /^Open station/ })).toHaveLength(8);
+    expect(list.getAllByText(/The station shares the experiment's case\./)).toHaveLength(5);
+    expect(list.getAllByText(/The station has its own cases\./)).toHaveLength(3);
   });
   it('Solved problems: M01 has its problems, seven topics say not written yet', () => {
     show('solve');

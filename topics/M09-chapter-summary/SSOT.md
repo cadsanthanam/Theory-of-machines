@@ -21,7 +21,7 @@ Sole topic SSOT. The rules that govern it are in the [chapter SSOT](../../chapte
 |---|---|---|
 | Overview | Chapter map: eight cards with take-away, link to the topic, link to its station; Walk the whole plant; objectives | Section 6 take-aways |
 | Concepts | Per topic: what it explains, the rule, link to its Concepts where written; M01 adds its eight concept gists | Objectives, station equations; M01 `lesson.ts` |
-| Experiment | Per topic: the experiment's title, take-away, links to the experiment and to its station | Each topic's experiment |
+| Experiment | Per topic: the experiment's title, take-away, links to the experiment and to its station, and whether the station shares the experiment's case (it does for M02, M04, M05, M07 and M08; M01, M03 and M06 keep their own, as `sharesCase` records and a test checks against each Try screen) | Each topic's experiment |
 | Plant visit | The whole plant walk (section 4) | The eight stations |
 | Solved problems | Per topic: M01's worked and practice problems with a link; the others "Not written yet in this topic" | Each topic's Lab |
 | Assessment | "Match the machine to its idea" (section 5), then the list of each topic's own assessment (M01: 8 questions) | `rows`; M01 `lesson.ts` |

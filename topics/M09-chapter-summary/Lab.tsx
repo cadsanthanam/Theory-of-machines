@@ -52,9 +52,9 @@ function Concepts() {
 }
 
 function Experiments() {
-  return <div className="summary-experiments"><h2>Eight experiments, one idea each</h2><p>Each experiment is the same screen you used in its own topic, so what you set there is what you find here. The matching station in the plant shares the same case.</p>
+  return <div className="summary-experiments"><h2>Eight experiments, one idea each</h2><p>Each experiment is the same screen you used in its own topic. For M02, M04, M05, M07 and M08 the matching station in the plant shares its case, so what you set in one is what you find in the other. M01, M03 and M06 keep the experiment and the station apart: the station has its own cases.</p>
     <ul className="summary-list" data-testid="experiment-list">{rows.map(r => <li key={r.id} className="panel">
-      <div><h3>{r.id}: {r.experiment}</h3><p>{r.takeAway}</p><p className="muted">The same machine in the plant: {r.machine}, station {r.station}.</p></div>
+      <div><h3>{r.id}: {r.experiment}</h3><p>{r.takeAway}</p><p className="muted">The same machine in the plant: {r.machine}, station {r.station}. {r.sharesCase ? 'The station shares the experiment\'s case.' : 'The station has its own cases.'}</p></div>
       <div className="summary-links"><Link className="touch-link" to={topicHref(r.id, 'experiment')}>Open the experiment</Link><Link className="touch-link" to={stationHref(r.id)}>Open station {r.station}</Link></div>
     </li>)}</ul>
     <p><Link className="primary-link" to={walkHref}>Walk the whole plant in one visit<ArrowRight size={16} aria-hidden="true" /></Link></p>{draftNote}</div>;
