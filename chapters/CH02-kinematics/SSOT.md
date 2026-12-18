@@ -44,7 +44,7 @@ Companion: [MASTER_PLAN.md](MASTER_PLAN.md), draft 1.7, explains the reasoning, 
 | 2.4 | K04 | Instantaneous centres | M02, M03, K01 (build also waits on K02 for the slider-crank case) | Wheel on a track, then the slider-crank and four-bar rigs | wheel centre 1.00 m/s (10 rad/s); slider-crank 100 rad/s; four-bar 10 rad/s | At any instant a moving link turns about one point; one crossing point gives a speed ratio |
 | 2.5 | K05 | Four-bar acceleration | M03, K01 | Four-bar rig (the same) | 10 rad/s | Acceleration has a part toward the pivot and a part along the path |
 | 2.6 | K06 | Slider-crank acceleration | M04, K02 | Slider-crank rig (the same) | 100 rad/s | Greatest at the ends of the stroke, and not the same at the two ends |
-| 2.7 | K07 | Coriolis acceleration | K03, K05 (KD-6; the starter still says K02, K05) | Slotted arm over a witness plate | arm 2 rad/s, block sliding 0.50 m/s | It appears only when a point slides along a turning link: 2 x angular speed x sliding speed, across the slot |
+| 2.7 | K07 | Coriolis acceleration | K03, K05 (KD-6; stated in the K07 topic SSOT, revision 0.2) | Slotted arm over a witness plate | arm 2 rad/s, block sliding 0.50 m/s | It appears only when a point slides along a turning link: 2 x angular speed x sliding speed, across the slot |
 
 Display numbers 2.1 to 2.7 are labels; stable IDs stay K01 to K07 (KN3). Prerequisites are those of the plan's section 6, the starters' wording where they differ is noted in the row, and exact API edges still need review (master S-series). Build order is K01, K02, K05, K06, K04, K03, K07 (section 10).
 
@@ -284,7 +284,7 @@ Relied on without amendment: AM-01 (chapter SSOT), AM-03 (section labels), AM-04
 | KD-2 | No whole machines in the Chapter 2 Plant visit; a new experience on basic mechanisms only | 18 December 2026, 13:29 UTC, in words |
 | KD-3 | Finish K01 to K07 before D01 to D03 (queue amendment AM-K1, not applied to the master) | 18 December 2026, 15:47 UTC, decision card "Accept all six" |
 | KD-5 | A five-student test per topic as part of "done" (Q11), starting with K01 before the other six are built; at least two of the five find the subject hard | same card |
-| KD-6 | K07 has prerequisites K03 and K05 (the starter says K02 and K05 until slice a rewrites it) | same card |
+| KD-6 | K07 has prerequisites K03 and K05 (stated in the K07 topic SSOT, revision 0.2) | same card |
 | KD-7 | Declared speeds 10 rad/s (four-bar), 100 rad/s (slider-crank), 30 rev/min (crank and slotted lever), as drafts pending FK-1 | same card |
 | KD-8 | The strobe bench is the Plant visit of Chapter 2 (first outside review as the base, the second where better) | same card; direction of 15:09 UTC |
 | KD-12 | The learning-friendliness rules KF1 to KF13 (3.6) are adopted | 18 December 2026, 15:41 UTC, "i approve your sugegstions" |
@@ -305,3 +305,4 @@ KD-4 fell away with KD-2.
 | Revision | Date | Change |
 |---|---|---|
 | 0.1 | 18 December 2026 | First draft. Mirrors the rules of plan draft 1.7, section 4 (strobe bench, vectors, constructions, learning-friendliness); registers; quality bar; open items; one proposed master amendment (AM-K1); owner decisions of 18 December 2026 |
+| 0.1 (later, same day) | 18 December 2026 | Slice a of K01 to K07 written (topic SSOTs revision 0.2); the K07 prerequisites are stated there; the rules, shared parts and quality bar of this file are unchanged |

@@ -105,7 +105,7 @@ Display numbers 2.1 to 2.7 are labels `[New]`; stable IDs stay K01 to K07.
 | G-01 | Every starter says "Propose 2d-only". The owner's direction since 15 December is two experiential tabs with a Plant visit | Starter section 4; Chapter 1 SSOT 9A | Section 4, rule KS1: Experiment `2d-only`, Plant visit `3d-primary` on a bare rig in the strobe bench |
 | G-02 | The starters name no machine, preset, speed or learner sentence | All seven | Section 6 fixes each |
 | G-03 | The seven candidate hand-checks in the starters (section 5 of each) are all correct. K01: ω3 = -2, ω4 = -2 rad/s, v_B = (0.2, 0) m/s. K02: -0.5 m/s, rod not turning. K03: (0.1, 0.6) m/s. K04: six centres, 0.30 m/s. K05: (-1.6, 0.3) m/s². K06: -6.6666667 m/s². K07: +1.2 j m/s² | `[Derived]` output blocks "K01 starter hand-check" and "Starter hand-checks of K02 to K07" | Kept as fixtures K01-F0 to K07-F0; each starter now records the run (section 7 of each) |
-| G-04 | K07's starter lists prerequisites K02 and K05. The Coriolis part arises at the sliding block of the slotted lever, which is M05 and K03 | Starter K07 section 1; section 6.7 here | Proposed prerequisites K03 and K05 (KD-6) |
+| G-04 | K07's starter lists prerequisites K02 and K05. The Coriolis part arises at the sliding block of the slotted lever, which is M05 and K03 | Starter K07 section 1; section 6.7 here | Prerequisites K03 and K05 (decided, KD-6) |
 | G-05 | K07's driving task is "Predict direction for reversal of rotation". On a mechanism driven at constant speed, reversing the input reverses both the link's turning and the sliding, so the Coriolis part does not change | `[Derived]`: +0.3692 m/s² forward and reversed at 30°; -0.7591 both ways at 300° | The reversal task is set on a plain turning arm where turning and sliding are chosen separately (6.7, activity 1); the shaper shows the "no change" result as a what-if |
 | G-06 | K02 and K06 name "rubbing speed" and "nonconstant input speed" with no values | Starters | Covered in Solved problems with new numbers (6.2, 6.5, 6.6); not in the Experiment |
 | G-07 | K03's "six-bar/toggle/offset slider" names three mechanisms and builds none. Only the shaper drive exists as a model | Starter K03; `topics/M05-*/model.ts` | K03 is planned on the shaper drive. A pin-jointed six-bar is **not designed in this plan** and waits on faculty item FK-3 |
@@ -767,7 +767,7 @@ The exact form agrees with the loop solution to 7 x 10⁻¹⁶ `[Derived]`.
 | 0° (extended stop) | 514 | 514 | Toward the crank shaft |
 | 30° | 406 | 404 | Toward the crank shaft |
 | 60° | 143 | 143 | Toward the crank shaft |
-| 75.14° (to two decimals; the zero is at 75.139°) | 0 | 3.33 | Exact value is zero here |
+| 75.14° (to two decimals; the zero is at 75.136°) | 0 | 3.33 | Exact value is zero here |
 | 90° | 119 | 114 | Away from the crank shaft |
 | 120° | 257 | 257 | Away from the crank shaft |
 | 180° (folded stop) | 286 | 286 | Away from the crank shaft |
@@ -838,7 +838,7 @@ The acceleration diagram is built by the learner in Solved problems (KC1), not h
 
 ### 6.7 K07 Coriolis acceleration (2.7)
 
-**1. Identity.** Proposed prerequisites K03 and K05 (finding G-04, decision KD-6). Owns slotted-lever acceleration and the plain turning arm (KM1).
+**1. Identity.** Prerequisites K03 and K05 (finding G-04; decided, KD-6). Owns slotted-lever acceleration and the plain turning arm (KM1).
 
 **2. Objectives.**
 
@@ -1033,7 +1033,7 @@ A K topic is done only when every line holds, with the evidence recorded in the 
 | KD-3 | Finish K01 to K07 before D01 to D03, or keep master Q3's interleaving? | **Decided: finish K01 to K07 first** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). Needs a one-line queue amendment in the master, proposed as AM-K1 in the chapter SSOT; it is not applied to the master. Recommendation was: finish the chapter first |
 | KD-4 | Second-visit order by machine (7.2) or by topic number? | Falls away with KD-2. Replaced by KD-10 |
 | KD-5 | A five-student test per topic as part of "done" (Q11)? | **Decided: yes** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). At least two of the five students find the subject hard |
-| KD-6 | K07 prerequisites K03 and K05, replacing K02 and K05? | **Decided: yes** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). K07 has prerequisites K03 and K05. The K07 starter still says K02 and K05 until slice a rewrites it |
+| KD-6 | K07 prerequisites K03 and K05, replacing K02 and K05? | **Decided: yes** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). K07 has prerequisites K03 and K05. K07 topic SSOT revision 0.2 (slice a) states K03 and K05 |
 | KD-7 | Declared speeds 10 rad/s (four-bar), 100 rad/s (slider-crank), 30 rev/min (crank and slotted lever)? | **Decided: yes** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). The declared speeds stay drafts, pending faculty item FK-1 |
 | KD-8 | Is the strobe bench of draft 1.4 (section 1, rule 4.4, heading 8 of each topic) the Plant visit of Chapter 2? | **Decided: yes** (owner, 18 December 2026, 15:47 UTC, decision card "Accept all six"). It was the owner's direction (basic mechanisms only; the first review as the base), and both reviews reached the same split of the two tabs. From 15:41 to 15:47 UTC it was a working assumption |
 | KD-9 | Build each station in 2D first (the Poster rung), and model one rig for the owner's eye before the other four? | Yes. The learning is settled before any part is modelled, and the look is judged once, early |
@@ -1220,6 +1220,19 @@ Findings: six of the seven outcome lines broke the limit of two quantities that 
 | Force words in learner sentences (KS4) | None; the words occur only in the rules that forbid them | None |
 
 Left as it is, and said so: the colour values of KV1, the learning-design advice behind 4.6, every `[Memory]` statement and every draft sentence stay unverified until faculty review (FK-9, FK-13, FK-16); no sentence-limit or size value is measured.
+
+**13.10 Slice a of K01 to K07 (owner word "go", 18 December 2026, 15:55 UTC; documents only).** The seven topic SSOTs were rewritten to the topic template, revision 0.2 (`topics/K0n-*/SSOT.md`; the starters' sections 1 to 6 are replaced, their hand-checks kept as fixtures K0n-F0). Each file maps every objective to its task, its two unseen items and its fixtures, gives the derivation, the input tables against the real domains of the owner models (M03, M04 and M05 were read in the repository), and the fixtures with expected values computed by `ch02_reference.py`. Totals: 141 fixtures, 52 unseen items (eight for each topic with four objectives, six for K03 and K07, which have three), 24 findings. The plan's sections 6.1 to 6.7 are copied into the files' sections 1 to 5 as their starting text; from now on each topic SSOT is the authority for its topic and this plan is not edited in step with it.
+
+| Finding | Where | Action |
+|---|---|---|
+| The zero of the piston's acceleration is at 75.1356°, not 75.139° (bisection of the exact formula, and the speed peak of K02 agree to 1e-8 rad); the short formula there is 3.33 m/s² at 75.14° as the table says | K06 table above, K06-F4, K06-F19 | Plan corrected in this draft |
+| The ratio of the ram's top speeds equals (d + r)/(d - r) for the cases computed (K03-F8 to K03-F10 and item K03-T6), because the greatest speeds fall at 90° and 270° where the rod is not turning; not proved for every geometry | K03 | Recorded as a finding |
+| K07's prerequisites K03 and K05 are now stated in the K07 file (KD-6) | K07 section 1 | Done |
+| LO3 of K01 and the calculation objectives of K02, K04 and K06 have no Experiment task of their own and are carried by Concepts, Solve and the station | K01, K02, K04, K06 findings | Slice c decides whether a More row is added |
+| "What made it come back?" invites a force answer (KS4) | K05 | Slice c to consider "What turned it round?" |
+| The toggle clamp has presets and fixtures but no Experiment task or item | K04 | Scope question for faculty (FK-6) |
+
+Not verified in slice a: the derivations (checked by two methods, but read by no reviewer), every `[Memory]` statement, the item wordings, the input bounds marked `[New]` (they are test bounds, not syllabus limits), and the claim that the three M07 ratios equal `armPerHandle` (taken from the earlier run, plan 6.4).
 
 ## Appendix A. Files read
 

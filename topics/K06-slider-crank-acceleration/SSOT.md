@@ -1,34 +1,304 @@
 # K06 — Slider-crank acceleration
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2 | 18 December 2026 | Status: **draft, slice a (written to the topic template from the Chapter 2 plan, draft 1.7); not reviewed, not approved, authorises no code** | Master: root `SSOT.md` revision 0.11 (16 December 2026); chapter rules in `chapters/CH02-kinematics/SSOT.md` draft revision 0.1 | Reviewer: pending
 
-Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
+Sole topic SSOT for K06. It replaces the starter (revision 0.1-authoring). Master rules and chapter rules are referred to by ID (master, KN, KV, KC, KS, KM, KF, Q) and are not copied. Every number in this file is `[Derived]` unless tagged: it was computed by `chapters/CH02-kinematics/reference/ch02_reference.py`, which shares no code with the application, and no lecture notes or textbook were opened, so every teaching statement tagged `[Memory]` is a proposal for faculty review (FK-9). Sentences in quotation marks in sections 3 and 4 are draft `[New]` wording. Companion plan: `chapters/CH02-kinematics/MASTER_PLAN.md` section 6.6, a non-normative proposal; where this file and the plan differ, this file is the topic authority and the difference is a defect to report.
 
-## 1. Scope and source intake
-Catalogue source/priority N/R1 is provisional. Proposed prerequisites: M04,K02; exact API edges require review. Driving task: Explain acceleration sign and approximation error. Proposed interaction: Exact vs approximate motion, constant/nonconstant input speed. Derive 2–4 observable objectives, application, prerequisite refresher, misconception and transfer. Stable IDs K06-A001… and K06-P001…. Source intake BLOCKED: inspect exact original notes and figures/answers, record independent answer disposition and rights; no originals in public Git. Syllabus pending.
+## 1. Learning scope and sources
 
-## 2. Scientific model
-Proposed ownership: Consume approved position/velocity; own exact/approx acceleration. Candidate core: a=x''(θ)ω²+x'(θ)α; derive small-r/l expansion separately. Critical boundaries: Approximation domain/error; root degeneracy. Derive in named SI frames with sign conventions. Complete per-mode input/output tables, default/step/ranges, valid domains and cross-field constraints, branches, invalid/singular/event recovery, bounded method, sampling and tolerances. Exact vs approximate explicitly distinguished. No duplicate upstream solver or renderer science.
+### 1.1 Identity, prerequisites and dependencies
 
-## 3. Six-section learning design
-Introduction: authentic application and driving task above.
-Concepts: definitions, annotated figures, signed derivation, misconceptions including Approximation domain/error; root degeneracy.
-Experiment: Exact vs approximate motion, constant/nonconstant input speed; prediction, exact preset and action, observed relation, explanation and transfer.
-Solve: worked example and independently verified unseen practice per distinct method, complete signed stepwise solutions.
-Assessment: Explain acceleration sign and approximation error; unseen questions for every objective, exact answer rules and feedback.
-Summary: conditions, formulas, limitations and next topic.
-Complete actual content and objective→activity→assessment→fixture mapping during T1; not a finished lesson. Reference versioned draft/content.md after authoring.
+| Item | Content |
+|---|---|
+| Topic | K06 Slider-crank acceleration; family Kinematics (Chapter 2); station 2.6 of the Plant visit |
+| Prerequisites | M04 and K02 (as in the starter; exact API edge: K02 velocities and the M04 pose) |
+| Model-owner dependencies | Consumes K02 (velocity layer, itself over M04 `queryAt`, in-line case). Owns the slider-crank acceleration equations, exact and short formula. Consumed by K04 in tests only. Acyclic (KM1). |
+| Required prior skills | Those of the prerequisite topics only; the refresher is the opening Concepts block of this topic (`[New]`; FK-9) |
+| Duration | 45 minutes estimated `[New]`; to be replaced by a measured figure from the five-student test (KD-5, Q11) |
+| Status in the syllabus | Catalogue priority N/R1 (`TOPICS.md`: N = notes coverage identified, E = extension or missing content; R1 and R2 are priority groups). Provisional; the syllabus is not approved |
+| Subsection IDs | Six canonical sections; authored subtopics K06-C1, K06-C2, ... for the Concepts blocks listed in 3.1; tasks K06-A001 to K06-A003; problems as named in 3.3; items K06-T1 to K06-T8; fixtures K06-F0 onward; station K06-S2.6 |
 
-## 4. GUI and evidence
-Propose 2d-only; justify any additional 3D benefit. Use established shell, stage and display-only controls, exact model query, accessible diagram/plot/table and mobile ordering. Define valid controls, graph units/scale, invalid recovery, cursor/pause, evidence and export. Graphical construction when required must be learner-built with geometric scoring. No new shared implementation or dependencies now.
+Plan note on identity: Prerequisites M04, K02. Owns slider-crank acceleration (KM1).
 
-## 5. Verification
-Candidate hand-check (not executed or approved): r=.05,l=.15,θ=0,ω=10,α=0: a=−6.6666667 m/s². Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
+### 1.2 Objectives
 
-## 6. Readiness
-Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. No manifest, production code or test execution in this bootstrap.
+| ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
+|---|---|---|---|---|
+| LO1 | Find the piston's acceleration at a crank angle from the acceleration diagram and from the formula | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO2 | Explain why the acceleration is greatest at the ends of the stroke and why the two ends differ: r ω² (1 + r/l) and r ω² (1 - r/l) | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
+| LO3 | Relate zero acceleration to greatest speed | K06-A001; Concepts C3; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
+| LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio | Concepts C4 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
 
-## 7. Chapter 2 master plan (18 December 2026)
-The proposed design for this topic is in [the Chapter 2 master plan](../../chapters/CH02-kinematics/MASTER_PLAN.md), section 6.6: four objectives or fewer, the wrong ideas addressed, the equations and sign convention, the preset and its reference numbers, three Experiment activities with their sentences, one Plant visit station, four solved and practice cases, the assessment blueprint and the tests. Machine and preset proposed there: Engine of station 4 at a steady 100 rad/s. On 18 December 2026 the owner decided against whole machines in the Chapter 2 Plant visit (plan section 0.5): the machine named here is superseded and the link lengths and numbers stand as the preset of the basic mechanism. Plan draft 1.7 replans the station as a bare rig on a strobe bench (plan rule 4.4 and heading 8 of this topic's section; the chapter rules are mirrored in [the Chapter 2 chapter SSOT](../../chapters/CH02-kinematics/SSOT.md), draft revision 0.1). That plan is a non-normative proposal; this file stays the sole topic SSOT and stays a draft. Sections 1 to 6 above are to be rewritten to the template from the plan (its build slice a) once the owner approves the chapter decisions.
+Excluded content, and why: Force, pressure, balancing and torque (D-family; master PV14, rule KS4). The crank speed varying beyond the single α input of problem K06-P2. Offset slider-cranks. Jerk.
 
-Candidate hand-check of section 5: executed on 18 December 2026 by `chapters/CH02-kinematics/reference/ch02_reference.py` (independent of any application code). Result: a = -6.6666667 m/s², as stated above. It is kept as fixture K06-F0. This is one executed check, not a qualification: source intake, the complete model tables, faculty review and every gate in section 6 remain BLOCKED.
+### 1.3 Application, question, misconceptions, scaffolds, transfer
+
+| Item | Content |
+|---|---|
+| Application | The piston of the Chapter 1 engine: where along the stroke its speed changes fastest, and how good a short formula is. |
+| Driving question | "The piston stops at each end. Is that where nothing is happening?" |
+| Weak-learner scaffolds | The chapter rules KF1 to KF13 (one caption at a time, hint ladder, slow replay, part names, plain words on tap, five fixed controls). No scaffold is specific to this topic except those named in section 4. Test with at least two students who find the subject hard (KD-5). |
+| Transfer goal | The acceleration diagram of a slider-crank and the check of an approximate formula against an exact one carry to every mechanism where a short formula is used (K07 and later chapters). |
+
+Likely misconceptions (draft, `[Memory]`):
+
+(a) Acceleration is greatest where speed is greatest. (b) The piston has no acceleration at a stop because it is at rest there. (c) The two ends of the stroke are alike. (d) The short formula is exact.
+
+### 1.4 Source map and rights
+
+| Source ID | Original file hash | Locator | Rights | Review | Answer disposition |
+|---|---|---|---|---|---|
+| none | none | none | n/a | BLOCKED | No source opened. Every numerical answer in this file is new and `[Derived]`: classification **replaced** (there is no source answer to retain or correct). |
+
+Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothing restricted is in public Git (AGENTS.md rule 5). The problems of 3.3 use new numbers and new parameter sets; if the notes contain the same problems, the disposition changes row by row and the numbers are re-run through the reference script.
+
+## 2. Complete scientific model
+
+### 2.1 Model specification
+
+| Item | Specification |
+|---|---|
+| Identity | K06 velocity/acceleration layer, version 0.1 draft; owner K06; exact (closed form). Dependencies: Consumes K02 (velocity layer, itself over M04 `queryAt`, in-line case). Owns the slider-crank acceleration equations, exact and short formula. Consumed by K04 in tests only. Acyclic (KM1). |
+| Geometry | As K02 (frame KV6; extended stop 0°, folded stop 180°; negative acceleration is toward the crank shaft). Accelerations are along the stroke line for the piston. |
+| Assumptions | As K02: rigid crank and rod, ideal pins, in-line, crank speed declared and steady unless K06-P2; force and mass omitted. |
+| Inputs | Table 2.2 |
+| Equations | Derivation in 2.3; final expressions and symbol definitions in 2.4. No approximate variant is shown as exact; the short formula of K06 is labelled approximate everywhere. |
+| Outputs | Piston acceleration a (m/s², exact, direction in words), the short-formula value (labelled approximate), rod angular acceleration α3 (rad/s²), the value at both stops, the position where a = 0, the largest error of the short formula over a turn as a percent of r ω², in standard gravity units where shown; status in {valid, singular, infeasible, invalid-input}. |
+| Method | Closed form (KM2): the exact expression of 2.4 and the 2 x 2 loop solve agree to 7e-16 `[Derived]`; the short formula is computed separately and labelled approximate. The zero of the acceleration and the largest error of the short formula over a turn are found on a grid of 3600 positions then golden-section refinement (≤ 200 iterations), once per case, cached. |
+| Boundary | As K02 for `singular` (l = r sin θ, not offered), `infeasible` and `invalid-input`. At the stops the exact acceleration is r ω² (1 + r/l) and r ω² (1 - r/l) in size, both exact. The acceleration passes through zero twice a turn (75.14° and 284.86° in the preset). The short formula is not defined as exact anywhere; where it is shown it carries the word "approximate". |
+| Sampling | Query coordinate θ in [0, 2π], 0 and 2π included and identical; exact queries only; plot and table step 1°; export step 1°; zero search convergence grid 3600 against 36000. |
+| Verification | Independent reference: `reference/ch02_reference.py` (two methods, agreement 3.5e-9 for velocities and 6.9e-7 for accelerations, relative; no shared code with the application). Tolerance: model tests at 1e-9 relative to the natural scale (r ω for velocities, r ω² for accelerations; KM3) with an absolute floor of 1e-12 in the same unit. Fixtures: section 5.1. |
+
+### 2.2 Inputs
+
+| Key | Meaning | Unit (display) | Allowed range | Step | Default |
+|---|---|---|---|---|---|
+| r | Crank radius | m (mm shown) | 0.02 to 0.12 inclusive (M04) `[Repo]` | 1 mm | 40 mm |
+| l | Rod length | m (mm shown) | 0.04 to 0.30 inclusive (M04) `[Repo]`; K06 offers l > r | 1 mm | 140 mm (n = 3.5) |
+| e | Guide offset | m | fixed at 0 | - | 0 |
+| θ | Crank angle from the extended stop | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 0° at the station entry; 45° in K06-W1 |
+| ω | Crank angular speed | rad/s (rev/min in More) | finite, non-zero, \|ω\| ≤ 1000 rad/s `[New]` | preset values only | +100 rad/s |
+| α | Crank angular acceleration | rad/s² | finite, \|α\| ≤ 10⁵ rad/s² `[New]`; 0 except in K06-P2 (200 rad/s²) | preset values only | 0 |
+
+Cross-field constraints are those of the owner model(s) named in 2.1. No effective value is hidden: every input used by a shown number appears in More and in the export.
+
+### 2.3 Derivation
+
+Differentiate the piston velocity of K02 once more, or the loop closure twice. From x = r cos θ + √(l² - r² sin² θ) with θ̇ = ω steady, the acceleration is ẍ = -r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² - sin² θ)^(3/2)], n = l / r. At θ = 0 the bracket is 1 + (n² · 1) / n³ = 1 + 1/n and at θ = 180° it is -1 + 1/n, giving r ω² (1 + 1/n) toward the shaft and r ω² (1 - 1/n) away from it, which are the crank pin's r ω² plus or minus the rod's part toward A, ω3² l = r ω² / n (at the stops ω3 = ∓ω/n). Expanding for large n: ẍ ≈ -r ω² (cos θ + cos 2θ / n), the short formula, which is approximate. When the crank speeds up at α, the crank pin gains a part α r along its path and the same two equations are solved (problem K06-P2). `[Memory]` for the teaching order; the algebra and the stop values were checked by two methods.
+
+### 2.4 Equations, preset and reference numbers `[Derived]`
+
+**Science.** Signs as K02 (negative is toward the crank shaft).
+
+- Exact: a = -r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² - sin² θ)^(3/2)].
+- Short `[Memory]`: a ≈ -r ω² (cos θ + cos 2θ / n).
+- At the extended stop the size is r ω² (1 + 1/n), at the folded stop r ω² (1 - 1/n), both exact: the crank pin's r ω² plus or minus the rod's part toward A, ω3² l = r ω² / n.
+- With the crank speeding up at α: a_A gains a part α r along its path and the same two equations are solved (problem K06-P2).
+
+The exact form agrees with the loop solution to 7 x 10⁻¹⁶ `[Derived]`.
+
+**Preset and reference numbers.** K02 preset, steady 100 rad/s; r ω² = 400 m/s².
+
+| Crank angle | Piston acceleration, exact (m/s²) | Short formula (m/s²) | Direction |
+|---|---|---|---|
+| 0° (extended stop) | 514 | 514 | Toward the crank shaft |
+| 30° | 406 | 404 | Toward the crank shaft |
+| 60° | 143 | 143 | Toward the crank shaft |
+| 75.14° (to two decimals; the zero is at 75.136°) | 0 | 3.33 | Exact value is zero here |
+| 90° | 119 | 114 | Away from the crank shaft |
+| 120° | 257 | 257 | Away from the crank shaft |
+| 180° (folded stop) | 286 | 286 | Away from the crank shaft |
+
+Zero at 75.14° and 284.86°, the positions of greatest piston speed. In units of standard gravity: 52.4 at the extended stop, 29.1 at the folded stop.
+
+| Case | Extended stop (m/s²) | Folded stop (m/s²) |
+|---|---|---|
+| Crank 30 mm | 364 | 236 |
+| Crank 40 mm | 514 | 286 |
+| Crank 50 mm | 679 | 321 |
+| Crank 40 mm at 200 rad/s | 2057 | 1143 |
+
+| Rod (crank 40 mm) | n | Largest error of the short acceleration formula over a turn, as a share of r ω² |
+|---|---|---|
+| 100 mm | 2.5 | 3.64 % |
+| 140 mm | 3.5 | 1.24 % |
+| 200 mm | 5 | 0.41 % |
+
+## 3. Teaching content and experiment design
+
+### 3.1 Introduction and Concepts
+
+Overview: the engine; "The piston stops at each end. Is that where nothing is happening?" Concepts: C1 the acceleration diagram of the slider-crank; C2 the formula; C3 the two stops and the rod's part toward the crank pin; C4 zero acceleration at greatest speed; C5 the short formula and its error; C6 a crank that is speeding up.
+
+Each Concepts block carries its own subtopic ID (K06-C1, K06-C2, ...) in the order listed. Every figure of the blocks is a still of the Experiment rig (no figure that the Experiment cannot show). Prerequisite refresher: one sentence and a link per prerequisite topic. Prediction before the first Experiment is the optional unmarked guess of X5.
+
+### 3.2 Experiment
+
+| # | Activity | Instruction | Handle and action | Observation | More |
+|---|---|---|---|---|---|
+| 1 | The piston's acceleration through a turn | "Turn the crank and watch the piston's arrow." | Crank pin; Play | "The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°." | Table; show the velocity arrow |
+| 2 | The two parts at each stop | "Press Extended stop, then Folded stop, and collect the arrows at each." | Two position buttons (one action control, two states); action button Collect the arrows | "At both stops the crank pin's acceleration is 400 m/s² toward the crank shaft, and the rod adds a part of 114 m/s² along its own line, toward the crank pin. At the extended stop the two point the same way; at the folded stop they point opposite ways." | r ω² (1 + r/l) and r ω² (1 - r/l) with numbers. That the two stops differ, 514 against 286 m/s², is the finding of station 2.6 |
+| 3 | Short formula against exact | "Choose a rod length and turn the crank." | Rod 100, 140 or 200 mm; two arrows, exact and short | "With the 140 mm rod the short formula is out by about 1.24 % of r ω² at most. With the 100 mm rod, about 3.64 %." | Both formulas |
+
+The acceleration diagram is built by the learner in Solved problems (KC1), not here, to keep three activities.
+
+Stable IDs: row 1 is K06-A001, row 2 is K06-A002, row 3 is K06-A003. Policy: `2d-only` (U7). Controls: Play, Reset this, one action, More, Next (V2, KF12). Task contract:
+
+| ID | Objective | Starting state | Pass and retry | Feedback | Transfer |
+|---|---|---|---|---|---|
+| K06-A001 | LO2, LO3 | Crank at the extended stop (0°), paused, 100 rad/s badge | Done when Play has run once; no score (X7) | Observation row 1 with model values | Station 2.6 asks for the whole turn |
+| K06-A002 | LO1, LO2 | Crank at 0°, paused; arrows a_A and the rod's part toward A shown | Done when "Show the parts" has been pressed once; no score | Observation row 2 with model values | The same parts at the folded stop show why the ends differ |
+| K06-A003 | LO1 | Crank at 45°; the construction kit shows the pole and a_A | Unmarked; Compare shows the learner's value and the model's; free retry; hint ladder | "Your diagram gives {measured} m/s². The model gives {exact} m/s²." | Assessment item K06-T1 |
+
+### 3.3 Solve
+
+Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. The starter's pattern `-P001` is not used, so that P keeps one meaning. Contract of each problem:
+
+| ID | Difficulty | Source / disposition | Given, unknown, units and sign | Approved answer and independent derivation | Tolerance |
+|---|---|---|---|---|---|
+| K06-W1 | worked, intermediate | replaced: new numbers, no source | Slider-crank rig at 45°, steady 100 rad/s | 285 m/s² toward the crank shaft (short formula 283); rod α3 1975 rad/s². Independent derivation: fixture K06-F15 | 2 percent (calculated), 5 percent (measured) |
+| K06-W2 | worked, intermediate | replaced: new numbers, no source | K02-W2 engine and position, 300 rev/min | 22.2 m/s² toward the crank shaft (short formula 22.2); α3 215 rad/s². Independent derivation: fixture K06-F16 | 2 percent (calculated), 5 percent (measured) |
+| K06-P1 | practice, intermediate | replaced: new numbers, no source | K02-P1 engine and position, steady 40 rad/s | 50.0 m/s² away from the crank shaft (short formula 50.0); α3 349 rad/s². Independent derivation: fixture K06-F17 | 2 percent (calculated), 5 percent (measured) |
+| K06-P2 | practice, intermediate | replaced: new numbers, no source | As P1, but the crank is also speeding up at 200 rad/s² | 42.4 m/s² away from the crank shaft; α3 375 rad/s². Independent derivation: fixture K06-F18 | 2 percent (calculated), 5 percent (measured) |
+
+Graphical measurement is marked at 5 percent and analytic answers at 2 percent (KC4); the model-level tolerance of the fixtures (2.1) is separate. Each case is solved twice in the lesson where the plan says so, and its preset reference is the fixture named in 5.1.
+
+### 3.4 Assessment
+
+**Blueprint.** LO1: one diagram, one formula calculation. LO2: calculate the values at both stops for unseen r, l, N. LO3: choose where acceleration is zero on a speed sketch. LO4: decide from n whether the short formula is within a stated error.
+
+Two unseen items per objective (not shown in Solve), free retry, feedback per item, marking by KC4. Answers are computed by the reference script from the stated parameters; the item text is draft `[New]`. No generated or seeded cases in this slice: the items are fixed. Whether to rotate parameter sets (a seeded generator with an attempt cap and a reviewed fallback) is left to faculty (FK-4).
+
+| ID | LO | Type | Learner wording (given and ask) | Accepted answer | Marking | Feedback on the common slip |
+|---|---|---|---|---|---|---|
+| K06-T1 | LO1 | Build and read | Slider-crank, crank 55 mm, rod 220 mm, crank at 40°, steady 480 rev/min. Build the acceleration diagram and read the piston's acceleration and its direction. | 113 m/s² toward the crank shaft | Geometry marked, read values within 5 percent (KC4) | Known parts first: the crank pin's part toward the shaft, the rod's part toward the crank pin; then the lines along and across. |
+| K06-T2 | LO1 | Calculate by formula | Slider-crank, crank 70 mm, rod 245 mm, crank at 130°, steady 20 rad/s. Find the piston's acceleration with the exact formula. | 19.3 m/s² away from the crank shaft (short formula 19.4 m/s², labelled approximate) | Within 2 percent | Check the sign of cos θ and of cos 2θ at 130°. |
+| K06-T3 | LO2 | Calculate | Crank 35 mm, rod 140 mm, 600 rev/min, steady. Find the piston's acceleration at the extended stop and at the folded stop. Say which end is larger. | extended stop 173 m/s² (17.6 g); folded stop 104 m/s²; the extended stop is larger: r ω² (1 + r/l) against r ω² (1 - r/l) | Within 2 percent | If the two are equal: the rod's part toward the crank pin adds at one end and subtracts at the other. |
+| K06-T4 | LO2 | Calculate | Crank 90 mm, rod 270 mm, 150 rev/min, steady. Find the piston's acceleration at both stops. | extended stop 29.6 m/s²; folded stop 14.8 m/s² | Within 2 percent | Change rev/min to rad/s before squaring. |
+| K06-T5 | LO3 | Mark on a crank circle | Crank 40 mm, rod 100 mm. Mark the crank angle where the piston's acceleration is zero. | 70.7° from the extended stop (also 289.3°); accepted within 2°: the acceleration is zero where the speed is greatest | Direction within 2° (KC4) | If 90°: the acceleration is zero at the greatest speed, which is before the quarter turn. |
+| K06-T6 | LO3 | Choose the true statement | On a sketch of piston speed against crank angle, where is the acceleration zero? (a) At the two ends of the stroke. (b) At the highest and lowest points of the speed curve. (c) Where the speed is zero. | (b) | One choice | Acceleration is the slope of the speed curve; it is zero where the curve is level, and greatest where the speed is zero (the ends). |
+| K06-T7 | LO4 | Decide | Crank 40 mm, rod 200 mm (n = 5). Is the short formula within 1 percent of r ω² at every crank angle? | Yes: the largest difference is 0.41 percent of r ω² | One choice, with the value | The error falls as n grows: about 3.6 percent at n = 2.5, 1.2 percent at 3.5, 0.4 percent at 5. |
+| K06-T8 | LO4 | Decide | Crank 40 mm, rod 100 mm (n = 2.5). Is the short formula within 2 percent of r ω² at every crank angle? | No: the largest difference is 3.64 percent of r ω² | One choice, with the value | Use the exact formula when the rod is short. |
+
+### 3.5 Summary
+
+Take-away (draft): "The piston's acceleration is greatest where it stops and zero where it is fastest; it is larger at the extended stop than at the folded stop." Read-the-arrows item: four acceleration arrows at the extended stop, one correct in direction and relative size.
+
+## 4. Topic-specific GUI and interaction contract
+
+The common shell and tokens apply (U1 to U7); only differences and content-specific details follow.
+
+| Item | Specification |
+|---|---|
+| Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
+| Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
+| Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
+| Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
+| Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
+| Compare, feedback, saved observation, export | Compare shows the learner's value and the model's value side by side (V-rules). Saved observation and export follow X-rules and the chapter export rule; exports reparse and carry the preset, the declared speed and the assembly. |
+
+**Exact text of special scientific states** (draft `[New]`):
+
+| State | Learner sentence |
+|---|---|
+| Piston at a stop | "The slider is still for this instant, and it is changing speed fastest here." |
+| Acceleration zero | "The slider is not changing speed at this instant. It is at its greatest speed." |
+| Infeasible angle | "The crank cannot turn to this angle with these links." |
+| Short formula | "This is an approximation. The exact value is {exact}." |
+
+### 4.1 Plant visit station (draft; the bench kit and the 2D rung are chapter parts, CK-2 to CK-4)
+
+**Plant visit: station 2.6, Strobe bench, slider acceleration.** Base: first review. From the second review: the flag left in 2.2 is still on the rail; velocity and acceleration are on two separate bars, never two unlabelled arrows on one point; the short formula stays in the Experiment.
+
+| Element | Content |
+|---|---|
+| Rig | The slider-crank rail of 2.2, same dimensions, speed and slow-motion badge. The two ends of the stroke are labelled Extended stop (0°) and Folded stop (180°) (KV6, FK-7). The red and white flag of 2.2 is still on the rail at the fastest point (KS9) |
+| On entry | The rig at rest at the extended stop, crank pin highlighted, the badge "Crank: 100 rad/s, steady". On the slider block, a twin indicator: a velocity bar above and an acceleration bar below |
+| Question | "Where along the stroke is the slider's acceleration greatest: at the fastest point, or at the stops?" |
+| Guess | At the fastest point / At both stops, equally / At the extended stop |
+| The one action | Press Run one full turn, or drag the crank pin from 0° to 180° |
+| What appears, in order | 1. At the extended stop: velocity 0.00 m/s; the acceleration bar is at its longest, 514 m/s², toward the crank. 2. At the fastest point (75°): velocity at its longest, 4.16 m/s; the acceleration bar shrinks to 0 and changes direction, exactly at the flag. 3. At the folded stop: velocity 0.00 m/s; acceleration 286 m/s², visibly less than at the extended stop. 4. Left on the rail: a flag at each stop with its value, and a zero ring at the fastest point |
+| Outcome line | "The slider's acceleration is greatest where it stops and zero where its speed is greatest: 514 and 286 m/s² at the two stops." |
+| Why? (on tap) | "At the fastest point, with the crank at 75°, the speed is 4.16 m/s and the acceleration is zero: the speed is neither rising nor falling there. The two stops differ because the rod's slant adds to the crank pin's 400 m/s² at one stop and takes from it at the other." |
+| What-if cards | Snap to the fastest point: "4.16 m/s on the upper bar, 0 m/s² on the lower." Longer rod, 280 mm: "457 and 343 m/s²: with a longer rod the two stops become more alike." Double the crank speed: "2057 m/s² at the extended stop: four times." |
+| Connect | Continue to Experiment: the acceleration diagram o', a', b', and the short formula compared with the exact value |
+| What did you learn (draft) | "The slider's acceleration is greatest at the ends of its stroke, where its speed is zero. It is not the same at the two ends. Where the speed is greatest the acceleration is zero." |
+| Different from the Experiment | The bench sets velocity and acceleration side by side on one stroke. The diagram and the short formula are the Experiment's (activity 3 already compares the formula; the review's "overlay short formula" card is not repeated here) |
+| Cut first if it must be simpler | The longer-rod card |
+| Kept out of the sentence | The comparison with free fall (52 times) is in More only (KS4). "Zero acceleration at top speed" is said for this straight-line motion only; on a curved path a point at top speed still has the part toward the centre (second review) |
+| Numbers `[Derived]` | 514.29 m/s² (r ω² (1 + 1/n)) and 285.71 m/s² (r ω² (1 - 1/n)); zero at 75.14° and 284.86°. Rod 280 mm: 457.14 and 342.86 m/s². At 200 rad/s: 2057.1 m/s². Short formula at 90°: 114.29 against the exact 119.26 m/s², a difference of 4.97 m/s², 1.243 percent of r ω² |
+
+## 5. Verification cases and source approval
+
+### 5.1 Fixtures
+
+Expected values are computed by `reference/ch02_reference.py`, never by the application model (master: fixtures are not derived from the eventual production model). Tolerance: 1e-9 relative to the natural scale (KM3), floor 1e-12. Angles are in degrees only for reading; the model takes radians.
+
+| ID | Model and effective inputs | Expected outputs or status | Independent method | Purpose |
+|---|---|---|---|---|
+| K06-F0 | Starter hand-check: r = 0.05, l = 0.15 m, θ = 0, ω = 10 rad/s, α = 0 | a = -6.6666667 m/s² (toward the crank shaft: r ω² (1 + 1/n) with n = 3) | Hand derivation, executed 18 December 2026 with `ch02_reference.py` | Nominal, geometry independent of the preset |
+| K06-F1 | Preset r 40, l 140 mm, in line, crank 0°, steady 100 rad/s | a 514 m/s² toward the crank shaft; α3 0 rad/s²; short formula (approximate) 514 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F2 | Preset r 40, l 140 mm, in line, crank 30°, steady 100 rad/s | a 406 m/s² toward the crank shaft; α3 +1353 rad/s²; short formula (approximate) 404 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F3 | Preset r 40, l 140 mm, in line, crank 60°, steady 100 rad/s | a 143 m/s² toward the crank shaft; α3 +2498 rad/s²; short formula (approximate) 143 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F4 | Preset r 40, l 140 mm, in line, crank 75.1356° (zero of the acceleration), steady 100 rad/s | a 0 m/s² (zero); α3 +2857 rad/s²; short formula (approximate) 3.37 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6; event |
+| K06-F5 | Preset r 40, l 140 mm, in line, crank 90°, steady 100 rad/s | a 119 m/s² away from the crank shaft; α3 +2981 rad/s²; short formula (approximate) 114 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F6 | Preset r 40, l 140 mm, in line, crank 120°, steady 100 rad/s | a 257 m/s² away from the crank shaft; α3 +2498 rad/s²; short formula (approximate) 257 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F7 | Preset r 40, l 140 mm, in line, crank 180°, steady 100 rad/s | a 286 m/s² away from the crank shaft; α3 0 rad/s²; short formula (approximate) 286 m/s² | `ch02_reference.py` (loop solution against numerical differentiation) | Ordinary case from plan table 6.6 |
+| K06-F8 | Stop values, r 30, l 140 mm, 100 rad/s (crank 30) | extended stop 364.3 m/s² (37.1 g), folded stop 235.7 m/s² (24 g) | Closed form r ω² (1 ± r/l), `ch02_reference.py` | Plan table 6.6 |
+| K06-F9 | Stop values, r 40, l 140 mm, 100 rad/s (crank 40) | extended stop 514.3 m/s² (52.4 g), folded stop 285.7 m/s² (29.1 g) | Closed form r ω² (1 ± r/l), `ch02_reference.py` | Plan table 6.6 |
+| K06-F10 | Stop values, r 50, l 140 mm, 100 rad/s (crank 50) | extended stop 678.6 m/s² (69.2 g), folded stop 321.4 m/s² (32.8 g) | Closed form r ω² (1 ± r/l), `ch02_reference.py` | Plan table 6.6 |
+| K06-F11 | Stop values, r 40, l 140 mm, 200 rad/s (crank 40 at 200 rad/s) | extended stop 2057 m/s² (210 g), folded stop 1143 m/s² (117 g) | Closed form r ω² (1 ± r/l), `ch02_reference.py` | Plan table 6.6 |
+| K06-F12 | Largest error of the short formula over a turn, r 40, l 100 mm (n = 2.5) | 3.64 percent of r ω² | Grid of 7200 positions, `ch02_reference.py` | Exact and approximate agreement; declared range |
+| K06-F13 | Largest error of the short formula over a turn, r 40, l 140 mm (n = 3.5) | 1.24 percent of r ω² | Grid of 7200 positions, `ch02_reference.py` | Exact and approximate agreement; declared range |
+| K06-F14 | Largest error of the short formula over a turn, r 40, l 200 mm (n = 5.0) | 0.41 percent of r ω² | Grid of 7200 positions, `ch02_reference.py` | Exact and approximate agreement; declared range |
+| K06-F15 | K06-W1: preset, 45°, steady 100 rad/s | a 285 m/s² toward the crank shaft; α3 +1975 rad/s²; short formula (approximate) 283 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
+| K06-F16 | K06-W2: 60/240 mm, 60°, 300 rev/min | a 22.2 m/s² toward the crank shaft; α3 +215 rad/s²; short formula (approximate) 22.2 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
+| K06-F17 | K06-P1: 50/200 mm, 120°, 40 rad/s | a 50 m/s² away from the crank shaft; α3 +349 rad/s²; short formula (approximate) 50 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
+| K06-F18 | K06-P2: as P1 with α = 200 rad/s² | a 42.4 m/s² away from the crank shaft; α3 +375 rad/s² | `ch02_reference.py` | Solved problem answer (KM3) |
+| K06-F19 | Preset: the zero of the acceleration against the peak of K02's speed | zero at 75.1356°; speed peak at 75.1356° (difference 1.2e-08 rad) | `ch02_reference.py` | Property (plan: coincide to 1e-6 rad) |
+| K06-F20 | r 60, l 50 mm, crank 90° | status `infeasible` | l < r sin θ, `ch02_reference.py`; M04 `[Repo]` | Boundary (outside l > r) |
+| K06-F21 | r 10 mm | status `invalid-input` (range 20 to 120 mm) | M04 `validateInput` `[Repo]` | Invalid input and recovery |
+
+Coverage: ordinary K06-F1 to K06-F3, K06-F5, K06-F6 and K06-F15 to K06-F18; nominal K06-F0; limit and zero: the stops K06-F1, K06-F7 and K06-F8 to K06-F11, the zero K06-F4; invalid and boundary: K06-F20, K06-F21; singular: not offered (l > r); symmetry or property: K06-F19 (zero acceleration at the speed peak); grid convergence: K06-F4, K06-F12 to K06-F14; exact and approximate agreement within a declared range: K06-F12 to K06-F14.
+
+### 5.2 Properties, browser scenarios, open items of the plan
+
+Fixtures as tabled. Properties: the values at the two stops equal r ω² (1 ± r/l); the zero of acceleration coincides with the peak of K02's speed to 10⁻⁶ rad. Open: FK-1, FK-4, FK-7 (the names "extended stop" and "folded stop" against the notes' terms for the dead centres).
+
+Browser scenarios (shared tests are referenced, not reprinted, per master Q1): first-run guided activity; parameter edit and invalid recovery; model, plot and table agreement; construction and an unseen assessment item; keyboard-only route; mobile route (320 and 390 px); save, reload and export reparse; and the scientific edge named in 5.1 (the two stops and the zero crossing). Entry-state test: the X1 count (KD-13); sentence tests: every number in a sentence equals the formatted model value (KV7) and the sentence limits of KF3 (Q13).
+
+### 5.3 Source answer discrepancies and rights
+
+None recorded: no source was opened (1.4). If the notes give a different answer to a problem of 3.3, the row is added here with the source ID, the discrepancy and the disposition (retained, corrected, replaced or blocked) before any release.
+
+### 5.4 Traceability and findings of slice a
+
+| Objective | Activity or content | Assessment items | Fixtures |
+|---|---|---|---|
+| LO1 | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO2 | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
+| LO3 | K06-A001; Concepts C3; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
+| LO4 | Concepts C4 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
+
+Findings of slice a (gaps found while writing this file; none changes a number):
+
+1. LO4 has no Experiment task: it is a statement about an approximation, taught in Concepts C4 and assessed in K06-T7 and K06-T8. Slice c may add a More row to K06-A001 that shows the exact and the short value side by side.
+2. The plan (6.6 table) says "the zero is at 75.139°". The root is 75.1356° by bisection of the exact formula and by the speed peak of K02 (K06-F4, K06-F19); both round to 75.14° and the short formula there is 3.33 m/s² as the table says. The plan's "75.139°" is a slip and is corrected in plan draft 1.7.
+3. Item K06-T7 and K06-T8 state a percentage that the model computes on a grid; the tests must use the same grid as K06-F12 to K06-F14.
+
+## 6. Implementation and readiness
+
+**Files, when the owner approves a build** (none exists; nothing is created now): `topic.ts`, `lesson.ts`, `model.ts` (closed-form acceleration layer over the K02 import), `Lab.tsx`, `Plant.tsx` and its Poster rung, `tests/reference.json`, `tests/model.test.ts`. Model dependencies and public API: Consumes K02 (velocity layer, itself over M04 `queryAt`, in-line case). Owns the slider-crank acceleration equations, exact and short formula. Consumed by K04 in tests only. Acyclic (KM1). Shared component changes needed: the chapter arrow kit and diagram view (CK-2), the construction kit (CK-3) and the bench kit (CK-4); none of these changes a master contract (chapter SSOT section 4).
+
+| Gate | Status | Evidence / blocker |
+|---|---|---|
+| Topic SSOT and independent science review | BLOCKED | This file is slice a, unreviewed. The numbers were computed twice (reference script, two methods); no independent reviewer has read the derivation |
+| Source/rights and faculty content review | BLOCKED | No source opened; FK-1, FK-4, FK-9 and the items named in 5.2 |
+| Scientific and content tests | BLOCKED | Not executed. The fixtures of 5.1 are the contract for `tests/reference.json` |
+| Integrated browser/UX/accessibility | BLOCKED | Not executed; nothing built |
+| Performance/security/export | BLOCKED | Not executed |
+| Candidate approval and release smoke | BLOCKED | Not deployed; no build go-ahead exists for Chapter 2 (chapter SSOT section 10) |
+
+**Change log.** Revision 0.1-authoring: starter. Revision 0.2 (18 December 2026): rewritten to the topic template from the plan draft 1.7 (slice a), after the owner's word to rewrite the seven topic files. Replaced: sections 1 to 6 of the starter and its section 7 pointer. Kept: the executed starter hand-check as fixture K06-F0, the sole topic SSOT status and the sign convention. New: objectives with IDs and mapping, derivation, input table, fixture table and expected values, 8 unseen assessment items, task and problem contracts, state sentences, findings. No decision of the owner changed; open: KD-9, KD-10, KD-11.
