@@ -140,7 +140,8 @@ export function equation(H: number): string {
 /** What did you learn: shown when all three windows are tested. Draft wording of the chapter's M07 take-away `[New]`, limited to what this station shows. */
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
-  const nums = WINDOWS.map(w => `${windowTravel(w.id).toFixed(1)} mm`).join(', ');
-  return `The same 10° of handle moved the jaw ${nums} (opening end, middle, last 10°). The nearer the links come to a straight line, the less the jaw moves for the same turn of the handle. The jaw is lowest where they line up; on the stop, 5° further, it has come back ${overRiseMm().toFixed(1)} mm along its arc.`;
+  const nums = WINDOWS.map(w => `${windowTravel(w.id).toFixed(1)} mm`).join(', '), r = ranking();
+  // The ordering is read from ranking(), so the sentence cannot disagree with the three numbers beside it (audit A-01).
+  return `The same 10° of handle moved the jaw ${nums} (opening end, middle, last 10°): most in the ${guessLabel(r.most).toLowerCase()}, least in the ${guessLabel(r.least).toLowerCase()}. Over the last part of the swing, as the links come into a straight line, the jaw moves less and less for the same turn of the handle, and it stops where they line up. The jaw is lowest there; on the stop, 5° further, it has come back ${overRiseMm().toFixed(1)} mm along its arc.`;
 }
 export const progressText = (s: StationSnapshot): string => `Windows tested: ${testedCount(s)} of ${WINDOWS.length}`;

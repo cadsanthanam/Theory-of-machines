@@ -1,6 +1,6 @@
 # Chapter 1 audit and master build plan (topics M01 to M09, Plant visit stations 1 to 8)
 
-Status: proposal of 18 December 2026 for owner and faculty review. Non-normative: it changes no SSOT, gate, approval or code. It audits what is in the repository and orders the work that follows. Baseline audited: `development` at `b4ad687` (stations 1 to 8), pull request 65 head `39afbb6` (M09, read from its branch), pull request 66 head `dbe0954` (`docs/PLANT_WALK_PLAN.md`, read from its branch), and the live preview at `https://tomm-virtual-lab.cadsanthanam.workers.dev` (build-info commit `f47c9ec`).
+Status: proposal of 18 December 2026 for owner and faculty review. Non-normative: this document changes no SSOT, gate, approval or code (phase 0 of its plan was implemented beside it afterwards; see D.2). It audits what is in the repository and orders the work that follows. Baseline audited: `development` at `b4ad687` (stations 1 to 8), pull request 65 head `39afbb6` (M09, read from its branch), pull request 66 head `dbe0954` (`docs/PLANT_WALK_PLAN.md`, read from its branch), and the live preview at `https://tomm-virtual-lab.cadsanthanam.workers.dev` (build-info commit `f47c9ec`).
 
 Evidence tags used here: `[Repo]` read in a file at the commit above, `[Run]` produced by a command run for this audit (unit tests, preview build, browser run, live host request), `[Derived]` re-computed independently for this audit (script in appendix C), `[Doc]` read on the vendor's own documentation page on 18 December 2026, `[Memory]` recalled from standard textbooks without the book open, so it is a **PROPOSAL, needs faculty review**. No textbook was open in this session. No edition or page number is cited anywhere in this document, and every statement about "what the textbooks say" carries the `[Memory]` tag.
 
@@ -299,6 +299,8 @@ Ordered by learning value per unit of effort, then by what each step unblocks.
 Size: S under one day, M one to three days, L more than three days. Every pull request targets `development`, stays preview-only and draft-labelled, runs `npm run check`, unit tests in both modes and the Chromium e2e in both modes, and updates `docs/STATUS.md` (AGENTS rule 7). "Tests" below lists only what is new.
 
 ### D.2 Phase 0: truth fixes (all S)
+
+Progress, 18 December 2026 (owner: "proceed with identified enhancements"): P0-1 to P0-7 and P0-9 are implemented in the pull request that carries this document; the record is in `docs/STATUS.md`. P0-8 waits on faculty items F-2 and F-3. The M09 rows of P0-1 and P0-2 (A-01, A-15 in `summary.ts`) wait for pull request 65, which holds that file. The table below is the plan as audited; the audit text above describes the code before these fixes.
 
 | ID | Goal | Files | Depends on | New tests | Acceptance |
 |---|---|---|---|---|---|

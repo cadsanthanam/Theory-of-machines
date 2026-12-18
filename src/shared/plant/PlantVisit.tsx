@@ -48,7 +48,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   return (
     <section aria-label={title} className="min-w-0">
       <div data-testid="plant-stage" data-rung={rung} data-ready={ready} className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-[10px] border border-divider bg-stage">
-        {rung === 'poster' ? <div data-testid="plant-poster" className="size-full overflow-auto">{poster}</div> : (
+        {rung === 'poster' ? <div data-testid="plant-poster" role="region" aria-label="Still-image view" tabIndex={0} className="size-full overflow-auto">{poster}</div> : (
           <StageBoundary key={attempt} onError={() => fail(ready ? stopped : 'The 3D view could not load. Still images are showing.')}>
             <Suspense fallback={<p role="status" className="p-4">Loading 3D view…</p>}>
               <Stage rung={rung} playing={playing} label={title} onReady={() => setReady(true)} onContextLost={() => fail(stopped)} onSlow={stepDown} setting={setting}>

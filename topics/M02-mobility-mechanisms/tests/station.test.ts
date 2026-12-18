@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { counted, mechanismById } from '../mechanisms';
-import { GUESSES, RIGS, allTested, chooseRig, compareLine, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
+import { GUESSES, RIGS, allTested, chooseRig, compareLine, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, planeNote, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
 import type { RigId, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -137,7 +137,9 @@ describe('what did you learn', () => {
     expect(allTested(s)).toBe(false);
     s = testRig(s, 'fivebar');
     expect(testedCount(s)).toBe(3);
-    expect(learned(s)).toBe('You found: four-bar 1, four-bar with a brace 0, five-bar 2. Mobility is the number of independent inputs, or hands, needed to fix every bar. A bar helps only if it adds more freedom than its joints take away.');
+    expect(learned(s)).toBe('You found: four-bar 1, four-bar with a brace 0, five-bar 2. Mobility is the number of independent inputs, or hands, needed to fix every bar. In the plane each new bar adds 3 freedoms and each new pin joint takes away 2.');
+    // The bridge to Station 1's count in space names both counts and the freedom they agree on (audit A-10).
+    expect(planeNote).toContain('3 freedoms and a pin joint takes away 2, leaving 1'); expect(planeNote).toContain('6 freedoms, 5 taken away, 1 left');
   });
   it('toggles Count it as display only, leaving every record alone', () => {
     const s = testRig(startSnapshot, 'fourbar');

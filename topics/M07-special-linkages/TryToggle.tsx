@@ -35,7 +35,7 @@ export function Stage({ H, line = false }: { H: number; line?: boolean }) {
   const lbl = (q: P, t: string) => <text x={q[0] + 6} y={Y(q[1]) - 7} fontSize={fs} fontWeight={700} fill="var(--text)">{t}</text>;
   const plateY = -60; // the bedplate top, 60 mm below D
   const ext = (a: P, b: P, m: number): P => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [b[0] + ((b[0] - a[0]) / d) * m, b[1] + ((b[1] - a[1]) / d) * m]; };
-  const label = `Toggle clamp seen from the side: a handle pivoted at A turns a link that pulls the clamp arm, pivoted at D, down onto the workpiece. Handle at ${Math.round(H)} degrees from its stop, jaw ${riseMm(H).toFixed(1)} millimetres along its arc from its lowest point.`;
+  const label = `Toggle clamp seen from the side: a handle pivoted at A turns a link that moves the clamp arm, pivoted at D, down onto the workpiece. Handle at ${Math.round(H)} degrees from its stop, jaw ${riseMm(H).toFixed(1)} millimetres along its arc from its lowest point.`;
   return <svg ref={svg} className="tg-stage" viewBox={`${VIEW.x} ${-(VIEW.y + VIEW.h)} ${VIEW.w} ${VIEW.h}`} role="img" aria-label={label}>
     <rect x={VIEW.x} y={-(VIEW.y + VIEW.h)} width={VIEW.w} height={VIEW.h} fill="var(--stage)" />
     <rect x={-150} y={Y(plateY)} width={380} height={14} fill="var(--ground)" />
@@ -99,7 +99,7 @@ export function TryToggle() {
         <div><dt>Jaw movement per degree of handle</dt><dd data-testid="tg-rate">{perDegree(H).toFixed(2)} mm</dd></div>
         <div><dt>Angle at the handle pin B</dt><dd data-testid="tg-angle">{angleAtB(H).toFixed(1)}°</dd></div>
       </dl>
-      <p>The handle turns the link, and the link pulls the arm. When the handle pin B, the link and the link pin C lie in one straight line the arm cannot turn, however the handle moves: that is the dead centre. A few degrees further the handle meets its stop.</p>
+      <p>The handle turns the link, and the link moves the arm. When the handle pivot A, the handle pin B and the link pin C lie in one straight line, the arm stops for an instant while the handle keeps turning: that is the dead centre. A few degrees further the handle meets its stop.</p>
       <p>For a closer look at the same clamp with a guess and a test, open the plant visit.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid parts and frictionless pins; positions only, no forces or speeds. The clamp is a teaching model with proposed sizes, not a product. Only the toggle is built; the Watt straight line and the steering geometry wait for sources. Draft content, faculty review pending.</p></details>
     </div></details>

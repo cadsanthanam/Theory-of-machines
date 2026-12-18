@@ -105,6 +105,19 @@ describe('M07 station state and sentences', () => {
     expect(text).toContain('13.7 mm, 21.6 mm, 3.9 mm'); expect(text).toContain('0.8 mm');
     expect(text).not.toMatch(/force|press hard|grip/i); // kinematics only (PV14)
   });
+  it('the learned line orders the windows as the numbers do, and claims "less and less" only where the model shows it (audit A-01)', () => {
+    const text = learned(doAll(startSnapshot)), r = ranking();
+    // The sentence names the window that really moved most and the one that really moved least.
+    expect(text).toContain(`most in the ${guessLabel(r.most).toLowerCase()}, least in the ${guessLabel(r.least).toLowerCase()}`);
+    const travels = WINDOWS.map(w => windowTravel(w.id));
+    expect(windowTravel(r.most)).toBe(Math.max(...travels)); expect(windowTravel(r.least)).toBe(Math.min(...travels));
+    // The old wording ("the nearer the links come to a straight line, the less the jaw moves") is false over the first half of the swing: the opening end moves less than the middle.
+    expect(text).not.toMatch(/the nearer the links/i); expect(windowTravel('opening')).toBeLessThan(windowTravel('middle'));
+    // "Less and less over the last part of the swing": the movement per degree peaks near 45° (2.25 mm per degree) and falls steadily from there to the line.
+    expect(perDegree(45)).toBeGreaterThan(perDegree(55)); expect(perDegree(45)).toBeGreaterThan(perDegree(35));
+    for (let H = 45; H > OVER; H -= 1) expect(perDegree(H - 1)).toBeLessThan(perDegree(H));
+    near(perDegree(OVER), 0, 1e-9);
+  });
   it('the live readout and Show dead centre are display only', () => {
     expect(readout(60)).toMatch(/^Handle 60° · Jaw \d+\.\d mm along its arc$/);
     expect(toggleLine(startSnapshot)).toEqual({ line: true }); expect(toggleLine({ ...startSnapshot, line: true })).toEqual({ line: false });

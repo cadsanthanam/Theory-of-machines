@@ -92,7 +92,7 @@ describe('the teaching loop', () => {
     expect(testedCount(s)).toBe(2); expect(allTested(s)).toBe(false); expect(learned(s)).toBe('');
     s = testJoint(s, 'cylinder');
     expect(allTested(s)).toBe(true);
-    expect(learned(s)).toBe('You found: crank pin: only turns (360°); piston pin: only turns (33°); piston in its cylinder: only slides (80 mm). Each joint allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.');
+    expect(learned(s)).toBe('You found: crank pin: only turns (360°); piston pin: only turns (33°); piston in its cylinder: only slides (80 mm). Each of these three joints allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.');
     expect(progressText(s)).toBe('Joints tested: 3 of 3');
   });
   it('the question, readout, equation and rule toggle', () => {

@@ -16,7 +16,7 @@ test('M03 turning the crank all the way round; each fixed link gives its own sen
   const handle=page.getByLabel('Handle: input angle'),obs=page.getByTestId('observation');
   for(const d of ['0','90','180','270','360']){await handle.fill(d);await expect(handle).toHaveValue(d);}
   await expect(obs).toContainText('shortest link turns all the way round');
-  const expected:Record<string,string>={'1':'Both links on the fixed link turn all the way round','2':'shortest link turns all the way round','3':'only the coupler does','4':'shortest link turns all the way round'};
+  const expected:Record<string,string>={'1':'Both links on the fixed link turn all the way round','2':'shortest link turns all the way round','3':'both only rock to and fro','4':'shortest link turns all the way round'};
   for(const [ground,text] of Object.entries(expected)){
     await page.getByLabel('Fixed link',{exact:true}).selectOption(ground);
     await expect(obs).toHaveText('');

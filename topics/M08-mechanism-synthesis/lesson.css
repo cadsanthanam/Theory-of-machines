@@ -97,6 +97,6 @@
 
 /* ---- wiper design station: the peg and turn sliders sit in compact rows so the floating panel fits the stage ---- */
 .try-pivot .plant-panel .try-handle{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:6px;margin:0}
-.try-pivot .plant-panel .try-handle input[type=range]{min-height:36px}
+.try-pivot .plant-panel .try-handle input[type=range]{min-height:44px}
 .try-pivot .pivot-hand-name{font-size:13px;font-weight:600}
 .try-find .pivot-windows{margin:8px 0 0}.try-find .try-handle span{display:block;font-size:13px;font-weight:600}

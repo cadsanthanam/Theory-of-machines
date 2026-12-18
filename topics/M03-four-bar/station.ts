@@ -62,8 +62,16 @@ export function beamDeg(crankMm: number, deg: number): number | null {
   const { g } = roles(inputOf(crankMm));
   return Math.atan2(q.B[1], q.B[0] - g) / DEG;
 }
-/** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees. The angles are measured from the first pose and
- * unwrapped, so a beam that crosses the 180 degree line of atan2 (the 60 mm crank) still gives its real swing, not a near-full circle. */
+/** Beam direction exactly AT a limit of the crank's arc, in closed form. There the rod and the beam lie in one line through the crank pin A and the beam pivot D, so the beam
+ * points from D straight at A (or straight away from it when the rod is the longer of the two and they are folded). The model has no pose exactly at a limit, and the beam moves
+ * with a square-root law there, so the 0.01 degree inset alone would lose about 0.44 degrees of beam at each end (audit A-05). */
+export function limitBeamDeg(crankMm: number, limitDeg: number): number {
+  const ax = crankMm * Math.cos(limitDeg * DEG), ay = crankMm * Math.sin(limitDeg * DEG), dist = Math.hypot(FRAME_MM - ax, ay);
+  const folded = Math.abs(dist - Math.abs(BEAM_MM - ROD_MM)) < Math.abs(dist - (BEAM_MM + ROD_MM)), away = folded && ROD_MM > BEAM_MM;
+  return away ? Math.atan2(-ay, FRAME_MM - ax) / DEG : Math.atan2(ay, ax - FRAME_MM) / DEG;
+}
+/** The range the beam sweeps over every reachable crank angle, and how big it is. Sampled from the model at 0.25 degrees, plus the two exact limit poses of a crank that cannot
+ * turn fully. The angles are measured from the first pose and unwrapped, so a beam that crosses the 180 degree line of atan2 (the 60 mm crank) still gives its real swing, not a near-full circle. */
 export const beamRange: (crankMm: number) => { min: number; max: number; swing: number } = memo(beamRangeUncached);
 function beamRangeUncached(crankMm: number): { min: number; max: number; swing: number } {
   const arc = arcOf(crankMm), from = arc.full ? 0 : arc.from, to = arc.full ? 360 : arc.to;
@@ -74,6 +82,10 @@ function beamRangeUncached(crankMm: number): { min: number; max: number; swing: 
     if (b === null) continue;
     ref ??= b;
     const d = ((b - ref + 540) % 360) - 180; // signed difference from the first pose, -180 to 180
+    lo = Math.min(lo, d); hi = Math.max(hi, d);
+  }
+  if (!arc.full && ref !== null) for (const limit of [arc.from - EDGE_INSET, arc.to + EDGE_INSET]) { // the exact ends of the arc, which the samples stop just short of
+    const d = ((limitBeamDeg(crankMm, limit) - ref + 540) % 360) - 180;
     lo = Math.min(lo, d); hi = Math.max(hi, d);
   }
   return { min: (ref ?? 0) + lo, max: (ref ?? 0) + hi, swing: hi - lo };
@@ -203,7 +215,7 @@ export function equation(crank: CrankMm): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const parts = CRANKS.map(c => (turnsAll(c) ? `${c} mm turned all the way round (beam ${swingDeg(c)}°)` : `${c} mm swung only ${crankSwingDeg(c)}° and stopped`));
-  return `You found: ${parts.join('; ')}. The link lengths decide it: the crank can turn fully only while crank + frame stays below rod + beam. The borderline here is a ${BORDERLINE_MM} mm crank (${BORDERLINE_MM} + ${FRAME_MM} = ${ROD_MM} + ${BEAM_MM}), not shown.`;
+  return `You found: ${parts.join('; ')}. The link lengths decide it: when shortest + longest is less than the other two together, the shortest link can turn all the way round; when it is more, no link can. On this engine the ${FRAME_MM} mm frame is the longest link and no link is shorter than the crank, so the check is crank + ${FRAME_MM} against ${ROD_MM} + ${BEAM_MM}. The borderline is a ${BORDERLINE_MM} mm crank (${BORDERLINE_MM} + ${FRAME_MM} = ${ROD_MM} + ${BEAM_MM}), not shown.`;
 }
 /** How far the learner is. */
 export const progressText = (s: StationSnapshot): string => `Cranks tested: ${testedCount(s)} of ${CRANKS.length}`;

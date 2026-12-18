@@ -127,6 +127,8 @@ export function equation(rig: RigId): string {
   const c = counted(mechanismOf(rig));
   return `3 × (${c.n} − 1) − 2 × ${c.j1} = ${c.freeCoordinates} − ${c.constraints} = ${c.mobility}`;
 }
+/** Bridges this station's count in the plane to Station 1's count in space, shown with the equation (audit A-10). Draft wording, a proposal for faculty review. */
+export const planeNote = 'This count is in the plane: a free bar has 3 freedoms and a pin joint takes away 2, leaving 1. Station 1 counted the same kind of joint in space: 6 freedoms, 5 taken away, 1 left.';
 /** What the test asks the learner to do for this frame. */
 export function testPrompt(rig: RigId): string {
   const n = mechanismOf(rig).handles.length;
@@ -136,7 +138,7 @@ export function testPrompt(rig: RigId): string {
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const hands = RIGS.map(r => `${r.title.toLowerCase()} ${handsNeeded(r.id)}`).join(', ');
-  return `You found: ${hands}. Mobility is the number of independent inputs, or hands, needed to fix every bar. A bar helps only if it adds more freedom than its joints take away.`;
+  return `You found: ${hands}. Mobility is the number of independent inputs, or hands, needed to fix every bar. In the plane each new bar adds 3 freedoms and each new pin joint takes away 2.`;
 }
 /** Chips on the rig row: how far the learner is. */
 export const progressText = (s: StationSnapshot): string => `Frames tested: ${testedCount(s)} of ${RIGS.length}`;
