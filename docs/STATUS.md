@@ -214,3 +214,96 @@ Follow-up on the same day: the first pipeline run with the drag tests (`e41cba1`
 Not claimed: any real device. Touch was exercised through the browser's touch emulation only, so the feel of a finger drag against page scroll on a phone (the risk named in the plan, D.10) is still to be checked on hardware (OI-12). No screen-reader run; Firefox and WebKit not run. On a narrow stage the 44 px targets of station 8's peg and blade can overlap when the peg is near the blade; the nearer target takes the press (not measured on a device). The hint wording is draft `[New]`.
 
 Next permissible action: owner review; then P2-3 (ghosts and traces on request) and P2-4 (tap a part to name it), and station 6 once an input grip is chosen.
+
+## Chapter 1 plan, phase 2: ghosts, ticks and a rate bar on request (P2-3) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements", then "proceed as per the suggested fix/implementation". Plan item P2-3 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`: the poses that explain each station's outcome stay on the machine while the learner moves it. Three stations have it. Draft, preview only; not faculty-reviewed.
+
+| Station | Shown only inside | What appears on the machine | What the panel adds |
+|---|---|---|---|
+| 4 (M04 engine) | "Show the stroke" | A faint crank arm, rod and piston at both dead centres; five ticks on the stroke bar, the piston pin at every 30 degrees of crank | One sentence from the model: equal steps of the crank, unequal steps of the piston (40 mm crank: 3.9 mm between 150 and 180 degrees, 21.5 mm between 60 and 90 degrees) |
+| 3 (M03 beam engine) | "Show the rule" | A faint crank arm, rod and beam at two end poses; an amber arc for the path of the rod pin B over the beam's whole swing | Turning cranks: the two ends of the beam's swing, crank and rod in one line. The 60 mm crank: the two stops, rod and beam in one line |
+| 7 (M07 toggle clamp) | "Show dead centre" | A faint handle, link and clamp arm at the dead centre (handle at 5 degrees) | A bar: jaw movement per degree of handle now, against the most anywhere in the swing (2.25 mm per degree with the handle at 45 degrees) |
+
+How it is held to the rules. Nothing new is on the stage on entry (X1): every item above sits inside the station's existing "Show the ..." switch, and an e2e test reads the stage before and after. The scene solves nothing (X3): each ghost pose is the model's pose at an angle the model or a closed form names, drawn through the same view function as the live parts; unit tests check that the ghost equals the live pose at that angle and that the named pins are in one line. Positions only (PV14): the plan's "equal-time marks" are built as equal steps of crank angle, and the rate bar is millimetres of jaw per degree of handle, not a speed and not a force. The ghost takes no pointer, so the drag targets of P2-1 and P2-2 are unchanged.
+
+One thing the work showed. For the 60 mm crank of station 3 the beam's swing does not run from stop to stop: one end of the swing is a stop, the other is the pose with crank and rod in one line, between the stops. The sentence for that crank therefore names the stops and the arc separately. The ghost poses there are the model's exact limits (its domain events), not the 0.01 degree inset the handle uses.
+
+Not done: the marks on station 5's ram. They belong with P2-5, which rebuilds that station's loop and waits on owner decision 6.
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 626 passed in the preview build and 626 in the production build (13 new); e2e 221 passed, 1 skipped in the preview build (12.2 minutes; the three stations' existing "Show the ..." tests now also read the stage before, during and after) and 50 passed, 172 skipped in the production build. Station sizes after the change (gzip budget method, bytes): M01 and M04 1,443,552; M02 1,601,685; M03 1,272,401; M05 1,421,741; M06 1,012,064; M07 1,024,627; M08 954,591 (cap 2,097,152).
+
+Not claimed: any real device, a screen reader, Firefox or WebKit. Whether the ghosts read clearly was judged from container screenshots only (1280 px, and 390 px for stations 3 and 4). All new sentences are draft `[New]` wording for faculty review (OI-04, OI-06).
+
+Next permissible action: owner review; then P2-4 (tap a part to name it), and station 6's drag once an input grip is chosen.
+
+## Chapter 1 plan, phase 2: tap a part to name it (P2-4) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan item P2-4 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`, chapter SSOT PV6 ("Tapping a part names it and gives its one-line role"). Until now only station 5 had it. Draft, preview only; not faculty-reviewed.
+
+What the learner gets. On stations 2, 3, 4, 6, 7 and 8 a tap on a part of the 3D machine names it in one line under the stage, for example "Rod AB. The rod joins the crank pin A to the piston pin B. It carries the crank's motion to the piston." A ring marks the part and follows it as it moves; a tap on nothing lets go. A press on a label chip does the same. On station 1, which is about joints, a tap on a joint chooses it, the same step as its button in the panel.
+
+How it is built. A tap is a press and release on the canvas within 8 px, so a drag of a part, a look-around drag and a page scroll are never taps; the listener takes no event away from the drag targets of P2-1 and P2-2. The tap is matched on the stage, not in the 3D scene: each station's view file gives every labelled part a reach (line pieces along it, for the pose and camera on show), and the pure function `pickPart` in `src/shared/plant/picking.ts` names the nearest part within 22 px, which makes every piece a target at least 44 px across however thin the part is drawn (X9). No hit meshes were added to any scene. The keyboard and screen reader route is a "Name a part" list inside More, announced through the same line, so the controls on screen are as few as before (X1; the stations' control-count tests are unchanged). The line is display only: it changes no model value, record or outcome.
+
+The sentences. PV6 asks for "the Concepts wording", but only M01 has a written Concepts section. The 23 part sentences of stations 3, 4, 6, 7 and 8 are therefore new draft wording `[New]`, each limited to what the station's own model and geometry state (which link turns about which fixed pivot, what joins what, what is fixed); they are listed in each topic SSOT, section 2B, for faculty review. Station 2 builds each bar's sentence from the rig's data (its pins, the fixed one, a hand only on an input bar). One sentence was corrected during the work: the middle disc of station 6 slides only when the shafts are set apart, so its sentence now says so.
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 649 passed in the preview build and 649 in the production build (23 new: the tap arithmetic, and for every station that each part's own dot names it in several poses and that every sentence is a sentence without force or speed words); e2e 229 passed and 1 skipped in the preview build (12.7 min; 8 new in `tests/scaffold/e2e/plant-parts.spec.ts`), 50 passed and 180 skipped in the production build. Station sizes after the change (gzip budget method, bytes): M01 and M04 1,448,485; M02 1,606,618; M03 1,277,334; M05 1,426,674; M06 1,016,997; M07 1,029,560; M08 959,524 (cap 2,097,152); all lazy code together grew by about 4.9 kB.
+
+After the first review (two findings by the review bot on pull request 72, both real, both fixed with a browser test that fails without the fix): a press that strays further than 8 px at any moment is a drag for good, also when it comes back to where it began before the release (the tap listener now follows the pointer's movement and not only its two ends); and on station 2 the re-naming of the chosen part after a frame change is done by the station's page and not by its 3D overlay, so the still-image view, which has no overlay, no longer keeps the old frame's sentence. Re-run after these fixes: `npm run check` clean, unit tests 649 in both builds, and the browser tests of the three specs concerned (part naming, station 2, look around: 54 passed, preview build). The whole browser suite was not run again in the container after the fixes; the pull request's pipeline runs it.
+
+Not claimed: any real device, a screen reader, Firefox or WebKit. Taps were made with the mouse in the browser tests; a finger tap on a phone goes through the same pointer events but was not tried on hardware (OI-12). On station 6 the input hub is mostly hidden behind the disc, so its tap target is small on the stage; the list reaches it. Nothing on the stage tells a newcomer that parts can be tapped (the sentence that says so is next to the list in More): a hint was left out to keep the entry screen as it is (X1), and is an owner choice.
+
+Next permissible action: owner review; then station 6's drag once an input grip is chosen, P1-3, and the items that wait on owner decisions (P1-1, P1-2, P2-5).
+
+## Chapter 1 plan, phase 1: frame-time readout (P1-3, first part) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan item P1-3 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`, the readout only. Why: master U7 asks for 30 frames a second, and no station has a figure from a real device (chapter SSOT OI-12); until now the only evidence was whether the view stepped down to the lighter rung.
+
+What it is. Under More, on the Full 3D and Lighter 3D views of every station, one line of plain text: "Frame time on Play: median 16.7 ms (about 60 frames a second). The slowest 5 percent of frames took 21.3 ms or longer. View: Full 3D. Frames measured: 300." (the figures are an example of the format, not a measurement). Before Play has run it says that nothing is measured yet. It is a review aid of the preview build: a production build does not show it. Nothing is stored or sent; the figures live in the page and are gone when the station is left.
+
+How it is measured. Only while the machine runs on Play, because only then does the stage draw every frame, so only then is the time between two frames the time the device needed; while the stage waits for a touch it draws on demand and the gaps say nothing. The gap before Play starts and the first 10 frames of a stage (shader compilation) are dropped, the newest 300 frames are kept, and no figure is given under 60 frames. "Slowest 5 percent" is the 95th percentile by the nearest-rank rule: one frame in twenty took that long or longer. A change of view starts a new measurement, so the figures always belong to the view named in the line. The step-down rule of PV9 is unchanged; it reads the same frame intervals as before.
+
+Files: `src/shared/plant/frameStats.ts` (pure: `percentile`, `frameStats`, `createFrameLog`, `frameLine`, the store), `PlantStage.tsx` (the existing frame probe also feeds the log and reports about every 30 frames), `PlantVisit.tsx` (the line; it reads the store itself, so the stage is not redrawn when the figures change; it is not a live region, so a screen reader is not interrupted).
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 654 passed in the preview build and 654 in the production build (5 new in `tests/scaffold/plant-frames.test.ts`); e2e 232 passed and 1 skipped in the preview build (14.0 min; 1 new in `tests/scaffold/e2e/plant-frames.spec.ts`), 50 passed and 183 skipped in the production build. The figures this container shows are those of software rendering and say nothing about a phone or a laptop; none is recorded here.
+
+Not done, not claimed: the W0 spike of P1-3 (arrival time, release of textures on leaving a station, code loaded), whose results belong in the walk plan of pull request 66; any figure from a real device (the owner's device session, OI-12); station 2, which has no Play and therefore shows no figure; frames drawn while dragging or looking around, which are drawn on demand and are not measured.
+
+Next permissible action: owner review; then the owner opens two stations on each reference device, presses Play and reads the line (plan D.3).
+
+## Chapter 1 plan, phase 1: castings and light maps shipped compressed (P1-1) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan item P1-1 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (findings C-01, O-7). Owner decision 3 of the plan (the method) was not answered separately; this follows the plan's recommendation, gzip inside the file, and is a one-commit change to undo.
+
+Why. The review hosts compress text but send `.glb` and `.hdr` files as they are (checked on the live host on 18 December 2026), so a casting of 636,100 bytes that gzip brings to about 152,000 travelled at full size. Station 2 really transferred about 2.18 MB against a gzip-method figure of 1.61 MB.
+
+What changed. A build now gzips every casting and light map itself and the stage inflates them in the browser, whatever the host does.
+- Build: `vite.gz-assets.ts`, a small Vite plugin for imports that end in `?gz`. In a build it emits the file gzipped at level 9 as `assets/<name>.glb-<hash>.gz` (or `.hdr-<hash>.gz`); on the dev server and in unit tests the import gives the plain file. The source files in the repository are unchanged, so every recorded asset hash holds (`PROVENANCE.md` files untouched).
+- Browser: `src/shared/plant/inflate.ts`. The first bytes decide, not the file name: gzip data is inflated, anything else is used as it is (the dev server, or a host that already undid the compression). The browser's own `DecompressionStream` does the work where it exists; otherwise the inflate routine that ships with three.js (`three/addons/libs/fflate.module.js`) is loaded, only then. No new dependency.
+- Loaders: `InflatingGLTFLoader` (`stageParts.tsx`) fetches, inflates and hands the bytes to three.js's own `GLTFLoader.parse`; the light map goes through `HDRLoader.createDataTexture`. A failed download is reported as before, so the room light or the still images take over as before.
+- Gate: `scripts/verify-dist.mjs` no longer accepts a plain `.glb` or `.hdr` in `dist`, and checks that every gzipped one inflates to what its name says. The 2 MiB cap and its gzip method (master Q2) are unchanged. `scripts/station-transfer.mjs` reads the new names.
+
+Measured, preview build, bytes (before is a build of `5946f82`, after is this change):
+
+| Station | `servedStations` before | after | less | `gzipStations` (the capped figure) before | after |
+|---|---|---|---|---|---|
+| M01 | 1,997,530 | 1,446,974 | 550,556 | 1,449,093 | 1,435,439 |
+| M02 | 2,181,440 | 1,627,398 | 554,042 | 1,607,226 | 1,598,277 |
+| M03 | 1,800,504 | 1,285,136 | 515,368 | 1,277,942 | 1,263,926 |
+| M04 | 1,997,530 | 1,446,974 | 550,556 | 1,449,093 | 1,435,439 |
+| M05 | 2,050,212 | 1,472,673 | 577,539 | 1,427,282 | 1,418,182 |
+| M06 | 1,309,562 | 1,037,700 | 271,862 | 1,017,605 | 1,012,879 |
+| M07 | 1,208,669 | 1,033,927 | 174,742 | 1,030,168 | 1,027,528 |
+| M08 | 1,183,558 | 973,781 | 209,777 | 960,132 | 957,000 |
+
+Both figures still count all lazy code in full (447,774 bytes, an upper bound; it grew by about 2.5 kB, the fallback inflate routine and the loader). The served figure and the capped figure are now within 4 percent of each other on every station. The plan's acceptance for P1-1 (station 2 falls by at least 400 KB as served, no new dependency) is met.
+
+The picture is the same. Each of the eight stations was opened from this build and from the live site (the old loaders) in the same Chromium with software rendering, and the two canvas images compared pixel by pixel at 818 by 511: no pixel differs on any station. This comparison also found the one place that needed a second change: station 5 loads its casting in its own scene file, not through the shared helper.
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 661 passed in the preview build and 661 in the production build (7 new in `tests/scaffold/plant-inflate.test.ts`: both inflate routes give back a real casting and a real light map byte for byte, plain data passes through, a missing file is an error, and a scan of the sources that no casting or light map is imported as a plain URL or handed to three.js's own fetching loaders); e2e, full preview run: 233 passed, 1 failed, 1 skipped (13.3 min); production build: 50 passed, 185 skipped. Two tests are new (`tests/scaffold/e2e/plant-gz.spec.ts`: the files arrive gzipped with no Content-Encoding and the station is drawn from them; the same with `DecompressionStream` removed, through the fallback). The one failure was a station 5 test that stops the light map by its file name, `**/*.hdr`, which the new name no longer matches. The same pattern stood in the other seven stations' tests, where it had stopped nothing and the test still passed, because the room light is on show for a moment before the map arrives. All eight now stop `<name>.hdr-<hash>.gz` and also prove that the request was made and stopped; re-run: 8 passed. The whole suite was not run a second time in the container after that correction to the tests; the pull request's pipeline runs it. On the development server, which serves the plain files, station 4 was opened and drew with its own light map.
+
+WebP textures (O-8), measured as an indication only, not adopted. Re-encoding the 21 station JPEG files (4,530,884 bytes together) with WebP gave 1,554,972 bytes at quality 80 and 2,803,058 at quality 90. This is not yet a basis for a decision: the files were re-encoded from JPEG and not from the lossless renders, the quality settings are not matched to the JPEGs', no picture was compared by eye, and the packed occlusion, roughness and metalness maps carry data, not colour, so loss shows differently there. If the owner wants it, the right test is to re-export from the Blender sources and compare each station by eye (plan O-8, owner decision 3).
+
+Not done, not claimed: mesh quantisation (not needed for the acceptance figure); Firefox, WebKit, any real device; a browser old enough to lack `DecompressionStream` was imitated by removing it in Chromium, not run for real; the time the inflate takes on a slow phone was not measured (in this container it is not noticeable; the frame-time line does not cover loading).
+
+Next permissible action: owner review; then P1-2 (owner decision 4) and the items that wait on owner decisions.

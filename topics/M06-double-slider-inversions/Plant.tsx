@@ -7,13 +7,14 @@ import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/drive-house.hdr?url';
+import environmentUrl from './assets/drive-house.hdr?gz';
 import { DriveOverlay } from './PlantOverlay';
-import { LIGHT } from './driveView';
+import { LIGHT, PARTS } from './driveView';
 import { driveSession, resetStation } from './plantStore';
 import { GUESSES, OFFSETS, START_OFFSET, arrive, caveat, chooseOffset, circleMm, equation, foundText, guessLabel, isTested, learned, outcome, question, readout, setGuess, slide, toggleCircle, turnTo } from './station';
 import { Stage } from './TryDoubleSlider';
@@ -50,6 +51,7 @@ const Plant: PlantVisitComponent = () => {
       <li>The elliptical trammel and the Scotch yoke are in the 2D experiment, not in this station. No inversion view of the double slider is shown (OI-03).</li>
     </ul>
     <p>{caveat}</p>
+    <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M06/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-drive" data-testid="plant-station" aria-label="Drive line station">

@@ -4,11 +4,20 @@ import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from 
 import type { Rung } from './rungs';
 import type { PlantSetting } from './contract';
 import { ViewTools } from './ViewTools';
+import { frameLine, plantFrames, showFrameReadout } from './frameStats';
+import { plantPick } from './partPick';
 import { plantView, setLooking } from './viewStore';
 
 // Shell for a station (chapter SSOT PV1-PV14). It owns only the 3D stage and its fallback ladder.
 // The station's state, model and outcome text live in the caller, so switching rung loses nothing.
 const stopped = 'The 3D view stopped. Still images are showing.';
+
+// The frame-time line under More (plan item P1-3; preview build only). It reads the store itself, so the figures changing does not redraw the stage.
+// Plain text, not a live region: a screen reader reads it when the learner goes to it and is not interrupted twice a second.
+function FrameReadout() {
+  const frames = useSyncExternalStore(plantFrames.subscribe, plantFrames.get);
+  return <p data-testid="plant-frames" className="text-sm text-muted">{frameLine(frames.stats, frames.rung)}</p>;
+}
 
 class StageBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
@@ -43,6 +52,9 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   // The look-around belongs to one visit: leaving the station switches it off.
   const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
   useEffect(() => () => setLooking(false), []);
+  // The part the learner asked about (a tap on the machine, or the list in More) is named in one line under the stage; the choice belongs to one visit.
+  const part = useSyncExternalStore(plantPick.subscribe, () => plantPick.get().part);
+  useEffect(() => () => plantPick.set({ part: null }), []);
   const fail = useCallback((message: string) => { setRung('poster'); setNotice(message); }, []);
   const stepDown = useCallback(() => { setRung(r => lowerRung(r)); setNotice('The 3D view was slow on this device, so a lighter view is showing.'); }, []);
   return (
@@ -61,6 +73,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
         {rung !== 'poster' && looking && <ViewTools />}
       </div>
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>
+      <p role="status" data-testid="plant-part-line" className="text-sm">{part && <><strong>{part.name}.</strong> {part.role}</>}</p>
       <details>
         <summary className="min-h-11 cursor-pointer">More</summary>
         {more}
@@ -70,6 +83,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
           </select>
         </label>
         {rung === 'poster' && webgl2Available() && <button type="button" className="ml-3 min-h-11 rounded-md border border-control px-3" onClick={() => { setReady(false); setAttempt(n => n + 1); setRung('full'); setNotice(''); }}>Try 3D again</button>}
+        {rung !== 'poster' && showFrameReadout() && <FrameReadout />}
       </details>
     </section>
   );

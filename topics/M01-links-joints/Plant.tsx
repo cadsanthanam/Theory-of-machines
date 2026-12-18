@@ -12,7 +12,7 @@ import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from '../M04-single-slider-crank-inversions/assets/engine-house.hdr?url';
+import environmentUrl from '../M04-single-slider-crank-inversions/assets/engine-house.hdr?gz';
 import { LIGHT } from '../M04-single-slider-crank-inversions/engineView';
 import { runFor, inputOf } from '../M04-single-slider-crank-inversions/station';
 import { Stage } from '../M04-single-slider-crank-inversions/TrySliderCrank';

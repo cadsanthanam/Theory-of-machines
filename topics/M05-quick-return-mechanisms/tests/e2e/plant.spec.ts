@@ -281,8 +281,11 @@ test('M05 Plant: the full rung loads the bundled workshop map once, from this si
  await expect(page.locator('canvas')).toHaveAttribute('data-shadows','true');
 });
 test('M05 Plant: if the map cannot load, the procedural room still lights the machine and everything works',async({page})=>{
- await page.route('**/*.hdr',route=>route.abort());
+ // the light map is shipped gzipped as <name>.hdr-<hash>.gz (plan item P1-1); the count shows that the request was really made and stopped
+ let stopped=0;
+ await page.route(/\.hdr-[\w-]{8}\.gz$/,route=>{stopped+=1;return route.abort();});
  await page.goto(url);
+ await expect.poll(()=>stopped).toBe(1);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect.poll(async()=>JSON.parse(await page.locator('canvas').getAttribute('data-cost')??'{"calls":0}').calls).toBeGreaterThan(10);
  expect(await environment(page)).toBe('room');

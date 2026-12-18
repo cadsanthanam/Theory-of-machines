@@ -7,16 +7,17 @@ import { StationNext } from '../../src/app/StationNext';
 import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/engine-house.hdr?url';
+import environmentUrl from './assets/engine-house.hdr?gz';
 import { EngineOverlay } from './PlantOverlay';
-import { LIGHT } from './engineView';
+import { LIGHT, PARTS } from './engineView';
 import { engineSession, resetStation } from './plantStore';
-import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, strokeMm, toggleStroke, turnTo } from './station';
+import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, stepsLine, strokeMm, toggleStroke, turnTo } from './station';
 import { Stage } from './TrySliderCrank';
 import './lesson.css';
 
@@ -53,6 +54,7 @@ const Plant: PlantVisitComponent = () => {
       <li>Fix a different link (hand pump, oscillating cylinder, rotary engine) is not built: its mapping to the chain is still open (OI-02).</li>
     </ul>
     <p>{caveat}</p>
+    <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M04/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-engine" data-testid="plant-station" aria-label="Engine and pump house station">
@@ -81,6 +83,7 @@ const Plant: PlantVisitComponent = () => {
       <h2>Show the stroke</h2>
       <p>The two ends of the travel are marked on the engine. Crank and rod in line, pointing out: <strong data-testid="stroke-out">{outerMm(crank)} mm</strong> from the crank pivot. Folded back: <strong data-testid="stroke-in">{innerMm(crank)} mm</strong>.</p>
       <p>Stroke: <strong data-testid="stroke-mm">{strokeMm(crank)} mm</strong>, which is 2 × {crank} mm.</p>
+      <p data-testid="stroke-ghosts">The faint crank, rod and piston stand at the two ends, so you can compare the moving parts with them as you turn. {stepsLine(crank)} <small>Draft wording, faculty review pending.</small></p>
       <details><summary>Show the equation</summary><p data-testid="stroke-equation">{equation(crank)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}

@@ -102,6 +102,41 @@ export function limitAt(crankMm: number, deg: number): 'low' | 'high' | null {
 }
 export const turnsAll = (crankMm: number): boolean => arcOf(crankMm).full;
 
+// ---- the poses kept on show inside Show the rule (plan item P2-3) ----
+/** One end pose: the crank angle in degrees and what is in line there. A crank that turns fully has the two ends of the beam's swing (crank and rod in one line, stretched
+ * out or folded over each other); a crank that cannot has its two stops (rod and beam in one line). */
+export interface EndPose { readonly deg: number; readonly kind: 'stretched' | 'folded' | 'stop' }
+/** The crank angle at which crank and rod lie in one line with the rod pin B at distance `reach` from the crank shaft (rod + crank stretched, |rod - crank| folded).
+ * Triangle O, B, D with sides reach, beam, frame gives the direction of B; of the two mirror directions the model's own branch decides (the one where its pose is in line). */
+function inLineDeg(crankMm: number, reach: number, folded: boolean): number {
+  const phi = Math.acos((reach * reach + FRAME_MM * FRAME_MM - BEAM_MM * BEAM_MM) / (2 * FRAME_MM * reach)) / DEG;
+  const back = folded && ROD_MM > crankMm ? 180 : 0; // folded with the longer rod: the crank points away from B
+  const off = (deg: number): number => { // how far from in line the model's pose is: |OA x AB| / (|OA| |AB|)
+    const q = queryAt(inputOf(crankMm), wrap(deg) * DEG);
+    return q.A && q.B ? Math.abs(q.A[0] * (q.B[1] - q.A[1]) - q.A[1] * (q.B[0] - q.A[0])) / (crankMm * ROD_MM) : Infinity;
+  };
+  const cands = [wrap(back + phi), wrap(back - phi)] as const;
+  return off(cands[0]) <= off(cands[1]) ? cands[0] : cands[1];
+}
+export const endPoses: (crankMm: number) => readonly EndPose[] = memo(endPosesUncached);
+function endPosesUncached(crankMm: number): readonly EndPose[] {
+  if (!arcOf(crankMm).full) {
+    // The exact limits, straight from the model's domain (not the inset ends of arcOf): there the model gives the pose with rod and beam in one line.
+    const iv = runFor(crankMm).domain?.intervals ?? [], first = iv[0], last = iv[iv.length - 1];
+    if (!first || !last) return [];
+    const joined = iv.length > 1 && first[0] < 1e-9 && Math.abs(last[1] - 2 * Math.PI) < 1e-9; // 0 and 360 are the same angle (as in arcOf)
+    return [joined ? last[0] : first[0], first[1]].map(theta => ({ deg: theta / DEG, kind: 'stop' as const }));
+  }
+  return [{ deg: inLineDeg(crankMm, ROD_MM + crankMm, false), kind: 'stretched' }, { deg: inLineDeg(crankMm, Math.abs(ROD_MM - crankMm), true), kind: 'folded' }];
+}
+/** The sentence for the faint poses and the amber arc at the beam's end. Positions only (PV14). */
+export function endsLine(crank: CrankMm): string {
+  const where = turnsAll(crank)
+    ? 'The faint engine stands at the two ends of the beam\u2019s swing. At both, the crank and the rod are in one line: stretched out at one end, folded over each other at the other.'
+    : 'The faint engine stands at the two stops. At both, the rod and the beam are in one line, so the crank can go no further.';
+  return `${where} The amber arc at the beam\u2019s end is the path of the rod pin B: ${swingDeg(crank)}° of swing.`;
+}
+
 // ---- state ----
 const BINS = 12; // the circle in 30 degree positions: a turning crank is "tested" when it has stood in every one
 export interface CrankRecord {

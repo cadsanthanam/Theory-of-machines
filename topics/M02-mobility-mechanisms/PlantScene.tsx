@@ -19,7 +19,7 @@ import type { BarRole } from './fixtureView';
 import { fixtureSession } from './plantStore';
 import { dragHand, mechanismOf, sharedPinLetters } from './station';
 import type { RigId } from './station';
-import castingUrl from './assets/fixture-table.glb?url';
+import castingUrl from './assets/fixture-table.glb?gz';
 import castingBaseUrl from './assets/fixture-table-base.jpg?url';
 import castingOrmUrl from './assets/fixture-table-orm.jpg?url';
 import plateUrl from './assets/fixture-bay-plate.jpg?url';

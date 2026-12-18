@@ -13,11 +13,11 @@ import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
-import { CLAMP, HOME, VIEW, poseScene } from './clampView';
+import { CLAMP, HOME, VIEW, ghostPose, poseScene } from './clampView';
 import { armGeometry, arcGeometry, bushingGeometry, dotGeometry, gripGeometry, handlePlate, linkPlate, nutGeometry, padGeometry, pinGeometry, pinHeadGeometry, spindleGeometry, stripGeometry, yokeGeometry, HANDLE } from './geometry';
 import { clampSession } from './plantStore';
 import { DEG, DIMS, MM, isTested, pinsMm, turnTo, winOf } from './station';
-import castingUrl from './assets/clamp-casting.glb?url';
+import castingUrl from './assets/clamp-casting.glb?gz';
 import castingBaseUrl from './assets/clamp-casting-base.jpg?url';
 import castingOrmUrl from './assets/clamp-casting-orm.jpg?url';
 import plateUrl from './assets/clamp-shop-plate.jpg?url';
@@ -34,6 +34,9 @@ const material = {
   oxide: grained({ color: '#2a2d31', metalness: 0.7, roughness: 0.5 }, 0.3),
   guide: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.9 },
   jaw: { color: '#14B8A6', emissive: '#14B8A6', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.9 },
+  // The ghost clamp at the dead centre: see-through, unlit, in the guide colour. It writes no depth and is pushed a hair back, so where the live part stands
+  // in the same place the live part is what shows.
+  ghost: { color: '#F59E0B', transparent: true, opacity: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 },
 } as const;
 const k = CLAMP.k, Z = (mm: number) => mm * k;
 const L = CLAMP.layers, mid = (l: readonly [number, number]) => (l[0] + l[1]) / 2;
@@ -60,6 +63,9 @@ function Machine() {
   const win = useSyncExternalStore(clampSession.subscribe, () => clampSession.get().window);
   const tested = useSyncExternalStore(clampSession.subscribe, () => isTested(clampSession.get().records[clampSession.get().window]));
   const root = useRef<Group>(null), arm = useRef<Group>(null), handle = useRef<Group>(null), link = useRef<Group>(null), line = useRef<Group>(null), centre = useRef<Group>(null);
+  const ghost = useRef<Group>(null), { gl } = useThree();
+  // On request only (plan item P2-3): the clamp at its dead centre, from the model (clampView.ts ghostPose). Nothing is solved here.
+  const dead = useMemo(() => ghostPose(), []);
   const g = useMemo(() => ({
     handlePlate: handlePlate(), yoke: yokeGeometry(), grip: gripGeometry(), linkPlate: linkPlate(), arm: armGeometry(), spindle: spindleGeometry(), nut: nutGeometry(), pad: padGeometry(),
     bush: bushingGeometry(L.link[0] - L.arm[1]), strip: stripGeometry(1), dot: dotGeometry(),
@@ -90,6 +96,9 @@ function Machine() {
       line.current.position.set((p.a[0] + p.c[0]) / 2, (p.a[1] + p.c[1]) / 2, GUIDE_Z); line.current.rotation.z = Math.atan2(dy, dx); line.current.scale.set((len + 2 * ext * 14) , 1, 1);
     }
     if (centre.current) { centre.current.visible = snap.line; centre.current.position.set(p.b[0], p.b[1], GUIDE_Z); }
+    if (ghost.current) ghost.current.visible = snap.line;
+    const shown = snap.line ? '1' : '0';
+    if (gl.domElement.dataset.ghosts !== shown) gl.domElement.dataset.ghosts = shown; // for the tests: how many ghost poses are on show
   });
   const C = DIMS.c, jaw = DIMS.jaw * MM;
   const p0 = poseScene(clampSession.get().handle);
@@ -124,6 +133,19 @@ function Machine() {
     {/* guides, in front of everything: the straight line through A and C with a dot at B (Show dead centre), the arc the grip is lowered through and the arc the jaw moves along */}
     <group ref={line} visible={false}><mesh geometry={g.strip} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.guide} /></mesh></group>
     <group ref={centre} visible={false}><mesh geometry={g.dot} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.guide} /></mesh></group>
+    {/* the ghost clamp: the front handle plate with its grip, the front link plate and the arm, standing at the dead centre while the live parts move */}
+    <group ref={ghost} visible={false}>
+      <group position={[dead.a[0], dead.a[1], 0]} rotation={[0, 0, dead.phi]}>
+        <mesh geometry={g.handlePlate} position={[0, 0, Z(mid(L.handle))]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+        <mesh geometry={g.grip} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+      </group>
+      <group position={[dead.b[0], dead.b[1], 0]} rotation={[0, 0, dead.gamma]}>
+        <mesh geometry={g.linkPlate} position={[0, 0, Z(mid(L.link))]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+      </group>
+      <group position={[dead.d[0], dead.d[1], 0]} rotation={[0, 0, dead.theta]}>
+        <mesh geometry={g.arm} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
+      </group>
+    </group>
     <group ref={gripA}><mesh geometry={arcs.grip} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.guide} side={2} /></mesh></group>
     <group ref={jawA} visible={tested}><mesh geometry={arcs.jaw} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.jaw} side={2} /></mesh></group>
   </group>;

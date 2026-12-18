@@ -41,6 +41,23 @@ export function perDegree(H: number): number {
   const p = pose(H), r = armPerHandle(DIMS, p);
   return r === null ? 0 : DIMS.jaw * MM * Math.abs(r) * DEG;
 }
+/** The largest jaw movement per degree anywhere in the handle's swing, and the handle angle where it happens, from the model sampled every 0.1 degree. Worked out once. */
+let peak: { readonly H: number; readonly mm: number } | null = null;
+export function peakPerDegree(): { readonly H: number; readonly mm: number } {
+  if (peak) return peak;
+  let best = { H: 0, mm: 0 };
+  for (let i = 0; i <= OPEN * 10; i++) { const H = i / 10, mm = perDegree(H); if (mm > best.mm) best = { H, mm }; }
+  return (peak = best);
+}
+/** The rate at H as a share of the largest rate in the swing, 0 to 1: the length of the rate bar inside Show dead centre (plan item P2-3). */
+export const rateShare = (H: number): number => Math.min(1, perDegree(H) / peakPerDegree().mm);
+/** What the rate bar says, for readers and screen readers alike. Movement per degree of handle: a position ratio, not a speed (PV14). */
+export function rateLine(H: number): string {
+  const p = peakPerDegree();
+  return `Jaw movement per degree of handle: ${perDegree(H).toFixed(2)} mm here; the most anywhere in the swing is ${p.mm.toFixed(2)} mm, with the handle at ${Math.round(p.H)}°.`;
+}
+/** The sentence for the faint clamp inside Show dead centre: where it stands. */
+export const ghostLine = `The faint clamp stands at the dead centre, handle at ${OVER}°, with the three pins A, B and C in one line.`;
 /** The angle at the handle pin B between the handle crank and the link, in degrees; 180 when the links are in line. */
 export const angleAtB = (H: number): number => (pose(H).toggleAngle ?? 0) / DEG;
 /** The pins in the plane of the clamp, mm, arm pivot D at the origin. */

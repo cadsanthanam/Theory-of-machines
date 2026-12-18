@@ -1,18 +1,20 @@
 // M02 Plant visit: station 2, the fixture bay (chapter SSOT PV1 to PV14, plant grand plan section 2). Preview only.
 // The learner guesses how many hands a frame needs, tests it by moving the hands, and reads the count that explains it.
 // The page owns the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { StationNext } from '../../src/app/StationNext';
 import { Calculator, Check, PanelTop, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { PartSelect } from '../../src/shared/plant/PartPick';
+import { namePart, plantPick } from '../../src/shared/plant/partPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/fixture-bay.hdr?url';
+import environmentUrl from './assets/fixture-bay.hdr?gz';
 import { FixtureOverlay } from './PlantOverlay';
-import { LIGHT } from './fixtureView';
+import { LIGHT, partsFor } from './fixtureView';
 import { counted, poseOf } from './mechanisms';
 import { fixtureSession, resetStation } from './plantStore';
 import { GUESSES, RIGS, arrive, caveat, chooseRig, equation, handsNeeded, isTested, learned, limitText, mechanismOf, moveHand, outcome, planeNote, pushFrame, question, setGuess, testPrompt, toggleCounting } from './station';
@@ -31,6 +33,9 @@ const Plant: PlantVisitComponent = () => {
   const snap = useSyncExternalStore(store.subscribe, store.get);
   const [panelOpen, setPanelOpen] = useState(true), [labelsOn, setLabelsOn] = useState(true); // display only: the learner clears the view of the table
   const host = useRef<HTMLDivElement>(null);
+  // Another frame has other bars and other fixed pins: a part named before is named again from the new frame's list, or let go of when the new frame has no such bar.
+  // It is done here and not in the overlay, because the still-image view has no overlay but keeps the "Name a part" list and its line.
+  useEffect(() => { const id = plantPick.get().part?.id; if (id) namePart(partsFor(snap.rig), id); }, [snap.rig]);
   const m = mechanismOf(snap.rig), rec = snap.records[snap.rig], tested = isTested(rec, snap.rig), c = counted(m);
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
   const pose = poseOf(snap.rig, snap.values[snap.rig]) ?? poseOf(snap.rig, m.handles.map(h => h.start))!;
@@ -49,6 +54,7 @@ const Plant: PlantVisitComponent = () => {
       <li>Ideal rigid bars and frictionless pins. No loads, friction or collisions are modelled or implied.</li>
     </ul>
     <p>{caveat}{shared > 0 ? ' Pins that join three bars count as two joints.' : ''}</p>
+    <PartSelect parts={partsFor(snap.rig)} />
     <Link className="touch-link" to="/lab/M02/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   return <section className="try-fixture" data-testid="plant-station" aria-label="Fixture bay station">

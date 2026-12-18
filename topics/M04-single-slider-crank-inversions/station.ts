@@ -114,6 +114,19 @@ export function equation(crank: CrankMm): string {
   const out = outerMm(crank), inn = innerMm(crank);
   return `stroke = (rod + crank) − (rod − crank) = (${ROD_MM} + ${crank}) − (${ROD_MM} − ${crank}) = ${out} − ${inn} = ${out - inn} mm = 2 × ${crank} mm`;
 }
+/** Step of crank angle between the small ticks on the stroke bar, in degrees. */
+export const STEP_DEG = 30;
+/** How far the piston pin moves in each equal step of crank angle over the half turn from the outer end (0) to the inner end (180), in mm, from the model. */
+export function stepTravel(crank: CrankMm): readonly { readonly from: number; readonly to: number; readonly mm: number }[] {
+  const out: { from: number; to: number; mm: number }[] = [];
+  for (let d = 0; d < 180; d += STEP_DEG) out.push({ from: d, to: d + STEP_DEG, mm: Math.abs(sliderMm(crank, d + STEP_DEG) - sliderMm(crank, d)) });
+  return out;
+}
+/** The sentence for the ticks: equal steps of the crank, unequal steps of the piston, with the smallest and the largest step read from the model. Positions only, no speed (PV14). */
+export function stepsLine(crank: CrankMm): string {
+  const steps = stepTravel(crank), small = steps.reduce((a, b) => (b.mm < a.mm ? b : a)), large = steps.reduce((a, b) => (b.mm > a.mm ? b : a));
+  return `The small ticks on the bar show the piston pin at every ${STEP_DEG} degrees of crank. Equal steps of the crank do not move the piston by equal amounts: ${small.mm.toFixed(1)} mm between ${small.from} and ${small.to} degrees, ${large.mm.toFixed(1)} mm between ${large.from} and ${large.to} degrees.`;
+}
 /** What did you learn: shown when all three cranks are tested. Draft wording of the chapter's M04 take-away `[New]`, limited to what this station shows. */
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';

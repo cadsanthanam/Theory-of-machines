@@ -4,11 +4,12 @@
 // stations (their cameras differ). Units: 1 unit = 100 mm in the scene; x right, y up, z toward the viewer, floor at y = 0.
 // The engine is a teaching model drawn larger than life: the model's millimetres are scaled by BEAM.k and turned by BEAM.rho into scene units.
 import { queryAt } from './model';
-import { DEG, FRAME_MM, inputOf } from './station';
-import type { CrankMm } from './station';
+import { DEG, FRAME_MM, beamRange, endPoses, inputOf } from './station';
+import type { CrankMm, EndPose } from './station';
 
 import { homeView, projectFrom } from '../../src/shared/plant/camera';
 import type { Home, View } from '../../src/shared/plant/camera';
+import type { PartInfo } from '../../src/shared/plant/partPick';
 
 export type Vec3 = readonly [number, number, number];
 export const VIEW = {
@@ -67,6 +68,16 @@ export function poseMm(crank: CrankMm | number, deg: number): BeamPose | null {
 /** The poses a station frame can fall back on: the pose, or the start pose when the model has none (never happens inside the reachable arc). */
 export const poseOr = (crank: CrankMm | number, deg: number): BeamPose => poseMm(crank, deg) ?? poseMm(crank, 60)!;
 
+/** The end poses on show inside "Show the rule" (station.ts endPoses), as poses of the chain from the same poseMm as the live parts. */
+export function ghostPoses(crank: CrankMm | number): readonly (BeamPose & EndPose)[] {
+  return endPoses(crank).flatMap(e => { const p = poseMm(crank, e.deg); return p ? [{ ...e, ...p }] : []; });
+}
+/** The path of the rod pin B about the beam pivot D, as scene angles (radians, counter-clockwise from +x): from one end of the beam's swing to the other. From the model's beam range. */
+export function swingArc(crank: CrankMm | number): { readonly from: number; readonly to: number } {
+  const r = beamRange(crank);
+  return { from: r.min * DEG + BEAM.rho, to: r.max * DEG + BEAM.rho };
+}
+
 export type PartId = 'crank' | 'rod' | 'beam' | 'frame';
 export interface PartLabel {
   readonly id: PartId;
@@ -75,15 +86,27 @@ export interface PartLabel {
   readonly anchor: (pose: BeamPose) => Vec3;
   /** Where the label chip stands, in the engine frame. */
   readonly chip: Vec3;
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  readonly role: string;
+  /** Where the part can be tapped besides its anchor: line pieces along it in the engine frame, for the pose on show (plan item P2-4). */
+  readonly reach: (pose: BeamPose) => readonly (readonly [Vec3, Vec3])[];
 }
 const mid = (a: readonly [number, number], b: readonly [number, number]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as const;
 // Short names, four chips: the three moving links and the frame. Chips stand where the floating panel (right 38% of the stage) does not: above the engine and beside its foot.
 export const LABELS: readonly PartLabel[] = [
-  { id: 'crank', text: 'Crank OA', chip: [10.8, 17.2, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], BEAM.armZ + BEAM.thick / 2); } },
-  { id: 'rod', text: 'Rod AB', chip: [3.4, 20.8, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], BEAM.rodZ + BEAM.thick / 2); } },
-  { id: 'beam', text: 'Beam DB', chip: [-4.2, 20.8, 2.6], anchor: p => { const m = mid([FRAME_MM, 0], p.b); return toScene(m[0], m[1], BEAM.beamZ + BEAM.thick / 2); } },
-  { id: 'frame', text: 'Frame (fixed)', chip: [-3.4, 3.2, 2.6], anchor: () => [0, 6.2, -0.9] },
+  { id: 'crank', text: 'Crank OA', chip: [10.8, 17.2, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], BEAM.armZ + BEAM.thick / 2); },
+    role: 'The crank turns about the crank shaft O. It is the link you turn.', reach: p => [[toScene(0, 0, BEAM.armZ), toScene(p.a[0], p.a[1], BEAM.armZ)]] },
+  { id: 'rod', text: 'Rod AB', chip: [3.4, 20.8, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], BEAM.rodZ + BEAM.thick / 2); },
+    role: 'The rod joins the crank pin A to the beam pin B. It carries the crank\u2019s motion to the beam.', reach: p => [[toScene(p.a[0], p.a[1], BEAM.rodZ), toScene(p.b[0], p.b[1], BEAM.rodZ)]] },
+  { id: 'beam', text: 'Beam DB', chip: [-4.2, 20.8, 2.6], anchor: p => { const m = mid([FRAME_MM, 0], p.b); return toScene(m[0], m[1], BEAM.beamZ + BEAM.thick / 2); },
+    role: 'The beam rocks about its fixed pivot D. It is the link that is driven.',
+    // from the counterweight end, through the pivot D, to the pin B
+    reach: p => { const t = BEAM.tail; return [[toScene(FRAME_MM - (p.b[0] - FRAME_MM) * t, -p.b[1] * t, BEAM.beamZ), toScene(p.b[0], p.b[1], BEAM.beamZ)]]; } },
+  { id: 'frame', text: 'Frame (fixed)', chip: [-3.4, 3.2, 2.6], anchor: () => [0, 6.2, -0.9],
+    role: 'The frame does not move. It carries the crank shaft O and the beam pivot D.', reach: () => [] },
 ];
+/** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/partPick.ts). */
+export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));
 
 /** The lighting that matches the backdrop: the sun that casts the window patches on its floor (assets/src/house.py), and the light map yaw. */
 export const LIGHT = {
