@@ -42,7 +42,7 @@ export function observationFor(c: Classification, touched: boolean, atLimit: boo
   switch (c) {
     case 'crank-rocker': return 'The shortest link turns all the way round; the other link on the fixed link only rocks to and fro.';
     case 'double-crank': return 'Both links on the fixed link turn all the way round.';
-    case 'double-rocker': return 'Neither link on the fixed link can turn all the way round; only the coupler does.';
+    case 'double-rocker': return 'Neither link on the fixed link can turn all the way round: both only rock to and fro.';
     case 'non-Grashof': return 'No link can turn all the way round.';
     default: return 'These links cannot move normally.';
   }
@@ -174,7 +174,7 @@ export function TryFourBar() {
         <div><dt>This chain</dt><dd data-testid="fb-class">{label(run.classification)}</dd></div>
         {shown.mu !== undefined && <div><dt>Angle between coupler and output</dt><dd>{(shown.mu / DEG).toFixed(1)}°</dd></div>}
       </dl>
-      <p>If the shortest and longest links add up to less than the other two, one link can turn all the way round. Which links turn depends on which link is fixed.</p>
+      <p data-testid="fb-rule">If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead.</p>
       <a className="fb-earlier" data-testid="legacy-review-link" href={reviewHref('experiment')}>Try the earlier four-bar demonstration</a>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; positions only, no forces or speeds. The order of the four links around the loop is a proposal. Draft content, faculty review pending.</p></details>
     </div></details>

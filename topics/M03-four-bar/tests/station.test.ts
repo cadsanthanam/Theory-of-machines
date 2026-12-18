@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, limitBeamDeg, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
 import type { CrankMm, StationSnapshot } from '../station';
 import { queryAt } from '../model';
 
@@ -49,7 +49,35 @@ describe('the numbers come from the topic model', () => {
     if (arc.full) throw new Error('expected an arc');
     const unwrapped: number[] = []; let prev: number | null = null, acc = 0;
     for (let a = arc.from; a <= arc.to + 1e-9; a += 0.05) { const b = beamDeg(60, a); if (b === null) continue; if (prev !== null) acc += ((b - prev + 540) % 360) - 180; else acc = 0; prev = b; unwrapped.push(acc); }
-    expect(r.swing).toBeCloseTo(Math.max(...unwrapped) - Math.min(...unwrapped), 0);
+    // The samples stop just short of each limit, where the beam moves fastest, so they fall a little under the exact swing (the closed-form test below pins the exact value).
+    const sampled = Math.max(...unwrapped) - Math.min(...unwrapped);
+    expect(r.swing).toBeGreaterThanOrEqual(sampled); expect(r.swing - sampled).toBeLessThan(1);
+  });
+  it('the 60 mm crank: the beam swing is the closed-form value 124.79°, shown as 125° (audit A-05)', () => {
+    // Independent of the model and of limitBeamDeg: two triangles by the law of cosines.
+    // (1) Crank and rod in one line (O to B = crank + rod): the angle at the beam pivot D between the frame and the beam.
+    const a = 60, across = Math.acos((BEAM_MM ** 2 + FRAME_MM ** 2 - (a + ROD_MM) ** 2) / (2 * BEAM_MM * FRAME_MM)) / DEG;
+    // (2) Crank at the end of its arc (rod and beam in one line, A to D = rod + beam): the angle at D between the frame and the line to A, on the other side of the frame line.
+    const atLimit = Math.acos((FRAME_MM ** 2 + (ROD_MM + BEAM_MM) ** 2 - a ** 2) / (2 * FRAME_MM * (ROD_MM + BEAM_MM))) / DEG;
+    expect(across).toBeCloseTo(106.07, 2); expect(atLimit).toBeCloseTo(18.72, 2);
+    expect(Math.abs(beamRange(60).swing - (across + atLimit))).toBeLessThan(0.01);
+    expect(swingDeg(60)).toBe(125);
+    // The exact limit pose continues the model's own poses: just inside the limit the model's beam is within half a degree of the closed-form end value.
+    const arc = arcOf(60); if (arc.full) throw new Error('expected an arc');
+    for (const [inside, limit] of [[arc.from, arc.from - 0.01], [arc.to, arc.to + 0.01]] as const) {
+      const d = Math.abs(((beamDeg(60, inside)! - limitBeamDeg(60, limit) + 540) % 360) - 180);
+      expect(d).toBeGreaterThan(0.3); expect(d).toBeLessThan(0.6);
+    }
+  });
+  it('the learned line states the general rule, and what it says about this engine is true for every crank on offer (audit A-04)', () => {
+    for (const c of CRANKS) {
+      const others = [ROD_MM, BEAM_MM, FRAME_MM];
+      expect(Math.max(c, ...others)).toBe(FRAME_MM); // the frame is the longest link
+      expect(c).toBeLessThanOrEqual(Math.min(...others)); // no link is shorter than the crank
+      const sorted = [c, ...others].sort((x, y) => x - y), sl = sorted[0]! + sorted[3]!, pq = sorted[1]! + sorted[2]!;
+      expect(sl).toBe(c + FRAME_MM); expect(pq).toBe(ROD_MM + BEAM_MM); // so the general check reads crank + frame against rod + beam
+      expect(turnsAll(c)).toBe(sl < pq);
+    }
   });
   it('works the crank-dependent sweeps out once per crank length, so Play does not resample the model every frame (review finding)', () => {
     for (const c of CRANKS) { expect(beamRange(c)).toBe(beamRange(c)); expect(arcOf(c)).toBe(arcOf(c)); }
@@ -148,6 +176,9 @@ describe('the test: positions for a turning crank, both limits for a rocking one
     expect(text).toContain('40 mm turned all the way round (beam 70°)');
     expect(text).toContain('60 mm swung only 272° and stopped');
     expect(text).toContain('50 mm crank (50 + 80 = 60 + 70)');
+    expect(text).toContain('when shortest + longest is less than the other two together, the shortest link can turn all the way round relative to the two links joined to it; when it is more, no link can');
+    expect(text).toContain('the check is crank + 80 against 60 + 70');
+    expect(text).not.toMatch(/only while crank \+ frame/);
   });
 });
 

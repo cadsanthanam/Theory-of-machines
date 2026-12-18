@@ -3,7 +3,8 @@
 // The page owns the choices; the scene and the poster both read the same store, so a rung change loses nothing.
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, Check, PanelTop, RotateCcw, Tag } from 'lucide-react';
+import { StationNext } from '../../src/app/StationNext';
+import { Calculator, Check, PanelTop, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
@@ -14,7 +15,7 @@ import { FixtureOverlay } from './PlantOverlay';
 import { LIGHT } from './fixtureView';
 import { counted, poseOf } from './mechanisms';
 import { fixtureSession, resetStation } from './plantStore';
-import { GUESSES, RIGS, arrive, caveat, chooseRig, equation, handsNeeded, isTested, learned, limitText, mechanismOf, moveHand, outcome, pushFrame, question, setGuess, testPrompt, toggleCounting } from './station';
+import { GUESSES, RIGS, arrive, caveat, chooseRig, equation, handsNeeded, isTested, learned, limitText, mechanismOf, moveHand, outcome, planeNote, pushFrame, question, setGuess, testPrompt, toggleCounting } from './station';
 import { Stage } from './TryMobility';
 import './lesson.css';
 
@@ -80,7 +81,7 @@ const Plant: PlantVisitComponent = () => {
       <h2>Count it</h2>
       <p>Bars, counting the frame: <strong data-testid="count-n">{c.n}</strong>. Joints: <strong data-testid="count-j">{c.j1}</strong>{shared > 0 && <> (a pin that joins three bars counts as two joints)</>}.</p>
       <p>Mobility: <strong data-testid="count-m">{handsNeeded(snap.rig)}</strong>. {c.mobility === 0 ? 'No hands are needed: the frame is rigid.' : c.mobility === 1 ? 'One hand fixes every bar.' : `${c.mobility} hands are needed to fix every bar.`}</p>
-      <details><summary>Show the equation</summary><p data-testid="count-equation">{equation(snap.rig)}</p></details>
+      <details><summary>Show the equation</summary><p data-testid="count-equation">{equation(snap.rig)}</p><p data-testid="count-plane-note">{planeNote}</p></details>
       <p className="muted">{caveat}</p>
     </div>}
     <div className="try-controls">
@@ -88,7 +89,7 @@ const Plant: PlantVisitComponent = () => {
       <Button onClick={() => resetStation(store)}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
-      <Link className="primary-link" to="/lab/M02/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
+      <StationNext topicId="M02" />
     </div>
   </section>;
 };

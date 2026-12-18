@@ -2,6 +2,7 @@
 // A2, B2 at the target marks. Everything here is display only and hidden from assistive technology: the controls below the stage are the keyboard and screen
 // reader route, and the same facts are in the text the page shows (PV3).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { HandHint } from '../../src/shared/plant/HandHint';
 import { plantView } from '../../src/shared/plant/viewStore';
 import { LABELS, project, toScene } from './pivotView';
 import { pivotSession } from './plantStore';
@@ -36,6 +37,7 @@ export function PivotOverlay({ labels = true }: { labels?: boolean }) {
   const letter = (id: string, p: readonly [number, number], h: number) => ({ id, at: project(toScene(p[0], p[1], h), aspect, view) });
   const pins = [letter('A', m.A, 9), letter('B', m.B, 8), letter('A2', [b.A2[0] * MM, b.A2[1] * MM], 2), letter('B2', [b.B2[0] * MM, b.B2[1] * MM], 2)];
   return <div ref={ref} className="pivot-overlay" data-testid="pivot-overlay">
+    <HandHint text="Drag the peg to place it, the blade to turn the wiper" />
     {labels && !away && <svg className="pivot-leaders" aria-hidden="true" focusable="false">
       {items.map(({ label, at, chip }) => <g key={label.id}>
         <line x1={pct(chip.x)} y1={pct(chip.y)} x2={pct(at.x)} y2={pct(at.y)} />

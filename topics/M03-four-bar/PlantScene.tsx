@@ -9,13 +9,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { BEAM, HOME, O_SCENE, VIEW, poseOr, toScene } from './beamView';
 import { armGeometry, arcGeometry, beamBossGeometry, beamEyeGeometry, beamGeometry, bushingGeometry, eyeGeometry, hubGeometry, knobGeometry, rodWebGeometry, shaftGeometry, stopGeometry, weightGeometry, ROD } from './geometry';
 import { beamSession } from './plantStore';
-import { BEAM_MM, DEG, FRAME_MM, ROD_MM, arcOf } from './station';
+import { BEAM_MM, DEG, FRAME_MM, ROD_MM, arcOf, turnTo } from './station';
 import type { CrankMm } from './station';
 import castingUrl from './assets/beam-casting.glb?url';
 import castingBaseUrl from './assets/beam-casting-base.jpg?url';
@@ -37,6 +38,8 @@ const material = {
 } as const;
 
 /** Everything that depends on the crank length: the arm, the pin path. Poses are applied every frame from the store. */
+/** The yellow knob on the crank pin: where it starts in front of the pin (knobGeometry is 0.46 deep), its middle, and its radius. */
+const KNOB = { z: 0.5, mid: 0.73, radius: 0.34 } as const;
 function Machine({ crank }: { crank: CrankMm }) {
   const root = useRef<Group>(null), arm = useRef<Group>(null), pin = useRef<Group>(null), rod = useRef<Group>(null), beam = useRef<Group>(null), path = useRef<Group>(null);
   const armLength = crank * BEAM.k, rodLength = ROD_MM * BEAM.k, beamArm = BEAM_MM * BEAM.k, tail = beamArm * BEAM.tail;
@@ -44,7 +47,7 @@ function Machine({ crank }: { crank: CrankMm }) {
     const a = arcOf(crank), a0 = a.full ? 0 : a.from * DEG + BEAM.rho, a1 = a.full ? 2 * Math.PI : a.to * DEG + BEAM.rho;
     return {
       arm: armGeometry(armLength), hub: hubGeometry(), shaft: shaftGeometry(BEAM.armZ - 0.2, BEAM.armZ + 0.4, 0.34), cap: shaftGeometry(BEAM.armZ + 0.12, BEAM.armZ + 0.3, 0.5),
-      pin: shaftGeometry(BEAM.armZ - 0.1, 0.56, 0.22), knob: knobGeometry(0.5),
+      pin: shaftGeometry(BEAM.armZ - 0.1, 0.56, 0.22), knob: knobGeometry(KNOB.z),
       web: rodWebGeometry(rodLength - 0.4), eye: eyeGeometry(ROD.eyeR, ROD.hole), bush: bushingGeometry(ROD.hole + 0.1, 0.17),
       beam: beamGeometry(beamArm, tail), boss: beamBossGeometry(), beamEye: beamEyeGeometry(), weight: weightGeometry(),
       pivot: shaftGeometry(-0.7, BEAM.beamZ + 0.45, 0.3), bpin: shaftGeometry(BEAM.rodZ - 0.2, BEAM.beamZ + 0.4, 0.2),
@@ -78,6 +81,10 @@ function Machine({ crank }: { crank: CrankMm }) {
     <group ref={pin}>
       <mesh geometry={g.pin}><meshStandardMaterial {...material.steel} /></mesh>
       <mesh geometry={g.knob}><meshStandardMaterial {...material.knob} /></mesh>
+      {/* the hand on the machine (plan item P2-2): an invisible target on the knob. It reads the pointer's angle about the crank shaft and passes it to the station's turnTo,
+          which moves the crank the short way and stops it at a limit, exactly as for the slider. The engine is drawn turned by BEAM.rho, so the angle is turned back. */}
+      <group position={[0, 0, KNOB.mid]}><TurnGrab frame={root} pivot={[O_SCENE[0], O_SCENE[1]]} planeZ={KNOB.mid} gripRadius={KNOB.radius} deadRadius={0.5}
+        angle={() => beamSession.get().deg + BEAM.rho / DEG} onTurn={degrees => beamSession.set(turnTo(beamSession.get(), degrees - BEAM.rho / DEG))} /></group>
     </group>
     <group ref={rod}>
       <mesh geometry={g.web}><meshStandardMaterial {...material.rod} /></mesh>

@@ -8,14 +8,16 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
+import { SlideGrab } from '../../src/shared/plant/PlaneGrab';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
 import { BLADE, armGeometry, barGeometry, bladeGeometry, dotGeometry, gridGeometry, markGeometry, outlineGeometry, pegGeometry, ringGeometry } from './geometry';
 import { BOARD, BOARD_ROT, HOME, VIEW } from './pivotView';
 import { pivotSession } from './plantStore';
-import { MM, caseOf, marksMm, pivotMm, turnDeg } from './station';
+import { MM, caseOf, dragTurn, marksMm, pivotMm, setPeg, turnDeg } from './station';
 import castingUrl from './assets/pivot-casting.glb?url';
 import castingBaseUrl from './assets/pivot-casting-base.jpg?url';
 import castingOrmUrl from './assets/pivot-casting-orm.jpg?url';
@@ -42,6 +44,9 @@ const material = {
   cross: { color: '#111827', emissive: '#F59E0B', emissiveIntensity: 0.35, metalness: 0, roughness: 0.5 },
 } as const;
 const k = BOARD.k, Z = (mm: number) => mm * k;
+/** The hand on the machine (plan item P2-2), mm: the height of the peg's head and of the blade's holder off the paper, how far along the blade its target stands (toward mark B, away from the peg), and the radii. */
+const HAND = { pegH: 10, pegR: 4.6, bladeH: 4, bladeAt: 26, bladeR: 6, dead: 6 } as const;
+const pegScene = (): readonly [number, number] => { const p = pivotSession.get().peg; return [Z(p[0]), Z(p[1])]; };
 const LEN = (a: readonly [number, number], b: readonly [number, number]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const ANG = (a: readonly [number, number], b: readonly [number, number]) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 
@@ -108,11 +113,17 @@ function Machine() {
         <mesh geometry={g.rubber}><meshStandardMaterial {...material.rubber} /></mesh>
         <mesh geometry={g.markA}><meshStandardMaterial {...material.markA} /></mesh>
         <group position={[Z(30), 0, 0]}><mesh geometry={g.markB}><meshStandardMaterial {...material.markB} /></mesh></group>
+        {/* an invisible target near the far end of the blade: the pointer's angle about the peg goes to the station's dragTurn, which turns the wiper as its slider does */}
+        <group position={[Z(HAND.bladeAt), 0, Z(HAND.bladeH)]}><TurnGrab frame={root} pivot={pegScene} planeZ={Z(HAND.bladeH)} gripRadius={Z(HAND.bladeR)} deadRadius={Z(HAND.dead)}
+          angle={() => { const s = pivotSession.get(); return turnDeg(s.case) * s.turn; }} onTurn={degrees => pivotSession.set(dragTurn(pivotSession.get(), degrees))} /></group>
       </group>
     </group>
     <group ref={pegG}>
       <mesh geometry={g.pin}><meshStandardMaterial {...material.brass} /></mesh>
       <mesh geometry={g.head}><meshStandardMaterial {...material.brass} /></mesh>
+      {/* an invisible target on the peg's head: the pointer's point on the board goes to the station's setPeg, which keeps whole millimetres and the peg's range, as the two sliders do */}
+      <group position={[0, 0, Z(HAND.pegH)]}><SlideGrab frame={root} planeZ={Z(HAND.pegH)} gripRadius={Z(HAND.pegR)} position={pegScene}
+        onSlide={([x, y]) => pivotSession.set(setPeg(pivotSession.get(), x / k, y / k))} /></group>
     </group>
     {/* guides, in front of everything */}
     <group ref={missA} visible={false}><mesh geometry={g.barMiss} {...flat}><meshStandardMaterial {...material.miss} /></mesh></group>

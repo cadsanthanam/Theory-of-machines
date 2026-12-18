@@ -149,3 +149,67 @@ M06 is registered in the preview build (`REVIEW_AUTHORIZED` now M01 to M06; prev
 ## Plant visit: engine runs on slow devices, Look around, less text — 17 December 2026 (development candidate, preview only)
 
 Owner request (17 December 2026): the engine did not run for them, pan/zoom/rotate like a 3D viewer, and less text. Cause found for the first: Play used a 100 ms frame cap (a device that draws 4 to 10 frames a second ran the machine at a quarter speed or less: measured 12 deg/s against 45 at 1920 by 1080, device scale 2, software WebGL) and stopped itself when the page reported `document.hidden`. One shared clock (`src/shared/plant/usePlayClock.ts`, 250 ms cap, no hidden stop) now drives the engine and shaper Play buttons. The owner's own browser and GPU were not available, so this is the measured cause, not a confirmed match. Look around: `camera.ts` (pure limits and projection), `ViewRig.tsx` (OrbitControls), `ViewTools.tsx`, `viewStore.ts`; chapter SSOT 0.16 (PV3, PV4). Text: title bars and status pills removed, shorter chips and instructions. Tests: `tests/scaffold/camera.test.ts`, `play-clock.test.tsx`, `e2e/plant-look-around.spec.ts`, and the M04 hidden-host Play test.
+
+## Chapter 1 audit, phase 0 truth fixes — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): asked for an audit of all stations and Chapter 1 topics as a master build plan, then "can you proceed with identified enhancements". The audit and plan are in `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (non-normative). Phase 0 of that plan is implemented at commit `0100c56`; everything stays preview-only draft content and no approval or gate changed.
+
+| Plan item | What changed | Evidence |
+|---|---|---|
+| P0-1 (A-01, A-02, A-21) | Station 7 learned line takes its ordering from `ranking()` and says "less and less" only over the last part of the swing (the rate peaks near 45° of handle); the Experiment's dead centre names A, B and C; "moves" for "pulls" | `topics/M07-special-linkages/tests/station.test.ts` |
+| P0-2 (A-04, A-05) | Station 3 beam swing adds the two exact limit poses in closed form: the 60 mm crank shows 125° (exact 124.79°), was 124°. Learned line and Experiment state the general shortest + longest rule | `topics/M03-four-bar/tests/station.test.ts` (two-triangle check to 0.01°) |
+| P0-5, P0-6 (A-03, A-08, A-09, A-10, A-20) | Stations 1, 2, 6 and the double-rocker line say only what is shown; station 2's equation panel bridges the plane count to station 1's count in space | the three `station.test.ts`, `fourbar.spec.ts` |
+| P0-7 (A-17) | A station's Next opens written Solved problems (M01 only), else the next station, else the station map; never a "Draft: not written yet" page. `src/app/plant-visit.ts` `stationExit`, `src/app/StationNext.tsx` | `tests/scaffold/plant-visit.test.ts` (reads each `Lab.tsx`), `plant-visit-entry.spec.ts` |
+| P0-3 (C-03) | The accessibility sweep visits all eight stations with their panels open. It found two faults, both fixed: station 8's three sliders (36 px, now 44 px) and the still-image view, a scrollable region that could not take keyboard focus (now a labelled, focusable region) | `tests/scaffold/e2e/accessibility-sweep.spec.ts` |
+| P0-4 (C-01, C-02) | `Build verified` and `w1-evidence/dist-manifest.json` also record `servedStations`: text at gzip size, binary files at raw size, the shared studio map only for a station with no light map of its own. The 2 MiB cap and its gzip method (master Q2) are unchanged | `tests/bootstrap/station-transfer.test.mjs` |
+| P0-9 (A-16, A-18) | Chapter SSOT 0.22: Oldham circle retagged `[Checked]` (source still open); a `[Verify]` note on the steering symbol | chapter SSOT change log |
+
+Checks run on `0100c56` in a cloud container (Node 24.23.0, Chromium, software WebGL): `npm run check` clean; unit tests 598 passed in preview mode and 598 in production mode; browser suite 200 passed and 1 skipped on the preview build, 50 passed and 151 skipped on the production build; both builds verified. Not run: Firefox, WebKit, real devices, screen readers.
+
+Transfer record of the preview build at `0100c56` (bytes, on top of the entry bundle):
+
+| Station | `gzipStations` (the capped figure) | `servedStations` (record only) |
+|---|---|---|
+| M01, M04 | 1,437,112 | 1,985,549 |
+| M02 | 1,595,245 | 2,169,459 |
+| M03 | 1,265,961 | 1,788,523 |
+| M05 | 1,415,301 | 2,038,231 |
+| M06 | 1,005,624 | 1,297,581 |
+| M07 | 1,018,187 | 1,196,688 |
+| M08 | 948,151 | 1,171,577 |
+
+Both columns count all lazy code (433,255 bytes) as an upper bound; measured by hand for the audit, one station loads about 300,000 bytes of it. With that upper bound the as-served record of M02 is above 2 MiB (2,097,152) and M05 is 97 percent of it; with the measured code M02 is 97 percent. This is the case for plan item P1-1 (ship `.glb` and `.hdr` compressed).
+
+Follow-up on the same day: the first pipeline run of `0100c56` (run 50254039165) failed in the preview job. The station sweep as first written loaded 48 3D scenes, which doubled the load on the two-worker runner (24.0 minutes against 11.5 on the base), and two long M05 station tests ran past the 30 s default (30.5 s and 34.4 s; 15.9 s and 15.7 s on the base). Fixed in the next commit: each station is now loaded once and measured at three widths and in both themes by resizing that page, plus one pass of its still-image view (8 loads, 56 measurements); the four long M05 station tests have the 90 s budget their neighbours already had. The still-image pass fails for every station if the focusable-region fix is removed.
+
+Review finding on `fabe295` (Codex, P2, verified): the 2D four-bar Experiment's length rule said "the shortest link can turn all the way round" also when the learner fixes the shortest link, where that link stands still and the two links joined to it turn (the double-crank the screen then shows). The rule now reads "the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead." (`TryFourBar.tsx`), and the station 3 learned line carries the same qualifier (`station.ts`). The four-bar e2e test now selects the shortest link as the fixed link and reads the rule. Draft wording `[New]`, faculty review pending (F-1).
+
+Observed, not diagnosed: in the 390 px and 320 px sweeps the fourth station opened in one page session (M04) showed the still-image view instead of the 3D stage. The container has software WebGL only, so this says nothing yet about real devices; it is a question for the walk-plan spike (P1-3).
+
+Still open from phase 0: P0-8 (engineering term second in each "Show the ..." panel) waits on faculty items F-2 and F-3. The M09 summary rows for A-01 and A-15 live in pull request 65 (`topics/M09-chapter-summary/summary.ts`) and must be corrected there or after it merges. All wording remains draft, faculty review pending.
+
+Next permissible action: owner review of this pull request; then phase 1 (P1-1 to P1-3) and phase 2 (hands on the machine, station 4 first) of the plan, each as its own pull request into `development`.
+
+## Chapter 1 plan, phase 2: hands on the machine (P2-1, P2-2) — 18 December 2026 (development candidate, preview only)
+
+Owner (18 December 2026): "can you proceed with identified enhancements". Plan items P2-1 and P2-2 of `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md`: the learner takes hold of the moving part on the 3D machine itself, with mouse, pen or finger. Six of the eight stations have it. Draft, preview only; not faculty-reviewed.
+
+| Station | What is taken hold of | Where the value goes |
+|---|---|---|
+| 4 (M04 engine) and 1 (M01, same engine) | The crank pin: the yellow knob under pin letter A (station 1: "the yellow knob") | Each station's own `turnTo` |
+| 3 (M03 beam engine) | The crank pin, pin letter A | `turnTo`; the 60 mm crank stops at its limit under the hand and the stop is recorded |
+| 7 (M07 toggle clamp) | The black rubber grip of the handle | `turnTo`; the handle stays between the stop and fully open |
+| 2 (M02 fixture) | The hand pins: B, and in the five-bar also D | New `dragHand` (short way, whole degrees, a five-bar hand inside its range), then the same `moveHand` as the slider; an impossible reach is refused in the same words |
+| 8 (M08 wiper design) | The peg (placed on the board) and the blade (turned about the peg) | `setPeg`; new `dragTurn`, then the same `setTurn` as the slider, so a full turn by hand counts as a try |
+
+Shared code, `src/shared/plant/`: `drag.ts` (pure arithmetic: ray onto the mechanism plane, angle about a pivot, grab offsets for a turn and for a slide; the store `plantHand`), `PlaneGrab.tsx` (the invisible target: pointer capture, at least 44 px on screen, page scroll held off only while a finger is on the target, stands down while Look around is on), `TurnGrab.tsx` and `SlideGrab` built on it, `HandHint.tsx` (one line over the stage that names the part, gone after the first drag). The scene still solves nothing (X3): every drag ends in the station's own state change, the one its slider calls. The sliders and keys are unchanged and remain the equal route (X9). A grab pauses Play.
+
+Station 6 (M06 drive line) is not done. From the station's camera the input hub is hidden behind the middle disc; the part in reach is the output hub. Turning the output by hand would contradict the station's instruction ("Turn the input shaft and watch the output shaft") and its question. It needs a visible grip on the input side first (a design choice, not made here).
+
+Checks, container only (Chromium with software WebGL): `npm run check` clean; unit tests 613 passed in the preview build and 613 in the production build (15 new: drag arithmetic, `dragHand`, `dragTurn`); e2e 221 passed, 1 skipped in the preview build (11.8 minutes; 25 new tests across the six stations: mouse drag to the station's outcome, the limit or range, Look around takes the drag, touch without page scroll and a target of at least 44 px, keyboard route after a drag) and 50 passed, 172 skipped in the production build. Station sizes after the change (gzip budget method, bytes): M01 and M04 1,441,457; M02 1,599,590; M03 1,270,306; M05 1,419,646; M06 1,009,969; M07 1,022,532; M08 952,496 (cap 2,097,152).
+
+Follow-up on the same day: the first pipeline run with the drag tests (`e41cba1`, run 50268119533) failed in the preview job: five tests that make several drags in a row ran past the 30 second default (30.1 to 31.4 seconds; 17 to 20 seconds in the container). Every pointer move draws a frame, and the shared runner's software WebGL took about 1.8 times as long as the container on the other drag tests of the same run. The seven multi-drag tests now have a 90 second budget, as the long M05 station tests do. Re-run in the container under five workers, which stretched them to 23 to 39 seconds: 50 of 50 passed (all 25 drag tests, twice).
+
+Not claimed: any real device. Touch was exercised through the browser's touch emulation only, so the feel of a finger drag against page scroll on a phone (the risk named in the plan, D.10) is still to be checked on hardware (OI-12). No screen-reader run; Firefox and WebKit not run. On a narrow stage the 44 px targets of station 8's peg and blade can overlap when the peg is near the blade; the nearer target takes the press (not measured on a device). The hint wording is draft `[New]`.
+
+Next permissible action: owner review; then P2-3 (ghosts and traces on request) and P2-4 (tap a part to name it), and station 6 once an input grip is chosen.

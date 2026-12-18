@@ -133,6 +133,7 @@ test('M05 Plant: clicking a part in 3D selects it, names it and says what it doe
  await expect(page.getByTestId('plant-outcome')).toContainText('With the 100 mm crank, cutting takes about 2.0 times as long as the return.');
 });
 test('M05 Plant: keyboard path through the Part list, a change, Undo and Reset station',async({page})=>{
+ test.setTimeout(90000); // many steps in software WebGL: 9 to 16 s alone, 24 to 34 s on a loaded shared runner (pull request 67, run 50254039165), past the 30 s default
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  const pick=page.getByLabel('Part',{exact:true});
@@ -185,6 +186,7 @@ test('M05 Plant poster rung: tapping the schematic picks a part with 44 px targe
  await expect(page.getByRole('button',{name:'Crank 100 mm (start)'})).toHaveAttribute('aria-pressed','true');
 });
 test('M05 Plant: no accessibility violations with a part selected, in 3D and on the poster',async({page})=>{
+ test.setTimeout(90000); // many steps in software WebGL: 9 to 16 s alone, 24 to 34 s on a loaded shared runner (pull request 67, run 50254039165), past the 30 s default
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByLabel('Part',{exact:true}).selectOption('crank');
@@ -198,6 +200,7 @@ test('M05 Plant: no accessibility violations with a part selected, in 3D and on 
 
 // ---- What-if choices on every part (plan phase 2) ----
 test('M05 Plant: every choice of crank, lever, rod and frame gives the model numbers and the three-choice limit holds',async({page})=>{
+ test.setTimeout(90000); // many steps in software WebGL: 9 to 16 s alone, 24 to 34 s on a loaded shared runner (pull request 67, run 50254039165), past the 30 s default
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByText('More',{exact:true}).click();
@@ -220,6 +223,7 @@ test('M05 Plant: every choice of crank, lever, rod and frame gives the model num
  }
 });
 test('M05 Plant: the outcome gives the reason for the part just changed, Undo goes back, and the 2D Experiment keeps the case',async({page})=>{
+ test.setTimeout(90000); // many steps in software WebGL: 9 to 16 s alone, 24 to 34 s on a loaded shared runner (pull request 67, run 50254039165), past the 30 s default
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByLabel('Part',{exact:true}).selectOption('lever');

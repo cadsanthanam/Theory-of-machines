@@ -2,7 +2,8 @@
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Eye, Pause, PanelTop, Play, RotateCcw, Tag } from 'lucide-react';
+import { StationNext } from '../../src/app/StationNext';
+import { Eye, Pause, PanelTop, Play, RotateCcw, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
@@ -95,7 +96,7 @@ const Plant: PlantVisitComponent = () => {
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
       <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>
-      <Link className="primary-link" to="/lab/M05/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
+      <StationNext topicId="M05" />
     </div>
   </section>;
 };

@@ -1,4 +1,4 @@
-import { hasPlantVisit,plantPath } from './course-view';
+import { hasPlantVisit,plantPath,topicPath } from './course-view';
 
 // The visit follows the chapter's eight proposed stations (chapter SSOT PV1, PV8). A station is offered only where a topic
 // declares a Plant visit in its manifest (master U1); every other station is listed as coming, never presented as available.
@@ -19,3 +19,14 @@ export const isAvailable=(s:PlantStation)=>hasPlantVisit(s.topicId);
 export const availableStations=()=>plantStations.filter(isAvailable);
 /** First available station, where the visit starts. Undefined when the build offers no station. */
 export const firstStationPath=()=>{const s=availableStations()[0];return s?stationPath(s):undefined;};
+
+/** Topics whose Solved problems section is written. Every other topic's section still says "Draft: not written yet". Kept truthful by tests/scaffold/plant-visit.test.ts, which reads each topic's Lab.tsx. */
+export const writtenSolve:readonly string[]=['M01'];
+export interface StationExit { readonly label:string; readonly path:string }
+/** Where a station's primary Next goes (audit A-17): the topic's Solved problems where they are written, else the next available station, else the station map.
+ * Never a page that says "not written yet". Interim until the written sections exist (phase 5 of docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md). */
+export function stationExit(topicId:string):StationExit{
+  if(writtenSolve.includes(topicId))return {label:'Next: Solved problems',path:topicPath(topicId,'solve')};
+  const open=availableStations(),i=open.findIndex(s=>s.topicId===topicId),next=i>=0?open[i+1]:undefined,path=next&&stationPath(next);
+  return next&&path?{label:`Next: Station ${next.number}`,path}:{label:'Back to all stations',path:plantMapPath};
+}

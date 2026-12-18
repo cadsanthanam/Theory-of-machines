@@ -16,13 +16,17 @@ test('M03 turning the crank all the way round; each fixed link gives its own sen
   const handle=page.getByLabel('Handle: input angle'),obs=page.getByTestId('observation');
   for(const d of ['0','90','180','270','360']){await handle.fill(d);await expect(handle).toHaveValue(d);}
   await expect(obs).toContainText('shortest link turns all the way round');
-  const expected:Record<string,string>={'1':'Both links on the fixed link turn all the way round','2':'shortest link turns all the way round','3':'only the coupler does','4':'shortest link turns all the way round'};
+  const expected:Record<string,string>={'1':'Both links on the fixed link turn all the way round','2':'shortest link turns all the way round','3':'both only rock to and fro','4':'shortest link turns all the way round'};
   for(const [ground,text] of Object.entries(expected)){
     await page.getByLabel('Fixed link',{exact:true}).selectOption(ground);
     await expect(obs).toHaveText('');
     await page.getByLabel('Handle: input angle').press('ArrowRight');
     await expect(obs).toContainText(text);
   }
+  // With the shortest link fixed, the two links joined to it turn and the shortest link stands still: the length rule must not say the shortest link is the one seen turning.
+  await page.getByLabel('Fixed link',{exact:true}).selectOption('1');
+  await expect(page.getByTestId('fb-class')).toHaveText(/double.crank/i);
+  await expect(page.getByTestId('fb-rule')).toHaveText('If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead.');
 });
 test('M03 a limited input stops at its limit and says so; More shows the length rule',async({page})=>{
   if(mode!=='preview')return;

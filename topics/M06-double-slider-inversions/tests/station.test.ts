@@ -88,7 +88,7 @@ describe('guess and sentences', () => {
     expect(compareLine(0)).toBe('Compared with the 10 mm offset: the circle is gone, and the speed is the same.');
   });
   it('the outcome says what the model gives for each offset', () => {
-    expect(headline(30)).toBe('The output shaft turned exactly as far as the input, all the way round, with the shafts 30 mm apart. The middle disc slid up to 30 mm along each slot, and its centre went twice round a circle 30 mm across for each turn.');
+    expect(headline(30)).toBe('The output shaft turned exactly as far as the input, all the way round, with the shafts 30 mm apart. The middle disc slid up to 30 mm either way along each slot (60 mm end to end), and its centre went twice round a circle 30 mm across for each turn.');
     expect(headline(0)).toContain('did not slide at all');
   });
   it('writes the equation from the same offset', () => {

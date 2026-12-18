@@ -9,6 +9,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Mesh as ThreeMesh } from 'three';
 import type { Group } from 'three';
 import { Backdrop, ShadowFloor, noHit, useBakedCasting, useFootprint } from '../../src/shared/plant/stageParts';
+import { TurnGrab } from '../../src/shared/plant/TurnGrab';
 import { ViewRig } from '../../src/shared/plant/ViewRig';
 import { getGrain } from '../../src/shared/plant/grain';
 import { useRung } from '../../src/shared/plant/rungContext';
@@ -16,7 +17,7 @@ import { barGeometry, bushingGeometry, headGeometry, knobGeometry, markRingGeome
 import { BARS, FIXED_PINS, FIXTURE, HAND_PINS, VIEW, pinLayers, pinTopZ, sceneJoints, HOME } from './fixtureView';
 import type { BarRole } from './fixtureView';
 import { fixtureSession } from './plantStore';
-import { mechanismOf, sharedPinLetters } from './station';
+import { dragHand, mechanismOf, sharedPinLetters } from './station';
 import type { RigId } from './station';
 import castingUrl from './assets/fixture-table.glb?url';
 import castingBaseUrl from './assets/fixture-table-base.jpg?url';
@@ -35,6 +36,8 @@ const material = {
   mark: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5 },
 } as const;
 
+/** The yellow knob on a hand pin (knobGeometry): its middle above the bar face it stands on, and its radius. */
+const KNOB = { mid: 0.3, radius: 0.4 } as const;
 /** Everything that depends on the rig: bars, bushings, pins, spacers, knobs. Poses are applied every frame from the store. */
 function Rig({ rig }: { rig: RigId }) {
   const defs = BARS[rig], root = useRef<Group>(null), bars = useRef<(Group | null)[]>([]), pins = useRef<Record<string, Group | null>>({}), rings = useRef<Record<string, Group | null>>({});
@@ -61,7 +64,9 @@ function Rig({ rig }: { rig: RigId }) {
       if (prev !== null && lo - prev > 0.12) spacers.push([prev, lo]);
       prev = hi;
     }
-    return { id, shaft: shaftGeometry(bottom, top + 0.03), head: HAND_PINS[rig].includes(id) ? knobGeometry(top) : headGeometry(top), spacers: spacers.map(([a, b]) => spacerGeometry(a, b)), hand: HAND_PINS[rig].includes(id) };
+    // A hand pin carries the yellow knob. Its hand is the slider of the same number, and it turns about the fixed pin of the same number (B about A; in the five-bar also D about E).
+    const hand = HAND_PINS[rig].indexOf(id), about = hand < 0 ? undefined : start[FIXED_PINS[rig][hand]!];
+    return { id, top, shaft: shaftGeometry(bottom, top + 0.03), head: hand >= 0 ? knobGeometry(top) : headGeometry(top), spacers: spacers.map(([a, b]) => spacerGeometry(a, b)), hand, about };
   }), [rig, joints]);
   useEffect(() => () => { [...barG, bushG, ringG].forEach(g => g.dispose()); pinParts.forEach(p => { p.shaft.dispose(); p.head.dispose(); p.spacers.forEach(g => g.dispose()); }); }, [barG, bushG, ringG, pinParts]);
   useEffect(() => {
@@ -90,7 +95,11 @@ function Rig({ rig }: { rig: RigId }) {
     </group>)}
     {pinParts.map(p => <group key={p.id} ref={n => { pins.current[p.id] = n; }}>
       <mesh geometry={p.shaft}><meshStandardMaterial {...material.steel} /></mesh>
-      <mesh geometry={p.head}><meshStandardMaterial {...(p.hand ? material.knob : material.steel)} /></mesh>
+      <mesh geometry={p.head}><meshStandardMaterial {...(p.hand >= 0 ? material.knob : material.steel)} /></mesh>
+      {/* the hand on the machine (plan item P2-2): an invisible target on the knob. The pointer's angle about the fixed pin goes to the station's dragHand,
+          which moves the hand as its slider does and refuses a reach the bars cannot make. */}
+      {p.hand >= 0 && p.about && <group position={[0, 0, p.top + KNOB.mid]}><TurnGrab frame={root} pivot={[p.about[0], p.about[1]]} planeZ={p.top + KNOB.mid} gripRadius={KNOB.radius} deadRadius={0.5}
+        angle={() => { const s = fixtureSession.get(); return s.values[s.rig][p.hand] ?? 0; }} onTurn={degrees => fixtureSession.set(dragHand(fixtureSession.get(), p.hand, degrees))} /></group>}
       {p.spacers.map((g, k) => <mesh key={k} geometry={g}><meshStandardMaterial {...material.steel} /></mesh>)}
     </group>)}
     {joints.map(id => <group key={'ring' + id} ref={n => { rings.current[id] = n; }} visible={false}><mesh geometry={ringG} raycast={noHit}><meshStandardMaterial {...material.mark} /></mesh></group>)}

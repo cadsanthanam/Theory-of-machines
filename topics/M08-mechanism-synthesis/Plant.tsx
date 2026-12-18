@@ -1,13 +1,15 @@
 // M08 Plant visit: station 8, the wiper design fixture (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
 // The learner guesses how many peg positions can carry the wiper blade to its second position, moves the peg, swings the wiper, reads how far each mark missed, and finds the one
 // peg where both land: the crossing of the two centre lines. The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
+import { StationNext } from '../../src/app/StationNext';
+import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
+import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
 import environmentUrl from './assets/pivot-office.hdr?url';
@@ -30,6 +32,8 @@ const Plant: PlantVisitComponent = () => {
   const [panelOpen, setPanelOpen] = useState(true), [labelsOn, setLabelsOn] = useState(true); // display only: the learner clears the view of the machine
   const host = useRef<HTMLDivElement>(null);
   const apply = (patch: Partial<typeof snap>) => store.set(patch);
+  // A hand on the peg or the blade takes over from the swing, as the sliders do.
+  useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   // Constant-speed swing; every step goes through setTurn, so playing counts like dragging. It stops at the full turn.
   usePlayClock(playing, seconds => { const s = store.get(), t = Math.min(1, s.turn + seconds / SWING_SECONDS); store.set(setTurn(s, t)); if (t >= 1) setPlaying(false); });
   const swing = () => { if (playing) { setPlaying(false); return; } if (snap.turn >= 0.999) apply({ turn: 0 }); setPlaying(true); };
@@ -88,7 +92,7 @@ const Plant: PlantVisitComponent = () => {
       <Button onClick={() => { setPlaying(false); resetStation(store); }}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(v => !v)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
-      <Link className="primary-link" to="/lab/M08/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
+      <StationNext topicId="M08" />
     </div>
   </section>;
 };
