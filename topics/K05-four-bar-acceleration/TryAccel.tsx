@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K05 Experiment, activities 1 and 2 of the topic SSOT 3.2: "A steady crank still accelerates" and "Two parts at the rocker end"; activity 3 is TryBuild.tsx.
 // One stage, one instruction, one handle, one observation after an action (X1, KF12). Every number comes from model.ts through view.ts;
 // this file draws and times and solves nothing. The crank hook is the shared Chapter 2 one.
@@ -19,7 +20,7 @@ type Step = 1 | 2 | 3;
 
 export function TryAccel() {
   const [step, setStep] = useState<Step>(1), [omega, setOmega] = useState(OMEGA), [sum, setSum] = useState(false), [twiceDone, setTwiceDone] = useState(false);
-  const crank = useCrank({ startDeg: START_1, playDegPerS: playRate(omega), stageW: STAGE.w });
+  const crank = useCrank({ startDeg: initialAngle('K05',START_1), playDegPerS: playRate(omega), stageW: STAGE.w });
   const { deg, playing, touched, px, svg } = crank;
   const scale = useMemo(() => (step === 1 ? scale1() : scale2()), [step]), u = 1 / px;
   const pose = poseAt(deg) ?? poseAt(Math.round(deg)) ?? poseAt(START_1)!, a = at(deg, omega), valid = a.status === 'valid';

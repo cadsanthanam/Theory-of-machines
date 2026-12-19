@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K04 Experiment activity 1 (task K04-A001): "Speed from the still point". A wheel rolls without slip; its contact point is still, and every other point
 // moves at the wheel's turning speed times its distance from it. One stage, one handle (the slider that rolls the wheel), one action (X1, KF12).
 // Every number comes from model.ts through view.ts; this file draws and solves nothing.
@@ -13,7 +14,7 @@ import { INSTRUCTION_1, MEASURE_LABEL, ROLL_MAX, ROLL_MIN, STAGE_W, STILL_SENTEN
 const R = WHEEL_R * 1000;
 
 export function TryWheel({ onNext }: { onNext: () => void }) {
-  const [phi, setPhi] = useState(0), [touched, setTouched] = useState(false), [measured, setMeasured] = useState(false), [px, setPx] = useState(1);
+  const [phi, setPhi] = useState(()=>initialAngle('K04',0)), [touched, setTouched] = useState(false), [measured, setMeasured] = useState(false), [px, setPx] = useState(1);
   const svg = useRef<SVGSVGElement | null>(null);
   useEffect(() => {
     const node = svg.current;

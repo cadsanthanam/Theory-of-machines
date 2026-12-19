@@ -1,3 +1,4 @@
+import { diagram } from '../../src/shared/learning/drawing';
 // K05 written sections: Solved problems (K05-W1, W2, P1, P2) and Assessment items (K05-T1 to T8) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against and every number in a worked step is computed here from the K05 model (model.ts); tests/content.test.ts compares them
 // with the values printed in the SSOT (reference script). Open assembly (rocker above the frame line); counter-clockwise is positive (KV6). Wording is draft [New], no faculty review.
@@ -19,10 +20,16 @@ const fields = (s: ReturnType<typeof solve>): Problem['fields'] => [
   num('aA', 'Acceleration of the crank pin', 'm/s²', s.aA, dec3(s.aA)), num('aBn', 'Part of a_B toward the rocker pivot', 'm/s²', s.aBn, 2), num('aBt', 'Part of a_B along the rocker end\'s path', 'm/s²', s.aBt, dec3(s.aBt)),
   num('aB', 'Acceleration of the rocker end B', 'm/s²', s.aB, dec3(s.aB)), num('alpha3', 'Angular acceleration of the coupler' + SIGNED, 'rad/s²', s.alpha3, dec3(s.alpha3)), num('alpha4', 'Angular acceleration of the rocker' + SIGNED, 'rad/s²', s.alpha4, dec3(s.alpha4))];
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s²',
+ ['Crank pin A',r.a.aA!,'Include the inward and any prescribed tangential part.'],
+ ['Coupler normal',r.a.aBAn!,'Point along the coupler toward A.'],
+ ['Coupler tangent',r.a.aBAt!,'At right angles to the coupler, close at the rocker arrow.'],
+ ['Rocker normal',r.a.aBn!,'Start at the pole and point inward. At rest this part is zero.',true],
+ ['Rocker tangent',r.a.aBt!,'Close the polygon across the rocker.']);
 function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega: number, alpha: number): Problem {
   const s = solve(rig, thetaDeg, omega, alpha), [a, b, c] = rig, m = (mm: number) => f(mm / 1000, 3), stopped = s.omega4 === 0 || Math.abs(s.omega4) < 1e-9;
   const crank = alpha === 0 ? [`The crank pin: a_A = ω2² × O2A = ${f(omega, 2)}² × ${m(a)} = ${f(s.aA, 2)} m/s², toward the crank pivot.`] : [`The crank pin has a part ω2² × O2A = ${f(s.aAn, 2)} toward the pivot, and a part α2 × O2A along its path.`, `Together a_A = ${f(s.aA, 2)} m/s².`];
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: fields(s),
+  return { diagram:plan(s), id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: fields(s),
     methods: [
       { name: 'By construction', steps: [
         `First find the velocities: ω3 = ${f(Math.abs(s.omega3), 2)} and ω4 = ${f(Math.abs(s.omega4), 2)} rad/s.`,
@@ -42,7 +49,7 @@ function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg:
 }
 function practice(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega: number, alpha: number, hint: string): Problem {
   const s = solve(rig, thetaDeg, omega, alpha);
-  return { id, kind: 'practice', prompt, given, hint, fields: fields(s),
+  return { diagram:plan(s), id, kind: 'practice', prompt, given, hint, fields: fields(s),
     slip: 'Find the velocities first: both ω3 and ω4 are needed. Then check each part of a_B and its direction.',
     explanation: `The model gives a_B = ${f(s.aB, dec3(s.aB))} m/s², α3 = ${f(s.alpha3, dec3(s.alpha3))} and α4 = ${f(s.alpha4, dec3(s.alpha4))} rad/s².` };
 }
@@ -58,7 +65,7 @@ export const solved: readonly Problem[] = [W1, W2, P1, P2];
 
 const t1n = 12 * 12 * 0.045, t1t = 30 * 0.045, t1 = Math.hypot(t1n, t1t), t2n = 5 * 5 * 0.12, t2t = 8 * 0.12;
 const t5 = solve([35, 90, 75, 100], 60, 10), t6 = solve([45, 110, 85, 120], 200, 6), p90 = solve([30, 60, 70, 80], 90, 10);
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K05-T1', 'LO1', 'A crank 45 mm long turns at 12 rad/s and is speeding up at 30 rad/s². Give the part of the pin\'s acceleration toward the pivot, the part along its path, and the size of the whole.',
     [num('n', 'Part toward the pivot', 'm/s²', t1n, 2), num('t', 'Part along the path', 'm/s²', t1t, 2), num('a', 'The whole acceleration', 'm/s²', t1, 2)],
     'Both parts exist when the crank is both turning and speeding up. The whole is the square root of the sum of their squares.', `ω² r = ${f(t1n, 2)} m/s² and α r = ${f(t1t, 2)} m/s², so the whole is ${f(t1, 2)} m/s².`),
@@ -84,4 +91,9 @@ export const items: readonly Problem[] = [
     [choice('which', 'The true statement', ['Every acceleration, and α3 and α4, becomes 9 times as large.', 'Every acceleration becomes 3 times as large.', 'Only a_A changes.'], 0)],
     'Each term of the acceleration equations holds a speed squared.', 'Every acceleration and angular acceleration grows with the square of the speed: 3² = 9.')
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find. The drawing tool is in activity 3 of the Experiment.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K05-T5': plan(t5),
+  'K05-T6': plan(t6)
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

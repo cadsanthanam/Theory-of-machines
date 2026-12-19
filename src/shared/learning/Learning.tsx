@@ -1,3 +1,4 @@
+import { Drawing,resetDrawings } from './Board';
 // The written sections of a Chapter 2 topic: Solved problems (worked examples, practice) and Assessment (unseen items, free retry).
 // One component set for all topics; each topic supplies its problems as data (content.ts) and the numbers come from the topic's model, checked by that topic's tests.
 // Answers are marked by grade.ts (KC4). Drafts live in a session store keyed by problem id, so opening another section (the Experiment, to use the drawing tool) and coming back keeps them (master U8). Nothing is saved beyond the page: a reload starts the sections again (no account, no record).
@@ -15,7 +16,7 @@ const session = new Map<string, Draft>();
 const draftOf = (id: string): Draft => session.get(id) ?? {};
 const keep = (id: string, patch: Draft) => { session.set(id, { ...draftOf(id), ...patch }); };
 /** Forget every draft (tests, and a learner who starts over). */
-export function resetLearningSession(): void { session.clear(); }
+export function resetLearningSession(): void { session.clear(); resetDrawings(); }
 
 const FEEDBACK: Record<Mark, string> = { right: 'right', wrong: 'check this one', empty: 'needs an answer', 'not-a-number': 'enter a number' };
 
@@ -69,6 +70,7 @@ export function ProblemCard({ p, number, onResult }: { p: Problem; number: numbe
     <h3 id={`${p.id}-h`}>{label} {number}</h3>
     <p className="lrn-prompt">{p.prompt}</p>
     {p.given && p.given.length ? <ul className="lrn-given" aria-label="Given">{p.given.map((g, i) => <li key={i}>{g}</li>)}</ul> : null}
+    <Drawing p={p}/>
     {p.kind === 'worked' ? <Worked p={p} /> : <Answerable p={p} {...(onResult ? { onResult } : {})} />}
   </article>;
 }

@@ -1,9 +1,11 @@
+import type { Diagram } from './drawing';
 import type { Field } from './grade';
 
 /** One method of solving a worked example: a short list of steps, each one sentence of at most 20 words (KF3). */
 export interface Method { readonly name: string; readonly steps: readonly string[] }
 
 export interface Problem {
+  readonly diagram?: Diagram;
   /** Stable id of the topic SSOT (K01-W1, K01-P2, K01-T3). */
   readonly id: string;
   readonly kind: 'worked' | 'practice' | 'item';

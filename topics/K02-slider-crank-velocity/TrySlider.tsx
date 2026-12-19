@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K02 Experiment, activities 1 and 2 of the topic SSOT 3.2: "Watch the piston's speed" and "Why faster than the pin"; activity 3 is TryBuild.tsx.
 // One stage, one instruction, one handle, one observation after an action (X1, KF12). Every number comes from model.ts through view.ts;
 // this file draws and times and solves nothing. The crank hooks and the collect animation are the shared Chapter 2 ones.
@@ -19,7 +20,7 @@ type Step = 1 | 2 | 3;
 
 export function TrySlider() {
   const [step, setStep] = useState<Step>(1);
-  const crank = useCrank({ startDeg: START_DEG, playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w }), col = useCollect();
+  const crank = useCrank({ startDeg: initialAngle('K02',START_DEG), playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w }), col = useCollect();
   const { deg, playing, touched, px, svg } = crank;
   const scale = useMemo(() => stageScale(), []), u = 1 / px, fs = 13 * u;
   const pose = poseAt(deg) ?? poseAt(Math.round(deg)) ?? poseAt(START_DEG)!, v = at(deg);

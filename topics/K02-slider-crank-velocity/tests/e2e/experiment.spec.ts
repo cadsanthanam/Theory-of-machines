@@ -91,10 +91,10 @@ test('K02 activity 2: away from the fastest position the observation follows the
   await expect(page.getByTestId('vel-observation')).toContainText("the slider's side is longer than the pin's: 4.16 against 4.00 m/s");
 });
 
-test('K02 other sections say they are not written yet instead of inventing content', async ({ page }) => {
+test('K02 opens the full concepts lesson', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/K02/concepts');
-  await expect(page.getByText('Draft: not written yet')).toBeVisible();
+  await expect(page.locator('[data-concept]')).toHaveCount(6);
 });
 
 test('K02 nothing drawn on the stage is clipped at the narrowest width (320 px), and there is no horizontal scroll', async ({ page }) => {

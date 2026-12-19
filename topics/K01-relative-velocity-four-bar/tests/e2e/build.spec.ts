@@ -152,3 +152,14 @@ test('K01 activity 3: after the last hint rung, Undo to an earlier step starts t
   await page.getByTestId('build-hint-button').click();
   await expect(page.getByTestId('build-hint')).toHaveText('Seen from A, the end B can only swing round A, so it moves at right angles to the rod.');
 });
+
+test('K01 drag from the pole chooses the same perpendicular as the form and waits for Draw', async ({page})=>{
+ if(mode!=='preview')return;
+ const svg=page.getByTestId('build-stage');await svg.scrollIntoViewIfNeeded();
+ const p=await svg.evaluate((el:SVGSVGElement)=>{const p=new DOMPoint(235,-20).matrixTransform(el.getScreenCTM()!);return [p.x,p.y] as const});
+ await page.mouse.move(...p);await page.mouse.down();await page.mouse.move(p[0]-66,p[1],{steps:6});await page.mouse.up();
+ await expect(page.getByTestId('build-link')).toHaveValue('crank');
+ await expect(page.getByTestId('build-relation')).toHaveValue('perpendicular');
+ await expect(page.getByTestId('try-build')).toHaveAttribute('data-step','0');
+ await page.getByTestId('build-draw').click();await expect(page.getByTestId('try-build')).toHaveAttribute('data-step','1');
+});

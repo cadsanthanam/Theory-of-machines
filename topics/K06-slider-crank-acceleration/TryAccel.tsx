@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K06 Experiment, activities 1 to 3 of the topic SSOT 3.2: "The piston's acceleration through a turn", "The two parts at each stop" and
 // "Short formula against exact". One stage, one instruction, one handle, one observation after an action (X1, KF12). Every number comes
 // from model.ts through view.ts; this file draws and times and solves nothing. The crank hooks and the collect animation are the shared ones.
@@ -20,7 +21,7 @@ type Step = 1 | 2 | 3;
 
 export function TryAccel() {
   const [step, setStep] = useState<Step>(1), [rod, setRod] = useState<number>(L_MM);
-  const crank = useCrank({ startDeg: START_DEG, playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w }), col = useCollect();
+  const crank = useCrank({ startDeg: initialAngle('K06',START_DEG), playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w }), col = useCollect();
   const { deg, playing, touched, px, svg } = crank;
   const l = step === 3 ? rod : L_MM, scale = useMemo(() => (step === 3 ? rodsScale() : stageScale()), [step]), u = 1 / px, fs = 13 * u;
   const pose = poseAt(deg, l) ?? poseAt(Math.round(deg), l) ?? poseAt(START_DEG, l)!, a = at(deg, l), vel = velocitiesAt(R_MM, l, deg * DEG, OMEGA);

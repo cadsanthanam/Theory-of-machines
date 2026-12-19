@@ -135,13 +135,47 @@ export function BuildActivity({ spec }: { spec: BuildSpec }) {
   const names = Object.keys(c.points), farPoint = names.some((k) => k !== 'o' && !inside(S(c.points[k]!)));
   const placed = names.filter((k) => !farPoint || inside(S(c.points[k]!)));
   const hintOn = hint?.link ? 'on' : undefined;
+  // A pointer stroke chooses a direction from the same catalogue as the form.
+  // Snap to the closest legal direction, including incorrect ones, without committing it.
+  const grab=useRef<{id:number;name:string;from:Vec}|null>(null);
+  const local=(e:React.PointerEvent<SVGSVGElement>)=>{
+    const matrix=e.currentTarget.getScreenCTM();
+    if(!matrix)return null;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+    return [p.x,p.y] as Vec;
+  };
+  const begin=(e:React.PointerEvent<SVGSVGElement>)=>{
+    const pos=local(e);
+    if(!pos||!step||step.tool==='cross'||!e.isPrimary)return;
+    const candidates=step.vector?[step.vector.from]:names;
+    const hits=candidates.map(name=>({name,from:S(c.points[name]!)})).map(a=>({...a,d:Math.hypot(pos[0]-a.from[0],pos[1]-a.from[1])})).sort((a,b)=>a.d-b.d);
+    const hit=hits[0];
+    if(!hit||hit.d>27*u)return;
+    grab.current={id:e.pointerId,name:hit.name,from:hit.from};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const drag=(e:React.PointerEvent<SVGSVGElement>)=>{
+    const g=grab.current,pos=local(e);
+    if(!pos||!g||e.pointerId!==g.id||!step)return;
+    const x=pos[0]-g.from[0],y=g.from[1]-pos[1];
+    if(Math.hypot(x,y)<7*u)return;
+    const options=spec.links.flatMap(l=>(['parallel','perpendicular'] as const).map(rel=>{
+      const v=directionFor(l,rel,1),dot=x*v[0]+y*v[1];
+      return {l,rel,dot};
+    })).sort((a,b)=>Math.abs(b.dot)-Math.abs(a.dot));
+    const best=options[0];if(!best)return;
+    setLink(best.l.id);setRelation(best.rel);
+    if(step.tool==='line')setThrough(g.name);
+    else setSense(best.dot>=0?'1':'-1');
+    setRefusal('');
+  };
   const hasCompare = spec.steps.length > 0 && c.items.length >= N;
 
   return <section className="try-velocity try-build" data-testid="try-build" aria-label="Build the diagram" data-step={n}>
     <p className="vel-step" data-testid="vel-step">{spec.stepLabel}</p>
     <p className="vel-instruction" data-testid="build-caption">{step ? step.caption : spec.doneCaption}</p>
     <p className="vel-badge" data-testid="vel-badge" role="status">{spec.badge}</p>
-    <svg ref={svg} className="vel-stage" viewBox={`${stage.x} ${stage.y} ${stage.w} ${stage.h}`} role="img" data-testid="build-stage" data-ready="true"
+    <svg ref={svg} className="vel-stage" onPointerDown={begin} onPointerMove={drag} onPointerUp={e=>{drag(e);grab.current=null}} onLostPointerCapture={()=>{grab.current=null}} onPointerCancel={()=>{grab.current=null}} viewBox={`${stage.x} ${stage.y} ${stage.w} ${stage.h}`} role="img" data-testid="build-stage" data-ready="true"
       aria-label={spec.ariaStage(itemsText.length ? 'So far: ' + itemsText.join(' ') : 'Nothing is drawn yet.')}>
       <rect x={stage.x} y={stage.y} width={stage.w} height={stage.h} fill="var(--stage)" />
       {spec.rig({ u, px, highlight: hint?.link ?? undefined })}
@@ -166,7 +200,8 @@ export function BuildActivity({ spec }: { spec: BuildSpec }) {
     </svg>
     <p className="vel-note" data-testid="vel-note">{spec.note}</p>
 
-    {step ? <form className="build-tool" data-testid="build-tool" data-tool={step.tool} onSubmit={(e) => { e.preventDefault(); draw(); }} aria-label="Drawing tool">
+     {step&&step.tool!=='cross'&&<p className="vel-note">Drag from a diagram point to preview a link direction, or use the form. Check your choice before drawing.</p>}
+    {step ? <form className="build-tool"  data-testid="build-tool" data-tool={step.tool} onSubmit={(e) => { e.preventDefault(); draw(); }} aria-label="Drawing tool">
       {step.tool === 'vector' && step.vector ? <p className="build-from">Starts at <strong>{step.vector.from}</strong>. {step.vector.sizeText}</p> : null}
       {step.tool === 'line' ? <label>Passes through
         <select value={through} onChange={(e) => setThrough(e.target.value)} data-testid="build-through"><option value="">Choose a point</option>{names.map((p) => <option key={p} value={p}>{p}</option>)}</select></label> : null}

@@ -32,6 +32,6 @@ it('adds a Plant visit link after Experiment only where a station is declared',(
   expect(seven.map(d=>d.key)).toEqual(['intro','concepts','experiment','plant','solve','assessment','summary']);
   expect(seven[3]).toEqual({key:'plant',label:'Plant visit',path:'/lab/M05/experiment?sub=plant'});
   expect(plantPath('M05')).toBe(seven[3]!.path);
-  // Only the owner-authorised pilot station exists, and only in the preview build.
-  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08']:[]);
+  // Eight machines and seven strobe benches, all confined to preview.
+  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07']:[]);
 });
