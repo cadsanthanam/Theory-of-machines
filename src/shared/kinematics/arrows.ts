@@ -59,6 +59,15 @@ export const lengthOf = (v: Vec): number => Math.hypot(v[0], v[1]);
 /** Rounded as KV7 shows speeds: two decimals in m/s. */
 export const formatSpeed = (v: number): string => (Math.abs(v) < 0.005 ? '0.00' : Math.abs(v).toFixed(2));
 
+/** KV7: accelerations in m/s² to three significant figures below 1000 and to the whole number from 1000 up; a value that rounds to nothing at this size is 0. */
+export const formatAccel = (v: number): string => {
+  const a = Math.abs(v);
+  if (a < 0.005) return '0';
+  return a >= 999.5 ? Math.round(a).toString() : a.toPrecision(3); // 999.5 up would round to 1.00e+3 at three figures
+};
+/** The text of a vector's value as the kit prints it: speeds for velocity arrows, accelerations for every other kind. */
+export const formatFor = (kind: ArrowKind, v: number): string => (kind === 'v' ? formatSpeed(v) : formatAccel(v));
+
 export type ArrowShape = 'arrow' | 'zero' | 'chip';
 
 /** KV3 and KV1: a vector that shows as 0.00 is a ring with a zero; a drawn length under 8 screen pixels is a chip; else an arrow. */
