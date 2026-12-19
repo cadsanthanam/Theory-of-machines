@@ -64,6 +64,13 @@ test('K04 activity 2: a line drawn parallel to the pin velocity is drawn as chos
   await expect(t(page, 'build-faint')).toHaveCount(1); await expect(t(page, 'build-hint-button')).toBeDisabled();
 });
 
+test('K04 activity 2 at 60 degrees: two parallel lines from a wrong choice are not called a rod that is not turning (review finding)', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await t(page, 'vel-next').first().click();
+  await line(page, 'A', 'vB'); await line(page, 'B', 'vB'); await t(page, 'build-draw').click(); // both lines across the stroke: parallel
+  await expect(t(page, 'build-state')).toHaveText('Your two lines are parallel, so they never cross. Check the direction you chose for each line.');
+});
+
 test('K04 activity 2 at 90 degrees: the two lines are parallel and the tool says the rod is not turning', async ({ page }) => {
   if (mode !== 'preview') return;
   await t(page, 'vel-next').first().click();

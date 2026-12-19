@@ -51,9 +51,13 @@ export const BAR_MAX = 5;
 /** Observation of activity 1 (K02-A001), shown after the first move. */
 export const OBSERVATION_1 = 'The piston stops at both ends of its stroke. The crank pin never changes speed.';
 /** Observation of activity 2 (K02-A002): the sentences are cut to the sentence limit of KF3; numbers from the model at 75 degrees. */
-export function observation2(): string {
-  const v = velocitiesAt(R_MM, L_MM, FAST_DEG * DEG, OMEGA);
-  return `In the triangle the slider's side is longer than the pin's: ${formatSpeed(lengthOf(v.vB!))} against ${formatSpeed(lengthOf(v.vA!))} m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.`;
+/** Observation of activity 2 (K02-A002), from the model at the crank angle shown (default: the fastest piston, 75 degrees). The "slider's side is longer" explanation is given only where it is true. */
+export function observation2(deg: number = FAST_DEG): string {
+  const v = velocitiesAt(R_MM, L_MM, deg * DEG, OMEGA);
+  if (v.status !== 'valid') return '';
+  const slider = lengthOf(v.vB!), pin = lengthOf(v.vA!);
+  if (slider > pin) return `In the triangle the slider's side is longer than the pin's: ${formatSpeed(slider)} against ${formatSpeed(pin)} m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.`;
+  return `In the triangle the slider's side is ${formatSpeed(slider)} m/s and the pin's is ${formatSpeed(pin)} m/s. Turn the crank to about ${FAST_DEG}° to see the slider's side the longer.`;
 }
 
 /** Exact sentences of the special states (topic SSOT 4). */
