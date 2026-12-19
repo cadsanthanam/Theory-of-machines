@@ -54,10 +54,12 @@ const Plant: PlantVisitComponent = () => {
     <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M06/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
+  const driveControl = <label className="try-handle"><span className="drive-hand-name">Handle: input shaft angle</span>
+          <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: input shaft angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>;
   return <section className="try-drive" data-testid="plant-station" aria-label="Drive line station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Drive line: input hub, middle disc and output hub" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<DriveOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Drive line: input hub, middle disc and output hub" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<DriveOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the offset</p>
         <div className="drive-offsets" role="group" aria-label="Change the offset">
@@ -67,8 +69,7 @@ const Plant: PlantVisitComponent = () => {
         <div className="drive-guess" role="group" aria-label="Your guess, optional">
           {GUESSES.map(g => <Button key={g} aria-pressed={rec.guess === g} disabled={tested} tone={rec.guess === g ? 'primary' : 'secondary'} onClick={() => apply(setGuess(snap, g))}>{guessLabel(g)}</Button>)}
         </div>
-        <label className="try-handle"><span className="drive-hand-name">Handle: input shaft angle</span>
-          <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: input shaft angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>
+        {driveControl}
         <p className="drive-readout" data-testid="plant-readout">{readout(snap.deg)}</p>
         <div className="drive-test-row"><Button tone="primary" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="drive-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
       </FloatingPanel>

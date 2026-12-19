@@ -45,7 +45,10 @@ function JointMarker() {
   </>;
 }
 
+// Display envelope for orbit and fit, in the local machine frame. Includes clearance for moving parts.
+const inspectionBox = { centre: [0, 7.15, 0], halfSize: [8.75, 7.25, 2.75] } as const;
+
 export default function PlantScene() {
   useRung(); // the rung changes the lighting the stage supplies
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={feed}><JointMarker /></Engine></>;
+  return <><ViewRig home={HOME} box={inspectionBox} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={feed}><JointMarker /></Engine></>;
 }

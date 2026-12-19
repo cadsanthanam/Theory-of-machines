@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply, start } from '../../../src/shared/construction/construction';
 import type { Action, History } from '../../../src/shared/construction/construction';
-import { REFUSAL, compare, describeItems, expected, firstWrong, hintFor, hintStep, kit, readings, solution, solved } from '../build';
+import { REFUSAL, WRONG_PARALLEL, compare, describeItems, expected, firstWrong, hintFor, hintStep, kit, readings, refusalFor, solution, solved } from '../build';
 import { START_POINTS } from '../build';
 import { engineCentres } from '../model';
 
@@ -39,7 +39,7 @@ describe('K04 activity 2 at 60 degrees: the target comes from the model', () => 
     expect(hintFor(k, 1, 2)).toEqual({ text: k.steps[1]!.hints.tool, link: 'vB', faint: false }); expect(hintFor(k, 1, 3)).toEqual({ text: k.steps[1]!.hints.shown, link: 'vB', faint: true });
   });
   it('no sentence is longer than 20 words, and none speaks of force', () => {
-    const texts = [...k.steps.flatMap((s) => [s.caption, s.hints.plain, s.hints.tool, s.hints.shown]), REFUSAL['parallel']!];
+    const texts = [...k.steps.flatMap((s) => [s.caption, s.hints.plain, s.hints.tool, s.hints.shown]), REFUSAL['parallel']!, WRONG_PARALLEL];
     for (const x of texts) for (const s of sentences(x)) expect(words(s), s).toBeLessThanOrEqual(20);
     expect(texts.join(' ')).not.toMatch(/\bforce|torque|mass\b/i);
     expect(describeItems(c, k)).toHaveLength(3);
@@ -56,4 +56,14 @@ describe('K04 activity 2 at 90 degrees: the lines are parallel, the rod is not t
     expect(REFUSAL['parallel']).toBe('Your two lines are parallel. They never cross: the rod is not turning at this instant.');
   });
   it('the exact omega3 is zero and the piston speed is the pin speed, 4.00 m/s (K02)', () => { expect(Math.abs(k.target.omega3)).toBeLessThan(1e-12); expect(Math.abs(k.target.vBVec[0])).toBeCloseTo(4, 9); });
+});
+
+describe('K04 the parallel refusal says what is true (review finding)', () => {
+  it('at 60 degrees, where the model has a still point, parallel lines come from a wrong choice and the tool does not say the rod is not turning', () => {
+    expect(refusalFor(kit(60))['parallel']).toBe(WRONG_PARALLEL); expect(WRONG_PARALLEL).not.toContain('not turning');
+    expect(kit(60).target.I13).not.toBeNull();
+  });
+  it('at 90 degrees the lines are truly parallel and the rod is not turning, so the physical sentence is used', () => {
+    expect(kit(90).target.I13).toBeNull(); expect(refusalFor(kit(90))['parallel']).toBe(REFUSAL['parallel']);
+  });
 });

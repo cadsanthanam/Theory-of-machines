@@ -120,8 +120,11 @@ function Table() {
   </group>;
 }
 
+// Display envelope for orbit and fit, in the local machine frame. Includes clearance for moving parts.
+const inspectionBox = { centre: [3, 8.6, 0], halfSize: [8.4, 8.7, 3.5] } as const;
+
 export default function PlantScene() {
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
   // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Table /></>;
+  return <><ViewRig home={HOME} box={inspectionBox} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Table /></>;
 }

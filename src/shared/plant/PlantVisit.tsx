@@ -1,8 +1,11 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { Component, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { lowerRung, rungLabels, rungOrder, startingRung, webgl2Available } from './rungs';
 import type { Rung } from './rungs';
 import type { PlantSetting } from './contract';
+import { InspectionRoute } from './inspectionRoute';
+import { inspect, inspection } from './inspection';
+import { InspectionTools } from './InspectionTools';
 import { ViewTools } from './ViewTools';
 import { frameLine, plantFrames, showFrameReadout } from './frameStats';
 import { plantPick } from './partPick';
@@ -33,6 +36,8 @@ export interface PlantVisitShellProps {
   /** Lazy module whose default export renders the station's machine inside the shared stage. */
   loadScene: () => Promise<{ default: ComponentType }>;
   playing: boolean;
+  drive?: ReactNode;
+  onPlay?: () => void;
   /** Optional station content for the shared More disclosure (numbers, links). */
   more?: ReactNode;
   /** The station's lighting, matched to its rendered backdrop. */
@@ -40,8 +45,9 @@ export interface PlantVisitShellProps {
   /** Drawn over the 3D stage on the Full and Lighter rungs only (labels, title bar); the Poster rung has its own content. */
   overlay?: ReactNode;
 }
-export function PlantVisitShell({ title, poster, loadScene, playing, more, setting, overlay }: PlantVisitShellProps) {
+export function PlantVisitShell({ title, poster, loadScene, playing, onPlay, drive, more, setting, overlay }: PlantVisitShellProps) {
   const [rung, setRung] = useState<Rung>(() => startingRung(webgl2Available()));
+  const direct = useContext(InspectionRoute)?.direct;
   const [notice, setNotice] = useState('');
   const [attempt, setAttempt] = useState(0);
   // Both lazy components are recreated per attempt: React caches a rejected import, so a retry would otherwise never refetch.
@@ -51,7 +57,15 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   const [ready, setReady] = useState(false);
   // The look-around belongs to one visit: leaving the station switches it off.
   const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
-  useEffect(() => () => setLooking(false), []);
+  useEffect(() => {
+    if (direct && ready && rung !== 'poster' && !inspection.get().open) {
+      setLooking(false); inspect(true);
+    }
+  }, [direct, ready, rung]);
+  const stage = useRef<HTMLDivElement>(null);
+  const inspecting = useSyncExternalStore(inspection.subscribe, () => inspection.get().open);
+  useEffect(() => () => { setLooking(false); inspect(false); }, []);
+  useEffect(() => { if (rung === 'poster') { inspect(false); setLooking(false); } }, [rung]);
   // The part the learner asked about (a tap on the machine, or the list in More) is named in one line under the stage; the choice belongs to one visit.
   const part = useSyncExternalStore(plantPick.subscribe, () => plantPick.get().part);
   useEffect(() => () => plantPick.set({ part: null }), []);
@@ -59,7 +73,7 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
   const stepDown = useCallback(() => { setRung(r => lowerRung(r)); setNotice('The 3D view was slow on this device, so a lighter view is showing.'); }, []);
   return (
     <section aria-label={title} className="min-w-0">
-      <div data-testid="plant-stage" data-rung={rung} data-ready={ready} className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-[10px] border border-divider bg-stage">
+      <div ref={stage} data-inspecting={inspecting && rung !== 'poster' ? 'true' : undefined} data-testid="plant-stage" data-rung={rung} data-ready={ready} className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-[10px] border border-divider bg-stage">
         {rung === 'poster' ? <div data-testid="plant-poster" role="region" aria-label="Still-image view" tabIndex={0} className="size-full overflow-auto">{poster}</div> : (
           <StageBoundary key={attempt} onError={() => fail(ready ? stopped : 'The 3D view could not load. Still images are showing.')}>
             <Suspense fallback={<p role="status" className="p-4">Loading 3D view…</p>}>
@@ -69,7 +83,8 @@ export function PlantVisitShell({ title, poster, loadScene, playing, more, setti
             </Suspense>
           </StageBoundary>
         )}
-        {rung !== 'poster' && overlay}
+        {rung !== 'poster' && !inspecting && overlay}
+        {rung !== 'poster' && ready && !looking && <InspectionTools stage={stage} title={title} playing={playing} onPlay={onPlay} drive={drive} />}
         {rung !== 'poster' && looking && <ViewTools />}
       </div>
       <p role="status" data-testid="plant-notice" className="min-h-6 text-sm text-muted">{notice}</p>

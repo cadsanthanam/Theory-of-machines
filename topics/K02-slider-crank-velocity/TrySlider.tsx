@@ -34,7 +34,7 @@ export function TrySlider() {
   const reset = () => { crank.reset(); col.clear(); if (step === 2) crank.move(FAST_DEG); };
 
   if (step === 3) return <TryBuild />;
-  const sentence = step === 1 ? (touched ? OBSERVATION_1 : '') : (col.collected && p >= 1 ? observation2() : '');
+  const sentence = step === 1 ? (touched ? OBSERVATION_1 : '') : (col.collected && p >= 1 ? observation2(deg) : '');
   const state = stateSentence(v);
   const sizes = v.status === 'valid' ? { A: lengthOf(v.vA!), B: lengthOf(v.vB!), BA: lengthOf(v.vBA!) } : null;
   const signed = (x: number | undefined, d = 2) => (x === undefined ? 'no value' : (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d));

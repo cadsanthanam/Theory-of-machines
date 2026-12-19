@@ -64,10 +64,12 @@ const Plant: PlantVisitComponent = () => {
     <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M07/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
+  const driveControl = <label className="try-handle"><span className="clamp-hand-name">Handle: angle from the stop</span>
+          <input type="range" min={0} max={OPEN} step={1} value={Math.round(H)} aria-label="Handle: angle from the stop" aria-valuetext={Math.round(H) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>;
   return <section className="try-clamp" data-testid="plant-station" aria-label="Toggle clamp station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Toggle clamp: handle, link, clamp arm and pad" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ClampOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Toggle clamp: handle, link, clamp arm and pad" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(H)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ClampOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Where does the jaw move most?</p>
         <p className="clamp-question" data-testid="plant-question">{question}</p>
@@ -79,8 +81,7 @@ const Plant: PlantVisitComponent = () => {
           {WINDOWS.map(w => { const done = isTested(snap.records[w.id]); return <Button key={w.id} aria-pressed={snap.window === w.id} tone={snap.window === w.id ? 'primary' : 'secondary'} onClick={() => { setPlaying(false); apply(chooseWindow(snap, w.id)); }}>{windowChip(w.id)} <small>{w.from}°→{w.to}°</small>{done && <span className="sr-only"> (tested)</span>}{done && <span aria-hidden="true"> ✓</span>}</Button>; })}
         </div>
         <p className="clamp-prompt" data-testid="plant-prompt">{windowPrompt(snap.window)}</p>
-        <label className="try-handle"><span className="clamp-hand-name">Handle: angle from the stop</span>
-          <input type="range" min={0} max={OPEN} step={1} value={Math.round(H)} aria-label="Handle: angle from the stop" aria-valuetext={Math.round(H) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>
+        {driveControl}
         <p className="clamp-readout" data-testid="plant-readout">{readout(H)}</p>
         <div className="clamp-test-row"><Button tone="primary" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="clamp-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
       </FloatingPanel>

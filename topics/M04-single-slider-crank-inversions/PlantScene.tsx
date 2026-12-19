@@ -161,8 +161,11 @@ export function Engine({ feed, children }: { feed: EngineFeed; children?: ReactN
 /** Station 4's own feed: the page session, plus the hand on the knob. A drag goes through the same turnTo as the slider and Play, so passing a dead centre by hand counts the same. */
 const handFeed: EngineFeed = { get: engineSession.get, subscribe: engineSession.subscribe, turn: degrees => engineSession.set(turnTo(engineSession.get(), degrees)) };
 
+// Display envelope for orbit and fit, in the local machine frame. Includes clearance for moving parts.
+const inspectionBox = { centre: [0, 7.15, 0], halfSize: [8.75, 7.25, 2.75] } as const;
+
 export default function PlantScene() {
   useRung(); // the rung changes the lighting the stage supplies; the scene reads it through the casting and the shadow floor
   // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={handFeed} /></>;
+  return <><ViewRig home={HOME} box={inspectionBox} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Engine feed={handFeed} /></>;
 }
