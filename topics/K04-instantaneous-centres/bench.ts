@@ -30,7 +30,7 @@ export function bench(choice = 0): Spec {
       'Compare the arcs with the traces.',
       'Extend the normals through the two rod pins.',
       'Here the crossing is between moving links.',
-      'Track each new contact point.',
+      'Follow P under the hub. Each 30° turn brings a different point of the rim into contact.',
     ],
     machine: ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
     term: ['Instantaneous centre', 'The point of zero relative velocity at this instant.'],
@@ -94,24 +94,24 @@ export function bench(choice = 0): Spec {
       const angle = t * amount * rad,
         at: V = [100 * angle, 0],
         hub = add(at, [0, 100]);
+      // P, C, T and S name current positions, not material points painted on the rim.
       const targets: [string, V][] = [
-        ['P', [0, 0]],
-        ['C', [0, 100]],
-        ['T', [0, 200]],
-        ['S', [100, 100]],
+        ['P', at],
+        ['C', hub],
+        ['T', add(at, [0, 200])],
+        ['S', add(at, [100, 100])],
       ];
       const chosen = targets[pick]![1];
+      // Look back at most one nudge. A fixed centre only approximates the motion locally.
+      // Undo the clockwise turn and the hub translation for the actual material traces.
+      const lookback = Array.from({ length: 10 }, (_, i) => (Math.min(angle, 5 * rad) * (9 - i)) / 9);
       const paths = targets.slice(1).flatMap(([, p]) => [
         {
-          pts: Array.from({ length: 10 }, (_, i) =>
-            add(chosen, rotate(add(p, times(chosen, -1)), (-angle * i) / 9)),
-          ),
+          pts: lookback.map((d) => add(chosen, rotate(add(p, times(chosen, -1)), d))),
           style: 'dash' as const,
         },
         {
-          pts: Array.from({ length: 10 }, (_, i) =>
-            add([(100 * angle * i) / 9, 100], rotate(add(p, [0, -100]), (-angle * i) / 9)),
-          ),
+          pts: lookback.map((d) => add([hub[0] - 100 * d, 100], rotate(add(p, times(hub, -1)), d))),
           style: 'chalk' as const,
         },
       ]);
@@ -122,7 +122,7 @@ export function bench(choice = 0): Spec {
           pin(hub, 22),
         ],
         targets,
-        pivot: O,
+        pivot: at,
         handle: chosen,
         cursor: amount * t,
         read:
@@ -136,11 +136,11 @@ export function bench(choice = 0): Spec {
           speed(wheel.top.speed),
         arrows: targets.map(([, p]) => ({
           at: p,
-          value: wheelVelocity(0.1, 1, times(p, 0.001)),
+          value: wheelVelocity(0.1, 1, times(add(p, times(at, -1)), 0.001)),
           max: wheel.top.speed,
           kind: 'v' as const,
         })),
-        paths: [{ pts: [[0, 230], O, [120, 120]], style: 'dash' }, ...paths],
+        paths: [{ pts: [add(at, [0, 230]), at, add(at, [120, 120])], style: 'dash' }, ...paths],
         flags: moving
           ? Array.from(
               { length: Math.floor(t * 3 + 0.00001) + 1 },
