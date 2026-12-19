@@ -66,7 +66,7 @@ export const solved: readonly Problem[] = [W1, W2, P1, P2];
 
 const CCW = SIGNED;
 
-const t3 = solve([35, 90, 75, 100], 60, 10), t4 = solve([45, 110, 85, 120], 200, 6), t5 = solve([30, 60, 70, 80], 120, 10), t7 = velocitiesAt([30, 60, 70, 80], 90 * DEG, 10, 0.25), t8 = solve([30, 60, 70, 80], 30, 10);
+const t3 = solve([35, 90, 75, 100], 60, 10), t4 = solve([45, 110, 85, 120], 200, 6), t5 = solve([30, 60, 70, 80], 120, 15), t7 = velocitiesAt([30, 60, 70, 80], 90 * DEG, 10, 0.25), t8 = solve([30, 60, 70, 80], 30, 10);
 if (t7.status !== 'valid') throw new Error('K01 content: T7 pose');
 const T1v = (240 * RPM) * 0.045;
 const questions: readonly Problem[] = [
@@ -84,8 +84,8 @@ const questions: readonly Problem[] = [
     'Which two directions are known at B? Then the third side of the triangle is v_BA.', `v_B = ${f(t4.vB, 4)} m/s, ω3 = ${f(t4.omega3, 3)} rad/s.`,
     { hint: 'At B, the rocker gives the direction of v_B and the coupler gives the direction of v_BA.' }),
   item('K01-T5', 'LO3', 'At 10 rad/s the rig (30, 60, 70, 80 mm) gives v_B = 0.303 m/s and ω4 = 4.33 rad/s at crank angle 120°. The crank now runs at 15 rad/s. Give v_B and ω4.',
-    [num('vB', 'v_B', 'm/s', t5.vB * 1.5, 3), num('w4', 'ω4' + CCW, 'rad/s', t5.omega4 * 1.5, 2)],
-    'Velocities are in proportion to the crank speed: 15 / 10 = 1.5.', `Each value is 1.5 times larger: v_B = ${f(t5.vB * 1.5, 3)} m/s, ω4 = ${f(t5.omega4 * 1.5, 2)} rad/s.`),
+    [num('vB', 'v_B', 'm/s', t5.vB, 3), num('w4', 'ω4' + CCW, 'rad/s', t5.omega4, 2)],
+    'Velocities are in proportion to the crank speed: 15 / 10 = 1.5.', `Each value is 1.5 times larger: v_B = ${f(t5.vB, 3)} m/s, ω4 = ${f(t5.omega4, 2)} rad/s.`),
   item('K01-T6', 'LO3', 'The crank speed is doubled. Which statement is true?',
     [choice('statement', 'The true statement', ['Every arrow doubles and the triangle keeps its shape.', 'Every arrow doubles and the triangle changes shape.', 'Only v_A doubles.', 'Nothing changes.'], 0)],
     'The angles of the triangle depend on the crank angle and the link lengths, not on the speed. v_B and v_BA follow v_A.', 'Every side of the triangle doubles, so its shape stays the same.'),

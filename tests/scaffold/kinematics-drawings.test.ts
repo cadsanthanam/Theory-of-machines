@@ -35,3 +35,59 @@ describe('Diagram scales, directions and problem identity', () => {
       }
     });
 });
+
+// The drawing and the numeric form are two ways to investigate the same problem.
+// Compare physical quantities with the independent answer fields, including items
+// where the required result is one component instead of the final endpoint.
+it('matches the numeric marking key on all 47 Chapter 2 boards', () => {
+  let count = 0;
+  for (const topic of [k1, k2, k3, k4, k5, k6, k7]) {
+    for (const problem of [...topic.solved, ...topic.items]) {
+      const d = problem.diagram;
+      if (!d) continue;
+      const check = (id: string, value: number) => {
+        const field = problem.fields.find((f) => f.id === id);
+        if (field?.kind !== 'number') throw new Error(problem.id + ' missing numeric field ' + id);
+        expect(value, problem.id + ' ' + id).toBeCloseTo(field.expected, 9);
+      };
+      const path = vertices(
+        d,
+        d.steps.map((s) => s.value),
+      );
+      const last = path.at(-1)!.end;
+      const id = problem.id;
+      switch (id.slice(0, 3)) {
+        case 'K01':
+          check(id === 'K01-T8' ? 'vM' : 'vB', norm(last));
+          break;
+        case 'K02':
+          check('piston', norm(last));
+          break;
+        case 'K03':
+          check('along', norm(path[0]!.value));
+          check('across', norm(path[1]!.value));
+          check('pin', norm(path[1]!.end));
+          break;
+        case 'K04':
+          if (id === 'K04-W1' || id === 'K04-T2') {
+            check(id === 'K04-W1' ? 'x13' : 'x', last[0]);
+            check(id === 'K04-W1' ? 'y13' : 'y', last[1]);
+          } else if (id === 'K04-P2') check('top', norm(last));
+          else if (id.startsWith('K04-T')) check('x', last[0]);
+          else check('d12', norm(last));
+          break;
+        case 'K05':
+        case 'K06':
+          check('aB', norm(last));
+          break;
+        case 'K07':
+          check('cor', norm(path[1]!.value));
+          break;
+        default:
+          throw new Error('Missing diagram check for ' + id);
+      }
+      count++;
+    }
+  }
+  expect(count).toBe(47);
+});
