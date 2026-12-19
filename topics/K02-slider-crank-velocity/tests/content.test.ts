@@ -33,7 +33,8 @@ describe('K02 assessment items against the SSOT answers', () => {
     expect(num(b, 'piston')).toBeCloseTo(0.849, 3); expect(dir(b)).toBe(0); expect(num(b, 'w3')).toBeCloseTo(11.7, 1);
   });
   it('T3 the peak is at 75.14° and 90° or 82° are refused; T4 the second reason', () => {
-    const t3 = byId(items, 'K02-T3'); expect(num(t3, 'theta')).toBeCloseTo(75.14, 2); expect(markAll(['75'], t3.fields).allRight).toBe(true); expect(markAll(['90'], t3.fields).allRight).toBe(false); expect(markAll(['82'], t3.fields).allRight).toBe(false);
+    const t3 = byId(items, 'K02-T3'); expect(num(t3, 'theta')).toBeCloseTo(75.14, 2); expect(markAll(['75'], t3.fields).allRight).toBe(true); expect(markAll(['284.9'], t3.fields).allRight).toBe(true); expect(markAll(['280'], t3.fields).allRight).toBe(false); // the same peak on the other half of the turn is right too
+    expect(markAll(['90'], t3.fields).allRight).toBe(false); expect(markAll(['82'], t3.fields).allRight).toBe(false);
     expect(byId(items, 'K02-T4').fields[0]).toMatchObject({ answer: 1 });
   });
   it('T5 3.85 m/s (the short formula 3.84 is also accepted); T6 2.16 toward the shaft, rod +3.14', () => {

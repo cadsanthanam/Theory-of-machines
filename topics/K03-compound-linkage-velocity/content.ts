@@ -38,14 +38,17 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
         `The part along the slot is ${f(Math.abs(r.along), 2)} m/s, ${r.along < 0 ? 'toward' : 'away from'} the lever pivot. The part across is ${f(Math.abs(r.across), 2)} m/s.`,
         `The part across the slot turns the lever. Divide it by the distance from the pivot to the pin: ω_L = ${f(r.wl, 2)} rad/s, ${sense(r.wl)}.`,
         `The lever top moves ${f(Math.abs(r.wl) * L, 2)} m/s at right angles to the lever. Draw its arrow.`,
-        `The ram moves along its rail. Where the rod's direction meets that rail line, the ram's speed is ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`] },
+        'The ram pin moves along its rail, so draw a line from o parallel to the rail.',
+        `The rod's own turning adds a part at right angles to the rod. Draw that line through the tip of the lever-top arrow.`,
+        `The two lines cross at the ram's arrow: ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`] },
       { name: 'By the equations', steps: [
         ...speed,
         `The crank pin has v_B = ω × r = ${f(omega, 2)} × ${f(rad, 3)} = ${f(r.pin, 2)} m/s. It is at right angles to the crank.`,
         `The pin is ${f(rho, 3)} m from the lever pivot. Take its velocity along the slot and across it: ${f(r.along, 2)} and ${f(r.across, 2)} m/s.`,
         `Only the part across turns the lever: ω_L = ${f(r.across, 2)} / ${f(rho, 3)} = ${f(r.wl, 2)} rad/s, ${sense(r.wl)}.`,
         `The lever top is ${f(L, 3)} m from the pivot, so it moves at ${f(L, 3)} × ${f(Math.abs(r.wl), 2)} = ${f(Math.abs(r.wl) * L, 2)} m/s.`,
-        `The ram pin stays on its rail, so its velocity is along the rail. With the rod's direction this gives ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`,
+        'The ram pin stays on its rail, so its velocity is along the rail. Its velocity relative to the lever top is at right angles to the rod.',
+        `Adding the two gives the ram's speed, ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`,
         `The rod turns at ${f(Math.abs(r.wrod), 2)} rad/s, ${sense(r.wrod)}.`] }
     ] };
 }

@@ -78,7 +78,7 @@ export const items: readonly Problem[] = [
     [num('piston', 'Speed of the piston', 'm/s', t2.piston, 3, { tol: 0.05 }), dirField(t2.towardShaft), num('w3', 'Turning speed of the rod' + SIGNED, 'rad/s', t2.omega3, 1, { tol: 0.05 })],
     'Which direction is known at the piston? And at the crank pin?', `The piston moves at ${f(t2.piston, 3)} m/s. The rod turns at ${f(t2.omega3, 1)} rad/s.`, { hint: 'The piston moves along the stroke line. The crank pin moves at right angles to the crank.' }),
   item('K02-T3', 'LO2', 'Crank 40 mm, rod 140 mm. Give the crank angle from the extended stop at which the piston is fastest.',
-    [num('theta', 'Crank angle of the greatest piston speed', '°', peak.theta / DEG, 1, { abs: 2 })],
+    [num('theta', 'Crank angle of the greatest piston speed', '°', peak.theta / DEG, 1, { abs: 2, also: [360 - peak.theta / DEG] })],
     'If you gave 90°: at the quarter turn the speeds of slider and pin are equal, but the slider is still gaining until about 75°.', `The piston is fastest at ${f(peak.theta / DEG, 2)}° from the extended stop.`),
   item('K02-T4', 'LO2', 'Why is the greatest piston speed a little more than the crank pin\'s speed?',
     [choice('reason', 'The reason', ['The rod is longer than the crank.', 'The rod is almost at right angles to the crank there, so the rod\'s side of the triangle is short and the slider\'s side is the longer.', 'The piston is smaller than the crank pin.', 'It is not: they are always equal.'], 1)],

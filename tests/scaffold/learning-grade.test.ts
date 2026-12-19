@@ -35,3 +35,8 @@ describe('markAll and printAnswer', () => {
   });
   it('prints the answer with its unit, or the right option', () => { expect(printAnswer(fields[0]!)).toBe('0.38 m/s'); expect(printAnswer(fields[1]!)).toBe('away'); });
 });
+
+describe('markNumber with a second right value (an angle that has two solutions in a turn)', () => {
+  const a: NumberField = { kind: 'number', id: 'a', label: 'Angle', unit: '°', expected: 70.7, decimals: 1, abs: 2, also: [289.3] };
+  it('accepts either, each within its own tolerance, and nothing between them', () => { expect(markNumber('70.7', a)).toBe('right'); expect(markNumber('289.3', a)).toBe('right'); expect(markNumber('291', a)).toBe('right'); expect(markNumber('290', a)).toBe('right'); expect(markNumber('180', a)).toBe('wrong'); expect(markNumber('292', a)).toBe('wrong'); });
+});

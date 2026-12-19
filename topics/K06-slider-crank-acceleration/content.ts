@@ -77,7 +77,7 @@ export const items: readonly Problem[] = [
     [num('ext', 'At the extended stop', 'm/s²', ext4.aB, 1), num('fold', 'At the folded stop', 'm/s²', fold4.aB, 1)],
     'Change rev/min to rad/s before squaring.', `The extended stop gives ${f(ext4.aB, 1)} m/s² and the folded stop ${f(fold4.aB, 1)} m/s².`),
   item('K06-T5', 'LO3', 'Crank 40 mm, rod 100 mm. Give the crank angle from the extended stop at which the piston\'s acceleration is zero.',
-    [num('theta', 'Crank angle of zero acceleration', '°', zero / DEG, 1, { abs: 2 })],
+    [num('theta', 'Crank angle of zero acceleration', '°', zero / DEG, 1, { abs: 2, also: [360 - zero / DEG] })],
     'If you gave 90°: the acceleration is zero where the speed is greatest, and that is before the quarter turn.', `The acceleration is zero at ${f(zero / DEG, 1)}° (and at ${f(360 - zero / DEG, 1)}°).`),
   item('K06-T6', 'LO3', 'On a sketch of piston speed against crank angle, where is the acceleration zero?',
     [choice('where', 'Where it is zero', ['At the two ends of the stroke.', 'At the highest and lowest points of the speed curve.', 'Where the speed is zero.'], 1)],

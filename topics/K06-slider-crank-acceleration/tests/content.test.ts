@@ -38,7 +38,8 @@ describe('K06 assessment items against the SSOT answers', () => {
     expect(num(b, 'ext')).toBeCloseTo(29.6, 1); expect(num(b, 'fold')).toBeCloseTo(14.8, 1);
   });
   it('T5 zero at 70.7° (and 90° is refused); T6 the second statement', () => {
-    const a = byId(items, 'K06-T5'); expect(num(a, 'theta')).toBeCloseTo(70.7, 1); expect(markAll(['70'], a.fields).allRight).toBe(true); expect(markAll(['90'], a.fields).allRight).toBe(false); expect(ans(byId(items, 'K06-T6'), 'where')).toBe(1);
+    const a = byId(items, 'K06-T5'); expect(num(a, 'theta')).toBeCloseTo(70.7, 1); expect(markAll(['70'], a.fields).allRight).toBe(true); expect(markAll(['289.3'], a.fields).allRight).toBe(true); expect(markAll(['291'], a.fields).allRight).toBe(true); expect(markAll(['280'], a.fields).allRight).toBe(false); // the second zero of the turn (SSOT 3.4) is accepted
+    expect(markAll(['90'], a.fields).allRight).toBe(false); expect(ans(byId(items, 'K06-T6'), 'where')).toBe(1);
   });
   it('T7 yes, 0.41 percent; T8 no, 3.64 percent', () => {
     const a = byId(items, 'K06-T7'), b = byId(items, 'K06-T8'); expect(ans(a, 'yes')).toBe(0); expect(num(a, 'share')).toBeCloseTo(0.41, 2); expect(ans(b, 'yes')).toBe(1); expect(num(b, 'share')).toBeCloseTo(3.64, 2);

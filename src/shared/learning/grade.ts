@@ -17,6 +17,8 @@ export interface NumberField {
   readonly tol?: number;
   /** Absolute tolerance, for angles marked on a circle (2 degrees, KC4). Overrides the relative one. */
   readonly abs?: number;
+  /** Other values that are also right (an angle that has a second solution in the turn, such as 360 minus the first). Each uses the same tolerance. */
+  readonly also?: readonly number[];
 }
 export interface ChoiceField {
   readonly kind: 'choice';
@@ -45,7 +47,7 @@ export function markNumber(text: string, f: NumberField): Mark {
   if (text.trim() === '') return 'empty';
   const v = parseNumber(text);
   if (v === null) return 'not-a-number';
-  return Math.abs(v - f.expected) <= tolerance(f) + 1e-12 ? 'right' : 'wrong';
+  return [f.expected, ...(f.also ?? [])].some((e) => Math.abs(v - e) <= tolerance({ ...f, expected: e }) + 1e-12) ? 'right' : 'wrong';
 }
 
 /** Marks one field. For a choice the value is the option index as text, or '' when nothing is chosen. */
