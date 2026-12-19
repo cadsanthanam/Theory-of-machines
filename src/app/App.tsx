@@ -31,18 +31,23 @@ function Home({build}:{build:BuildInfo}){
       <Panel title="Start with motion" className="home-start"><Compass className="mb-3 text-primary" size={28} aria-hidden="true"/><p>Learn how links and joints determine the motion of a mechanism.</p><Link className="primary-link" to={topicPath('M01')}>Links, joints and constrained motion</Link><output hidden data-testid="catalogue-count">{courseCatalogue.length}</output><output hidden data-testid="registry-count">{topicRegistry.length}</output></Panel>
     </div>
     {firstStationPath()&&<Panel title="Virtual plant visit" className="home-plant"><Cog className="mb-3 text-primary" size={28} aria-hidden="true"/><p>Walk into a workshop, watch a machine run, look inside and change one part. Optional, and every topic is complete without it.</p><div className="actions"><Link className="primary-link" to={firstStationPath()!}>Start the plant visit</Link><Link to={plantMapPath}>See all stations</Link></div></Panel>}
-    <h2>Course families</h2><div className="family-grid">{groupTopics(courseCatalogue).map(g=><section className="panel family-card" key={g.family}><h3 className="flex items-center gap-2"><BookOpen size={18} aria-hidden="true"/>{g.family}</h3><p>{g.topics.length} topics</p><Link to={topicPath(g.topics[0]!.id)}>View first topic</Link>{g.family==='Kinematics'&&build.mode==='preview'&&<Link className="touch-link" to="/chapter/K">Kinematics chapter map</Link>}</section>)}</div>
+    <h2>Course families</h2><div className="family-grid">{groupTopics(courseCatalogue).map(g=><section className="panel family-card" key={g.family}><h3 className="flex items-center gap-2"><BookOpen size={18} aria-hidden="true"/>{g.family}</h3><p>{g.topics.length} topics</p><Link to={topicPath(g.topics[0]!.id)}>View first topic</Link>{g.family==='Kinematics'&&ChapterK&&build.mode==='preview'&&<Link className="touch-link" to="/chapter/K">Kinematics chapter map</Link>}</section>)}</div>
     <output hidden data-testid="build-id">{build.buildId}</output>
   </>;
 }
 function PlantMap(){
-  if(availableStations().length===0)return <Recovery/>;
+  const stations=availableStations();
+  if(stations.length===0)return <Recovery/>;
+  const benches=ChapterK?courseCatalogue.filter(t=>t.family==='Kinematics'&&hasPlantVisit(t.id)):[];
   return <><p className="eyebrow">Virtual plant visit</p><h1>Visit the plant</h1>
     <p>Watch a real machine work, look inside it, change one part and see what happens. The visit is optional: every topic is complete without it.</p>
-    <ol className="plant-map" aria-label="Plant stations">{plantStations.map(st=>{const path=stationPath(st),open=availableStations().includes(st);return <li key={st.number} className={open?'plant-open':'plant-soon'}><span className="plant-number" aria-hidden="true">{st.number}</span><span className="plant-title">Station {st.number}: {st.title}</span>{open&&path?<Link className="primary-link" to={path}>Enter the station</Link>:<span className="plant-status">Coming soon</span>}</li>;})}</ol>
-    {ChapterK&&<><h2>Strobe bench · The mechanism alone</h2>
+    <div className="plant-groups" data-multiple={stations.length+benches.length>1}>
+    <ol className="plant-map" aria-label="Plant stations">{plantStations.map(st=>{const path=stationPath(st),open=stations.includes(st);return <li key={st.number} className={open?'plant-open':'plant-soon'}><span className="plant-number" aria-hidden="true">{st.number}</span><span className="plant-title">Station {st.number}: {st.title}</span>{open&&path?<Link className="primary-link" to={path}>Enter the station</Link>:<span className="plant-status">Coming soon</span>}</li>;})}</ol>
+    {benches.length>0&&<><h2>Strobe bench · The mechanism alone</h2>
     <Link className="touch-link" to="/chapter/K">Kinematics chapter map</Link>
-    <ol className="plant-map" aria-label="Strobe bench">{courseCatalogue.filter(t=>t.family==='Kinematics'&&hasPlantVisit(t.id)).map(t=><li className="plant-open" key={t.id}><span className="plant-number">2.{t.id.slice(-1)}</span><span className="plant-title">{t.title}</span><Link className="primary-link" to={plantPath(t.id)}>Try the bench</Link></li>)}</ol></>}
+    <ol className="plant-map" aria-label="Strobe bench">{benches.map(t=><li className="plant-open" key={t.id}><span className="plant-number">2.{t.id.slice(-1)}</span><span className="plant-title">{t.title}</span><Link className="primary-link" to={plantPath(t.id)}>Try the bench</Link></li>)}</ol></>}
+    </div>
+    <p className="muted">One station is open so far. Others open as each is approved.</p>
     <div className="actions"><Link to="/topics">Skip the visit: browse course topics</Link></div></>;
 }
 function CataloguePage({build}:{build:BuildInfo}){

@@ -26,12 +26,16 @@ it('labels the six sections Overview to Recap without changing slugs or routes',
   expect(Object.values(sectionLabels)).toEqual(['Overview','Concepts','Experiment','Solved problems','Assessment','Recap']);
   expect(topicPath('M01','solve')).toBe('/lab/M01/solve');
 });
-it('adds a Plant visit link after Experiment only where a station is declared',()=>{
+it('limits station access outside Mechanisms to the seven preview benches',()=>{
+  const stations=catalogue.filter(t=>t.family!=='Mechanisms'&&hasPlantVisit(t.id));
+  expect(stations.map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['K01','K02','K03','K04','K05','K06','K07']:[]);
+});
+it.each([{catalogue:catalogue.filter(t=>t.family==='Mechanisms')}])('adds a Plant visit link after Experiment only where a mechanism station is declared',({catalogue})=>{
   expect(destinations('M05',false).map(d=>d.label)).toEqual(Object.values(sectionLabels));
   const seven=destinations('M05',true);
   expect(seven.map(d=>d.key)).toEqual(['intro','concepts','experiment','plant','solve','assessment','summary']);
   expect(seven[3]).toEqual({key:'plant',label:'Plant visit',path:'/lab/M05/experiment?sub=plant'});
   expect(plantPath('M05')).toBe(seven[3]!.path);
-  // Eight machines and seven strobe benches, all confined to preview.
-  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07']:[]);
+  // Only the owner-authorised pilot station exists, and only in the preview build.
+  expect(catalogue.filter(t=>hasPlantVisit(t.id)).map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08']:[]);
 });

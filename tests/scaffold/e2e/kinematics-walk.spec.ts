@@ -8,7 +8,14 @@ test('Follow the seven benches in teaching order and compare every alternate cas
   page.on('pageerror', (err) => errors.push(err.message));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }));
-  await page.goto('/#/chapter/K');
+  await page.goto('/#/plant');
+  const machines = page.getByRole('list', { name: 'Plant stations' });
+  const benches = page.getByRole('list', { name: 'Strobe bench' });
+  await expect(machines.getByRole('link')).toHaveCount(8);
+  await expect(benches.getByRole('link')).toHaveCount(7);
+  await expect(page.getByText(/One station is open so far/)).toBeHidden();
+  await expect(page.getByRole('link', { name: /Skip the visit/ })).toHaveAttribute('href', /#\/topics$/);
+  await page.getByRole('link', { name: 'Kinematics chapter map' }).click();
   const keys = [1, 2, 3, 0, 2, 1, 3];
   for (const [i, key] of keys.entries()) {
     await page.locator('.kin-read > section').last().locator('button[aria-pressed]').nth(i).click();
