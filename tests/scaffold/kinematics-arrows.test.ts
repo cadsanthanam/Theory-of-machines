@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { COLLECT_MS, MIN_ARROW_PX, collectProgress, contrastRatio, fixedScale, formatSpeed, niceBar, shapeOf, sideAB, velocityTriangle, ARROW_STYLES } from '../../src/shared/kinematics/arrows';
+import { COLLECT_MS, MIN_ARROW_PX, collectProgress, contrastRatio, fixedScale, formatAccel, formatFor, formatSpeed, niceBar, shapeOf, sideAB, velocityTriangle, ARROW_STYLES } from '../../src/shared/kinematics/arrows';
 
 describe('arrow kit: fixed scale (KV2)', () => {
   it('makes the longest arrow 30 percent of the shorter side', () => {
@@ -57,4 +57,14 @@ describe('arrow kit: colours reach 3:1 on the stage in both themes (master U6)',
       expect(contrastRatio(pick(dark, name), stageDark)).toBeGreaterThanOrEqual(3);
     });
   }
+});
+
+describe('arrow kit: acceleration rounding (KV7)', () => {
+  it('three significant figures below 1000, whole numbers from 1000 up, and 0 for nothing', () => {
+    expect(formatAccel(514.2857)).toBe('514'); expect(formatAccel(-285.714)).toBe('286'); expect(formatAccel(119.257)).toBe('119'); expect(formatAccel(3.369)).toBe('3.37');
+    expect(formatAccel(2057.14)).toBe('2057'); expect(formatAccel(999.4)).toBe('999'); expect(formatAccel(999.6)).toBe('1000'); expect(formatAccel(0.004)).toBe('0'); expect(formatAccel(-0.001)).toBe('0');
+  });
+  it('a velocity arrow prints speeds and every acceleration kind prints accelerations', () => {
+    expect(formatFor('v', 4.1609)).toBe('4.16'); for (const k of ['a', 'an', 'at', 'ac'] as const) expect(formatFor(k, 286.4)).toBe('286');
+  });
 });

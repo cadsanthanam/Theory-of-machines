@@ -1,7 +1,7 @@
 // Chapter 2 arrow kit, drawing part (chapter SSOT KV1 to KV3). SVG only; every size that must stay readable is given in screen
 // pixels and divided by pxPerUnit, so labels and heads keep their size when the stage is scaled to the window.
 import './arrows.css';
-import { ARROW_STYLES, formatSpeed, shapeOf } from './arrows';
+import { ARROW_STYLES, formatFor, shapeOf } from './arrows';
 import type { ArrowKind, Scale, Vec } from './arrows';
 
 /** A thin stage-coloured outline behind a label, so it stays readable where it crosses a line or another label. */
@@ -26,9 +26,11 @@ export interface ArrowProps {
   readonly opacity?: number;
   /** Where the letter sits: at the head (default) or beside the middle of the shaft (a side of a triangle). */
   readonly labelAt?: 'tip' | 'mid';
+  /** Shortest drawn shaft, in screen pixels, that still carries its letter. Shorter shafts show no letter, so crowded diagrams stay readable (the points carry the names). Default 0: always. */
+  readonly labelMinPx?: number;
 }
 
-export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1, labelAt = 'tip' }: ArrowProps) {
+export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1, labelAt = 'tip', labelMinPx = 0 }: ArrowProps) {
   const style = ARROW_STYLES[kind], u = 1 / pxPerUnit, colour = `var(${style.colourVar})`;
   const value = Math.hypot(vec[0], vec[1]), shape = shapeOf(value, scale, pxPerUnit), fs = 13 * u;
   const data = { 'data-arrow': kind, 'data-shape': shape, 'data-label': base + (sub ?? ''), 'data-px': (value * scale.unitsPer * pxPerUnit).toFixed(1) };
@@ -39,10 +41,10 @@ export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1,
     </g>;
   }
   if (shape === 'chip') {
-    const w = 64 * u, h = 20 * u;
+    const text = base + (sub ?? '') + ' ' + formatFor(kind, value), w = Math.max(64, 14 + 7.3 * text.length) * u, h = 20 * u; // the chip grows with its text, so a long name never spills out of it
     return <g {...data} opacity={opacity} aria-hidden="true">
       <rect x={at[0] + 8 * u} y={at[1] - 10 * u} width={w} height={h} rx={10 * u} fill="var(--arrow-chip-bg)" stroke={colour} strokeWidth={1.5 * u} />
-      <text x={at[0] + 8 * u + w / 2} y={at[1] + 4 * u} fontSize={fs} fill={colour} textAnchor="middle" fontWeight={700}><Symbol base={base} sub={sub} size={fs} /> {formatSpeed(value)}</text>
+      <text x={at[0] + 8 * u + w / 2} y={at[1] + 4 * u} fontSize={fs} fill={colour} textAnchor="middle" fontWeight={700}><Symbol base={base} sub={sub} size={fs} /> {formatFor(kind, value)}</text>
     </g>;
   }
   const dx = vec[0] * scale.unitsPer, dy = -vec[1] * scale.unitsPer, len = Math.hypot(dx, dy), ex = dx / len, ey = dy / len;
@@ -57,7 +59,7 @@ export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1,
     {style.ring ? <circle cx={at[0]} cy={at[1]} r={4 * u} fill="var(--arrow-chip-bg)" stroke={colour} strokeWidth={1.5 * u} /> : null}
     <line x1={at[0]} y1={at[1]} x2={tip[0] - ex * shaftEnd} y2={tip[1] - ey * shaftEnd} stroke={colour} strokeWidth={3 * u} strokeDasharray={dash} strokeLinecap="butt" />
     {head(0)}{style.heads === 2 ? head(gap) : null}
-    {labelAt === 'mid'
+    {len * pxPerUnit < labelMinPx ? null : labelAt === 'mid'
       ? <text x={(at[0] + tip[0]) / 2 - ey * 14 * u} y={(at[1] + tip[1]) / 2 + ex * 14 * u + 4 * u} fontSize={fs} fill={colour} fontWeight={700} textAnchor="middle" {...halo(u)}><Symbol base={base} sub={sub} size={fs} /></text>
       : <text x={tip[0] + (ex >= 0 ? 8 : -8) * u} y={tip[1] + (ey >= 0 ? 14 : -6) * u} fontSize={fs} fill={colour} fontWeight={700} textAnchor={ex >= 0 ? 'start' : 'end'} {...halo(u)}><Symbol base={base} sub={sub} size={fs} /></text>}
   </g>;

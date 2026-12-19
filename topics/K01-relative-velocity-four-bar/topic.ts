@@ -1,4 +1,4 @@
-// K01 manifest. Preview-only draft: Experiment activities 1 and 2 of the topic SSOT (see the arrows, collect the arrows); not faculty-approved.
+// K01 manifest. Preview-only draft: Experiment activities 1 to 3 of the topic SSOT (see the arrows, collect the arrows, build the triangle); not faculty-approved.
 export const metadata = {
   id:"K01",title:"Relative velocity: four-bar",family:"Kinematics",slug:"relative-velocity-four-bar",
   prerequisites:["M03"],

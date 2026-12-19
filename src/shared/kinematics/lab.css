@@ -18,3 +18,16 @@
 .vel-numbers{margin:0}.vel-numbers div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;flex-wrap:wrap}.vel-numbers dd{margin:0;font-variant-numeric:tabular-nums}
 .try-velocity .vel-point{display:grid;gap:4px;font-size:14px}.try-velocity .vel-point select{min-height:44px;max-width:100%}
 @media(max-width:600px){.try-velocity .vel-controls .vel-next{margin-left:0}}
+.try-build .build-tool{display:grid;gap:8px;margin:8px 0 4px;padding:8px 0;border-top:1px solid var(--border);grid-template-columns:minmax(0,1fr)}
+.try-build .build-tool label{display:grid;gap:4px;font-size:14px;font-weight:600}.try-build .build-tool select{min-height:44px;max-width:100%;font-weight:400}
+.try-build .build-tool select[data-hint=on]{outline:3px solid var(--accent);outline-offset:1px}
+.try-build .build-from{margin:0;font-size:15px}
+.try-build .build-way{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}.try-build .build-way legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
+.try-build .build-way-opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:6px;font-weight:400;cursor:pointer}
+.try-build .build-way-opt input{width:20px;height:20px;accent-color:var(--accent)}
+.try-build .build-hint{margin:4px 0;padding:8px 12px;border-left:4px solid var(--accent);font-size:15px;line-height:22px}
+.try-build .build-steps{margin:0;padding-left:20px}
+@media(min-width:700px){.try-build .build-tool{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.try-build .build-tool .build-from,.try-build .build-tool .build-way{grid-column:span 1}}
+.try-velocity .vel-rods{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;padding:0;border:0;min-width:0}.try-velocity .vel-rods legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
+.try-velocity .vel-rod-opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:15px}
+.try-velocity .vel-rod-opt input{width:20px;height:20px;accent-color:var(--accent)}
