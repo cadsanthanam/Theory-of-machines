@@ -132,3 +132,36 @@ export const withinRelative = (value: number, exact: number, tol: number): boole
 export interface HintLadder { readonly plain: string; readonly tool: string; readonly shown: string }
 export type HintLevel = 0 | 1 | 2 | 3;
 export const nextHint = (level: HintLevel): HintLevel => (level >= 3 ? 3 : ((level + 1) as HintLevel));
+
+// ---- checking a construction against the model's answer (KC3, KC4) --------------------------------------------------------
+
+/** What step i of the right construction looks like: a vector ends at a point, a line passes through a named point along a direction, a crossing is a point. */
+export type Expect =
+  | { readonly kind: 'vector'; readonly point: string; readonly at: Vec }
+  | { readonly kind: 'line'; readonly id: string; readonly through: string; readonly dir: Vec }
+  | { readonly kind: 'cross'; readonly point: string; readonly at: Vec };
+
+/**
+ * The position of the first item that does not match the model's answer, or null if everything drawn so far is right. A line is the
+ * same line in either sense (a direction within 2 degrees, KC4, in either way along it); points are accepted within 3 percent of the
+ * largest vector of the diagram.
+ */
+export function firstWrongStep(c: Construction, links: readonly LinkRef[], expect: readonly Expect[], largest: number): number | null {
+  for (let i = 0; i < Math.min(c.items.length, expect.length); i++) {
+    const item = c.items[i]!, want = expect[i]!;
+    if (want.kind === 'vector') {
+      const p = item.kind === 'vector' ? c.points[item.to] : undefined;
+      if (item.kind !== 'vector' || item.to !== want.point || !p || !withinPoint(p, want.at, largest)) return i;
+    } else if (want.kind === 'line') {
+      if (item.kind !== 'line' || item.id !== want.id || item.through !== want.through) return i;
+      const l = links.find((x) => x.id === item.link);
+      if (!l) return i;
+      const a = angleBetweenDeg(directionFor(l, item.relation, 1), want.dir);
+      if (!(a <= KC4.directionDeg || a >= 180 - KC4.directionDeg)) return i;
+    } else {
+      const p = item.kind === 'cross' ? c.points[item.at] : undefined;
+      if (item.kind !== 'cross' || item.at !== want.point || !p || !withinPoint(p, want.at, largest)) return i;
+    }
+  }
+  return null;
+}

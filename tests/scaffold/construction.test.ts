@@ -92,3 +92,24 @@ describe('construction kit: marking (KC4)', () => {
   it('accepts a value within a relative tolerance', () => { expect(withinRelative(0.2619, 0.25, 0.05)).toBe(true); expect(withinRelative(0.2626, 0.25, 0.05)).toBe(false); });
   it('climbs the hint ladder to three and stops', () => { expect([0, 1, 2, 3].map((l) => nextHint(l as 0 | 1 | 2 | 3))).toEqual([1, 2, 3, 3]); });
 });
+
+import { firstWrongStep } from '../../src/shared/construction/construction';
+import type { Expect } from '../../src/shared/construction/construction';
+describe('construction kit: checking against the model (KC3, KC4)', () => {
+  const run = (actions: Action[]) => { let h = start({ o }); for (const a of actions) { const r = apply(h, links, a); if (!r.ok) throw new Error(r.reason); h = r.history; } return h.present; };
+  const good: Action[] = [{ tool: 'vector', from: 'o', link: 'crank', relation: 'perpendicular', sense: 1, size: 0.3, name: 'a' }, { tool: 'line', through: 'a', link: 'rod', relation: 'perpendicular', id: 'l1' },
+    { tool: 'line', through: 'o', link: 'rocker', relation: 'perpendicular', id: 'l2' }, { tool: 'cross', lines: ['l1', 'l2'], name: 'b' }];
+  const r = Math.SQRT1_2, expect: Expect[] = [{ kind: 'vector', point: 'a', at: [-0.3, 0] }, { kind: 'line', id: 'l1', through: 'a', dir: [-r, r] }, { kind: 'line', id: 'l2', through: 'o', dir: [0, 1] }, { kind: 'cross', point: 'b', at: [0, -0.3] }];
+  it('finds nothing wrong in the right construction at every step', () => { for (let n = 0; n <= 4; n++) expect_(firstWrongStep(run(good.slice(0, n)), links, expect, 0.3)).toBeNull(); });
+  it('finds the first wrong step: the arrow, a line along the wrong link, a line through the wrong point', () => {
+    expect_(firstWrongStep(run([{ ...(good[0] as Extract<Action, { tool: 'vector' }>), relation: 'parallel' }]), links, expect, 0.3)).toBe(0);
+    expect_(firstWrongStep(run([good[0]!, { ...(good[1] as Extract<Action, { tool: 'line' }>), link: 'crank' }]), links, expect, 0.3)).toBe(1);
+    expect_(firstWrongStep(run([good[0]!, good[1]!, { ...(good[2] as Extract<Action, { tool: 'line' }>), through: 'a' }]), links, expect, 0.3)).toBe(2);
+  });
+  it('takes a line in either sense and rejects a line 3 degrees off', () => {
+    const turned: LinkRef[] = [links[0]!, { ...links[1]!, dir: [Math.cos(Math.PI / 4 + 0.05), Math.sin(Math.PI / 4 + 0.05)] }, links[2]!]; // 2.9 degrees off
+    expect_(firstWrongStep(run(good.slice(0, 2)), turned, expect, 0.3)).toBe(1);
+    expect_(firstWrongStep(run(good.slice(0, 2)), links, [expect[0]!, { ...(expect[1] as Extract<Expect, { kind: 'line' }>), dir: [r, -r] }], 0.3)).toBeNull();
+  });
+});
+const expect_ = expect;
