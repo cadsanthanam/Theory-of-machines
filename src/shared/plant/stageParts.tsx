@@ -10,6 +10,7 @@ import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { fetchInflated } from './inflate';
 import { useRung } from './rungContext';
 import { getGrain } from './grain';
+import { inspection } from './inspection';
 import { plantView } from './viewStore';
 
 /** A hit test that never hits: for display-only meshes (the shadow floor, the footprint) that must not catch a pointer. */
@@ -26,13 +27,15 @@ const NEUTRAL = '#cfd5db';
 export function Backdrop({ url, plateAspect }: { url: string; plateAspect: number }) {
   const { scene, size, invalidate } = useThree();
   const plate = useLoader(TextureLoader, url) as Texture;
+  const open = useSyncExternalStore(inspection.subscribe, () => inspection.get().open);
   const away = useSyncExternalStore(plantView.subscribe, () => plantView.get().eye !== null);
   useLayoutEffect(() => {
+    if (open) return;
     plate.colorSpace = SRGBColorSpace; plate.wrapS = plate.wrapT = ClampToEdgeWrapping;
     scene.background = away ? new Color(NEUTRAL) : plate;
     invalidate();
     return () => { scene.background = null; };
-  }, [plate, scene, away, invalidate]);
+  }, [plate, scene, away, open, invalidate]);
   useLayoutEffect(() => {
     const rep = plateAspect / Math.max(size.width / Math.max(size.height, 1), 0.2);
     plate.matrixAutoUpdate = false; plate.matrix.setUvTransform(0, (1 - rep) / 2, 1, rep, 0, 0, 0);

@@ -65,10 +65,11 @@ const Plant: PlantVisitComponent = () => {
   const outcome = done && 'ratio' in run.timing ? outcomeFor(snap.r, run.timing.ratio) : '';
   const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} selected={snap.selected} onSelect={select} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
   const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
+  const driveControl = <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay labels={labelsOn} onSelect={select} />} />
+    <PlantVisitShell title="Shaper: crank and slotted lever drive" playing={playing} onPlay={toggle} drive={driveControl} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<ShaperOverlay labels={labelsOn} onSelect={select} />} />
     <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
       <div className="plant-part-pick"><label htmlFor="plant-part">Part</label>
         <select id="plant-part" value={snap.selected ?? ''} onChange={event => select(isPartId(event.target.value) ? event.target.value : null)}>
@@ -95,7 +96,7 @@ const Plant: PlantVisitComponent = () => {
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(x => !x)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />
-      <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>
+      {driveControl}
       <StationNext topicId="M05" />
     </div>
   </section>;

@@ -48,7 +48,9 @@ test('M07 Plant station opens paused with a question, three windows, an optional
  // X1 and PV3: the controls on screen stay few. Show dead centre, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(17);
+ // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
+ expect(visible.filter(label=>label==='Inspect 360°')).toHaveLength(1);
+ expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(17);
 });
 
 test('M07 Plant station: guess, lower the handle through the middle window, outcome from the model',async({page})=>{

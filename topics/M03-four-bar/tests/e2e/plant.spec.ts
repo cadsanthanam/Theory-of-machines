@@ -42,7 +42,9 @@ test('M03 Plant station opens paused with a question, three crank choices, an op
  // X1 and PV3: the controls on screen stay few. Show the rule, Reset, Labels, Next, More, the three cranks, two guesses, Play, the handle, Move, Hide and Look around: at most 15.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(15);
+ // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
+ expect(visible.filter(label=>label==='Inspect 360°')).toHaveLength(1);
+ expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(15);
 });
 
 test('M03 Plant station: guess, turn all the way round, outcome from the model, then Show the rule with the equation',async({page})=>{

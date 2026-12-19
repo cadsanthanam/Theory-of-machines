@@ -241,6 +241,9 @@ function ShadowFloor() {
   return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow raycast={noHit}><planeGeometry args={[120, 120]} /><shadowMaterial opacity={0.42} transparent /></mesh>;
 }
 
+// Display envelope for orbit and fit, in the local machine frame. Includes clearance for moving parts.
+const inspectionBox = { centre: [2.7, 5.3, 0], halfSize: [8.15, 5.4, 3.55] } as const;
+
 export default function PlantScene() {
   const store = shaperSession;
   const { invalidate } = useThree();
@@ -251,5 +254,5 @@ export default function PlantScene() {
   // While paused the stage draws on demand, so any station change asks for one frame.
   useEffect(() => store.subscribe(() => invalidate()), [store, invalidate]);
   // The station camera (the view file): the one the backdrop was rendered with, plus the limited look-around the learner can switch on (ViewRig).
-  return <><ViewRig home={HOME} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Machine c={c} /></>;
+  return <><ViewRig home={HOME} box={inspectionBox} /><Backdrop url={plateUrl} plateAspect={VIEW.plateAspect} /><ShadowFloor /><Machine c={c} /></>;
 }

@@ -57,10 +57,16 @@ const Plant: PlantVisitComponent = () => {
     <PartSelect parts={partsFor(snap.rig)} />
     <Link className="touch-link" to="/lab/M02/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
+  const driveControl = <div className="fixture-hands">
+          {m.handles.length === 0
+            ? <Button className="fixture-push" data-testid="plant-push" onClick={() => apply(pushFrame(snap))}>Push the bars</Button>
+            : m.handles.map((h, i) => <label key={h.label} className="try-handle"><span className="fixture-hand-name">{handNames[i]}: {h.label.toLowerCase()}</span>
+              <input type="range" min={h.min} max={h.max} step={1} value={snap.values[snap.rig][i] ?? h.start} aria-label={`${handNames[i]}: ${h.label.toLowerCase()}`} aria-valuetext={`${snap.values[snap.rig][i] ?? h.start} degrees`} onChange={e => apply(moveHand(store.get(), i, +e.target.value))} /></label>)}
+        </div>;
   return <section className="try-fixture" data-testid="plant-station" aria-label="Fixture bay station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Fixture bay: pin-jointed frames" playing={false} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<FixtureOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Fixture bay: pin-jointed frames" playing={false} drive={driveControl} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<FixtureOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the frame</p>
         <div className="fixture-rigs" role="group" aria-label="Change the frame">
@@ -71,12 +77,7 @@ const Plant: PlantVisitComponent = () => {
           {GUESSES.map(g => <Button key={g} aria-pressed={rec.guess === g} disabled={tested} tone={rec.guess === g ? 'primary' : 'secondary'} onClick={() => apply(setGuess(snap, g))}>{handsWord(g)}</Button>)}
         </div>
         <p className="muted fixture-prompt">{testPrompt(snap.rig)}</p>
-        <div className="fixture-hands">
-          {m.handles.length === 0
-            ? <Button className="fixture-push" data-testid="plant-push" onClick={() => apply(pushFrame(snap))}>Push the bars</Button>
-            : m.handles.map((h, i) => <label key={h.label} className="try-handle"><span className="fixture-hand-name">{handNames[i]}: {h.label.toLowerCase()}</span>
-              <input type="range" min={h.min} max={h.max} step={1} value={snap.values[snap.rig][i] ?? h.start} aria-label={`${handNames[i]}: ${h.label.toLowerCase()}`} aria-valuetext={`${snap.values[snap.rig][i] ?? h.start} degrees`} onChange={e => apply(moveHand(store.get(), i, +e.target.value))} /></label>)}
-        </div>
+        {driveControl}
       </FloatingPanel>
       {/* While the panel is hidden this small group stands in its place and brings it back. Shown only where the panel floats. */}
       <div className="plant-reopen" data-testid="plant-reopen"><Button onClick={() => setPanelOpen(true)}><PanelTop size={16} aria-hidden="true" />Guess and test</Button></div>

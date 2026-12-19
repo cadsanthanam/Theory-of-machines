@@ -35,7 +35,9 @@ test('M02 Plant station opens paused with a question, three frame choices, an op
  // X1 and PV3: the controls on screen stay few. Count it, Reset, Labels, Next, More, the three frames, three guesses, Move, Hide, the hand and Look around: at most 15.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(15);
+ // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
+ expect(visible.filter(label=>label==='Inspect 360°')).toHaveLength(1);
+ expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(15);
 });
 
 test('M02 Plant station: guess, test, outcome from the model, then Count it with the equation',async({page})=>{
