@@ -1,7 +1,7 @@
 // Chapter 2 arrow kit, drawing part (chapter SSOT KV1 to KV3). SVG only; every size that must stay readable is given in screen
 // pixels and divided by pxPerUnit, so labels and heads keep their size when the stage is scaled to the window.
 import './arrows.css';
-import { ARROW_STYLES, formatSpeed, shapeOf } from './arrows';
+import { ARROW_STYLES, formatFor, shapeOf } from './arrows';
 import type { ArrowKind, Scale, Vec } from './arrows';
 
 /** A thin stage-coloured outline behind a label, so it stays readable where it crosses a line or another label. */
@@ -44,7 +44,7 @@ export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1,
     const w = 64 * u, h = 20 * u;
     return <g {...data} opacity={opacity} aria-hidden="true">
       <rect x={at[0] + 8 * u} y={at[1] - 10 * u} width={w} height={h} rx={10 * u} fill="var(--arrow-chip-bg)" stroke={colour} strokeWidth={1.5 * u} />
-      <text x={at[0] + 8 * u + w / 2} y={at[1] + 4 * u} fontSize={fs} fill={colour} textAnchor="middle" fontWeight={700}><Symbol base={base} sub={sub} size={fs} /> {formatSpeed(value)}</text>
+      <text x={at[0] + 8 * u + w / 2} y={at[1] + 4 * u} fontSize={fs} fill={colour} textAnchor="middle" fontWeight={700}><Symbol base={base} sub={sub} size={fs} /> {formatFor(kind, value)}</text>
     </g>;
   }
   const dx = vec[0] * scale.unitsPer, dy = -vec[1] * scale.unitsPer, len = Math.hypot(dx, dy), ex = dx / len, ey = dy / len;
