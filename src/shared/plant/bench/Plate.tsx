@@ -337,7 +337,19 @@ export function Plate({
                 return (
                   <g key={i}>
                     <circle cx={x} cy={y} r={9} fill="#b02d39" stroke="#ffeddd" strokeWidth={3} />
-                    <text x={x} y={y + (i % 2 || s.id === 'K05' ? -17 : 28)}>
+                    <text
+                      x={x}
+                      y={
+                        y +
+                        (['K02', 'K03', 'K06'].includes(s.id)
+                          ? y < 180
+                            ? -19
+                            : 36
+                          : i % 2 || s.id === 'K05'
+                            ? -17
+                            : 28)
+                      }
+                    >
                       {label}
                     </text>
                   </g>
@@ -356,7 +368,24 @@ export function Plate({
           {f.parts
             .filter((p) => p.kind === 'pin' && p.name)
             .map((p) => (
-              <text key={p.name} x={P(p.p)[0]} y={P(p.p)[1] + (phase ? 30 : 6)}>
+              <text
+                key={p.name}
+                x={P(p.p)[0] + (s.id === 'K03' ? (p.name === 'B' ? -21 : p.name === 'P' ? 21 : 0) : 0)}
+                y={
+                  P(p.p)[1] +
+                  (s.id === 'K03'
+                    ? p.name === 'P'
+                      ? -16
+                      : p.name === 'B'
+                        ? 26
+                        : 6
+                    : s.id === 'K06' && p.name === 'B'
+                      ? -22
+                      : phase
+                        ? 30
+                        : 6)
+                }
+              >
                 {p.name}
               </text>
             ))}

@@ -7,7 +7,7 @@ import { Plate } from './Plate';
 export function ArrowChoices({ spec: s, index: i }: { spec: Spec; index: number }) {
   const id = s.id;
   const f = s.frame(
-    id === 'K01' ? 0.09 : id === 'K05' ? 0.5 : id === 'K03' ? 0.2 : id === 'K02' ? [0.5, 0.5, 0.5, 0][i]! : 0,
+    id === 'K01' ? 0.09 : id === 'K05' ? 0.5 : id === 'K03' ? 0.2 : id === 'K02' ? [0.5, 1.5, 0.5, 0][i]! : 0,
   );
   const pin = (letter: string) => f.parts.find((p) => p.name === letter)!.p;
   const rotate = ([x, y]: V): V => [-y, x];

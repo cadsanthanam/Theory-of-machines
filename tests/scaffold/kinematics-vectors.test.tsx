@@ -47,3 +47,53 @@ for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
     },
   );
 }
+
+import { trace } from '../../src/shared/plant/bench/spec';
+import { derivations } from '../../src/shared/plant/bench/Glossary';
+for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
+  it(make().id + ' uses the model clock, concise outcomes and only kinematic claims', () => {
+    for (const choice of [0, 1, 2, 3]) {
+      const s = make(choice);
+      expect(s.outcome.split(/[.?!] +/)).toHaveLength(1);
+      expect(
+        s.outcome.match(/\d+(?:\.\d+)?(?:%| times| mm| rad\/s| m\/s²?| s|°)|\b(?:twice|half)\b/gi)?.length ?? 0,
+      ).toBeLessThanOrEqual(2);
+      for (const text of [
+        s.question,
+        ...s.guess,
+        s.badge,
+        s.instruction,
+        ...s.captions,
+        s.outcome,
+        ...s.why,
+        ...s.cases,
+        ...s.cards,
+        s.learned,
+        ...s.machine,
+        ...s.term,
+        ...derivations[s.id]!,
+      ]) {
+        expect(text).not.toMatch(/\b(force|load|power|stress|wear|comfort|leverage|push|pull|whip)\b/i);
+        for (const sentence of text.split(/[.?!] +/))
+          expect(sentence.trim().split(/\s+/).length, text).toBeLessThanOrEqual(25);
+      }
+      const rows = trace(s);
+      rows.forEach((row, j) =>
+        row.forEach((pos, i) => expect(pos).toEqual(s.frame(Math.min(1, i * s.interval)).traces![j])),
+      );
+    }
+  });
+}
+it('reports a peak over the path already travelled, independent of frame sampling or scrub order', () => {
+  for (const make of [k1, k2])
+    for (const choice of [0, 1, 2, 3]) {
+      const s = make(choice);
+      for (const t of [1, 0.2, 0.65, 0.9]) {
+        const speed = Number(s.frame(t).best!.split(' ')[0]);
+        const sampled = Math.max(
+          ...Array.from({ length: 101 }, (_, i) => Math.hypot(...s.frame((t * i) / 100).arrows!.at(-1)!.value)),
+        );
+        expect(Math.abs(speed - sampled)).toBeLessThan(0.006);
+      }
+    }
+});
