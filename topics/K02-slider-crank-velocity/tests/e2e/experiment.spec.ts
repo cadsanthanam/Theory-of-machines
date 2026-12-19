@@ -81,6 +81,16 @@ test('K02 Collect the arrows at 75 degrees: a pure translation into a closed tri
   await expect(page.getByTestId('build-caption')).toHaveText("Draw the pin's velocity, starting at o. Its length is 4.00 m/s. Choose its link and way.");
 });
 
+test('K02 activity 2: away from the fastest position the observation follows the angle shown and does not claim the slider\'s side is longer (review finding)', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.getByTestId('vel-next').click();
+  await page.getByTestId('vel-slider').fill('0');
+  await page.getByTestId('vel-collect').click();
+  await expect(page.getByTestId('vel-observation')).toHaveText("In the triangle the slider's side is 0.00 m/s and the pin's is 4.00 m/s. Turn the crank to about 75° to see the slider's side the longer.");
+  await page.getByTestId('vel-slider').fill('75');
+  await expect(page.getByTestId('vel-observation')).toContainText("the slider's side is longer than the pin's: 4.16 against 4.00 m/s");
+});
+
 test('K02 other sections say they are not written yet instead of inventing content', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/K02/concepts');

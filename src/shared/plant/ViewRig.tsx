@@ -1,9 +1,12 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import { useThree } from '@react-three/fiber';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { PerspectiveCamera } from 'three';
 import { clampView, controlLimits, homeView, isHome, stepView, verticalFovOf } from './camera';
 import type { Home, Vec3, View } from './camera';
+import { inspection } from './inspection';
+import type { Envelope } from './inspection';
+import { InspectionRig } from './InspectionRig';
 import { plantView } from './viewStore';
 
 /**
@@ -12,18 +15,22 @@ import { plantView } from './viewStore';
  * camera by mouse, touch and wheel, and the on-screen buttons and keys send steps through the same limits (camera.ts). Switching it off, or Reset view,
  * returns exactly to the home view, which is the only view the rendered backdrop fits. The camera never touches the model or the records.
  */
-export function ViewRig({ home }: { home: Home }) {
+export function ViewRig({ home, box }: { home: Home; box: Envelope }) {
+  const open = useSyncExternalStore(inspection.subscribe, () => inspection.get().open);
+  return open ? <InspectionRig box={box} yaw={home.yaw} /> : <LessonRig home={home} />;
+}
+function LessonRig({ home }: { home: Home }) {
   const { camera, gl, size, invalidate } = useThree();
   const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
   const cam = camera as PerspectiveCamera;
   // The home camera, and its field of view follows the stage shape. A view the learner has moved keeps its pose.
-  useEffect(() => {
-    cam.fov = verticalFovOf(home.halfTan, size.width / Math.max(size.height, 1)); cam.near = 1; cam.far = 220;
+  useLayoutEffect(() => {
+    cam.aspect = size.width / Math.max(size.height, 1); cam.fov = verticalFovOf(home.halfTan, size.width / Math.max(size.height, 1)); cam.near = 1; cam.far = 220;
     if (plantView.get().eye === null) { cam.position.set(...home.eye); cam.lookAt(...home.target); }
     cam.updateProjectionMatrix();
     invalidate();
   }, [cam, size, home, invalidate]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!looking) return;
     const controls = new OrbitControls(cam, gl.domElement);
     Object.assign(controls, controlLimits(home), { enableDamping: false, screenSpacePanning: true });

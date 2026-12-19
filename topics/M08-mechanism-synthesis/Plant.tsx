@@ -56,10 +56,12 @@ const Plant: PlantVisitComponent = () => {
     <PartSelect parts={PARTS} />
     <Link className="touch-link" to="/lab/M08/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
+  const driveControl = <label className="try-handle"><span className="pivot-hand-name" aria-hidden="true">Turn</span>
+          <input type="range" min={0} max={100} step={1} value={Math.round(snap.turn * 100)} aria-label="Turn of the wiper (percent)" aria-valuetext={Math.round(snap.turn * 100) + ' percent of the full turn'} onChange={e => { setPlaying(false); turn(+e.target.value / 100); }} /></label>;
   return <section className="try-pivot" data-testid="plant-station" aria-label="Wiper design station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Wiper design: arm, blade, peg and target marks" playing={playing} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<PivotOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Wiper design: arm, blade, peg and target marks" playing={playing} onPlay={swing} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.turn * 100)}%</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<PivotOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="pivot-question" data-testid="plant-question">{question}</p>
         <div className="pivot-guess" role="group" aria-label="Your guess, optional">
@@ -73,8 +75,7 @@ const Plant: PlantVisitComponent = () => {
           <input type="range" min={PEG_X[0]} max={PEG_X[1]} step={1} value={snap.peg[0]} aria-label="Peg across (mm)" aria-valuetext={snap.peg[0] + ' millimetres'} onChange={e => { setPlaying(false); peg(+e.target.value, snap.peg[1]); }} /></label>
         <label className="try-handle"><span className="pivot-hand-name" aria-hidden="true">Up</span>
           <input type="range" min={PEG_Y[0]} max={PEG_Y[1]} step={1} value={snap.peg[1]} aria-label="Peg up (mm)" aria-valuetext={snap.peg[1] + ' millimetres'} onChange={e => { setPlaying(false); peg(snap.peg[0], +e.target.value); }} /></label>
-        <label className="try-handle"><span className="pivot-hand-name" aria-hidden="true">Turn</span>
-          <input type="range" min={0} max={100} step={1} value={Math.round(snap.turn * 100)} aria-label="Turn of the wiper (percent)" aria-valuetext={Math.round(snap.turn * 100) + ' percent of the full turn'} onChange={e => { setPlaying(false); turn(+e.target.value / 100); }} /></label>
+        {driveControl}
         <p className="pivot-readout" data-testid="plant-readout">{readout(snap)}</p>
         <div className="pivot-test-row"><Button tone="primary" onClick={swing}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Swing the wiper'}</Button><span className="pivot-found" data-testid="plant-found" role="status">{foundText(snap)}</span></div>
       </FloatingPanel>

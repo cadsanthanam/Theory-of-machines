@@ -40,6 +40,8 @@ describe('K02 stage layout (KV2, KV4)', () => {
 
 describe('K02 sentences (KV7, KF3)', () => {
   it('observation 2 is formed from the model at 75 degrees: 4.16 against 4.00 m/s', () => {
+    expect(observation2(0)).toBe("In the triangle the slider's side is 0.00 m/s and the pin's is 4.00 m/s. Turn the crank to about 75° to see the slider's side the longer."); // away from the fastest position the explanation of 'longer' is not given
+    expect(observation2(75)).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
     expect(observation2()).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
     expect(formatSpeed(Math.abs(at(FAST_DEG).vB![0]))).toBe('4.16');
   });

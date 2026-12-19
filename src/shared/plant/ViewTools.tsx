@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Button } from '../ui/Button';
 import type { ViewAction } from './camera';
+import { inspection } from './inspection';
 import { plantView, sendView, setLooking } from './viewStore';
 
 // The on-screen route to the look-around for a keyboard, a switch or a screen reader: turn, zoom and Reset view as buttons, and the same through the keys
@@ -35,5 +36,7 @@ export function ViewTools() {
 /** The switch for the look-around, for the station's row of controls. Off by default, so the page scrolls and the picture stays as the lesson frames it. */
 export function LookAroundButton() {
   const looking = useSyncExternalStore(plantView.subscribe, () => plantView.get().looking);
+  const inspecting = useSyncExternalStore(inspection.subscribe, () => inspection.get().open);
+  if (inspecting) return null;
   return <Button aria-pressed={looking} onClick={() => setLooking(!looking)}><Rotate3d size={16} aria-hidden="true" />Look around</Button>;
 }

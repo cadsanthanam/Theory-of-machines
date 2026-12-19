@@ -9,7 +9,7 @@ import type { BuildSpec } from '../../src/shared/construction/BuildActivity';
 import { Arrow } from '../../src/shared/kinematics/ArrowKit';
 import { fixedScale } from '../../src/shared/kinematics/arrows';
 import { SliderRig } from '../../src/shared/kinematics/SliderRig';
-import { DONE_CAPTION, REFUSAL, compare, describeItems, hintFor, hintStep, kit, readings, solved, START_POINTS } from './build';
+import { DONE_CAPTION, compare, describeItems, hintFor, hintStep, kit, readings, refusalFor, solved, START_POINTS } from './build';
 import { BUILD_DEGS, ENGINE, SCALE_BAR_E, STAGE_E, badge, speedNote, toStage } from './view';
 import type { Kit } from './build';
 
@@ -30,7 +30,7 @@ const make = (k: Kit): BuildSpec => {
     facts: <>Links: crank {ENGINE.r} mm, rod {ENGINE.l} mm, in line. Crank speed {ENGINE.omega} rad/s counter-clockwise, crank at {k.deg}°. At 90° the lines are parallel and the rod is not turning.</>,
     stepLabel: 'Activity 2 of 3', badge: badge(ENGINE.omega), note: speedNote(ENGINE.omega), diagramTitle: 'Construction on the rig',
     ariaStage: (items) => `Slider-crank with the crank at ${k.deg} degrees, and the lines you are drawing over it. ${items}`,
-    doneCaption: DONE_CAPTION, refusal: REFUSAL, farSentence: 'The crossing point is off the page, so this point is far from the model.', letterPx: 80
+    doneCaption: DONE_CAPTION, refusal: refusalFor(k), farSentence: 'The crossing point is off the page, so this point is far from the model.', letterPx: 80
   };
 };
 

@@ -3,6 +3,7 @@ import {useFocusMode} from './focus-mode';
 import { Panel } from '../shared/ui/Panel';
 import { lazy,Suspense } from 'react';
 import type { ComponentType } from 'react';
+import { InspectionRoute } from '../shared/plant/inspectionRoute';
 import { ReviewNotebook } from './ReviewNotebook';
 import { HashRouter,Link,Navigate,Route,Routes,useNavigate,useParams,useSearchParams } from 'react-router-dom';
 import { courseCatalogue } from '../course-catalogue';
@@ -55,6 +56,7 @@ function TopicSections({topic,section,plant,plantActive,canFocus}:{topic:Catalog
   </div>;
 }
 function TopicPage({build}:{build:BuildInfo}){
+  const navigate=useNavigate();
   const {id,section}=useParams(),topic=findTopic(id),[query]=useSearchParams();
   if(!topic||!isSection(section))return <Recovery/>;
   // sub=plant is valid only where the manifest declares a Plant visit; never map it to unrelated content (master U1).
@@ -66,7 +68,13 @@ function TopicPage({build}:{build:BuildInfo}){
   return <article className="topic-page">
     <div className="topic-head"><div className="topic-heading"><p className="eyebrow"><Link to="/topics">{topic.family}</Link><ChevronRight size={14} aria-hidden="true"/></p><h1>{topic.title}</h1></div><span className={preview?'status-preview':'status-planned'} data-testid="topic-status">{preview?'Preview':'Coming soon'}</span></div>
     <TopicSections topic={topic} section={section} plant={plant} plantActive={plantActive} canFocus={Boolean(Lesson)&&!plantActive}/>
-    {Plant?<><p className="sr-only" data-testid="current-section">{plantVisitLabel}</p><Suspense fallback={<p role="status">Loading plant visit…</p>}><Plant key={topic.id} topicId={topic.id}/></Suspense></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
+    {Plant?<><p className="sr-only" data-testid="current-section">{plantVisitLabel}</p><Suspense fallback={<p role="status">Loading plant visit…</p>}><InspectionRoute.Provider value={{
+      current: topic.id,
+      direct: query.get('view') === '360',
+      stations: availableStations().map(s => ({id:s.topicId!,title:s.title})),
+      choose: id => { if (id !== topic.id && hasPlantVisit(id)) navigate(plantPath(id)+'&view=360'); },
+      close: () => { if (query.get('view') === '360') navigate(plantPath(topic.id), {replace:true}); },
+    }}><Plant key={topic.id} topicId={topic.id}/></InspectionRoute.Provider></Suspense></>:Lesson?<><p className="sr-only" data-testid="current-section">{sectionLabels[section]}</p><Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson key={topic.id} section={section}/></Suspense></>:<section className="panel placeholder" data-testid="topic-placeholder">
       <p className="eyebrow" data-testid="current-section">{sectionLabels[section]}</p>
       <svg className="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 15h16M16 24h16M16 33h10"/></svg>
       <h2>{preview?'Four-bar demonstration':'Coming soon'}</h2>

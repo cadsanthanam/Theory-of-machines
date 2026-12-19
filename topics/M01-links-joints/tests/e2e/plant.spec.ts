@@ -43,7 +43,9 @@ test('M01 Plant station opens paused with a question, three joints, an optional 
  // X1 and PV3: the controls on screen stay few. Show the joint type, Reset, Labels, Next, More, three joints, three guesses, Play, the handle, Move, Hide and Look around: at most 16.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
- expect(visible.length,visible.join(' | ')).toBeLessThanOrEqual(16);
+ // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
+ expect(visible.filter(label=>label==='Inspect 360°')).toHaveLength(1);
+ expect(visible.filter(label=>label!=='Inspect 360°').length,visible.join(' | ')).toBeLessThanOrEqual(16);
 });
 
 test('M01 Plant station: guess, turn the crank all the way round, outcome from the models, then Show the joint type with the equation',async({page})=>{
