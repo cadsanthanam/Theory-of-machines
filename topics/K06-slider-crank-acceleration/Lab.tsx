@@ -1,18 +1,47 @@
-// K06 lab (preview). Experiment (three activities), Solved problems and Assessment are built; every other section says so rather than invent content.
-import { Link } from 'react-router-dom';
+import { Carry } from '../../src/shared/plant/bench/Carry';
+import { CaseLab } from '../../src/shared/learning/Board';
+import { Plate } from '../../src/shared/plant/bench/Plate';
+import { bench } from './bench';
+import '../../src/shared/plant/bench/bench.css';
+import { metadata } from './topic';
+import { Reading } from '../../src/shared/kinematics/Reading';
+import { lesson } from './lesson';
 import type { SectionId } from '../../src/shared/catalogue';
 import { AssessmentPage, SolvePage } from '../../src/shared/learning/Learning';
 import { TryAccel } from './TryAccel';
 import { ASSESSMENT_NOTE, items, solved } from './content';
 import '../../src/shared/kinematics/lab.css';
 
+const station = bench(),
+  still = 0;
 const TITLE = 'acceleration on the slider-crank';
 
 export default function Lab({ section }: { section: SectionId }) {
-  return <div className="vel-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TryAccel />
-      : section === 'solve' ? <SolvePage title={TITLE} problems={solved} />
-      : section === 'assessment' ? <AssessmentPage title={TITLE} items={items} note={ASSESSMENT_NOTE} />
-      : <section className="panel vel-draft"><h2>Draft: not written yet</h2><p>This section of Slider-crank acceleration has not been written. The experiment, the solved problems and the questions are ready.</p><Link className="primary-link" to="/lab/K06/experiment">Open the experiment</Link></section>}
-  </div>;
+  return (
+    <div className="vel-lesson" data-testid="lesson-content">
+      {section === 'experiment' ? (
+        <CaseLab cases={solved}>
+          <Carry make={bench} id={lesson.id} />
+          <TryAccel />
+        </CaseLab>
+      ) : section === 'solve' ? (
+        <SolvePage title={TITLE} problems={solved} />
+      ) : section === 'assessment' ? (
+        <AssessmentPage title={TITLE} items={items} note={ASSESSMENT_NOTE} />
+      ) : (
+        <Reading
+          station={station}
+          key={section}
+          section={section}
+          lesson={lesson}
+          meta={metadata}
+          figure={
+            <div className="kin-still">
+              <Plate s={station} f={station.frame(still)} names phase={section === 'concepts' ? 2 : 0} />
+            </div>
+          }
+        />
+      )}
+    </div>
+  );
 }

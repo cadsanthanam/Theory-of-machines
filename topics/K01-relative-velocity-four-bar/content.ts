@@ -1,3 +1,4 @@
+import { diagram } from '../../src/shared/learning/drawing';
 // K01 written sections: Solved problems (K01-W1, W2, P1, P2) and Assessment items (K01-T1 to T8) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against, and every number in a worked step, is computed here from the K01 velocity model (model.ts); none is typed in.
 // tests/content.test.ts compares them with the values printed in the SSOT, which were computed by the independent reference script.
@@ -16,10 +17,14 @@ export function solve(rig: Rig, thetaDeg: number, omega2: number) {
   return { vA: size(v.vA!), vB: size(v.vB!), vBA: size(v.vBA!), vP: size(v.vP!), omega3: v.omega3!, omega4: v.omega4!, v };
 }
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s',
+ ['Crank pin A',r.v.vA!,'Start across the crank in the direction of turn.'],
+ ['B relative to A',r.v.vBA!,'From the head of A start across the coupler.'],
+ ['Rocker end B',r.v.vB!,'Draw from the pole to the triangle’s closing point.',true]);
 function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega2: number, rpm: number | null): Problem {
   const s = solve(rig, thetaDeg, omega2), [a, b, c] = rig, m = (mm: number) => f(mm / 1000, 3);
   const speed = rpm === null ? [] : [`Change the speed first: ω2 = ${rpm} × 2π / 60 = ${f(omega2, 2)} rad/s.`];
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '',
+  return { diagram:plan(s), id, kind: 'worked', prompt, given, slip: '', explanation: '',
     fields: [num('vA', "Speed of the crank pin A", 'm/s', s.vA, 2), num('vB', 'Speed of the rocker end B', 'm/s', s.vB, 2), num('vBA', 'Speed of B relative to A', 'm/s', s.vBA, 2), num('w3', 'Turning speed of the coupler' + SIGNED, 'rad/s', s.omega3, 2), num('w4', 'Turning speed of the rocker' + SIGNED, 'rad/s', s.omega4, 2)],
     methods: [
       { name: 'By construction', steps: [
@@ -43,7 +48,7 @@ function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg:
 
 function practice(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega2: number, hint: string): Problem {
   const s = solve(rig, thetaDeg, omega2);
-  return { id, kind: 'practice', prompt, given, hint,
+  return { diagram:plan(s), id, kind: 'practice', prompt, given, hint,
     fields: [num('vA', "Speed of the crank pin A", 'm/s', s.vA, 2), num('vB', 'Speed of the rocker end B', 'm/s', s.vB, 2), num('vBA', 'Speed of B relative to A', 'm/s', s.vBA, 2), num('w3', 'Turning speed of the coupler' + SIGNED, 'rad/s', s.omega3, 2), num('w4', 'Turning speed of the rocker' + SIGNED, 'rad/s', s.omega4, 2)],
     slip: 'Check the speed in rad/s first. Then check that v_BA is at right angles to AB, and v_B at right angles to the rocker.',
     explanation: `The model gives v_B = ${f(s.vB, 2)} m/s and ω4 = ${f(s.omega4, 2)} rad/s.` };
@@ -61,10 +66,10 @@ export const solved: readonly Problem[] = [W1, W2, P1, P2];
 
 const CCW = SIGNED;
 
-const t3 = solve([35, 90, 75, 100], 60, 10), t4 = solve([45, 110, 85, 120], 200, 6), t5 = solve([30, 60, 70, 80], 120, 10), t7 = velocitiesAt([30, 60, 70, 80], 90 * DEG, 10, 0.25), t8 = solve([30, 60, 70, 80], 30, 10);
+const t3 = solve([35, 90, 75, 100], 60, 10), t4 = solve([45, 110, 85, 120], 200, 6), t5 = solve([30, 60, 70, 80], 120, 15), t7 = velocitiesAt([30, 60, 70, 80], 90 * DEG, 10, 0.25), t8 = solve([30, 60, 70, 80], 30, 10);
 if (t7.status !== 'valid') throw new Error('K01 content: T7 pose');
 const T1v = (240 * RPM) * 0.045;
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K01-T1', 'LO1', 'A crank 45 mm long turns at 240 rev/min. How fast does its pin move, and in which direction?',
     [num('v', 'Speed of the pin', 'm/s', T1v, 3), choice('dir', 'Direction of the pin\'s velocity', ['Along the crank, away from the pivot', 'Along the crank, toward the pivot', 'At right angles to the crank, in the sense of turning'], 2)],
     'If you got 10.8 or 240 × 0.045: change rev/min to rad/s first (× 2π / 60). The pin moves at right angles to the crank.', `ω2 = 25.13 rad/s, so v = 25.13 × 0.045 = ${f(T1v, 3)} m/s, at right angles to the crank.`),
@@ -79,8 +84,8 @@ export const items: readonly Problem[] = [
     'Which two directions are known at B? Then the third side of the triangle is v_BA.', `v_B = ${f(t4.vB, 4)} m/s, ω3 = ${f(t4.omega3, 3)} rad/s.`,
     { hint: 'At B, the rocker gives the direction of v_B and the coupler gives the direction of v_BA.' }),
   item('K01-T5', 'LO3', 'At 10 rad/s the rig (30, 60, 70, 80 mm) gives v_B = 0.303 m/s and ω4 = 4.33 rad/s at crank angle 120°. The crank now runs at 15 rad/s. Give v_B and ω4.',
-    [num('vB', 'v_B', 'm/s', t5.vB * 1.5, 3), num('w4', 'ω4' + CCW, 'rad/s', t5.omega4 * 1.5, 2)],
-    'Velocities are in proportion to the crank speed: 15 / 10 = 1.5.', `Each value is 1.5 times larger: v_B = ${f(t5.vB * 1.5, 3)} m/s, ω4 = ${f(t5.omega4 * 1.5, 2)} rad/s.`),
+    [num('vB', 'v_B', 'm/s', t5.vB, 3), num('w4', 'ω4' + CCW, 'rad/s', t5.omega4, 2)],
+    'Velocities are in proportion to the crank speed: 15 / 10 = 1.5.', `Each value is 1.5 times larger: v_B = ${f(t5.vB, 3)} m/s, ω4 = ${f(t5.omega4, 2)} rad/s.`),
   item('K01-T6', 'LO3', 'The crank speed is doubled. Which statement is true?',
     [choice('statement', 'The true statement', ['Every arrow doubles and the triangle keeps its shape.', 'Every arrow doubles and the triangle changes shape.', 'Only v_A doubles.', 'Nothing changes.'], 0)],
     'The angles of the triangle depend on the crank angle and the link lengths, not on the speed. v_B and v_BA follow v_A.', 'Every side of the triangle doubles, so its shape stays the same.'),
@@ -91,4 +96,11 @@ export const items: readonly Problem[] = [
     [num('vM', 'Speed of the midpoint', 'm/s', t8.vP, 3, { tol: 0.05 })],
     'The image of the coupler lies on the line ab, not on ob. The midpoint is the midpoint of ab.', `The midpoint of the coupler has the speed ${f(t8.vP, 3)} m/s.`)
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find. The drawing tool is in the Experiment.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K01-T3': plan(t3),
+  'K01-T4': plan(t4),
+  'K01-T5': plan(t5),
+  'K01-T8': diagram('m/s',['Coupler midpoint',t8.v.vP!,''])
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

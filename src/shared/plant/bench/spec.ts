@@ -1,0 +1,113 @@
+// The bench accepts millimetre coordinates in the model plane (+y up). Rates remain SI.
+export type V = readonly [number, number];
+export const O: V = [0, 0],
+  rad = Math.PI / 180;
+export const wrap = (d: number) => ((d % 360) + 360) % 360;
+export const norm = (v: V) => Math.hypot(...v);
+export const times = (v: V, k: number): V => [v[0] * k, v[1] * k];
+export const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
+export const polar = (length: number, angle: number): V => [length * Math.cos(angle), length * Math.sin(angle)];
+export const mid = (a: V, b: V) => times(add(a, b), 0.5);
+export type Kind = 'link' | 'slot' | 'rail' | 'block' | 'wheel' | 'pin';
+export type Part = { kind: Kind; p: V; q: V; width: number; plane: number; name: string; cut?: V };
+export const bar = (
+  name: string,
+  p: V,
+  q: V,
+  width: number,
+  plane: number,
+  kind: Kind = 'link',
+  cut?: V,
+): Part => ({ kind, name, p, q, width, plane, ...(cut ? { cut } : {}) });
+export const pin = (p: V, w: number, letter = '') => bar(letter, p, p, w, 6, 'pin');
+export const block = (p: V, w: number, angle = 0, plane = 2) =>
+  bar('Slider', p, add(p, polar(w, angle)), w, plane, 'block');
+export const four = (a: V, b: V): Part[] => [
+  bar('Rocker', [80, 0], b, 9, 1),
+  bar('Coupler', a, b, 9, 2),
+  bar('Crank', O, a, 10, 3),
+  pin(O, 11),
+  pin([80, 0], 11),
+  pin(a, 9, 'A'),
+  pin(b, 9, 'B'),
+];
+export const slider = (a: V, b: V, l: number): Part[] => [
+  bar('Guide', [l - 66, 0], [l + 66, 0], 34, 0, 'rail'),
+  block(b, 28, 0, 1),
+  bar('Rod', a, b, 11, 2),
+  bar('Crank', O, a, 14, 3),
+  pin(O, 15),
+  pin(a, 12, 'A'),
+  pin(b, 12, 'B'),
+];
+export type Arrow = { at: V; value: V; kind: 'v' | 'a' | 'n' | 'c' | 'Δv'; max: number };
+export type Path = { pts: V[]; style?: 'hollow' | 'line' | 'chalk' | 'ticks' | 'dash' | 'dots' };
+export type Frame = {
+  parts: Part[];
+  handle: V;
+  pivot: V;
+  cursor: number;
+  read: string;
+  arrows?: Arrow[];
+  paths?: Path[];
+  flags?: [V, string][];
+  best?: string;
+  bars?: [string, number, number, string][];
+  // A series is sampled at equal time intervals, irrespective of rendering speed.
+  traces?: V[];
+  targets?: [string, V][];
+  guides?: Path[];
+};
+export type Spec = {
+  id: string;
+  title: string;
+  question: string;
+  guess: string[];
+  instruction: string;
+  badge: string;
+  running: string;
+  cards: string[];
+  cases: string[];
+  machine: [string, string];
+  term: [string, string];
+  // Width and centre of the orthographic view in mm. Time is normalized between 0 and 1.
+  centre: V;
+  width: number;
+  start: number;
+  span: number;
+  duration: number;
+  interval: number;
+  stops: [number, number, number];
+  captions: [string, string, string];
+  outcome: string;
+  why: string[];
+  learned: string;
+  frame: (t: number, target?: number) => Frame;
+  jump?: number;
+  tilt?: boolean;
+};
+export type MakeSpec = (choice: number) => Spec;
+export const speed = (n: number) => Math.abs(n).toFixed(2) + ' m/s';
+export const acc = (n: number) =>
+  (Math.abs(n) >= 1000 ? Math.round(Math.abs(n)) : Number(Math.abs(n).toPrecision(3))) + ' m/s²';
+export const deg = (a: number) => Math.round(a / rad) + '°';
+export const trace = (spec: Spec) => {
+  const rows: V[][] = [];
+  if (spec.interval > 0)
+    for (let i = 0; i * spec.interval <= 1 + 1e-10; i++) {
+      const f = spec.frame(Math.min(1, i * spec.interval));
+      f.traces?.forEach((p, j) => (rows[j] ??= []).push(p));
+    }
+  return rows;
+};
+export function savePose(id: string, cursor: number, choice: number, fraction: number, pick: number) {
+  poses.set(id, { cursor, choice, fraction, pick });
+}
+const poses = new Map<string, { cursor: number; choice: number; fraction: number; pick: number }>();
+export const pose = (id: string) => poses.get(id);
+export const initialAngle = (id: string, fallback: number) => {
+  const last = pose(id);
+  if (!last) return fallback;
+  if (id === 'K04' && (last.choice !== 0 || last.cursor > 75)) return fallback;
+  return wrap(last.cursor);
+};

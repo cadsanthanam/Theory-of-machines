@@ -178,7 +178,10 @@ export function generate(root,{mode='production',previewIds=[],reviewIds=[]}={})
   mkdirSync(resolve(root,'src'),{recursive:true});
   writeFileSync(resolve(root,'src/course-catalogue.ts'),'// Generated from TOPICS.md; do not edit.\nimport type { CatalogueEntry } from "./shared/catalogue";\nexport const courseCatalogue = '+JSON.stringify(catalogue,null,2)+' as const satisfies readonly CatalogueEntry[];\n');
   const rows=eligible.map(m=>'{ metadata: '+JSON.stringify(m.metadata)+', load: () => import("../topics/'+m.directory+'/topic") }');
-  writeFileSync(resolve(root,'src/topic-registry.ts'),'// Generated eligible entries only; do not edit.\nimport type { TopicRegistryEntry } from "./shared/catalogue";\nexport const topicRegistry: readonly TopicRegistryEntry[] = [\n'+rows.join(',\n')+'\n];\n');
+  // Do not even emit a dynamic import for the review chapter in other builds.
+  const hasK=mode==='preview'&&['K01','K02','K03','K04','K05','K06','K07'].every(id=>eligible.some(m=>m.metadata.id===id&&m.metadata.plantVisit));
+  const kLoader=hasK?'() => import("./app/ChapterK")':'null';
+  writeFileSync(resolve(root,'src/topic-registry.ts'),'// Generated eligible entries only; do not edit.\nimport type { TopicRegistryEntry } from "./shared/catalogue";\nexport const topicRegistry: readonly TopicRegistryEntry[] = [\n'+rows.join(',\n')+'\n];\nexport const loadKinematics: null | (()=>Promise<{default: import("react").ComponentType}>) = '+kLoader+';\n');
   return {catalogueCount:catalogue.length,eligibleCount:eligible.length,mode};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

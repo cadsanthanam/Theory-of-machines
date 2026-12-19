@@ -1,3 +1,5 @@
+import { diagram,relative } from '../../src/shared/learning/drawing';
+import { times } from '../../src/shared/plant/bench/spec';
 // K03 written sections: Solved problems (K03-W1, W2, P1, P2) and Assessment items (K03-T1 to T6) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against and every number in a worked step is computed here from the K03 model (model.ts). tests/content.test.ts
 // compares them with the values printed in the SSOT (reference script, fixtures K03-F11 to K03-F14 and the item answers). Crank angles are measured in the
@@ -25,11 +27,16 @@ const FIELDS = (s: Shaper, thetaDeg: number, omega: number, withRod: boolean): P
     num('ram', 'Speed of the ram', 'm/s', r.ram, 2), ramDir(r.cutting), ...(withRod ? [num('wrod', 'Turning speed of the rod' + SIGNED, 'rad/s', r.wrod, 2)] : [])];
 };
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s',
+ ['Sliding along the slot',times(r.v.e!,r.along),'Project the crank-pin velocity along the slot.'],
+ ['Carried across the slot',times(r.v.t!,r.across),'Close at the crank-pin velocity with a perpendicular.'],
+ ['Rod pin P',r.v.vP!,'Use the lever rate at the fixed pin radius.',true],
+ ['Ram relative to P',relative([r.v.vR!,0],r.v.vP!),'Go across the rod to the ram line through the pole.']);
 function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg: number, omega: number, rpm: number | null): Problem {
   const r = solve(s, thetaDeg, omega), rad = s.rMm / 1000, L = s.LMm / 1000;
   const speed = rpm === null ? [] : [`Change the speed first: ω = ${rpm} × 2π / 60 = ${f(omega, 2)} rad/s.`];
   const rho = Math.hypot(r.v.B![0], r.v.B![1]);
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: FIELDS(s, thetaDeg, omega, true),
+  return { diagram:plan(r), id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: FIELDS(s, thetaDeg, omega, true),
     methods: [
       { name: 'By construction', steps: [
         ...speed,
@@ -54,7 +61,7 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
 }
 function practice(id: string, prompt: string, given: string[], s: Shaper, thetaDeg: number, omega: number, hint: string): Problem {
   const r = solve(s, thetaDeg, omega);
-  return { id, kind: 'practice', prompt, given, hint, fields: FIELDS(s, thetaDeg, omega, false),
+  return { diagram:plan(r), id, kind: 'practice', prompt, given, hint, fields: FIELDS(s, thetaDeg, omega, false),
     slip: 'Check that the two parts of the pin\'s velocity are at right angles and make the pin\'s speed. Check the sign of the part across the slot.',
     explanation: `The model gives ${f(r.pin, 2)} m/s at the pin, ${f(Math.abs(r.across), 2)} m/s across the slot, ω_L = ${f(r.wl, 2)} rad/s and a ram speed of ${f(r.ram, 2)} m/s.` };
 }
@@ -76,7 +83,7 @@ const T5 = t5(240, 80, 40 * RPM);
 const peaks = peakRamSpeeds(shaper(250, 100, 240, 360), 30 * RPM);
 if (!peaks) throw new Error('K03 content: no peaks');
 const ORDERS = ['(b), (d), (c), (a)', '(b), (c), (d), (a)', '(d), (b), (c), (a)', '(b), (d), (a), (c)'];
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K03-T1', 'LO1', 'To find the ram\'s velocity from the crank pin\'s velocity you do four things. (a) Fix the ram\'s velocity from the lever top\'s arrow and the rod\'s direction. (b) Draw the crank pin\'s arrow. (c) Find the lever top\'s arrow. (d) Split the crank pin\'s arrow along and across the slot. Which order is right?',
     [choice('order', 'The order', ORDERS, 0)],
     'If (c) comes before (d): the lever turns only because of the part across the slot, so split first.', 'First the pin, then its two parts, then the lever top, then the ram.'),
@@ -98,4 +105,9 @@ export const items: readonly Problem[] = [
     [num('cut', 'Greatest speed on the cut', 'm/s', peaks.cut.speed, 3), num('back', 'Greatest speed on the return', 'm/s', peaks.back.speed, 3), num('ratio', 'Return divided by cut', '', peaks.back.speed / peaks.cut.speed, 2)],
     'The ratio of the times is not the ratio of the top speeds. Use the speeds.', `The greatest speeds are ${f(peaks.cut.speed, 3)} m/s on the cut and ${f(peaks.back.speed, 3)} m/s on the return, at 90° and 270°. The return is ${f(peaks.back.speed / peaks.cut.speed, 2)} times as fast, which is (d + r) / (d − r).`)
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K03-T3': plan(T3),
+  'K03-T4': plan(T4)
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

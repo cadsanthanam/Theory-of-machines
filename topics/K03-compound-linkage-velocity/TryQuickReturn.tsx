@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K03 Experiment, the three activities of the topic SSOT 3.2: "Split the pin's speed" (K03-A001), "Pass it on" (K03-A002) and "Cut and return" (K03-A003).
 // One stage, one instruction, one handle (the crank pin), one action, one observation (X1, KF12). Every number comes from model.ts through view.ts;
 // this file draws and times and solves nothing. The crank hook is the shared Chapter 2 one, turning the crank about its own centre.
@@ -19,7 +20,7 @@ type Step = 1 | 2 | 3;
 const signed = (x: number | undefined, d = 2) => (x === undefined ? 'no value' : (Math.abs(x) < 0.5 * 10 ** -d ? '' : x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d));
 export function TryQuickReturn() {
   const [step, setStep] = useState<Step>(1), [press, setPress] = useState(0), [seen, setSeen] = useState({ cut: false, back: false });
-  const crank = useCrank({ startDeg: START_1, playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w, pivot: CRANK_CENTRE });
+  const crank = useCrank({ startDeg: initialAngle('K03',START_1), playDegPerS: PLAY_DEG_PER_S, stageW: STAGE.w, pivot: CRANK_CENTRE });
   const { deg, playing, touched, px, svg } = crank, prev = useRef(deg);
   const v = at(deg), u = 1 / px, peaks = useMemo(() => peakDegs(), []);
   const scale = useMemo(() => (step === 1 ? scale1() : scale23()), [step]);

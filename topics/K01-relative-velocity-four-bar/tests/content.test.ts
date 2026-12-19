@@ -1,3 +1,4 @@
+import { gradeVector, limits } from '../../../src/shared/learning/drawing';
 import { describe, expect, it } from 'vitest';
 import { items, solve, solved } from '../content';
 import { markAll, printAnswer } from '../../../src/shared/learning/grade';
@@ -59,6 +60,20 @@ describe('K01 assessment items against the SSOT answers', () => {
     expect(num(byId('K01-T5'), 'vB').expected).toBeCloseTo(0.455, 3); expect(num(byId('K01-T5'), 'w4').expected).toBeCloseTo(6.49, 2);
     expect(byId('K01-T6').fields[0]).toMatchObject({ answer: 0 });
     expect(num(byId('K01-T7'), 'vP').expected).toBeCloseTo(0.283, 3); expect(num(byId('K01-T8'), 'vM').expected).toBeCloseTo(0.161, 3);
+  });
+  it('grades every arrow of K01-T5 at 15 rad/s and rejects the 10 rad/s givens', () => {
+    const item = byId('K01-T5');
+    const drawing = item.diagram!;
+    const { longest } = limits(drawing);
+    const requested = solve([30, 60, 70, 80], 120, 15).v;
+    const given = solve([30, 60, 70, 80], 120, 10).v;
+    expect(drawing.steps.map(step => step.value)).toEqual([requested.vA, requested.vBA, requested.vB]);
+    const closing = drawing.steps[2]!;
+    expect(closing.origin).toBe(true);
+    expect(Math.hypot(...closing.value)).toBeCloseTo(0.455, 3);
+    expect(Math.hypot(...closing.value)).toBeCloseTo(num(item, 'vB').expected, 12);
+    expect(gradeVector(requested.vB!, closing.value, longest).pass).toBe(true);
+    expect(gradeVector(given.vB!, closing.value, longest).pass).toBe(false);
   });
   it('the SSOT-stated given values of T5 and T7 agree with the model (0.303 and 4.33 at 120°; 0.3 and 0.252 at 90°)', () => {
     expect(solve([30, 60, 70, 80], 120, 10).vB).toBeCloseTo(0.303, 3); expect(solve([30, 60, 70, 80], 120, 10).omega4).toBeCloseTo(4.33, 2);

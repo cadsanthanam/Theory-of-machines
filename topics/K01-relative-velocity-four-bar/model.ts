@@ -100,12 +100,13 @@ export interface Peak { readonly theta: number; readonly speed: number }
 /**
  * Greatest rocker-end speed |w4| c over one turn: a grid of 3600 crank positions, then golden-section refinement
  * of at most 200 iterations about the best grid point (KM2). Positions with no assembly are skipped.
+ * The bench can restrict the search to one sense of rocker rotation to show a peak so far.
  */
-export function peakRockerEndSpeed(lengthsMm: readonly [number, number, number, number], omega2: number, grid = 3600): Peak | null {
+export function peakRockerEndSpeed(lengthsMm: readonly [number, number, number, number], omega2: number, grid = 3600, sense: -1 | 0 | 1 = 0): Peak | null {
   const c = lengthsMm[2] / 1000;
   const f = (theta: number): number => {
     const v = velocitiesAt(lengthsMm, theta, omega2);
-    return v.status === 'valid' ? Math.abs(v.omega4!) * c : -Infinity;
+    return v.status === 'valid' && (!sense || sense * v.omega4! > 0) ? Math.abs(v.omega4!) * c : -Infinity;
   };
   const step = (2 * Math.PI) / grid;
   let best = -Infinity, at = 0;

@@ -96,10 +96,10 @@ test('K01 under reduced motion Collect the arrows is a cut', async ({ page }) =>
   await expect(page.getByTestId('vel-observation')).toContainText('The arrows close a triangle', { timeout: 300 });
 });
 
-test('K01 other sections say they are not written yet instead of inventing content', async ({ page }) => {
+test('K01 opens the full concepts lesson', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/K01/concepts');
-  await expect(page.getByText('Draft: not written yet')).toBeVisible();
+  await expect(page.locator('[data-concept]')).toHaveCount(7);
 });
 
 test('K01 nothing drawn on the stage is clipped at the narrowest width (320 px)', async ({ page }) => {

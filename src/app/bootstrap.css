@@ -63,6 +63,8 @@ summary{display:list-item;box-sizing:border-box;min-height:44px;padding-block:10
 .eyebrow a,.actions a,.app-footer a,.touch-link{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
 /* Virtual plant visit: home panel, sidebar link and station map. */
 .home-plant{margin-top:16px}.plant-link{display:flex;margin:0 0 8px;font-weight:600}
+/* The single-station notice belongs only to a one-station map. */
+.plant-groups[data-multiple="true"] + p.muted{display:none}
 .plant-map{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px;max-width:640px}
 .plant-map li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 .plant-number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--subtle,var(--stage));font-weight:700;flex:none}
