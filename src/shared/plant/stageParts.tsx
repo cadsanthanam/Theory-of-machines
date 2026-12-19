@@ -91,7 +91,8 @@ export function useBakedCasting(urls: { glb: string; base: string; orm: string }
   const mesh = useMemo(() => {
     const found = gltf.scene.getObjectByName(meshName) as Mesh | undefined;
     if (!found) throw new Error(`The casting is missing its ${meshName} mesh`);
-    return found;
+    // The loader owns the source node. Mount only a clone so later visits can still find it.
+    return found.clone(false);
   }, [gltf, meshName]);
   useLayoutEffect(() => {
     mesh.material = material; mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.glow = glow;

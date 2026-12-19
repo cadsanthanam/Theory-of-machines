@@ -83,7 +83,7 @@ function useCasting() {
     const find = (name: string) => gltf.scene.getObjectByName(name) as ThreeMesh | undefined;
     const frame = find('frame'), cover = find('cover');
     if (!frame || !cover) throw new Error('The shaper casting is missing its frame or cover mesh');
-    return { frame, cover };
+    return { frame: frame.clone(false), cover: cover.clone(false) };
   }, [gltf]);
   useLayoutEffect(() => {
     // The casting is authored in metres; the scene works in units of 100 mm. The two selectable meshes never fade (only the guard glass does) and glow gently when selected.
