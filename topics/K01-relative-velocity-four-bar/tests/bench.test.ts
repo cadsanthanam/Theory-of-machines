@@ -1,3 +1,5 @@
+import { peakRockerEndSpeed } from '../model';
+import { PRESET } from '../view';
 import { it, expect } from 'vitest';
 import { bench } from '../bench';
 import { lesson } from '../lesson';
@@ -31,4 +33,14 @@ it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has conc
     }
     for (const a of f.arrows ?? []) expect(Math.hypot(...a.value)).toBeLessThanOrEqual(a.max + 1e-7);
   }
+});
+
+it('resolves the two rocker peaks using the two signed extrema from the chapter reference', () => {
+  const forward = peakRockerEndSpeed(PRESET, 10, 3600, 1)!;
+  const back = peakRockerEndSpeed(PRESET, 10, 3600, -1)!;
+  expect(forward.speed).toBeCloseTo(0.3037, 4);
+  expect(back.speed).toBeCloseTo(0.4265, 4);
+  expect((forward.theta * 180) / Math.PI).toBeCloseTo(123.88, 2);
+  expect((back.theta * 180) / Math.PI).toBeCloseTo(354.52, 2);
+  expect(peakRockerEndSpeed(PRESET, 10)).toEqual(back);
 });

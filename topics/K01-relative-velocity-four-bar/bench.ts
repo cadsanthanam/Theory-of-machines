@@ -3,24 +3,16 @@ import { four, O, rad, wrap, speed, norm, deg, polar, add } from '../../src/shar
 import { PRESET, poseAt } from './view';
 import { velocitiesAt, rockerStopAngles, peakRockerEndSpeed } from './model';
 const stops = rockerStopAngles(PRESET);
-const peak = peakRockerEndSpeed(PRESET, 10)!;
+const forward = peakRockerEndSpeed(PRESET, 10, 3600, 1)!;
+const back = peakRockerEndSpeed(PRESET, 10, 3600, -1)!;
+const peak = forward.speed > back.speed ? forward : back;
 const limit = peak.speed * 2;
 const points = (at: number) => poseAt(wrap(at))!;
 const ghost = points(peak.theta / rad);
 // Look for the two maxima between the two reversals once. No display frame
 // participates in the peak measurement. The full sweep uses the model's peak.
 const magnitude = (theta: number) => norm(velocitiesAt(PRESET, wrap(theta / rad) * rad, 10).vB!);
-const crests = stops.map((a, i) => {
-  let lo = a,
-    hi = i === 0 ? stops[1]! : stops[0]! + 2 * Math.PI;
-  for (let j = 0; j < 60; j++) {
-    const left = lo + (hi - lo) / 3,
-      right = hi - (hi - lo) / 3;
-    if (magnitude(left) < magnitude(right)) lo = left;
-    else hi = right;
-  }
-  return wrap((lo + hi) / 2 / rad);
-});
+const crests = [forward.theta / rad, back.theta / rad];
 export function bench(choice = 0): Spec {
   const w = choice === 1 ? 20 : choice === 3 ? -10 : 10,
     span = Math.sign(w) * 360;
