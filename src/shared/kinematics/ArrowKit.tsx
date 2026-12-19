@@ -41,7 +41,7 @@ export function Arrow({ at, vec, scale, kind, base, sub, pxPerUnit, opacity = 1,
     </g>;
   }
   if (shape === 'chip') {
-    const w = 64 * u, h = 20 * u;
+    const text = base + (sub ?? '') + ' ' + formatFor(kind, value), w = Math.max(64, 14 + 7.3 * text.length) * u, h = 20 * u; // the chip grows with its text, so a long name never spills out of it
     return <g {...data} opacity={opacity} aria-hidden="true">
       <rect x={at[0] + 8 * u} y={at[1] - 10 * u} width={w} height={h} rx={10 * u} fill="var(--arrow-chip-bg)" stroke={colour} strokeWidth={1.5 * u} />
       <text x={at[0] + 8 * u + w / 2} y={at[1] + 4 * u} fontSize={fs} fill={colour} textAnchor="middle" fontWeight={700}><Symbol base={base} sub={sub} size={fs} /> {formatFor(kind, value)}</text>

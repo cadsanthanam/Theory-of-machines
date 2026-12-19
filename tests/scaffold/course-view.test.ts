@@ -15,7 +15,7 @@ it('searches titles and IDs case-insensitively without using candidate tasks',()
 });
 it('distinguishes only the authorized review from planned routes',()=>{
   expect(catalogue.every(t=>topicStatus(t,'production')==='Coming soon')).toBe(true);
-  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K06']:['M03']);
+  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K05','K06']:['M03']);
   expect(reviewHref('solve')).toBe('./review/m03/#solve');
 });
 it('does not silently alias unknown topics or sections',()=>{

@@ -8,7 +8,7 @@ import { RotateCcw, Undo2, Redo2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import '../kinematics/lab.css';
 import { Arrow, ScaleBar, halo } from '../kinematics/ArrowKit';
-import type { Scale, Vec } from '../kinematics/arrows';
+import type { ArrowKind, Scale, Vec } from '../kinematics/arrows';
 import { apply, clipLine, describeDirection, directionFor, lineGeometry, nextHint, redo, senseOrder, start, undo } from './construction';
 import type { Action, Construction, HintLadder, HintLevel, History, LinkRef, Relation } from './construction';
 
@@ -23,7 +23,7 @@ export interface StepSpec {
   readonly line?: { readonly id: string };
   readonly cross?: { readonly lines: readonly [string, string]; readonly name: string };
 }
-export interface DiagramArrow { readonly at: Vec; readonly vec: Vec; readonly base: string; readonly sub: string; readonly labelAt: 'tip' | 'mid' }
+export interface DiagramArrow { readonly at: Vec; readonly vec: Vec; readonly base: string; readonly sub: string; readonly labelAt: 'tip' | 'mid'; /** Arrow kind of the chapter's kit (KV1); velocity when left out. */ readonly kind?: ArrowKind }
 export interface Comparison { readonly pass: boolean; readonly sentence: string; readonly verdict: string }
 
 export interface BuildSpec {
@@ -33,6 +33,8 @@ export interface BuildSpec {
   readonly scale: Scale;
   readonly scaleBarAt: Vec;
   readonly unit: string;
+  /** Kind of the arrows the learner draws with the vector tool and of the faint ones (KV1): velocity when left out. */
+  readonly arrowKind?: ArrowKind;
   readonly links: readonly LinkRef[];
   readonly steps: readonly StepSpec[];
   readonly startPoints: Readonly<Record<string, Vec>>;
@@ -145,7 +147,7 @@ export function BuildActivity({ spec }: { spec: BuildSpec }) {
       {spec.rig({ u, px, highlight: hint?.link ?? undefined })}
       <g data-testid="build-diagram">
         {lines.map((i) => { const g = lineGeometry(c, spec.links, i), s = g ? lineSeg(g.p, g.d) : null; return s ? <line key={i.id} data-line={i.id} x1={s[0][0]} y1={s[0][1]} x2={s[1][0]} y2={s[1][1]} stroke="var(--text)" strokeWidth={1.6 * u} /> : null; })}
-        {arrows.map((a) => <Arrow key={a.base + a.sub} at={S(a.at)} vec={a.vec} scale={scale} kind="v" base={a.base} sub={a.sub} pxPerUnit={px} labelAt={a.labelAt} labelMinPx={spec.letterPx} />)}
+        {arrows.map((a) => <Arrow key={a.base + a.sub} at={S(a.at)} vec={a.vec} scale={scale} kind={a.kind ?? 'v'} base={a.base} sub={a.sub} pxPerUnit={px} labelAt={a.labelAt} labelMinPx={spec.letterPx} />)}
         {(() => {
           // letters sit outside the diagram, away from the middle of its points, so they never lie on an arrow
           const pts = placed.map((k) => S(c.points[k]!)), cx = pts.reduce((m, q) => m + q[0], 0) / pts.length, cy = pts.reduce((m, q) => m + q[1], 0) / pts.length;
@@ -154,9 +156,9 @@ export function BuildActivity({ spec }: { spec: BuildSpec }) {
             return <g key={k}><circle cx={q[0]} cy={q[1]} r={3.5} fill="var(--text)" data-point={k} /><text x={l[0]} y={l[1]} fontSize={fs} fontWeight={600} textAnchor="middle" fill="var(--text)" {...halo(fs / 13)}>{k}</text></g>; });
         })()}
       </g>
-      {preview?.kind === 'vector' ? <g data-testid="build-preview" opacity={0.5}><Arrow at={S(preview.from)} vec={preview.vec} scale={scale} kind="v" base="" pxPerUnit={px} /></g> : null}
+      {preview?.kind === 'vector' ? <g data-testid="build-preview" opacity={0.5}><Arrow at={S(preview.from)} vec={preview.vec} scale={scale} kind={spec.arrowKind ?? 'v'} base="" pxPerUnit={px} /></g> : null}
       {preview?.kind === 'line' && preview.seg ? <line data-testid="build-preview" x1={preview.seg[0][0]} y1={preview.seg[0][1]} x2={preview.seg[1][0]} y2={preview.seg[1][1]} stroke="var(--accent)" strokeWidth={2 * u} strokeDasharray={`${6 * u} ${4 * u}`} /> : null}
-      {faintView?.kind === 'vector' ? <g data-testid="build-faint" opacity={0.4}><Arrow at={S(faintView.from)} vec={faintView.vec} scale={scale} kind="v" base="" pxPerUnit={px} /></g> : null}
+      {faintView?.kind === 'vector' ? <g data-testid="build-faint" opacity={0.4}><Arrow at={S(faintView.from)} vec={faintView.vec} scale={scale} kind={spec.arrowKind ?? 'v'} base="" pxPerUnit={px} /></g> : null}
       {faintView?.kind === 'line' && faintView.seg ? <line data-testid="build-faint" x1={faintView.seg[0][0]} y1={faintView.seg[0][1]} x2={faintView.seg[1][0]} y2={faintView.seg[1][1]} stroke="var(--accent)" strokeOpacity={0.4} strokeWidth={4 * u} /> : null}
       {faintView?.kind === 'point' ? <circle data-testid="build-faint" cx={S(faintView.at)[0]} cy={S(faintView.at)[1]} r={9 * u} fill="none" stroke="var(--accent)" strokeOpacity={0.5} strokeWidth={3 * u} /> : null}
       <ScaleBar at={spec.scaleBarAt} scale={scale} unit={spec.unit} pxPerUnit={px} />
