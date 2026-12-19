@@ -15,9 +15,11 @@ export interface CrankOptions {
   readonly playDegPerS: number;
   /** Width of the stage in its own units, so the size observer can give pixels per unit. */
   readonly stageW: number;
+  /** The crank shaft in stage units (y down); the stage origin when omitted. A drag turns the crank about this point. */
+  readonly pivot?: readonly [number, number];
 }
 
-export function useCrank({ startDeg, playDegPerS, stageW }: CrankOptions) {
+export function useCrank({ startDeg, playDegPerS, stageW, pivot = [0, 0] }: CrankOptions) {
   const [deg, setDegState] = useState(startDeg), [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false), [px, setPx] = useState(1);
   const svg = useRef<SVGSVGElement | null>(null), degRef = useRef(startDeg), dragging = useRef(false);
   degRef.current = deg;
@@ -50,12 +52,12 @@ export function useCrank({ startDeg, playDegPerS, stageW }: CrankOptions) {
   }, [playing, playDegPerS, setAngle]);
   useEffect(() => { const hide = () => { if (document.hidden) setPlaying(false); }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide); }, []);
 
-  // dragging the crank pin: the angle of the pointer about the crank shaft at the stage origin (y flipped back to y up)
+  // dragging the crank pin: the angle of the pointer about the crank shaft (the stage origin unless a pivot is given; y flipped back to y up)
   const angleOf = (e: ReactPointerEvent<SVGElement>): number | null => {
     const node = svg.current, m = node?.getScreenCTM();
     if (!node || !m) return null;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-    return Math.atan2(-p.y, p.x) / DEG;
+    return Math.atan2(-(p.y - pivot[1]), p.x - pivot[0]) / DEG;
   };
   const handle = {
     onPointerDown: (e: ReactPointerEvent<SVGElement>) => { dragging.current = true; (e.currentTarget as Element).setPointerCapture?.(e.pointerId); setTouched(true); setPlaying(false); },
