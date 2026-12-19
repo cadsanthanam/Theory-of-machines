@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import type { SectionId } from '../../src/shared/catalogue';
 import { TryVelocity } from './TryVelocity';
-import './lesson.css';
+import '../../src/shared/kinematics/lab.css';
 
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="vel-lesson" data-testid="lesson-content">

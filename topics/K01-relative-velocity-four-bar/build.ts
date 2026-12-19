@@ -1,7 +1,8 @@
 // K01 Experiment activity 3 "Build the triangle" (task K01-A003): the target, the steps, the checks, the hints and the sentences.
 // Pure: no React, no drawing. The model gives the exact velocities (model.ts); the learner's construction is compared with them (KC4).
 import { apply, angleBetweenDeg, describeDirection, directionFor, dist, cross, nextHint, sub, unit, withinPoint } from '../../src/shared/construction/construction';
-import type { Action, Construction, History, HintLadder, HintLevel, LinkRef, Vec } from '../../src/shared/construction/construction';
+import type { Action, Construction, History, HintLevel, LinkRef, Vec } from '../../src/shared/construction/construction';
+import type { StepSpec } from '../../src/shared/construction/BuildActivity';
 import { formatSpeed, lengthOf } from '../../src/shared/kinematics/arrows';
 import { at, poseAt, PRESET } from './view';
 
@@ -26,26 +27,16 @@ export function target(): Target {
   return { o: [0, 0], a: v.vA, b: v.vB, largest: Math.max(lengthOf(v.vA), lengthOf(v.vB), lengthOf(v.vBA)), vB: lengthOf(v.vB), omega3: v.omega3, omega4: v.omega4 };
 }
 
-export type StepId = 'vA' | 'lineBA' | 'lineB' | 'cross';
-export interface Step {
-  readonly id: StepId;
-  readonly tool: 'vector' | 'line' | 'cross';
-  /** The one instruction sentence of this step (KF4). */
-  readonly caption: string;
-  readonly hints: HintLadder;
-  /** The link the second rung of the ladder names (KF13), if any. */
-  readonly link: LinkKey | null;
-}
-
-/** Sentences are at most 20 words each (KF3, tested). */
-export const STEPS: readonly Step[] = [
-  { id: 'vA', tool: 'vector', link: 'crank', caption: 'Draw the velocity of A, starting at o. Its length is 0.30 m/s. Choose its link and way.',
+/** Sentences are at most 20 words each (KF3, tested). The shape of a step is the construction kit's StepSpec. */
+export const STEPS: readonly StepSpec[] = [
+  { tool: 'vector', link: 'crank', vector: { from: 'o', size: lengthOf(target().a), name: 'a', sizeText: 'Length 0.30 m/s.' },
+    caption: 'Draw the velocity of A, starting at o. Its length is 0.30 m/s. Choose its link and way.',
     hints: { plain: 'A point on a turning link moves at right angles to that link.', tool: 'Choose the crank O2A and at right angles to it. The crank turns counter-clockwise.', shown: 'The faint arrow is the velocity of A.' } },
-  { id: 'lineBA', tool: 'line', link: 'rod', caption: 'Draw the line along which B moves as seen from A. It passes through a.',
+  { tool: 'line', link: 'rod', line: { id: 'l1' }, caption: 'Draw the line along which B moves as seen from A. It passes through a.',
     hints: { plain: 'Seen from A, the end B can only swing round A, so it moves at right angles to the rod.', tool: 'Start at a. Choose the rod AB and at right angles to it.', shown: 'The faint line is the direction of B as seen from A.' } },
-  { id: 'lineB', tool: 'line', link: 'rocker', caption: 'Draw the line along which B moves. It passes through o.',
+  { tool: 'line', link: 'rocker', line: { id: 'l2' }, caption: 'Draw the line along which B moves. It passes through o.',
     hints: { plain: 'B turns about O4, so it moves at right angles to the rocker.', tool: 'Start at o. Choose the rocker O4B and at right angles to it.', shown: 'The faint line is the direction of B.' } },
-  { id: 'cross', tool: 'cross', link: null, caption: 'Mark where the two lines cross. That point is b.',
+  { tool: 'cross', link: null, cross: { lines: ['l1', 'l2'], name: 'b' }, caption: 'Mark where the two lines cross. That point is b.',
     hints: { plain: 'B must be on both lines, so it is where they cross.', tool: 'Press Mark the crossing.', shown: 'The faint point is b.' } }
 ];
 export const DONE_CAPTION = 'Press Compare.';
@@ -112,7 +103,7 @@ export function readOmegas(c: Construction): { omega3: number; omega4: number } 
 }
 
 /** What the hint ladder shows at this level for the step in question: which words, which link to highlight, whether to draw the faint answer. */
-export function hintFor(step: number, level: HintLevel): { text: string; link: LinkKey | null; faint: boolean } | null {
+export function hintFor(step: number, level: HintLevel): { text: string; link: string | null; faint: boolean } | null {
   const s = STEPS[Math.min(Math.max(step, 0), 3)]!;
   if (level === 0) return null;
   if (level === 1) return { text: s.hints.plain, link: null, faint: false };
