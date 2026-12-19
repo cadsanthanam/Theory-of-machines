@@ -1,0 +1,19 @@
+.lrn-page{max-width:900px;margin:0 auto}
+.lrn-lead,.lrn-note{margin:0 0 8px;font-size:15px;line-height:22px}.lrn-count{margin:0 0 12px;font-size:14px;font-weight:600}
+.lrn-pairs,.lrn-items{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lrn-pair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lrn-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.lrn-card{display:grid;gap:8px;min-width:0}.lrn-card h3{margin:0;font-size:16px}.lrn-card h4{margin:0 0 4px;font-size:14px}
+.lrn-prompt{margin:0;font-size:15px;line-height:22px}
+.lrn-given{margin:0;padding-left:20px;font-size:14px;line-height:20px}
+.lrn-method{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--border)}.lrn-method ol{margin:0;padding-left:22px;font-size:14px;line-height:21px}
+.lrn-fields{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.lrn-field{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0;margin:0;padding:0;border:0}.lrn-field legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
+.lrn-number{display:flex;align-items:center;gap:8px}.lrn-number input{min-height:44px;width:100%;max-width:180px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-weight:400;font-variant-numeric:tabular-nums}
+.lrn-unit{font-weight:400;font-size:14px}
+.lrn-option{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+.lrn-mark{font-size:13px;font-weight:600}[data-mark=right] .lrn-mark{color:var(--success,inherit)}[data-mark=right] input[type=text]{border-color:var(--success,var(--border))}
+[data-mark=wrong] input[type=text],[data-mark=not-a-number] input[type=text],[data-mark=empty] input[type=text]{outline:2px solid var(--accent);outline-offset:1px}
+.lrn-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lrn-hint,.lrn-result{margin:0;font-size:14px;line-height:21px}.lrn-result{min-height:21px;font-weight:600}
+.lrn-answers{margin:0}.lrn-answers div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0}.lrn-answers dd{margin:0;font-variant-numeric:tabular-nums}

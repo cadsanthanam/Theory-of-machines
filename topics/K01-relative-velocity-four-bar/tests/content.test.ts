@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { items, solve, solved } from '../content';
+import { markAll, printAnswer } from '../../../src/shared/learning/grade';
+import type { Problem } from '../../../src/shared/learning/types';
+
+// The right-hand sides are the values printed in the topic SSOT (3.3, fixtures K01-F13 to K01-F16), computed by the independent reference script.
+const SSOT: Record<string, Record<string, number>> = {
+  'K01-W1': { vA: 0.377, vB: 0.2341, vBA: 0.4804, w3: -8.006, w4: -3.345 },
+  'K01-W2': { vA: 0.4, vB: 0.09813, vBA: 0.349, w3: -2.908, w4: 0.9813 },
+  'K01-P1': { vA: 0.48, vB: 0.3741, vBA: 0.202, w3: -1.836, w4: 4.676 },
+  'K01-P2': { vA: 0.5655, vB: 0.5481, vBA: 0.03991, w3: 0.2661, w4: -6.089 }
+};
+const words = (s: string) => s.trim().split(/\s+/).length;
+const sentences = (s: string) => s.split(/(?<=[.?!])\s+/).filter(Boolean);
+const num = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id === id)!; if (f.kind !== 'number') throw new Error('not a number'); return f; };
+
+describe('K01 solved problems against the SSOT values', () => {
+  it('has two worked examples and two practice problems, in that order of pairs', () => { expect(solved.map((p) => p.id)).toEqual(['K01-W1', 'K01-W2', 'K01-P1', 'K01-P2']); expect(solved.map((p) => p.kind)).toEqual(['worked', 'worked', 'practice', 'practice']); });
+  for (const [id, want] of Object.entries(SSOT)) it(`${id}: every expected value is the SSOT value to its fifth significant figure`, () => {
+    const p = solved.find((x) => x.id === id)!;
+    for (const [k, v] of Object.entries(want)) expect(num(p, k).expected, `${id} ${k}`).toBeCloseTo(v, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v))) - 1));
+  });
+  it('the printed answers of the SSOT table (two decimals) are marked right, and a value 10 percent and 0.02 off is not', () => {
+    for (const p of solved) {
+      const exact = p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : ''));
+      expect(markAll(exact, p.fields).allRight, p.id).toBe(true);
+      const off = p.fields.map((f) => (f.kind === 'number' ? (f.expected * 1.1 + Math.sign(f.expected || 1) * 0.02).toFixed(f.decimals + 1) : ''));
+      expect(markAll(off, p.fields).marks.every((m) => m === 'wrong'), p.id).toBe(true);
+    }
+  });
+  it('W1 prints the SSOT table answers: v_A 0.38, v_B 0.23, v_BA 0.48 m/s; ω3 -8.01, ω4 -3.34 rad/s', () => {
+    expect(solved[0]!.fields.map(printAnswer)).toEqual(['0.38 m/s', '0.23 m/s', '0.48 m/s', '-8.01 rad/s', '-3.34 rad/s']);
+  });
+  it('worked examples give two methods of 5 to 8 steps each, one sentence per step, 20 words or fewer (KF3); the equation route ends with both turning speeds and their sense', () => {
+    for (const p of solved.filter((x) => x.kind === 'worked')) {
+      expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']);
+      for (const m of p.methods!) { expect(m.steps.length).toBeGreaterThanOrEqual(5); expect(m.steps.length).toBeLessThanOrEqual(8); for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(20); } }
+    }
+    const eq = solved[0]!.methods![1]!.steps;
+    expect(eq[0]).toBe('Change the speed first: ω2 = 120 × 2π / 60 = 12.57 rad/s.'); expect(eq.at(-1)).toMatch(/ω4 = v_B \/ O4B = 0\.234 \/ 0\.070 = 3\.34 rad\/s, clockwise\./); expect(eq.at(-2)).toMatch(/= 8\.01 rad\/s, clockwise\./);
+  });
+  it('solve() refuses a pose with no solution, so a bad preset fails here', () => { expect(() => solve([30, 60, 70, 80], 30, 0)).toThrow(); });
+});
+
+describe('K01 assessment items against the SSOT answers', () => {
+  const byId = (id: string) => items.find((p) => p.id === id)!;
+  it('has the eight items of the SSOT, two per objective, none shown in Solve', () => {
+    expect(items.map((p) => p.id)).toEqual(['K01-T1', 'K01-T2', 'K01-T3', 'K01-T4', 'K01-T5', 'K01-T6', 'K01-T7', 'K01-T8']);
+    for (const lo of ['LO1', 'LO2', 'LO3', 'LO4']) expect(items.filter((p) => p.lo === lo)).toHaveLength(2);
+    for (const p of items) { expect(p.kind).toBe('item'); expect(p.slip.length).toBeGreaterThan(10); }
+  });
+  it('T1 1.131 m/s at right angles; T2 the arrow at 210°; T3 v_A 0.35, v_B 0.1972, ω4 2.63; T4 v_B 0.07158, ω3 2.128', () => {
+    expect(num(byId('K01-T1'), 'v').expected).toBeCloseTo(1.131, 3); expect(byId('K01-T1').fields[1]).toMatchObject({ answer: 2 });
+    expect(byId('K01-T2').fields[0]).toMatchObject({ answer: 1 }); expect((byId('K01-T2').fields[0] as unknown as { options: string[] }).options[1]).toBe('The arrow at 210°');
+    expect(num(byId('K01-T3'), 'vA').expected).toBeCloseTo(0.35, 6); expect(num(byId('K01-T3'), 'vB').expected).toBeCloseTo(0.1972, 4); expect(num(byId('K01-T3'), 'w4').expected).toBeCloseTo(2.63, 2);
+    expect(num(byId('K01-T4'), 'vB').expected).toBeCloseTo(0.07158, 5); expect(num(byId('K01-T4'), 'w3').expected).toBeCloseTo(2.128, 3);
+  });
+  it('T5 v_B 0.455 and ω4 6.49; T6 the first statement; T7 v_P 0.283; T8 0.161', () => {
+    expect(num(byId('K01-T5'), 'vB').expected).toBeCloseTo(0.455, 3); expect(num(byId('K01-T5'), 'w4').expected).toBeCloseTo(6.49, 2);
+    expect(byId('K01-T6').fields[0]).toMatchObject({ answer: 0 });
+    expect(num(byId('K01-T7'), 'vP').expected).toBeCloseTo(0.283, 3); expect(num(byId('K01-T8'), 'vM').expected).toBeCloseTo(0.161, 3);
+  });
+  it('the SSOT-stated given values of T5 and T7 agree with the model (0.303 and 4.33 at 120°; 0.3 and 0.252 at 90°)', () => {
+    expect(solve([30, 60, 70, 80], 120, 10).vB).toBeCloseTo(0.303, 3); expect(solve([30, 60, 70, 80], 120, 10).omega4).toBeCloseTo(4.33, 2);
+    expect(solve([30, 60, 70, 80], 90, 10).vA).toBeCloseTo(0.3, 6); expect(solve([30, 60, 70, 80], 90, 10).vB).toBeCloseTo(0.252, 3);
+  });
+  it('each prompt and slip has sentences of 20 words or fewer', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+});

@@ -91,6 +91,9 @@ export const REFUSAL: Readonly<Record<string, string>> = {
   parallel: 'Your two lines are parallel. They never cross: the rod is not turning at this instant.',
   'no-link': 'Choose a link first.', 'no-point': 'Choose a starting point first.', 'no-line': 'Draw both lines first.', 'name-taken': 'That is already drawn.'
 };
+/** The refusal when the learner's two lines are parallel. At 90 degrees that is the physical state (the rod is not turning); at any other crank angle the lines are parallel only because a direction was chosen wrongly, and the tool says so (review finding). */
+export const WRONG_PARALLEL = 'Your two lines are parallel, so they never cross. Check the direction you chose for each line.';
+export const refusalFor = (k: Kit): Readonly<Record<string, string>> => (k.target.I13 ? { ...REFUSAL, parallel: WRONG_PARALLEL } : REFUSAL);
 export const DONE_CAPTION = 'Press Compare.';
 
 export function describeItems(c: Construction, k: Kit): string[] {
