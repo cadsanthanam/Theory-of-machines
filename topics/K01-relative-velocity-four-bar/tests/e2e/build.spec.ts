@@ -134,3 +134,21 @@ test('K01 activity 3 by keyboard only: the tool is reachable and the whole right
   await page.keyboard.press('Enter');
   await expect(diagram(page, 'vA')).toHaveCount(1);
 });
+
+test('K01 activity 3: after the last hint rung, Undo to an earlier step starts that step\'s ladder again', async ({ page }) => {
+  if (mode !== 'preview') return;
+  // steps 1 and 2 right; step 3 wrong (the rocker line parallel to the rocker); then the crossing and a failed Compare
+  await page.getByTestId('build-link').selectOption('crank'); await page.getByTestId('build-relation').selectOption('perpendicular'); await page.getByTestId('build-way-0').check(); await page.getByTestId('build-draw').click();
+  await page.getByTestId('build-through').selectOption('a'); await page.getByTestId('build-link').selectOption('rod'); await page.getByTestId('build-relation').selectOption('perpendicular'); await page.getByTestId('build-draw').click();
+  await page.getByTestId('build-through').selectOption('o'); await page.getByTestId('build-link').selectOption('rocker'); await page.getByTestId('build-relation').selectOption('parallel'); await page.getByTestId('build-draw').click();
+  await page.getByTestId('build-draw').click(); await page.getByTestId('build-compare').click();
+  for (let i = 0; i < 3; i++) await page.getByTestId('build-hint-button').click();
+  await expect(page.getByTestId('build-hint-button')).toBeDisabled();
+  await expect(page.getByTestId('build-faint')).toHaveCount(1); // the faint answer of step 3
+  // Undo the crossing and both lines: the hint now talks about step 2, so its ladder starts again at the first rung
+  for (let i = 0; i < 3; i++) await page.getByTestId('build-undo').click();
+  await expect(page.getByTestId('build-faint')).toHaveCount(0);
+  await expect(page.getByTestId('build-hint-button')).toBeEnabled();
+  await page.getByTestId('build-hint-button').click();
+  await expect(page.getByTestId('build-hint')).toHaveText('Seen from A, the end B can only swing round A, so it moves at right angles to the rod.');
+});

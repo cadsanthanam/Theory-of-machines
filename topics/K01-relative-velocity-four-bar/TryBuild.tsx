@@ -147,8 +147,8 @@ export function TryBuild() {
     {refusal || farB ? <p className="vel-state" data-testid="build-state" role="status">{refusal || 'Point b is off the page, so this triangle is far from the model.'}</p> : null}
 
     <div className="vel-controls">
-      <Button onClick={() => { const u2 = undo(h); setH(u2); clear(true); }} disabled={h.past.length === 0} data-testid="build-undo"><Undo2 size={16} aria-hidden="true" />Undo</Button>
-      {h.future.length ? <Button onClick={() => { setH(redo(h)); clear(true); }} data-testid="build-redo"><Redo2 size={16} aria-hidden="true" />Redo</Button> : null}
+      <Button onClick={() => after(undo(h))} disabled={h.past.length === 0} data-testid="build-undo"><Undo2 size={16} aria-hidden="true" />Undo</Button>
+      {h.future.length ? <Button onClick={() => after(redo(h))} data-testid="build-redo"><Redo2 size={16} aria-hidden="true" />Redo</Button> : null}
       {b ? <Button tone="primary" onClick={doCompare} data-testid="build-compare">Compare</Button> : null}
       {showHints ? <Button onClick={() => { setHintAt(hs); setLevel(nextHint(level)); }} disabled={level === 3} data-testid="build-hint-button">{level === 0 ? 'Hint' : level < 3 ? 'Another hint' : 'No more hints'}</Button> : null}
       <Button onClick={reset} data-testid="vel-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
