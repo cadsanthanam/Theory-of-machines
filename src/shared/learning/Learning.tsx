@@ -1,12 +1,21 @@
 // The written sections of a Chapter 2 topic: Solved problems (worked examples, practice) and Assessment (unseen items, free retry).
 // One component set for all topics; each topic supplies its problems as data (content.ts) and the numbers come from the topic's model, checked by that topic's tests.
-// Answers are marked by grade.ts (KC4). Nothing is stored: a reload starts the sections again (no account, no record).
+// Answers are marked by grade.ts (KC4). Drafts live in a session store keyed by problem id, so opening another section (the Experiment, to use the drawing tool) and coming back keeps them (master U8). Nothing is saved beyond the page: a reload starts the sections again (no account, no record).
 import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { markAll, printAnswer } from './grade';
 import type { Field, Mark } from './grade';
 import type { Problem } from './types';
 import './learning.css';
+
+type Result = ReturnType<typeof markAll>;
+interface Draft { values?: string[]; res?: Result | null; hint?: boolean; shown?: Record<string, number>; answers?: boolean }
+/** Session-only learner state, one entry per problem id (ids are unique across topics). Module scope outlives the section components that unmount on navigation. */
+const session = new Map<string, Draft>();
+const draftOf = (id: string): Draft => session.get(id) ?? {};
+const keep = (id: string, patch: Draft) => { session.set(id, { ...draftOf(id), ...patch }); };
+/** Forget every draft (tests, and a learner who starts over). */
+export function resetLearningSession(): void { session.clear(); }
 
 const FEEDBACK: Record<Mark, string> = { right: 'right', wrong: 'check this one', empty: 'needs an answer', 'not-a-number': 'enter a number' };
 
@@ -23,7 +32,9 @@ function FieldInput({ f, value, mark, onChange, id }: { f: Field; value: string;
 }
 
 function Worked({ p }: { p: Problem }) {
-  const [shown, setShown] = useState<Record<string, number>>({}), [answers, setAnswers] = useState(false);
+  const [shown, setShownState] = useState<Record<string, number>>(() => draftOf(p.id).shown ?? {}), [answers, setAnswersState] = useState(() => draftOf(p.id).answers ?? false);
+  const setShown = (v: Record<string, number>) => { keep(p.id, { shown: v }); setShownState(v); };
+  const setAnswers = (v: boolean) => { keep(p.id, { answers: v }); setAnswersState(v); };
   return <>
     {(p.methods ?? []).map((m, mi) => {
       const n = shown[m.name] ?? 0;
@@ -37,9 +48,10 @@ function Worked({ p }: { p: Problem }) {
 }
 
 function Answerable({ p, onResult }: { p: Problem; onResult?: (ok: boolean) => void }) {
-  const [values, setValues] = useState<string[]>(() => p.fields.map(() => '')), [res, setRes] = useState<ReturnType<typeof markAll> | null>(null), [hint, setHint] = useState(false);
-  const set = (i: number, v: string) => { setValues(values.map((x, k) => (k === i ? v : x))); setRes(null); };
-  const check = () => { const r = markAll(values, p.fields); setRes(r); onResult?.(r.allRight); };
+  const [values, setValues] = useState<string[]>(() => draftOf(p.id).values ?? p.fields.map(() => '')), [res, setRes] = useState<Result | null>(() => draftOf(p.id).res ?? null), [hint, setHintState] = useState(() => draftOf(p.id).hint ?? false);
+  const set = (i: number, v: string) => { const next = values.map((x, k) => (k === i ? v : x)); keep(p.id, { values: next, res: null }); setValues(next); setRes(null); };
+  const check = () => { const r = markAll(values, p.fields); keep(p.id, { res: r }); setRes(r); onResult?.(r.allRight); };
+  const setHint = (v: boolean) => { keep(p.id, { hint: v }); setHintState(v); };
   return <>
     <div className="lrn-fields">{p.fields.map((f, i) => <FieldInput key={f.id} f={f} id={`${p.id}-${f.id}`} value={values[i]!} mark={res ? res.marks[i]! : null} onChange={(v) => set(i, v)} />)}</div>
     <div className="lrn-actions">
@@ -73,7 +85,8 @@ export function SolvePage({ title, problems }: { title: string; problems: readon
 
 /** Assessment: every item can be tried again, nothing is recorded. The count is of items answered right in this visit. */
 export function AssessmentPage({ title, items, note }: { title: string; items: readonly Problem[]; note?: string }) {
-  const [right, setRight] = useState<readonly string[]>([]);
+  // Right answers are rebuilt from the kept results, so the count survives leaving the section.
+  const [right, setRight] = useState<readonly string[]>(() => items.filter((p) => draftOf(p.id).res?.allRight).map((p) => p.id));
   const report = (id: string) => (ok: boolean) => setRight((r) => (ok ? (r.includes(id) ? r : [...r, id]) : r.filter((x) => x !== id)));
   return <div className="lrn-page" data-testid="lrn-assessment">
     <h2>Check your understanding</h2>
