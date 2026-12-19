@@ -55,6 +55,22 @@ for (const t of TOPICS) {
     await expect(page.getByTestId('lrn-count')).toHaveText(`0 of ${t.count} right so far`);
   });
 
+  test(`${t.id} an answer and its mark are kept when the learner opens the Experiment and comes back (master U8)`, async ({ page }) => {
+    if (mode !== 'preview') return;
+    await page.goto(`/Theory-of-machines/#/lab/${t.id}/assessment`);
+    await answer(page, t.item.id, t.item);
+    await card(page, t.item.id).getByTestId('lrn-check').click();
+    await expect(page.getByTestId('lrn-count')).toHaveText(`1 of ${t.count} right so far`);
+    await page.evaluate((id) => { window.location.hash = `#/lab/${id}/experiment`; }, t.id);
+    await expect(page.getByTestId('lrn-assessment')).toHaveCount(0);
+    await page.evaluate((id) => { window.location.hash = `#/lab/${id}/assessment`; }, t.id);
+    await expect(page.getByTestId('lrn-assessment')).toBeVisible();
+    await expect(page.getByTestId('lrn-count')).toHaveText(`1 of ${t.count} right so far`);
+    await expect(card(page, t.item.id).getByTestId('lrn-result')).toContainText('Right.');
+    const first = card(page, t.item.id).locator('input[type=text]');
+    if (await first.count()) await expect(first.first()).toHaveValue(t.item.texts![0]!);
+  });
+
   test(`${t.id} written sections at 320 px: no horizontal scroll, controls at least 44 px tall`, async ({ page }) => {
     if (mode !== 'preview') return;
     await page.setViewportSize({ width: 320, height: 640 });
