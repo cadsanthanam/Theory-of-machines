@@ -4,6 +4,8 @@ export const metadata = {
   prerequisites:["M03"],
   objectives:[{id:"LO1",title:"State the direction and size of the velocity of a point on a link that turns about a fixed pivot"},{id:"LO2",title:"Build the velocity triangle of a four-bar and read the speeds from it"},{id:"LO3",title:"Explain that doubling the crank speed doubles every velocity and keeps the triangle's shape"},{id:"LO4",title:"Find the velocity of a point on the rod from the velocity image"}],
   difficulty:"intermediate",estimatedMinutes:45,synonyms:["velocity triangle","relative velocity","velocity polygon","four bar velocity"],modelDependencies:[{topicId:"M03",apiVersion:"0.1.0"}],modelApiVersion:"0.1.0",contentVersion:"0.1.0",status:"draft",
-  sections:["intro","concepts","experiment","solve","assessment","summary"],workspaceLayout:"simulation-first",visualizationPolicy:"2d-only"
+  sections:["intro","concepts","experiment","solve","assessment","summary"],workspaceLayout:"simulation-first",visualizationPolicy:"2d-only",
+  plantVisit:{visualizationPolicy:"3d-primary"}
 } as const;
 export const load = () => import("./Lab");
+export const loadPlant = () => import("./Plant");

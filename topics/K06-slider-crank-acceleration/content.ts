@@ -1,3 +1,4 @@
+import { diagram } from '../../src/shared/learning/drawing';
 // K06 written sections: Solved problems (K06-W1, W2, P1, P2) and Assessment items (K06-T1 to T8) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against and every number in a worked step is computed here from the K06 model (model.ts); tests/content.test.ts compares them
 // with the values printed in the SSOT (reference script). Crank angles are from the extended stop; counter-clockwise is positive (KV6). Wording is draft [New], no faculty review.
@@ -18,10 +19,15 @@ const dirField = (towardShaft: boolean) => toward('dir', 'Direction of the pisto
 const dec3 = (v: number) => Math.max(0, 2 - Math.floor(Math.log10(Math.abs(v))));
 const fields = (s: ReturnType<typeof solve>): Problem['fields'] => [num('aB', 'Acceleration of the piston', 'm/s²', s.aB, dec3(s.aB)), dirField(s.towardShaft), num('alpha3', 'Angular acceleration of the rod' + SIGNED, 'rad/s²', s.alpha3, dec3(s.alpha3))];
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s²',
+ ['Crank pin A',r.a.aA!,'Use the full acceleration at A.'],
+ ['Rod normal',r.a.aBAn!,'Point back along the rod toward A.'],
+ ['Rod tangent',r.a.aBAt!,'Draw across the rod to the piston direction.'],
+ ['Slider B',r.a.aB!,'Start at the pole and draw on the line of stroke.',true]);
 function worked(id: string, prompt: string, given: string[], rMm: number, lMm: number, thetaDeg: number, omega: number, rpm: number | null): Problem {
   const s = solve(rMm, lMm, thetaDeg, omega), r = rMm / 1000, l = lMm / 1000, short = Math.abs(shortFormulaAccel(rMm, lMm, thetaDeg * DEG, omega));
   const speed = rpm === null ? [] : [`Change the speed first: ω2 = ${rpm} × 2π / 60 = ${f(omega, 2)} rad/s.`];
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: fields(s),
+  return { diagram:plan(s), id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: fields(s),
     methods: [
       { name: 'By construction', steps: [
         ...speed,
@@ -43,7 +49,7 @@ function worked(id: string, prompt: string, given: string[], rMm: number, lMm: n
 }
 function practice(id: string, prompt: string, given: string[], rMm: number, lMm: number, thetaDeg: number, omega: number, alpha: number, hint: string): Problem {
   const s = solve(rMm, lMm, thetaDeg, omega, alpha);
-  return { id, kind: 'practice', prompt, given, hint, fields: fields(s),
+  return { diagram:plan(s), id, kind: 'practice', prompt, given, hint, fields: fields(s),
     slip: 'Check the speed in rad/s first. Find ω3 from the velocity triangle. Then check each part of the acceleration.',
     explanation: `The model gives ${f(s.aB, dec3(s.aB))} m/s² ${s.towardShaft ? 'toward' : 'away from'} the crank shaft and α3 = ${f(s.alpha3, dec3(s.alpha3))} rad/s².` };
 }
@@ -62,7 +68,7 @@ const zero = zeroAcceleration(40, 100, 100), e5 = worstShortFormulaError(40, 200
 if (zero === null) throw new Error('K06 content: no zero');
 const short2 = Math.abs(shortFormulaAccel(70, 245, 130 * DEG, 20));
 const pc = (x: number) => x * 100;
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K06-T1', 'LO1', 'Slider-crank with crank 55 mm and rod 220 mm. The crank is at 40° from the extended stop and turns steadily at 480 rev/min. Build the acceleration diagram on paper, or work it out. Give the piston\'s acceleration and its direction.',
     [num('aB', 'Acceleration of the piston', 'm/s²', t1.aB, 0, { tol: 0.05 }), dirField(t1.towardShaft)],
     'Known parts first: the crank pin\'s part toward the shaft, and the rod\'s part toward the crank pin. Then the lines along and across the rod.', `The piston's acceleration is ${f(t1.aB, 0)} m/s², toward the crank shaft.`,
@@ -89,4 +95,9 @@ export const items: readonly Problem[] = [
     [choice('yes', 'Within 2 percent at every angle?', ['Yes', 'No'], pc(e25.share) <= 2 ? 0 : 1), num('share', 'Largest difference', '% of r ω²', pc(e25.share), 2, { tol: 0.05 })],
     'Use the exact formula when the rod is short.', `The largest difference is ${f(pc(e25.share), 2)} percent of r ω², so no.`)
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find. The drawing tool for accelerations is in the Experiment of the four-bar topic K05.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K06-T1': plan(t1),
+  'K06-T2': plan(t2)
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

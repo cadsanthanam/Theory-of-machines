@@ -1,3 +1,4 @@
+import { initialAngle } from '../../src/shared/plant/bench/spec';
 // K01 Experiment, activities 1 and 2 of the topic SSOT 3.2: "See the speed arrows" and "Collect the arrows"; activity 3 is TryBuild.tsx.
 // One stage, one instruction, one handle, one observation after an action (X1, KF12). Every number comes from model.ts through
 // view.ts; this file draws and times and solves nothing. Activity 3 (build the triangle) is TryBuild.tsx, on the construction kit (CK-3).
@@ -56,7 +57,7 @@ function Stage({ deg, step, progress, pxPerUnit, onGrab, onMove, onRelease, svg,
 }
 
 export function TryVelocity() {
-  const [step, setStep] = useState<Step>(1), [deg, setDeg] = useState(START_DEG), [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false);
+  const [step, setStep] = useState<Step>(1), [deg, setDeg] = useState(()=>initialAngle('K01',START_DEG)), [playing, setPlaying] = useState(false), [touched, setTouched] = useState(false);
   const [pressedAt, setPressedAt] = useState<number | null>(null), [elapsed, setElapsed] = useState(0), [pxPerUnit, setPx] = useState(1), [u, setU] = useState(0.5);
   const svg = useRef<SVGSVGElement>(null), degRef = useRef(deg), good = useRef(poseAt(START_DEG)!), dragging = useRef(false);
   degRef.current = deg;

@@ -1,3 +1,5 @@
+import { diagram } from '../../src/shared/learning/drawing';
+import { times } from '../../src/shared/plant/bench/spec';
 // K07 written sections: Solved problems (K07-W1, W2, P1, P2) and Assessment items (K07-T1 to K07-T6) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against and every number in a worked step is computed here from the K07 model (model.ts). tests/content.test.ts
 // compares them with the values printed in the SSOT (reference script, fixtures K07-F1, K07-F10 to K07-F13 and the item answers). Counter-clockwise is positive (KV6).
@@ -25,11 +27,16 @@ const FIELDS = (s: Shaper, thetaDeg: number, omega: number): Problem['fields'] =
     num('ram', 'Acceleration of the ram', 'm/s²', r.ram, 3), toward('ramDir', 'Direction of the ram', CUT, BACK, r.cutting)];
 };
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s²',
+ ['Lever normal',times(r.a.e!,-r.n),'Point toward the pivot.'],
+ ['Coriolis part',times(r.a.t!,r.cor),'Turn the relative slide arrow through a quarter turn.'],
+ ['Sliding acceleration',times(r.a.e!,r.slide),'Resolve the remaining acceleration along the slot.'],
+ ['Lever tangent',times(r.a.t!,r.path),'Complete the pin acceleration across the slot.']);
 function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg: number, omega: number, rpm: number | null): Problem {
   const r = solve(s, thetaDeg, omega), rad = s.rMm / 1000, v = accelerationsAt(s, thetaDeg * DEG, omega), sl = v.s!, wl = v.omegaL!;
   const speed = rpm === null ? [] : [`Change the speed first: ω = ${rpm} × 2π / 60 = ${f(omega, 2)} rad/s.`];
   const rho = Math.hypot(v.B![0], v.B![1]);
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: FIELDS(s, thetaDeg, omega),
+  return { diagram:plan(r), id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: FIELDS(s, thetaDeg, omega),
     methods: [
       { name: 'By construction', steps: [
         ...speed,
@@ -52,7 +59,7 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
 }
 function practice(id: string, prompt: string, given: string[], s: Shaper, thetaDeg: number, omega: number, hint: string): Problem {
   const r = solve(s, thetaDeg, omega);
-  return { id, kind: 'practice', prompt, given, hint, fields: FIELDS(s, thetaDeg, omega),
+  return { diagram:plan(r), id, kind: 'practice', prompt, given, hint, fields: FIELDS(s, thetaDeg, omega),
     slip: 'Check that the four parts add up to the pin\'s acceleration, r ω², toward the crank centre. Check the sign of the sliding speed.',
     explanation: `The model gives a Coriolis part of ${f(r.cor, 3)} m/s², α_L = ${f(r.alpha, 2)} rad/s² and a ram acceleration of ${f(r.ram, 3)} m/s².` };
 }
@@ -60,7 +67,7 @@ function practice(id: string, prompt: string, given: string[], s: Shaper, thetaD
 /** The plain arm problem (K07-P2): numbers from the model, the direction by the quarter-turn rule. */
 const armProblem = (id: string, kind: 'practice' | 'worked', prompt: string, given: string[], c: ArmCase, hint: string): Problem => {
   const a = armAccel(c), sideIdx = a.side === 'counter-clockwise' ? 2 : 3;
-  return { id, kind, prompt, given, hint, slip: 'Turn the sliding arrow a quarter turn the way the arm turns. Inward sliding turned clockwise points the same way as outward sliding turned counter-clockwise.',
+  return { diagram:diagram('m/s²',['Inward part',[-armAccel(c).towardPivot,0],'Take the arm pointing right. The pivot is to the left.'],['Coriolis part',[0,armAccel(c).coriolis],'Turn the slide arrow in the rotation sense.']),id, kind, prompt, given, hint, slip: 'Turn the sliding arrow a quarter turn the way the arm turns. Inward sliding turned clockwise points the same way as outward sliding turned counter-clockwise.',
     explanation: `The Coriolis part is 2 × ${Math.abs(c.omega)} × ${Math.abs(c.s)} = ${f(a.size, 2)} m/s², ${a.side === 'counter-clockwise' ? 'on the counter-clockwise side' : 'on the clockwise side'} of the arm. The part toward the pivot is ω² ρ = ${f(a.towardPivot, 2)} m/s².`,
     fields: [num('cor', 'Coriolis part', 'm/s²', a.size, 2), num('toward', 'Part toward the pivot', 'm/s²', a.towardPivot, 2), choice('side', 'Direction of the Coriolis part', SIDES, sideIdx)] };
 };
@@ -80,7 +87,7 @@ const T3 = armAccel({ omega: 4, rho: 0.35, s: 0.6 }), T4 = armAccel({ omega: -2.
 const T5 = solve(shaper(220, 80, 200, 300), 50, 40 * RPM), T6 = solve(shaper(180, 90, 160, 240), 250, 3);
 const PRESENT = 'Present', ABSENT = 'Absent';
 const t1 = (id: string, label: string, present: boolean) => choice(id, label, [PRESENT, ABSENT], present ? 0 : 1);
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K07-T1', 'LO1', 'A Coriolis part needs a point that slides along a link and a link that turns. For each of six situations, is a Coriolis part present or absent?',
     [t1('s1', '1. A block slides in a slot of an arm that turns', true), t1('s2', '2. A block is clamped in a turning arm', false), t1('s3', '3. A block slides in a fixed slot', false),
       t1('s4', '4. The shaper\'s pin at mid-cut, where it is not sliding along the slot', false), t1('s5', '5. The shaper\'s pin at 30°', true), t1('s6', '6. The shaper\'s pin at 210°, where the lever is momentarily still', false)],
@@ -102,4 +109,9 @@ export const items: readonly Problem[] = [
     [num('cor', 'Coriolis part' + SIGNED, 'm/s²', T6.cor, 3, { tol: 0.05 }), num('alpha', 'Lever angular acceleration' + SIGNED, 'rad/s²', T6.alpha, 1, { tol: 0.05 })],
     'Which parts are known from K03? Which line is along the slot?', `The Coriolis part is ${f(T6.cor, 3)} m/s² and α_L = ${f(T6.alpha, 1)} rad/s². The slide acceleration is ${f(T6.slide, 2)} m/s² and the ram's ${f(T6.ram, 2)} m/s².`)
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K07-T5': plan(T5),
+  'K07-T6': plan(T6)
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

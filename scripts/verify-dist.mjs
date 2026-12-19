@@ -67,7 +67,7 @@ const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f
 // The cap is checked against the gzip size of each file (master SSOT Q2); a JPEG gains nothing from gzip. Q2 also asks for the actual transfer to be recorded:
 // servedStations is that record (text at gzip size, binary files at their size on disk, as the review host sends them; scripts/station-transfer.mjs). It is not a gate.
 // Since plan item P1-1 the castings and light maps are gzipped by the build, so the two figures differ only by the lazy code counted in full and the studio map.
-const STATION_ASSETS={M01:['engine-'],M02:['fixture-'],M03:['beam-'],M04:['engine-'],M05:['machine-shop','shaper-casting'],M06:['drive-'],M07:['clamp-'],M08:['pivot-']};
+const STATION_ASSETS={M01:['engine-'],M02:['fixture-'],M03:['beam-'],M04:['engine-'],M05:['machine-shop','shaper-casting'],M06:['drive-'],M07:['clamp-'],M08:['pivot-'],K01:[],K02:[],K03:[],K04:[],K05:[],K06:[],K07:[]};
 const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:jpg|gz)$/.test(f.path)&&!closure.has(f.path);
 const sharedAsset=isShared;
 const plantFiles=files.filter(plantAsset);
@@ -76,6 +76,7 @@ const {gzipStations,servedStations}=stationTransfer(plantFiles,STATION_ASSETS,gz
 const gzipAssets=Math.max(0,...Object.entries(STATION_ASSETS).map(([id])=>gzipStations[id]-gzipLazy));
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
 for(const [id,n] of Object.entries(gzipStations))if(n>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded for station '+id+' (2 MiB gzip)');
+if (mode==='production' && (registry.includes('import("./app/ChapterK")') || files.some(f=>/^assets\/(ChapterK|machined|Bench|Plate)-/.test(f.path))))throw new Error('Chapter 2 preview modules in a production build');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});

@@ -1,0 +1,153 @@
+import type { Spec, V } from '../../src/shared/plant/bench/spec';
+import { bar, O, pin, rad, add, times, polar, slider, four, speed } from '../../src/shared/plant/bench/spec';
+import { wheelAt, wheelVelocity, engineCentres, fourBarCentres } from './model';
+const wheel = wheelAt(0.1, 1)!;
+const rotate = (p: V, t: number): V => [
+  p[0] * Math.cos(t) - p[1] * Math.sin(t),
+  p[0] * Math.sin(t) + p[1] * Math.cos(t),
+];
+export function bench(choice = 0): Spec {
+  const engine = choice === 1,
+    link = choice === 2,
+    moving = choice === 3,
+    amount = moving ? 90 : 5;
+  const sc = engineCentres(40, 140, 60 * rad, 100),
+    fb = fourBarCentres([30, 60, 70, 80], 300 * rad, 10);
+  const target: V = sc.I13!,
+    cross: V = [fb.I24!, 0];
+  return {
+    id: 'K04',
+    title: 'Find the still point',
+    question: 'About which point is the rolling wheel turning at this instant?',
+    guess: ['The hub', 'The contact point', 'No point'],
+    instruction:
+      engine || link ? 'Step through the construction lines.' : 'Place the brass test pin, then nudge the wheel.',
+    badge: engine ? 'Crank · 100 rad/s' : link ? 'Crank · 10 rad/s' : 'Wheel centre · ' + speed(wheel.centre),
+    running: 'Slow nudge',
+    tilt: false,
+    cards: ['Slider-crank', 'Four-bar ratio', 'Moving centre'],
+    cases: [
+      'Compare the arcs with the traces.',
+      'Extend the normals through the two rod pins.',
+      'Here the crossing is between moving links.',
+      'Follow P under the hub. Each 30° turn brings a different point of the rim into contact.',
+    ],
+    machine: ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
+    term: ['Instantaneous centre', 'The point of zero relative velocity at this instant.'],
+    centre: engine ? [70, 115] : link ? [40, -4] : [moving ? 85 : 20, 105],
+    width: engine ? 720 : link ? 290 : 630,
+    start: 0,
+    span: amount,
+    duration: 1150,
+    interval: 0,
+    stops: [1 / 3, 2 / 3, 1],
+    captions:
+      engine || link
+        ? [
+            'Identify the two pivots.',
+            'Extend both lines to the crossing.',
+            'Read the distances from the crossing.',
+          ]
+        : [
+            'Check which arrow has zero length.',
+            'The two normals meet at the contact point.',
+            'Compare the short traces with arcs about your test pin.',
+          ],
+    outcome: engine
+      ? 'The rod turns about a point ' +
+        target[1].toFixed(0) +
+        ' mm above the slider at ' +
+        Math.abs(sc.omega3!).toFixed(2) +
+        ' rad/s.'
+      : link
+        ? 'The angular speed ratio is ' +
+          Math.abs(fb.ratio!).toFixed(2) +
+          ' and the links turn in opposite directions.'
+        : 'For this instant the wheel turns about its contact point, with no pin holding it there.',
+    why: engine
+      ? ['The two lines pass through the pins at right angles to their velocities.']
+      : link
+        ? ['The distances to the crossing are ' + fb.d12!.toFixed(2) + ' mm and ' + fb.d14!.toFixed(2) + ' mm.']
+        : [
+            'The top moves at ' + speed(wheel.top.speed) + ' while the hub moves at ' + speed(wheel.centre) + '.',
+            'A rolling point immediately leaves the contact, so the pin fits only an instant.',
+          ],
+    learned:
+      'A turn centre may lie outside the moving link. Parallel velocity normals can indicate pure translation.',
+    frame(t, pick = 0) {
+      if (engine || link) {
+        const [A, B] = engine ? [sc.A!, sc.B!] : [fb.A!, fb.B!],
+          X = engine ? target : cross;
+        return {
+          parts: engine ? slider(A!, B!, 140) : four(A!, B!),
+          pivot: O,
+          handle: A!,
+          cursor: engine ? 60 : 300,
+          read: engine ? 'Rod relative to frame' : 'Rocker relative to crank',
+          paths: [
+            { pts: engine ? [O, A!, X] : [A!, X, B!], style: 'dash' },
+            { pts: engine ? [B!, X] : [O, [80, 0]], style: 'dash' },
+          ],
+          flags: [[X, engine ? 'I₁₃' : 'I₂₄']],
+        };
+      }
+      const angle = t * amount * rad,
+        at: V = [100 * angle, 0],
+        hub = add(at, [0, 100]);
+      // P, C, T and S name current positions, not material points painted on the rim.
+      const targets: [string, V][] = [
+        ['P', at],
+        ['C', hub],
+        ['T', add(at, [0, 200])],
+        ['S', add(at, [100, 100])],
+      ];
+      const chosen = targets[pick]![1];
+      // Look back at most one nudge. A fixed centre only approximates the motion locally.
+      // Undo the clockwise turn and the hub translation for the actual material traces.
+      const lookback = Array.from({ length: 10 }, (_, i) => (Math.min(angle, 5 * rad) * (9 - i)) / 9);
+      const paths = targets.slice(1).flatMap(([, p]) => [
+        {
+          pts: lookback.map((d) => add(chosen, rotate(add(p, times(chosen, -1)), d))),
+          style: 'dash' as const,
+        },
+        {
+          pts: lookback.map((d) => add([hub[0] - 100 * d, 100], rotate(add(p, times(hub, -1)), d))),
+          style: 'chalk' as const,
+        },
+      ]);
+      return {
+        parts: [
+          bar('Track', [-195, -8], [320, -8], 16, 0, 'rail'),
+          bar('Wheel', hub, add(hub, polar(100, -angle)), 200, 1, 'wheel'),
+          pin(hub, 22),
+        ],
+        targets,
+        pivot: at,
+        handle: chosen,
+        cursor: amount * t,
+        read:
+          'P ' +
+          speed(wheel.contact.speed) +
+          ' · C ' +
+          speed(wheel.centre) +
+          ' · S ' +
+          speed(wheel.side.speed) +
+          ' · T ' +
+          speed(wheel.top.speed),
+        arrows: targets.map(([, p]) => ({
+          at: p,
+          value: wheelVelocity(0.1, 1, times(add(p, times(at, -1)), 0.001)),
+          max: wheel.top.speed,
+          kind: 'v' as const,
+        })),
+        paths: [{ pts: [add(at, [0, 230]), at, add(at, [120, 120])], style: 'dash' }, ...paths],
+        flags: moving
+          ? Array.from(
+              { length: Math.floor(t * 3 + 0.00001) + 1 },
+              (_, i) => [[(100 * i * Math.PI) / 6, 0] as V, ''] as [V, string],
+            )
+          : [],
+      };
+    },
+  };
+}

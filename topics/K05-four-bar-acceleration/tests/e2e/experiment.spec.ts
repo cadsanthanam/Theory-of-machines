@@ -84,10 +84,10 @@ test('K05 Next from activity 2 leads to the build, whose first caption comes fro
   await expect(page.getByTestId('build-caption')).toHaveText("Draw the pin's acceleration, starting at o. Its length is 3.00 m/s². Choose its link and way.");
 });
 
-test('K05 other sections say they are not written yet instead of inventing content', async ({ page }) => {
+test('K05 opens the full concepts lesson', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/K05/concepts');
-  await expect(page.getByText('Draft: not written yet')).toBeVisible();
+  await expect(page.locator('[data-concept]')).toHaveCount(7);
 });
 
 test('K05 nothing drawn on the stage is clipped at the narrowest width (320 px), and there is no horizontal scroll', async ({ page }) => {

@@ -1,0 +1,44 @@
+.kin-draw {
+  padding: 10px 0;
+}
+.kin-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.kin-work svg {
+  display: block;
+  background: var(--stage);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.kin-draw button,
+.kin-draw a {
+  margin: 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kin-draw button {
+  text-decoration: none;
+}
+.kin-draw button:disabled {
+  opacity: 0.6;
+}
+.kin-draw label {
+  display: block;
+  margin: 6px 0;
+}
+.kin-draw input {
+  font-size: 16px;
+}
+@media (max-width: 740px) {
+  .kin-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

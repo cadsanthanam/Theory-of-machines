@@ -1,3 +1,4 @@
+import { diagram } from '../../src/shared/learning/drawing';
 // K02 written sections: Solved problems (K02-W1, W2, P1, P2) and Assessment items (K02-T1 to T8) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against and every number in a worked step is computed here from the K02 model (model.ts). tests/content.test.ts
 // compares them with the values printed in the SSOT (reference script). Crank angles are from the extended stop; counter-clockwise is positive (KV6).
@@ -20,10 +21,14 @@ const COMMON = (rMm: number, lMm: number, thetaDeg: number, omega: number, extra
   return [num('pin', 'Speed of the crank pin', 'm/s', s.pin, 2), num('piston', 'Speed of the piston', 'm/s', s.piston, 2), dirField(s.towardShaft), num('w3', 'Turning speed of the rod' + SIGNED, 'rad/s', s.omega3, 2), ...extra];
 };
 
+const plan=(r:ReturnType<typeof solve>)=>diagram('m/s',
+ ['Crank pin A',r.v.vA!,'Turn the crank radius through a quarter turn.'],
+ ['B relative to A',r.v.vBA!,'Cross the rod direction and finish on the stroke line.'],
+ ['Slider B',r.v.vB!,'From the pole draw along the guide.',true]);
 function worked(id: string, prompt: string, given: string[], rMm: number, lMm: number, thetaDeg: number, omega: number, rpm: number | null, extra: Problem['fields'] = [], more: string[] = []): Problem {
   const s = solve(rMm, lMm, thetaDeg, omega), r = rMm / 1000, v = s.v;
   const speed = rpm === null ? [] : [`Change the speed first: ω2 = ${rpm} × 2π / 60 = ${f(omega, 2)} rad/s.`];
-  return { id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: COMMON(rMm, lMm, thetaDeg, omega, extra),
+  return { diagram:plan(s), id, kind: 'worked', prompt, given, slip: '', explanation: '', fields: COMMON(rMm, lMm, thetaDeg, omega, extra),
     methods: [
       { name: 'By construction', steps: [
         ...speed,
@@ -44,7 +49,7 @@ function worked(id: string, prompt: string, given: string[], rMm: number, lMm: n
 }
 function practice(id: string, prompt: string, given: string[], rMm: number, lMm: number, thetaDeg: number, omega: number, hint: string): Problem {
   const s = solve(rMm, lMm, thetaDeg, omega);
-  return { id, kind: 'practice', prompt, given, hint, fields: COMMON(rMm, lMm, thetaDeg, omega),
+  return { diagram:plan(s), id, kind: 'practice', prompt, given, hint, fields: COMMON(rMm, lMm, thetaDeg, omega),
     slip: 'Check the speed in rad/s first. Then check that the piston moves along the stroke line and v_BA is at right angles to the rod.',
     explanation: `The model gives a piston speed of ${f(s.piston, 2)} m/s and ω3 = ${f(s.omega3, 2)} rad/s.` };
 }
@@ -70,7 +75,7 @@ const peak = peakPistonSpeed(40, 140, 100);
 if (!peak) throw new Error('K02 content: no peak');
 const t7rel = 480 * RPM - t7.omega3, t8rel = Math.abs(t8.omega3);
 const short5 = Math.abs(shortFormulaSpeed(45, 160, 50 * DEG, 900 * RPM));
-export const items: readonly Problem[] = [
+const questions: readonly Problem[] = [
   item('K02-T1', 'LO1', 'Slider-crank with crank 50 mm and rod 200 mm. The crank is at 35° from the extended stop and turns at 80 rad/s. Draw the velocity triangle on paper, or work it out. Give the piston speed and its direction, and the rod\'s turning speed.',
     [num('piston', 'Speed of the piston', 'm/s', t1.piston, 2, { tol: 0.05 }), dirField(t1.towardShaft), num('w3', 'Turning speed of the rod' + SIGNED, 'rad/s', t1.omega3, 1, { tol: 0.05 })],
     'If the piston arrow is not along the stroke line, check it. Its direction is fixed by the guide.', `The piston moves at ${f(t1.piston, 2)} m/s toward the crank shaft. The rod turns at ${f(t1.omega3, 1)} rad/s.`),
@@ -96,4 +101,11 @@ export const items: readonly Problem[] = [
     [num('rel', 'Relative turning speed at the piston pin', 'rad/s', t8rel, 2), num('rub', 'Rubbing speed', 'm/s', rub(t8rel, 9), 4)],
     'The piston is not turning. So the relative turning speed is the rod\'s own.', `The relative turning speed is ${f(t8rel, 2)} rad/s, so the rubbing speed is ${f(rub(t8rel, 9), 4)} m/s.`)
 ];
-export const ASSESSMENT_NOTE = 'Where a question asks you to draw, draw on paper or work it out, and enter what you find. The drawing tool is in the Experiment.';
+const drawings: Record<string,ReturnType<typeof diagram>> = {
+  'K02-T1': plan(t1),
+  'K02-T2': plan(t2),
+  'K02-T5': plan(t5),
+  'K02-T6': plan(t6)
+};
+export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';

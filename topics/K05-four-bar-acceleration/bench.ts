@@ -1,0 +1,94 @@
+import type { Spec, V } from '../../src/shared/plant/bench/spec';
+import { O, rad, four, acc, add, norm, times, speed } from '../../src/shared/plant/bench/spec';
+import { PRESET, poseAt } from './view';
+import { accelerationsAt, rockerStopAngles } from './model';
+import { velocitiesAt } from '../K01-relative-velocity-four-bar/model';
+const stops = rockerStopAngles(PRESET);
+const limit = norm(accelerationsAt(PRESET, stops[0]!, 20).aB!);
+export function bench(choice = 0): Spec {
+  const w = choice === 2 ? 20 : 10,
+    stop = stops[choice === 1 ? 1 : 0]!,
+    start = stop / rad - 10;
+  const v = (a: number) => velocitiesAt(PRESET, a, w).vB!;
+  const left = v(stop - 5 * rad),
+    right = v(stop + 5 * rad),
+    change = add(right, times(left, -1)),
+    dt = (10 * rad) / w;
+  const exact = accelerationsAt(PRESET, stop, w);
+  const pole: V = [-42, 50],
+    s = ((108 / 0.19) * 305) / 640;
+  const p = add(pole, times(left, s));
+  return {
+    id: 'K05',
+    title: 'Through a reversal',
+    question: 'When the rocker end stops, is its acceleration zero?',
+    guess: ['Both are zero', 'Only speed is zero', 'Only acceleration is zero'],
+    instruction: 'Step across the stop and compare the two velocity arrows.',
+    badge: 'Crank · ' + w + ' rad/s',
+    running: 'Slow motion · 1/5',
+    cards: ['Other stop', 'Double speed', 'Follow pin A'],
+    cases: [
+      'Watch B as it turns back.',
+      'The two inward terms now oppose each other.',
+      'At twice the drive speed the acceleration is four times as large.',
+      'Even with steady speed A accelerates inward.',
+    ],
+    machine: ['M03', 'A beam engine reverses its rocker twice per cycle.'],
+    term: ['Reversal', 'An instant when a moving point stops and starts back.'],
+    centre: [34, 19],
+    width: 305,
+    start,
+    span: 20,
+    duration: ((20 * rad) / w) * 5000,
+    interval: (0.02 * w) / (20 * rad),
+    stops: [0.25, 0.5, 1],
+    captions: [
+      'The velocity at B shrinks as the rocker reaches its limit.',
+      'Compare the two velocities just before and after the stop.',
+      'At the reversal the inward part vanishes. The tangential part turns B back.',
+    ],
+    outcome:
+      'At the stop B has zero speed and acceleration ' +
+      acc(norm(exact.aB!)) +
+      ', while A accelerates at ' +
+      acc(norm(exact.aA!)) +
+      '.',
+    why: [
+      'Speeds before and after are ' + norm(left).toPrecision(3) + ' and ' + norm(right).toPrecision(3) + ' m/s.',
+      'Velocity changes by ' + norm(change).toPrecision(3) + ' m/s in ' + dt.toPrecision(3) + ' s.',
+      'Their quotient gives about ' +
+        (norm(change) / dt).toPrecision(2) +
+        ' m/s². The instantaneous value is ' +
+        acc(norm(exact.aB!)) +
+        '.',
+      'The contribution along the coupler is ' + acc(norm(exact.aBAn!)) + '.',
+    ],
+    learned: 'A velocity can change while its instantaneous value is zero.',
+    ...(choice === 3 ? { jump: 0.5 } : {}),
+    frame(t) {
+      const d = start + 20 * t,
+        { A, B } = poseAt(d)!,
+        vb = v(d * rad),
+        a = accelerationsAt(PRESET, d * rad, w);
+      return {
+        parts: four(A, B),
+        pivot: O,
+        handle: A,
+        cursor: d,
+        read: 'B · ' + speed(norm(vb)) + ' · ' + acc(norm(a.aB!)),
+        traces: [B],
+        arrows:
+          t < 0.5
+            ? [{ at: B, value: vb, kind: 'v', max: 0.2 }]
+            : [
+                { at: B, value: a.aB!, kind: 'a', max: limit },
+                { at: A, value: a.aA!, kind: 'n', max: limit },
+                { at: pole, value: left, kind: 'v', max: 0.19 },
+                { at: pole, value: right, kind: 'v', max: 0.19 },
+                { at: p, value: change, kind: 'Δv', max: 0.19 },
+              ],
+        flags: [[poseAt(stop / rad)!.B, 'Stop']],
+      };
+    },
+  };
+}
