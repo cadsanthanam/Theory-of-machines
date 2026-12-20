@@ -2,6 +2,12 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 20 December 2026 · Chapter 2 local review
+
+[Current record and finding dispositions](../chapters/CH02-kinematics/REVIEW.md). The repair starts from development `5274908b7a742e5f1998d0a178effd6d06c1fb07`. Main `03037e918c9b24068dfd67d60c1e4e78444b7ae0` had the same tree. Public metadata identified a preview build. Candidate code `264641e7cc1fcdfdf06458e96f67235e3b564f14` passed both local build modes, lint, type checking and 1,215 tests per mode. The record links the focused tests and identifies the measured builds. The subsequent record-only commit does not change the application.
+
+F01–F16 and F19 have candidate corrections. F17 and F18 remain open. The next permitted review covers FK-1 to FK-16, rights, the sequencing exception, student observations, manual accessibility and physical hardware. CK-41, academic approval and release eligibility remain open. No remote branch, deployment or CI configuration was changed. Entries below are dated history.
+
 ## Verified baseline (3 December 2026)
 
 | Item | Identity / state |

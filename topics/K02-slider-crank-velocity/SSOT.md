@@ -2,6 +2,8 @@
 
 Revision 0.2 | 18 December 2026 | Status: **draft, slice a (written to the topic template from the Chapter 2 plan, draft 1.7); not reviewed, not approved, authorises no code** | Master: root `SSOT.md` revision 0.11 (16 December 2026); chapter rules in `chapters/CH02-kinematics/SSOT.md` draft revision 0.1 | Reviewer: pending
 
+> **20 December 2026 · Candidate corrections to draft 0.2.** The [current review](../../chapters/CH02-kinematics/REVIEW.md) and section 6 below supersede older implementation status notes. Faculty review remains open.
+
 Sole topic SSOT for K02. It replaces the starter (revision 0.1-authoring). Master rules and chapter rules are referred to by ID (master, KN, KV, KC, KS, KM, KF, Q) and are not copied. Every number in this file is `[Derived]` unless tagged: it was computed by `chapters/CH02-kinematics/reference/ch02_reference.py`, which shares no code with the application, and no lecture notes or textbook were opened, so every teaching statement tagged `[Memory]` is a proposal for faculty review (FK-9). Sentences in quotation marks in sections 3 and 4 are draft `[New]` wording. Companion plan: `chapters/CH02-kinematics/MASTER_PLAN.md` section 6.2, a non-normative proposal; where this file and the plan differ, this file is the topic authority and the difference is a defect to report.
 
 ## 1. Learning scope and sources
@@ -167,8 +169,8 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 |---|---|---|---|---|---|---|
 | K02-T1 | LO1 | Build and read | Slider-crank, crank 50 mm, rod 200 mm, crank at 35° from the extended stop, 80 rad/s. Build the velocity triangle. Read the piston speed and the sense of the rod's turning. | piston 2.77 m/s toward the crank shaft; rod turning 16.6 rad/s, clockwise | Geometry marked, read values within 5 percent (KC4) | If the piston arrow is not along the stroke line: its direction is fixed by the guide. |
 | K02-T2 | LO1 | Build and read | Slider-crank, crank 60 mm, rod 180 mm, crank at 150°, 40 rad/s. Build the triangle and read the piston speed and ω3 with its sense. | piston 0.849 m/s toward the crank shaft; ω3 11.7 rad/s, counter-clockwise | As K02-T1 | Hint ladder: which direction is known at the piston? at the crank pin? |
-| K02-T3 | LO2 | Mark on a crank circle | Crank 40 mm, rod 140 mm. Mark on the crank circle the crank angle where the piston is fastest. | 75° from the extended stop, accepted within 2° of 75.14° (the quarter turn, 90°, and mid-stroke, 82°, are the two common wrong marks) | Direction within 2° (KC4) | If 90°: at the quarter turn the speeds of slider and pin are equal, but the slider is still gaining until 75°. |
-| K02-T4 | LO2 | Choose the reason | Why is the greatest piston speed a little more than the crank pin's? (a) The rod is longer than the crank. (b) The rod is almost at right angles to the crank there, so the rod's side of the triangle is short and the slider's side is the longer. (c) The piston is smaller than the crank pin. (d) It is not: they are always equal. | (b) | One choice | (a) and (c) are not about the triangle; (d) is true only at 90°, where the rod is not turning. |
+| K02-T3 | LO2 | Mark on a crank circle | Crank 40 mm, rod 140 mm. Mark on the crank circle the crank angle where the piston is fastest. | 75.14° or 284.86° from the extended stop, within 2° (the quarter turn, 90°, and mid-stroke, 82°, are the two common wrong marks) | Direction within 2° (KC4) | If 90°: at the quarter turn the speeds of slider and pin are equal, and the inward peak has already passed. |
+| K02-T4 | LO2 | Choose the reason | Why can the greatest piston speed exceed the crank pin speed? (a) The rod is longer than the crank. (b) Before the quarter turn, shortening of the rod’s axial projection adds inward speed. (c) The piston is smaller. | (b) | One choice | Compare the components along the guide. At 90° the projection is momentarily stationary and the two speeds agree. |
 | K02-T5 | LO3 | Calculate | Crank 45 mm, rod 160 mm, crank at 50° from the extended stop, 900 rev/min. Use the formula to find the piston speed. | 94.25 rad/s; piston 3.85 m/s toward the crank shaft (short formula 3.84 m/s, accepted too) | Within 2 percent | If 900 x 0.045 x ...: change rev/min to rad/s first. |
 | K02-T6 | LO3 | Calculate | Crank 100 mm, rod 300 mm, crank at 110°, 250 rev/min. Find the piston speed and the rod's angular speed with its sense. | piston 2.16 m/s toward the crank shaft; ω3 3.14 rad/s, counter-clockwise | Within 2 percent | Check the sign of cos θ beyond 90°: the rod turns the other way. |
 | K02-T7 | LO4 | Calculate | Crank 55 mm, rod 220 mm, crank at 40°, 480 rev/min. The crank pin is 24 mm in diameter. How fast do the two surfaces rub at the crank pin? | relative angular speed 60 rad/s; rubbing speed 0.72 m/s | Within 2 percent | If only ω2 is used: the rod is turning too; the rubbing is due to the difference. |
@@ -286,6 +288,16 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 4. The offset slider-crank (e not zero) is in the M04 domain but is not taught here; K06 and K04 also use e = 0.
 
 ## 6. Implementation and readiness
+
+### Current preview candidate · 20 December 2026
+
+K02-T3 accepts a pointer mark or typed angle on either stroke. The same analytic stationary angle as K06 resolves rounding at the speed maximum. T4 attributes the increase to the axial projection of the inclined rod. The piston and pin speeds agree at 90°.
+
+Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T1, T2, T5, T6. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
+
+### Historical implementation notes through 19 December 2026
+
+The records below describe the scope of each earlier change on its own date. Use the candidate above for current coverage and marking.
 
 **Files, when the owner approves a build** (none exists; nothing is created now): `topic.ts`, `lesson.ts`, `model.ts` (closed-form velocity layer over the M04 import), `Lab.tsx`, `Plant.tsx` and its Poster rung, `tests/reference.json` cut from `reference/ch02_reference_output.txt`, `tests/model.test.ts`. Model dependencies and public API: Consumes M04 `queryAt` (public API, positions only; in-line case e = 0). Owns the slider-crank velocity equations. Consumed by K04 (tests only), K06 and, as cross-check, K03. The graph is acyclic (KM1). Shared component changes needed: the chapter arrow kit and diagram view (CK-2), the construction kit (CK-3) and the bench kit (CK-4); none of these changes a master contract (chapter SSOT section 4).
 
