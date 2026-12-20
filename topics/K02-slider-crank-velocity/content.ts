@@ -84,10 +84,11 @@ const questions: readonly Problem[] = [
     'Which direction is known at the piston? And at the crank pin?', `The piston moves at ${f(t2.piston, 3)} m/s. The rod turns at ${f(t2.omega3, 1)} rad/s.`, { hint: 'The piston moves along the stroke line. The crank pin moves at right angles to the crank.' }),
   item('K02-T3', 'LO2', 'Crank 40 mm, rod 140 mm. Give the crank angle from the extended stop at which the piston is fastest.',
     [num('theta', 'Crank angle of the greatest piston speed', '°', peak.theta / DEG, 1, { abs: 2, also: [360 - peak.theta / DEG] })],
-    'If you gave 90°: at the quarter turn the speeds of slider and pin are equal, but the slider is still gaining until about 75°.', `The piston is fastest at ${f(peak.theta / DEG, 2)}° from the extended stop.`),
+    'If you gave 90°: at the quarter turn the speeds of slider and pin are equal, and the slider has already passed its inward peak.', `The two speed peaks are at ${f(peak.theta / DEG, 2)}° and ${f(360 - peak.theta / DEG, 2)}° from the extended stop.`),
   item('K02-T4', 'LO2', 'Why is the greatest piston speed a little more than the crank pin\'s speed?',
-    [choice('reason', 'The reason', ['The rod is longer than the crank.', 'The rod is almost at right angles to the crank there, so the rod\'s side of the triangle is short and the slider\'s side is the longer.', 'The piston is smaller than the crank pin.', 'It is not: they are always equal.'], 1)],
-    'The first and third answers are not about the triangle. In the triangle the longest side is the slider\'s when the rod\'s side is nearly across.', 'The velocity triangle is a right-angled one near there, and the longest side is the piston\'s.'),
+    [choice('reason', 'The reason', ['The rod is longer than the crank.', 'Before 90°, the rod adds an inward component to the pin’s motion along the guide.', 'The piston is smaller than the crank pin.'], 1)],
+    'Compare the horizontal components of the pin and relative velocity arrows just before a quarter turn.',
+    'As the rod tilts, its horizontal projection shortens. This adds inward motion. At 90° this contribution vanishes and the speeds agree.'),
   item('K02-T5', 'LO3', 'Crank 45 mm, rod 160 mm, crank at 50° from the extended stop, 900 rev/min. Use the formula to find the piston speed.',
     [num('piston', 'Speed of the piston', 'm/s', t5.piston, 2)],
     'If you used 900 × 0.045 × …: change rev/min to rad/s first.', `ω2 = 94.25 rad/s. The piston speed is ${f(t5.piston, 2)} m/s toward the crank shaft. The short formula gives ${f(short5, 2)} m/s, which is also accepted.`),
@@ -108,4 +109,4 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K02-T6': plan(t6)
 };
 export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

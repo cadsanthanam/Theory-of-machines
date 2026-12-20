@@ -96,4 +96,4 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K05-T6': plan(t6)
 };
 export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

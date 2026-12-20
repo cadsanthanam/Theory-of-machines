@@ -48,7 +48,8 @@ function ReadDots() {
     </div>
   );
 }
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const notes = new Map<string, string>();
 function save(s: Spec, choice: number, observation: string, format: string) {
@@ -226,13 +227,13 @@ function Run({
   const pinMissing = !!f.targets && pick < 0;
   return (
     <section className="bench panel" aria-label={s.title} data-testid="plant-station" data-station={s.id}>
-      <header>
+      <header className="bench-heading">
         <p className="eyebrow">
           Strobe bench · 2.{s.id.slice(-1)} · {s.title} · Draft · Optional, about 2 minutes
         </p>
         <Question s={s} />
       </header>
-      <div className="bench-guess" aria-label="Optional prediction" role="group">
+      <div className="bench-guess bench-prediction" aria-label="Optional prediction" role="group">
         {s.guess.map((g, i) => (
           <button key={g} aria-pressed={guess === i} onClick={() => answer(guess === i ? -1 : i)}>
             {g}
@@ -302,7 +303,7 @@ function Run({
         </div>
       </div>
       {f.targets && (
-        <div className="bench-guess">
+        <div className="bench-guess bench-pins" role="group" aria-label="Choose one test pin">
           <span>Test pin</span>
           {f.targets.map(([name], i) => (
             <button
@@ -320,7 +321,10 @@ function Run({
       )}
       <div className="bench-progress">
         {['Guess (unmarked)', 'Try', 'Look', 'Remember'].map((a, i) => (
-          <span key={a} aria-current={i === (reached ? 3 : phase ? 2 : guess >= 0 ? 1 : 0) ? 'step' : undefined}>
+          <span
+            key={a}
+            aria-current={i === (reached ? 3 : phase ? 2 : guess >= 0 ? 1 : 0) ? 'step' : undefined}
+          >
             {a}
           </span>
         ))}
@@ -398,8 +402,8 @@ function Run({
           <details>
             <summary>Display and timing</summary>
             <p>
-              Lengths use the front plane. Part thickness and colour are illustrative. The model ignores clearance
-              and friction.
+              Lengths use the front plane. Part thickness and colour are illustrative. The model ignores
+              clearance and friction.
             </p>
             <p>{timing || 'Press Run to time a segment on this device.'}</p>
             <p>
@@ -442,7 +446,9 @@ function Run({
         </section>
       )}
       {phase > 0 && !tilt && show && s.id === 'K05' && phase > 1 && (
-        <p>Blue arrows show the velocities either side of the stop. The short joining arrow shows the change.</p>
+        <p>
+          Blue arrows show the velocities either side of the stop. The short joining arrow shows the change.
+        </p>
       )}
       {f.bars && show && !tilt && (
         <div data-mark="bars">
@@ -500,6 +506,7 @@ function Run({
           >
             Replay at quarter speed
           </button>
+          {s.id === 'K05' && <strong>Saved reversal</strong>}
           <p role="status" data-testid="outcome">
             {s.outcome}
           </p>
@@ -512,9 +519,11 @@ function Run({
           )}
           <details>
             <summary>Why?</summary>
-            {derivations[s.id]?.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
+            {derivations[s.id]
+              ?.filter((_, i) => !(s.id === 'K04' && !f.targets && i === 1))
+              .map((line) => (
+                <p key={line}>{line}</p>
+              ))}
             {s.why.map((line) => (
               <p key={line}>{line}</p>
             ))}
@@ -522,7 +531,16 @@ function Run({
           <h3>Change one thing</h3>
           <div className="kin-choices">
             {['Original', ...s.cards].map((card, i) => (
-              <button key={card} onClick={() => select(i)} aria-pressed={i === choice}>
+              <button
+                key={card}
+                onClick={() => {
+                  if (choice !== i) {
+                    answer(-1);
+                    select(i);
+                  }
+                }}
+                aria-pressed={i === choice}
+              >
                 {card}
               </button>
             ))}

@@ -11,7 +11,7 @@ export type Status = 'valid' | 'invalid-input';
 export interface Accelerations {
   readonly status: Status;
   readonly message?: string;
-  /** Positions in metres (M05 frame): pin B, lever top P, ram pin R; unit vector e from O to B and its quarter turn t. */
+  /** Positions in metres (M05 frame): pin B, rod pin P, ram pin R; unit vector e from O to B and its quarter turn t. */
   readonly B?: Vec; readonly P?: Vec; readonly R?: Vec; readonly e?: Vec; readonly t?: Vec;
   /** Sliding speed of the block along the slot (positive away from O) and the lever's angular velocity (counter-clockwise positive), for the crank sense chosen. */
   readonly s?: number; readonly omegaL?: number;
@@ -36,7 +36,7 @@ export function accelerationsAt(sh: Shaper, theta: number, omega: number): Accel
   const aBe = aB[0] * e[0] + aB[1] * e[1], aBt = aB[0] * t[0] + aB[1] * t[1];
   const slide = aBe + rho * omegaL * omegaL, alphaL = (aBt - 2 * s * omegaL) / rho;
   const towardO = rho * omegaL * omegaL, path = rho * alphaL, coriolis = 2 * s * omegaL;
-  // lever top: a = L (alpha t - w_L^2 e). Rod loop: the ram pin stays on y = L, so its acceleration has no y part.
+  // rod pin P: a = L (alpha t - w_L^2 e). Rod loop: the ram pin stays on y = L, so its acceleration has no y part.
   const aP: Vec = [L * (alphaL * t[0] - omegaL * omegaL * e[0]), L * (alphaL * t[1] - omegaL * omegaL * e[1])];
   const a = R[0] - P[0], b = R[1] - P[1];
   const alphaRod = (omegaRod * omegaRod * b - aP[1]) / a;
@@ -46,21 +46,11 @@ export function accelerationsAt(sh: Shaper, theta: number, omega: number): Accel
   return { status: 'valid', B, P, R, e, t, s, omegaL, aB, towardO, path, slide, coriolis, alphaL, aP, aR, residual };
 }
 
-/** Crank angles (degrees) in [0, 360) at which the Coriolis part is zero, found by sign change on a grid of 3600 and refined by bisection. For the preset: 90, 210, 270 and 330. */
+// The pin stops sliding at cos θ = 0. The lever stops turning at sin θ = -r/d.
 export function coriolisZeros(sh: Shaper, omega: number): number[] {
-  const f = (deg: number) => { const a = accelerationsAt(sh, (deg * Math.PI) / 180, omega); return a.status === 'valid' ? a.coriolis! : NaN; };
-  const out: number[] = [], N = 3600;
-  let prev = f(0), prevDeg = 0;
-  for (let i = 1; i <= N; i++) {
-    const deg = (360 * i) / N, y = f(Math.min(deg, 360));
-    if (Number.isFinite(prev) && Number.isFinite(y) && prev !== 0 && prev * y < 0) {
-      let lo = prevDeg, hi = deg, flo = prev;
-      for (let k = 0; k < 80 && hi - lo > 1e-12; k++) { const mid = (lo + hi) / 2, fm = f(mid); if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; } }
-      out.push((lo + hi) / 2);
-    } else if (y === 0 && deg < 360) out.push(deg);
-    prev = y; prevDeg = deg;
-  }
-  return out;
+  if (velocities(sh, 0, omega).status !== 'valid') return [];
+  const a = Math.asin(sh.rMm / sh.dMm) * 180 / Math.PI;
+  return [90, 180 + a, 270, 360 - a];
 }
 
 /** Greatest size of the Coriolis part over a turn, with the crank angle (degrees): grid of 3600 then golden section. Used for the scale of the arrows and the figures of More. */

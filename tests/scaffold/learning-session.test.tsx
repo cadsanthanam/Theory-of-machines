@@ -14,16 +14,16 @@ beforeEach(() => resetLearningSession());
 afterEach(() => cleanup());
 
 describe('learning session (answers survive leaving the section)', () => {
-  it('keeps a typed answer, the checked result, the hint and the right-count after the page is unmounted and shown again', () => {
+  it('keeps a typed answer, the checked result, no assessment hint and the right-count after the page is unmounted and shown again', () => {
     const first = render(<AssessmentPage title="X" items={[item]} />);
-    fireEvent.click(screen.getByTestId('lrn-hint-button'));
+    expect(screen.queryByTestId('lrn-hint-button')).toBeNull();
     fireEvent.change(screen.getByRole('textbox'), { target: { value: '0.5' } });
     fireEvent.click(screen.getByTestId('lrn-check'));
     expect(screen.getByTestId('lrn-count').textContent).toContain('1 of 1');
     first.unmount();
     render(<AssessmentPage title="X" items={[item]} />);
     expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('0.5');
-    expect(screen.getByTestId('lrn-hint')).toBeTruthy();
+    expect(screen.queryByTestId('lrn-hint')).toBeNull();
     expect(screen.getByTestId('lrn-count').textContent).toContain('1 of 1');
   });
   it('keeps a wrong answer and its feedback, and a worked example keeps the steps already shown', () => {
@@ -38,9 +38,11 @@ describe('learning session (answers survive leaving the section)', () => {
     b.unmount();
     const c = render(<SolvePage title="X" problems={[worked, practice]} />);
     fireEvent.click(screen.getByTestId('lrn-step-0')); fireEvent.click(screen.getByTestId('lrn-answers'));
+    fireEvent.click(screen.getByTestId('lrn-hint-button'));
     c.unmount();
     render(<SolvePage title="X" problems={[worked, practice]} />);
     expect(screen.getByTestId('lrn-method-0').querySelectorAll('li')).toHaveLength(1);
+    expect(screen.getByTestId('lrn-hint').textContent).toBe(practice.hint);
     expect(screen.getByTestId('lrn-answer-list')).toBeTruthy();
   });
   it('a reset starts every section again', () => {

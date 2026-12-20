@@ -38,7 +38,7 @@ test('K03 turning the crank: observation appears, the numbers of More are the mo
   await expect(page.getByTestId('vel-slider')).toHaveValue('215');
 });
 
-test('K03 activity 2: Next link shows the lever point, the lever top and the ram one at a time', async ({ page }) => {
+test('K03 activity 2: Next link shows the lever point, the rod pin P and the ram one at a time', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.getByTestId('vel-next').click();
   await expect(page.getByTestId('vel-step')).toHaveText('Activity 2 of 3');

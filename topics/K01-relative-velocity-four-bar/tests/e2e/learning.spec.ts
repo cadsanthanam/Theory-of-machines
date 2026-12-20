@@ -33,7 +33,7 @@ test('K01 practice: an empty answer asks for every answer, a wrong one gives the
   await expect(p.getByTestId('lrn-result')).toHaveText('Fill in every answer, then check.');
   await fill(page, 'K01-P1', ['0.48', '0.50', '0.20', '-1.84', '4.68']);
   await p.getByTestId('lrn-check').click();
-  await expect(p.getByTestId('lrn-result')).toContainText('Not yet. Check the speed in rad/s first.');
+  await expect(p.getByTestId('lrn-result')).toContainText('Check the magnitude in m/s.');
   await expect(p.getByTestId('lrn-mark')).toHaveText(['right', 'check this one', 'right', 'right', 'right']);
   await expect(p.getByTestId('lrn-hint')).toHaveCount(0);
   await p.getByTestId('lrn-hint-button').click();

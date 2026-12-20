@@ -36,7 +36,7 @@ describe('K03 solved problems against the SSOT values', () => {
 });
 describe('K03 assessment items against the SSOT answers', () => {
   it('has the six items: two for each objective', () => { expect(items.map((p) => p.id)).toEqual(['K03-T1', 'K03-T2', 'K03-T3', 'K03-T4', 'K03-T5', 'K03-T6']); for (const lo of ['LO1', 'LO2', 'LO3']) expect(items.filter((p) => p.lo === lo)).toHaveLength(2); });
-  it('T1 the order (b), (d), (c), (a) is the first option; T2 the lever top', () => { expect(ans(byId(items, 'K03-T1'), 'order')).toBe(0); expect((byId(items, 'K03-T1').fields[0] as unknown as { options: string[] }).options[0]).toBe('(b), (d), (c), (a)'); expect(ans(byId(items, 'K03-T2'), 'next')).toBe(1); });
+  it('T1 the order (b), (d), (c), (a) is the first option; T2 the rod pin P', () => { expect(ans(byId(items, 'K03-T1'), 'order')).toBe(0); expect((byId(items, 'K03-T1').fields[0] as unknown as { options: string[] }).options[0]).toBe('(b), (d), (c), (a)'); expect(ans(byId(items, 'K03-T2'), 'next')).toBe(1); });
   it('T3: pin 0.335, along 0.166 away, across 0.291, ω_L 1.02', () => {
     const p = byId(items, 'K03-T3'); expect(num(p, 'pin')).toBeCloseTo(0.335, 3); expect(num(p, 'along')).toBeCloseTo(0.166, 3); expect(ans(p, 'alongDir')).toBe(1); expect(num(p, 'across')).toBeCloseTo(0.291, 3); expect(num(p, 'wl')).toBeCloseTo(1.02, 2);
   });

@@ -1,4 +1,4 @@
-import { useId, useRef, type PointerEvent } from 'react';
+import { useId, useRef, useState, useLayoutEffect, type PointerEvent } from 'react';
 import type { Frame, Part, Spec, V, Arrow, Path } from './spec';
 import { norm, mid, rad, wrap } from './spec';
 
@@ -73,10 +73,13 @@ function Metal({ p, s, id }: { p: Part; s: Spec; id: string }) {
     </g>
   );
 }
-function Vector({ v, s }: { v: Arrow; s: Spec }) {
+function Vector({ v, s, scale }: { v: Arrow; s: Spec; scale: number }) {
   const [x, y] = project(s, v.at),
     length = norm(v.value),
     size = (108 * length) / v.max;
+  const unit = v.kind === 'v' || v.kind === 'Δv' ? 'm/s' : 'm/s²';
+  const caption = { v: 'v', a: 'a', n: 'aₙ', c: 'a꜀', Δv: 'Δv' }[v.kind];
+  const head = Math.min(1, size / 22);
   const col = v.kind === 'v' ? '#66caff' : v.kind === 'c' ? '#ffa3de' : v.kind === 'n' ? '#65e2ba' : '#ff956b';
   return (
     <g transform={'translate(' + x + ' ' + y + ')'} data-arrow-kind={v.kind}>
@@ -87,10 +90,29 @@ function Vector({ v, s }: { v: Arrow; s: Spec }) {
             0
           </text>
         </>
-      ) : size < 8 ? (
-        <text x={x > 480 ? -40 : 38} y="-16">
-          {length.toPrecision(2)}
-        </text>
+      ) : size * scale < 8 ? (
+        <g data-small-vector={v.kind} aria-label={caption + ' ' + length.toPrecision(2) + ' ' + unit}>
+          <circle r="5" fill={col} />
+          <g
+            transform={
+              'translate(' + (x > 320 ? -1 : 1) * Math.min(156, 72 / scale) + ' ' + (y > 180 ? -44 : 44) + ')'
+            }
+          >
+            <rect
+              x={-66 / scale}
+              y={-13 / scale}
+              width={132 / scale}
+              height={26 / scale}
+              rx={5 / scale}
+              fill="#102533"
+              stroke={col}
+              strokeWidth={1.5 / scale}
+            />
+            <text y={5 / scale} style={{ fontSize: 16 / scale }}>
+              {caption} {length.toPrecision(2)} {unit}
+            </text>
+          </g>
+        </g>
       ) : (
         <g
           transform={'rotate(' + -Math.atan2(v.value[1], v.value[0]) / rad + ')'}
@@ -99,14 +121,10 @@ function Vector({ v, s }: { v: Arrow; s: Spec }) {
           fill="none"
         >
           <path d={'M0 0 H' + size} strokeDasharray={v.kind === 'n' ? '9 5' : undefined} />
-          <path
-            d={
-              'M' +
-              (size - 10) +
-              ' -7 l10 7 -10 7' +
-              (v.kind === 'v' || v.kind === 'Δv' || size < 20 ? '' : ' m-9 -14 l10 7 -10 7')
-            }
-          />
+          <g transform={'translate(' + size + ' 0) scale(' + head + ')'} strokeWidth={Math.min(6, 4 / head)}>
+            <path d="M-10 -7L0 0L-10 7" />
+            {v.kind !== 'v' && v.kind !== 'Δv' && <path d="M-20 -7L-10 0L-20 7" />}
+          </g>
           {v.kind === 'c' && (
             <>
               <circle r={14} />
@@ -184,6 +202,21 @@ export function Plate({
   change,
   place,
 }: PlateProps) {
+  const stage = useRef<SVGSVGElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const svg = stage.current;
+    if (!svg || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const m = svg.getScreenCTM();
+      const ratio = m && Math.hypot(m.a, m.b);
+      if (ratio && ratio > 0) setScale(ratio);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    measure();
+    return () => observer.disconnect();
+  }, []);
   const id = useId().replace(/[^a-zA-Z0-9]/g, ''),
     drag = useRef<number | null>(null),
     k = 640 / s.width;
@@ -247,6 +280,8 @@ export function Plate({
       });
   return (
     <svg
+      ref={stage}
+      style={{ fontSize: Math.max(17, 16 / scale) }}
       className="bench-plate"
       viewBox="0 0 640 360"
       role="img"
@@ -255,11 +290,12 @@ export function Plate({
       <defs>
         {['steel', 'gold'].map((v, i) => (
           <linearGradient key={v} id={id + v} x2="0" y2="1">
-            {(i ? ['#e0a355', '#ffedb1', '#be8034', '#70421a'] : ['#f7faff', '#a9c0ce', '#658293', '#c1d4df']).map(
-              (c, j) => (
-                <stop key={j} offset={j / 3} stopColor={c} />
-              ),
-            )}
+            {(i
+              ? ['#e0a355', '#ffedb1', '#be8034', '#70421a']
+              : ['#f7faff', '#a9c0ce', '#658293', '#c1d4df']
+            ).map((c, j) => (
+              <stop key={j} offset={j / 3} stopColor={c} />
+            ))}
           </linearGradient>
         ))}
       </defs>
@@ -282,7 +318,7 @@ export function Plate({
             {Array.from({ length: ticks + 1 }, (_, j) => (
               <path stroke="#bfd7de" key={j} d={'M' + (24 + 10 * j * k) + ' 332v' + (j % 5 ? 6 : 12)} />
             ))}
-            <text x="544" y="323">
+            <text x={scale < 0.7 ? 515 : 544} y="323">
               10 mm / tick
             </text>
           </g>
@@ -318,12 +354,12 @@ export function Plate({
           {arrows && f.arrows && (
             <g data-mark="vectors" opacity={older(fadeArrows)}>
               {f.arrows.map((v, i) => (
-                <Vector key={i} s={s} v={v} />
+                <Vector key={i} s={s} v={v} scale={scale} />
               ))}
               {!quiz && f.arrows[0] && (
                 <g stroke="#dcecf8" strokeWidth="2">
                   <path d="M28 38V26m0 6h108m0 6V26" />
-                  <text x="84" y="59">
+                  <text x={scale < 0.7 ? 125 : 84} y={scale < 0.7 ? 72 : 59}>
                     {Number(f.arrows[0].max.toPrecision(3))} {f.arrows[0].kind === 'v' ? 'm/s' : 'm/s²'}
                   </text>
                 </g>
@@ -338,7 +374,7 @@ export function Plate({
                   <g key={i}>
                     <circle cx={x} cy={y} r={9} fill="#b02d39" stroke="#ffeddd" strokeWidth={3} />
                     <text
-                      x={x}
+                      x={x + (s.id === 'K06' && i === 2 && scale < 0.72 ? -20 : 0)}
                       y={
                         y +
                         (['K02', 'K03', 'K06'].includes(s.id)
@@ -361,7 +397,7 @@ export function Plate({
             <g opacity={older(false)}>
               <path stroke="#b5e7ff" d="M60 240h108m-108 -5v10m108 -10v10" strokeWidth="2" />
               <text x="114" y="265">
-                0.19 m/s
+                {f.arrows?.find((v) => v.kind === 'v')?.max} m/s
               </text>
             </g>
           )}
@@ -399,7 +435,7 @@ export function Plate({
           ))}
           {names && (
             <>
-              {labelGroup(tags.slice(0, leftCount), 77)}
+              {labelGroup(tags.slice(0, leftCount), scale < 0.7 ? 92 : 77)}
               {labelGroup(tags.slice(leftCount), 550)}
             </>
           )}

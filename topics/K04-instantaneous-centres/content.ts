@@ -71,7 +71,7 @@ const P1: Problem = {diagram:diagram('mm',['Frame crossing I₂₄',[P1c.I24,0],
 const pw = wheel(0.3, 2);
 const P2: Problem = {diagram:diagram('m/s',['Wheel top',[wheel(.3,2).top.speed,0],'Take the hub moving right. Measure the radius from the contact.']),id: 'K04-P2', kind: 'practice', prompt: 'A wheel of radius 0.3 m rolls without slipping with its centre moving at 2 m/s. Find its turning speed and the speeds of two points of the rim. Then count centres.',
   given: ['Wheel radius 0.3 m', 'Centre speed 2 m/s', 'A mechanism of four links, and one of six'],
-  fields: [num('w', 'Turning speed of the wheel', 'rad/s', pw.omega, 2), num('top', 'Speed of the top of the wheel', 'm/s', pw.top.speed, 1), num('side', 'Speed of a rim point level with the centre', 'm/s', pw.side.speed, 2), num('n4', 'Centres of a four-link mechanism', '', centreCount(4), 0, { abs: 0.1 }), num('n6', 'Centres of a six-link mechanism', '', centreCount(6), 0, { abs: 0.1 })],
+  fields: [num('w', 'Turning speed of the wheel', 'rad/s', pw.omega, 2), num('top', 'Speed of the top of the wheel', 'm/s', pw.top.speed, 1), num('side', 'Speed of a rim point level with the centre', 'm/s', pw.side.speed, 2), num('n4', 'Centres of a four-link mechanism', '', centreCount(4), 0, { integer: true }), num('n6', 'Centres of a six-link mechanism', '', centreCount(6), 0, { integer: true })],
   hint: 'The contact point is the still point. Every point moves at ω times its distance from it. The number of centres is n (n − 1) / 2.',
   slip: 'The contact point is still, so the centre is R from it and the top is 2R from it. Each pair of links has one centre.', explanation: `The wheel turns at ${f(pw.omega, 2)} rad/s. The top moves at ${f(pw.top.speed, 1)} m/s.` };
 export const solved: readonly Problem[] = [workedEngine(), workedFour(), P1, P2];
@@ -86,7 +86,7 @@ const questions: readonly Problem[] = [
     [num('x', 'I13, across from the crank shaft', 'mm', t2.I13[0], 1, { tol: 0.03 }), num('y', 'I13, above the crank shaft', 'mm', t2.I13[1], 1, { tol: 0.03 }), num('d', 'Distance from A to I13', 'mm', t2.distA, 1, { tol: 0.03 }), num('w3', 'Turning speed of the rod', 'rad/s', t2.omega3, 1)],
     'The lines go through each end of the rod, at right angles to the velocities there. The crossing is the still point.', `I13 is at (${f(t2.I13[0], 1)}, ${f(t2.I13[1], 1)}) mm, ${f(t2.distA, 1)} mm from A. The rod turns at ${f(t2.omega3, 1)} rad/s.`),
   item('K04-T3', 'LO2', 'How many centres has a mechanism of 5 links? Of 6 links?',
-    [num('n5', 'Centres of 5 links', '', centreCount(5), 0, { abs: 0.1 }), num('n6', 'Centres of 6 links', '', centreCount(6), 0, { abs: 0.1 })],
+    [num('n5', 'Centres of 5 links', '', centreCount(5), 0, { integer: true }), num('n6', 'Centres of 6 links', '', centreCount(6), 0, { integer: true })],
     'If you gave 5 and 6: each pair of links has one centre, not each link.', 'N = n (n − 1) / 2, so 5 links give 10 centres and 6 links give 15.'),
   item('K04-T4', 'LO2', 'In the slider-crank (1 frame, 2 crank, 3 rod, 4 piston), where is the centre I14 of the piston and the frame? Which two centres are not found by inspection?',
     [choice('i14', 'I14 is', ['At the crank shaft', 'At the crank pin', 'At the piston pin', 'At infinity, at right angles to the stroke', 'At infinity, along the stroke'], 3), choice('left', 'The two centres still to find', ['I13 and I24', 'I12 and I34', 'I14 and I23'], 0)],
@@ -110,4 +110,4 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K04-T6': diagram('mm',['Frame crossing from the crank pivot',[t6.I24,0],''])
 };
 export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

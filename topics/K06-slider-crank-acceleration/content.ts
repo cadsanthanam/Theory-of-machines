@@ -55,7 +55,7 @@ function practice(id: string, prompt: string, given: string[], rMm: number, lMm:
 }
 const W1 = worked('K06-W1', 'A slider-crank runs at a steady crank speed. Find the acceleration of the piston and the angular acceleration of the rod at the instant given.',
   ['Slider-crank rig: crank 40 mm, rod 140 mm, in line', 'Crank angle 45° from the extended stop', 'Crank speed 100 rad/s, steady'], 40, 140, 45, 100, null);
-const W2 = worked('K06-W2', 'The engine of K02-W2 at the same position, at a different speed. Find the piston\'s acceleration and the rod\'s angular acceleration.',
+const W2 = worked('K06-W2', 'The engine of K02-W2 at the same position and speed. Find the piston\'s acceleration and the rod\'s angular acceleration.',
   ['Crank 60 mm, rod 240 mm, in line', 'Crank angle 60° from the extended stop', 'Crank speed 300 rev/min, steady'], 60, 240, 60, 300 * RPM, 300);
 const P1 = practice('K06-P1', 'Find the acceleration of the piston and the angular acceleration of the rod.', ['Crank 50 mm, rod 200 mm, in line', 'Crank angle 120° from the extended stop', 'Crank speed 40 rad/s, steady'], 50, 200, 120, 40, 0,
   'Find ω3 first from the velocity triangle. The crank pin\'s part is ω2² × O2A toward the shaft.');
@@ -85,9 +85,9 @@ const questions: readonly Problem[] = [
   item('K06-T5', 'LO3', 'Crank 40 mm, rod 100 mm. Give the crank angle from the extended stop at which the piston\'s acceleration is zero.',
     [num('theta', 'Crank angle of zero acceleration', '°', zero / DEG, 1, { abs: 2, also: [360 - zero / DEG] })],
     'If you gave 90°: the acceleration is zero where the speed is greatest, and that is before the quarter turn.', `The acceleration is zero at ${f(zero / DEG, 1)}° (and at ${f(360 - zero / DEG, 1)}°).`),
-  item('K06-T6', 'LO3', 'On a sketch of piston speed against crank angle, where is the acceleration zero?',
-    [choice('where', 'Where it is zero', ['At the two ends of the stroke.', 'At the highest and lowest points of the speed curve.', 'Where the speed is zero.'], 1)],
-    'Acceleration is the slope of the speed curve. It is zero where the curve is level, and greatest where the speed is zero.', 'The slope of the speed curve is zero at its highest and lowest points.'),
+  item('K06-T6', 'LO3', 'The crank turns at a steady, nonzero speed. On a graph of signed piston velocity against crank angle, where is piston acceleration zero?',
+    [choice('where', 'Where it is zero', ['At the two ends of the stroke.', 'At the horizontal tangents of the signed velocity curve.', 'Where the speed is zero.'], 1)],
+    'At a stop the velocity crosses zero as the piston reverses. Look for where signed velocity stops increasing or decreasing.', 'With θ in radians, acceleration is ω times dv/dθ. It vanishes at both interior velocity extrema. At the stops the velocity is zero and acceleration is nonzero.'),
   item('K06-T7', 'LO4', 'Crank 40 mm, rod 200 mm (n = 5). Is the short formula within 1 percent of r ω² at every crank angle? Give the largest difference.',
     [choice('yes', 'Within 1 percent at every angle?', ['Yes', 'No'], pc(e5.share) <= 1 ? 0 : 1), num('share', 'Largest difference', '% of r ω²', pc(e5.share), 2, { tol: 0.05 })],
     'The error falls as n grows: about 3.6 percent at n = 2.5, 1.2 percent at 3.5, 0.4 percent at 5.', `The largest difference is ${f(pc(e5.share), 2)} percent of r ω², so yes.`),
@@ -100,4 +100,4 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K06-T2': plan(t2)
 };
 export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

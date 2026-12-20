@@ -38,8 +38,25 @@ export function velocitiesAt(rMm: number, lMm: number, theta: number, omega: num
   return { status: 'valid', xMm: q.x! * 1000, vA, vB, vBA: [vB[0] - vA[0], vB[1] - vA[1]], omega3: (-omega * r * cos) / s };
 }
 
+/**
+ * Interior peak on the inward stroke for a steady inline crank. Put n = l/r,
+ * h² = n² - 1 + cos²θ and u = cosθ/h. Setting d²x/dθ² = 0 gives
+ * u³ - u² - u + 1/n² = 0. The middle real root lies between 0 and 1/n.
+ */
+export function stationaryAngle(rMm: number, lMm: number, omega: number): number | null {
+  if (!(lMm > rMm) || velocitiesAt(rMm, lMm, 0, omega).status !== 'valid') return null;
+  const n = lMm / rMm;
+  const phi = Math.acos((11 - 27 / (n * n)) / 16) / 3;
+  const u = (1 + 4 * Math.cos(phi - (2 * Math.PI) / 3)) / 3;
+  return Math.acos(u * Math.sqrt((n * n - 1) / (1 - u * u)));
+}
+
+const peaks = new Map<string, Readonly<{speed:number;theta:number}>>();
 /** Greatest piston speed over a turn, and a crank angle in [0, pi] where it occurs: grid of 3600 then golden section (at most 200 steps). */
 export function peakPistonSpeed(rMm: number, lMm: number, omega: number): { speed: number; theta: number } | null {
+  const key = [rMm,lMm,omega].join('/');
+  const cached = peaks.get(key);
+  if (cached) return cached;
   const f = (t: number) => { const v = velocitiesAt(rMm, lMm, t, omega); return v.status === 'valid' ? Math.abs(v.vB![0]) : -Infinity; };
   let best = 0, bv = -Infinity;
   for (let i = 0; i <= 1800; i++) { const t = (Math.PI * i) / 1800, y = f(t); if (y > bv) { bv = y; best = t; } }
@@ -50,8 +67,13 @@ export function peakPistonSpeed(rMm: number, lMm: number, omega: number): { spee
   for (let i = 0; i < 200 && b - a > 1e-14; i++) {
     if (fc > fd) { b = d; d = c; fd = fc; c = b - g * (b - a); fc = f(c); } else { a = c; c = d; fc = fd; d = a + g * (b - a); fd = f(d); }
   }
-  const t = (a + b) / 2;
-  return { speed: f(t), theta: t };
+  // Equal rounded speeds on the flat peak leave a tiny ambiguity in its angle.
+  // Use the analytic stationary angle only inside the winning grid cell.
+  const exact = stationaryAngle(rMm,lMm,omega);
+  const theta = exact !== null && Math.abs(exact-best) <= Math.PI/1800 ? exact : (a+b)/2;
+  const result = Object.freeze({ speed: f(theta), theta });
+  peaks.set(key,result);
+  return result;
 }
 
 /** The short formula, labelled approximate wherever it is shown (2.3, 2.4): v = -r omega (sin theta + sin 2 theta / 2 n). */

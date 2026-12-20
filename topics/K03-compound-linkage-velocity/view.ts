@@ -23,7 +23,7 @@ export const at = (deg: number): Velocities => velocitiesAt(PRESET, deg * DEG, O
 
 export interface CycleStats { readonly pin: number; readonly longest: number; readonly cut: { speed: number; deg: number }; readonly back: { speed: number; deg: number }; readonly timeRatio: number; readonly topRatio: number; readonly meanCut: number; readonly meanBack: number }
 let cached: CycleStats | null = null;
-/** KV2: the longest arrow of activities 2 and 3 over the full cycle (pin, lever top, ram), from 3600 crank positions; and the figures of activity 3. */
+/** KV2: the longest arrow of activities 2 and 3 over the full cycle (pin, rod pin P, ram), from 3600 crank positions; and the figures of activity 3. */
 export function cycleStats(): CycleStats {
   if (cached) return cached;
   let longest = 0;
@@ -49,8 +49,8 @@ export const INSTRUCTION_1 = "Turn the crank and watch the pin's arrow split in 
 export const INSTRUCTION_2 = 'Press Next link to follow the speed to the ram.';
 export const INSTRUCTION_3 = 'Press Play and watch one full turn. Or drag the crank round.';
 export const LEGEND_1 = 'S: along the slot. T: across the slot.';
-export const NEXT_LINK = ['Next link: the lever point', 'Next link: the lever top', 'Next link: the ram'] as const;
-export const LINK_NAMES = ['the lever point under the pin', 'the lever top', 'the ram'] as const;
+export const NEXT_LINK = ['Next link: the lever point', 'Next link: the rod pin P', 'Next link: the ram'] as const;
+export const LINK_NAMES = ['the lever point under the pin', 'the rod pin P', 'the ram'] as const;
 
 /** Observation of activity 1 (K03-A001), shown after the first move. Two sentences (KF3). */
 export const OBSERVATION_1 = 'Only the part across the slot turns the lever. Where the pin moves straight along the slot, the lever stops.';
@@ -65,7 +65,7 @@ export function stateSentence(v: Velocities): string {
 export function linkSentence(press: number, v: Velocities): string {
   if (v.status !== 'valid') return '';
   if (press === 1) return `The lever point under the pin moves at ${formatSpeed(Math.abs(v.across!))} m/s, at right angles to the lever.`;
-  if (press === 2) return `The lever top moves at ${formatSpeed(lengthOf(v.vP!))} m/s, at right angles to the lever.`;
+  if (press === 2) return `The rod pin P moves at ${formatSpeed(lengthOf(v.vP!))} m/s, at right angles to the lever.`;
   return `The ram moves at ${formatSpeed(Math.abs(v.vR!))} m/s, ${v.vR! < 0 ? 'cutting' : v.vR! > 0 ? 'returning' : 'not moving'}.`;
 }
 /** Observation of activity 3 (K03-A003), from the model: shown once both strokes have been seen at their greatest speed. */
