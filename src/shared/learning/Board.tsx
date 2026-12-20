@@ -6,15 +6,24 @@ import { limits, vertices, direction, gradeVector, relative } from './drawing';
 import '../../shared/kinematics/reading.css';
 import './drawing.css';
 
-type History = { points: V[]; at: number };
+type History = { points: V[]; at: number; rejected?: boolean };
 const drafts = new Map<string, History>();
 export function resetDrawings() {
   drafts.clear();
 }
 const fmt = (x: number) => Number(x.toPrecision(5)).toString();
-export function Board({ p }: { p: Problem }) {
+type BoardProps = { p: Problem; onChange?: () => void };
+export function constructionState(p: Problem) {
+  if (!p.diagram) return 'none';
+  const history = drafts.get(p.id);
+  if (history?.rejected) return 'retry';
+  if (history?.at === p.diagram.steps.length) return 'complete';
+  return history?.at ? 'started' : 'empty';
+}
+export function Board({ p, onChange }: BoardProps) {
   const d = p.diagram!;
   const [h, set] = useState<History>(() => drafts.get(p.id) ?? { points: [], at: 0 });
+  const [percent, setPercent] = useState('');
   const [length, size] = useState(''),
     [angle, rotate] = useState(''),
     [hint, more] = useState(0);
@@ -41,18 +50,30 @@ export function Board({ p }: { p: Problem }) {
     +length <= 2 * radius
       ? polar(+length, +angle * rad)
       : undefined;
+  const place = (u: number, text = fmt(100 * u)) => {
+    if (!d.segment) return;
+    setPercent(text);
+    const [a, b] = d.segment;
+    guide([a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])]);
+  };
   const pointer = (e: PointerEvent<SVGSVGElement>) => {
     const m = e.currentTarget.getScreenCTM();
     if (!m || drag.current !== e.pointerId || !step) return;
     const local = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     const q: V = [(local.x - 180) / k, (180 - local.y) / k];
-    guide(relative(q, start));
+    if (d.segment) {
+      const [a, b] = d.segment;
+      const [dx, dy] = relative(b, a);
+      place(Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy))));
+    } else guide(relative(q, start));
   };
   const update = (points: V[], at: number) => {
     const next = { points, at };
     set(next);
     drafts.set(p.id, next);
+    onChange?.();
     size('');
+    setPercent('');
     rotate('');
     more(0);
     say('');
@@ -61,6 +82,11 @@ export function Board({ p }: { p: Problem }) {
     if (!preview || !step) return;
     const g = gradeVector(preview, step.value, longest);
     if (!g.pass) {
+      // A different, rejected attempt must not be recoverable as an unchecked redo.
+      const rejected = { points: h.points.slice(0, idx), at: idx, rejected: true };
+      set(rejected);
+      drafts.set(p.id, rejected);
+      onChange?.();
       say(
         'Check this arrow. Length difference ' +
           fmt(g.length) +
@@ -104,9 +130,16 @@ export function Board({ p }: { p: Problem }) {
   return (
     <div className="kin-draw" data-testid="construction">
       <p>
-        Start at the centre. Measure angles anticlockwise from the right. Each square is {fmt(radius / 5)} {d.unit}
-        .
+        Start at the centre. Measure angles anticlockwise from the right. Each square is {fmt(radius / 5)}{' '}
+        {d.unit}.
       </p>
+      {d.segment && (
+        <p>
+          Given triangle oab. The coordinates in m/s are{' '}
+          {d.segment.map(([x, y], i) => 'ab'[i] + ' (' + fmt(x) + ', ' + fmt(y) + ')').join(' and ')}. Tap ab or
+          type the position of m.
+        </p>
+      )}
       <div className="kin-work">
         <svg
           viewBox="0 0 360 360"
@@ -156,25 +189,85 @@ export function Board({ p }: { p: Problem }) {
           <text x="188" y="25" fill="currentColor">
             y
           </text>
+          {d.segment && (
+            <>
+              <polygon
+                points={[[0, 0], ...d.segment]
+                  .map(([x, y]) => [180 + k * x!, 180 - k * y!].join(','))
+                  .join(' ')}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              />
+              {([O, ...d.segment] as V[]).map(([x, y], i) => (
+                <text key={i} x={187 + k * x} y={i === 0 ? 201 : 171 - k * y} fill="currentColor" fontSize="21">
+                  {'oab'[i]}
+                </text>
+              ))}
+            </>
+          )}
           {drawn.map((a, i) => (
             <g key={i}>{draw(a.start, a.value, 'var(--accent)')}</g>
           ))}
           {step && hint === 3 && draw(start, step.value, 'var(--text)', true)}
-          {preview && draw(start, preview, 'var(--success)')}
+          {preview && draw(start, preview, 'var(--accent)')}
+          {d.segment && (preview || idx > 0) && (
+            <text
+              x={188 + k * (preview ?? start)[0]}
+              y={199 - k * (preview ?? start)[1]}
+              fill="currentColor"
+              fontSize={21}
+            >
+              m
+            </text>
+          )}
+          {hint >= 2 && step && (
+            <circle
+              cx={180 + k * start[0]}
+              cy={180 - k * start[1]}
+              r="12"
+              stroke="var(--accent)"
+              fill="none"
+              strokeWidth="3"
+            />
+          )}
           <circle cx={180 + k * start[0]} cy={180 - k * start[1]} r="5" fill="var(--text)" />
         </svg>
         <div>
           {step ? (
             <>
               <strong>
-                {idx + 1} / {d.steps.length} · {step.name}
+                {idx + 1} / {d.steps.length} ·{' '}
+                <span className={hint >= 2 ? 'kin-focus' : undefined}>{step.name}</span>
               </strong>
               <p>
-                {step.origin ? 'Begin again at the pole. ' : ''}Drag the tip or enter both values. For a zero arrow
-                use zero in both fields.
+                {step.origin ? 'Begin again at the pole. ' : ''}Drag the tip or enter both values. For a zero
+                arrow use zero in both fields.
               </p>
+              {d.segment && (
+                <label>
+                  Mark m along ab, measured from a (%)
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={percent}
+                    onChange={(e) => {
+                      const value = e.currentTarget.valueAsNumber;
+                      if (value >= 0 && value <= 100) place(value / 100, e.target.value);
+                      else {
+                        setPercent(e.target.value);
+                        size('');
+                        rotate('');
+                        say('');
+                      }
+                    }}
+                  />
+                </label>
+              )}
               <label>
-                Length ({d.unit})
+                <span className={hint >= 2 ? 'kin-focus' : undefined}>Length ({d.unit})</span>
                 <input
                   type="number"
                   step="any"
@@ -182,18 +275,20 @@ export function Board({ p }: { p: Problem }) {
                   value={length}
                   onChange={(e) => {
                     size(e.target.value);
+                    setPercent('');
                     say('');
                   }}
                 />
               </label>
               <label>
-                Direction (degrees)
+                <span className={hint >= 2 ? 'kin-focus' : undefined}>Direction (degrees)</span>
                 <input
                   type="number"
                   step="any"
                   value={angle}
                   onChange={(e) => {
                     rotate(e.target.value);
+                    setPercent('');
                     say('');
                   }}
                 />
@@ -208,7 +303,14 @@ export function Board({ p }: { p: Problem }) {
                     <p>
                       {step.hint}{' '}
                       {hint > 1
-                        ? 'Follow the grid from the black dot. The dotted arrow appears on the third hint.'
+                        ? 'Use the highlighted controls for ' +
+                          step.name +
+                          '. Start at the ring. ' +
+                          (step.origin
+                            ? 'Return to the pole.'
+                            : idx
+                              ? 'Continue from the previous tip.'
+                              : 'Begin at the pole.')
                         : ''}
                     </p>
                   )}
@@ -235,7 +337,7 @@ export function Board({ p }: { p: Problem }) {
     </div>
   );
 }
-export function Drawing({ p }: { p: Problem }) {
+export function Drawing({ p, onChange }: BoardProps) {
   const [open, toggle] = useState(false);
   if (!p.diagram) return null;
   return (
@@ -243,14 +345,22 @@ export function Drawing({ p }: { p: Problem }) {
       <button type="button" aria-expanded={open} onClick={() => toggle(!open)}>
         {open ? 'Close drawing' : 'Draw this case'}
       </button>
-      {open && <Board p={p} />}
+      {open && <Board p={p} {...(onChange ? { onChange } : {})} />}
       {p.kind !== 'item' && (
         <a href={'#/lab/' + p.id.slice(0, 3) + '/experiment?case=' + p.id}>Open this case in Experiment</a>
       )}
     </div>
   );
 }
-export function CaseLab({ cases, children }: { cases: readonly Problem[]; children: React.ReactNode }) {
+export function CaseLab({
+  cases,
+  children,
+  motion,
+}: {
+  motion?: (id: string) => React.ReactNode;
+  cases: readonly Problem[];
+  children: React.ReactNode;
+}) {
   const id = new URLSearchParams(window.location.hash.split('?')[1]).get('case'),
     p = cases.find((q) => q.id === id);
   return p?.diagram ? (
@@ -260,10 +370,15 @@ export function CaseLab({ cases, children }: { cases: readonly Problem[]; childr
       {p.given?.map((g) => (
         <p key={g}>{g}</p>
       ))}
+      {motion?.(p.id)}
       <Board key={p.id} p={p} />
+      <p>
+        The board uses the givens above. The standard experiment uses its own dimensions, angle and speed. A
+        separate bench position may also be shown.
+      </p>
       <div className="kin-draw">
         <a href={'#/lab/' + p.id.slice(0, 3) + '/solve'}>Return to solved problems</a>
-        <a href={'#/lab/' + p.id.slice(0, 3) + '/experiment'}>Open the moving rig</a>
+        <a href={'#/lab/' + p.id.slice(0, 3) + '/experiment'}>Open the standard rig with its own preset</a>
       </div>
     </section>
   ) : (

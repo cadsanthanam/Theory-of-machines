@@ -10,6 +10,8 @@ export interface VectorStep {
 export interface Diagram {
   unit: 'm/s' | 'm/s²' | 'mm';
   steps: VectorStep[];
+  /** Given velocity triangle, measured from the pole in diagram units. */
+  segment?: readonly [V,V];
 }
 export function diagram(unit: Diagram['unit'], ...steps: [string, V, string, boolean?][]): Diagram {
   const rows = steps.map(([name, value, hint, origin]) => ({ name, value, hint, origin: !!origin }));
@@ -31,7 +33,7 @@ export function limits(d: Diagram) {
       d.steps.map((s) => s.value),
     ),
     longest = Math.max(...chain.map((v) => norm(v.value)));
-  const extent = Math.max(longest, ...chain.map((v) => norm(v.end)));
+  const extent = Math.max(longest, ...(d.segment ?? []).map(norm), ...chain.map((v) => norm(v.end)));
   return {
     longest,
     radius:

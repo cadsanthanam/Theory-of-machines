@@ -14,7 +14,7 @@ export function bench(choice = 0): Spec {
     id: 'K02',
     title: 'Race the crank pin',
     question: 'Where is the slider fastest? Can it beat the crank pin?',
-    guess: ['Middle, slower', 'Middle, same speed', 'Before the middle, faster'],
+    guess: ['Middle, slower', 'Middle, same speed', 'Earlier, faster'],
     instruction: 'Run half a turn or drag the crank pin to the folded stop.',
     badge: 'Crank · 100 rad/s · pin ' + speed(pin),
     running: 'Slow motion · 1/20',
@@ -57,7 +57,7 @@ export function bench(choice = 0): Spec {
         v = pos(theta),
         b: V = [v.xMm!, 0],
         fast = pos(Math.min(peak.theta, theta)),
-        vel = Math.abs(v.vB![0]);
+        vel = t === 0 || t === 1 ? 0 : Math.abs(v.vB![0]);
       return {
         parts: slider(a, b, l),
         pivot: O,
@@ -65,7 +65,7 @@ export function bench(choice = 0): Spec {
         cursor: 180 * t,
         read: 'Slider ' + speed(vel) + ' · rod ' + l + ' mm · ' + (l + 40 - b[0]).toFixed(1) + ' mm from start',
         traces: [[b[0], -26]],
-        arrows: [{ at: b, value: v.vB!, kind: 'v', max: limit }],
+        arrows: [{ at: b, value: vel === 0 ? O : v.vB!, kind: 'v', max: limit }],
         guides: [
           {
             pts: [

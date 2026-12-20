@@ -17,3 +17,10 @@
 .lrn-actions{display:flex;flex-wrap:wrap;gap:8px}
 .lrn-hint,.lrn-result{margin:0;font-size:14px;line-height:21px}.lrn-result{min-height:21px;font-weight:600}
 .lrn-answers{margin:0}.lrn-answers div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0}.lrn-answers dd{margin:0;font-variant-numeric:tabular-nums}
+.lrn-figure,.lrn-trace svg {display:block;width:min(100%,260px);margin:0 auto;fill:currentColor;font-size:15px}
+.lrn-circle .lrn-figure {cursor:crosshair}
+.lrn-circle input,.lrn-trace input {display:block;width:100%;min-height:44px}
+.lrn-trace {margin:0 auto;width:min(100%,460px)}
+.lrn-trace svg {width:100%;font-size:16px}
+.lrn-trace output {font-variant-numeric:tabular-nums;font-weight:bold}
+.kin-focus {outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}

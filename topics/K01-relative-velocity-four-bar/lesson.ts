@@ -14,7 +14,7 @@ export const lesson: Lesson = {
     ],
     [
       'Which way can it move?',
-      'The link cannot stretch. Its tip moves at right angles to the link, in the sense of rotation.',
+      'For a link turning about a fixed pivot, its moving tip travels perpendicular to the link. With two moving pins this applies to their relative velocity.',
       'v ⟂ radius',
     ],
     [

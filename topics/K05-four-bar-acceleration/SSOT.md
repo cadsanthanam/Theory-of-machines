@@ -2,6 +2,8 @@
 
 Revision 0.2 | 18 December 2026 | Status: **draft, slice a (written to the topic template from the Chapter 2 plan, draft 1.7); not reviewed, not approved, authorises no code** | Master: root `SSOT.md` revision 0.11 (16 December 2026); chapter rules in `chapters/CH02-kinematics/SSOT.md` draft revision 0.1 | Reviewer: pending
 
+> **20 December 2026 · Candidate corrections to draft 0.2.** The [current review](../../chapters/CH02-kinematics/REVIEW.md) and section 6 below supersede older implementation status notes. Faculty review remains open.
+
 Sole topic SSOT for K05. It replaces the starter (revision 0.1-authoring). Master rules and chapter rules are referred to by ID (master, KN, KV, KC, KS, KM, KF, Q) and are not copied. Every number in this file is `[Derived]` unless tagged: it was computed by `chapters/CH02-kinematics/reference/ch02_reference.py`, which shares no code with the application, and no lecture notes or textbook were opened, so every teaching statement tagged `[Memory]` is a proposal for faculty review (FK-9). Sentences in quotation marks in sections 3 and 4 are draft `[New]` wording. Companion plan: `chapters/CH02-kinematics/MASTER_PLAN.md` section 6.5, a non-normative proposal; where this file and the plan differ, this file is the topic authority and the difference is a defect to report.
 
 ## 1. Learning scope and sources
@@ -268,6 +270,16 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 3. The acceleration diagram uses the velocity results of K01 as inputs; K05-A003 should not ask the learner to rebuild the velocity triangle (the plan says the known parts are given). Slice c to confirm.
 
 ## 6. Implementation and readiness
+
+### Current preview candidate · 20 December 2026
+
+The velocity scale applies to both velocity and change of velocity, including the inset. The double-speed entry case determines its maximum. The plate distinguishes the current reading from the saved reversal and shows a labelled value below eight rendered pixels.
+
+Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T5, T6. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
+
+### Historical implementation notes through 19 December 2026
+
+The records below describe the scope of each earlier change on its own date. Use the candidate above for current coverage and marking.
 
 **Files, when the owner approves a build** (none exists; nothing is created now): `topic.ts`, `lesson.ts`, `model.ts` (closed-form acceleration layer over the K01 import), `Lab.tsx`, `Plant.tsx` and its Poster rung, `tests/reference.json`, `tests/model.test.ts`. Model dependencies and public API: Consumes K01 (velocities ω3, ω4 and the pose, itself from M03 `queryAt`). Owns the four-bar acceleration equations. Consumed by K07 for the method and, in tests only, by K04. Acyclic (KM1). Shared component changes needed: the chapter arrow kit and diagram view (CK-2), the construction kit (CK-3) and the bench kit (CK-4); none of these changes a master contract (chapter SSOT section 4).
 

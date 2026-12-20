@@ -9,8 +9,8 @@ export function bench(choice = 0): Spec {
   return {
     id: 'K07',
     title: 'Slide and turn',
-    question: 'When does the block accelerate across the arm, and which way does that part point?',
-    guess: ['Whenever it turns', 'Only during both motions', 'Along the slot'],
+    question: 'When does the Coriolis part act across the arm?',
+    guess: ['Turning alone', 'Slide and turn', 'Sliding alone'],
     instruction: 'Run the sweep and watch the chalk trace on the fixed plate.',
     badge: 'Arm ' + w + ' rad/s · ' + speed(s) + (s < 0 ? ' inward' : s > 0 ? ' outward' : ' locked'),
     running: 'Slow motion · 1/5',

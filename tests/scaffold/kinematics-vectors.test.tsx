@@ -23,7 +23,7 @@ for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
           expect(arrows.length).toBe(f.arrows?.length ?? 0);
           for (const [i, v] of (f.arrows ?? []).entries()) {
             const group = arrows[i]!;
-            const scaleId = s.id === 'K05' && v.kind === 'v' && t < 0.5 ? 'approach' : v.kind;
+            const scaleId = v.kind === 'Δv' ? 'v' : v.kind;
             if (scales.has(scaleId)) expect(v.max).toBe(scales.get(scaleId));
             scales.set(scaleId, v.max);
             const [x, y] = v.value;
@@ -34,7 +34,9 @@ for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
               continue;
             }
             if ((108 * length) / v.max < 8) {
-              expect(group).toContain(length.toPrecision(2));
+              expect(group).toContain('data-small-vector="' + v.kind + '"');
+              const reading=scaleId==='v' ? (length<0.005 ? '&lt;0.005 m/s' : speed(length)) : acc(length);
+              expect(group).toContain(reading);
               continue;
             }
             const angle = Number(group.match(/rotate\(([-.\d+e]+)\)/i)?.[1]);
@@ -48,7 +50,7 @@ for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
   );
 }
 
-import { trace } from '../../src/shared/plant/bench/spec';
+import { acc, speed, trace } from '../../src/shared/plant/bench/spec';
 import { derivations } from '../../src/shared/plant/bench/Glossary';
 for (const make of [k1, k2, k3, k4, k5, k6, k7]) {
   it(make().id + ' uses the model clock, concise outcomes and only kinematic claims', () => {

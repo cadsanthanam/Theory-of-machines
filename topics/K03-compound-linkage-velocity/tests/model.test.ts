@@ -34,7 +34,7 @@ describe('K03 velocities against the topic SSOT table (preset d 200, r 100, L 18
 });
 
 describe('K03 consistency, whatever the angle', () => {
-  it('the two parts of the pin velocity add to the pin velocity; the lever top and the ram pin obey the rigid-body rule', () => {
+  it('the two parts of the pin velocity add to the pin velocity; the rod pin P and the ram pin obey the rigid-body rule', () => {
     for (let i = 0; i < 3600; i += 13) {
       const v = at(i / 10);
       expect(v.status).toBe('valid');

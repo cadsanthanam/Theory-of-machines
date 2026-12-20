@@ -15,16 +15,16 @@ const shaper = (dMm: number, rMm: number, LMm: number, rodMm: number): Shaper =>
 export function solve(s: Shaper, thetaDeg: number, omega: number) {
   const a = accelerationsAt(s, thetaDeg * DEG, omega);
   if (a.status !== 'valid') throw new Error(`K07 content: ${a.status} at ${thetaDeg} degrees`);
-  return { cor: a.coriolis!, n: a.towardO!, path: a.path!, slide: a.slide!, alpha: a.alphaL!, ram: Math.abs(a.aR!), cutting: a.aR! < 0, pin: Math.hypot(a.aB![0], a.aB![1]), a };
+  return { cor: a.coriolis!, n: a.towardO!, path: a.path!, slide: a.slide!, alpha: a.alphaL!, ram: Math.abs(a.aR!), leftward: a.aR! < 0, pin: Math.hypot(a.aB![0], a.aB![1]), a };
 }
-const CUT = 'Cutting (to the left)', BACK = 'Returning (to the right)';
+const LEFT = 'Leftward', RIGHT = 'Rightward';
 const SIDES = ['Along the arm, outward', 'Along the arm, inward', 'Across the arm, on its counter-clockwise side', 'Across the arm, on its clockwise side'];
 const SLIDE_SIGN = ' (away from the lever pivot positive)';
 const FIELDS = (s: Shaper, thetaDeg: number, omega: number): Problem['fields'] => {
   const r = solve(s, thetaDeg, omega);
   return [num('cor', 'Coriolis part' + SIGNED, 'm/s²', r.cor, 3), num('n', 'Lever point, toward the pivot', 'm/s²', r.n, 3), num('path', 'Lever point, along its path' + SIGNED, 'm/s²', r.path, 3),
     num('slide', 'Slide acceleration' + SLIDE_SIGN, 'm/s²', r.slide, 3), num('alpha', 'Lever angular acceleration' + SIGNED, 'rad/s²', r.alpha, 2),
-    num('ram', 'Acceleration of the ram', 'm/s²', r.ram, 3), toward('ramDir', 'Direction of the ram', CUT, BACK, r.cutting)];
+    num('ram', 'Acceleration of the ram', 'm/s²', r.ram, 3), toward('ramDir', 'Direction of ram acceleration', LEFT, RIGHT, r.leftward)];
 };
 
 const plan=(r:ReturnType<typeof solve>)=>diagram('m/s²',
@@ -46,7 +46,7 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
         `The part toward the pivot is ρ ω_L² = ${f(rho, 3)} × ${f(wl * wl, 3)} = ${f(r.n, 3)} m/s², along the slot.`,
         'The slide acceleration is along the slot and the part along the path is across it. They close the polygon on the pin\'s acceleration.',
         `Read them off: ${f(r.slide, 3)} along the slot and ${f(r.path, 3)} along the path.`,
-        `Divide the part along the path by ρ: α_L = ${f(r.alpha, 2)} rad/s². The ram's acceleration follows from the rod: ${f(r.ram, 3)} m/s², ${r.cutting ? 'cutting' : 'returning'}.`] },
+        `Divide the part along the path by ρ: α_L = ${f(r.alpha, 2)} rad/s². The ram's acceleration follows from the rod: ${f(r.ram, 3)} m/s², ${r.leftward ? 'leftward' : 'rightward'}.`] },
       { name: 'By the equations', steps: [
         ...speed,
         `The pin's acceleration is ${f(rad * omega * omega, 3)} m/s². Take its parts along the slot and across it.`,
@@ -54,7 +54,7 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
         `The part toward the pivot is ρ ω_L² = ${f(r.n, 3)} m/s².`,
         `Along the slot: slide acceleration = (pin part along the slot) + ρ ω_L² = ${f(r.slide, 3)} m/s².`,
         `Across the slot: ρ α_L + 2 s ω_L = (pin part across the slot). That gives α_L = ${f(r.alpha, 2)} rad/s², and ρ α_L = ${f(r.path, 3)} m/s².`,
-        `The lever top accelerates with L α_L and L ω_L². The rod loop then gives the ram: ${f(r.ram, 3)} m/s², ${r.cutting ? 'cutting' : 'returning'}.`] }
+        `The rod pin P accelerates with L α_L and L ω_L². The rod loop then gives the ram: ${f(r.ram, 3)} m/s², ${r.leftward ? 'leftward' : 'rightward'}.`] }
     ] };
 }
 function practice(id: string, prompt: string, given: string[], s: Shaper, thetaDeg: number, omega: number, hint: string): Problem {
@@ -103,8 +103,8 @@ const questions: readonly Problem[] = [
     'Inward sliding turned a quarter turn clockwise points the same way as outward sliding turned counter-clockwise: both signs changed.', `2 ω v = 2 × 2.5 × 0.80 = ${f(T4.size, 1)} m/s², on the counter-clockwise side of the arm.`),
   item('K07-T5', 'LO3', 'Shaper with pivot distance 220 mm, crank 80 mm, lever 200 mm, rod 300 mm. The crank is at 50° and turns at 40 rev/min. Complete the acceleration diagram of the pin as parts, and give the Coriolis part, the other parts, the lever\'s angular acceleration and the ram\'s acceleration.',
     [num('cor', 'Coriolis part' + SIGNED, 'm/s²', T5.cor, 3, { tol: 0.05 }), num('n', 'Lever point, toward the pivot', 'm/s²', T5.n, 3, { tol: 0.05 }), num('path', 'Lever point, along its path' + SIGNED, 'm/s²', T5.path, 3, { tol: 0.05 }),
-      num('slide', 'Slide acceleration' + SLIDE_SIGN, 'm/s²', T5.slide, 3, { tol: 0.05 }), num('alpha', 'Lever angular acceleration' + SIGNED, 'rad/s²', T5.alpha, 2, { tol: 0.05 }), num('ram', 'Acceleration of the ram', 'm/s²', T5.ram, 3, { tol: 0.05 }), toward('ramDir', 'Direction of the ram', CUT, BACK, T5.cutting)],
-    'The parts add up to the pin\'s acceleration, r ω², toward the crank centre.', `Coriolis ${f(T5.cor, 3)}, toward the pivot ${f(T5.n, 3)}, along the path ${f(T5.path, 3)} and slide ${f(T5.slide, 3)} m/s². α_L = ${f(T5.alpha, 2)} rad/s². The ram: ${f(T5.ram, 3)} m/s², cutting.`),
+      num('slide', 'Slide acceleration' + SLIDE_SIGN, 'm/s²', T5.slide, 3, { tol: 0.05 }), num('alpha', 'Lever angular acceleration' + SIGNED, 'rad/s²', T5.alpha, 2, { tol: 0.05 }), num('ram', 'Acceleration of the ram', 'm/s²', T5.ram, 3, { tol: 0.05 }), toward('ramDir', 'Direction of ram acceleration', LEFT, RIGHT, T5.leftward)],
+    'The parts add up to the pin\'s acceleration, r ω², toward the crank centre.', `Coriolis ${f(T5.cor, 3)}, toward the pivot ${f(T5.n, 3)}, along the path ${f(T5.path, 3)} and slide ${f(T5.slide, 3)} m/s². α_L = ${f(T5.alpha, 2)} rad/s². The ram: ${f(T5.ram, 3)} m/s², leftward. Stroke direction follows velocity.`),
   item('K07-T6', 'LO3', 'Shaper with pivot distance 180 mm, crank 90 mm, lever 160 mm, rod 240 mm. The crank is at 250° and turns at 3 rad/s. Complete the acceleration diagram and give the Coriolis part and the lever\'s angular acceleration.',
     [num('cor', 'Coriolis part' + SIGNED, 'm/s²', T6.cor, 3, { tol: 0.05 }), num('alpha', 'Lever angular acceleration' + SIGNED, 'rad/s²', T6.alpha, 1, { tol: 0.05 })],
     'Which parts are known from K03? Which line is along the slot?', `The Coriolis part is ${f(T6.cor, 3)} m/s² and α_L = ${f(T6.alpha, 1)} rad/s². The slide acceleration is ${f(T6.slide, 2)} m/s² and the ram's ${f(T6.ram, 2)} m/s².`)
@@ -114,4 +114,4 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K07-T6': plan(T6)
 };
 export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

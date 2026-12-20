@@ -13,9 +13,9 @@ export function bench(choice = 0): Spec {
     Array.from({ length: 45 }, (_, i) => add(pivot, polar(s.rMm, (start + 360 * (f + ((t - f) * i) / 44)) * rad)));
   return {
     id: 'K03',
-    title: 'Two strokes, one turn',
-    question: 'The crank turns steadily. How much faster does the ram come back?',
-    guess: ['Same peak speed', 'Twice the peak', 'Three times the peak'],
+    title: choice === 3 ? 'The slotted lever' : 'Two strokes, one turn',
+    question: choice===3 ? 'At equal across-slot speed, when does the lever turn faster?' : 'How does peak ram speed on return compare with the cut?',
+    guess: choice===3 ? ['Near the pivot','Far from the pivot','No difference'] : choice===1 ? ['About equal','About twice','Over 2.5 times'] : ['About equal','About twice','About three times'],
     instruction:
       choice === 3
         ? 'Run one cycle and follow the distance from the pivot to the block.'
@@ -30,7 +30,7 @@ export function bench(choice = 0): Spec {
       'Watch the block pass close to the lower pivot.',
     ],
     machine: ['M05', 'A shaper uses a quick return to bring the tool back.'],
-    term: ['Ram', 'The part that slides along the top guide.'],
+    term: choice===3 ? ['Block','The sliding piece that carries the crank pin in the slot.'] : ['Ram', 'The part that slides along the top guide.'],
     centre: [110, 160],
     width: 810,
     start,

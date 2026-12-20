@@ -17,6 +17,8 @@ export interface NumberField {
   readonly tol?: number;
   /** Absolute tolerance, for angles marked on a circle (2 degrees, KC4). Overrides the relative one. */
   readonly abs?: number;
+  /** Discrete counts have no measuring tolerance. */
+  readonly integer?: boolean;
   /** Other values that are also right (an angle that has a second solution in the turn, such as 360 minus the first). Each uses the same tolerance. */
   readonly also?: readonly number[];
 }
@@ -39,6 +41,7 @@ export function parseNumber(text: string): number | null {
 }
 
 export function tolerance(f: NumberField): number {
+  if (f.integer) return 0;
   if (f.abs !== undefined) return f.abs;
   return Math.max((f.tol ?? 0.02) * Math.abs(f.expected), 0.5 * 10 ** -f.decimals);
 }
@@ -47,6 +50,7 @@ export function markNumber(text: string, f: NumberField): Mark {
   if (text.trim() === '') return 'empty';
   const v = parseNumber(text);
   if (v === null) return 'not-a-number';
+  if (f.integer) return Number.isSafeInteger(v) && v === f.expected ? 'right' : 'wrong';
   return [f.expected, ...(f.also ?? [])].some((e) => Math.abs(v - e) <= tolerance({ ...f, expected: e }) + 1e-12) ? 'right' : 'wrong';
 }
 
@@ -66,4 +70,31 @@ export function markAll(values: readonly string[], fields: readonly Field[]): Ma
 /** The printed answer of a field, as the learner sees it after a right answer. */
 export function printAnswer(f: Field): string {
   return f.kind === 'number' ? `${f.expected.toFixed(f.decimals)} ${f.unit}`.trim() : f.options[f.answer]!;
+}
+
+/** Respond to a specific observable mistake without disclosing the key. */
+export function feedback(fields: readonly Field[], values: readonly string[], result: Marks, slip: string): string {
+  const i = result.marks.findIndex(m => m !== 'right');
+  const field = fields[i];
+  if (!field) return '';
+  if (field.kind === 'choice') {
+    if (field.id === 'arrow') return values[i] === '3' ? 'Check the sense of rotation of the crank.' : slip;
+    if (/dir|sense|side/i.test(field.id)) return field.label + ' · Check the positive direction and which quantity the arrow represents.';
+    return field.label + ' · ' + slip;
+  }
+  const v = parseNumber(values[i] ?? '');
+  const label = field.label + ' · ';
+  if (v === null) return label + 'Enter the number without a unit.';
+  if (field.integer) return label + 'Use a whole number. Count each distinct pair of links once.';
+  if (field.unit === '°') return label + 'Measure anticlockwise from the extended stop. Check the position on the circle.';
+  if (v * field.expected < 0) return label + 'Check the sign. Distinguish a signed component from its magnitude.';
+  const ratio = Math.abs(v / field.expected);
+  if ([30/Math.PI, Math.PI/30, (30/Math.PI)**2, (Math.PI/30)**2].some(f=>Math.abs(ratio/f-1)<0.025))
+    return label + 'Check the conversion from rev/min to rad/s. Multiply by 2π/60 before using the rate.';
+  if (Math.abs(ratio/1000-1)<0.025 || Math.abs(ratio*1000-1)<0.025)
+    return label + 'Check metres and millimetres. One metre is 1000 mm.';
+  return label + 'Check the magnitude' + (field.unit ? ' in '+field.unit : '') + '. ' +
+    (field.unit === 'm/s' ? 'Compare the vector length with the velocity scale.' :
+    field.unit === 'm/s²' ? 'Check the normal and tangential components separately.' :
+    field.unit === 'rad/s' ? 'Use the relative speed and the corresponding radius.' : slip);
 }
