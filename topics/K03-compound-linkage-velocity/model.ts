@@ -16,7 +16,7 @@ export const PRESET_OMEGA = Math.PI; // 30 rev/min
 export interface Velocities {
   readonly status: Status;
   readonly message?: string;
-  /** Positions in metres (M05 frame): crank pin B, lever top P (on the slot, L from O), ram pin R. */
+  /** Positions in metres (M05 frame): crank pin B, rod pin P (on the slot, L from O), ram pin R. */
   readonly B?: Vec; readonly P?: Vec; readonly R?: Vec;
   /** Unit vector from O to B (along the slot) and its quarter turn t = k x e. */
   readonly e?: Vec; readonly t?: Vec;

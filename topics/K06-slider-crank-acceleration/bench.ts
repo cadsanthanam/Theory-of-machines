@@ -53,8 +53,11 @@ export function bench(choice = 0): Spec {
         A = polar(40, a),
         m = at(a),
         B: V = [m.xMm!, 0],
-        vb = v(a),
-        ab = m.aB!;
+        // Snap only prescribed analytical events, leaving nearby small values intact.
+        atStop = t === 0 || t === 0.5 || t === 1,
+        atPeak = t === zero / (2 * Math.PI) || t === 1 - zero / (2 * Math.PI),
+        vb = atStop ? O : v(a),
+        ab = atPeak ? O : m.aB!;
       return {
         parts: slider(A, B, l),
         pivot: O,

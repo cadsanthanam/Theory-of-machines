@@ -31,8 +31,8 @@ export function bench(choice = 0): Spec {
   return {
     id: 'K01',
     title: 'Two moving pins',
-    question: 'The crank turns steadily. Does the rocker end move at that same steady speed?',
-    guess: ['The same speed', 'Always slower', 'Stops and sometimes moves faster'],
+    question: 'Does the rocker tip keep pace with the crank pin?',
+    guess: ['The same speed', 'Always slower', 'Stops, can go faster'],
     instruction: 'Run one turn or drag pin A around the pivot.',
     badge: 'Crank · ' + Math.abs(w) + ' rad/s · ' + (w < 0 ? 'clockwise' : 'anticlockwise'),
     running: 'Slow motion · 1/5',

@@ -1,3 +1,4 @@
+import { CaseRig } from "./CaseRig";
 import { Carry } from '../../src/shared/plant/bench/Carry';
 import { CaseLab } from '../../src/shared/learning/Board';
 import { Plate } from '../../src/shared/plant/bench/Plate';
@@ -20,7 +21,7 @@ export default function Lab({ section }: { section: SectionId }) {
   return (
     <div className="vel-lesson" data-testid="lesson-content">
       {section === 'experiment' ? (
-        <CaseLab cases={solved}>
+        <CaseLab cases={solved} motion={id => <CaseRig key={id} id={id} />}>
           <Carry make={bench} id={lesson.id} />
           <TryVelocity />
         </CaseLab>

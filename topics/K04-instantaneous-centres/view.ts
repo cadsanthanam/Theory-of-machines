@@ -50,7 +50,7 @@ export function observation3(c: FourBarCentres): string {
 }
 export function state3(c: FourBarCentres, onStage: boolean): string {
   if (c.status === 'infeasible') return 'The crank cannot turn to this angle with these links.';
-  if (c.status === 'invalid-input') return c.message ?? 'The values are not valid.';
+  if (c.status === 'invalid-input' || c.status === 'singular') return c.message ?? 'The values are not valid.';
   if (c.status === 'valid' && !onStage) return `The crossing point is off the page, ${Math.abs(c.I24!).toFixed(0)} mm from O2.`;
   return '';
 }

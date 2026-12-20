@@ -17,22 +17,22 @@ export function bench(choice = 0): Spec {
     cross: V = [fb.I24!, 0];
   return {
     id: 'K04',
-    title: 'Find the still point',
-    question: 'About which point is the rolling wheel turning at this instant?',
-    guess: ['The hub', 'The contact point', 'No point'],
+    title: engine ? 'Locate the rod centre' : link ? 'Compare the turns' : 'Find the still point',
+    question: engine ? 'Where do the normals to the rod pin velocities meet?' : link ? 'Where does the coupler line meet the frame line?' : 'About which point is the rolling wheel turning at this instant?',
+    guess: engine ? ['Above the slider','Below the slider','At the slider'] : link ? ['Between the pivots','Outside the pivots','At infinity'] : ['The hub', 'The contact point', 'No point'],
     instruction:
       engine || link ? 'Step through the construction lines.' : 'Place the brass test pin, then nudge the wheel.',
     badge: engine ? 'Crank · 100 rad/s' : link ? 'Crank · 10 rad/s' : 'Wheel centre · ' + speed(wheel.centre),
-    running: 'Slow nudge',
+    running: engine || link ? 'Construction' : 'Slow nudge',
     tilt: false,
     cards: ['Slider-crank', 'Four-bar ratio', 'Moving centre'],
     cases: [
       'Compare the arcs with the traces.',
       'Extend the normals through the two rod pins.',
-      'Here the crossing is between moving links.',
+      'Here the crossing lies between the two fixed pivots.',
       'Follow P under the hub. Each 30° turn brings a different point of the rim into contact.',
     ],
-    machine: ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
+    machine: engine ? ['M04','The piston rod moves relative to the engine frame.'] : link ? ['M03','A beam engine links the crank to the rocker.'] : ['M07', 'Rolling without slip makes a wheel’s contact point still for an instant.'],
     term: ['Instantaneous centre', 'The point of zero relative velocity at this instant.'],
     centre: engine ? [70, 115] : link ? [40, -4] : [moving ? 85 : 20, 105],
     width: engine ? 720 : link ? 290 : 630,
@@ -44,7 +44,7 @@ export function bench(choice = 0): Spec {
     captions:
       engine || link
         ? [
-            'Identify the two pivots.',
+            engine ? 'Find the crank pin and the slider pin.' : 'Find the crank and rocker pivots.',
             'Extend both lines to the crossing.',
             'Read the distances from the crossing.',
           ]
@@ -60,9 +60,8 @@ export function bench(choice = 0): Spec {
         Math.abs(sc.omega3!).toFixed(2) +
         ' rad/s.'
       : link
-        ? 'The angular speed ratio is ' +
-          Math.abs(fb.ratio!).toFixed(2) +
-          ' and the links turn in opposite directions.'
+        ? 'The lines cross between the pivots, so the turns are opposite with speed ratio ' +
+          Math.abs(fb.ratio!).toFixed(2) + '.'
         : 'For this instant the wheel turns about its contact point, with no pin holding it there.',
     why: engine
       ? ['The two lines pass through the pins at right angles to their velocities.']

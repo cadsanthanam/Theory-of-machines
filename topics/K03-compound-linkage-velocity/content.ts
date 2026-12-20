@@ -44,7 +44,7 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
         'Draw the slot line through the lever pivot and the pin. Split the pin\'s arrow along this line and across it.',
         `The part along the slot is ${f(Math.abs(r.along), 2)} m/s, ${r.along < 0 ? 'toward' : 'away from'} the lever pivot. The part across is ${f(Math.abs(r.across), 2)} m/s.`,
         `The part across the slot turns the lever. Divide it by the distance from the pivot to the pin: ω_L = ${f(r.wl, 2)} rad/s, ${sense(r.wl)}.`,
-        `The lever top moves ${f(Math.abs(r.wl) * L, 2)} m/s at right angles to the lever. Draw its arrow.`,
+        `The rod pin P moves ${f(Math.abs(r.wl) * L, 2)} m/s at right angles to the lever. Draw its arrow.`,
         'The ram pin moves along its rail, so draw a line from o parallel to the rail.',
         `The rod's own turning adds a part at right angles to the rod. Draw that line through the tip of the lever-top arrow.`,
         `The two lines cross at the ram's arrow: ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`] },
@@ -53,8 +53,8 @@ function worked(id: string, prompt: string, given: string[], s: Shaper, thetaDeg
         `The crank pin has v_B = ω × r = ${f(omega, 2)} × ${f(rad, 3)} = ${f(r.pin, 2)} m/s. It is at right angles to the crank.`,
         `The pin is ${f(rho, 3)} m from the lever pivot. Take its velocity along the slot and across it: ${f(r.along, 2)} and ${f(r.across, 2)} m/s.`,
         `Only the part across turns the lever: ω_L = ${f(r.across, 2)} / ${f(rho, 3)} = ${f(r.wl, 2)} rad/s, ${sense(r.wl)}.`,
-        `The lever top is ${f(L, 3)} m from the pivot, so it moves at ${f(L, 3)} × ${f(Math.abs(r.wl), 2)} = ${f(Math.abs(r.wl) * L, 2)} m/s.`,
-        'The ram pin stays on its rail, so its velocity is along the rail. Its velocity relative to the lever top is at right angles to the rod.',
+        `The rod pin P is ${f(L, 3)} m from the pivot, so it moves at ${f(L, 3)} × ${f(Math.abs(r.wl), 2)} = ${f(Math.abs(r.wl) * L, 2)} m/s.`,
+        'The ram pin stays on its rail, so its velocity is along the rail. Its velocity relative to the rod pin P is at right angles to the rod.',
         `Adding the two gives the ram's speed, ${f(r.ram, 2)} m/s, ${r.cutting ? 'cutting' : 'returning'}.`,
         `The rod turns at ${f(Math.abs(r.wrod), 2)} rad/s, ${sense(r.wrod)}.`] }
     ] };
@@ -80,16 +80,19 @@ const T3 = solve(shaper(220, 80, 200, 300), 50, 40 * RPM), T4 = solve(shaper(180
 // T5: at mid-cut the pin is farthest from the lever pivot (d + r), at mid-return nearest (d - r); the rod does not turn there, so the lever's speed is the crank's speed across the slot over that distance.
 const t5 = (d: number, r: number, omega: number) => ({ cut: (omega * r) / (d + r), back: (omega * r) / (d - r) });
 const T5 = t5(240, 80, 40 * RPM);
-const peaks = peakRamSpeeds(shaper(250, 100, 240, 360), 30 * RPM);
+const unseen = shaper(250, 100, 240, 360);
+const peaks = peakRamSpeeds(unseen, 30 * RPM);
+// Show the signed trace, leaving the two extrema and their ratio to the learner.
+const trace = Array.from({ length: 361 }, (_, deg) => solve(unseen, deg, 30 * RPM).v.vR!);
 if (!peaks) throw new Error('K03 content: no peaks');
 const ORDERS = ['(b), (d), (c), (a)', '(b), (c), (d), (a)', '(d), (b), (c), (a)', '(b), (d), (a), (c)'];
 const questions: readonly Problem[] = [
-  item('K03-T1', 'LO1', 'To find the ram\'s velocity from the crank pin\'s velocity you do four things. (a) Fix the ram\'s velocity from the lever top\'s arrow and the rod\'s direction. (b) Draw the crank pin\'s arrow. (c) Find the lever top\'s arrow. (d) Split the crank pin\'s arrow along and across the slot. Which order is right?',
+  item('K03-T1', 'LO1', 'To find the ram\'s velocity from the crank pin\'s velocity you do four things. (a) Fix the ram\'s velocity from the rod pin P\'s arrow and the rod\'s direction. (b) Draw the crank pin\'s arrow. (c) Find the rod pin P\'s arrow. (d) Split the crank pin\'s arrow along and across the slot. Which order is right?',
     [choice('order', 'The order', ORDERS, 0)],
-    'If (c) comes before (d): the lever turns only because of the part across the slot, so split first.', 'First the pin, then its two parts, then the lever top, then the ram.'),
+    'If (c) comes before (d): the lever turns only because of the part across the slot, so split first.', 'First the pin, then its two parts, then the rod pin P, then the ram.'),
   item('K03-T2', 'LO1', 'You know the crank pin\'s velocity, the slot\'s direction and the lever pivot. Which point can you do next?',
-    [choice('next', 'The next point', ['The ram.', 'The lever top.', 'The middle of the rod.'], 1)],
-    'The ram needs the lever top first. The middle of the rod needs both ends of the rod.', 'The lever top: it moves at right angles to the lever, and its size follows from the lever\'s turning.'),
+    [choice('next', 'The next point', ['The ram.', 'The rod pin P.', 'The middle of the rod.'], 1)],
+    'The ram needs the rod pin P first. The middle of the rod needs both ends of the rod.', 'The rod pin P: it moves at right angles to the lever, and its size follows from the lever\'s turning.'),
   item('K03-T3', 'LO2', 'Shaper with pivot distance 220 mm, crank 80 mm, lever 200 mm, rod 300 mm. The crank is at 50° and turns at 40 rev/min. Split the pin\'s velocity along and across the slot, and give the lever\'s turning speed.',
     [num('pin', 'Speed of the crank pin', 'm/s', T3.pin, 3, { tol: 0.05 }), num('along', 'Speed along the slot', 'm/s', Math.abs(T3.along), 3, { tol: 0.05 }), alongDir(T3.along),
       num('across', 'Speed across the slot', 'm/s', Math.abs(T3.across), 3, { tol: 0.05 }), num('wl', 'Turning speed of the lever' + SIGNED, 'rad/s', T3.wl, 2, { tol: 0.05 })],
@@ -101,7 +104,7 @@ const questions: readonly Problem[] = [
   item('K03-T5', 'LO3', 'Shaper with pivot distance 240 mm and crank 80 mm, at 40 rev/min. Find the lever\'s turning speed at mid-cut and at mid-return, and how many times faster it turns on the return.',
     [num('cut', 'Turning speed of the lever at mid-cut', 'rad/s', T5.cut, 2), num('back', 'Turning speed of the lever at mid-return', 'rad/s', T5.back, 2), num('ratio', 'Return speed divided by cut speed', '', T5.back / T5.cut, 2)],
     'If the ratio is 1: the pin is farther from the pivot at mid-cut, so the same crank speed turns the lever more slowly there.', `At mid-cut ω_L = ω r / (d + r) = ${f(T5.cut, 2)} rad/s. At mid-return ω_L = ω r / (d − r) = ${f(T5.back, 2)} rad/s, the other way round. The ratio is (d + r) / (d − r) = ${f(T5.back / T5.cut, 2)}.`),
-  item('K03-T6', 'LO3', 'Shaper with pivot distance 250 mm, crank 100 mm, lever 240 mm and rod 360 mm, at 30 rev/min. Using the model\'s speeds, find the greatest ram speed on the cut and on the return, and how many times faster the return is.',
+  item('K03-T6', 'LO3', 'Shaper with pivot distance 250 mm, crank 100 mm, lever 240 mm and rod 360 mm, at 30 rev/min. Using the signed velocity graph, find the greatest ram speed on the cut and on the return, and how many times faster the return is.',
     [num('cut', 'Greatest speed on the cut', 'm/s', peaks.cut.speed, 3), num('back', 'Greatest speed on the return', 'm/s', peaks.back.speed, 3), num('ratio', 'Return divided by cut', '', peaks.back.speed / peaks.cut.speed, 2)],
     'The ratio of the times is not the ratio of the top speeds. Use the speeds.', `The greatest speeds are ${f(peaks.cut.speed, 3)} m/s on the cut and ${f(peaks.back.speed, 3)} m/s on the return, at 90° and 270°. The return is ${f(peaks.back.speed / peaks.cut.speed, 2)} times as fast, which is (d + r) / (d − r).`)
 ];
@@ -109,5 +112,5 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K03-T3': plan(T3),
   'K03-T4': plan(T4)
 };
-export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const items:readonly Problem[]=questions.map(p=>p.id==='K03-T6'?{...p,velocityTrace:trace}:drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

@@ -4,6 +4,8 @@ import { PRESET, poseAt } from './view';
 import { accelerationsAt, rockerStopAngles } from './model';
 import { velocitiesAt } from '../K01-relative-velocity-four-bar/model';
 const stops = rockerStopAngles(PRESET);
+// The largest displayed velocity is B at entry to the double-speed case.
+const velocityScale = norm(velocitiesAt(PRESET, stops[0]! - 10 * rad, 20).vB!);
 const limit = norm(accelerationsAt(PRESET, stops[0]!, 20).aB!);
 export function bench(choice = 0): Spec {
   const w = choice === 2 ? 20 : 10,
@@ -16,13 +18,13 @@ export function bench(choice = 0): Spec {
     dt = (10 * rad) / w;
   const exact = accelerationsAt(PRESET, stop, w);
   const pole: V = [-42, 50],
-    s = ((108 / 0.19) * 305) / 640;
+    s = ((108 / velocityScale) * 305) / 640;
   const p = add(pole, times(left, s));
   return {
     id: 'K05',
     title: 'Through a reversal',
     question: 'When the rocker end stops, is its acceleration zero?',
-    guess: ['Both are zero', 'Only speed is zero', 'Only acceleration is zero'],
+    guess: ['Yes', 'No', 'It depends'],
     instruction: 'Step across the stop and compare the two velocity arrows.',
     badge: 'Crank · ' + w + ' rad/s',
     running: 'Slow motion · 1/5',
@@ -75,17 +77,17 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: A,
         cursor: d,
-        read: 'B · ' + speed(norm(vb)) + ' · ' + acc(norm(a.aB!)),
+        read: (t === 0.5 ? 'At the stop' : t < 0.5 ? 'Before the stop' : 'After the stop') + ' · B · ' + speed(norm(vb)) + ' · ' + acc(norm(a.aB!)),
         traces: [B],
         arrows:
           t < 0.5
-            ? [{ at: B, value: vb, kind: 'v', max: 0.2 }]
+            ? [{ at: B, value: vb, kind: 'v', max: velocityScale }]
             : [
                 { at: B, value: a.aB!, kind: 'a', max: limit },
                 { at: A, value: a.aA!, kind: 'n', max: limit },
-                { at: pole, value: left, kind: 'v', max: 0.19 },
-                { at: pole, value: right, kind: 'v', max: 0.19 },
-                { at: p, value: change, kind: 'Δv', max: 0.19 },
+                { at: pole, value: left, kind: 'v', max: velocityScale },
+                { at: pole, value: right, kind: 'v', max: velocityScale },
+                { at: p, value: change, kind: 'Δv', max: velocityScale },
               ],
         flags: [[poseAt(stop / rad)!.B, 'Stop']],
       };

@@ -1,11 +1,12 @@
 // K04 instantaneous-centre layer (topic SSOT 2.1, 2.3, 2.4): closed form, intersection of two lines. Positions come from M03 (four-bar) and M04
 // (slider-crank); nothing is stepped or searched. Frames as the owner models (KV6): the four-bar has O2 at the origin and O4 at (g, 0); the
 // slider-crank has the crank shaft at the origin and the stroke along x. Lengths in mm, speeds in m/s, angular speeds in rad/s.
+import { SINGULAR_RELATIVE } from '../K01-relative-velocity-four-bar/model';
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
 
 export type Vec = readonly [number, number];
-export type CentreStatus = 'valid' | 'at-infinity' | 'infeasible' | 'invalid-input';
+export type CentreStatus = 'singular' | 'valid' | 'at-infinity' | 'infeasible' | 'invalid-input';
 
 const sub = (p: Vec, q: Vec): Vec => [p[0] - q[0], p[1] - q[1]];
 const cross = (p: Vec, q: Vec): number => p[0] * q[1] - p[1] * q[0];
@@ -25,13 +26,17 @@ export interface WheelPoint { readonly distance: number; readonly speed: number 
 export interface Wheel { readonly omega: number; readonly centre: number; readonly side: WheelPoint; readonly top: WheelPoint; readonly contact: WheelPoint }
 /** Wheel of radius R (m) whose centre moves at vc (m/s): turning speed vc / R; each point's speed is that times its distance from the contact point. */
 export function wheelAt(R: number, vc: number): Wheel | null {
-  if (!(R > 0) || !Number.isFinite(vc) || vc === 0) return null;
+  if (!(R > 0 && vc > 0) || !Number.isFinite(vc / R) || !Number.isFinite(2 * R) || !Number.isFinite(2 * vc)) return null;
   const omega = Math.abs(vc) / R, d = (p: Vec) => Math.hypot(p[0], p[1]);
   const mk = (rel: Vec): WheelPoint => ({ distance: d(rel), speed: omega * d(rel) });
   return { omega, centre: omega * R, contact: mk([0, 0]), side: mk([R, R]), top: mk([0, 2 * R]) };
 }
 /** Velocity (m/s, y up) of the point at the offset rel (m) from the contact point, for a wheel rolling to the right: omega is clockwise, v = omega x rel. */
-export function wheelVelocity(R: number, vc: number, rel: Vec): Vec { const w = -Math.abs(vc) / R; return [-w * rel[1], w * rel[0]]; }
+export function wheelVelocity(R: number, vc: number, rel: Vec): Vec {
+  if (!wheelAt(R, vc) || !rel.every(Number.isFinite)) throw new RangeError('Use a positive radius and rightward speed with a finite point.');
+  const w = -vc / R;
+  return [-w * rel[1], w * rel[0]];
+ }
 
 /* ---------- slider-crank (activity 2) ---------- */
 export interface EngineCentres {
@@ -78,10 +83,14 @@ export function fourBarCentres(lengthsMm: readonly [number, number, number, numb
   if (!Number.isFinite(omega2) || omega2 === 0 || Math.abs(omega2) > 1000) return { status: 'invalid-input', message: 'The crank speed must be a steady non-zero value of at most 1000 rad/s.' };
   const q = queryFourBar({ lengthsMm, groundIndex: 4, inputIndex: 1, branch: 1, couplerU: 0.5, couplerV: 0 }, theta);
   if (q.status === 'invalid-input') return { status: 'invalid-input', message: 'The lengths or the crank angle are outside the range of the four-bar.' };
-  if (!q.A || !q.B) return { status: q.status === 'infeasible' ? 'infeasible' : 'invalid-input' };
+  if (q.status === 'infeasible') return { status: 'infeasible' };
+  const singular = { status: 'singular', message: 'The links are aligned. This position does not determine a unique turning speed.' } as const;
+  if (!q.A || !q.B) return singular;
   const A: Vec = q.A, B: Vec = q.B, g = lengthsMm[3], a = Math.abs(omega2) * (lengthsMm[0] / 1000);
-  const I13 = meet(A, A, B, sub(B, [g, 0])), base = { A, B, ...(I13 ? { I13, omega3: a / (Math.hypot(I13[0] - A[0], I13[1] - A[1]) / 1000) } : {}) };
-  const d = sub(B, A);
+  // Distinguish dependent closure constraints from distinct parallel centre lines.
+  const d = sub(B, A), rocker = sub(B, [g, 0]);
+  if (Math.abs(cross(d, rocker)) <= SINGULAR_RELATIVE * Math.hypot(...d) * Math.hypot(...rocker)) return singular;
+  const I13 = meet(A, A, B, rocker), base = { A, B, ...(I13 ? { I13, omega3: a / (Math.hypot(I13[0] - A[0], I13[1] - A[1]) / 1000) } : {}) };
   if (Math.abs(d[1]) <= 1e-9 * Math.hypot(d[0], d[1])) return { status: 'at-infinity', ...base, ratio: 1, sameSense: true, omega4: Math.abs(omega2) };
   const t = -A[1] / d[1], x = A[0] + t * d[0], d12 = Math.abs(x), d14 = Math.abs(x - g), between = x > 0 && x < g;
   return { status: 'valid', ...base, I24: x, d12, d14, ratio: d12 / d14, sameSense: !between, omega4: Math.abs(omega2) * (d12 / d14) };

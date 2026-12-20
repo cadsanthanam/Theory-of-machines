@@ -8,6 +8,8 @@ import type { Problem } from '../../src/shared/learning/types';
 import { DEG, RPM, SIGNED, choice, f, item, num, sense } from '../../src/shared/learning/authoring';
 
 type Rig = readonly [number, number, number, number];
+const motionCases = new Map<string,{rig:Rig;thetaDeg:number;omega2:number}>();
+export function motionFor(id:string) { return motionCases.get(id); }
 
 /** The solution of a four-bar at one crank angle; throws if the pose has no solution, so a bad preset fails the tests, not the learner. */
 export function solve(rig: Rig, thetaDeg: number, omega2: number) {
@@ -22,6 +24,7 @@ const plan=(r:ReturnType<typeof solve>)=>diagram('m/s',
  ['B relative to A',r.v.vBA!,'From the head of A start across the coupler.'],
  ['Rocker end B',r.v.vB!,'Draw from the pole to the triangle’s closing point.',true]);
 function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega2: number, rpm: number | null): Problem {
+  motionCases.set(id,{rig,thetaDeg,omega2});
   const s = solve(rig, thetaDeg, omega2), [a, b, c] = rig, m = (mm: number) => f(mm / 1000, 3);
   const speed = rpm === null ? [] : [`Change the speed first: ω2 = ${rpm} × 2π / 60 = ${f(omega2, 2)} rad/s.`];
   return { diagram:plan(s), id, kind: 'worked', prompt, given, slip: '', explanation: '',
@@ -47,11 +50,14 @@ function worked(id: string, prompt: string, given: string[], rig: Rig, thetaDeg:
 }
 
 function practice(id: string, prompt: string, given: string[], rig: Rig, thetaDeg: number, omega2: number, hint: string): Problem {
+  motionCases.set(id,{rig,thetaDeg,omega2});
   const s = solve(rig, thetaDeg, omega2);
   return { diagram:plan(s), id, kind: 'practice', prompt, given, hint,
     fields: [num('vA', "Speed of the crank pin A", 'm/s', s.vA, 2), num('vB', 'Speed of the rocker end B', 'm/s', s.vB, 2), num('vBA', 'Speed of B relative to A', 'm/s', s.vBA, 2), num('w3', 'Turning speed of the coupler' + SIGNED, 'rad/s', s.omega3, 2), num('w4', 'Turning speed of the rocker' + SIGNED, 'rad/s', s.omega4, 2)],
     slip: 'Check the speed in rad/s first. Then check that v_BA is at right angles to AB, and v_B at right angles to the rocker.',
-    explanation: `The model gives v_B = ${f(s.vB, 2)} m/s and ω4 = ${f(s.omega4, 2)} rad/s.` };
+    explanation: id==='K01-P2'
+      ? `From one pole, the tips are close. Speeds ${f(s.vA,4)} and ${f(s.vB,4)} m/s differ little and the arrows are only ${f(Math.acos((s.vA**2+s.vB**2-s.vBA**2)/(2*s.vA*s.vB))/DEG,2)}° apart. Their vector difference has length ${f(s.vBA,5)} m/s.`
+      : `The model gives v_B = ${f(s.vB, 2)} m/s and ω4 = ${f(s.omega4, 2)} rad/s.` };
 }
 
 const W1 = worked('K01-W1', 'A four-bar linkage is driven by its crank. Find every velocity and both turning speeds at the instant given.',
@@ -60,8 +66,8 @@ const W2 = worked('K01-W2', 'The same method on a different four-bar. Find every
   ['Crank 50 mm, coupler 120 mm, rocker 100 mm, frame 150 mm, open assembly', 'Crank angle 45°', 'Crank speed 8 rad/s, counter-clockwise'], [50, 120, 100, 150], 45, 8, null);
 const P1 = practice('K01-P1', 'Find every velocity and both turning speeds.', ['Crank 40 mm, coupler 110 mm, rocker 80 mm, frame 120 mm, open assembly', 'Crank angle 70°', 'Crank speed 12 rad/s, counter-clockwise'], [40, 110, 80, 120], 70, 12,
   'Start with v_A = ω2 × O2A, at right angles to the crank. Then use the two known directions at B.');
-const P2 = practice('K01-P2', 'Find every velocity and both turning speeds. The coupler and the rocker are nearly in line, so v_BA is small.', ['Crank 60 mm, coupler 150 mm, rocker 90 mm, frame 160 mm, open assembly', 'Crank angle 300°', 'Crank speed 90 rev/min, counter-clockwise'], [60, 150, 90, 160], 300, 90 * RPM,
-  'Change 90 rev/min to rad/s first (× 2π / 60). A small v_BA gives a small ω3, but it is not zero.');
+const P2 = practice('K01-P2', 'Find every velocity and both turning speeds. Compare the lengths and directions of the velocity arrows at A and B. Why is v_BA small?', ['Crank 60 mm, coupler 150 mm, rocker 90 mm, frame 160 mm, open assembly', 'Crank angle 300°', 'Crank speed 90 rev/min, counter-clockwise'], [60, 150, 90, 160], 300, 90 * RPM,
+  'Change 90 rev/min to rad/s first (× 2π / 60). Draw both velocities from the same pole. The short arrow joining their tips is v_BA.');
 export const solved: readonly Problem[] = [W1, W2, P1, P2];
 
 const CCW = SIGNED;
@@ -100,7 +106,7 @@ const drawings: Record<string,ReturnType<typeof diagram>> = {
   'K01-T3': plan(t3),
   'K01-T4': plan(t4),
   'K01-T5': plan(t5),
-  'K01-T8': diagram('m/s',['Coupler midpoint',t8.v.vP!,''])
+  'K01-T8': { ...diagram('m/s',['Coupler midpoint',t8.v.vP!,'']), segment:[t8.v.vA!,t8.v.vB!] }
 };
-export const items:readonly Problem[]=questions.map(p=>drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
-export const ASSESSMENT_NOTE='You can use Draw this case where available, draw on paper or calculate. Enter your answers to check them.';
+export const items:readonly Problem[]=questions.map(p=>p.id==='K01-T2'?{...p,arrowAngles:[120,210,300,30]}:drawings[p.id]?{...p,diagram:drawings[p.id]!}:p);
+export const ASSESSMENT_NOTE='You may draw on paper or calculate first. For items with a board, check each vector by dragging or typing. Both parts count toward completion.';

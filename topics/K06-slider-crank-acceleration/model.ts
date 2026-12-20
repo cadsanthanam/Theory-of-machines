@@ -1,7 +1,7 @@
 // K06 slider-crank acceleration layer (topic SSOT 2.1, 2.4): closed form over the K02 velocities and the M04 positions.
 // Frame and signs as K02 (KV6): crank shaft O at the origin, stroke line the x axis, y up, angle counter-clockwise from the extended stop.
 // Acceleration along the stroke is negative toward the crank shaft. The crank turns at a declared speed; alpha (default 0) is its angular acceleration.
-import { velocitiesAt } from '../K02-slider-crank-velocity/model';
+import { stationaryAngle, velocitiesAt } from '../K02-slider-crank-velocity/model';
 import type { Status, Vec } from '../K02-slider-crank-velocity/model';
 export type { Status, Vec };
 
@@ -37,32 +37,37 @@ export function accelerationsAt(rMm: number, lMm: number, theta: number, omega: 
 export const shortFormulaAccel = (rMm: number, lMm: number, theta: number, omega: number): number =>
   -(rMm / 1000) * omega * omega * (Math.cos(theta) + Math.cos(2 * theta) / (lMm / rMm));
 
-/** The crank angle in [0, pi] where the piston's acceleration is zero: sign change on a grid of 3600, then bisection (at most 200 steps). Null if there is none. */
-export function zeroAcceleration(rMm: number, lMm: number, omega: number): number | null {
-  const f = (t: number) => { const a = accelerationsAt(rMm, lMm, t, omega); return a.status === 'valid' ? a.aB![0] : NaN; };
-  const N = 3600;
-  let prev = f(0);
-  for (let i = 1; i <= N; i++) {
-    const t1 = (Math.PI * i) / N, y = f(t1);
-    if (Number.isFinite(prev) && Number.isFinite(y) && prev * y <= 0 && prev !== y) {
-      let a = (Math.PI * (i - 1)) / N, b = t1, fa = prev;
-      for (let k = 0; k < 200 && b - a > 1e-15; k++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } }
-      return (a + b) / 2;
-    }
-    prev = y;
-  }
-  return null;
-}
+/** The two stationary velocities occur at the same angles as the zeros of axial acceleration. */
+export const zeroAcceleration = stationaryAngle;
 
-/** Largest difference between the short formula and the exact acceleration over a turn, as a share of r omega^2, on a grid of 7200 positions (F12 to F14). */
-export function worstShortFormulaError(rMm: number, lMm: number, omega: number): { share: number; theta: number } {
+const errors = new Map<string, Readonly<{ share: number; theta: number }>>();
+/** KM2. Find the worst absolute approximation error using a uniform angular grid and golden section. */
+export function worstShortFormulaError(rMm: number, lMm: number, omega: number) {
+  const key = [rMm, lMm, omega].join('/');
+  const cached = errors.get(key);
+  if (cached) return cached;
   const natural = (rMm / 1000) * omega * omega;
-  let share = 0, theta = 0;
-  for (let i = 0; i < 7200; i++) {
-    const t = (2 * Math.PI * i) / 7200, a = accelerationsAt(rMm, lMm, t, omega);
-    if (a.status !== 'valid') continue;
-    const d = Math.abs(shortFormulaAccel(rMm, lMm, t, omega) - a.aB![0]) / natural;
-    if (d > share) { share = d; theta = t; }
+  const error = (t: number) => {
+    const a = accelerationsAt(rMm, lMm, t, omega);
+    if (!a.aB) throw new RangeError('The comparison needs a valid full-turn slider-crank.');
+    return Math.abs(shortFormulaAccel(rMm, lMm, t, omega) - a.aB[0]) / natural;
+  };
+  const step = 2 * Math.PI / 3600;
+  let theta = 0, share = error(0);
+  for (let i = 1; i < 3600; ++i) {
+    const value = error(i * step);
+    if (value > share) { share = value; theta = i * step; }
   }
-  return { share, theta };
+  let lo = Math.max(0, theta - step), hi = Math.min(2 * Math.PI, theta + step);
+  const k = (Math.sqrt(5) - 1) / 2;
+  for (let i = 0; i < 200 && hi - lo > 1e-12; ++i) {
+    const a = hi - k * (hi - lo), b = lo + k * (hi - lo);
+    if (error(a) > error(b)) hi = b;
+    else lo = a;
+  }
+  const mid = (hi + lo) / 2, refined = error(mid);
+  const result = Object.freeze(refined > share ? { theta: mid, share: refined } : { theta, share });
+  if (errors.size >= 32) errors.clear();
+  errors.set(key, result);
+  return result;
 }

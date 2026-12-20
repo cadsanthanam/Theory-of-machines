@@ -1,10 +1,11 @@
-import { Drawing,resetDrawings } from './Board';
+import { Drawing,resetDrawings,constructionState } from './Board';
 // The written sections of a Chapter 2 topic: Solved problems (worked examples, practice) and Assessment (unseen items, free retry).
 // One component set for all topics; each topic supplies its problems as data (content.ts) and the numbers come from the topic's model, checked by that topic's tests.
 // Answers are marked by grade.ts (KC4). Drafts live in a session store keyed by problem id, so opening another section (the Experiment, to use the drawing tool) and coming back keeps them (master U8). Nothing is saved beyond the page: a reload starts the sections again (no account, no record).
 import { useState } from 'react';
 import { Button } from '../ui/Button';
-import { markAll, printAnswer } from './grade';
+import { AngleRing, ArrowCandidates, VelocityTrace } from './TaskFigures';
+import { markAll, printAnswer, feedback } from './grade';
 import type { Field, Mark } from './grade';
 import type { Problem } from './types';
 import './learning.css';
@@ -27,7 +28,11 @@ function FieldInput({ f, value, mark, onChange, id }: { f: Field; value: string;
       {f.options.map((o, i) => <label key={i} className="lrn-option"><input type="radio" name={id} value={i} checked={value === String(i)} onChange={() => onChange(String(i))} />{o}</label>)}
       {mark ? <span className="lrn-mark" data-testid="lrn-mark">{FEEDBACK[mark]}</span> : null}</fieldset>;
   }
-  return <label className="lrn-field" data-mark={mark ?? undefined}><span>{f.label}</span>
+  if (f.id==='theta' && f.unit==='°') return <div className="lrn-field" data-mark={mark ?? undefined}>
+    <AngleRing label={f.label} value={value} change={onChange} />
+    {mark && <span className="lrn-mark" data-testid="lrn-mark">{FEEDBACK[mark]}</span>}
+  </div>;
+  return <label className="lrn-field"  data-mark={mark ?? undefined}><span>{f.label}</span>
     <span className="lrn-number"><input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} value={value} aria-invalid={bad || undefined} aria-describedby={mark ? id + '-m' : undefined} onChange={(e) => onChange(e.target.value)} /><span className="lrn-unit">{f.unit}</span></span>
     {mark ? <span className="lrn-mark" id={id + '-m'} data-testid="lrn-mark">{FEEDBACK[mark]}</span> : null}</label>;
 }
@@ -48,29 +53,32 @@ function Worked({ p }: { p: Problem }) {
   </>;
 }
 
-function Answerable({ p, onResult }: { p: Problem; onResult?: (ok: boolean) => void }) {
+function Answerable({ p, onResult }: { p: Problem; onResult?: () => void }) {
   const [values, setValues] = useState<string[]>(() => draftOf(p.id).values ?? p.fields.map(() => '')), [res, setRes] = useState<Result | null>(() => draftOf(p.id).res ?? null), [hint, setHintState] = useState(() => draftOf(p.id).hint ?? false);
-  const set = (i: number, v: string) => { const next = values.map((x, k) => (k === i ? v : x)); keep(p.id, { values: next, res: null }); setValues(next); setRes(null); };
-  const check = () => { const r = markAll(values, p.fields); keep(p.id, { res: r }); setRes(r); onResult?.(r.allRight); };
+  const set = (i: number, v: string) => { const next = values.map((x, k) => (k === i ? v : x)); keep(p.id, { values: next, res: null }); setValues(next); setRes(null); onResult?.(); };
+  const check = () => { const r = markAll(values, p.fields); keep(p.id, { res: r }); setRes(r); onResult?.(); };
   const setHint = (v: boolean) => { keep(p.id, { hint: v }); setHintState(v); };
   return <>
+    {p.arrowAngles && <ArrowCandidates angles={p.arrowAngles} choice={values[0]??''}/>}
+    {p.velocityTrace && <VelocityTrace trace={p.velocityTrace}/>}
     <div className="lrn-fields">{p.fields.map((f, i) => <FieldInput key={f.id} f={f} id={`${p.id}-${f.id}`} value={values[i]!} mark={res ? res.marks[i]! : null} onChange={(v) => set(i, v)} />)}</div>
     <div className="lrn-actions">
       <Button tone="primary" onClick={check} data-testid="lrn-check">Check my answer</Button>
-      {p.hint ? <Button onClick={() => setHint(true)} aria-pressed={hint} data-testid="lrn-hint-button">Hint</Button> : null}
+      {p.hint && p.kind!=='item' ? <Button onClick={() => setHint(true)} aria-pressed={hint} data-testid="lrn-hint-button">Hint</Button> : null}
     </div>
-    {hint && p.hint ? <p className="lrn-hint" data-testid="lrn-hint">{p.hint}</p> : null}
-    <p className="lrn-result" role="status" data-testid="lrn-result">{!res ? '' : res.allRight ? `Right. ${p.explanation}` : res.anyEmpty ? 'Fill in every answer, then check.' : `Not yet. ${p.slip}`}</p>
+    {hint && p.hint && p.kind!=='item' ? <p className="lrn-hint" data-testid="lrn-hint">{p.hint}</p> : null}
+    <p className="lrn-result" role="status" data-testid="lrn-result">{!res ? '' : res.allRight ? p.kind==='item' && p.diagram && constructionState(p)!=='complete' ? 'Answer fields correct. Complete the drawing to finish this item.' : `Right. ${p.explanation}` : res.anyEmpty ? 'Fill in every answer, then check.' : 'Not yet. '+feedback(p.fields,values,res,p.slip)}</p>
   </>;
 }
 
-export function ProblemCard({ p, number, onResult }: { p: Problem; number: number; onResult?: (ok: boolean) => void }) {
+export function ProblemCard({ p, number, onResult }: { p: Problem; number: number; onResult?: () => void }) {
   const label = p.kind === 'worked' ? 'Worked example' : p.kind === 'practice' ? 'Practice' : 'Question';
   return <article className="panel lrn-card" data-testid={`lrn-${p.id}`} aria-labelledby={`${p.id}-h`}>
     <h3 id={`${p.id}-h`}>{label} {number}</h3>
     <p className="lrn-prompt">{p.prompt}</p>
     {p.given && p.given.length ? <ul className="lrn-given" aria-label="Given">{p.given.map((g, i) => <li key={i}>{g}</li>)}</ul> : null}
-    <Drawing p={p}/>
+    {p.kind==='item' && p.diagram && <p data-testid="drawing-state" role="status">Drawing · {{complete:'checked',started:'in progress',retry:'try that vector again',empty:'still to do',none:''}[constructionState(p)]}</p>}
+    <Drawing p={p} {...(onResult ? {onChange:onResult} : {})}/>
     {p.kind === 'worked' ? <Worked p={p} /> : <Answerable p={p} {...(onResult ? { onResult } : {})} />}
   </article>;
 }
@@ -87,14 +95,19 @@ export function SolvePage({ title, problems }: { title: string; problems: readon
 
 /** Assessment: every item can be tried again, nothing is recorded. The count is of items answered right in this visit. */
 export function AssessmentPage({ title, items, note }: { title: string; items: readonly Problem[]; note?: string }) {
-  // Right answers are rebuilt from the kept results, so the count survives leaving the section.
-  const [right, setRight] = useState<readonly string[]>(() => items.filter((p) => draftOf(p.id).res?.allRight).map((p) => p.id));
-  const report = (id: string) => (ok: boolean) => setRight((r) => (ok ? (r.includes(id) ? r : [...r, id]) : r.filter((x) => x !== id)));
+  // Both parts are evaluated from their current session state, including after undo and navigation.
+  const [, refresh] = useState(0);
+  const report = () => refresh(n=>n+1);
+  const answers = items.filter(p=>draftOf(p.id).res?.allRight);
+  const boards = items.filter(p=>p.diagram);
+  const checked = boards.filter(p=>constructionState(p)==='complete');
+  const right = answers.filter(p=>!p.diagram || checked.includes(p));
   return <div className="lrn-page" data-testid="lrn-assessment">
     <h2>Check your understanding</h2>
     <p className="lrn-lead">Try every question on {title}. You can change an answer and check again as often as you like. Nothing is saved.</p>
     {note ? <p className="lrn-note" data-testid="lrn-note">{note}</p> : null}
     <p className="lrn-count" role="status" data-testid="lrn-count">{right.length} of {items.length} right so far</p>
-    <div className="lrn-items">{items.map((p, i) => <ProblemCard key={p.id} p={p} number={i + 1} onResult={report(p.id)} />)}</div>
+    <p data-testid="lrn-parts">Correct answer sets {answers.length}/{items.length} · Checked drawings {checked.length}/{boards.length}</p>
+    <div className="lrn-items">{items.map((p, i) => <ProblemCard key={p.id} p={p} number={i + 1} onResult={report} />)}</div>
   </div>;
 }

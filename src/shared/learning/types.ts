@@ -6,6 +6,8 @@ export interface Method { readonly name: string; readonly steps: readonly string
 
 export interface Problem {
   readonly diagram?: Diagram;
+  readonly arrowAngles?: readonly number[];
+  readonly velocityTrace?: readonly number[];
   /** Stable id of the topic SSOT (K01-W1, K01-P2, K01-T3). */
   readonly id: string;
   readonly kind: 'worked' | 'practice' | 'item';
