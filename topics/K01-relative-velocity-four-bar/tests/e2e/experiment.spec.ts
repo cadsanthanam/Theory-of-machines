@@ -111,7 +111,7 @@ test('K01 nothing drawn on the stage is clipped at the narrowest width (320 px)'
     return bad;
   });
   expect(await inside()).toEqual([]);
-  for (const deg of ['0', '90', '180', '270']) { await page.getByTestId('vel-slider').fill(deg); expect(await inside()).toEqual([]); }
+  for (const deg of ['0', '90', '105', '120', '135', '165', '180', '270']) { await page.getByTestId('vel-slider').fill(deg); expect(await inside()).toEqual([]); }
   await page.getByTestId('vel-next').click(); await page.getByTestId('vel-collect').click();
   await expect(page.getByTestId('vel-observation')).toContainText('close a triangle');
   expect(await inside()).toEqual([]);

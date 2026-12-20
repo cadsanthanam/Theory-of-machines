@@ -26,7 +26,7 @@ const loadScene = () => import('./PlantScene');
 // The sun and the light map of the rendered room behind the machine (assets/src/room.py); they travel with the backdrop.
 const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 const noMarks: ReadonlySet<number> = new Set();
-export const arrive = 'Press Play and watch the ram: it moves forward slowly to cut and comes back faster.';
+export const arrive = 'Press Play and compare the time the ram takes to cut with the time it takes to return.';
 export const outcomeFor = (rMm: number, ratio: number) => `With the ${rMm} mm crank, cutting takes about ${ratio.toFixed(1)} times as long as the return.`;
 /** The reason that goes with the outcome, for the part the learner changed last. Every sentence is a property of the model (see tests/what-if.test.ts). */
 export const reasonFor = (last: CaseKey | null, strokeMm: number): string => ({
@@ -49,8 +49,8 @@ const Plant: PlantVisitComponent = () => {
   const run = useMemo(() => cslRun({ d: snap.d / 1000, r: snap.r / 1000, L: snap.L / 1000, rodLength: snap.rod / 1000, omega: OMEGA }), [snap.d, snap.r, snap.L, snap.rod]);
   // Constant-speed playback, so the elapsed cycle is a real measurement of the model's timing.
   usePlayClock(playing, seconds => {
-    const step = OMEGA * seconds;
-    store.set({ theta: (store.get().theta - step + TURN) % TURN }); // clockwise
+    const step = run.params.omega * seconds;
+    store.set({ theta: (store.get().theta + step) % TURN }); // Same positive angle as Experiment and the K03/K07 models.
     setPlayed(p => p + step);
   });
   const reset = () => { setPlaying(false); setPlayed(0); resetStation(store); };
@@ -64,7 +64,7 @@ const Plant: PlantVisitComponent = () => {
   const done = played >= TURN && 'ratio' in run.timing;
   const outcome = done && 'ratio' in run.timing ? outcomeFor(snap.r, run.timing.ratio) : '';
   const poster = <div className="p-3"><Stage run={run} theta={snap.theta} marks={noMarks} selected={snap.selected} onSelect={select} /><p className="muted">Still-image alternative: the live schematic of the same machine. The choices and outcome below work the same way.</p></div>;
-  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. The crank turns clockwise here, so the long stroke is the forward one. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
+  const more = 'ratio' in run.timing ? <div className="try-more-body"><h2>Numbers</h2><dl className="shaper-numbers" data-testid="plant-numbers"><div><dt>Crank radius</dt><dd>{snap.r} mm</dd></div><div><dt>Lever length</dt><dd>{snap.L} mm</dd></div><div><dt>Pivot distance</dt><dd>{snap.d} mm</dd></div><div><dt>Rod length</dt><dd>{snap.rod} mm</dd></div><div><dt>Ram stroke</dt><dd data-testid="plant-stroke">{(run.stroke * 1000).toFixed(1)} mm</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="plant-ratio">{run.timing.ratio.toFixed(2)}</dd></div></dl><p>A generic shaper drive: ideal rigid links, constant crank speed, no loads, friction or cutting forces. In the front view the crank turns counter-clockwise. The ram cuts to the left and returns to the right, just as in Experiment. Draft content, faculty review pending.</p><Link className="touch-link" to="/lab/M05/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link></div> : null;
   const driveControl = <Button aria-pressed={snap.xray} onClick={() => store.set({ xray: !store.get().xray })}><Eye size={16} aria-hidden="true" />X-ray</Button>;
   return <section className="try-shaper" data-testid="plant-station" aria-label="Shaper station">
     <p className="try-instruction">{arrive}</p>

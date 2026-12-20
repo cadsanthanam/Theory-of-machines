@@ -100,6 +100,11 @@ test('all seven entry strips share a position and readable labels at three width
           }),
         )
         .toBeGreaterThanOrEqual(15.95);
+      // Compare settled geometry after navigation and the responsive font/layout pass.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+      });
       positions.push(
         await view.evaluate(
           (v) =>

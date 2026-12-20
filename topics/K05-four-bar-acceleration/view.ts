@@ -8,7 +8,8 @@ import { accelerationsAt, rigInput, rockerStopAngles } from './model';
 import type { Accelerations } from './model';
 export { PRESET, SCALE_BAR_AT, STAGE, shorterSide, toStage, DEG, SLOW, FRAME_MM, formatAccel };
 /** The origin o of the acceleration diagram: left of K01's, so that the long names of the chips (aBAn 0.282) stay inside the stage at 320 px. */
-export const POLE: Vec = [215, -20];
+// Reserve room below c and to the right of the short normal component at 320 px.
+export const POLE: Vec = [165, -48];
 
 /** Declared crank speeds (KV5, KD-7: drafts): 10 rad/s, and 20 rad/s for "Twice the speed". */
 export const OMEGA = 10, OMEGA_TWICE = 20;

@@ -77,7 +77,9 @@ test('M05 stage labels stay at least 12 px rendered at 320 px',async({page})=>{
  if(mode!=='preview')return;
  await page.setViewportSize({width:320,height:640});
  await open(page);
- const sizes=await page.locator('svg.shaper-stage text').evaluateAll(n=>n.map(e=>e.getBoundingClientRect().height));
- expect(sizes.length).toBeGreaterThan(0);
- for(const h of sizes)expect(h).toBeGreaterThanOrEqual(12);
+ // The drawing uses the first ResizeObserver callback to set a CSS-pixel label floor.
+ await expect.poll(async()=>{
+  const sizes=await page.locator('svg.shaper-stage text').evaluateAll(n=>n.map(e=>e.getBoundingClientRect().height));
+  return sizes.length ? Math.min(...sizes) : 0;
+ }).toBeGreaterThanOrEqual(12);
 });
