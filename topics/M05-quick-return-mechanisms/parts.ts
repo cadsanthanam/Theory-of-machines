@@ -28,7 +28,7 @@ export const parts: readonly PartInfo[] = [
     choices: [{ value: 150, label: 'Lever 150 mm' }, { value: 180, label: 'Lever 180 mm (start)' }, { value: 210, label: 'Lever 210 mm' }] },
   { id: 'rod', name: 'Connecting rod', role: 'The rod joins the end of the lever to the ram.', param: 'rod', changeLabel: 'Change the rod length',
     choices: [{ value: 240, label: 'Rod 240 mm' }, { value: 270, label: 'Rod 270 mm (start)' }, { value: 310, label: 'Rod 310 mm' }] },
-  { id: 'ram', name: 'Ram', role: 'The ram carries the cutting tool. It moves slowly forward to cut and comes back faster.', hint: 'Its stroke follows the crank radius, the lever length and the pivot distance. Select one of those to change it.', choices: [] },
+  { id: 'ram', name: 'Ram', role: 'The ram carries the cutting tool. The cutting stroke takes longer than the return over the same distance.', hint: 'Its stroke follows the crank radius, the lever length and the pivot distance. Select one of those to change it.', choices: [] },
   { id: 'frame', name: 'Frame', role: 'The frame holds the two fixed pivots and guides the ram.', param: 'd', changeLabel: 'Change the pivot distance',
     choices: [{ value: 160, label: 'Pivots 160 mm apart' }, { value: 200, label: 'Pivots 200 mm apart (start)' }, { value: 240, label: 'Pivots 240 mm apart' }] },
   { id: 'cover', name: 'Cover', role: 'The cover hides the crank and the lever.', hint: 'Press X-ray to look inside.', choices: [] },

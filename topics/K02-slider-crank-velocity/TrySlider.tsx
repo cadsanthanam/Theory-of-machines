@@ -64,7 +64,7 @@ export function TrySlider() {
         <rect x={barX} y={barY - 5} width={barW} height={10} rx={3} fill="none" stroke="var(--text)" strokeWidth={1.5 * u} />
         <rect x={barX} y={barY - 5} width={barFill} height={10} rx={3} fill="var(--arrow-v)" data-bar-fill={sizes ? sizes.B.toFixed(4) : '0'} />
         <line x1={notchX} y1={barY - 10} x2={notchX} y2={barY + 10} stroke="var(--text)" strokeWidth={2 * u} />
-        <text x={notchX} y={barY + 22} fontSize={12 * u} textAnchor="middle" fill="var(--text)" {...halo(u)}>Crank pin {formatSpeed(lengthOf(vA))} m/s</text>
+        <text x={barX + barW + 10 * u} y={barY + 4 * u} fontSize={12 * u} fill="var(--text)" {...halo(u)}>Crank pin {formatSpeed(lengthOf(vA))} m/s</text>
       </g> : <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s" pxPerUnit={px} />}
       <circle className="vel-hit" cx={As[0]} cy={As[1]} r={22 * u} data-testid="vel-hit" {...crank.handle} />
     </svg>

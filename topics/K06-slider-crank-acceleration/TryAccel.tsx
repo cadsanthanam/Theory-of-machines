@@ -70,7 +70,7 @@ export function TryAccel() {
       {step === 1 ? <g data-testid="k06-bar" aria-hidden="true">{/* the speed bar: the piston's speed, so that speed and acceleration read side by side */}
         <rect x={barX} y={barY - 5} width={barW} height={10} rx={3} fill="none" stroke="var(--text)" strokeWidth={1.5 * u} />
         <rect x={barX} y={barY - 5} width={barFill} height={10} rx={3} fill="var(--arrow-v)" data-bar-fill={speed === null ? '0' : speed.toFixed(4)} />
-        <text x={barX} y={barY + 22} fontSize={12 * u} fill="var(--text)" {...halo(u)}>Piston speed {speed === null ? 'no value' : formatSpeed(speed)} m/s</text>
+        <text x={barX + barW + 10 * u} y={barY + 4 * u} fontSize={12 * u} fill="var(--text)" {...halo(u)}>Piston speed {speed === null ? 'no value' : formatSpeed(speed)} m/s</text>
       </g> : <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s²" pxPerUnit={px} />}
       {step !== 2 ? <circle className="vel-hit" cx={As[0]} cy={As[1]} r={22 * u} data-testid="vel-hit" {...crank.handle} /> : null}
     </svg>

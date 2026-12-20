@@ -203,7 +203,7 @@ function Machine({ c }: { c: CaseValues }) {
             <Hit size={[rodLen, 0.2, 0.1]} grow={1} />
           </group>
         </Part>
-        {/* ram with the tool head at the forward (cutting) end */}
+        {/* ram with the tool head at the right end. The model gives the stroke direction. */}
         <Part id="ram">
           <group ref={ram}>
             <Probe id="ram" position={[0.6, 0, 0.3]} />

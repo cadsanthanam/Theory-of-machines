@@ -47,7 +47,7 @@ function Stage({ deg, step, progress, pxPerUnit, onGrab, onMove, onRelease, svg,
         </>;
       })()}
     </g> : null}
-    <Arrow at={startA} vec={vA} scale={scale} kind="v" base="v" sub="A" pxPerUnit={pxPerUnit} />
+    <Arrow at={startA} vec={vA} scale={scale} kind="v" base="v" sub="A" pxPerUnit={pxPerUnit} labelAt={pxPerUnit < 1 ? 'mid' : 'tip'} />
     {vB ? <Arrow at={startB} vec={vB} scale={scale} kind="v" base="v" sub="B" pxPerUnit={pxPerUnit} labelAt="mid" /> : null}
     {showBA && vBA ? <Arrow at={startBA} vec={vBA} scale={scale} kind="v" base="v" sub="BA" pxPerUnit={pxPerUnit} labelAt="mid" /> : null}
     <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s" pxPerUnit={pxPerUnit} />

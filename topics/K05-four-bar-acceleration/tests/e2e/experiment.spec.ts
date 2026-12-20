@@ -23,6 +23,15 @@ test('K05 entry state: crank and pin only, at 90 degrees, paused, one arrow towa
 
 test('K05 turning the crank keeps the pin arrow at 3.00 m/s2 toward the centre; Twice the speed makes it four times as long and says so from the model', async ({ page }) => {
   if (mode !== 'preview') return;
+  // The initial stage-unit scale is provisional. Wait for the measured scale before comparing angles.
+  await expect.poll(() => arrow(page, 'aA').evaluate((node) => {
+    const svg = node as SVGGElement;
+    const length = (name: string) => svg.getAttribute(name)!.split(',').map(Number);
+    const a = length('data-start'), b = length('data-tip');
+    const pxPerUnit = svg.getScreenCTM()!.a;
+    const displayed = Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!) * pxPerUnit;
+    return Math.abs(displayed - Number(svg.getAttribute('data-px')));
+  })).toBeLessThan(0.2);
   const one = await px(page, 'aA');
   await page.getByTestId('vel-slider').fill('200');
   expect(await px(page, 'aA')).toBeCloseTo(one, 1); // the pin's acceleration never changes in size
