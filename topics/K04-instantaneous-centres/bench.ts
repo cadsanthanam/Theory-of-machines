@@ -60,9 +60,8 @@ export function bench(choice = 0): Spec {
         Math.abs(sc.omega3!).toFixed(2) +
         ' rad/s.'
       : link
-        ? 'The angular speed ratio is ' +
-          Math.abs(fb.ratio!).toFixed(2) +
-          ' and the links turn in opposite directions.'
+        ? 'The lines cross between the pivots, so the turns are opposite with speed ratio ' +
+          Math.abs(fb.ratio!).toFixed(2) + '.'
         : 'For this instant the wheel turns about its contact point, with no pin holding it there.',
     why: engine
       ? ['The two lines pass through the pins at right angles to their velocities.']

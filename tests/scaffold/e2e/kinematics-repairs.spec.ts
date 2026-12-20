@@ -111,3 +111,27 @@ test('all seven entry strips share a position and readable labels at three width
     expect(Math.max(...positions) - Math.min(...positions)).toBeLessThan(1);
   }
 });
+
+test('short arrows switch to labelled values on resize and retain the physical scale', async ({ page }) => {
+  if (!preview) return;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }));
+  for (const [id, kind, n, value] of [
+    ['K05', 'n', 2, '3 m/s²'],
+    ['K06', 'a', 2, '286 m/s²'],
+  ] as const) {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(lab + id + '/experiment?sub=plant');
+    const view = page.locator('[data-station=' + id + ']');
+    for (let i = 0; i < n; i++) await view.getByTestId('bench-run').click();
+    const arrow = view.locator('[data-arrow-kind="' + kind + '"]').first();
+    const chip = arrow.locator('[data-small-vector]');
+    await expect(chip).toContainText(value);
+    if (id === 'K05') await expect(view.locator('svg text').filter({ hasText: '0.198 m/s' })).toHaveCount(1);
+    await page.setViewportSize({ width: 1366, height: 800 });
+    await expect(chip).toHaveCount(0);
+    await expect(arrow.locator('path')).toHaveCount(3);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect(chip).toContainText(value);
+  }
+});

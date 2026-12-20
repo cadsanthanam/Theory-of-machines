@@ -4,7 +4,8 @@ import { PRESET, poseAt } from './view';
 import { accelerationsAt, rockerStopAngles } from './model';
 import { velocitiesAt } from '../K01-relative-velocity-four-bar/model';
 const stops = rockerStopAngles(PRESET);
-const velocityScale = 0.2;
+// The largest displayed velocity is B at entry to the double-speed case.
+const velocityScale = norm(velocitiesAt(PRESET, stops[0]! - 10 * rad, 20).vB!);
 const limit = norm(accelerationsAt(PRESET, stops[0]!, 20).aB!);
 export function bench(choice = 0): Spec {
   const w = choice === 2 ? 20 : 10,

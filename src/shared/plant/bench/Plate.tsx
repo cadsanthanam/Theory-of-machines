@@ -1,6 +1,6 @@
 import { useId, useRef, useState, useLayoutEffect, type PointerEvent } from 'react';
 import type { Frame, Part, Spec, V, Arrow, Path } from './spec';
-import { norm, mid, rad, wrap } from './spec';
+import { norm, mid, rad, wrap, speed, acc } from './spec';
 
 export const project = (s: Spec, p: V): [number, number] => [
   320 + ((p[0] - s.centre[0]) * 640) / s.width,
@@ -77,8 +77,9 @@ function Vector({ v, s, scale }: { v: Arrow; s: Spec; scale: number }) {
   const [x, y] = project(s, v.at),
     length = norm(v.value),
     size = (108 * length) / v.max;
-  const unit = v.kind === 'v' || v.kind === 'Δv' ? 'm/s' : 'm/s²';
-  const caption = { v: 'v', a: 'a', n: 'aₙ', c: 'a꜀', Δv: 'Δv' }[v.kind];
+  const velocity = v.kind === 'v' || v.kind === 'Δv';
+  const reading = velocity ? (length < 0.005 && length > 0 ? '<0.005 m/s' : speed(length)) : acc(length);
+  const caption = { v: 'v', a: 'a', n: 'aₙ', c: 'a_c', Δv: 'Δv' }[v.kind];
   const head = Math.min(1, size / 22);
   const col = v.kind === 'v' ? '#66caff' : v.kind === 'c' ? '#ffa3de' : v.kind === 'n' ? '#65e2ba' : '#ff956b';
   return (
@@ -91,7 +92,7 @@ function Vector({ v, s, scale }: { v: Arrow; s: Spec; scale: number }) {
           </text>
         </>
       ) : size * scale < 8 ? (
-        <g data-small-vector={v.kind} aria-label={caption + ' ' + length.toPrecision(2) + ' ' + unit}>
+        <g data-small-vector={v.kind} aria-label={caption + ' ' + reading}>
           <circle r="5" fill={col} />
           <g
             transform={
@@ -109,7 +110,7 @@ function Vector({ v, s, scale }: { v: Arrow; s: Spec; scale: number }) {
               strokeWidth={1.5 / scale}
             />
             <text y={5 / scale} style={{ fontSize: 16 / scale }}>
-              {caption} {length.toPrecision(2)} {unit}
+              {caption} {reading}
             </text>
           </g>
         </g>
@@ -397,7 +398,7 @@ export function Plate({
             <g opacity={older(false)}>
               <path stroke="#b5e7ff" d="M60 240h108m-108 -5v10m108 -10v10" strokeWidth="2" />
               <text x="114" y="265">
-                {f.arrows?.find((v) => v.kind === 'v')?.max} m/s
+                {Number(f.arrows?.find((v) => v.kind === 'v')?.max.toPrecision(3))} m/s
               </text>
             </g>
           )}
