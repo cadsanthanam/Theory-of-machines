@@ -1,0 +1,4374 @@
+{
+  "schema": 1,
+  "status": "draft proposal; not an approved fixture set; not derived from any production model",
+  "generator": "chapters/CH03-gears/reference/ch03_reference.py",
+  "convention": "G-xy-ccw-v1",
+  "units": "Keys end in their SI unit (_m, _rad, _rad_s, _m_s, _N_m). Tooth counts are integers. Keys without a unit suffix are dimensionless.",
+  "toleranceClasses": {
+    "closed": 1e-12,
+    "contact": 1e-09,
+    "fd": 1e-06,
+    "count": 0.0001,
+    "exact": 0.0
+  },
+  "fixtures": [
+    {
+      "id": "G01-F0",
+      "topic": "G01",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check of the G01 starter specification",
+      "inputs": {
+        "module_m": 0.002,
+        "z1": 20,
+        "z2": 40,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 62.83185307179586,
+        "addendumCoefficient": 1.0,
+        "dedendumCoefficient": 1.25
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "pitchRadius1_m": 0.02,
+          "pitchRadius2_m": 0.04,
+          "centreDistance_m": 0.06,
+          "signedSpeedRatio21": -0.5,
+          "gearRatio": 2.0,
+          "omega2_rad_s": -31.41592653589793,
+          "circularPitch_m": 0.006283185307179587,
+          "basePitch_m": 0.005904262868187099,
+          "baseRadius1_m": 0.018793852415718168,
+          "baseRadius2_m": 0.037587704831436336,
+          "tipRadius1_m": 0.022,
+          "tipRadius2_m": 0.042,
+          "rootRadius1_m": 0.0175,
+          "rootRadius2_m": 0.0375,
+          "pitchLineSpeed_m_s": 1.2566370614359172
+        }
+      },
+      "methods": [
+        "A: tooth counts and pitch radii",
+        "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+        "C: equal tooth-passing rate in exact rational arithmetic"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G01-F1",
+      "topic": "G01",
+      "kind": "nominal",
+      "purpose": "Chapter pair, external mesh (the preset of G01 to G03)",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483,
+        "addendumCoefficient": 1.0,
+        "dedendumCoefficient": 1.25
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "pitchRadius1_m": 0.036000000000000004,
+          "pitchRadius2_m": 0.09,
+          "centreDistance_m": 0.126,
+          "signedSpeedRatio21": -0.4,
+          "gearRatio": 2.5,
+          "omega2_rad_s": -31.415926535897935,
+          "circularPitch_m": 0.012566370614359173,
+          "basePitch_m": 0.011808525736374198,
+          "baseRadius1_m": 0.033828934348292705,
+          "baseRadius2_m": 0.08457233587073175,
+          "tipRadius1_m": 0.04000000000000001,
+          "tipRadius2_m": 0.094,
+          "rootRadius1_m": 0.031000000000000003,
+          "rootRadius2_m": 0.08499999999999999,
+          "pitchLineSpeed_m_s": 2.8274333882308142
+        }
+      },
+      "methods": [
+        "A: tooth counts and pitch radii",
+        "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+        "C: equal tooth-passing rate in exact rational arithmetic"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G01-F2",
+      "topic": "G01",
+      "kind": "nominal",
+      "purpose": "Internal mesh: pinion inside a ring gear",
+      "inputs": {
+        "module_m": 0.003,
+        "z1": 24,
+        "z2": 84,
+        "mesh": "internal",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 73.30382858376184,
+        "addendumCoefficient": 1.0,
+        "dedendumCoefficient": 1.25
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "pitchRadius1_m": 0.036000000000000004,
+          "pitchRadius2_m": 0.126,
+          "centreDistance_m": 0.09,
+          "signedSpeedRatio21": 0.2857142857142857,
+          "gearRatio": 3.5,
+          "omega2_rad_s": 20.943951023931955,
+          "circularPitch_m": 0.00942477796076938,
+          "basePitch_m": 0.008856394302280649,
+          "baseRadius1_m": 0.033828934348292705,
+          "baseRadius2_m": 0.11840127021902447,
+          "tipRadius1_m": 0.03900000000000001,
+          "tipRadius2_m": 0.123,
+          "rootRadius1_m": 0.03225,
+          "rootRadius2_m": 0.12975,
+          "pitchLineSpeed_m_s": 2.6389378290154264
+        }
+      },
+      "methods": [
+        "A: tooth counts and pitch radii",
+        "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+        "C: equal tooth-passing rate in exact rational arithmetic"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G01-F3",
+      "topic": "G01",
+      "kind": "property",
+      "purpose": "Chapter pair with the driver reversed (negative input speed is valid)",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": -78.53981633974483,
+        "addendumCoefficient": 1.0,
+        "dedendumCoefficient": 1.25
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "pitchRadius1_m": 0.036000000000000004,
+          "pitchRadius2_m": 0.09,
+          "centreDistance_m": 0.126,
+          "signedSpeedRatio21": -0.4,
+          "gearRatio": 2.5,
+          "omega2_rad_s": 31.415926535897935,
+          "circularPitch_m": 0.012566370614359173,
+          "basePitch_m": 0.011808525736374198,
+          "baseRadius1_m": 0.033828934348292705,
+          "baseRadius2_m": 0.08457233587073175,
+          "tipRadius1_m": 0.04000000000000001,
+          "tipRadius2_m": 0.094,
+          "rootRadius1_m": 0.031000000000000003,
+          "rootRadius2_m": 0.08499999999999999,
+          "pitchLineSpeed_m_s": 2.8274333882308142
+        }
+      },
+      "methods": [
+        "A: tooth counts and pitch radii",
+        "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+        "C: equal tooth-passing rate in exact rational arithmetic"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G01-F4",
+      "topic": "G01",
+      "kind": "zero",
+      "purpose": "Chapter pair at rest (zero input speed is valid and gives zeros)",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 0.0,
+        "addendumCoefficient": 1.0,
+        "dedendumCoefficient": 1.25
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "pitchRadius1_m": 0.036000000000000004,
+          "pitchRadius2_m": 0.09,
+          "centreDistance_m": 0.126,
+          "signedSpeedRatio21": -0.4,
+          "gearRatio": 2.5,
+          "omega2_rad_s": 0.0,
+          "circularPitch_m": 0.012566370614359173,
+          "basePitch_m": 0.011808525736374198,
+          "baseRadius1_m": 0.033828934348292705,
+          "baseRadius2_m": 0.08457233587073175,
+          "tipRadius1_m": 0.04000000000000001,
+          "tipRadius2_m": 0.094,
+          "rootRadius1_m": 0.031000000000000003,
+          "rootRadius2_m": 0.08499999999999999,
+          "pitchLineSpeed_m_s": 0.0
+        }
+      },
+      "methods": [
+        "A: tooth counts and pitch radii",
+        "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+        "C: equal tooth-passing rate in exact rational arithmetic"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G01-F5",
+      "topic": "G01",
+      "kind": "design",
+      "purpose": "Tooth counts for a signed ratio at a fixed centre distance",
+      "inputs": {
+        "module_m": 0.004,
+        "centreDistance_m": 0.126,
+        "targetRatioMagnitude": 0.4,
+        "mesh": "external"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "z1": 18,
+          "z2": 45
+        }
+      },
+      "methods": [
+        "A: z1 + z2 = 2a/m and z1/z2 = e solved exactly",
+        "B: search over every integer pair"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G01-F6",
+      "topic": "G01",
+      "kind": "limit",
+      "purpose": "A centre distance that no integer tooth pair of this module fits",
+      "inputs": {
+        "module_m": 0.004,
+        "centreDistance_m": 0.125,
+        "targetRatioMagnitude": 0.4,
+        "mesh": "external"
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "no-integer-tooth-pair"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "A: 2a/m is not an integer",
+        "B: empty search over integer pairs"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G01-I1",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Non-integer tooth count",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 20.5,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "z1-not-integer"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I2",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Zero tooth count",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 0,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "z1-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I3",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Negative tooth count",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": -18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "z1-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I4",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Negative module",
+      "inputs": {
+        "module_m": -0.004,
+        "z1": 18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "module-not-positive"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I5",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Zero module",
+      "inputs": {
+        "module_m": 0.0,
+        "z1": 18,
+        "z2": 45,
+        "mesh": "external",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "module-not-positive"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I6",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Internal mesh whose ring is not larger than the pinion",
+      "inputs": {
+        "module_m": 0.003,
+        "z1": 84,
+        "z2": 24,
+        "mesh": "internal",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "ring-not-larger-than-pinion"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I7",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Internal mesh with equal tooth counts",
+      "inputs": {
+        "module_m": 0.003,
+        "z1": 40,
+        "z2": 40,
+        "mesh": "internal",
+        "pressureAngle_rad": 0.3490658503988659,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "ring-not-larger-than-pinion"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I8",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Two gears of different module cannot mesh",
+      "inputs": {
+        "moduleA_m": 0.004,
+        "moduleB_m": 0.005,
+        "pressureAngle_rad": 0.3490658503988659
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "module-mismatch"
+        ],
+        "outputs": {
+          "basePitchA_m": 0.011808525736374198,
+          "basePitchB_m": 0.014760657170467748
+        }
+      },
+      "methods": [
+        "base pitches compared"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G01-I9",
+      "topic": "G01",
+      "kind": "invalid",
+      "purpose": "Two gears of different pressure angle cannot mesh",
+      "inputs": {
+        "module_m": 0.004,
+        "pressureAngleA_rad": 0.3490658503988659,
+        "pressureAngleB_rad": 0.4363323129985824
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "pressure-angle-mismatch"
+        ],
+        "outputs": {
+          "basePitchA_m": 0.011808525736374198,
+          "basePitchB_m": 0.011388999542582249
+        }
+      },
+      "methods": [
+        "base pitches compared"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G02-F0",
+      "topic": "G02",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check: rb = 40 mm, roll angle 1 rad",
+      "inputs": {
+        "baseRadius_m": 0.04,
+        "rollAngle_rad": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "x_m": 0.05527093162704145,
+          "y_m": 0.01204674715759027,
+          "radius_m": 0.0565685424949238,
+          "pressureAngleAtPoint_rad": 0.7853981633974483,
+          "polarAngle_rad": 0.2146018366025516,
+          "stringLength_m": 0.04,
+          "arcLengthFromBase_m": 0.02
+        }
+      },
+      "methods": [
+        "A: parametric form",
+        "B: unwrapped-string construction",
+        "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G02-F1",
+      "topic": "G02",
+      "kind": "nominal",
+      "purpose": "Chapter pinion base circle, roll angle 0.5 rad",
+      "inputs": {
+        "baseRadius_m": 0.033828934348292705,
+        "rollAngle_rad": 0.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "x_m": 0.03779691040656417,
+          "y_m": 0.0013746136346384835,
+          "radius_m": 0.03782189840458002,
+          "pressureAngleAtPoint_rad": 0.4636476090008061,
+          "polarAngle_rad": 0.036352390999193906,
+          "stringLength_m": 0.016914467174146353,
+          "arcLengthFromBase_m": 0.004228616793536588
+        }
+      },
+      "methods": [
+        "A: parametric form",
+        "B: unwrapped-string construction",
+        "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G02-F2",
+      "topic": "G02",
+      "kind": "nominal",
+      "purpose": "Chapter pinion, the point on the pitch circle (roll angle tan 20 deg)",
+      "inputs": {
+        "baseRadius_m": 0.033828934348292705,
+        "rollAngle_rad": 0.36397023426620234
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "x_m": 0.0359960015421668,
+          "y_m": 0.0005365379542268774,
+          "radius_m": 0.036000000000000004,
+          "pressureAngleAtPoint_rad": 0.3490658503988659,
+          "polarAngle_rad": 0.014904383867336446,
+          "stringLength_m": 0.012312725159724074,
+          "arcLengthFromBase_m": 0.0022407327304200674
+        }
+      },
+      "methods": [
+        "A: parametric form",
+        "B: unwrapped-string construction",
+        "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G02-F3",
+      "topic": "G02",
+      "kind": "limit",
+      "purpose": "Roll angle zero: the point is on the base circle and the curve starts there",
+      "inputs": {
+        "baseRadius_m": 0.033828934348292705,
+        "rollAngle_rad": 0.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "cusp-on-base-circle",
+        "diagnostics": [],
+        "outputs": {
+          "x_m": 0.033828934348292705,
+          "y_m": 0.0,
+          "radius_m": 0.033828934348292705,
+          "pressureAngleAtPoint_rad": 0.0,
+          "polarAngle_rad": 0.0,
+          "stringLength_m": 0.0
+        }
+      },
+      "methods": [
+        "A: parametric form",
+        "B: unwrapped-string construction",
+        "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G02-F6",
+      "topic": "G02",
+      "kind": "nominal",
+      "purpose": "Chapter pinion: the involute point at a given radius (the tip circle)",
+      "inputs": {
+        "baseRadius_m": 0.033828934348292705,
+        "radius_m": 0.04
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "rollAngle_rad": 0.6309647046846363,
+          "x_m": 0.039907317232765444,
+          "y_m": 0.0027214024478974673,
+          "pressureAngleAtPoint_rad": 0.5628770474219755,
+          "stringLength_m": 0.021344863570866457
+        }
+      },
+      "methods": [
+        "A: roll angle = sqrt((r/rb)^2 - 1)",
+        "B: bisection on the radius of the string construction"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G02-I1",
+      "topic": "G02",
+      "kind": "invalid",
+      "purpose": "A radius inside the base circle has no involute point",
+      "inputs": {
+        "baseRadius_m": 0.033828934348292705,
+        "radius_m": 0.03
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "below-base-circle"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G02-I2",
+      "topic": "G02",
+      "kind": "invalid",
+      "purpose": "Negative base radius",
+      "inputs": {
+        "baseRadius_m": -0.033828934348292705,
+        "radius_m": 0.04
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "base-radius-not-positive"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G02-F4",
+      "topic": "G02",
+      "kind": "nominal",
+      "purpose": "Law of gearing on the chapter pair at the standard centre distance",
+      "inputs": {
+        "z1": 18,
+        "z2": 45,
+        "module_m": 0.004,
+        "cutterPressureAngle_rad": 0.3490658503988659,
+        "centreDistance_m": 0.126
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "standard-centres",
+        "diagnostics": [],
+        "outputs": {
+          "operatingPressureAngle_rad": 0.3490658503988661,
+          "pitchPointX_m": 0.036,
+          "signedSpeedRatio21": -0.4,
+          "operatingPitchRadius1_m": 0.036,
+          "operatingPitchRadius2_m": 0.09
+        }
+      },
+      "methods": [
+        "A: cos(phi') = (rb1 + rb2) / a', pitch point divides a' as z1 : z2",
+        "B: Newton solution of two involute flanks in contact at five pinion angles; the common normal is intersected with the line of centres and the wheel angle is differentiated numerically"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G02-F5",
+      "topic": "G02",
+      "kind": "property",
+      "purpose": "The same gears with the centres spread by 1.5 mm",
+      "inputs": {
+        "z1": 18,
+        "z2": 45,
+        "module_m": 0.004,
+        "cutterPressureAngle_rad": 0.3490658503988659,
+        "centreDistance_m": 0.1275
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "spread-centres",
+        "diagnostics": [],
+        "outputs": {
+          "operatingPressureAngle_rad": 0.38007338390763834,
+          "pitchPointX_m": 0.03642857142857143,
+          "signedSpeedRatio21": -0.4,
+          "operatingPitchRadius1_m": 0.03642857142857143,
+          "operatingPitchRadius2_m": 0.09107142857142858
+        }
+      },
+      "methods": [
+        "A: cos(phi') = (rb1 + rb2) / a', pitch point divides a' as z1 : z2",
+        "B: Newton solution of two involute flanks in contact at five pinion angles; the common normal is intersected with the line of centres and the wheel angle is differentiated numerically"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G02-I3",
+      "topic": "G02",
+      "kind": "invalid",
+      "purpose": "Centres closer than the sum of the base radii: no line of action",
+      "inputs": {
+        "z1": 18,
+        "z2": 45,
+        "module_m": 0.004,
+        "cutterPressureAngle_rad": 0.3490658503988659,
+        "centreDistance_m": 0.11800000000000001
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "centres-inside-base-circles"
+        ],
+        "outputs": {
+          "sumOfBaseRadii_m": 0.11840127021902445
+        }
+      },
+      "methods": [
+        "cos(phi') = (rb1 + rb2)/a' would exceed 1"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G03-F1",
+      "topic": "G03",
+      "kind": "nominal",
+      "purpose": "Chapter pair at 750 rev/min",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "continuous",
+        "diagnostics": [],
+        "outputs": {
+          "pathOfApproach_m": 0.010248907364513362,
+          "pathOfRecess_m": 0.009032138411142403,
+          "pathOfContact_m": 0.019281045775655765,
+          "arcOfContact_m": 0.020518460344543448,
+          "angleOfActionPinion_rad": 0.5699572317928735,
+          "basePitch_m": 0.011808525736374198,
+          "contactRatio": 1.6328071942345617,
+          "approachLimit_m": 0.012312725159724074,
+          "recessLimit_m": 0.030781812899310184,
+          "slidingSpeedAtFirstContact_m_s": 1.126926222928713,
+          "slidingSpeedAtLastContact_m_s": 0.9931354887527908,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -31.415926535897935,
+          "shareOfCycleWithTwoPairs": 0.6328071942345617,
+          "continuity": "continuous"
+        }
+      },
+      "methods": [
+        "A: path-of-contact closed forms",
+        "B: numerically solved contact of two involute flanks traced from the wheel's tip circle to the pinion's tip circle",
+        "C: sampled count of tooth pairs in contact over one mesh cycle"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-F2",
+      "topic": "G03",
+      "kind": "nominal",
+      "purpose": "Solved-problem pair",
+      "inputs": {
+        "module_m": 0.006,
+        "z1": 21,
+        "z2": 56,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 50.26548245743669
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "continuous",
+        "diagnostics": [],
+        "outputs": {
+          "pathOfApproach_m": 0.015708783991186595,
+          "pathOfRecess_m": 0.013896839121632445,
+          "pathOfContact_m": 0.02960562311281904,
+          "arcOfContact_m": 0.03150564605696114,
+          "angleOfActionPinion_rad": 0.5000896199517642,
+          "basePitch_m": 0.017712788604561297,
+          "contactRatio": 1.6714264350896824,
+          "approachLimit_m": 0.02154726902951713,
+          "recessLimit_m": 0.057459384078712344,
+          "slidingSpeedAtFirstContact_m_s": 1.0857132084378964,
+          "slidingSpeedAtLastContact_m_s": 0.9604805692380738,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -18.84955592153876,
+          "shareOfCycleWithTwoPairs": 0.6714264350896824,
+          "continuity": "continuous"
+        }
+      },
+      "methods": [
+        "A: path-of-contact closed forms",
+        "B: numerically solved contact of two involute flanks traced from the wheel's tip circle to the pinion's tip circle",
+        "C: sampled count of tooth pairs in contact over one mesh cycle"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-F3",
+      "topic": "G03",
+      "kind": "nominal",
+      "purpose": "Practice pair with stub teeth (addendum 0.8 module)",
+      "inputs": {
+        "module_m": 0.003,
+        "z1": 16,
+        "z2": 40,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 0.8,
+        "addendumCoefficient2": 0.8,
+        "omega1_rad_s": 125.66370614359172
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "continuous",
+        "diagnostics": [],
+        "outputs": {
+          "pathOfApproach_m": 0.006216031392385732,
+          "pathOfRecess_m": 0.0055151895518336085,
+          "pathOfContact_m": 0.01173122094421934,
+          "arcOfContact_m": 0.012484104572842105,
+          "angleOfActionPinion_rad": 0.520171023868421,
+          "basePitch_m": 0.008856394302280649,
+          "contactRatio": 1.3246046352293035,
+          "approachLimit_m": 0.008208483439816049,
+          "recessLimit_m": 0.02052120859954012,
+          "slidingSpeedAtFirstContact_m_s": 1.0935813591809427,
+          "slidingSpeedAtLastContact_m_s": 0.9702828228349563,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -50.26548245743669,
+          "shareOfCycleWithTwoPairs": 0.3246046352293035,
+          "continuity": "continuous"
+        }
+      },
+      "methods": [
+        "A: path-of-contact closed forms",
+        "B: numerically solved contact of two involute flanks traced from the wheel's tip circle to the pinion's tip circle",
+        "C: sampled count of tooth pairs in contact over one mesh cycle"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-F4",
+      "topic": "G03",
+      "kind": "nominal",
+      "purpose": "Practice pair at 25 degrees",
+      "inputs": {
+        "module_m": 0.005,
+        "z1": 20,
+        "z2": 32,
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 62.83185307179586
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "continuous",
+        "diagnostics": [],
+        "outputs": {
+          "pathOfApproach_m": 0.010553582790892614,
+          "pathOfRecess_m": 0.010038230114083436,
+          "pathOfContact_m": 0.02059181290497605,
+          "arcOfContact_m": 0.022720551670757455,
+          "angleOfActionPinion_rad": 0.4544110334151491,
+          "basePitch_m": 0.014236249428227812,
+          "contactRatio": 1.4464352432703482,
+          "approachLimit_m": 0.021130913087034974,
+          "recessLimit_m": 0.03380946093925596,
+          "slidingSpeedAtFirstContact_m_s": 1.0775393903598969,
+          "slidingSpeedAtLastContact_m_s": 1.0249209743970713,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -39.269908169872416,
+          "shareOfCycleWithTwoPairs": 0.4464352432703482,
+          "continuity": "continuous"
+        }
+      },
+      "methods": [
+        "A: path-of-contact closed forms",
+        "B: numerically solved contact of two involute flanks traced from the wheel's tip circle to the pinion's tip circle",
+        "C: sampled count of tooth pairs in contact over one mesh cycle"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-L1",
+      "topic": "G03",
+      "kind": "limit",
+      "purpose": "Contact ratio of exactly one: one pair leaves as the next arrives",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 0.5736272103805691,
+        "addendumCoefficient2": 0.5736272103805691,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "limit",
+        "diagnostics": [
+          "contact-ratio-at-limit"
+        ],
+        "outputs": {
+          "pathOfApproach_m": 0.006174869414798754,
+          "pathOfRecess_m": 0.005633656321575441,
+          "pathOfContact_m": 0.011808525736374195,
+          "arcOfContact_m": 0.01256637061435917,
+          "angleOfActionPinion_rad": 0.3490658503988658,
+          "basePitch_m": 0.011808525736374198,
+          "contactRatio": 0.9999999999999997,
+          "approachLimit_m": 0.012312725159724074,
+          "recessLimit_m": 0.030781812899310184,
+          "slidingSpeedAtFirstContact_m_s": 0.6789623536642825,
+          "slidingSpeedAtLastContact_m_s": 0.6194528659448886,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -31.415926535897935,
+          "continuity": "limit"
+        }
+      },
+      "methods": [
+        "A: closed form with the addendum found by bisection",
+        "B: traced contact of the same pair",
+        "C: sampled count"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-L2",
+      "topic": "G03",
+      "kind": "limit",
+      "purpose": "Contact ratio below one: the geometry is computed and the drive is flagged",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 0.5,
+        "addendumCoefficient2": 0.5,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "discontinuous",
+        "diagnostics": [
+          "contact-ratio-below-one"
+        ],
+        "outputs": {
+          "pathOfApproach_m": 0.005433101229652477,
+          "pathOfRecess_m": 0.004996324521263685,
+          "pathOfContact_m": 0.010429425750916162,
+          "arcOfContact_m": 0.011098763063812878,
+          "angleOfActionPinion_rad": 0.30829897399480216,
+          "basePitch_m": 0.011808525736374198,
+          "contactRatio": 0.8832115019057842,
+          "approachLimit_m": 0.012312725159724074,
+          "recessLimit_m": 0.030781812899310184,
+          "slidingSpeedAtFirstContact_m_s": 0.5974006818250063,
+          "slidingSpeedAtLastContact_m_s": 0.5493745743833387,
+          "slidingSpeedAtPitchPoint_m_s": 0.0,
+          "omega2_rad_s": -31.415926535897935,
+          "continuity": "discontinuous"
+        }
+      },
+      "methods": [
+        "A: closed form",
+        "B: traced contact"
+      ],
+      "methodAgreementTolerance": 1e-09
+    },
+    {
+      "id": "G03-L3",
+      "topic": "G03",
+      "kind": "limit",
+      "purpose": "A pair with interference: the involute path ends at the interference point",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 12,
+        "z2": 30,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "event-limited",
+        "classification": "interference",
+        "diagnostics": [
+          "interference-on-approach"
+        ],
+        "outputs": {
+          "approachLimit_m": 0.008208483439816049,
+          "recessLimit_m": 0.02052120859954012,
+          "pathOfRecess_m": 0.008386069894990357,
+          "formulaApproachBeyondLimit_m": 0.001554297169231252,
+          "basePitch_m": 0.011808525736374198
+        }
+      },
+      "methods": [
+        "A: closed-form approach compared with r1 sin(phi)",
+        "B: G04-L2 finds the same pair interfering by the foot-of-perpendicular geometry"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G03-I1",
+      "topic": "G03",
+      "kind": "invalid",
+      "purpose": "Zero addendum",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 0.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "addendum-not-positive"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G03-I2",
+      "topic": "G03",
+      "kind": "invalid",
+      "purpose": "Negative addendum",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": -0.5,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "addendum-not-positive"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G03-I3",
+      "topic": "G03",
+      "kind": "invalid",
+      "purpose": "Pressure angle outside the model domain",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.0,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0,
+        "omega1_rad_s": 78.53981633974483
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "pressure-angle-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G03-F0",
+      "topic": "G03",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check of the G03 starter specification",
+      "inputs": {
+        "pathOfContact_m": 0.012,
+        "basePitch_m": 0.008
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "continuous",
+        "diagnostics": [],
+        "outputs": {
+          "contactRatio": 1.5,
+          "slidingSpeedAtPitchPoint_m_s": 0.0
+        }
+      },
+      "methods": [
+        "A: quotient"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G04-T-14.5-1-1_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 22.225570885433758,
+          "minimumPinionTeeth": 23,
+          "smallestWholePair": [
+            23,
+            23
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-3_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 24.576265215322184,
+          "minimumPinionTeeth": 25,
+          "smallestWholePair": [
+            26,
+            39
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-2_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 26.01292288924188,
+          "minimumPinionTeeth": 27,
+          "smallestWholePair": [
+            27,
+            54
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-5_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 26.97993990275636,
+          "minimumPinionTeeth": 27,
+          "smallestWholePair": [
+            28,
+            70
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-3_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 3.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 27.674743637892757,
+          "minimumPinionTeeth": 28,
+          "smallestWholePair": [
+            28,
+            84
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-4_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 4.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 28.606003243122483,
+          "minimumPinionTeeth": 29,
+          "smallestWholePair": [
+            29,
+            116
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-5_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 5.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 29.201312531540175,
+          "minimumPinionTeeth": 30,
+          "smallestWholePair": [
+            30,
+            150
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-14.5-1-10_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 10.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 30.483425707913305,
+          "minimumPinionTeeth": 31,
+          "smallestWholePair": [
+            31,
+            310
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-R-14.5-1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth against a rack",
+      "inputs": {
+        "pressureAngle_rad": 0.2530727415391778,
+        "addendumCoefficient": 1.0,
+        "mate": "rack"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 31.90294031652275,
+          "minimumPinionTeeth": 32
+        }
+      },
+      "methods": [
+        "A: closed form 2k / sin^2 phi",
+        "B: direct search with the rack tip line against the interference point",
+        "C: the pair formula at a ratio of ten million"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-1_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 12.32311872599969,
+          "minimumPinionTeeth": 13,
+          "smallestWholePair": [
+            13,
+            13
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-3_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 13.458149419178552,
+          "minimumPinionTeeth": 14,
+          "smallestWholePair": [
+            14,
+            21
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-2_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 14.160759149691241,
+          "minimumPinionTeeth": 15,
+          "smallestWholePair": [
+            15,
+            30
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-5_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 14.637079920277673,
+          "minimumPinionTeeth": 15,
+          "smallestWholePair": [
+            16,
+            40
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-3_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 3.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 14.980875913809866,
+          "minimumPinionTeeth": 15,
+          "smallestWholePair": [
+            15,
+            45
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-4_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 4.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 15.443585784183599,
+          "minimumPinionTeeth": 16,
+          "smallestWholePair": [
+            16,
+            64
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-5_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 5.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 15.740458244419282,
+          "minimumPinionTeeth": 16,
+          "smallestWholePair": [
+            16,
+            80
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-1-10_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 10.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 16.382502192025484,
+          "minimumPinionTeeth": 17,
+          "smallestWholePair": [
+            17,
+            170
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-R-20-1",
+      "topic": "G04",
+      "kind": "starter-check",
+      "purpose": "Minimum pinion teeth against a rack (also the G04 starter hand-check)",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 1.0,
+        "mate": "rack"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 17.09726434082606,
+          "minimumPinionTeeth": 18
+        }
+      },
+      "methods": [
+        "A: closed form 2k / sin^2 phi",
+        "B: direct search with the rack tip line against the interference point",
+        "C: the pair formula at a ratio of ten million"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-1_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 8.358356877638029,
+          "minimumPinionTeeth": 9,
+          "smallestWholePair": [
+            9,
+            9
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-3_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 1.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 9.019145433674993,
+          "minimumPinionTeeth": 10,
+          "smallestWholePair": [
+            10,
+            15
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-2_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 9.433087483228148,
+          "minimumPinionTeeth": 10,
+          "smallestWholePair": [
+            10,
+            20
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-5_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 2.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 9.715699555486498,
+          "minimumPinionTeeth": 10,
+          "smallestWholePair": [
+            10,
+            25
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-3_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 3.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 9.920628725668461,
+          "minimumPinionTeeth": 10,
+          "smallestWholePair": [
+            10,
+            30
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-4_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 4.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 10.197635442229917,
+          "minimumPinionTeeth": 11,
+          "smallestWholePair": [
+            11,
+            44
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-5_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 5.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 10.376054111296947,
+          "minimumPinionTeeth": 11,
+          "smallestWholePair": [
+            11,
+            55
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-25-1-10_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "gearRatio": 10.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 10.763669847627773,
+          "minimumPinionTeeth": 11,
+          "smallestWholePair": [
+            11,
+            110
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-R-25-1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth against a rack",
+      "inputs": {
+        "pressureAngle_rad": 0.4363323129985824,
+        "addendumCoefficient": 1.0,
+        "mate": "rack"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 11.19781986422678,
+          "minimumPinionTeeth": 12
+        }
+      },
+      "methods": [
+        "A: closed form 2k / sin^2 phi",
+        "B: direct search with the rack tip line against the interference point",
+        "C: the pair formula at a ratio of ten million"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-1_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 9.858494980799753,
+          "minimumPinionTeeth": 10,
+          "smallestWholePair": [
+            10,
+            10
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-3_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 1.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 10.766519535342843,
+          "minimumPinionTeeth": 11,
+          "smallestWholePair": [
+            12,
+            18
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-2_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 2.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 11.328607319752994,
+          "minimumPinionTeeth": 12,
+          "smallestWholePair": [
+            12,
+            24
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-5_2",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 2.5
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 11.709663936222139,
+          "minimumPinionTeeth": 12,
+          "smallestWholePair": [
+            12,
+            30
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-3_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 3.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 11.984700731047893,
+          "minimumPinionTeeth": 12,
+          "smallestWholePair": [
+            12,
+            36
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-4_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 4.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 12.35486862734688,
+          "minimumPinionTeeth": 13,
+          "smallestWholePair": [
+            13,
+            52
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-5_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 5.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 12.592366595535426,
+          "minimumPinionTeeth": 13,
+          "smallestWholePair": [
+            13,
+            65
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-T-20-0.8-10_1",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth to avoid interference, equal addenda",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "gearRatio": 10.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 13.10600175362039,
+          "minimumPinionTeeth": 14,
+          "smallestWholePair": [
+            14,
+            140
+          ]
+        }
+      },
+      "methods": [
+        "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+        "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-R-20-0.8",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Minimum pinion teeth against a rack",
+      "inputs": {
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient": 0.8,
+        "mate": "rack"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "thresholdTeeth": 13.677811472660851,
+          "minimumPinionTeeth": 14
+        }
+      },
+      "methods": [
+        "A: closed form 2k / sin^2 phi",
+        "B: direct search with the rack tip line against the interference point",
+        "C: the pair formula at a ratio of ten million"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-L1",
+      "topic": "G04",
+      "kind": "limit",
+      "purpose": "Interference just reached: the wheel tip passes through the interference point",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 14,
+        "z2": 35,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 0.9564749305361747
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "limit",
+        "diagnostics": [
+          "interference-at-limit"
+        ],
+        "outputs": {
+          "maximumWheelAddendum_m": 0.003825899722144699,
+          "maximumPinionAddendum_m": 0.014611547799221126,
+          "maximumWheelTipRadius_m": 0.0738258997221447,
+          "maximumPinionTipRadius_m": 0.042611547799221126,
+          "wheelTipExcess_m": 0.0,
+          "contactRatioWithBothAddendaAtLimit": 2.8384554341672827
+        }
+      },
+      "methods": [
+        "A: ra2max = sqrt(rb2^2 + a^2 sin^2 phi)",
+        "B: bisection on the foot-of-perpendicular geometry"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G04-L2",
+      "topic": "G04",
+      "kind": "limit",
+      "purpose": "Full-depth pair with interference (the pair of G03-L3)",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 12,
+        "z2": 30,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "interference",
+        "diagnostics": [
+          "wheel-tip-interference"
+        ],
+        "outputs": {
+          "wheelTipExcess_m": 0.0007206573810188389,
+          "pinionTipExcess_m": -0.00852418382790382
+        }
+      },
+      "methods": [
+        "A: G03 path of approach against r1 sin(phi)",
+        "B: tip radius against the distance from the wheel centre to the foot of the perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-L3",
+      "topic": "G04",
+      "kind": "limit",
+      "purpose": "Full-depth pair with interference",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 14,
+        "z2": 35,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "interference",
+        "diagnostics": [
+          "wheel-tip-interference"
+        ],
+        "outputs": {
+          "wheelTipExcess_m": 0.00017410027785530246,
+          "pinionTipExcess_m": -0.01061154779922112
+        }
+      },
+      "methods": [
+        "A: G03 path of approach against r1 sin(phi)",
+        "B: tip radius against the distance from the wheel centre to the foot of the perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-L4",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "The smallest whole pair of ratio 5:2 without interference",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 16,
+        "z2": 40,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "clear",
+        "diagnostics": [],
+        "outputs": {
+          "wheelTipExcess_m": -0.0003724568253082197,
+          "pinionTipExcess_m": -0.01269891177053843
+        }
+      },
+      "methods": [
+        "A: G03 path of approach against r1 sin(phi)",
+        "B: tip radius against the distance from the wheel centre to the foot of the perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-L5",
+      "topic": "G04",
+      "kind": "nominal",
+      "purpose": "Chapter pair: no interference",
+      "inputs": {
+        "module_m": 0.004,
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "clear",
+        "diagnostics": [],
+        "outputs": {
+          "wheelTipExcess_m": -0.0009190139284717419,
+          "pinionTipExcess_m": -0.01478627574185574
+        }
+      },
+      "methods": [
+        "A: G03 path of approach against r1 sin(phi)",
+        "B: tip radius against the distance from the wheel centre to the foot of the perpendicular"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G04-I1",
+      "topic": "G04",
+      "kind": "invalid",
+      "purpose": "A ratio and pinion that give a wheel with a fractional tooth count",
+      "inputs": {
+        "z1": 15,
+        "z2": 37.5,
+        "pressureAngle_rad": 0.3490658503988659,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "z2-not-integer"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G04-I2",
+      "topic": "G04",
+      "kind": "invalid",
+      "purpose": "Pressure angle outside the model domain",
+      "inputs": {
+        "z1": 18,
+        "z2": 45,
+        "pressureAngle_rad": 0.7853981633974483,
+        "addendumCoefficient1": 1.0,
+        "addendumCoefficient2": 1.0
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "pressure-angle-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G05-F0",
+      "topic": "G05",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check: 20 to 40, then 15 to 45",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 40,
+            "mesh": "external",
+            "module_m": 0.002
+          },
+          {
+            "zDriver": 15,
+            "zDriven": 45,
+            "mesh": "external",
+            "module_m": 0.002
+          }
+        ],
+        "omegaIn_rad_s": 62.83185307179586
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.16666666666666666,
+          "omegaOut_rad_s": 10.471975511965976,
+          "centreDistances_m": [
+            0.06,
+            0.06
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F1",
+      "topic": "G05",
+      "kind": "nominal",
+      "purpose": "Simple train, one idler: 20, 35, 50 in line",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 35,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 35,
+            "zDriven": 50,
+            "mesh": "external",
+            "module_m": 0.003
+          }
+        ],
+        "omegaIn_rad_s": 94.24777960769379
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.4,
+          "omegaOut_rad_s": 37.69911184307752,
+          "centreDistances_m": [
+            0.0825,
+            0.1275
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F2",
+      "topic": "G05",
+      "kind": "property",
+      "purpose": "The same train with a second idler of 28 teeth",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 35,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 35,
+            "zDriven": 28,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 28,
+            "zDriven": 50,
+            "mesh": "external",
+            "module_m": 0.003
+          }
+        ],
+        "omegaIn_rad_s": 94.24777960769379
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": -0.4,
+          "omegaOut_rad_s": -37.69911184307752,
+          "centreDistances_m": [
+            0.0825,
+            0.0945,
+            0.117
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F3",
+      "topic": "G05",
+      "kind": "nominal",
+      "purpose": "Compound train: 18 to 54, then 20 to 70",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 18,
+            "zDriven": 54,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 20,
+            "zDriven": 70,
+            "mesh": "external",
+            "module_m": 0.004
+          }
+        ],
+        "omegaIn_rad_s": 131.94689145077132
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.09523809523809523,
+          "omegaOut_rad_s": 12.566370614359172,
+          "centreDistances_m": [
+            0.108,
+            0.18
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F4",
+      "topic": "G05",
+      "kind": "nominal",
+      "purpose": "Reverted train, one module: 30 to 75, then 21 to 84",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 30,
+            "zDriven": 75,
+            "mesh": "external",
+            "module_m": 0.0025
+          },
+          {
+            "zDriver": 21,
+            "zDriven": 84,
+            "mesh": "external",
+            "module_m": 0.0025
+          }
+        ],
+        "omegaIn_rad_s": 157.07963267948966
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "reverted-coaxial",
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.1,
+          "omegaOut_rad_s": 15.707963267948966,
+          "centreDistances_m": [
+            0.13125,
+            0.13125
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity",
+        "C: reverted condition by tooth sums against centre distances from radii"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F5",
+      "topic": "G05",
+      "kind": "nominal",
+      "purpose": "Reverted train, two modules: 21 to 63 at 4 mm, then 14 to 42 at 6 mm",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 21,
+            "zDriven": 63,
+            "mesh": "external",
+            "module_m": 0.004
+          },
+          {
+            "zDriver": 14,
+            "zDriven": 42,
+            "mesh": "external",
+            "module_m": 0.006
+          }
+        ],
+        "omegaIn_rad_s": 141.3716694115407
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "reverted-coaxial",
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.1111111111111111,
+          "omegaOut_rad_s": 15.707963267948966,
+          "centreDistances_m": [
+            0.168,
+            0.168
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity",
+        "C: reverted condition by tooth sums against centre distances from radii"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F6",
+      "topic": "G05",
+      "kind": "nominal",
+      "purpose": "Compound train whose last mesh is internal: 20 to 50, then 16 into a ring of 80",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 50,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 16,
+            "zDriven": 80,
+            "mesh": "internal",
+            "module_m": 0.003
+          }
+        ],
+        "omegaIn_rad_s": 104.71975511965977
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": -0.08,
+          "omegaOut_rad_s": -8.377580409572781,
+          "centreDistances_m": [
+            0.105,
+            0.096
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-F7",
+      "topic": "G05",
+      "kind": "zero",
+      "purpose": "Compound train of G05-F3 at rest",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 18,
+            "zDriven": 54,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 20,
+            "zDriven": 70,
+            "mesh": "external",
+            "module_m": 0.004
+          }
+        ],
+        "omegaIn_rad_s": 0.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "trainValue": 0.09523809523809523,
+          "omegaOut_rad_s": 0.0,
+          "centreDistances_m": [
+            0.108,
+            0.18
+          ]
+        }
+      },
+      "methods": [
+        "A: product of signed tooth ratios in exact rational arithmetic",
+        "B: shaft by shaft from pitch radii and equal pitch-point velocity"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G05-L1",
+      "topic": "G05",
+      "kind": "limit",
+      "purpose": "A reverted train whose two stages have different centre distances",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 60,
+            "mesh": "external",
+            "module_m": 0.003
+          },
+          {
+            "zDriver": 18,
+            "zDriven": 72,
+            "mesh": "external",
+            "module_m": 0.003
+          }
+        ],
+        "reverted": true
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "centre-distance-mismatch"
+        ],
+        "outputs": {
+          "centreDistances_m": [
+            0.12,
+            0.135
+          ]
+        }
+      },
+      "methods": [
+        "A: tooth sums",
+        "B: centre distances from radii"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G05-L2",
+      "topic": "G05",
+      "kind": "limit",
+      "purpose": "Three external gears in a closed triangle cannot turn",
+      "inputs": {
+        "gears": [
+          20,
+          30,
+          40
+        ],
+        "meshes": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "locked-loop"
+        ],
+        "outputs": {
+          "loopProduct": -1.0
+        }
+      },
+      "methods": [
+        "A: product of the three signed ratios must be +1 for motion"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G05-D1",
+      "topic": "G05",
+      "kind": "design",
+      "purpose": "Reverted train for a target ratio within tooth limits",
+      "inputs": {
+        "targetTrainValue": 0.1,
+        "minimumTeeth": 18,
+        "maximumTeeth": 90,
+        "reverted": true
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "numberOfSolutions": 12,
+          "smallestToothSumSolution": [
+            18,
+            63,
+            21,
+            60
+          ],
+          "solutions": [
+            [
+              18,
+              63,
+              21,
+              60
+            ],
+            [
+              21,
+              60,
+              18,
+              63
+            ],
+            [
+              24,
+              80,
+              26,
+              78
+            ],
+            [
+              26,
+              78,
+              24,
+              80
+            ],
+            [
+              21,
+              84,
+              30,
+              75
+            ],
+            [
+              30,
+              75,
+              21,
+              84
+            ],
+            [
+              18,
+              90,
+              36,
+              72
+            ],
+            [
+              20,
+              88,
+              33,
+              75
+            ],
+            [
+              24,
+              84,
+              28,
+              80
+            ],
+            [
+              28,
+              80,
+              24,
+              84
+            ],
+            [
+              33,
+              75,
+              20,
+              88
+            ],
+            [
+              36,
+              72,
+              18,
+              90
+            ]
+          ]
+        }
+      },
+      "methods": [
+        "A: enumerate z1, z2, z3; take z4 from the tooth sum; test the ratio exactly",
+        "B: enumerate z1, z2, z3; take z4 from the ratio; test the tooth sum"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G05-D2",
+      "topic": "G05",
+      "kind": "design",
+      "purpose": "Reverted train for a target ratio within tooth limits",
+      "inputs": {
+        "targetTrainValue": 0.08333333333333333,
+        "minimumTeeth": 18,
+        "maximumTeeth": 100,
+        "reverted": true
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "numberOfSolutions": 10,
+          "smallestToothSumSolution": [
+            18,
+            81,
+            27,
+            72
+          ],
+          "solutions": [
+            [
+              18,
+              81,
+              27,
+              72
+            ],
+            [
+              27,
+              72,
+              18,
+              81
+            ],
+            [
+              20,
+              80,
+              25,
+              75
+            ],
+            [
+              25,
+              75,
+              20,
+              80
+            ],
+            [
+              20,
+              90,
+              30,
+              80
+            ],
+            [
+              30,
+              80,
+              20,
+              90
+            ],
+            [
+              24,
+              96,
+              30,
+              90
+            ],
+            [
+              30,
+              90,
+              24,
+              96
+            ],
+            [
+              22,
+              99,
+              33,
+              88
+            ],
+            [
+              33,
+              88,
+              22,
+              99
+            ]
+          ]
+        }
+      },
+      "methods": [
+        "A: enumerate z1, z2, z3; take z4 from the tooth sum; test the ratio exactly",
+        "B: enumerate z1, z2, z3; take z4 from the ratio; test the tooth sum"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G05-D3",
+      "topic": "G05",
+      "kind": "limit",
+      "purpose": "A target ratio that no tooth counts in the allowed range can give",
+      "inputs": {
+        "targetTrainValue": 0.03225806451612903,
+        "minimumTeeth": 12,
+        "maximumTeeth": 60,
+        "stages": 2,
+        "reverted": false
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "no-integer-solution"
+        ],
+        "outputs": {
+          "numberOfSolutions": 0
+        }
+      },
+      "methods": [
+        "A: exhaustive search",
+        "B: 31 is prime, so the second driven gear would need at least 144 teeth"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G05-I1",
+      "topic": "G05",
+      "kind": "invalid",
+      "purpose": "Non-integer tooth count in a stage",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20.5,
+            "zDriven": 40,
+            "mesh": "external",
+            "module_m": 0.002
+          }
+        ],
+        "omegaIn_rad_s": 62.83185307179586
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "teeth-not-integer"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G05-I2",
+      "topic": "G05",
+      "kind": "invalid",
+      "purpose": "Zero tooth count in a stage",
+      "inputs": {
+        "stages": [
+          {
+            "zDriver": 20,
+            "zDriven": 0,
+            "mesh": "external",
+            "module_m": 0.002
+          }
+        ],
+        "omegaIn_rad_s": 62.83185307179586
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "teeth-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G05-I3",
+      "topic": "G05",
+      "kind": "invalid",
+      "purpose": "Empty train",
+      "inputs": {
+        "stages": [],
+        "omegaIn_rad_s": 62.83185307179586
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "no-stage"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-F1",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Ring held, sun driven",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 36.65191429188092,
+          "omegaRing_rad_s": 0.0,
+          "omegaArm_rad_s": 10.471975511965976,
+          "omegaPlanet_rad_s": -24.434609527920614,
+          "tableX_rad_s": 26.17993877991494,
+          "tableY_rad_s": 10.471975511965976
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F2",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Sun held, arm driven",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 10.471975511965976
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 0.0,
+          "omegaRing_rad_s": 14.660765716752367,
+          "omegaArm_rad_s": 10.471975511965976,
+          "omegaPlanet_rad_s": 24.434609527920614,
+          "tableX_rad_s": -10.471975511965976,
+          "tableY_rad_s": 10.471975511965976
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F3",
+      "topic": "G06",
+      "kind": "property",
+      "purpose": "Arm held: an ordinary train with the planet as an idler",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "arm-held",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 36.65191429188092,
+          "omegaRing_rad_s": -14.660765716752367,
+          "omegaArm_rad_s": 0.0,
+          "omegaPlanet_rad_s": -48.86921905584123,
+          "tableX_rad_s": 36.65191429188092,
+          "tableY_rad_s": 0.0
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F4",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Two inputs: sun and ring both driven",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          },
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": -7.330382858376184
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "two-inputs",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 36.65191429188092,
+          "omegaRing_rad_s": -7.330382858376184,
+          "omegaArm_rad_s": 5.235987755982988,
+          "omegaPlanet_rad_s": -36.65191429188092,
+          "tableX_rad_s": 31.41592653589793,
+          "tableY_rad_s": 5.235987755982988
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F5",
+      "topic": "G06",
+      "kind": "limit",
+      "purpose": "Locked train: sun and ring coupled together, arm driven",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "lock",
+            "member": "sun",
+            "with": "ring"
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 12.566370614359172
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "locked",
+        "diagnostics": [
+          "locked-train"
+        ],
+        "outputs": {
+          "omegaSun_rad_s": 12.566370614359172,
+          "omegaRing_rad_s": 12.566370614359172,
+          "omegaArm_rad_s": 12.566370614359172,
+          "omegaPlanet_rad_s": 12.566370614359172,
+          "tableX_rad_s": 0.0,
+          "tableY_rad_s": 12.566370614359172
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F6",
+      "topic": "G06",
+      "kind": "zero",
+      "purpose": "Sun and ring driven so that the arm stands still",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          },
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": -14.660765716752367
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "two-inputs",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 36.65191429188092,
+          "omegaRing_rad_s": -14.660765716752367,
+          "omegaArm_rad_s": 0.0,
+          "omegaPlanet_rad_s": -48.86921905584123,
+          "tableX_rad_s": 36.65191429188092,
+          "tableY_rad_s": 0.0
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F7",
+      "topic": "G06",
+      "kind": "zero",
+      "purpose": "Everything at rest: ring held and sun held",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 0.0
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 0.0,
+          "omegaRing_rad_s": 0.0,
+          "omegaArm_rad_s": 0.0,
+          "omegaPlanet_rad_s": 0.0,
+          "tableX_rad_s": 0.0,
+          "tableY_rad_s": 0.0
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F9",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Practice train (sun 30, planet 21, ring 72): sun held, ring driven",
+      "inputs": {
+        "zSun": 30,
+        "zPlanet": 21,
+        "zRing": 72,
+        "module_m": 0.003,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 26.70353755551324
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 0.0,
+          "omegaRing_rad_s": 26.70353755551324,
+          "omegaArm_rad_s": 18.84955592153876,
+          "omegaPlanet_rad_s": 45.777492952308414,
+          "tableX_rad_s": -18.84955592153876,
+          "tableY_rad_s": 18.84955592153876
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F10",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Practice train: ring held, arm driven (speed increaser)",
+      "inputs": {
+        "zSun": 30,
+        "zPlanet": 21,
+        "zRing": 72,
+        "module_m": 0.003,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 15.707963267948966
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": 53.40707511102648,
+          "omegaRing_rad_s": 0.0,
+          "omegaArm_rad_s": 15.707963267948966,
+          "omegaPlanet_rad_s": -38.14791079359034,
+          "tableX_rad_s": 37.69911184307752,
+          "tableY_rad_s": 15.707963267948966
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F11",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Practice train: sun and arm driven in opposite senses",
+      "inputs": {
+        "zSun": 30,
+        "zPlanet": 21,
+        "zRing": 72,
+        "module_m": 0.003,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": -25.132741228718345
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 6.283185307179586
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "two-inputs",
+        "diagnostics": [],
+        "outputs": {
+          "omegaSun_rad_s": -25.132741228718345,
+          "omegaRing_rad_s": 19.373154697137057,
+          "omegaArm_rad_s": 6.283185307179586,
+          "omegaPlanet_rad_s": 51.16308035846234,
+          "tableX_rad_s": -31.41592653589793,
+          "tableY_rad_s": 6.283185307179586
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity (Willis) equation",
+        "C: velocities of the planet's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F0",
+      "topic": "G06",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check of the G06 starter specification",
+      "inputs": {
+        "zSun": 20,
+        "zRing": 60,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 41.8879020478639
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "omegaArm_rad_s": 10.471975511965976
+        }
+      },
+      "methods": [
+        "A: tabular method",
+        "B: relative-velocity equation"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-F8",
+      "topic": "G06",
+      "kind": "nominal",
+      "purpose": "Compound planet with two suns, one held",
+      "inputs": {
+        "zA": 40,
+        "zB": 30,
+        "zC": 25,
+        "zD": 45,
+        "module_m": 0.002,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "A",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 28.274333882308138
+          }
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "compound-planet",
+        "diagnostics": [],
+        "outputs": {
+          "omegaD_rad_s": 7.330382858376184,
+          "omegaPlanets_rad_s": 65.97344572538566,
+          "armHeldTrainValue": 0.7407407407407407
+        }
+      },
+      "methods": [
+        "A: tabular method in exact rational arithmetic",
+        "B: relative-velocity equation",
+        "C: velocities of the planet cluster's two mesh points and its centre"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G06-L1",
+      "topic": "G06",
+      "kind": "limit",
+      "purpose": "One condition only: the train has two degrees of freedom",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          }
+        ]
+      },
+      "expected": {
+        "status": "underdetermined",
+        "classification": null,
+        "diagnostics": [
+          "needs-two-conditions"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "A: the table has two unknowns x and y"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-L2",
+      "topic": "G06",
+      "kind": "limit",
+      "purpose": "Two locks say the same thing and give no speed",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "constraints": [
+          {
+            "kind": "lock",
+            "member": "sun",
+            "with": "ring"
+          },
+          {
+            "kind": "lock",
+            "member": "ring",
+            "with": "arm"
+          }
+        ]
+      },
+      "expected": {
+        "status": "underdetermined",
+        "classification": null,
+        "diagnostics": [
+          "needs-two-conditions"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "A: the two rows of the table are dependent"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-L3",
+      "topic": "G06",
+      "kind": "invalid",
+      "purpose": "Three conditions that contradict one another",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "constraints": [
+          {
+            "kind": "speed",
+            "member": "ring",
+            "omega_rad_s": 0.0
+          },
+          {
+            "kind": "speed",
+            "member": "sun",
+            "omega_rad_s": 36.65191429188092
+          },
+          {
+            "kind": "speed",
+            "member": "arm",
+            "omega_rad_s": 9.42477796076938
+          }
+        ]
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "conditions-conflict"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "A: the third row is not satisfied by x and y"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-L4",
+      "topic": "G06",
+      "kind": "invalid",
+      "purpose": "Tooth counts that cannot share one centre",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 62
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "ring-teeth-mismatch"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "coaxial rule zr = zs + 2 zp for one module"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-L5",
+      "topic": "G06",
+      "kind": "invalid",
+      "purpose": "Non-integer planet tooth count",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18.5,
+        "zRing": 61
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "teeth-not-integer"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G06-P1",
+      "topic": "G06",
+      "kind": "property",
+      "purpose": "Which numbers of equally spaced planets can be assembled",
+      "inputs": {
+        "zSun": 24,
+        "zRing": 60,
+        "planetCounts": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": {
+        "status": "valid",
+        "classification": null,
+        "diagnostics": [],
+        "outputs": {
+          "fits": {
+            "2": true,
+            "3": true,
+            "4": true,
+            "5": false,
+            "6": true
+          }
+        }
+      },
+      "methods": [
+        "A: (zs + zr) divisible by the number of planets",
+        "B: arm turned by one planet spacing with the ring held moves the sun by whole teeth"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G06-X1",
+      "topic": "G06",
+      "kind": "extension",
+      "purpose": "Torques of the ideal train (not in the proposed core; faculty decision)",
+      "inputs": {
+        "zSun": 24,
+        "zPlanet": 18,
+        "zRing": 60,
+        "module_m": 0.0025,
+        "torqueSun_N_m": 30.0,
+        "omegaSun_rad_s": 36.65191429188092,
+        "held": "ring"
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "planetary",
+        "diagnostics": [],
+        "outputs": {
+          "torqueArm_N_m": -105.00000000000003,
+          "torqueRing_N_m": 75.00000000000003,
+          "omegaArm_rad_s": 10.471975511965976
+        }
+      },
+      "methods": [
+        "A: torques sum to zero and powers sum to zero",
+        "B: tooth forces from a free-body balance of the planet"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-A1",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Two shafts side by side",
+      "inputs": {
+        "axis1": {
+          "point_m": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis2": {
+          "point_m": [
+            0.12,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "parallel",
+        "diagnostics": [],
+        "outputs": {
+          "shaftDistance_m": 0.0
+        }
+      },
+      "methods": [
+        "A: cross product and scalar triple product",
+        "B: closest approach of the two lines"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G07-A2",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Two shafts that meet at a right angle",
+      "inputs": {
+        "axis1": {
+          "point_m": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis2": {
+          "point_m": [
+            0,
+            0,
+            0.05
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "intersecting",
+        "diagnostics": [],
+        "outputs": {
+          "shaftDistance_m": 0.0
+        }
+      },
+      "methods": [
+        "A: cross product and scalar triple product",
+        "B: closest approach of the two lines"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G07-A3",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Two shafts that cross at a right angle without meeting",
+      "inputs": {
+        "axis1": {
+          "point_m": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis2": {
+          "point_m": [
+            0,
+            0.16,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "skew",
+        "diagnostics": [],
+        "outputs": {
+          "shaftDistance_m": 0.16
+        }
+      },
+      "methods": [
+        "A: cross product and scalar triple product",
+        "B: closest approach of the two lines"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G07-A4",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Two shafts that meet at 75 degrees",
+      "inputs": {
+        "axis1": {
+          "point_m": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        "axis2": {
+          "point_m": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0.25881904510252074,
+            0.9659258262890683,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "intersecting",
+        "diagnostics": [],
+        "outputs": {
+          "shaftDistance_m": 0.0
+        }
+      },
+      "methods": [
+        "A: cross product and scalar triple product",
+        "B: closest approach of the two lines"
+      ],
+      "methodAgreementTolerance": 0.0
+    },
+    {
+      "id": "G07-F1",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Helical pair on parallel shafts: helix angle for a required centre distance",
+      "inputs": {
+        "normalModule_m": 0.003,
+        "z1": 22,
+        "z2": 55,
+        "centreDistance_m": 0.12,
+        "omega1_rad_s": 115.19173063162575
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "parallel",
+        "diagnostics": [],
+        "outputs": {
+          "helixAngle_rad": 0.2747243978341316,
+          "transverseModule_m": 0.0031168831168831164,
+          "pitchDiameter1_m": 0.06857142857142856,
+          "pitchDiameter2_m": 0.1714285714285714,
+          "axialPitch_m": 0.03474166760762503,
+          "signedSpeedRatio21": -0.4,
+          "omega2_rad_s": -46.0766922526503
+        }
+      },
+      "methods": [
+        "A: cos(beta) = mn (z1 + z2) / 2a and d = mn z / cos(beta)",
+        "B: bisection on the centre distance; diameters from the transverse pitch"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-L1",
+      "topic": "G07",
+      "kind": "limit",
+      "purpose": "Helix angle zero: the helical pair becomes a spur pair",
+      "inputs": {
+        "normalModule_m": 0.003,
+        "z1": 22,
+        "z2": 55,
+        "helixAngle_rad": 0.0
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "spur-limit",
+        "diagnostics": [],
+        "outputs": {
+          "centreDistance_m": 0.1155,
+          "transverseModule_m": 0.003
+        }
+      },
+      "methods": [
+        "A: helical formulas at beta = 0",
+        "B: G01 centre distance m (z1 + z2)/2"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-I1",
+      "topic": "G07",
+      "kind": "invalid",
+      "purpose": "A centre distance smaller than the spur centre distance",
+      "inputs": {
+        "normalModule_m": 0.003,
+        "z1": 22,
+        "z2": 55,
+        "centreDistance_m": 0.11
+      },
+      "expected": {
+        "status": "infeasible",
+        "classification": null,
+        "diagnostics": [
+          "centre-distance-too-small"
+        ],
+        "outputs": {
+          "smallestCentreDistance_m": 0.1155
+        }
+      },
+      "methods": [
+        "cos(beta) > 1"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G07-F2",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Bevel pair: pitch cone angles",
+      "inputs": {
+        "shaftAngle_rad": 1.5707963267948966,
+        "z1": 20,
+        "z2": 48,
+        "omega1_rad_s": 75.39822368615503
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "intersecting",
+        "diagnostics": [],
+        "outputs": {
+          "pitchConeAngle1_rad": 0.39479111969976155,
+          "pitchConeAngle2_rad": 1.176005207095135,
+          "speedRatioMagnitude": 0.4166666666666667,
+          "omega2Magnitude_rad_s": 31.41592653589793
+        }
+      },
+      "methods": [
+        "A: tan(gamma1) = sin(Sigma) / (z2/z1 + cos(Sigma))",
+        "B: direction of the relative angular velocity of the two shafts",
+        "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-F3",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Bevel pair: pitch cone angles",
+      "inputs": {
+        "shaftAngle_rad": 1.3089969389957472,
+        "z1": 20,
+        "z2": 48,
+        "omega1_rad_s": 75.39822368615503
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "intersecting",
+        "diagnostics": [],
+        "outputs": {
+          "pitchConeAngle1_rad": 0.34846620522518923,
+          "pitchConeAngle2_rad": 0.960530733770558,
+          "speedRatioMagnitude": 0.4166666666666667,
+          "omega2Magnitude_rad_s": 31.41592653589793
+        }
+      },
+      "methods": [
+        "A: tan(gamma1) = sin(Sigma) / (z2/z1 + cos(Sigma))",
+        "B: direction of the relative angular velocity of the two shafts",
+        "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-F4",
+      "topic": "G07",
+      "kind": "property",
+      "purpose": "Bevel pair: pitch cone angles (equal gears at a right angle: both 45 degrees)",
+      "inputs": {
+        "shaftAngle_rad": 1.5707963267948966,
+        "z1": 30,
+        "z2": 30,
+        "omega1_rad_s": 52.35987755982988
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "intersecting",
+        "diagnostics": [],
+        "outputs": {
+          "pitchConeAngle1_rad": 0.7853981633974483,
+          "pitchConeAngle2_rad": 0.7853981633974483,
+          "speedRatioMagnitude": 1.0,
+          "omega2Magnitude_rad_s": 52.35987755982988
+        }
+      },
+      "methods": [
+        "A: tan(gamma1) = sin(Sigma) / (z2/z1 + cos(Sigma))",
+        "B: direction of the relative angular velocity of the two shafts",
+        "C: bisection on sin(gamma1)/sin(gamma2) = z1/z2"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-I2",
+      "topic": "G07",
+      "kind": "invalid",
+      "purpose": "Shaft angle zero is not a bevel pair",
+      "inputs": {
+        "shaftAngle_rad": 0.0,
+        "z1": 20,
+        "z2": 48
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "shaft-angle-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G07-F0",
+      "topic": "G07",
+      "kind": "starter-check",
+      "purpose": "Starter hand-check: 2-start worm, 40-tooth wheel",
+      "inputs": {
+        "wormStarts": 2,
+        "wheelTeeth": 40,
+        "omegaWorm_rad_s": 104.71975511965977
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "skew",
+        "diagnostics": [],
+        "outputs": {
+          "speedRatioMagnitude": 0.05,
+          "omegaWheelMagnitude_rad_s": 5.235987755982988
+        }
+      },
+      "methods": [
+        "A: wheel speed = worm speed x starts / wheel teeth"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-F5",
+      "topic": "G07",
+      "kind": "nominal",
+      "purpose": "Worm and wheel: 3 starts, 54 teeth, axial module 5 mm, worm pitch diameter 50 mm",
+      "inputs": {
+        "wormStarts": 3,
+        "wheelTeeth": 54,
+        "omegaWorm_rad_s": 150.79644737231007,
+        "axialModule_m": 0.005,
+        "wormPitchDiameter_m": 0.05
+      },
+      "expected": {
+        "status": "valid",
+        "classification": "skew",
+        "diagnostics": [],
+        "outputs": {
+          "speedRatioMagnitude": 0.05555555555555555,
+          "omegaWheelMagnitude_rad_s": 8.377580409572781,
+          "axialPitch_m": 0.015707963267948967,
+          "lead_m": 0.0471238898038469,
+          "wheelPitchDiameter_m": 0.27,
+          "leadAngle_rad": 0.2914567944778671,
+          "centreDistance_m": 0.16
+        }
+      },
+      "methods": [
+        "A: wheel speed = worm speed x starts / wheel teeth",
+        "B: axial advance of the thread, one lead per turn, equals the wheel's pitch-line travel"
+      ],
+      "methodAgreementTolerance": 1e-12
+    },
+    {
+      "id": "G07-I3",
+      "topic": "G07",
+      "kind": "invalid",
+      "purpose": "Non-integer number of starts",
+      "inputs": {
+        "wormStarts": 2.5,
+        "wheelTeeth": 40
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "starts-not-integer"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G07-I4",
+      "topic": "G07",
+      "kind": "invalid",
+      "purpose": "Zero starts",
+      "inputs": {
+        "wormStarts": 0,
+        "wheelTeeth": 40
+      },
+      "expected": {
+        "status": "invalid-input",
+        "classification": null,
+        "diagnostics": [
+          "starts-out-of-range"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "validation rule of plan section 4.5"
+      ],
+      "methodAgreementTolerance": null
+    },
+    {
+      "id": "G07-I5",
+      "topic": "G07",
+      "kind": "invalid",
+      "purpose": "Wheel driving the worm is outside the demonstration model",
+      "inputs": {
+        "wormStarts": 1,
+        "wheelTeeth": 40,
+        "driver": "wheel"
+      },
+      "expected": {
+        "status": "unsupported",
+        "classification": null,
+        "diagnostics": [
+          "wheel-driving-worm-not-modelled"
+        ],
+        "outputs": {}
+      },
+      "methods": [
+        "scope rule of plan section 3.7"
+      ],
+      "methodAgreementTolerance": null
+    }
+  ]
+}
