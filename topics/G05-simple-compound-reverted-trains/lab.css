@@ -1,0 +1,11 @@
+/* G05 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g05-stage{max-width:660px;margin:0 auto}
+.g05-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g05-previous{margin:6px 0;font-weight:600;color:var(--error)}
+.g05-guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:8px 0}
+.g05-stage-card{min-width:0;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-control,10px)}
+.g05-stage-card>legend{padding:0 6px;font-weight:600}
+.g05-table{margin:10px 0}
+.gear-lesson .gear-figure .g05-still{max-width:520px}
+.g05-stage~.gear-options{margin-top:12px}
+.g05-stage~.gear-options+.vel-controls{margin-top:12px}
