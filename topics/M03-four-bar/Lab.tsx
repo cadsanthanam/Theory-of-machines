@@ -1,12 +1,14 @@
-// M03 lab (preview). Only the Experiment is built; other sections say so rather than invent content.
-import { Link } from 'react-router-dom';
+// M03 lab (preview, DRAFT): the Experiment and the five written sections. Words in lesson.ts, numbers in content.ts (from model.ts), pages in Written.tsx.
+// The written pages load on demand, so opening the Experiment fetches no more than it did before they existed.
+import { Suspense, lazy } from 'react';
 import type { SectionId } from '../../src/shared/catalogue';
-import { reviewHref } from '../../src/app/course-view';
 import { TryFourBar } from './TryFourBar';
 import './lesson.css';
 
+const WrittenSection = lazy(() => import('./Written').then(m => ({ default: m.WrittenSection })));
+
 export default function Lab({ section }: { section: SectionId }) {
-  return <div className="fourbar-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TryFourBar /> : <section className="panel fourbar-draft"><h2>Draft: not written yet</h2><p>This section of Four-bar chain and inversions has not been written. The experiment is ready to try.</p><Link className="primary-link" to="/lab/M03/experiment">Open the experiment</Link> <a data-testid="legacy-review-link" href={reviewHref(section)}>Try the earlier four-bar demonstration</a></section>}
-  </div>;
+  if (section === 'experiment') return <div className="fourbar-lesson" data-testid="lesson-content"><TryFourBar /></div>;
+  // The lesson container appears together with its page, so nothing measures or reads an empty lesson while the page is on its way.
+  return <Suspense fallback={<p role="status">Loading lesson…</p>}><WrittenSection section={section} /></Suspense>;
 }

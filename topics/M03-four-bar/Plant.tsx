@@ -17,6 +17,7 @@ import environmentUrl from './assets/beam-house.hdr?gz';
 import { BeamOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './beamView';
 import { beamSession, resetStation } from './plantStore';
+import { stationExperimentPath } from './experimentCase';
 import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, endsLine, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
 import { Stage, bounds } from './TryFourBar';
 import { queryAt } from './model';
@@ -66,11 +67,11 @@ const Plant: PlantVisitComponent = () => {
       <li>The engine is a teaching model drawn larger than life, not a particular engine. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless pins. No steam, speed, load, friction or wear is modelled or implied.</li>
       <li>The borderline crank, {BORDERLINE_MM} mm ({BORDERLINE_MM} + {FRAME_MM} = {ROD_MM} + {BEAM_MM}), is not shown: the linkage can pause there and that is not taught in this station. Fix a different link and the locomotive coupling rods are not built (OI-02).</li>
-      <li>The 2D experiment of this topic uses its own length sets and fixed links; it does not share this station&rsquo;s crank.</li>
+      <li>The 2D experiment opens from here with the same link fixed, the {FRAME_MM} mm frame, and the {START_CRANK} mm crank. It does not have the other cranks, and its diagram is a mirror image of this engine.</li>
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
-    <Link className="touch-link" to="/lab/M03/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
+    <Link className="touch-link" to={stationExperimentPath()} data-testid="plant-open-experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
   const driveControl = <label className="try-handle"><span className="beam-hand-name">Handle: crank angle</span>
           <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>;

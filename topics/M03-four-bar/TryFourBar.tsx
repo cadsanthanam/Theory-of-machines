@@ -2,20 +2,18 @@
 // One screen: one instruction, the stage, one handle, one observation after an action, five controls.
 // Every pose and classification comes from model.ts; this file draws and times, it solves nothing.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
 import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
+import { caseFor, lengthSets } from './experimentCase';
+import type { ExperimentCase, LengthSetId } from './experimentCase';
 
-// Link lengths in cyclic order L1..L4. Chapter SSOT M03: 30, 60, 70, 80 mm (Grashof) and 40, 50, 60, 80 mm (not Grashof).
-// The notes do not fix the cyclic order; this order is a proposal (chapter SSOT OI-02) and is stated in More.
-export const lengthSets = [
-  { id: 'grashof', label: '30, 60, 70 and 80 mm: a link can turn fully', mm: [30, 60, 70, 80] },
-  { id: 'rocking', label: '40, 50, 60 and 80 mm: no link can turn fully', mm: [40, 50, 60, 80] }
-] as const;
-export type LengthSetId = (typeof lengthSets)[number]['id'];
+// The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
+export { lengthSets };
+export type { LengthSetId };
 const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45; // degrees per second at 1x
 export const instruction = 'Turn the handle and watch which links go all the way round.';
 
@@ -102,12 +100,19 @@ export function Stage({ run, q, view }: { run: Run; q: Query; view: { x: number;
   </svg>;
 }
 
+/** The Experiment. The opening case comes from the address (`sub`): a plain visit opens on the 60 mm link, the beam engine's link on its 80 mm frame.
+ * A change of opening case starts the bench again; the learner's own choices are the bench's state and are not kept when it is left. */
 export function TryFourBar() {
-  const [setId, setSetId] = useState<LengthSetId>('grashof'), [ground, setGround] = useState(2);
+  const [query] = useSearchParams(), start = caseFor(query.get('sub'));
+  return <Bench key={`${start.setId}:${start.ground}`} start={start} />;
+}
+
+function Bench({ start }: { start: ExperimentCase }) {
+  const [setId, setSetId] = useState<LengthSetId>(start.setId), [ground, setGround] = useState(start.ground);
   const mm = lengthSets.find((s) => s.id === setId)!.mm;
   const x = useMemo(() => inputOf(mm, ground), [mm, ground]), run = useMemo(() => runOf(x), [x]);
   const view = useMemo(() => bounds(x, run), [x, run]);
-  const [deg, setDeg] = useState(() => startAngle(inputOf(lengthSets[0].mm, 2))), [playing, setPlaying] = useState(false), [dir, setDir] = useState<1 | -1>(1), [touched, setTouched] = useState(false), [limit, setLimit] = useState(false);
+  const [deg, setDeg] = useState(() => startAngle(inputOf(mm, ground))), [playing, setPlaying] = useState(false), [dir, setDir] = useState<1 | -1>(1), [touched, setTouched] = useState(false), [limit, setLimit] = useState(false);
   const degRef = useRef(deg), dirRef = useRef(dir);
   degRef.current = deg; dirRef.current = dir;
   const q = queryAt(x, deg * DEG), good = useRef<Query>(q);

@@ -86,7 +86,7 @@ export interface PartLabel {
   readonly anchor: (pose: BeamPose) => Vec3;
   /** Where the label chip stands, in the engine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section teaches the four-bar chain and does not define the engine parts. */
   readonly role: string;
   /** Where the part can be tapped besides its anchor: line pieces along it in the engine frame, for the pose on show (plan item P2-4). */
   readonly reach: (pose: BeamPose) => readonly (readonly [Vec3, Vec3])[];
