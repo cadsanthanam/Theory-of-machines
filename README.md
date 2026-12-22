@@ -1,13 +1,15 @@
 # Theory of Machines Virtual Laboratory
 
-A free browser-based engineering learning platform. The currently verified public deployment is Design v2.1, an owner-authorized review preview, not a formal production release.
+A free browser-based engineering learning platform. The review site shows a preview build of draft topics. It is not a formal production release. See [docs/STATUS.md](docs/STATUS.md) for the commit it serves.
 
-**Live preview:** https://cadsanthanam.github.io/Theory-of-machines/
+**Review site (drafts):** https://tomm-virtual-lab.cadsanthanam.workers.dev
+
+**Older GitHub Pages copy (3 December 2026):** https://cadsanthanam.github.io/Theory-of-machines/
 
 ## Start here
 
 - [AGENTS.md](AGENTS.md) — first read for any human or AI contributor.
-- [Master SSOT v0.10](SSOT.md) — sole common normative specification; approval is scoped.
+- [Master SSOT v0.11](SSOT.md) — sole common normative specification; approval is scoped.
 - [Current project state](docs/STATUS.md) — actual milestones, blockers, evidence and next allowed work.
 - [Repository map](docs/REPOSITORY_MAP.md) — module ownership and placement.
 - [Local development and gated release](docs/LOCAL_DEVELOPMENT.md) — Windows and Linux/WSL commands.

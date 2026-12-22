@@ -30,7 +30,7 @@
 # Blank lines and lines starting with # are ignored.
 # The headings group the lines by what has to happen to remove them.
 
-# 1. Topics that import the application shell (11).
+# 1. Topics that import the application shell (10).
 #    To remove: move the piece to src/shared, or let the application pass it to the topic.
 #    A platform change; no topic science is involved.
 topics/M01-links-joints/Plant.tsx -> src/app/StationNext
@@ -44,23 +44,11 @@ topics/M06-double-slider-inversions/Plant.tsx -> src/app/StationNext
 topics/M07-special-linkages/Plant.tsx -> src/app/StationNext
 topics/M08-mechanism-synthesis/Plant.tsx -> src/app/StationNext
 
-# 2. Chapter 2 topics that import another topic's drawing code, not its model (7).
-#    To remove: move the reused rig and view helpers to src/shared (they are reused, so A3 allows it).
-#    Chapter 2 engineering work.
-
-# 3. A model imported from a topic that the importer's manifest does not declare (3).
+# 2. A model imported from a topic that the importer's manifest does not declare (1).
 #    To remove: the owner approves the model-owner edge (master Q3) and the manifest and topic SSOT
 #    declare it, or the import goes. Declaring it makes the importer depend on that topic being in the build.
 #    Owner decision.
-#    The M01 line stays, undeclared, after the engine exhibit became shared (see 4): it is the only import of M04
+#    The M01 line stays, undeclared, after the engine exhibit moved to src/shared/plant/engine/: it is the only import of M04
 #    left in M01, and it cannot be declared, because M04 lists M01 as a prerequisite and M01 naming M04 in
 #    modelDependencies would be a dependency cycle, which the registry is right to refuse.
 topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/model
-
-# 4. The M01 station was built from the M04 station: its scene, view, station data, lesson component,
-#    stylesheet and plant assets (14 lines, two of them in M01's tests). None is left.
-#    Removed on 22 December 2026, on the owner's direction of that day to make the engine a shared exhibit (a draft,
-#    preview only): the scene, view, flat drawing, stylesheet and plant assets are in src/shared/plant/engine/, and
-#    each station passes it the poses it takes from the M04 model. The one M01 import of M04 that remains is the
-#    model import under heading 3; it cannot be declared in M01's manifest while M04 lists M01 as a prerequisite
-#    (the registry reports a dependency cycle), so it still waits for the owner.
