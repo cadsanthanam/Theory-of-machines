@@ -1,0 +1,121 @@
+C01 topic-local reference run (c01_reference.py). Lengths in mm, angles in degrees unless stated.
+Method A closed forms; method B positions only on a 7200-point polygon (see the docstring).
+====================================================================================================
+C01-F0 starter hand-check: base 30 mm, roller 5 mm, in line, zero lift
+  method A: prime radius = base + roller = 35.000000 mm
+  method B: lowest roller-centre height over a turn on a disc 40 mm about a point 10 mm off: 35.000000 mm
+====================================================================================================
+Preset disc cam: R 40, q 10, roller 10 mm, cam counter-clockwise
+  base radius: A 30.000000 mm, B (nearest polygon vertex to O) 30.000000 mm
+  pitch curve, line e =  +0.0 mm: circle through three method-B roller centres in the cam frame: centre (-0.000000, -10.000000) mm, radius 50.000000 mm (A: (0, -10), 50)
+  pitch curve, line e = +10.0 mm: circle through three method-B roller centres in the cam frame: centre (0.000000, -10.000000) mm, radius 50.000000 mm (A: (0, -10), 50)
+  pitch curve, line e = -10.0 mm: circle through three method-B roller centres in the cam frame: centre (-0.000000, -10.000000) mm, radius 50.000000 mm (A: (0, -10), 50)
+  so the pitch curve is the same circle whatever the follower line: the offset changes the motion, not the pitch curve
+  in-line displacement, method A (method B agrees, see the last block), mm:
+    cam deg   knife      roller     flat     roller - knife on a 50 mm disc (B)
+         0     0.0000     0.0000     0.0000   0.00e+00 mm
+        30     1.0260     1.0891     1.3397   5.86e-09 mm
+        60     4.0512     4.2443     5.0000   1.88e-08 mm
+        90     8.7298     8.9898    10.0000   1.43e-08 mm
+       120    14.0512    14.2443    15.0000   1.88e-08 mm
+       150    18.3465    18.4096    18.6603   5.86e-09 mm
+       180    20.0000    20.0000    20.0000   6.94e-15 mm
+       210    18.3465    18.4096    18.6603   5.86e-09 mm
+       240    14.0512    14.2443    15.0000   1.88e-08 mm
+       270     8.7298     8.9898    10.0000   1.43e-08 mm
+       300     4.0512     4.2443     5.0000   1.88e-08 mm
+       330     1.0260     1.0891     1.3397   5.86e-09 mm
+       360     0.0000     0.0000     0.0000   0.00e+00 mm
+  roller on the 40 mm disc against a knife edge on a 50 mm disc, same q, 73 angles: largest difference 1.88e-08 mm
+  order knife <= roller <= flat face at all 73 angles (method A): yes
+  mirror s(360 - theta) = s(theta), in line, 73 angles, three followers: largest difference 6.94e-15 mm
+  periodic seam: theta = 0 and theta = 360 deg give the same height, difference 0.00e+00 mm (method A), 0.00e+00 mm (method B, roller)
+  a larger roller moves more like a flat face (in line, at 90 deg; the disc is unchanged):
+    roller    10 mm: flat face ahead by 1.010205 mm
+    roller   100 mm: flat face ahead by 0.357600 mm
+    roller  1000 mm: flat face ahead by 0.048078 mm
+    roller 10000 mm: flat face ahead by 0.004980 mm
+  follower line 10 mm to the right (e = +10) and 10 mm to the left (e = -10):
+    tip     e    lowest mm (A)  at deg (A)   highest mm (A)  at deg (A)   lift mm   rise deg  return deg   B: lowest at, highest at, rise
+    knife   +10      28.2843     340.529        48.9898     168.463    20.7055    187.934    172.066     340.529  168.463  187.934
+    roller  +10      38.7298     345.522        59.1608     170.406    20.4310    184.883    175.117     345.523  170.406  184.883
+    flat    +10      30.0000       0.000        50.0000     180.000    20.0000    180.000    180.000       0.000  180.000  180.000
+    knife   -10      28.2843      19.471        48.9898     191.537    20.7055    172.066    187.934      19.471  191.537  172.066
+    roller  -10      38.7298      14.478        59.1608     189.594    20.4310    175.117    184.883      14.477  189.594  175.117
+    flat    -10      30.0000       0.000        50.0000     180.000    20.0000    180.000    180.000       0.000  180.000  180.000
+  offset mirror, knife: rise at e = +10 is 187.934 deg; return at e = -10 is 187.934 deg (equal)
+  offset mirror, roller: rise at e = +10 is 184.883 deg; return at e = -10 is 184.883 deg (equal)
+  displacement at theta = 0 with e = +10 (the follower is not at its lowest there):
+    knife  s(0) = 0.4456 mm
+    roller s(0) = 0.2600 mm
+    flat   s(0) = 0.0000 mm
+====================================================================================================
+Gap between the pitch circle and the cam edge, preset, measured along lines from the turning centre O
+  smallest 10.0000 mm (along the line O to the disc centre, ray at 90 deg in the cam frame)
+  largest  10.2600 mm (at right angles to that line, ray at 0 deg); square to the circles it is always 10.0000 mm
+  closed form of the largest: sqrt(50^2 - 10^2) - sqrt(40^2 - 10^2) = 10.2600 mm
+====================================================================================================
+Touching points on the preset (ground frame, mm)
+  e  +0,  30 deg: flat face touches at x =  +5.0000 ( +5.0000 from its line); roller touches at ( +1.0000,  31.1392)
+  e  +0,  90 deg: flat face touches at x = +10.0000 (+10.0000 from its line); roller touches at ( +2.0000,  39.1918)
+  e  +0, 150 deg: flat face touches at x =  +5.0000 ( +5.0000 from its line); roller touches at ( +1.0000,  48.4598)
+  e  +0, 270 deg: flat face touches at x = -10.0000 (-10.0000 from its line); roller touches at ( -2.0000,  39.1918)
+  e +10,  30 deg: flat face touches at x =  +5.0000 ( -5.0000 from its line); roller touches at ( +9.0000,  31.1392)
+  e +10,  90 deg: flat face touches at x = +10.0000 ( +0.0000 from its line); roller touches at (+10.0000,  40.0000)
+  e +10, 150 deg: flat face touches at x =  +5.0000 ( -5.0000 from its line); roller touches at ( +9.0000,  48.4598)
+  e +10, 270 deg: flat face touches at x = -10.0000 (-20.0000 from its line); roller touches at ( +6.0000,  36.6606)
+  over a turn the flat face's touching point runs from x = -10 to x = +10 mm (directly above the disc centre);
+  measured from the follower's line: in line -10 to +10 mm; with e = +10 it runs from -20 to 0 mm
+====================================================================================================
+Solved problems: values recomputed here (the chapter output holds them too)
+  C01-P005 (preset, line 10 mm right) knife: lowest 28.2843 at 340.529 deg, highest 48.9898 at 168.463 deg, lift 20.7055 mm, rise 187.934 deg, return 172.066 deg
+  C01-P005 (preset, line 10 mm right) roller: lowest 38.7298 at 345.522 deg, highest 59.1608 at 170.406 deg, lift 20.4310 mm, rise 184.883 deg, return 175.117 deg
+  C01-P004 (plan C01-P2, knife, line 15 mm right) knife: lowest 34.9142 at 336.750 deg, highest 60.1581 at 165.999 deg, lift 25.2439 mm, rise 189.249 deg, return 170.751 deg
+====================================================================================================
+Assessment items (new numbers)
+  C01-P103 disc 45, q 12, roller 8, in line: base 33.0000, prime 41.0000, pitch circle 53.0000, lift 24.0000 mm
+           method B: lowest roller centre 41.0000 mm, lift 24.0000 mm
+           the cam's largest radius from O is 57.0000 mm (not the lift)
+  C01-P104 pitch circle 62 about the disc centre, disc centre 9 from O, roller 14: disc radius 48.0000, base 39.0000, prime 53.0000 mm; method B pitch circle radius 62.0000 mm, centre 9.0000 mm from O
+  C01-P105 disc 35, q 8, roller 6, in line, at 60 deg: knife 3.3074, roller 3.4104, flat face 4.0000 mm
+  C01-P105 disc 35, q 8, roller 6, in line, at 90 deg: knife 7.0735, roller 7.2119, flat face 8.0000 mm
+  C01-P106 disc 55, q 10, roller 8, line 12 mm right, roller: lowest 51.6236 at 346.914 deg, highest 72.0069 at 170.539 deg, lift 20.3833 mm, rise 183.625 deg, return 176.375 deg (B: lift 20.3833, rise 183.625)
+  C01-P106 disc 55, q 10, roller 8, line 12 mm right, knife : lowest 43.3705 at 344.534 deg, highest 63.8827 at 169.361 deg, lift 20.5122 mm, rise 184.827 deg, return 175.173 deg (B: lift 20.5122, rise 184.827)
+  C01-P106 disc 55, q 10, roller 8, line 12 mm right, flat  : lowest 45.0000 at 0.000 deg, highest 65.0000 at 180.000 deg, lift 20.0000 mm, rise 180.000 deg, return 180.000 deg (B: lift 20.0000, rise 180.000)
+====================================================================================================
+Boundary and invalid cases (expected status from the rules of SSOT section 2.4)
+  q = 0 (disc turns about its own centre), roller 10: lift A 0.0000 mm; method B spread over 24 angles 1.39e-14 mm; status ('valid', 'no-lift')
+  preset knife, line 20 mm right (Rp = 30)         -> ('valid', None)
+  knife, disc 28, q 10, line 18 right (|e| = Rp = 18) -> ('invalid-input', 'line-misses')
+  same line, roller 10 (Rp = 28)                   -> ('valid', None)
+  same line, flat face (no line limit)             -> ('valid', None)
+  line 25 mm right (outside the control range)     -> ('invalid-input', 'e-range')
+  turning point on the disc edge (q = R)           -> ('invalid-input', 'q-not-inside')
+  turning point outside the disc (q > R)           -> ('invalid-input', 'q-not-inside')
+  roller radius 0                                  -> ('invalid-input', 'Rr-range')
+  roller radius given for a knife edge             -> ('invalid-input', 'roller-key')
+  disc radius above the range                      -> ('invalid-input', 'R-range')
+  turning-point distance not a whole millimetre    -> ('invalid-input', 'q-range')
+  roller radius not a number                       -> ('invalid-input', 'not-a-number')
+  knife, disc 28, q 10, line 18 left (|e| = Rp)    -> ('invalid-input', 'line-misses')
+  knife, disc 28, q 10, line 17 right (|e| < Rp)   -> ('valid', None)
+  knife, disc 28, q 10, line 17 right: lowest 5.9161 (B 5.9161), highest 33.9853 (B 33.9853), lift 28.0692 mm, rise 224.237 deg
+====================================================================================================
+Largest disagreement between method A and method B, per quantity (relative to its scale: 2q for lengths, the roller radius for the gap, 1 deg for angles)
+  0.00e+00  F0 prime radius at zero lift
+  0.00e+00  circle relations (base radius)
+  3.69e-10  pitch circle radius (circumcircle)
+  1.61e-09  pitch circle centre (circumcircle)
+  8.86e-10  in-line follower height
+  9.41e-10  roller on the disc = knife edge on the pitch circle (B against B)
+  1.20e-11  lowest and highest heights with offset
+  9.91e-05  cam angle of the lowest and highest positions, deg (closed form vs search)
+  1.28e-04  rise angle, deg (closed form vs search)
+  3.70e-07  gap along a line from O (formula vs ray and polygon)
+  6.07e-16  flat-face touching point x
+  5.70e-07  roller touching point
+  5.78e-16  item numbers (P103 prime, lift)
+  2.90e-10  item numbers (P104 pitch circle)
+  1.75e-09  item numbers (P105 heights)
+  2.53e-10  item numbers (P106 lift)
+  overall largest for lengths: 5.70e-07; for cam angles: 1.28e-04 deg
