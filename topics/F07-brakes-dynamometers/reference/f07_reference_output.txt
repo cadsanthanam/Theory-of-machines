@@ -1,0 +1,330 @@
+F07 Brakes and dynamometers: topic-local reference numbers. Ideal models with teaching values of mu.
+SI unless a unit is printed; mm, degrees and rev/min printed as stated. Full precision is %.15g.
+s = +1 drum counter-clockwise, -1 clockwise. Torques are sizes against the rotation unless 'signed'.
+====================================================================================================
+1. PRESET BLOCK BRAKE (chapter plan 6.7 heading 6): F 180 N, a 600, b 240, c 40, r 160 mm, mu 0.35; 300 rev/min [New]
+  [block preset ccw] F 180 N, a 600 mm, b 240 mm, c 40 mm, r 160 mm, mu 0.35, drum counter-clockwise, 300 rev/min
+    friction role: helps; arm b - s mu c = 0.226 m; factor N/N(c=0) = 1.06194690265487
+    N = 477.87610619469 N (free body 477.87610619469); friction on the block 167.256637168142 N, along (-1, 0)
+    braking torque 26.7610619469027 N.m against the rotation; signed torque on the drum -26.7610619469027 N.m (cross product -26.7610619469027)
+    heat rate 840.723556146508 W (friction x sliding speed 840.723556146507 W); omega 31.4159265358979 rad/s
+    force of the pivot pin on the lever (167.256637168142, -297.87610619469) N, size 341.621072708499 N; force of the bearing on the drum (-167.256637168142, 477.87610619469) N, size 506.300657266603 N
+  [block preset cw] F 180 N, a 600 mm, b 240 mm, c 40 mm, r 160 mm, mu 0.35, drum clockwise, 300 rev/min
+    friction role: opposes; arm b - s mu c = 0.254 m; factor N/N(c=0) = 0.94488188976378
+    N = 425.196850393701 N (free body 425.196850393701); friction on the block 148.818897637795 N, along (1, 0)
+    braking torque 23.8110236220472 N.m against the rotation; signed torque on the drum 23.8110236220472 N.m (cross product 23.8110236220472)
+    heat rate 748.045368854766 W (friction x sliding speed 748.045368854766 W); omega 31.4159265358979 rad/s
+    force of the pivot pin on the lever (-148.818897637795, -245.196850393701) N, size 286.824963587759 N; force of the bearing on the drum (148.818897637795, 425.196850393701) N, size 450.48798638682 N
+    torque ratio ccw / cw = 1.12389380530973; (b + mu c)/(b - mu c) = 1.12389380530973
+  [block preset c = 0, ccw] F 180 N, a 600 mm, b 240 mm, c 0 mm, r 160 mm, mu 0.35, drum counter-clockwise, 300 rev/min
+    friction role: neutral; arm b - s mu c = 0.24 m; factor N/N(c=0) = 1
+    N = 450 N (free body 450); friction on the block 157.5 N, along (-1, 0)
+    braking torque 25.2 N.m against the rotation; signed torque on the drum -25.2 N.m (cross product -25.2)
+    heat rate 791.681348704628 W (friction x sliding speed 791.681348704628 W); omega 31.4159265358979 rad/s
+    force of the pivot pin on the lever (157.5, -270) N, size 312.579989762621 N; force of the bearing on the drum (-157.5, 450) N, size 476.766452259385 N
+    c = 0, cw: N 450 N, torque 25.2 N.m (the same both ways)
+  [block preset] b 240 mm, mu 0.35, drum counter-clockwise: grips by itself when s c reaches b / mu, c = 685.714285714286 mm (bisection 685.714285714286 mm)
+====================================================================================================
+2. EXPERIMENT A001 (SSOT 3.3): preset block, face height c by steps, both directions
+    c   0 mm, drum counter-clockwise: role neutral  N 450 N, torque 25.2 N.m, factor 1, heat 791.681348704628 W
+    c   0 mm, drum clockwise        : role neutral  N 450 N, torque 25.2 N.m, factor 1, heat 791.681348704628 W
+    c  40 mm, drum counter-clockwise: role helps    N 477.87610619469 N, torque 26.7610619469027 N.m, factor 1.06194690265487, heat 840.723556146508 W
+    c  40 mm, drum clockwise        : role opposes  N 425.196850393701 N, torque 23.8110236220472 N.m, factor 0.94488188976378, heat 748.045368854766 W
+    c 200 mm, drum counter-clockwise: role helps    N 635.294117647059 N, torque 35.5764705882353 N.m, factor 1.41176470588235, heat 1117.66778640653 W
+    c 200 mm, drum clockwise        : role opposes  N 348.387096774194 N, torque 19.5096774193548 N.m, factor 0.774193548387097, heat 612.914592545518 W
+    c 400 mm, drum counter-clockwise: role helps    N 1080 N, torque 60.48 N.m, factor 2.4, heat 1900.03523689111 W
+    c 400 mm, drum clockwise        : role opposes  N 284.210526315789 N, torque 15.9157894736842 N.m, factor 0.631578947368421, heat 500.009272866081 W
+    c 600 mm, drum counter-clockwise: role helps    N 3600 N, torque 201.6 N.m, factor 8, heat 6333.45078963702 W
+    c 600 mm, drum clockwise        : role opposes  N 240 N, torque 13.44 N.m, factor 0.533333333333333, heat 422.230052642468 W
+    c 700 mm, drum counter-clockwise: SELF-LOCKING (b - mu c = -0.00499999999999998 m); no pull value
+    c 700 mm, drum clockwise        : role opposes  N 222.680412371134 N, torque 12.4701030927835 N.m, factor 0.494845360824742, heat 391.75984265796 W
+====================================================================================================
+3. PRESET BAND BRAKE (plan 6.7 heading 6): F 120 N, a 500, b 100, r 200 mm, wrap 225 deg, mu 0.25; 300 rev/min [New]
+  rig layout: from the pin end round the band to the lever end is clockwise about the drum centre
+  [band preset cw (lever end slack)] F 120 N, a 500 mm, b 100 mm, r 200 mm, mu 0.25, wrap 225 deg (3.92699081698724 rad), drum clockwise, 300 rev/min
+    tight end: pin end (surface check: pin end); ratio 2.66911699504154 (march 2.66911699504153)
+    tension at the lever end 600 N; tight T1 1601.47019702492 N, slack T2 600 N
+    braking torque 200.294039404984 N.m (summed friction 200.294039404984); signed on the drum 200.294039404984 N.m; heat rate 6292.42282752524 W (summed 6292.42282752524 W)
+  [band preset ccw (lever end tight)] F 120 N, a 500 mm, b 100 mm, r 200 mm, mu 0.25, wrap 225 deg (3.92699081698724 rad), drum counter-clockwise, 300 rev/min
+    tight end: lever end (surface check: lever end); ratio 2.66911699504154 (march 2.66911699504153)
+    tension at the lever end 600 N; tight T1 600 N, slack T2 224.793443342735 N
+    braking torque 75.0413113314531 N.m (summed friction 75.0413113314533); signed on the drum -75.0413113314531 N.m; heat rate 2357.49232394637 W (summed 2357.49232394638 W)
+    torque ratio strong / weak = 2.66911699504154 = exp(mu theta) 2.66911699504154
+  [pull for 150 N.m, lever end slack] wanted 150 N.m, r 200 mm, mu 0.25, wrap 225 deg, a 500 mm, b 100 mm, drum clockwise: T1 - T2 750 N, T1 1199.33938257656 N, T2 449.339382576556 N, pull 89.8678765153111 N (bisection 89.8678765153112); tight end pin
+  [pull for 150 N.m, lever end tight] wanted 150 N.m, r 200 mm, mu 0.25, wrap 225 deg, a 500 mm, b 100 mm, drum counter-clockwise: T1 - T2 750 N, T1 1199.33938257656 N, T2 449.339382576556 N, pull 239.867876515311 N (bisection 239.867876515311); tight end lever
+  A002 queries: tension round the band from the slack end, T(psi) = T2 exp(mu psi), preset cw (100 intervals)
+    psi 0 deg from the slack (lever) end: tension 600 N, friction per radian 150 N/rad
+    psi 56.25 deg from the slack (lever) end: tension 766.907796733878 N, friction per radian 191.72694918347 N/rad
+    psi 112.5 deg from the slack (lever) end: tension 980.245947818686 N, friction per radian 245.061486954671 N/rad
+    psi 168.75 deg from the slack (lever) end: tension 1252.93043349823 N, friction per radian 313.232608374558 N/rad
+    psi 225 deg from the slack (lever) end: tension 1601.47019702492 N, friction per radian 400.367549256231 N/rad
+    grid step theta/100 = 2.25 deg; query outside [0, theta] -> unsupported
+  simple band brake never grips by itself: the pin end has no moment arm, so F a = T_lever b > 0 for any T_lever > 0
+====================================================================================================
+4. ROPE BRAKE (plan 6.7 heading 6, W3): dead weight 400 N, spring balance 35 N, drum 1.2 m, rope 20 mm, 250 rev/min
+  [rope preset W3] dead weight 400 N, spring balance 35 N, drum 1200 mm, rope 20 mm, 250 rev/min (omega 26.1799387799149 rad/s)
+    net rope pull W - S 365 N; effective radius (D + d)/2 610 mm; torque 222.65 N.m
+    power absorbed (heat rate) 5828.96336934806 W (work per turn 1398.95120864353 J x 4.16666666666667 turns/s = 5828.96336934806 W)
+    without the rope's thickness: torque 219 N.m, power 5733.40659280137 W (1.63934426229508 % low)
+    rope wrapped 1.5 turn(s) (9.42477796076938 rad), slipping on the turning drum: mu = ln(W/S)/theta = 0.258479987089234 (bisection 0.258479987089235)
+    if the rope made 1 turn: mu = 0.387719980633851
+  A003: the rope's grip fixed by the preset, mu theta = ln(400/35) with 1.5 turns, so mu = 0.258479987089234
+  [A003 weight 200 N] weight 200 N, mu 0.258479987089234, 1.5 turns: spring balance reads 17.5 N (march 17.5000000000001 N), 8.75 % of the weight
+  [A003 weight 200 N] dead weight 200 N, spring balance 17.5 N, drum 1200 mm, rope 20 mm, 250 rev/min (omega 26.1799387799149 rad/s)
+    net rope pull W - S 182.5 N; effective radius (D + d)/2 610 mm; torque 111.325 N.m
+    power absorbed (heat rate) 2914.48168467403 W (work per turn 699.475604321767 J x 4.16666666666667 turns/s = 2914.48168467403 W)
+    without the rope's thickness: torque 109.5 N.m, power 2866.70329640069 W (1.63934426229508 % low)
+  [A003 weight 400 N] weight 400 N, mu 0.258479987089234, 1.5 turns: spring balance reads 35 N (march 35.0000000000001 N), 8.75 % of the weight
+  [A003 weight 400 N] dead weight 400 N, spring balance 35 N, drum 1200 mm, rope 20 mm, 250 rev/min (omega 26.1799387799149 rad/s)
+    net rope pull W - S 365 N; effective radius (D + d)/2 610 mm; torque 222.65 N.m
+    power absorbed (heat rate) 5828.96336934806 W (work per turn 1398.95120864353 J x 4.16666666666667 turns/s = 5828.96336934806 W)
+    without the rope's thickness: torque 219 N.m, power 5733.40659280137 W (1.63934426229508 % low)
+  [A003 weight 600 N] weight 600 N, mu 0.258479987089234, 1.5 turns: spring balance reads 52.5 N (march 52.5000000000002 N), 8.75 % of the weight
+  [A003 weight 600 N] dead weight 600 N, spring balance 52.5 N, drum 1200 mm, rope 20 mm, 250 rev/min (omega 26.1799387799149 rad/s)
+    net rope pull W - S 547.5 N; effective radius (D + d)/2 610 mm; torque 333.975 N.m
+    power absorbed (heat rate) 8743.44505402209 W (work per turn 2098.4268129653 J x 4.16666666666667 turns/s = 8743.44505402209 W)
+    without the rope's thickness: torque 328.5 N.m, power 8600.10988920206 W (1.63934426229507 % low)
+====================================================================================================
+5. SOLVED PROBLEMS (SSOT 3.4)
+  F07-P001 = plan W1: the preset block -> section 1 and 2; heat rates at 300 rev/min -> section 1
+  F07-P002 = plan W2: the preset band -> section 3
+  F07-P003 = plan W3: the rope brake -> section 4
+  F07-P004 = plan P1: block brake, 60 N.m wanted, r 150 mm, mu 0.30, a/b/c 750/300/50 mm
+  [P004 ccw] wanted 60 N.m, r 150 mm, mu 0.3, a/b/c 750/300/50 mm, drum counter-clockwise: N 1333.33333333333 N, pull 506.666666666667 N (bisection 506.666666666667)
+  [P004 cw] wanted 60 N.m, r 150 mm, mu 0.3, a/b/c 750/300/50 mm, drum clockwise: N 1333.33333333333 N, pull 560 N (bisection 560)
+  F07-P005 = plan P2: band brake, 400 N.m wanted, r 250 mm, wrap 270 deg, mu 0.30, a 800, b 120 mm
+  [P005 lever end slack] wanted 400 N.m, r 250 mm, mu 0.3, wrap 270 deg, a 800 mm, b 120 mm, drum clockwise: T1 - T2 1600 N, T1 2114.26984013548 N, T2 514.269840135476 N, pull 77.1404760203213 N (bisection 77.1404760203212); tight end pin
+  [P005 lever end tight] wanted 400 N.m, r 250 mm, mu 0.3, wrap 270 deg, a 800 mm, b 120 mm, drum counter-clockwise: T1 - T2 1600 N, T1 2114.26984013548 N, T2 514.269840135476 N, pull 317.140476020321 N (bisection 317.140476020322); tight end lever
+    ratio exp(0.3 x 270 deg) = 4.11120714288535
+  F07-P006 = plan P3: rope brake 650 N / 48 N, drum 1.5 m, rope 25 mm, 180 rev/min; 1 turn
+  [P006] dead weight 650 N, spring balance 48 N, drum 1500 mm, rope 25 mm, 180 rev/min (omega 18.8495559215388 rad/s)
+    net rope pull W - S 602 N; effective radius (D + d)/2 762.5 mm; torque 459.025 N.m
+    power absorbed (heat rate) 8652.41740688433 W (work per turn 2884.13913562811 J x 3 turns/s = 8652.41740688433 W)
+    without the rope's thickness: torque 451.5 N.m, power 8510.57449857475 W (1.63934426229507 % low)
+    rope wrapped 1 turn(s) (6.28318530717959 rad), slipping on the turning drum: mu = ln(W/S)/theta = 0.414721391235153 (bisection 0.414721391235154)
+  F07-P007 (new): block brake F 100 N, a 700, b 250, c 80, r 150 mm, mu 0.40, both directions; self-grip; c raised to 600 mm
+  [P007 ccw] F 100 N, a 700 mm, b 250 mm, c 80 mm, r 150 mm, mu 0.4, drum counter-clockwise, 0 rev/min
+    friction role: helps; arm b - s mu c = 0.218 m; factor N/N(c=0) = 1.14678899082569
+    N = 321.100917431193 N (free body 321.100917431193); friction on the block 128.440366972477 N, along (-1, 0)
+    braking torque 19.2660550458716 N.m against the rotation; signed torque on the drum -19.2660550458716 N.m (cross product -19.2660550458716)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (128.440366972477, -221.100917431193) N, size 255.700104726102 N; force of the bearing on the drum (-128.440366972477, 321.100917431193) N, size 345.836272017812 N
+  [P007 cw] F 100 N, a 700 mm, b 250 mm, c 80 mm, r 150 mm, mu 0.4, drum clockwise, 0 rev/min
+    friction role: opposes; arm b - s mu c = 0.282 m; factor N/N(c=0) = 0.886524822695035
+    N = 248.22695035461 N (free body 248.22695035461); friction on the block 99.290780141844 N, along (1, 0)
+    braking torque 14.8936170212766 N.m against the rotation; signed torque on the drum 14.8936170212766 N.m (cross product 14.8936170212766)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (-99.290780141844, -148.22695035461) N, size 178.409326641305 N; force of the bearing on the drum (99.290780141844, 248.22695035461) N, size 267.348607446394 N
+  [P007] b 250 mm, mu 0.4, drum counter-clockwise: grips by itself when s c reaches b / mu, c = 625 mm (bisection 625 mm)
+    mu at which c = 80 mm would grip by itself: b / c = 3.125
+  [P007 c 600 ccw] F 100 N, a 700 mm, b 250 mm, c 600 mm, r 150 mm, mu 0.4, drum counter-clockwise, 0 rev/min
+    friction role: helps; arm b - s mu c = 0.01 m; factor N/N(c=0) = 25
+    N = 6999.99999999999 N (free body 6999.99999999999); friction on the block 2800 N, along (-1, 0)
+    braking torque 420 N.m against the rotation; signed torque on the drum -420 N.m (cross product -420)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (2800, -6899.99999999999) N, size 7446.47567645258 N; force of the bearing on the drum (-2800, 6999.99999999999) N, size 7539.2307299883 N
+    c = 0: N 280 N, torque 16.8 N.m; at c = 600 mm the torque is 25 times as large
+  [P007 c 600 mu 0.42 ccw] F 100 N, a 700 mm, b 250 mm, c 600 mm, r 150 mm, mu 0.42, drum counter-clockwise: arm b - s mu c = -0.002 m -> SELF-LOCKING: the brake grips by itself, no pull value
+  working tables (4 s.f.): see the lines above; mu c for the preset block = 0.014 m
+====================================================================================================
+6. ASSESSMENT ITEMS (SSOT 3.5) and the values of their common slips
+  F07-P101 block, drum clockwise: F 200 N, a 800, b 300, c 60, r 200 mm, mu 0.30, 400 rev/min
+  [P101] F 200 N, a 800 mm, b 300 mm, c 60 mm, r 200 mm, mu 0.3, drum clockwise, 400 rev/min
+    friction role: opposes; arm b - s mu c = 0.318 m; factor N/N(c=0) = 0.943396226415094
+    N = 503.14465408805 N (free body 503.14465408805); friction on the block 150.943396226415 N, along (1, 0)
+    braking torque 30.188679245283 N.m against the rotation; signed torque on the drum 30.188679245283 N.m (cross product 30.188679245283)
+    heat rate 1264.5404391808 W (friction x sliding speed 1264.5404391808 W); omega 41.8879020478639 rad/s
+    force of the pivot pin on the lever (-150.943396226415, -303.14465408805) N, size 338.645227585637 N; force of the bearing on the drum (150.943396226415, 503.14465408805) N, size 525.298440699902 N
+    slip (friction taken as helping): N 567.375886524823 N, torque 34.0425531914894 N.m
+  F07-P102 block, 45 N.m wanted, r 180 mm, mu 0.35, a 600, b 250, c 50 mm, drum counter-clockwise; and clockwise
+  [P102 ccw] wanted 45 N.m, r 180 mm, mu 0.35, a/b/c 600/250/50 mm, drum counter-clockwise: N 714.285714285714 N, pull 276.785714285714 N (bisection 276.785714285714)
+  [P102 cw] wanted 45 N.m, r 180 mm, mu 0.35, a/b/c 600/250/50 mm, drum clockwise: N 714.285714285714 N, pull 318.452380952381 N (bisection 318.452380952381)
+    slip ignoring friction's moment (c = 0): pull 297.619047619048 N
+  F07-P103 block F 80 N, a 500, b 150, c 100, r 100 mm, mu 0.40: both directions; self-grip; new lining mu 0.60
+  [P103 ccw] F 80 N, a 500 mm, b 150 mm, c 100 mm, r 100 mm, mu 0.4, drum counter-clockwise, 0 rev/min
+    friction role: helps; arm b - s mu c = 0.11 m; factor N/N(c=0) = 1.36363636363636
+    N = 363.636363636364 N (free body 363.636363636364); friction on the block 145.454545454545 N, along (-1, 0)
+    braking torque 14.5454545454545 N.m against the rotation; signed torque on the drum -14.5454545454545 N.m (cross product -14.5454545454545)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (145.454545454545, -283.636363636364) N, size 318.757920011798 N; force of the bearing on the drum (-145.454545454545, 363.636363636364) N, size 391.648349609782 N
+  [P103 cw] F 80 N, a 500 mm, b 150 mm, c 100 mm, r 100 mm, mu 0.4, drum clockwise, 0 rev/min
+    friction role: opposes; arm b - s mu c = 0.19 m; factor N/N(c=0) = 0.789473684210526
+    N = 210.526315789474 N (free body 210.526315789474); friction on the block 84.2105263157895 N, along (1, 0)
+    braking torque 8.42105263157895 N.m against the rotation; signed torque on the drum 8.42105263157895 N.m (cross product 8.42105263157895)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (-84.2105263157895, -130.526315789474) N, size 155.333614700604 N; force of the bearing on the drum (84.2105263157895, 210.526315789474) N, size 226.743781353032 N
+    ratio of normal forces ccw / cw = 1.72727272727273
+  [P103] b 150 mm, mu 0.4, drum counter-clockwise: grips by itself when s c reaches b / mu, c = 375 mm (bisection 375 mm)
+  [P103 mu 0.6 ccw] F 80 N, a 500 mm, b 150 mm, c 100 mm, r 100 mm, mu 0.6, drum counter-clockwise, 0 rev/min
+    friction role: helps; arm b - s mu c = 0.09 m; factor N/N(c=0) = 1.66666666666667
+    N = 444.444444444444 N (free body 444.444444444444); friction on the block 266.666666666667 N, along (-1, 0)
+    braking torque 26.6666666666667 N.m against the rotation; signed torque on the drum -26.6666666666667 N.m (cross product -26.6666666666667)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (266.666666666667, -364.444444444444) N, size 451.587050520197 N; force of the bearing on the drum (-266.666666666667, 444.444444444444) N, size 518.30683509736 N
+    mu at which c = 100 mm grips by itself: b / c = 1.5
+  F07-P104 block with the pivot 80 mm BELOW the rubbing face (c = -80 mm): F 120 N, a 600, b 200, r 150 mm, mu 0.30
+  [P104 ccw] F 120 N, a 600 mm, b 200 mm, c -80 mm, r 150 mm, mu 0.3, drum counter-clockwise, 0 rev/min
+    friction role: opposes; arm b - s mu c = 0.224 m; factor N/N(c=0) = 0.892857142857143
+    N = 321.428571428571 N (free body 321.428571428571); friction on the block 96.4285714285714 N, along (-1, 0)
+    braking torque 14.4642857142857 N.m against the rotation; signed torque on the drum -14.4642857142857 N.m (cross product -14.4642857142857)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (96.4285714285714, -201.428571428571) N, size 223.320260557591 N; force of the bearing on the drum (-96.4285714285714, 321.428571428571) N, size 335.581280643553 N
+  [P104 cw] F 120 N, a 600 mm, b 200 mm, c -80 mm, r 150 mm, mu 0.3, drum clockwise, 0 rev/min
+    friction role: helps; arm b - s mu c = 0.176 m; factor N/N(c=0) = 1.13636363636364
+    N = 409.090909090909 N (free body 409.090909090909); friction on the block 122.727272727273 N, along (1, 0)
+    braking torque 18.4090909090909 N.m against the rotation; signed torque on the drum 18.4090909090909 N.m (cross product 18.4090909090909)
+    heat rate 0 W (friction x sliding speed 0 W); omega 0 rad/s
+    force of the pivot pin on the lever (-122.727272727273, -289.090909090909) N, size 314.062950998813 N; force of the bearing on the drum (122.727272727273, 409.090909090909) N, size 427.103448091795 N
+  [P104] b 200 mm, mu 0.3, drum clockwise: grips by itself when s c reaches b / mu, c = -666.666666666667 mm (bisection -666.666666666667 mm)
+  F07-P105 band: F 150 N, a 600, b 120, r 250 mm, wrap 240 deg, mu 0.30, drum clockwise (lever end slack)
+  [P105] F 150 N, a 600 mm, b 120 mm, r 250 mm, mu 0.3, wrap 240 deg (4.18879020478639 rad), drum clockwise, 0 rev/min
+    tight end: pin end (surface check: pin end); ratio 3.51358562428573 (march 3.51358562428573)
+    tension at the lever end 750 N; tight T1 2635.1892182143 N, slack T2 750 N
+    braking torque 471.297304553575 N.m (summed friction 471.297304553575); signed on the drum 471.297304553575 N.m; heat rate 0 W (summed 0 W)
+    slip (lever end tight): torque 134.135710624494 N.m; slip (degrees in the exponent): ratio exp(0.3 x 240) = 1.85867e+31
+  F07-P106 band: 300 N.m wanted, r 300 mm, wrap 210 deg, mu 0.25, a 900, b 100 mm; both directions
+  [P106 lever end slack] wanted 300 N.m, r 300 mm, mu 0.25, wrap 210 deg, a 900 mm, b 100 mm, drum clockwise: T1 - T2 1000 N, T1 1666.65874959596 N, T2 666.658749595961 N, pull 74.0731943995513 N (bisection 74.0731943995514); tight end pin
+  [P106 lever end tight] wanted 300 N.m, r 300 mm, mu 0.25, wrap 210 deg, a 900 mm, b 100 mm, drum counter-clockwise: T1 - T2 1000 N, T1 1666.65874959596 N, T2 666.658749595961 N, pull 185.184305510662 N (bisection 185.184305510662); tight end lever
+    ratio 2.50001781362063
+  F07-P107 rope brake: dead weight 500 N, spring balance 60 N, drum 900 mm, rope 18 mm, 300 rev/min
+  [P107] dead weight 500 N, spring balance 60 N, drum 900 mm, rope 18 mm, 300 rev/min (omega 31.4159265358979 rad/s)
+    net rope pull W - S 440 N; effective radius (D + d)/2 459 mm; torque 201.96 N.m
+    power absorbed (heat rate) 6344.76052318995 W (work per turn 1268.95210463799 J x 5 turns/s = 6344.76052318995 W)
+    without the rope's thickness: torque 198 N.m, power 6220.35345410779 W (1.96078431372548 % low)
+    slip using W only: 7209.95513998857 W; slip using the diameter as the arm: 12689.5210463799 W
+  F07-P108 rope brake: dead weight 300 N, spring balance 40 N, 2 turns; drum 500 mm, rope 10 mm, 600 rev/min
+  [P108] dead weight 300 N, spring balance 40 N, drum 500 mm, rope 10 mm, 600 rev/min (omega 62.8318530717959 rad/s)
+    net rope pull W - S 260 N; effective radius (D + d)/2 255 mm; torque 66.3 N.m
+    power absorbed (heat rate) 4165.75185866007 W (work per turn 416.575185866007 J x 10 turns/s = 4165.75185866007 W)
+    without the rope's thickness: torque 65 N.m, power 4084.07044966673 W (1.96078431372549 % low)
+    rope wrapped 2 turn(s) (12.5663706143592 rad), slipping on the turning drum: mu = ln(W/S)/theta = 0.160340887785046 (bisection 0.160340887785046)
+    slips: mu with turns in place of radians 1.00745151027113; with one turn 0.320681775570092
+====================================================================================================
+7. BOUNDARY AND PROPERTY CASES (SSOT 2.6, 5.1)
+  F07-F0 starter hand-check: tight 300 N, slack 100 N, r 0.2 m, 10 rad/s
+    torque (T1 - T2) r = 40.000000 N.m (starter 40); power M omega = 400.000000 W (starter 400)
+    as a model case (band, wrap 180 deg, mu = ln 3 / pi = 0.34969915256606, r 0.2 m, a = b = 1 m, lever end slack, 40 N.m wanted): T1 300 N, T2 100 N, pull 100 N; heat at 10 rad/s 400 W (summed 399.999999999998 W)
+  Smooth drum, mu = 0: block preset -> N 450 N, torque 0; band preset -> ratio 1, torque 0
+  No pull, F = 0: block preset ccw -> N 0, torque 0; band -> torque 0
+  Drum at rest, omega = 0: torques as section 1 (the most the brake can hold), heat rate 0
+  Self-grip boundary, preset block ccw: c = b/mu = 0.685714285714286 m
+    c = 0.6857136 m: arm 2.39999999984697e-07 m -> helps, N 450000000.028693 N
+    c = 0.685714285714217 m: arm 2.4008572907519e-14 m -> self-locking
+    c = 0.685714285714286 m: arm 0 m -> self-locking
+    c = 0.685714971428571 m: arm -2.39999999984697e-07 m -> self-locking
+    same heights with the drum clockwise: c = b/mu gives role opposes, N 225 N
+  Property: mirror. Pivot below the face (c -> -c) with the drum reversed gives the same N (preset):
+    c = -40 mm, clockwise: N 477.87610619469 N; c = +40 mm, counter-clockwise: N 477.87610619469 N
+  Property: reversing the band's drum divides the torque by exp(mu theta) for the same pull (preset): 200.294039404984 / 75.0413113314531 = 2.66911699504154
+  Property: friction on the drum always opposes its rotation: sign of the signed torque times s
+    largest value of (signed torque x s) over 22 cases: 0 (never positive)
+  Very small wrap: band preset with wrap 1e-6 deg: ratio 1.00000000436332, torque 5.23598760082678e-07 N.m
+  Upper domain: block F 5000 N, a 3 m, b 0.01 m, c 0, r 1 m, mu 1, 500 rad/s
+  [upper block] F 5000 N, a 3000 mm, b 10 mm, c 0 mm, r 1000 mm, mu 1, drum counter-clockwise, 4774.64829275686 rev/min
+    friction role: neutral; arm b - s mu c = 0.01 m; factor N/N(c=0) = 1
+    N = 1500000 N (free body 1500000); friction on the block 1500000 N, along (-1, 0)
+    braking torque 1500000 N.m against the rotation; signed torque on the drum -1500000 N.m (cross product -1500000)
+    heat rate 750000000 W (friction x sliding speed 750000000 W); omega 500 rad/s
+    force of the pivot pin on the lever (1500000, -1495000) N, size 2117787.76084857 N; force of the bearing on the drum (-1500000, 1500000) N, size 2121320.34355964 N
+  Upper domain: band F 5000 N, a 3 m, b 0.005 m, r 1 m, mu 1, wrap 359 deg, lever end slack, 500 rad/s
+  [upper band] F 5000 N, a 3000 mm, b 5 mm, r 1000 mm, mu 1, wrap 359 deg (6.26573201465964 rad), drum clockwise, 4774.64829275686 rev/min
+    tight end: pin end (surface check: pin end); ratio 526.226650628195 (march 526.226650628034)
+    tension at the lever end 3000000 N; tight T1 1578679951.88458 N, slack T2 3000000 N
+    braking torque 1575679951.88458 N.m (summed friction 1575679951.88423); signed on the drum 1575679951.88458 N.m; heat rate 787839975942.292 W (summed 787839975942.115 W)
+  Rope near equal readings: W 400 N, S 399.999 N, preset drum: torque 0.000609999999985575 N.m
+  Pivot inside the drum check (cross-field): b^2 + (c + r)^2 > r^2; preset 0.0976 > 0.0256
+    a pivot inside the drum: b 0.05, c -0.10, r 0.16 -> 0.0061 < 0.0256 (invalid)
+  Scaling: torques scale with the pull; preset block ccw at 360 N: 53.5221238938053 N.m (x2)
+====================================================================================================
+8. ANSWER RULE (SSOT 3.6): |answer - expected| <= atol + rtol |expected|
+    P101 torque printed                           expected 30.1887, answer 30.19: accepted (as intended)
+    P101 slip, friction taken as helping          expected 30.1887, answer 34.0426: rejected (as intended)
+    P101 heat rate printed (kW to 2 d.p.)         expected 1264.54, answer 1260: accepted (as intended)
+    P102 pull printed                             expected 276.786, answer 276.8: accepted (as intended)
+    P102 slip, clockwise pull for the ccw drum    expected 276.786, answer 318.452: rejected (as intended)
+    P102 slip, friction's moment left out         expected 276.786, answer 297.619: rejected (as intended)
+    P103 normal-force ratio printed               expected 1.72727, answer 1.727: accepted (as intended)
+    P103 self-grip height printed (m)             expected 0.375, answer 0.375: accepted (as intended)
+    P104 cw torque printed                        expected 18.4091, answer 18.41: accepted (as intended)
+    P104 slip, ccw torque given for cw            expected 18.4091, answer 14.4643: rejected (as intended)
+    P105 torque printed                           expected 471.297, answer 471.3: accepted (as intended)
+    P105 slip, lever end taken as tight           expected 471.297, answer 134.136: rejected (as intended)
+    P106 pull, lever end slack, printed           expected 74.0732, answer 74.07: accepted (as intended)
+    P106 slip, the two ends swapped               expected 74.0732, answer 185.184: rejected (as intended)
+    P107 power printed (kW to 2 d.p.)             expected 6344.76, answer 6340: accepted (as intended)
+    P107 slip, rope thickness left out            expected 6344.76, answer 6220.35: rejected (as intended)
+    P107 slip, W in place of W - S                expected 6344.76, answer 7209.96: rejected (as intended)
+    P108 mu printed                               expected 0.160341, answer 0.1603: accepted (as intended)
+    P108 slip, one turn in place of two           expected 0.160341, answer 0.320682: rejected (as intended)
+    P108 power printed (kW to 2 d.p.)             expected 4165.75, answer 4170: accepted (as intended)
+    20 of 20 checks behave as intended
+====================================================================================================
+9. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the larger value)
+    1.05e-15  block normal force (lever formula vs 2D free body)  [worst at: A001 c 400 ccw]
+    9.40e-16  block torque on the drum (mu N r vs cross product about the drum centre)  [worst at: A001 c 400 ccw]
+    1.01e-15  block heat rate (M omega vs friction force x sliding speed)  [worst at: A001 c 600 ccw]
+    0.00e+00  self-grip height (b / mu vs bisection on the lever determinant)  [worst at: block preset]
+    3.04e-13  band tension ratio (exp(mu theta) vs Runge-Kutta march)  [worst at: upper band]
+    2.24e-13  band braking torque ((T1 - T2) r vs summed friction)  [worst at: upper band]
+    0.00e+00  band tight end (from s vs from the surface entering)  [worst at: band preset cw (lever end slack)]
+    2.24e-13  band heat rate (M omega vs summed friction x rim speed)  [worst at: upper band]
+    2.03e-15  band pull for a wanted torque (closed form vs bisection)  [worst at: P005 lever end slack]
+    1.43e-16  rope brake power (torque x omega vs work per turn x turns per second)  [worst at: P107]
+    1.93e-15  rope coefficient from two readings (ln(W/S)/theta vs bisection on the march)  [worst at: rope preset W3]
+    4.26e-15  spring balance reading from the grip (W exp(-mu theta) vs march)  [worst at: A003 weight 200 N]
+    3.57e-16  block pull for a wanted torque (closed form vs bisection on the free body)  [worst at: P102 cw]
+    4.97e-15  band starter case, torque (closed vs summed)  [worst at: F0]
+    0.00e+00  mirror property (c, s) -> (-c, -s)  [worst at: preset]
+    121 comparisons in 15 quantities
+====================================================================================================
+10. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH05-friction-drives/reference/ch05_reference_output.txt)
+    chapter output line 206 prints 477.876    yes
+    chapter output line 206 prints 26.7611    yes
+    chapter output line 206 prints -26.7611   yes
+    chapter output line 207 prints 425.197    yes
+    chapter output line 207 prints 23.8110    yes
+    chapter output line 207 prints +23.8110   yes
+    chapter output line 208 prints 1.1239     yes
+    chapter output line 209 prints 450.000    yes
+    chapter output line 209 prints 25.2000    yes
+    chapter output line 210 prints 685.71     yes
+    chapter output line 211 prints 635.29     yes
+    chapter output line 211 prints 35.576     yes
+    chapter output line 211 prints 1.412      yes
+    chapter output line 212 prints 1080.00    yes
+    chapter output line 212 prints 60.480     yes
+    chapter output line 212 prints 2.400      yes
+    chapter output line 213 prints 3600.00    yes
+    chapter output line 213 prints 201.600    yes
+    chapter output line 213 prints 8.000      yes
+    chapter output line 215 prints 2.66912    yes
+    chapter output line 215 prints 1601.470   yes
+    chapter output line 215 prints 600.000    yes
+    chapter output line 215 prints 200.2940   yes
+    chapter output line 216 prints 600.000    yes
+    chapter output line 216 prints 224.793    yes
+    chapter output line 216 prints 75.0413    yes
+    chapter output line 217 prints 89.868     yes
+    chapter output line 217 prints 239.868    yes
+    chapter output line 219 prints 1333.333   yes
+    chapter output line 219 prints 506.667    yes
+    chapter output line 220 prints 560.000    yes
+    chapter output line 221 prints 4.11121    yes
+    chapter output line 221 prints 1600.000   yes
+    chapter output line 221 prints 2114.270   yes
+    chapter output line 221 prints 514.270    yes
+    chapter output line 222 prints 77.140     yes
+    chapter output line 222 prints 317.140    yes
+    chapter output line 223 prints 222.650    yes
+    chapter output line 223 prints 5828.96    yes
+    chapter output line 223 prints 5733.41    yes
+    chapter output line 224 prints 0.3877     yes
+    chapter output line 225 prints 0.2585     yes
+    chapter output line 226 prints 459.025    yes
+    chapter output line 226 prints 8652.42    yes
+    chapter output line 226 prints 8510.57    yes
+    chapter output line 227 prints 0.4147     yes
+    chapter output line 229 prints 40.000000  yes
+    chapter output line 229 prints 400.000000 yes
+    48 of 48 cited values print the same digits in the chapter output
+end of output
