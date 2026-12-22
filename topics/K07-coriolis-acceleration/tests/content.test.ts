@@ -3,11 +3,13 @@ import { items, solved } from '../content';
 import { markAll } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
+import ref from './reference.json';
 
 const num = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id === id)!; if (f.kind !== 'number') throw new Error('not a number'); return f.expected; };
 const ans = (p: Problem, id: string) => (p.fields.find((x) => x.id === id) as unknown as { answer: number }).answer;
 const byId = (list: readonly Problem[], id: string) => list.find((p) => p.id === id)!;
-// Right-hand sides are the values printed in the topic SSOT (3.3, 3.4; fixtures K07-F10 to K07-F13), computed by the independent reference script.
+// Literal right-hand sides are the values printed in the topic SSOT (3.3, 3.4; fixtures K07-F10 to K07-F13). Full-precision checks use reference.json
+// (chapters/CH02-kinematics/reference/shaper_fixtures.py), never the production model.
 describe('K07 solved problems against the SSOT values', () => {
   it('has the four problems of the SSOT', () => { expect(solved.map((p) => p.id)).toEqual(['K07-W1', 'K07-W2', 'K07-P1', 'K07-P2']); });
   it('W1 (K07-F10): Coriolis 0.369, toward O 0.213, along path +0.277, slide -0.533, α_L +1.05, ram 0.239 cutting', () => {
@@ -23,11 +25,36 @@ describe('K07 solved problems against the SSOT values', () => {
     expect(num(p, 'alpha')).toBeCloseTo(-12.3, 1); expect(num(p, 'ram')).toBeCloseTo(3.72, 2); expect(ans(p, 'ramDir')).toBe(1);
   });
   it('P2 (K07-F13): Coriolis 2.40, toward the pivot 2.25, counter-clockwise side', () => { const p = byId(solved, 'K07-P2'); expect(num(p, 'cor')).toBeCloseTo(2.4, 12); expect(num(p, 'toward')).toBeCloseTo(2.25, 12); expect(ans(p, 'side')).toBe(2); });
-  it('the printed answers are marked right', () => {
-    for (const p of solved) { const v = p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : String(f.answer))); expect(markAll(v, p.fields).allRight, p.id).toBe(true); }
+  it('the answers printed in the SSOT (3.3 and fixtures K07-F10 to K07-F13) are marked right; a Coriolis part with its sign reversed or 10 percent high is marked wrong', () => {
+    // shaper field order: Coriolis, lever point toward O, along its path, slide acceleration (away from the pivot positive), α_L, ram size,
+    // ram direction (0 leftward, 1 rightward); the plain arm: Coriolis size, part toward the pivot, side (2 = across the arm, counter-clockwise side)
+    const printed: Record<string, string[]> = {
+      'K07-W1': ['0.369', '0.213', '0.277', '-0.533', '1.05', '0.239', '0'],
+      'K07-W2': ['0.42', '0.321', '0.444', '-1', '1.43', '0.497', '0'],
+      'K07-P1': ['1.12', '0.522', '-2.53', '1.83', '-12.3', '3.72', '1'],
+      'K07-P2': ['2.40', '2.25', '2']
+    };
+    for (const p of solved) {
+      const v = printed[p.id]!;
+      expect(p.fields.map((f) => f.id), p.id).toEqual(p.id === 'K07-P2' ? ['cor', 'toward', 'side'] : ['cor', 'n', 'path', 'slide', 'alpha', 'ram', 'ramDir']);
+      expect(markAll(v, p.fields).allRight, p.id).toBe(true);
+      const high = [...v]; high[0] = String(Number(v[0]) * 1.1); expect(markAll(high, p.fields).marks[0], p.id).toBe('wrong');
+      if (p.id !== 'K07-P2') { const flipped = [...v]; flipped[0] = String(-Number(v[0])); expect(markAll(flipped, p.fields).marks[0], p.id).toBe('wrong'); }
+    }
+    expect((byId(solved, 'K07-P2').fields[2] as unknown as { options: string[] }).options[2]).toBe('Across the arm, on its counter-clockwise side');
+  });
+  it('W1, W2 and P1 equal the reference cases (K07-F10 to K07-F12) to 1e-9 of r ω²', () => {
+    const rows: [string, { dMm: number; rMm: number; LMm: number; rodMm: number }, number, number][] = [
+      ['K07-W1', { dMm: 200, rMm: 100, LMm: 180, rodMm: 270 }, 30, Math.PI], ['K07-W2', { dMm: 240, rMm: 90, LMm: 300, rodMm: 400 }, 45, (40 * 2 * Math.PI) / 60], ['K07-P1', { dMm: 300, rMm: 120, LMm: 300, rodMm: 420 }, 240, 4]];
+    for (const [id, rig, deg, w] of rows) {
+      const e = ref.cases.find((c) => JSON.stringify(c.rig) === JSON.stringify(rig) && c.degrees === deg && Math.abs(c.omega - w) < 1e-12)!.expected, p = byId(solved, id), acc = (rig.rMm / 1000) * w * w;
+      const near = (a: number, b: number, natural: number) => expect(Math.abs(a - b), id).toBeLessThanOrEqual(1e-9 * natural);
+      near(num(p, 'cor'), e.coriolis, acc); near(num(p, 'n'), e.towardO, acc); near(num(p, 'path'), e.path, acc); near(num(p, 'slide'), e.slide, acc); near(num(p, 'alpha'), e.alphaL, w * w); near(num(p, 'ram'), Math.abs(e.aR), acc);
+      expect(ans(p, 'ramDir'), id).toBe(e.aR < 0 ? 0 : 1);
+    }
   });
   it('worked examples: two methods, one or two sentences a step, each 22 words or fewer', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(3); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(26); } }
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(22); } }
     expect(byId(solved, 'K07-W1').methods![1]!.steps[0]).toBe('Change the speed first: ω = 30 × 2π / 60 = 3.14 rad/s.');
   });
 });
@@ -41,5 +68,11 @@ describe('K07 assessment items against the SSOT answers', () => {
     const p = byId(items, 'K07-T5'); expect(num(p, 'cor')).toBeCloseTo(0.338, 3); expect(num(p, 'n')).toBeCloseTo(0.297, 3); expect(num(p, 'path')).toBeCloseTo(0.357, 3); expect(num(p, 'slide')).toBeCloseTo(-0.923, 3); expect(num(p, 'alpha')).toBeCloseTo(1.25, 2); expect(num(p, 'ram')).toBeCloseTo(0.289, 3); expect(ans(p, 'ramDir')).toBe(0);
   });
   it('T6: Coriolis 0.705, α_L -12', () => { const p = byId(items, 'K07-T6'); expect(num(p, 'cor')).toBeCloseTo(0.705, 3); expect(num(p, 'alpha')).toBeCloseTo(-12, 0); });
-  it('each sentence of a prompt and a slip is 40 words or fewer', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(40); });
+  it('T5 and T6 equal the reference cases to 1e-9 of r ω²', () => {
+    for (const [id, rig, deg, w] of [['K07-T5', { dMm: 220, rMm: 80, LMm: 200, rodMm: 300 }, 50, (40 * 2 * Math.PI) / 60], ['K07-T6', { dMm: 180, rMm: 90, LMm: 160, rodMm: 240 }, 250, 3]] as const) {
+      const e = ref.cases.find((c) => JSON.stringify(c.rig) === JSON.stringify(rig) && c.degrees === deg && Math.abs(c.omega - w) < 1e-12)!.expected, p = byId(items, id), acc = (rig.rMm / 1000) * w * w;
+      expect(Math.abs(num(p, 'cor') - e.coriolis), id).toBeLessThanOrEqual(1e-9 * acc); expect(Math.abs(num(p, 'alpha') - e.alphaL), id).toBeLessThanOrEqual(1e-9 * w * w);
+    }
+  });
+  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
 });
