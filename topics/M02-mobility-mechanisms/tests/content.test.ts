@@ -113,7 +113,9 @@ describe('M02 marking', () => {
       p.fields.forEach((f, i) => {
         const values = rightValues(p).map((v, k) => (k !== i ? v : f.kind === 'number' ? String(f.expected + 1) : String((f.answer + 1) % f.options.length)));
         const said = adviceFor(p, markAll(values, p.fields));
-        expect(said).toBe(`Not yet. ${f.label}: ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
+        // A label that is itself a question keeps its question mark and gets no colon after it.
+        expect(said).toBe(`Not yet. ${f.label}${/\?$/.test(f.label) ? '' : ':'} ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
+        expect(said).not.toMatch(/[?.!:]:/);
         if (f.kind === 'choice') expect(said).not.toContain(f.options[f.answer]!);
       });
       const typed = rightValues(p).map((v, k) => (k === 0 ? 'four' : v));
@@ -134,6 +136,11 @@ describe('M02 marking', () => {
   });
   it('an assessment hint does not say which kind a joint of the question is: sorting the joints is the task', () => {
     for (const p of items) expect(p.hint, p.id).not.toMatch(/\b(is|are) (a|an|the|its own)? ?(contact|slide|pin) joints?\b|\bown (slide|pin|contact) joint\b/i);
+  });
+  it('feedback on a choice whose label is a question reads as two sentences, with no colon after the question mark', () => {
+    const p = solved.find((x) => x.id === 'M02-P007')!, i = p.fields.findIndex((f) => f.id === 'free'), f = p.fields[i]!;
+    const values = rightValues(p).map((v, k) => (k === i && f.kind === 'choice' ? String((f.answer + 1) % f.options.length) : v));
+    expect(adviceFor(p, markAll(values, p.fields))).toBe('Not yet. Which part can move? The track keeps the centre of the disk at one height. Ask what that does to the arm.');
   });
   it('a hint or a slip never states the mobility or the full count of its own problem', () => {
     for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips)]) {
