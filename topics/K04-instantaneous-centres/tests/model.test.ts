@@ -4,7 +4,7 @@ import { centreCount, engineCentres, fourBarCentres, meet, wheelAt, wheelVelocit
 import { velocitiesAt as slider } from '../../K02-slider-crank-velocity/model';
 import { velocitiesAt as fourbar } from '../../K01-relative-velocity-four-bar/model';
 import { armPerHandle, toggleAt } from '../../M07-special-linkages/model';
-import { DIMS, OVER, perDegree } from '../../M07-special-linkages/station';
+import type { ToggleDims } from '../../M07-special-linkages/model';
 
 const DEG = Math.PI / 180;
 const tol = (natural: number) => Math.max(ref.tolerance.relative * natural, ref.tolerance.floor);
@@ -99,14 +99,18 @@ describe('K04 geometry and counting (F13)', () => {
 // says equals M07 armPerHandle to four decimals. This test checks that part against the chapter reference output and pins that K04 itself has no
 // clamp model; it does not settle where the clamp centres belong.
 describe('K04 toggle clamp fixtures (F8 to F12): no K04 implementation; the M07 ratio against the reference (open for the owner)', () => {
+  // The clamp of the chapter reference script (ch02_reference.py, TOG): pivots, links and jaw in metres; the handle angle H is 5 degrees over the model
+  // angle, so the links are in line at H = 5. The jaw moves |ratio| x jaw x (1 degree in radians) per handle degree, the formula of the script.
+  const CLAMP: ToggleDims = { A: [0.083, 0.02], a: 0.032, b: 0.081, c: [0.03, -0.02], jaw: 0.105 }, OVER = 5;
+  const ratioAt = (H: number) => armPerHandle(CLAMP, toggleAt(CLAMP, (H - OVER) * DEG));
+  const jawPerDegree = (H: number) => Math.abs(ratioAt(H) ?? 0) * CLAMP.jaw * DEG * 1000;
   // chapters/CH02-kinematics/reference/ch02_reference_output.txt, "[K04 clamp]" rows: handle angle, arm/handle speed ratio, jaw mm per handle degree
   const rows: [string, number, number, number][] = [['K04-F8', 100, -0.7061, 1.294], ['K04-F9', 55, -1.182, 2.166], ['K04-F10', 15, -0.4363, 0.8], ['K04-F11', 6, -0.0396, 0.072]];
   for (const [id, H, ratio, jaw] of rows) it(`${id}, handle ${H} degrees: M07 armPerHandle gives ${ratio} and the jaw ${jaw} mm per handle degree, the ratio to the four decimals of the reference and the jaw to its three`, () => {
-    const r = armPerHandle(DIMS, toggleAt(DIMS, (H - OVER) * DEG))!;
-    expect(Math.abs(r - ratio)).toBeLessThanOrEqual(5e-5); expect(Math.abs(perDegree(H) - jaw)).toBeLessThanOrEqual(5e-4);
+    expect(Math.abs(ratioAt(H)! - ratio)).toBeLessThanOrEqual(5e-5); expect(Math.abs(jawPerDegree(H) - jaw)).toBeLessThanOrEqual(5e-4);
   });
   it('K04-F12, handle 5 degrees (the links in line): the ratio and the jaw travel are zero', () => {
-    expect(Math.abs(armPerHandle(DIMS, toggleAt(DIMS, 0))!)).toBeLessThanOrEqual(1e-12); expect(perDegree(OVER)).toBeLessThanOrEqual(1e-12);
+    expect(Math.abs(ratioAt(OVER)!)).toBeLessThanOrEqual(1e-12); expect(jawPerDegree(OVER)).toBeLessThanOrEqual(1e-12);
   });
   it('the K04 model exports no toggle clamp function: the crossing-point values of F8 to F12 have no implementation to test', async () => {
     const k04 = await import('../model');

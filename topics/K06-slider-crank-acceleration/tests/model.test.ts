@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
 import { accelerationsAt, shortFormulaAccel, worstShortFormulaError, zeroAcceleration } from '../model';
 import { peakPistonSpeed, velocitiesAt } from '../../K02-slider-crank-velocity/model';
-import k02ref from '../../K02-slider-crank-velocity/tests/reference.json';
 
 const tol = (natural: number) => Math.max(ref.tolerance.relative * natural, ref.tolerance.floor);
 const near = (a: number, b: number, natural: number) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol(natural));
@@ -59,14 +58,13 @@ describe('K06 stops and zero (F4, F8 to F11, F19)', () => {
       printed(ext, e); printed(fold, f); printed(ext / 9.80665, ge); printed(fold / 9.80665, gf);
     }
   });
-  it('the acceleration is zero at 75.1356 degrees, within 1e-6 rad of the greatest piston speed of K02, model and reference (F4, F19)', () => {
+  it('the acceleration is zero at 75.1356 degrees, within 1e-6 rad of the greatest piston speed of the K02 model, which is at the printed 75.1356 degrees (F4, F19)', () => {
     const z = zeroAcceleration(40, 140, 100)!;
     expect(Math.abs(z - ref.zero.thetaRad)).toBeLessThan(1e-9); expect(z / DEG).toBeCloseTo(75.1356, 4);
     near(accelerationsAt(40, 140, z, 100).aB![0], 0, 0.04 * 100 * 100);
-    // F19: the K02 speed peak, from the K02 model and from the K02 reference fixture K02-F8 (given on the other half of the turn)
-    const f8 = k02ref.peaks.find((p) => p.id === 'K02-F8')!;
-    expect(Math.abs(z - peakPistonSpeed(40, 140, 100)!.theta)).toBeLessThan(1e-6);
-    expect(Math.abs(z - (2 * Math.PI - f8.thetaRad))).toBeLessThan(1e-6);
+    // F19: the zero coincides with the speed peak of the K02 model to 1e-6 rad, and that peak is at the 75.1356 degrees topic SSOT 5.1 prints
+    const peak = peakPistonSpeed(40, 140, 100)!.theta;
+    expect(Math.abs(z - peak)).toBeLessThan(1e-6); expect(peak / DEG).toBeCloseTo(75.1356, 4);
   });
   it('the short formula at the zero is 3.37 m/s2, and at 90 degrees it is 114 against the exact 119 (F4, F5)', () => {
     expect(Math.abs(shortFormulaAccel(40, 140, ref.zero.thetaRad, 100))).toBeCloseTo(3.37, 2);
