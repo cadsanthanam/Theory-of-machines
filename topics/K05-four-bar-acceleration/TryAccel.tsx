@@ -78,13 +78,13 @@ export function TryAccel() {
           <div><dt>Part toward the pivot O4</dt><dd data-testid="vel-aBn">{valid ? formatAccel(lengthOf(a.aBn!)) + ' m/s²' : 'no value'}</dd></div>
           <div><dt>Part along the path</dt><dd data-testid="vel-aBt">{valid ? formatAccel(lengthOf(a.aBt!)) + ' m/s²' : 'no value'}</dd></div>
           <div><dt>Acceleration of B (the sum)</dt><dd data-testid="vel-aB">{valid ? formatAccel(lengthOf(a.aB!)) + ' m/s²' : 'no value'}</dd></div>
-          <div><dt>Turning acceleration of the coupler (counter-clockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
-          <div><dt>Turning acceleration of the rocker (counter-clockwise +)</dt><dd data-testid="vel-alpha4">{valid ? signed(a.alpha4, 'rad/s²') : 'no value'}</dd></div>
+          <div><dt>Angular acceleration of the coupler (anticlockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
+          <div><dt>Angular acceleration of the rocker (anticlockwise +)</dt><dd data-testid="vel-alpha4">{valid ? signed(a.alpha4, 'rad/s²') : 'no value'}</dd></div>
         </> : null}
       </dl>
       <p data-testid="vel-equation">{step === 1 ? <>a<sub>A</sub> = ω² × O<sub>2</sub>A, toward O<sub>2</sub>. Double the speed and every acceleration is four times as large.</>
         : <>a<sub>B</sub> = ω<sub>4</sub>² × O<sub>4</sub>B toward O<sub>4</sub>, plus α<sub>4</sub> × O<sub>4</sub>B along the path.</>}</p>
-      <p data-testid="vel-hidden">Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {omega} rad/s counter-clockwise, steady. Open assembly, rocker above the frame line.</p>
+      <p data-testid="vel-hidden">Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {omega} rad/s anticlockwise, steady. Open assembly, rocker above the frame line.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;
