@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes tests/content-reference.json: the numbers of the G01 written sections and design tasks, found without the application model.
 
-The pairs are restated here from the topic SSOT (sections 3.4 and 3.5). Sizes and speeds come from the chapter reference
+The pairs are restated here from the topic SSOT (sections 3.3 and 3.4). Sizes and speeds come from the chapter reference
 (g01_pair, and g01_pair_kinematic as a second method); design answers come from a search in exact fractions.
 Run (from the repository root):  py topics/G01-gear-terminology-ratio/reference/make_content_reference.py
 """

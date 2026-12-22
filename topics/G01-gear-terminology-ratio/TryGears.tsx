@@ -1,4 +1,4 @@
-// G01 Experiment "Two wheels, one ratio" (topic SSOT section 3.3): one stage and three activities. Every number comes from model.ts through
+// G01 Experiment "Two wheels, one ratio" (topic SSOT section 3.2): one stage and three activities. Every number comes from model.ts through
 // view.ts; this file holds the inputs, times the animation and shows the sentences. It solves nothing.
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
