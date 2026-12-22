@@ -1,0 +1,386 @@
+Cams family reference run (ch04_reference.py). Lengths in mm, angles in degrees, rates in SI, unless stated.
+====================================================================================================
+Starter hand-checks (topics/C0x-*/SSOT.md, section 5), recomputed here
+  C01 base 30 mm, roller 5 mm, in line, zero lift: pitch-curve radius 35.000000 mm (starter 35 mm)
+  C02 SHM h=.02 beta=pi w=10 u=.5: s=0.010000 m, v=0.100000 m/s (difference check 0.100000), a=+0.000000 m/s2 (starter .01, .1, 0)
+  C03 in-line knife edge, base 30 mm: profile radius on the low dwell 30.000000 mm (starter 30 mm); on a dwell at full lift it is base + lift (here 50.000000 mm)
+  C04 P=(.08,0) L=.03 psi=pi theta=0: roller centre (0.050000, 0.000000) m (starter (.05, 0))
+  C05 circle of radius 40 mm: starter's curvature formula gives 25.000000 per m (starter 25);
+      offset 5 mm inward: radius 35.000000 mm (starter 35 mm), and that 35 mm circle has curvature 28.571429 per m
+  C03 starter formula tan(phi) = s'/(Rp + s) for an in-line roller: largest difference from the numeric normal 4.53e-11 rad
+====================================================================================================
+C02 motion laws on the unit rise: closed form (A) against differences and integrals (B)
+  UV   uniform velocity                      peak f' 1.000000  peak |f''| 0.000000  peak finite |f'''| 0.000000
+       f''(0+) = +0.000000, f''(1-) = +0.000000; velocity steps at both ends: acceleration is infinite there (an impulse), not a finite number
+  SHM  simple harmonic                       peak f' 1.570796  peak |f''| 4.934802  peak finite |f'''| 15.503138
+       f''(0+) = +4.934802, f''(1-) = -4.934802; acceleration steps at both ends: jerk is infinite there
+  PAR  uniform acceleration and retardation  peak f' 2.000000  peak |f''| 4.000000  peak finite |f'''| 0.000000
+       f''(0+) = +4.000000, f''(1-) = -4.000000; acceleration steps at both ends and at mid-rise: jerk is infinite at three places
+  CYC  cycloidal                             peak f' 2.000000  peak |f''| 6.283185  peak finite |f'''| 39.478418
+       f''(0+) = +0.000000, f''(1-) = -0.000000; velocity and acceleration are zero at both ends: jerk stays finite everywhere
+  P345 3-4-5 polynomial                      peak f' 1.875000  peak |f''| 5.773503  peak finite |f'''| 60.000000
+       f''(0+) = +0.000000, f''(1-) = -0.000000; velocity and acceleration are zero at both ends: jerk steps (finite) at both ends
+  3-4-5 polynomial: peak f'' at u = (3 - sqrt 3)/6 = 0.211325, value 10/sqrt 3 = 5.773503; f'''(0.5) = -30.0
+====================================================================================================
+C02 preset: lift 20 mm in 120 deg of cam turn at 200 rev/min (the rise takes 0.1000 s)
+  cam speed 20.943951 rad/s; rise time 0.100000 s; h/T = 0.2000 m/s; h/T^2 = 2.0000 m/s2; h/T^3 = 20.00 m/s3
+  law                                   peak v m/s   peak a m/s2   peak finite jerk m/s3   at the joins
+  uniform velocity                          0.2000       0.0000           0.00            velocity steps at both ends: acceleration is infinite there (an impulse), not a finite number
+  simple harmonic                           0.3142       9.8696         310.06            acceleration steps at both ends: jerk is infinite there
+  uniform acceleration and retardation      0.4000       8.0000           0.00            acceleration steps at both ends and at mid-rise: jerk is infinite at three places
+  cycloidal                                 0.4000      12.5664         789.57            velocity and acceleration are zero at both ends: jerk stays finite everywhere
+  3-4-5 polynomial                          0.3750      11.5470        1200.00            velocity and acceleration are zero at both ends: jerk steps (finite) at both ends
+  values on the rise at 30, 60 and 90 deg (s mm, v m/s, a m/s2, jerk m/s3):
+    UV    30 deg: 5.0000, 0.2000, +0.0000, +0.00 | 60 deg: 10.0000, 0.2000, +0.0000, +0.00 | 90 deg: 15.0000, 0.2000, +0.0000, +0.00
+    SHM   30 deg: 2.9289, 0.2221, +6.9789, -219.25 | 60 deg: 10.0000, 0.3142, +0.0000, -310.06 | 90 deg: 17.0711, 0.2221, -6.9789, -219.25
+    PAR   30 deg: 2.5000, 0.2000, +8.0000, +0.00 | 60 deg: 10.0000, 0.4000, -8.0000, +0.00 | 90 deg: 17.5000, 0.2000, -8.0000, +0.00
+    CYC   30 deg: 1.8169, 0.2000, +12.5664, +0.00 | 60 deg: 10.0000, 0.4000, +0.0000, -789.57 | 90 deg: 18.1831, 0.2000, -12.5664, -0.00
+    P345  30 deg: 2.0703, 0.2109, +11.2500, -150.00 | 60 deg: 10.0000, 0.3750, +0.0000, -600.00 | 90 deg: 17.9297, 0.2109, -11.2500, -150.00
+  steps of acceleration where the rise meets a dwell (the reason for the infinite jerk):
+    SHM  step of 9.8696 m/s2 at the start and at the end of the rise
+    PAR  step of 8.0000 m/s2 at the start and at the end of the rise
+    UV   step of velocity 0.2000 m/s at the start and at the end: acceleration is not a finite number there
+  whole chapter cam at 200 rev/min (rise 120 SHM, return 90 SHM):
+    return time 0.0750 s; peak return speed 0.4189 m/s; peak return acceleration 17.5460 m/s2
+    standard gravity for comparison of size only: 9.80665 m/s2
+  C02 cases
+    C02-W1 SHM, lift 30 mm in 150 deg at 240 rev/min (25.1327 rad/s, rise time 0.104167 s):
+      at 50 deg: s 7.5000 mm, v 0.3918 m/s, a 6.8219 m/s2; peak v 0.4524 m/s, peak a 13.6437 m/s2
+    C02-W2 uniform acceleration and retardation, lift 36 mm in 90 deg at 15 rad/s (rise time 0.104720 s):
+      at 30 deg: s 8.0000 mm, v 0.4584 m/s, a +13.1312 m/s2
+      at 60 deg: s 28.0000 mm, v 0.4584 m/s, a -13.1312 m/s2
+      peak v 0.6875 m/s at 45 deg; a = +/- 13.1312 m/s2
+    C02-P1 cycloidal, lift 25 mm in 100 deg at 300 rev/min (31.4159 rad/s, rise time 0.055556 s):
+      at 25 deg: s 2.2711 mm, v 0.4500 m/s, a 50.8938 m/s2; peak v 0.9000 m/s, peak a 50.8938 m/s2, peak jerk 5756.0 m/s3
+    C02-P2 lift 16 mm at 12 rad/s; rise 90 (SHM), dwell 45, return 135 (uniform acc. and ret.), dwell 90:
+      at 60 deg: s 12.0000 mm, v +0.1663 m/s, a -2.3040 m/s2
+      at 120 deg: s 16.0000 mm, v +0.0000 m/s, a +0.0000 m/s2
+      at 180 deg: s 12.4444 mm, v -0.1086 m/s, a -1.6600 m/s2
+      at 240 deg: s 1.5802 mm, v -0.0724 m/s, a +1.6600 m/s2
+      rise time 0.130900 s, return time 0.196350 s; peak rise v 0.1920 m/s, a 4.6080 m/s2; peak return v 0.1630 m/s, a 1.6600 m/s2
+====================================================================================================
+C01 preset: circular disc cam, radius 40 mm, turning about a point 10 mm from its centre; roller 10 mm
+  base circle radius R - ecc = 30.000 mm; prime circle radius (roller) = 40.000 mm; lift = 2 ecc = 20.000 mm
+  pitch curve of the roller follower: a circle of radius R + Rr = 50.000 mm about the disc centre
+  displacement above the lowest position, in-line follower (mm):
+    cam angle   knife edge    roller 10    flat face
+          0       0.0000       0.0000       0.0000
+         30       1.0260       1.0891       1.3397
+         60       4.0512       4.2443       5.0000
+         90       8.7298       8.9898      10.0000
+        120      14.0512      14.2443      15.0000
+        150      18.3465      18.4096      18.6603
+        180      20.0000      20.0000      20.0000
+        210      18.3465      18.4096      18.6603
+        240      14.0512      14.2443      15.0000
+        270       8.7298       8.9898      10.0000
+        300       4.0512       4.2443       5.0000
+        330       1.0260       1.0891       1.3397
+        360       0.0000       0.0000       0.0000
+  largest gap between the flat face and the knife: 1.2702 mm at 90.00 deg
+  largest gap between the flat face and the roller: 1.0102 mm at 90.00 deg
+  follower line moved 10 mm to the right (offset e = 10 mm):
+    knife  lowest 28.2843 mm at 340.529 deg, highest 48.9898 mm at 168.463 deg, lift 20.7055 mm, rise takes 187.934 deg
+    roller lowest 38.7298 mm at 345.522 deg, highest 59.1608 mm at 170.406 deg, lift 20.4310 mm, rise takes 184.883 deg
+    flat   lowest 30.0000 mm at 0.000 deg, highest 50.0000 mm at 180.000 deg, lift 20.0000 mm, rise takes 180.000 deg
+  C01 cases
+    C01-W1 disc 40, ecc 10, roller 10, in line: base 30.0, prime 40.0, pitch circle 50.0, lift 20.0 mm;
+      roller displacement at 60 deg = 4.2443 mm
+      roller displacement at 90 deg = 8.9898 mm
+      roller displacement at 120 deg = 14.2443 mm
+    C01-P1 disc 60, ecc 15, roller 12, in line: base 45.000, prime 57.000, pitch circle 72.000, lift 30.000 mm
+      at 90 deg: knife 13.0948 mm, roller 13.4202 mm; flat face at 120 deg: 22.5000 mm
+    C01-P2 disc 50, ecc 12, knife edge offset 15: base 38.000 mm; lowest 34.9142, highest 60.1581, lift 25.2439 mm
+      lowest at 336.750 deg, highest at 165.999 deg: the rise takes 189.249 deg and the return 170.751 deg;
+      in line the lift would be 24.000 mm and both strokes 180 deg; a flat face gives 24.000 mm at any offset
+====================================================================================================
+C03 preset: the chapter cam. Base 30, roller 10 mm, lift 20 mm; rise 0-120 deg (simple harmonic), dwell to 180,
+  return 180-270 deg (simple harmonic), dwell to 360. Cam counter-clockwise, follower in line.
+  [chapter cam, in line] two-method checks at 24 cam angles; drop test against the program: roller 2.5e-12 m, knife edge 8.5e-10 m, flat face 2.1e-13 m
+  [C03-W1 chapter cam, roller in line] base 30.0, roller 10.0, prime 40.0 mm, offset 0.0 mm, start height of the trace point 40.0000 mm
+    cam deg     s mm    s' mm/rad  trace-point radius mm  pressure deg   pitch rho mm
+          0    0.0000     0.0000       40.0000            0.000      91.429
+         30    2.9289    10.6066       42.9289           13.878      62.436
+         60   10.0000    15.0000       50.0000           16.699      48.220
+         90   17.0711    10.6066       57.0711           10.528      44.555
+        120   20.0000     0.0000       60.0000            0.000      60.000
+        150   20.0000     0.0000       60.0000            0.000      60.000
+        180   20.0000    -0.0000       60.0000           -0.000      36.000
+        210   15.0000   -17.3205       55.0000          -17.480      40.578
+        240    5.0000   -17.3205       45.0000          -21.052      64.990
+        270    0.0000     0.0000       40.0000            0.000      40.000
+        300    0.0000     0.0000       40.0000            0.000      40.000
+        330    0.0000     0.0000       40.0000            0.000      40.000
+    largest pressure angle on the rise: 17.024 deg at cam angle 52.31 deg
+    largest pressure angle on the return: 22.208 deg at cam angle 230.77 deg
+    smallest convex radius of the pitch curve: 36.000 mm at 180.00 deg (roller 10.0 mm: profile radius 26.000 mm)
+    least curvature of the pitch curve: +0.0000 per m at 270.00 deg (never hollow)
+  [C03-W1] roller-cam profile points in the cam frame (mm), cam angle measured back from the start line:
+       0 deg: (   0.000,   30.000), radius 30.000
+      30 deg: (  18.688,   27.571), radius 33.307
+      60 deg: (  36.443,   17.722), radius 40.524
+      90 deg: (  47.239,   -1.827), radius 47.275
+     120 deg: (  43.301,  -25.000), radius 50.000
+     150 deg: (  25.000,  -43.301), radius 50.000
+     180 deg: (   0.000,  -50.000), radius 50.000
+     210 deg: ( -20.130,  -40.873), radius 45.561
+     240 deg: ( -29.093,  -20.945), radius 35.848
+     270 deg: ( -30.000,   -0.000), radius 30.000
+     300 deg: ( -25.981,   15.000), radius 30.000
+     330 deg: ( -15.000,   25.981), radius 30.000
+  [C03-W2 chapter cam, flat face] flat-face follower on the same program, base 30.0 mm
+    cam deg     s mm   contact offset s' mm   profile radius Rb + s + s'' mm
+          0    0.0000        0.0000             52.5000
+         30    2.9289       10.6066             48.8388
+         60   10.0000       15.0000             40.0000
+         90   17.0711       10.6066             31.1612
+        120   20.0000        0.0000             50.0000
+        150   20.0000        0.0000             50.0000
+        180   20.0000       -0.0000             10.0000
+        210   15.0000      -17.3205             25.0000
+        240    5.0000      -17.3205             55.0000
+        270    0.0000        0.0000             30.0000
+        300    0.0000        0.0000             30.0000
+        330    0.0000        0.0000             30.0000
+    contact travels 15.0000 mm to the right (rise) and 20.0000 mm to the left (return): face at least 35.0000 mm
+    smallest s + s'' = -20.0000 mm, so the profile radius is at least 10.0000 mm; base must exceed 20.0000 mm
+  [knife edge on the chapter program, base 30] the profile is the pitch curve; pressure angle:
+    largest on the rise: 21.171 deg at 50.35 deg
+    largest on the return: 27.312 deg at 232.24 deg
+  offset on the chapter roller cam (cam counter-clockwise; e > 0 is a follower line right of the centre):
+    e = -10 mm: largest pressure angle on the rise 28.004 deg, on the return 14.478 deg; start height 38.7298 mm
+    e =  -5 mm: largest pressure angle on the rise 22.480 deg, on the return 17.045 deg; start height 39.6863 mm
+    e =  +0 mm: largest pressure angle on the rise 17.024 deg, on the return 22.208 deg; start height 40.0000 mm
+    e =  +5 mm: largest pressure angle on the rise 11.533 deg, on the return 27.310 deg; start height 39.6863 mm
+    e = +10 mm: largest pressure angle on the rise 14.478 deg, on the return 32.452 deg; start height 38.7298 mm
+  [chapter cam, offset 10] two-method checks at 24 cam angles; drop test against the program: roller 4.7e-12 m, knife edge 1.0e-09 m, flat face 2.1e-13 m
+  [C03-P1] two-method checks at 24 cam angles; drop test against the program: roller 7.5e-12 m, knife edge 1.1e-09 m, flat face 8.7e-14 m
+  [C03-P1 base 25, roller 8, offset 8, lift 30; rise 150 (uniform acc. and ret.), dwell 30, return 120 (SHM), dwell 60] base 25.0, roller 8.0, prime 33.0 mm, offset 8.0 mm, start height of the trace point 32.0156 mm
+    cam deg     s mm    s' mm/rad  trace-point radius mm  pressure deg   pitch rho mm
+          0    0.0000     0.0000       33.0000          -14.030      68.003
+         30    2.4000     9.1673       35.3332            1.943      68.750
+         60    9.6000    18.3346       42.3776           13.946      60.669
+         90   20.4000    18.3346       53.0226           11.154      38.493
+        120   27.6000     9.1673       60.1500            1.122      45.988
+        150   30.0000     0.0000       62.5295           -7.351      62.529
+        180   30.0000    -0.0000       62.5295           -7.351      40.728
+        210   25.6066   -15.9099       58.1749          -22.536      42.993
+        240   15.0000   -22.5000       47.6914          -32.972      45.993
+        270    4.3934   -15.9099       37.2776          -33.293      58.661
+        300    0.0000     0.0000       33.0000          -14.030      33.000
+        330    0.0000     0.0000       33.0000          -14.030      33.000
+    largest pressure angle on the rise: 17.605 deg at cam angle 75.00 deg
+    largest pressure angle on the return: 34.915 deg at cam angle 256.64 deg
+    smallest convex radius of the pitch curve: 33.000 mm at 300.08 deg (roller 8.0 mm: profile radius 25.000 mm)
+    least curvature of the pitch curve: +0.2358 per m at 300.00 deg (never hollow)
+  [C03-P2 knife edge in line, base 20, lift 25; rise 90 (uniform velocity), dwell 90, return 120 (SHM), dwell 60]
+    cam deg     s mm   profile radius mm   pressure deg
+          0    0.0000       20.0000        38.512
+         30    8.3333       28.3333        29.324
+         60   16.6667       36.6667        23.464
+         90   25.0000       45.0000         0.000
+        120   25.0000       45.0000         0.000
+        150   25.0000       45.0000         0.000
+        180   25.0000       45.0000        -0.000
+        210   21.3388       41.3388       -17.782
+        240   12.5000       32.5000       -29.982
+        270    3.6612       23.6612       -29.264
+        300    0.0000       20.0000         0.000
+        330    0.0000       20.0000         0.000
+    just before 90 deg (end of the uniform rise): pressure angle 19.478 deg
+    largest on the rise: 38.512 deg at 0.00 deg
+    largest on the return: 32.005 deg at 255.08 deg
+====================================================================================================
+C04 preset: swinging roller follower on the chapter program. Pivot 85 mm left of the cam centre, arm 75 mm,
+  base 30, roller 10 mm (prime 40 mm), swing 15 deg, same angles and law as the chapter cam.
+  [C04-W1] two-method checks done at 24 cam angles
+  [C04-W1] pivot (-85.0, 0) mm, arm 75.0 mm, base 30.0, roller 10.0, prime 40.0 mm, swing 15.000 deg
+    start: arm direction 28.0725 deg, roller centre (-18.8235, 35.2941) mm, angle O-C-P = 90.000 deg
+    cam deg  swing deg  arm deg  roller centre mm        radius mm  pressure deg  pitch rho mm
+          0     0.0000   28.072  ( -18.824,   35.294)    40.0000         0.000      89.332
+         30     2.1967   30.269  ( -20.225,   37.805)    42.8748       -11.638      63.248
+         60     7.5000   35.572  ( -23.996,   43.630)    49.7936       -10.162      48.231
+         90    12.8033   40.876  ( -28.290,   49.082)    56.6510         0.325      43.463
+        120    15.0000   43.072  ( -30.213,   51.219)    59.4664        12.537      59.466
+        150    15.0000   43.072  ( -30.213,   51.219)    59.4664        12.537      59.466
+        180    15.0000   43.072  ( -30.213,   51.219)    59.4664        12.537      36.158
+        210    11.2500   39.322  ( -26.981,   47.526)    54.6508        25.981      41.407
+        240     3.7500   31.822  ( -21.274,   39.547)    44.9055        23.814      60.839
+        270     0.0000   28.072  ( -18.824,   35.294)    40.0000         0.000      40.000
+        300     0.0000   28.072  ( -18.824,   35.294)    40.0000         0.000      40.000
+        330     0.0000   28.072  ( -18.824,   35.294)    40.0000         0.000      40.000
+    largest pressure angle on the rise: 12.556 deg at cam angle 41.00 deg
+    largest pressure angle on the return: 27.359 deg at cam angle 222.16 deg
+    smallest convex radius of the pitch curve: 36.158 mm at 180.00 deg (profile radius 26.158 mm)
+    full swing: roller centre radius 59.4664 mm (radial gain 19.4664 mm); arc travelled L x swing = 19.6350 mm
+    40-75-85 is a right triangle (7225.0 = 7225.0): at the start the arm is at right angles to the line O-C
+  [C04-W1] cam profile points in the cam frame (mm):
+       0 deg: ( -14.118,   26.471), radius 30.000
+      30 deg: (   3.450,   33.068), radius 33.247
+      60 deg: (  23.322,   32.905), radius 40.332
+      90 deg: (  41.483,   21.789), radius 46.857
+     120 deg: (  49.464,    0.462), radius 49.466
+     150 deg: (  43.068,  -24.332), radius 49.466
+     180 deg: (  25.133,  -42.606), radius 49.466
+     210 deg: (   2.469,  -45.069), radius 45.137
+     240 deg: ( -15.732,  -32.039), radius 35.693
+     270 deg: ( -26.471,  -14.118), radius 30.000
+     300 deg: ( -29.983,    1.009), radius 30.000
+     330 deg: ( -25.462,   15.865), radius 30.000
+    cam turned clockwise instead: largest pressure angle on the rise 22.867 deg at 67.57 deg
+    cam turned clockwise instead: largest pressure angle on the return 17.729 deg at 237.28 deg
+  [C04-W2] chapter swing at 200 rev/min (cam 20.9440 rad/s): rise takes 0.1000 s, return 0.0750 s
+    rise   largest follower angular velocity 4.1123 rad/s, angular acceleration 129.193 rad/s2; roller centre 0.3084 m/s, 9.689 m/s2 along its arc
+    return largest follower angular velocity 5.4831 rad/s, angular acceleration 229.676 rad/s2; roller centre 0.4112 m/s, 17.226 m/s2 along its arc
+    at cam angle 60 deg: swing 7.5000 deg, follower 4.1123 rad/s, 0.0000 rad/s2
+  [C04-P1 pivot 120, arm 100, base 35, roller 12, swing 20 deg; rise 150 (cycloidal), dwell 30, return 120 (cycloidal), dwell 60] two-method checks done at 24 cam angles
+  [C04-P1 pivot 120, arm 100, base 35, roller 12, swing 20 deg; rise 150 (cycloidal), dwell 30, return 120 (cycloidal), dwell 60] pivot (-120.0, 0) mm, arm 100.0 mm, base 35.0, roller 12.0, prime 47.0 mm, swing 20.000 deg
+    start: arm direction 22.3881 deg, roller centre (-27.5375, 38.0879) mm, angle O-C-P = 103.479 deg
+    cam deg  swing deg  arm deg  roller centre mm        radius mm  pressure deg  pitch rho mm
+          0     0.0000   22.388  ( -27.537,   38.088)    47.0000       -13.479      47.000
+         30     0.9727   23.361  ( -28.197,   39.652)    48.6557       -22.157     100.193
+         60     6.1290   28.517  ( -32.133,   47.742)    57.5484       -27.293      74.024
+         90    13.8710   36.259  ( -39.365,   59.144)    71.0464       -16.396      56.313
+        120    19.0273   41.415  ( -45.007,   66.151)    80.0101         0.574      57.430
+        150    20.0000   42.388  ( -46.140,   67.415)    81.6928         7.999      81.693
+        180    20.0000   42.388  ( -46.140,   67.415)    81.6928         7.999      81.693
+        210    18.1831   40.571  ( -44.040,   65.039)    78.5471        18.103      49.694
+        240    10.0000   32.388  ( -35.556,   53.565)    64.2920        26.466      56.279
+        270     1.8169   24.205  ( -28.792,   41.000)    50.0997         8.344     803.367
+        300     0.0000   22.388  ( -27.537,   38.088)    47.0000       -13.479      47.000
+        330     0.0000   22.388  ( -27.537,   38.088)    47.0000       -13.479      47.000
+    largest pressure angle on the rise: 27.610 deg at cam angle 54.37 deg
+    largest pressure angle on the return: 26.521 deg at cam angle 238.07 deg
+    smallest convex radius of the pitch curve: 47.000 mm at 300.08 deg (profile radius 35.000 mm)
+    full swing: roller centre radius 81.6928 mm (radial gain 34.6928 mm); arc travelled L x swing = 34.9066 mm
+  [C04-P2] arm 90, pivot distance 110, prime 45 mm, roller centre to travel 24 mm along its arc:
+    swing = 24/90 rad = 0.2667 rad = 15.2789 deg; start arm direction 23.3748 deg; at full swing the roller centre is 68.8293 mm from the cam centre (gain 23.8293 mm)
+====================================================================================================
+C05 preset: the design brief. The chapter cam, but the return must be done in 60 deg (180 to 240 deg).
+  [brief cam] two-method checks at 24 cam angles; drop test against the program: roller 4.8e-12 m, knife edge 9.6e-10 m, flat face 3.5e-03 m (flat face cannot follow: see below)
+  [C05-W1 brief cam, roller in line] base 30.0, roller 10.0, prime 40.0 mm, offset 0.0 mm, start height of the trace point 40.0000 mm
+    cam deg     s mm    s' mm/rad  trace-point radius mm  pressure deg   pitch rho mm
+          0    0.0000     0.0000       40.0000            0.000      91.429
+         30    2.9289    10.6066       42.9289           13.878      62.436
+         60   10.0000    15.0000       50.0000           16.699      48.220
+         90   17.0711    10.6066       57.0711           10.528      44.555
+        120   20.0000     0.0000       60.0000            0.000      60.000
+        150   20.0000     0.0000       60.0000            0.000      60.000
+        180   20.0000    -0.0000       60.0000           -0.000      24.000
+        210   10.0000   -30.0000       50.0000          -30.964      46.105
+        240    0.0000     0.0000       40.0000            0.000      40.000
+        270    0.0000     0.0000       40.0000            0.000      40.000
+        300    0.0000     0.0000       40.0000            0.000      40.000
+        330    0.0000     0.0000       40.0000            0.000      40.000
+    largest pressure angle on the rise: 17.024 deg at cam angle 52.31 deg
+    largest pressure angle on the return: 31.482 deg at cam angle 213.85 deg
+    smallest convex radius of the pitch curve: 24.000 mm at 180.00 deg (roller 10.0 mm: profile radius 14.000 mm)
+    least curvature of the pitch curve: -31.2500 per m at 240.00 deg (hollow there)
+  ways to bring the return below 30 deg:
+    base radius (roller 10)   largest pressure angle rise / return
+        20 mm                 21.171 / 37.761 deg
+        30 mm                 17.024 / 31.482 deg
+        40 mm                 14.227 / 26.889 deg
+        50 mm                 12.216 / 23.413 deg
+        60 mm                 10.702 / 20.705 deg
+    (a) larger cam: prime radius 42.9150 mm, base radius 32.9150 mm gives exactly 30 deg on the return
+    (b) offset: follower line 1.7040 mm left of the centre (e = -1.7040 mm) gives 30 deg on the return;
+        the rise then goes from 17.024 to 18.882 deg
+        e = -15 mm: rise 33.715 deg, return 22.024 deg (on the low dwell itself 22.024 deg)
+        e = -10 mm: rise 28.004 deg, return 22.603 deg (on the low dwell itself 14.478 deg)
+        e =  -5 mm: rise 22.480 deg, return 27.107 deg (on the low dwell itself 7.181 deg)
+        e =  +5 mm: rise 11.533 deg, return 35.816 deg (on the low dwell itself 7.181 deg)
+        e = +10 mm: rise 14.478 deg, return 40.191 deg (on the low dwell itself 14.478 deg)
+        rise and return are equal, 25.034 deg, at e = -7.3256 mm
+    (c) more cam angle: a return over 63.6396 deg gives 30 deg (base 30, in line)
+    (d) another law on the 60 deg return (base 30, in line):
+        SHM   largest return pressure angle 31.482 deg; smallest convex pitch radius 24.000 mm
+        P345  largest return pressure angle 36.098 deg; smallest convex pitch radius 22.137 mm
+        CYC   largest return pressure angle 37.836 deg; smallest convex pitch radius 21.210 mm
+        PAR   largest return pressure angle 37.378 deg; smallest convex pitch radius 27.024 mm
+        UV    largest return pressure angle 25.523 deg; smallest convex pitch radius 37.385 mm
+  undercutting (roller): the pitch curve's smallest convex radius must stay above the roller radius
+    return angle   smallest convex pitch radius   at cam angle   left for the profile (roller 10)
+          90 deg          36.0000 mm           180.00 deg        26.0000 mm
+          60 deg          24.0000 mm           180.00 deg        14.0000 mm
+          45 deg          16.3636 mm           180.00 deg         6.3636 mm
+          40 deg          13.7143 mm           180.00 deg         3.7143 mm
+          35 deg          11.0943 mm           180.00 deg         1.0943 mm
+          30 deg           8.5714 mm           180.00 deg        -1.4286 mm   UNDERCUT
+    the profile comes to a point (pitch radius = roller radius 10 mm) when the return is 32.8634 deg
+    closed form at the nose (s' = 0, s = h): rho = r^2 / (r - s''), r = 60 mm:
+      return 90 deg: s'' = -40.000 mm, rho = 36.0000 mm
+      return 60 deg: s'' = -90.000 mm, rho = 24.0000 mm
+      return 45 deg: s'' = -160.000 mm, rho = 16.3636 mm
+      return 30 deg: s'' = -360.000 mm, rho = 8.5714 mm
+    roller size on the brief cam (base 30): prime radius grows with the roller
+      roller  5 mm: smallest convex pitch radius 20.8621 mm, profile radius 15.8621 mm
+      roller 10 mm: smallest convex pitch radius 24.0000 mm, profile radius 14.0000 mm
+      roller 15 mm: smallest convex pitch radius 27.2581 mm, profile radius 12.2581 mm
+      roller 20 mm: smallest convex pitch radius 30.6250 mm, profile radius 10.6250 mm
+      roller 30 mm: smallest convex pitch radius 37.6471 mm, profile radius 7.6471 mm
+  [C05-W2 brief cam, flat face] flat-face follower on the same program, base 30.0 mm
+    cam deg     s mm   contact offset s' mm   profile radius Rb + s + s'' mm
+          0    0.0000        0.0000             52.5000
+         30    2.9289       10.6066             48.8388
+         60   10.0000       15.0000             40.0000
+         90   17.0711       10.6066             31.1612
+        120   20.0000        0.0000             50.0000
+        150   20.0000        0.0000             50.0000
+        180   20.0000       -0.0000            -40.0000
+        210   10.0000      -30.0000             40.0000
+        240    0.0000        0.0000             30.0000
+        270    0.0000        0.0000             30.0000
+        300    0.0000        0.0000             30.0000
+        330    0.0000        0.0000             30.0000
+    contact travels 15.0000 mm to the right (rise) and 30.0000 mm to the left (return): face at least 45.0000 mm
+    smallest s + s'' = -70.0000 mm, so the profile radius is at least -40.0000 mm; base must exceed 70.0000 mm
+    Rb + s + s'' is negative from 180.00 to 200.00 deg: the drawn profile turns back on itself there
+    drop test of a flat face on that drawn profile: the face is held off the program by up to 3.5410 mm (at 216 deg), between 156 and 230 deg
+    base 70 mm: flat-face drop test agrees with the program to 8.1e-13 m
+    base 75 mm: flat-face drop test agrees with the program to 8.1e-13 m
+  [chapter cam, flat face (for comparison)] flat-face follower on the same program, base 30.0 mm
+    cam deg     s mm   contact offset s' mm   profile radius Rb + s + s'' mm
+    contact travels 15.0000 mm to the right (rise) and 20.0000 mm to the left (return): face at least 35.0000 mm
+    smallest s + s'' = -20.0000 mm, so the profile radius is at least 10.0000 mm; base must exceed 20.0000 mm
+  smoother laws on the chapter rise (lift 20 mm in 0.1 s; base 30, roller 10, in line):
+    law     peak v m/s  peak a m/s2  peak finite jerk m/s3  largest rise pressure angle  smallest convex pitch radius
+    SHM       0.3142      9.8696          310.06              17.024 deg              36.000 mm
+    PAR       0.4000      8.0000            0.00              20.905 deg              32.636 mm
+    CYC       0.4000     12.5664          789.57              21.223 deg              31.611 mm
+    P345      0.3750     11.5470         1200.00              20.031 deg              32.978 mm
+  C05 cases
+    C05-P1 cycloidal rise 25 mm in 100 deg, base 28, roller 9 (prime 37), in line:
+      largest pressure angle 30.726 deg at 44.79 deg; 30 deg needs prime 38.3850 mm, base 29.3850 mm
+      smallest convex pitch radius on that rise 32.7457 mm at 73.14 deg
+    C05-P2 lift 18 mm in 80 deg at 25 rad/s (rise time 0.055851 s):
+      SHM   peak v 0.5063 m/s, peak a 28.4766 m/s2, peak finite jerk 1601.8 m/s3
+      CYC   peak v 0.6446 m/s, peak a 36.2575 m/s2, peak finite jerk 4079.0 m/s3
+      P345  peak v 0.6043 m/s, peak a 33.3163 m/s2, peak finite jerk 6199.3 m/s3
+      step of acceleration at each end of the SHM rise: 28.4766 m/s2
+====================================================================================================
+Largest disagreement between method A and method B, per quantity (relative to its natural scale)
+  7.15e-10  law velocity coefficient f' (closed form vs central difference of f)
+  5.40e-09  law acceleration coefficient f'' (closed form vs central difference of f')
+  2.60e-08  law jerk coefficient f''' (closed form vs central difference of f'')
+  8.27e-15  law displacement f (closed form vs Simpson integral of f')
+  6.88e-14  law velocity f' (closed form vs Simpson integral of f'')
+  6.00e-09  law peak coefficients (closed-form constant vs grid and golden-section search)
+  9.80e-15  C02 displacement in time units (program vs Simpson integral of velocity)
+  6.66e-14  C02 velocity in time units (program vs Simpson integral of acceleration)
+  1.46e-10  C02 velocity in time units (program vs central difference of displacement)
+  4.65e-10  C02 acceleration in time units (program vs central difference of velocity)
+  2.55e-08  C01 disc cam, follower height (closed form vs drop test)
+  3.47e-16  C01 disc cam, lift with offset (closed form vs search over one turn)
+  5.22e-08  C03 follower displacement recovered from the profile (program vs drop test)
+  1.21e-06  C05 flat-face profile radius (|Rb + s + s''| vs circle through three points)
+  9.14e-08  C03 flat-face contact offset (s' vs touching point of the drop test)
+  1.04e-10  C03 pressure angle (formula vs numeric normal of the pitch curve), rad
+  2.33e-07  C05 pitch-curve curvature (closed form vs circle through three points)
+  5.59e-10  C03/C05 largest pressure angle (golden-section vs a 20001-point grid), rad
+  2.05e-10  C04 follower swing recovered from the profile (program vs drop test), rad
+  6.09e-11  C04 pressure angle (vector formula vs numeric normal of the pitch curve), rad
+  1.10e-07  C04 pitch-curve curvature (closed form vs circle through three points)
+  3.08e-16  C04 roller-centre radius (cosine rule vs coordinates)
+  1.73e-16  C05 nose radius of the pitch curve (hand formula vs general curvature)
+  overall largest: 1.21e-06
