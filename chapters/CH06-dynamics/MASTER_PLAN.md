@@ -58,7 +58,7 @@ This document plans the first six Dynamics topics one by one: what each teaches,
 | Catalogue (`TOPICS.md`) | D01 to D03 `N+P/R1`; D04, D05 `N+P/R2`; D06 `N/R2`. Columns give a proposed interaction and a driving task per topic. "Formal syllabus approval pending" |
 | Kinematics D01 needs | Position: `queryAt` of [`topics/M04-single-slider-crank-inversions/model.ts`](../../topics/M04-single-slider-crank-inversions/model.ts). Piston velocity: `velocitiesAt` of [`topics/K02-slider-crank-velocity/model.ts`](../../topics/K02-slider-crank-velocity/model.ts). Piston acceleration: `accelerationsAt` of [`topics/K06-slider-crank-acceleration/model.ts`](../../topics/K06-slider-crank-acceleration/model.ts). All three topics are `draft` with `modelApiVersion: "0.1.0"` |
 | Drawing parts | [`src/shared/kinematics/SliderRig.tsx`](../../src/shared/kinematics/SliderRig.tsx) and `ArrowKit.tsx` draw the slider-crank and its arrows for K02 and K06. No shared plot part exists |
-| Master queue | Q3: `... K06 → D01 → D02 → D03 → K04 ... F06 → D05 → D04 → D06 → D07 ...`. Master W4: "D01 introduces advanced plots and numerical exports". The Chapter 2 SSOT proposes amendment AM-K1 (finish K01 to K07 before D01); the master has not adopted it |
+| Master queue | Q3: `... K06 → D01 → D02 → D03 → K04 ... F06 → D05 → D04 → D06 → D07 ...`. Master Q3, wave W4: "K01 introduces graphical construction, D01 advanced plots and numerical exports". The Chapter 2 SSOT proposes amendment AM-K1 (finish K01 to K07 before D01); the master has not adopted it |
 | Earlier planning notes | `archive/SSOT-v0.1-reference-only.md` section 7.5 holds historical notes for D01 to D06. They are history, not authority (AGENTS.md rule 2). They were read as input and agree with this plan on every point checked (finding H-09) |
 
 ### 2.2 Findings
@@ -82,7 +82,7 @@ This document plans the first six Dynamics topics one by one: what each teaches,
 |---|---|---|
 | `N` | Coverage identified in the lecture notes | Intake under master L4 is **BLOCKED** (notes not available). Each topic's problem types below are `[Memory]` of standard teaching and must be matched to the notes by faculty (FD-1) |
 | `P` | A private prototype exists (D01 to D05) | Not ported and not described. Presets are `[New]`. If the owner wants parity with the prototype, that needs its own intake (DD-9) |
-| `R1` | First-priority group: D01, D02, D03 | Planned first and in full, with the largest fixture sets. "Priority groups, not batch release gates" |
+| `R1` | First-priority group: D01, D02, D03 | Planned first and in full, with the largest fixture sets. "R1/R2/R3 are priority groups, not batch release gates" |
 | `R2` | Core-completion group: D04, D05, D06 | Planned to the same depth, built after R1, each consuming a model API from R1 |
 
 ## 3. One sign convention for the whole chapter
