@@ -252,7 +252,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   touches (not crossings)                                    90.0000 deg
   stored energy at the touch, 90 deg                         +314.159265358979 J
   check work per cycle (closed form / Simpson): A +3769.91118430775  B +3769.91118430775  rel 0.0e+00  tol 1e-10  same
-  F10: a 720 deg cycle (P102)
+  F10: a 720 deg cycle (assessment P102)
   cycle span                                                 720.000000 deg = +12.5663706143592 rad
   work per cycle of the engine curve                         +3769.91118430775 J
   mean torque W / span                                       +300 N m
@@ -370,27 +370,8 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   fluctuation of energy                                      +396.330252753745 J
   coefficient of fluctuation of energy                       +0.140173152939153
 
-  check work per cycle (closed form / Simpson): A +3769.91118430775  B +3769.91118430775  rel 0.0e+00  tol 1e-10  same
-  D02-F17, P102 O1: the 720 deg cycle of F10
-  cycle span                                                 720.000000 deg = +12.5663706143592 rad
-  work per cycle of the engine curve                         +3769.91118430775 J
-  mean torque W / span                                       +300 N m
-  net work per cycle (engine less load)                      +0 J
-  crossings of the load line                                 33.7500, 326.2500 deg
-  check highest stored energy (at the crossings / direct search): A +3229.94994697201  B +3229.94994697201  rel 0.0e+00  tol 1e-12  same
-  check lowest stored energy (at the crossings / direct search): A -88.357293382213  B -88.357293382213  rel 4.3e-18  tol 1e-12  same
-  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +3318.30724035422  B +3318.30724035422  rel 9.6e-16  tol 1e-12  same
-    Simpson fluctuation, grid 3600                           +3318.30724035422 J
-    E = +0.000000 J at    0.0000 deg, net torque -300.000000 N m
-    E = -88.357293 J at   33.7500 deg, net torque +0.000000 N m
-    E = +3229.949947 J at  326.2500 deg, net torque +0.000000 N m
-  highest stored energy (first of equals)                    +3229.949947 J at 326.2500 deg
-  lowest stored energy (first of equals)                     -88.357293 J at 33.7500 deg
-  fluctuation of energy                                      +3318.30724035422 J
-  coefficient of fluctuation of energy                       +0.880208333333333
-
   check work per cycle (closed form / Simpson): A +5654.86677646163  B +5654.86677646162  rel 1.6e-15  tol 1e-10  same
-  D02-F18, P103 O2: engine 900 + 240 sin 2theta against load 900 + 120 sin theta
+  D02-F17, P103 O2: engine 900 + 240 sin 2theta against load 900 + 120 sin theta
   cycle span                                                 360.000000 deg = +6.28318530717959 rad
   work per cycle of the engine curve                         +5654.86677646163 J
   mean torque W / span                                       +900 N m
@@ -410,7 +391,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   coefficient of fluctuation of energy                       +0.0663145596216231
 
   check work per cycle (closed form / Simpson): A +2356.19449019235  B +2356.19449019235  rel 0.0e+00  tol 1e-10  same
-  D02-F19, P104 O2: (0,300) (90,900) (180,300) (270,0) (360,300), load at the mean
+  D02-F18, P104 O2: (0,300) (90,900) (180,300) (270,0) (360,300), load at the mean
   cycle span                                                 360.000000 deg = +6.28318530717959 rad
   work per cycle of the engine curve                         +2356.19449019235 J
   mean torque W / span                                       +375 N m
@@ -429,7 +410,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   coefficient of fluctuation of energy                       +0.30625
 
   check work per cycle (closed form / Simpson): A +11309.7335529233  B +11309.7335529232  rel 8.0e-16  tol 1e-10  same
-  D02-F20, P105 O3: T = 1800 + 600 sin theta - 200 sin 2theta, load at the mean
+  D02-F19, P105 O3: T = 1800 + 600 sin theta - 200 sin 2theta, load at the mean
   cycle span                                                 360.000000 deg = +6.28318530717959 rad
   work per cycle of the engine curve                         +11309.7335529233 J
   mean torque W / span                                       +1800 N m
@@ -447,7 +428,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   coefficient of fluctuation of energy                       +0.106103295394597
 
   check work per cycle (closed form / Simpson): A +5026.54824574367  B +5026.54824574368  rel 1.3e-15  tol 1e-10  same
-  D02-F22, P107 O4: T = 800 + 200 sin 2theta against a steady 1100 N m
+  D02-F21, P107 O4: T = 800 + 200 sin 2theta against a steady 1100 N m
   cycle span                                                 360.000000 deg = +6.28318530717959 rad
   work per cycle of the engine curve                         +5026.54824574367 J
   mean torque W / span                                       +800 N m
@@ -456,7 +437,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   cycle balances?                                            no: fluctuation and coefficient not defined (infeasible)
 
   check work per cycle (closed form / Simpson): A +0  B +1.16665067488317e-13  rel 1.2e-13  tol 1e-10  same
-  D02-F23, P108 O4: T = 300 sin theta, load at the mean (zero)
+  D02-F22, P108 O4: T = 300 sin theta, load at the mean (zero)
   cycle span                                                 360.000000 deg = +6.28318530717959 rad
   work per cycle of the engine curve                         +0 J
   mean torque W / span                                       +0 N m
@@ -492,7 +473,7 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles 
   highest after area / lowest after area                     3 / 2 (of 6; the start is after area 0)
   if the angle scale were left in degrees                    410000 (wrong by 57.2958)
 
-  D02-F21, P106 O3: +240 -380 +310 -120 +150 -200 mm2; 1 mm = 500 N m, 1 mm = 6 deg
+  D02-F20, P106 O3: +240 -380 +310 -120 +150 -200 mm2; 1 mm = 500 N m, 1 mm = 6 deg
   running totals at the crossings                            +0, +240, -140, +170, +50, +200, +0 mm2
   closes to                                                  +0 mm2 (accepted within 0.5 mm2 per area: yes)
   check ledger fluctuation in mm2 (running total / largest run of neighbours): A +380  B +380  rel 0.0e+00  tol 1e-12  same

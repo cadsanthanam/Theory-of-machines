@@ -703,7 +703,7 @@ def main():
     line("touches (not crossings)", degs(touches_polyline(R9["net"])) + " deg")
     line("stored energy at the touch, 90 deg", R9["netW"](90 * DEG), "J")
     pl10 = P([(0, 0), (180, 1600), (360, 0), (540, -400), (720, 0)])
-    R10 = run_case("F10: a 720 deg cycle (P102)", pl10, None, "polyline", grids=(3600,))
+    R10 = run_case("F10: a 720 deg cycle (assessment P102)", pl10, None, "polyline", grids=(3600,))
     line("mean torque if 2 pi were used instead of 4 pi (slip)", R10["W"] / TWO_PI, "N m")
     emit("  refused inputs:")
     for label, codes in (
@@ -729,16 +729,15 @@ def main():
         ("D02-F15, P010 practice O4: T = 1200 + 500 sin 2theta against a steady 1300 N m",
          H(1200.0, [(2, 0.0, 500.0)]), H(1300.0, []), "harmonic"),
         ("D02-F16, P101 O1: T = 450 + 180 sin theta + 90 cos 2theta", H(450.0, [(1, 0.0, 180.0), (2, 90.0, 0.0)]), None, "harmonic"),
-        ("D02-F17, P102 O1: the 720 deg cycle of F10", pl10, None, "polyline"),
-        ("D02-F18, P103 O2: engine 900 + 240 sin 2theta against load 900 + 120 sin theta",
+        ("D02-F17, P103 O2: engine 900 + 240 sin 2theta against load 900 + 120 sin theta",
          H(900.0, [(2, 0.0, 240.0)]), H(900.0, [(1, 0.0, 120.0)]), "harmonic"),
-        ("D02-F19, P104 O2: (0,300) (90,900) (180,300) (270,0) (360,300), load at the mean",
+        ("D02-F18, P104 O2: (0,300) (90,900) (180,300) (270,0) (360,300), load at the mean",
          P([(0, 300), (90, 900), (180, 300), (270, 0), (360, 300)]), None, "polyline"),
-        ("D02-F20, P105 O3: T = 1800 + 600 sin theta - 200 sin 2theta, load at the mean",
+        ("D02-F19, P105 O3: T = 1800 + 600 sin theta - 200 sin 2theta, load at the mean",
          H(1800.0, [(1, 0.0, 600.0), (2, 0.0, -200.0)]), None, "harmonic"),
-        ("D02-F22, P107 O4: T = 800 + 200 sin 2theta against a steady 1100 N m",
+        ("D02-F21, P107 O4: T = 800 + 200 sin 2theta against a steady 1100 N m",
          H(800.0, [(2, 0.0, 200.0)]), H(1100.0, []), "harmonic"),
-        ("D02-F23, P108 O4: T = 300 sin theta, load at the mean (zero)", H(0.0, [(1, 0.0, 300.0)]), None, "harmonic"),
+        ("D02-F22, P108 O4: T = 300 sin theta, load at the mean (zero)", H(0.0, [(1, 0.0, 300.0)]), None, "harmonic"),
     ]
     RES = {}
     for label, eng, ld, kind in cases:
@@ -752,12 +751,12 @@ def main():
     for xa, xb in zip([math.asin(s13), math.pi - math.asin(s13)], RES["D02-F13"]["xs"]):
         agree("crossing, P006", "closed form / grid and bisection", xa, xb, 1.0, 1e-11)
     c18 = math.acos(0.25)
-    for xa, xb in zip([0.0, c18, math.pi, TWO_PI - c18], RES["D02-F18"]["xs"]):
+    for xa, xb in zip([0.0, c18, math.pi, TWO_PI - c18], RES["D02-F17"]["xs"]):
         agree("crossing, P103", "closed form / grid and bisection", xa, xb, 1.0, 1e-11)
     emit("")
     fl8, J8, _ = ledger([180, -260, 410, -150, 90, -270], 250.0, 4.0, "D02-F14, P008 practice O3: +180 -260 +410 -150 +90 -270 mm2; 1 mm = 250 N m, 1 mm = 4 deg")
     emit("")
-    fl21, J21, _ = ledger([240, -380, 310, -120, 150, -200], 500.0, 6.0, "D02-F21, P106 O3: +240 -380 +310 -120 +150 -200 mm2; 1 mm = 500 N m, 1 mm = 6 deg")
+    fl20, J20, _ = ledger([240, -380, 310, -120, 150, -200], 500.0, 6.0, "D02-F20, P106 O3: +240 -380 +310 -120 +150 -200 mm2; 1 mm = 500 N m, 1 mm = 6 deg")
 
     # ---------------------------------------------------------------- cites and summary
     header("10. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)")
