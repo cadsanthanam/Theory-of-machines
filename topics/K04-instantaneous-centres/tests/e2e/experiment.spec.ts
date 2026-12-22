@@ -11,7 +11,7 @@ async function line(page: Page, through: string, link: string) { await t(page, '
 async function allSteps(page: Page) { await line(page, 'A', 'vA'); await line(page, 'B', 'vB'); await t(page, 'build-draw').click(); }
 const clipped = (page: Page, id: string) => t(page, id).evaluate((svg: SVGSVGElement) => { const r = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((x) => { const b = x.getBoundingClientRect(); return b.width > 0 && (b.left < r.left - 1 || b.right > r.right + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1); }).map((x) => x.textContent); });
 
-test('K04 entry state: a wheel, one arrow at the centre, no observation, three buttons, no other section written', async ({ page }) => {
+test('K04 entry state: activity 1 of 3, its instruction, one arrow at the wheel centre, no observation, the slider at 0 and three buttons', async ({ page }) => {
   if (mode !== 'preview') return;
   await expect(t(page, 'vel-step')).toHaveText('Activity 1 of 3');
   await expect(t(page, 'vel-instruction')).toHaveText('Roll the wheel. Then press Measure from the contact point.');
