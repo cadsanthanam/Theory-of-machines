@@ -20,9 +20,6 @@
 .ds-glossary{margin:0;display:grid;gap:6px}.ds-glossary dt{font-weight:600}.ds-glossary dd{margin:0}.ds-glossary div{font-size:15px;line-height:22px}
 .ds-read .actions a,.ds-read .touch-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .ds-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.ds-pair .ds-figure{max-width:420px}
-/* The shared assessment page also counts drawings. This topic has none, so that line would read "0/0". The shared line has no
-   class, so its test id is the only handle; tests/content.test.ts fails if the shared page drops that id, so this rule cannot go stale unseen. */
-.double-lesson [data-testid="lrn-parts"]{display:none}
 /* Chapter SSOT X9: every control is at least 44 by 44 px. The shared radio is 44 px tall but only as wide as the browser's dot, so
    on this topic's pages it gets a 44 px square of its own with the dot drawn inside. Scoped to this lesson; src/shared is untouched. */
 .double-lesson .lrn-option{gap:2px;cursor:pointer}

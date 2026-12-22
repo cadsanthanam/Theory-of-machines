@@ -57,17 +57,17 @@ export const shared = {
     ['Scotch yoke', 'the frame, the crank, the sliding piece on the crank pin and the yoke.'],
     ['Oldham coupling', 'the frame, the input hub, the middle disc and the output hub.'],
   ],
-  yokePiece: 'In the Scotch yoke the fourth part is small. It is the piece that turns on the crank pin and slides in the slot. The drawings show it as the pin itself.',
+  yokePiece: 'In the Scotch yoke the fourth part is small. It is the piece that turns on the crank pin and slides in the slot. The drawings show it as a small block on the pin.',
   separate: 'The three machines are treated separately here. Which one you get by fixing a different link of the same chain is not shown here yet.',
 } as const;
 
 export const symbols: readonly (readonly [string, string, string])[] = [
-  ['q', 'Handle angle: how far the machine has been turned', 'degrees'],
+  ['q', 'Handle angle: how far the machine has been turned from its 0° position', 'degrees'],
   ['a, b', 'Trammel: distance from the dot P to slider B, and to slider A', 'mm'],
-  ['x, y', 'Trammel: position of the dot, across and up from the crossing of the guides', 'mm'],
+  ['x, y', 'Trammel: position of the dot, across (right is positive) and up (up is positive) from the crossing of the guides', 'mm'],
   ['r', 'Scotch yoke: crank length, from the bearing O to the pin Q', 'mm'],
-  ['X', 'Scotch yoke: position of the yoke, from the middle of its travel', 'mm'],
-  ['h', 'Scotch yoke: position of the pin along the slot, from its middle', 'mm'],
+  ['X', 'Scotch yoke: position of the yoke, from the middle of its travel (right is positive)', 'mm'],
+  ['h', 'Scotch yoke: position of the pin along the slot, from its middle (up is positive)', 'mm'],
   ['e', 'Oldham coupling: offset, the distance between the two shaft axes', 'mm'],
   ['s, t', 'Oldham coupling: disc centre C from the input shaft A along the input slot, and from the output shaft B along the output slot', 'mm'],
 ];
@@ -78,12 +78,13 @@ export const concepts: readonly Concept[] = [
     gist: 'The dot reaches as far across as its distance from slider B, and as far up as its distance from slider A.',
     body: [
       'Slider A moves only along the horizontal guide. Slider B moves only along the vertical guide. A rigid bar is pinned to both, so the two sliders must move together.',
-      'Mark a dot P on the bar, b from slider A and a from slider B. The handle angle q is the angle between the bar and the horizontal guide. Measure x across and y up from the crossing of the guides.',
+      'Mark a dot P on the bar between the two sliders, b from slider A and a from slider B. Measure x across and y up from the crossing of the guides.',
+      'The handle angle q is 0° when slider A is as far right as it goes, and it grows as slider B moves up. Up to 90° it is the angle between the bar and the horizontal guide.',
     ],
     equation: 'x = a cos q        y = b sin q',
     after: [
-      'In a full turn x runs between −a and +a, and y runs between −b and +b. The path is an ellipse 2a wide and 2b tall. Every point on it satisfies (x/a)² + (y/b)² = 1.',
-      'At 0° slider A is as far right as it goes and slider B is at the crossing. At 90° slider A is at the crossing and slider B is at the top. Past 90° slider A is left of the crossing and x is negative.',
+      'In a full turn x runs between −a and +a, and y runs between −b and +b. The path is an ellipse 2a wide and 2b tall. When neither a nor b is zero, every point on it satisfies (x/a)² + (y/b)² = 1.',
+      'At 0° slider A is as far right as it goes and slider B is at the crossing. At 90° slider A is at the crossing and slider B is at the top. From 90° to 180° slider A is left of the crossing and x is negative. The bar then makes 180° − q with the horizontal guide.',
       'Put the dot at the middle of the bar and a equals b: the path is a circle as wide as the bar is long. Put the dot on the pin of a slider and it moves in a straight line with that slider.',
     ],
     caption: `Here a = ${ct.toV} mm, b = ${ct.toH} mm and q = ${ct.deg}°. The dot is ${f(T.x, 1)} mm across and ${f(T.y, 1)} mm up. Its dashed path is ${f(T.width, 0)} mm wide and ${f(T.height, 0)} mm tall.`,
@@ -92,7 +93,7 @@ export const concepts: readonly Concept[] = [
   { id: 'yoke', title: 'Scotch yoke',
     gist: 'The yoke copies only the sideways part of the motion of the pin, so its stroke is twice the crank length.',
     body: [
-      'A crank of length r turns about a fixed bearing O. The sliding piece on its pin Q fits in a straight slot cut across the yoke. The yoke itself can only slide along its guide.',
+      'A crank of length r turns about a fixed bearing O. The sliding piece on its pin Q fits in a straight slot in the yoke. The slot is at right angles to the line of travel. The yoke itself can only slide along its guide.',
       'The pin, with its sliding piece, is free to move up and down the slot, so that part of its motion is not passed on. Only the sideways part moves the yoke.',
       'Measure the crank angle q anticlockwise from the line of travel. X is the position of the yoke from the middle of its travel. h is the position of the pin along the slot.',
     ],
@@ -100,7 +101,7 @@ export const concepts: readonly Concept[] = [
     after: [
       `Equal steps of the crank do not give equal steps of the yoke. With this crank, turning from 0° to 30° moves the yoke ${f(Y.step0to30, 1)} mm. Turning from 60° to 90° moves it ${f(Y.step60to90, 1)} mm.`,
     ],
-    caption: `Here r = ${cy.r} mm and q = ${cy.deg}°. The yoke is ${f(Y.X, 1)} mm right of the middle and the pin is ${f(Y.h, 1)} mm up the slot. The stroke is ${f(Y.stroke, 0)} mm.`,
+    caption: `Here r = ${cy.r} mm and q = ${cy.deg}°. The yoke is ${f(Y.X, 1)} mm right of the middle and the pin is ${f(Y.h, 1)} mm up the slot. The small block on the pin is the sliding piece. The stroke is ${f(Y.stroke, 0)} mm.`,
     slip: 'The stroke is not the crank length. The yoke goes r to one side and r to the other, so it travels 2r.',
     ask: ['Before you look: where is the yoke when the crank points straight up?', Y.mid === 'middle' ? 'At the middle of its travel, because cos 90° is zero. The pin is then at its highest point in the slot.' : ''] },
   { id: 'oldham', title: 'Oldham coupling',
@@ -109,10 +110,11 @@ export const concepts: readonly Concept[] = [
       'Two parallel shafts are set apart by an offset e. Each shaft carries a hub. Between the hubs sits a middle disc with a slot on each face, a quarter turn apart. Each hub has a tongue that fits one slot.',
       'The disc can slide along each tongue but cannot turn on it. So the disc turns with the input hub, and the output hub turns with the disc. In this ideal model both shafts turn through the same angle q in every position.',
       'Seen along the shafts, the two slot lines cross at the disc centre C. Measure s from the input shaft A along the input slot, and t from the output shaft B along the output slot. At 0° the input slot points straight at the output shaft.',
+      'A minus sign on s or t means that the disc centre is on the other side of that shaft along its slot.',
     ],
     equation: 's = e cos q        t = e sin q        s² + t² = e²',
     after: [
-      'The last relation says that the triangle A, C, B always has a right angle at C. A point that keeps a right angle over a fixed line moves on a circle with that line as its diameter. So in this model the disc centre moves on a circle as wide as the offset.',
+      'The last relation says that the triangle A, C, B has a right angle at C whenever C is not on a shaft axis. A point that keeps a right angle over a fixed line moves on a circle with that line as its diameter. So in this model the disc centre moves on a circle as wide as the offset.',
       O.half === 'same' && O.turns === '2' ? 'After half a turn of the shafts the disc centre is back where it started. It goes round its circle twice in each turn of the shafts.' : '',
       O.zero === 'fixed' ? 'With no offset, s and t are both zero. The disc centre stays on the shaft axis and nothing slides.' : '',
     ],

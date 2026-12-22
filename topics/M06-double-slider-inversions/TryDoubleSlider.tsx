@@ -37,9 +37,11 @@ export function observationFor(m: Machine, v: Size, touched: boolean): string {
   return `The disc centre goes round a circle ${v[0]} mm across, twice for each turn of the shafts, while both shafts turn at the same speed.`;
 }
 
+// The drawn yoke (mm): half its height, its slot, and the sliding piece that fills the slot from side to side. A crank of 38 mm still fits.
+export const YOKE = { half: 49, slotHalf: 45, slotW: 12, pieceW: 11, pieceH: 13 } as const;
 // One drawing frame per machine (mm, y up), so the stage does not jump when the setting changes.
 const VIEWS: Record<Machine, { x: number; y: number; w: number; h: number }> = {
-  trammel: { x: -108, y: -108, w: 216, h: 216 }, yoke: { x: -76, y: -64, w: 152, h: 132 }, oldham: { x: -78, y: -66, w: 186, h: 132 }
+  trammel: { x: -108, y: -108, w: 216, h: 216 }, yoke: { x: -76, y: -68, w: 152, h: 136 }, oldham: { x: -78, y: -66, w: 186, h: 132 }
 };
 
 /**
@@ -92,17 +94,19 @@ export function Stage({ m, v, deg, show = 'all', names = false }: StageProps) {
     </svg>;
   }
   if (m === 'yoke') {
-    const [r] = v, p = yokeAt({ r: r / MM }, q), Q: Pt = [p.Q![0] * MM, p.Q![1] * MM], X = p.X! * MM, yb = -52;
-    return <svg {...svgProps} aria-label={`Scotch yoke: crank ${r} mm turns about a fixed bearing; its pin slides in a slot in a yoke that can only move sideways.${bare ? '' : ` Stroke ${2 * r} mm.`}`}>
+    const [r] = v, p = yokeAt({ r: r / MM }, q), Q: Pt = [p.Q![0] * MM, p.Q![1] * MM], X = p.X! * MM, yb = -55;
+    return <svg {...svgProps} aria-label={`Scotch yoke: crank ${r} mm turns about a fixed bearing; a small sliding piece on its pin fits a slot in a yoke that can only move sideways.${bare ? '' : ` Stroke ${2 * r} mm.`}`}>
       {frame}
       <rect x={-76} y={-3} width={152} height={6} rx={3} fill="var(--ground)" />
       <circle cx={0} cy={0} r={r} fill="none" stroke="var(--grid)" strokeWidth={1} strokeDasharray="4 4" />
       {/* the yoke: a block with a vertical slot, and its rod; it only moves along the guide */}
       <line data-testid="yoke-rod" x1={X + 14} y1={0} x2={X + 14 + ROD} y2={0} stroke="var(--output)" strokeWidth={5} strokeLinecap="round" />
-      <rect x={X - 14} y={-44} width={28} height={88} rx={3} fill="var(--output)" />
-      <rect x={X - 4} y={-38} width={8} height={76} rx={4} fill="var(--stage)" />
-      {line([0, 0], Q, 'var(--moving)', 5)}{pin([0, 0])}{pin(Q)}
-      {!bare && <><line x1={-r} y1={Y(-46)} x2={-r} y2={Y(yb - 6)} stroke="var(--text)" strokeWidth={1} strokeDasharray="3 3" /><line x1={r} y1={Y(-46)} x2={r} y2={Y(yb - 6)} stroke="var(--text)" strokeWidth={1} strokeDasharray="3 3" />
+      <rect data-testid="yoke-body" x={X - 14} y={-YOKE.half} width={28} height={2 * YOKE.half} rx={3} fill="var(--output)" />
+      <rect data-testid="yoke-slot" x={X - YOKE.slotW / 2} y={-YOKE.slotHalf} width={YOKE.slotW} height={2 * YOKE.slotHalf} rx={1.5} fill="var(--stage)" />
+      {/* the sliding piece, the fourth part: it turns on the crank pin and slides in the slot, so it stays upright and moves with the pin */}
+      <rect data-testid="yoke-piece" x={Q[0] - YOKE.pieceW / 2} y={Y(Q[1]) - YOKE.pieceH / 2} width={YOKE.pieceW} height={YOKE.pieceH} rx={1} fill="var(--coupler)" stroke="var(--surface)" strokeWidth={0.75} />
+      {line([0, 0], Q, 'var(--moving)', 5)}{pin([0, 0])}{pin(Q, 3)}
+      {!bare && <><line x1={-r} y1={Y(-YOKE.half - 1)} x2={-r} y2={Y(yb - 6)} stroke="var(--text)" strokeWidth={1} strokeDasharray="3 3" /><line x1={r} y1={Y(-YOKE.half - 1)} x2={r} y2={Y(yb - 6)} stroke="var(--text)" strokeWidth={1} strokeDasharray="3 3" />
       <line x1={-r} y1={-yb} x2={r} y2={-yb} stroke="var(--success)" strokeWidth={3} />
       <text x={0} y={-yb + fs * 1.4} textAnchor="middle" fontSize={fs} fill="var(--text)">Stroke {2 * r} mm</text></>}
       {name([0, 0], -fs * 0.9, fs * 1.5, 'O')}{name([X + 14, Q[1]], fs * 0.8, fs * 0.35, 'Q')}
@@ -151,12 +155,12 @@ export function TryDoubleSlider() {
   const numbers: [string, string, string][] = machine === 'trammel'
     ? (() => { const t = trammelAt({ a: v0 / MM, b: v1 / MM }, q), loc = locusOf({ a: v0 / MM, b: v1 / MM }); return [['Bar', `${v0 + v1} mm`, 'ds-bar'], ['Path of the dot', `${loc} ${2 * v0} by ${2 * v1} mm`, 'ds-locus'], ['Dot, from the guide crossing', `${fmt(t.P![0])} mm across, ${fmt(t.P![1])} mm up`, 'ds-pos']]; })()
     : machine === 'yoke'
-      ? (() => { const y = yokeAt({ r: v0 / MM }, q); return [['Crank', `${v0} mm`, 'ds-crank'], ['Stroke', `${yokeStroke({ r: v0 / MM }) * MM} mm = 2 × ${v0} mm`, 'ds-stroke'], ['Yoke, from the middle', `${fmt(y.X!)} mm`, 'ds-pos']]; })()
+      ? (() => { const y = yokeAt({ r: v0 / MM }, q); return [['Crank', `${v0} mm`, 'ds-crank'], ['Stroke', `${yokeStroke({ r: v0 / MM }) * MM} mm = 2 × ${v0} mm`, 'ds-stroke'], ['Yoke, from the middle (right is positive)', `${fmt(y.X!)} mm`, 'ds-pos']]; })()
       : (() => { const o = oldhamAt({ e: v0 / MM }, q), orb = oldhamOrbit({ e: v0 / MM }); return [['Shaft offset', `${v0} mm`, 'ds-offset'], ['Circle of the disc centre', `${orb.diameter * MM} mm across`, 'ds-circle'], ['Disc centre', `${fmt(o.C![0])} mm across, ${fmt(o.C![1])} mm up`, 'ds-pos']]; })();
   return <section className="try-double" data-testid="try-double" aria-label="Trace the path">
     <p className="try-instruction">{instruction[machine]}</p>
     <Stage m={machine} v={v} deg={deg} />
-    <p className="ds-key" aria-label="Key">{machine === 'trammel' ? 'Dot = traced point; dashed line = its path' : machine === 'yoke' ? 'Dashed lines = the two ends of travel' : 'Dashed circle = path of the disc centre'}</p>
+    <p className="ds-key" aria-label="Key">{machine === 'trammel' ? 'Dot = traced point; dashed line = its path' : machine === 'yoke' ? 'Small block on the pin = the sliding piece; dashed lines = the two ends of travel' : 'Dashed circle = path of the disc centre'}</p>
     <div className="try-handle"><label><span className="try-cue" aria-hidden={touched}>{touched ? '' : 'Drag me'}</span>
       <input type="range" min={0} max={360} step={1} value={Math.round(deg)} aria-label="Handle: turning angle" aria-valuetext={Math.round(deg) + ' degrees'} onChange={(e) => move(+e.target.value)} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); toggle(); } }} /></label></div>
     <p className="try-observation" role="status" data-testid="observation">{observationFor(machine, v, touched)}</p>
@@ -172,7 +176,7 @@ export function TryDoubleSlider() {
     <details className="try-more"><summary>More</summary><div className="try-more-body">
       <dl className="ds-numbers" data-testid="ds-numbers">{numbers.map(([k, val, id]) => <div key={id}><dt>{k}</dt><dd data-testid={id}>{val}</dd></div>)}</dl>
       {machine === 'trammel' && <p>Each slider moves in a straight line, yet the dot on the bar moves on a curve. Put the dot at the middle of the bar and the curve becomes a circle.</p>}
-      {machine === 'yoke' && <p>The pin goes round a circle, but the yoke only moves sideways: it follows the sideways part of the pin's motion, so its travel is twice the crank length.</p>}
+      {machine === 'yoke' && <p>The sliding piece turns on the pin and slides in the slot. The pin goes round a circle, but the yoke only moves sideways: it follows the sideways part of the pin's motion, so its travel is twice the crank length.</p>}
       {machine === 'oldham' && <p>The middle disc can slide along both slots, so it carries the turning from one shaft to the other even when the shafts are not in line. With zero offset the circle shrinks to a point.</p>}
       <p>These three machines are drawn separately. Which one you get by fixing a different link of the same chain is not shown here yet.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid parts and frictionless sliding; positions only, no forces, wear or speeds. Sizes are teaching values, not equipment ratings. Draft content, faculty review pending.</p></details>

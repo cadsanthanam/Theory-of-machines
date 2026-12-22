@@ -94,11 +94,11 @@ export interface PartLabel {
 // Short names, four chips: the three moving parts and the frame. Chips stand where the floating panel (right 38% of the stage) does not: above and beside the machine.
 export const LABELS: readonly PartLabel[] = [
   { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 16, 2.6],
-    role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits a slot in the middle disc. The bar with two yellow knobs turns it by hand.',
+    role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits one slot of the middle disc. The bar with two yellow knobs turns it by hand.',
     // the two ends of the turning bar, where they stand out past the disc's rim
     reach: (_, d) => GRIP_SIDES.map(side => [gripAt(d, side, DRIVE.discR + 0.4), gripAt(d, side)] as const) },
   { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 16.3, 2.6],
-    role: 'The middle disc has a slot on each face, a quarter turn apart. When the two shafts are set apart, it slides on the two tongues as they turn.',
+    role: 'The middle disc has a slot on each face, a quarter turn apart. It can slide along the tongue of each hub but cannot turn on it. When the two shafts are set apart, it slides as they turn.',
     // the part of the disc that shows around the output hub: four short pieces from the hub's edge to the disc's rim
     reach: (o, d) => { const c = poseScene(o, d).c, a = DRIVE.hubR + 0.4, b = DRIVE.discR; return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([x, y]) => [[c[0] + x * a, c[1] + y * a, 0.3], [c[0] + x * b, c[1] + y * b, 0.3]] as [Vec3, Vec3]); } },
   { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 16, 2.6],

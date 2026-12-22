@@ -65,14 +65,14 @@ const Plant: PlantVisitComponent = () => {
       <p>Play, the slider, another offset and Reset put the parts back together first. You cannot drag the yellow knobs while the parts are apart.</p>
     </div>
     <h2>Numbers</h2>
-    <dl className="drive-numbers" data-testid="plant-numbers"><div><dt>Shaft offset</dt><dd>{offset} mm</dd></div><div><dt>Disc slides along the input slot</dt><dd data-testid="plant-slide-s">{now.s.toFixed(1)} mm</dd></div><div><dt>Disc slides along the output slot</dt><dd data-testid="plant-slide-t">{now.t.toFixed(1)} mm</dd></div><div><dt>Circle of the disc centre</dt><dd data-testid="plant-circle-number">{circleMm(offset)} mm across</dd></div></dl>
+    <dl className="drive-numbers" data-testid="plant-numbers"><div><dt>Shaft offset</dt><dd>{offset} mm</dd></div><div><dt>Disc centre from the input shaft, along the input slot</dt><dd data-testid="plant-slide-s">{now.s.toFixed(1)} mm</dd></div><div><dt>Disc centre from the output shaft, along the output slot</dt><dd data-testid="plant-slide-t">{now.t.toFixed(1)} mm</dd></div><div><dt>Circle of the disc centre</dt><dd data-testid="plant-circle-number">{circleMm(offset)} mm across</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="drive-status-list" data-testid="plant-status-list">
-      <li>The disc positions and the circle are the M06 model&rsquo;s (the same Oldham model as the 2D Experiment). The output shaft turning exactly with the input follows from the two slot lines being a quarter turn apart through the disc centre; unit tests check that against an independent calculation.</li>
-      <li>The 10 and 30 mm offsets are proposals (chapter SSOT M06, OI-06); 0 mm is the chapter&rsquo;s &ldquo;offset zero&rdquo; case. The source for the disc-centre circle diameter is still open, and so is the drive line as a setting (OI-08). The question and sentences are draft wording, faculty review pending.</li>
+      <li>The disc positions and the circle come from the same model as the 2D experiment. The output shaft turning exactly with the input follows from the two slot lines being a quarter turn apart through the disc centre; unit tests check that against an independent calculation.</li>
+      <li>The 10 and 30 mm offsets are proposals; 0 mm shows what happens with the shafts in line. The source for the disc-centre circle diameter is still open, and so is the drive line as a setting. The question and sentences are draft wording, faculty review pending.</li>
       <li>The drive line is a teaching model drawn larger than life, seen along the shafts, not a particular coupling. The bar with the two yellow knobs is there for your hand; it is not part of the coupling. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless sliding faces. No torque, backlash, wear or lubrication is modelled or implied.</li>
-      <li>The elliptical trammel and the Scotch yoke are in the 2D experiment, not in this station. No inversion view of the double slider is shown (OI-03).</li>
+      <li>The elliptical trammel and the Scotch yoke are in the 2D experiment, not in this station. No inversion view of the double slider is shown.</li>
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
