@@ -1,0 +1,81 @@
+# Topic boundary baseline (master SSOT A3)
+#
+# Read by scripts/generate-catalogue.mjs on every `npm run generate`, and so on every check, test and build.
+#
+# The rule, for every code file and stylesheet under topics/. A path that leaves the topic's own folder may
+# lead only to src/shared, or to another topic's model (topics/<B>/model) when the importer's manifest names
+# B in modelDependencies. So src/app, any other file of another topic, and anything else outside the topic
+# are violations. A test file (topics/<A>/tests/) may import another topic's model without that declaration,
+# and nothing else of it; a file outside tests/ may not import from its own tests/ folder. A wildcard pattern
+# must stay inside the topic's own folder or src/shared. A path written in the wrong letter case, and a module
+# that is not named by a plain string (shown as "(computed)"), are violations too. The full wording is in the
+# comment above the check in scripts/generate-catalogue.mjs.
+#
+# This file lists the imports that broke the rule on 22 December 2026, when the check was added.
+# It is a record of exceptions awaiting the owner. It is NOT an approval of any of them.
+#
+# The list can only shrink:
+#   - an import that breaks the rule and is not listed here fails the build;
+#   - a line here that no longer matches an import also fails the build, so delete the line in the
+#     same change that removes the import.
+# Do not add a line without the owner's recorded word.
+#
+# Known limit: a line names an importing file and a module, not the names imported. A listed import can
+# therefore start using more of that module without failing. Do not treat a listed line as room to grow.
+#
+# Format: one exception per line, "importing file -> imported module", both from the repository root,
+# the module without its .ts or .tsx ending. Blank lines and lines starting with # are ignored.
+# The headings group the lines by what has to happen to remove them.
+
+# 1. Topics that import the application shell (11).
+#    To remove: move the piece to src/shared, or let the application pass it to the topic.
+#    A platform change; no topic science is involved.
+topics/M01-links-joints/Plant.tsx -> src/app/StationNext
+topics/M01-links-joints/ReferenceRail.tsx -> src/app/ReviewNotebook
+topics/M02-mobility-mechanisms/Plant.tsx -> src/app/StationNext
+topics/M03-four-bar/Lab.tsx -> src/app/course-view
+topics/M03-four-bar/Plant.tsx -> src/app/StationNext
+topics/M03-four-bar/TryFourBar.tsx -> src/app/course-view
+topics/M04-single-slider-crank-inversions/Plant.tsx -> src/app/StationNext
+topics/M05-quick-return-mechanisms/Plant.tsx -> src/app/StationNext
+topics/M06-double-slider-inversions/Plant.tsx -> src/app/StationNext
+topics/M07-special-linkages/Plant.tsx -> src/app/StationNext
+topics/M08-mechanism-synthesis/Plant.tsx -> src/app/StationNext
+
+# 2. Chapter 2 topics that import another topic's drawing code, not its model (7).
+#    To remove: move the reused rig and view helpers to src/shared (they are reused, so A3 allows it).
+#    Chapter 2 engineering work.
+topics/K04-instantaneous-centres/TryRodLine.tsx -> topics/K01-relative-velocity-four-bar/Rig
+topics/K04-instantaneous-centres/view.ts -> topics/K01-relative-velocity-four-bar/view
+topics/K05-four-bar-acceleration/TryAccel.tsx -> topics/K01-relative-velocity-four-bar/Rig
+topics/K05-four-bar-acceleration/TryBuild.tsx -> topics/K01-relative-velocity-four-bar/Rig
+topics/K05-four-bar-acceleration/view.ts -> topics/K01-relative-velocity-four-bar/view
+topics/K07-coriolis-acceleration/TryCoriolis.tsx -> topics/K03-compound-linkage-velocity/Rig
+topics/K07-coriolis-acceleration/TryCoriolis.tsx -> topics/K03-compound-linkage-velocity/view
+
+# 3. A model imported from a topic that the importer's manifest does not declare (3).
+#    To remove: the owner approves the model-owner edge (master Q3) and the manifest and topic SSOT
+#    declare it, or the import goes. Declaring it makes the importer depend on that topic being in the build.
+#    Owner decision.
+topics/K04-instantaneous-centres/build.ts -> topics/K02-slider-crank-velocity/model
+topics/K04-instantaneous-centres/model.ts -> topics/K01-relative-velocity-four-bar/model
+topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/model
+
+# 4. The M01 station is built from the M04 station: its scene, view, station data, lesson component,
+#    stylesheet and plant assets (14, two of them in M01's tests).
+#    To remove: the owner decides whether M01 gets a station of its own or the engine station becomes
+#    a shared one in the chapter's station register. Owner decision, then M01 reconciliation.
+topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/TrySliderCrank
+topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/assets/engine-house.hdr
+topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/engineView
+topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/lesson.css
+topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/station
+topics/M01-links-joints/PlantOverlay.tsx -> topics/M04-single-slider-crank-inversions/engineView
+topics/M01-links-joints/PlantOverlay.tsx -> topics/M04-single-slider-crank-inversions/station
+topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/PlantScene
+topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/assets/engine-house-plate.jpg
+topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/engineView
+topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/station
+topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/station
+topics/M01-links-joints/tests/e2e/plant-drag.spec.ts -> topics/M04-single-slider-crank-inversions/engineView
+topics/M01-links-joints/tests/station.test.ts -> topics/M04-single-slider-crank-inversions/station

@@ -5,7 +5,8 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
 import { entryClosure } from './entry-closure.mjs';
-import { baseName, isShared, stationTransfer } from './station-transfer.mjs';
+import { closureTransfer, isShared, sourceName, stationClosures, stationTransfer } from './station-transfer.mjs';
+import { parseCatalogue, readManifests, stationAssets } from './generate-catalogue.mjs';
 const root=resolve('dist'),sha=b=>createHash('sha256').update(b).digest('hex');
 const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -63,22 +64,34 @@ const gzipLazy=files.filter(f=>jsCss(f)&&!closure.has(f.path)).reduce((n,f)=>n+f
 // The Plant visit's 3D assets (environment maps, the rendered backdrop, baked castings and their textures; chapter SSOT R5) are loaded only by the 3D stage,
 // never by the entry. Each station loads its own files lazily and separately (PV10), so the cap that applies (U7, AM-10: 2 MiB extra transfer) is what it costs to
 // open ONE station: all lazy JS/CSS (an upper bound: shared code is counted in full), the shared studio map, and that station's own files. The cap is unchanged;
-// only the way it is measured follows the stations (plant grand plan section 5). A plant asset that no station claims fails the build, so a new station registers here.
+// only the way it is measured follows the stations (plant grand plan section 5). A plant asset that no station claims fails the build.
+// The stations and their files are not listed here: every topic that declares a Plant visit is a station, and its files are those in its assets/ folder plus any
+// topic asset its Plant entry imports (stationAssets in scripts/generate-catalogue.mjs). A new station needs no edit to this script.
 // The cap is checked against the gzip size of each file (master SSOT Q2); a JPEG gains nothing from gzip. Q2 also asks for the actual transfer to be recorded:
 // servedStations is that record (text at gzip size, binary files at their size on disk, as the review host sends them; scripts/station-transfer.mjs). It is not a gate.
 // Since plan item P1-1 the castings and light maps are gzipped by the build, so the two figures differ only by the lazy code counted in full and the studio map.
-const STATION_ASSETS={M01:['engine-'],M02:['fixture-'],M03:['beam-'],M04:['engine-'],M05:['machine-shop','shaper-casting'],M06:['drive-'],M07:['clamp-'],M08:['pivot-'],K01:[],K02:[],K03:[],K04:[],K05:[],K06:[],K07:[]};
+const manifests=readManifests(resolve('.')),derivedAssets=stationAssets(resolve('.'),manifests);
+const catalogueOrder=parseCatalogue(readFileSync('TOPICS.md','utf8')).map(x=>x.id).filter(id=>id in derivedAssets);
+const STATION_ASSETS=Object.fromEntries(catalogueOrder.map(id=>[id,derivedAssets[id]]));
 const plantAsset=f=>/^assets\/[A-Za-z0-9_.-]+\.(?:jpg|gz)$/.test(f.path)&&!closure.has(f.path);
 const sharedAsset=isShared;
 const plantFiles=files.filter(plantAsset);
-for(const f of plantFiles)if(!sharedAsset(f)&&!Object.values(STATION_ASSETS).some(ps=>ps.some(p=>baseName(f).startsWith(p))))throw new Error('Plant asset claimed by no station: '+f.path);
+for(const f of plantFiles)if(!sharedAsset(f)&&!Object.values(STATION_ASSETS).some(names=>names.includes(sourceName(f))))throw new Error('Plant asset claimed by no station: '+f.path);
 const {gzipStations,servedStations}=stationTransfer(plantFiles,STATION_ASSETS,gzipLazy);
 const gzipAssets=Math.max(0,...Object.entries(STATION_ASSETS).map(([id])=>gzipStations[id]-gzipLazy));
+// Recorded beside the cap figure, never checked against the cap: the lazy JS/CSS each built station can really load, and the cap figure with that in place of
+// ALL lazy JS/CSS (scripts/station-transfer.mjs, stationReach). The cap above still charges every station with all lazy code; changing that needs the owner's word.
+// The values are never a gate, but the record must be honest: stationClosures and closureTransfer stop the build when they cannot read it (the five cases
+// are listed at the top of scripts/station-transfer.mjs).
+const builtStations=catalogueOrder.filter(id=>registry.includes('import("../topics/'+manifests.find(m=>m.metadata.id===id).directory+'/topic")'));
+const reach=stationClosures(files,p=>readFileSync(resolve(root,p),'utf8'),closure,builtStations);
+const {gzipLazyClosure,gzipClosureStations}=closureTransfer(gzipStations,gzipLazy,reach);
+const lazyClosureFiles=Object.fromEntries(builtStations.map(id=>[id,reach[id].map(f=>f.path)]));
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
 for(const [id,n] of Object.entries(gzipStations))if(n>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded for station '+id+' (2 MiB gzip)');
 if (mode==='production' && (registry.includes('import("./app/ChapterK")') || files.some(f=>/^assets\/(ChapterK|machined|Bench|Plate)-/.test(f.path))))throw new Error('Chapter 2 preview modules in a production build');
 const reviewCount=files.filter(f=>f.path.startsWith('review/')).length;
 if(reviewCount!==(mode==='preview'?3:0))throw new Error('Preview isolation mismatch');
 mkdirSync('w1-evidence',{recursive:true});
-writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipAssets,gzipStations,servedStations,reviewCount,files},null,2)+'\n');
-console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipAssets,gzipStations,servedStations,reviewCount}));
+writeFileSync('w1-evidence/dist-manifest.json',JSON.stringify({scope:'Course scaffold and authorized first-topic preview; no production release',info,gzipJsCss,gzipLazy,gzipAssets,gzipStations,servedStations,gzipLazyClosure,gzipClosureStations,lazyClosureFiles,reviewCount,files},null,2)+'\n');
+console.log('Build verified',JSON.stringify({commit,buildId:info.buildId,mode,files:files.length,gzipJsCss,gzipLazy,gzipAssets,gzipStations,servedStations,gzipLazyClosure,gzipClosureStations,reviewCount}));

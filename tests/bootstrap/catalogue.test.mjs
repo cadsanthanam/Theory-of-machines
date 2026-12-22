@@ -2,8 +2,8 @@ import { describe,it,expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED } from '../../scripts/generate-catalogue.mjs';
+import { join,dirname } from 'node:path';
+import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED,readManifests,findBoundaryViolations,parseBoundaryBaseline,checkTopicBoundaries,stationAssets,BOUNDARY_BASELINE } from '../../scripts/generate-catalogue.mjs';
 const source=readFileSync('TOPICS.md','utf8'),cat=parseCatalogue(source);
 const sample=(id,status='draft',extra={})=>{
   const c=cat.find(x=>x.id===id);
@@ -53,13 +53,28 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  it('admits only owner-authorised draft topics (M01 to M08 and the Chapter 2 topics K01, K02, K03, K04, K05, K06 and K07) to the preview review build',()=>{
-    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07']);
+  // The 15 topics the owner has authorised for the preview review build, typed by hand on purpose. This list is the independent tripwire for the
+  // allowlist in the generator: adding a topic there without changing this line fails the test, so the preview topic set never changes in one place only.
+  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07'];
+  it('admits only owner-authorised draft topics (M01 to M08 and the Chapter 2 topics K01 to K07) to the preview review build',()=>{
+    expect(REVIEW_AUTHORIZED).toEqual(AUTHORISED);
+    const ids=cat.map(x=>x.id);
+    expect(AUTHORISED).toEqual(ids.filter(id=>AUTHORISED.includes(id)));
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
-    expect(()=>selectRegistry(cat,[sample('G01')],{mode:'preview',reviewIds:['G01']})).toThrow(/owner-authorized/);
+    const outside=ids.find(id=>!AUTHORISED.includes(id));
+    expect(()=>selectRegistry(cat,[sample(outside)],{mode:'preview',reviewIds:[outside]})).toThrow(/owner-authorized/);
     expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
+  });
+  it('this repository: every authorised topic is a draft, the review build holds them, and no draft reaches the production build',()=>{
+    // True on 22 December 2026. Promoting a topic (draft to ready or release-enabled) is the owner's act and must update this test and the list above
+    // deliberately. A manifest outside the list is not constrained here, so a new topic's own status does not trip this test.
+    const manifests=readManifests('.'),byId=new Map(manifests.map(m=>[m.metadata.id,m.metadata]));
+    for(const id of AUTHORISED)expect(byId.get(id)?.status,id).toBe('draft');
+    const preview=selectRegistry(cat,manifests,{mode:'preview',reviewIds:AUTHORISED}).map(x=>x.metadata.id);
+    expect(preview.filter(id=>AUTHORISED.includes(id))).toEqual(AUTHORISED);
+    expect(selectRegistry(cat,manifests).filter(m=>m.metadata.status==='draft')).toEqual([]);
   });
   it('rejects cycles, identity and owner API mismatches and unavailable prerequisites',()=>{
     expect(()=>selectRegistry(cat,[sample('M01','draft',{prerequisites:['M02']}),sample('M02','draft',{prerequisites:['M01']})])).toThrow(/cycle/);
@@ -73,7 +88,7 @@ describe('metadata-only catalogue',()=>{
       mkdirSync(join(root,'topics/M01-test-m01'),{recursive:true});
       writeFileSync(join(root,'TOPICS.md'),source);
       writeFileSync(join(root,'topics/M01-test-m01/topic.ts'),manifestSource(sample('M01')));
-      expect(generate(root)).toEqual({catalogueCount:52,eligibleCount:0,mode:'production'});
+      expect(generate(root)).toEqual({catalogueCount:cat.length,eligibleCount:0,mode:'production',boundaryExceptions:0});
       const first=readFileSync(join(root,'src/course-catalogue.ts'),'utf8');
       expect(readFileSync(join(root,'src/topic-registry.ts'),'utf8')).not.toContain('topics/M01');
       generate(root);expect(readFileSync(join(root,'src/course-catalogue.ts'),'utf8')).toBe(first);
@@ -81,5 +96,217 @@ describe('metadata-only catalogue',()=>{
       writeFileSync(join(root,'src/shared/invalid.ts'),'import "../app/App";');
       expect(()=>checkSharedBoundaries(root)).toThrow(/escapes/);
     }finally{rmSync(root,{recursive:true,force:true});}
+  });
+});
+// A made-up repository on disk: {path: text}. Topic folders are named as sample() names them, e.g. topics/M01-test-m01.
+const repo=files=>{
+  const root=mkdtempSync(join(tmpdir(),'tomm-boundary-'));
+  for(const [path,text] of Object.entries(files)){mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),text);}
+  return root;
+};
+const inRepo=(files,run)=>{const root=repo(files);try{return run(root);}finally{rmSync(root,{recursive:true,force:true});}};
+const pairs=list=>list.map(v=>v.importer+' -> '+v.imported);
+describe('topic boundaries (master SSOT A3)',()=>{
+  const m1=sample('M01','draft',{modelApiVersion:'1.0.0'}),m2=sample('M02','draft',{modelDependencies:[{topicId:'M01',apiVersion:'1.0.0'}]}),m3=sample('M03');
+  const A='topics/'+m1.directory,B='topics/'+m2.directory,C='topics/'+m3.directory;
+  it('allows a topic its own files, src/shared, packages and the model of a declared owner',()=>{
+    inRepo({
+      [A+'/model.ts']:'export const a=1;',
+      [B+'/model.ts']:'import { a } from "../'+m1.directory+'/model";\nimport type { T } from "../'+m1.directory+'/model.ts";\nexport const b=a;',
+      [B+'/Lab.tsx']:'import { b } from "./model";\nimport { x } from "../../src/shared/ui/x";\nimport React from "react";\nconst late=()=>import("../'+m1.directory+'/model");\nexport { b,x,React,late };',
+    },root=>expect(findBoundaryViolations(root,[m1,m2])).toEqual([]));
+  });
+  it('reports another topic\'s model when it is not declared, and any other module of another topic even when its model is declared',()=>{
+    inRepo({
+      [C+'/Lab.tsx']:'import { a } from "../'+m1.directory+'/model";export { a };',
+      [B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";\nexport * from "../'+m1.directory+'/view";\nimport plate from "../'+m1.directory+'/assets/plate.jpg?url";\nimport "../'+m1.directory+'/lesson.css";\ntype P=import("../'+m1.directory+'/station").P;\nconst late=()=>import("../'+m1.directory+'/Scene");\nexport { Rig,plate,late };export type { P };',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1,m2,m3]);
+      expect(pairs(found)).toEqual([B+'/Lab.tsx -> '+A+'/Rig',B+'/Lab.tsx -> '+A+'/Scene',B+'/Lab.tsx -> '+A+'/assets/plate.jpg',B+'/Lab.tsx -> '+A+'/lesson.css',B+'/Lab.tsx -> '+A+'/station',B+'/Lab.tsx -> '+A+'/view',C+'/Lab.tsx -> '+A+'/model']);
+      expect(found.at(-1).reason).toMatch(/M01 is not in the modelDependencies/);
+      expect(found[0].reason).toMatch(/only the model/);
+    });
+  });
+  it('reports a topic file that imports src/app, and leaves src/shared and the application alone',()=>{
+    inRepo({
+      [A+'/Plant.tsx']:'import { Next } from "../../src/app/StationNext";export { Next };',
+      'src/app/App.tsx':'import "../../'+A+'/Plant";',
+      'src/shared/ui/x.ts':'export const x=1;',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1]);
+      expect(pairs(found)).toEqual([A+'/Plant.tsx -> src/app/StationNext']);
+      expect(found[0].reason).toMatch(/src\/app/);
+    });
+  });
+  it('lets a test import another topic\'s model without a declared dependency, and nothing else of it',()=>{
+    inRepo({
+      [C+'/tests/model.test.ts']:'import { a } from "../../'+m1.directory+'/model";export { a };',
+      [C+'/tests/e2e/plant.spec.ts']:'import { v } from "../../../'+m1.directory+'/view";\nimport { App } from "../../../../src/app/App";export { v,App };',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m3]))).toEqual([C+'/tests/e2e/plant.spec.ts -> src/app/App',C+'/tests/e2e/plant.spec.ts -> '+A+'/view']));
+  });
+  it('reports a module that is not named by a plain string as a violation line of its own, in shipped code and in tests, without stopping the scan',()=>{
+    inRepo({
+      [A+'/Lab.tsx']:'const name="../'+m2.directory+'/view";export const late=()=>import(name);\nexport const pic=n=>new URL(n,import.meta.url);\nimport { Next } from "../../src/app/StationNext";export { Next };',
+      [A+'/tests/a.test.ts']:'export const load=p=>import(p);',
+      [A+'/Own.tsx']:'export const page=n=>import(`./pages/${n}.tsx`);export const art=n=>new URL(`./assets/${n}.jpg`,import.meta.url);',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1]);
+      expect(pairs(found)).toEqual([A+'/Lab.tsx -> (computed)',A+'/Lab.tsx -> src/app/StationNext',A+'/tests/a.test.ts -> (computed)']);
+      expect(found[0].reason).toMatch(/plain string/);
+      expect(checkTopicBoundaries(root,[m1],pairs(found).join('\n'))).toBe(3);
+    });
+  });
+  it('baseline: a listed violation passes, an unlisted one fails, and a line that matches no import fails',()=>{
+    const listed=B+'/Lab.tsx -> '+A+'/Rig',other=B+'/Lab.tsx -> src/app/StationNext';
+    inRepo({[B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";export { Rig };'},root=>{
+      expect(()=>checkTopicBoundaries(root,[m1,m2])).toThrow(/New violation/);
+      expect(checkTopicBoundaries(root,[m1,m2],'# a record, not an approval\n\n'+listed+'\n')).toBe(1);
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n'+other+'\n')).toThrow(/match no import any more[^]*StationNext/);
+      writeFileSync(join(root,B+'/Lab.tsx'),'import { Rig } from "../'+m1.directory+'/Rig";\nimport { Next } from "../../src/app/StationNext";export { Rig,Next };');
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n')).toThrow(/New violation[^]*StationNext/);
+      expect(checkTopicBoundaries(root,[m1,m2],listed+'\n'+other+'\n')).toBe(2);
+      writeFileSync(join(root,B+'/Lab.tsx'),'export const clean=1;');
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n')).toThrow(/match no import any more/);
+      expect(checkTopicBoundaries(root,[m1,m2])).toBe(0);
+    });
+  });
+  it('baseline: rejects a malformed line and a repeated line',()=>{
+    expect(parseBoundaryBaseline('# heading\r\n\r\n a -> b \r\n')).toEqual(['a -> b']);
+    expect(()=>parseBoundaryBaseline('a imports b')).toThrow(/Malformed line 1/);
+    expect(()=>parseBoundaryBaseline('a -> b\na -> b')).toThrow(/Duplicate/);
+  });
+  it('npm run generate applies the check with the committed baseline file',()=>{
+    const files={'TOPICS.md':source,[A+'/topic.ts']:manifestSource(m1),[B+'/topic.ts']:manifestSource(m2),[B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";export { Rig };'};
+    inRepo(files,root=>{
+      expect(()=>generate(root)).toThrow(/Topic boundary check failed[^]*New violation/);
+      mkdirSync(join(root,'scripts'));
+      writeFileSync(join(root,BOUNDARY_BASELINE),B+'/Lab.tsx -> '+A+'/Rig\n');
+      expect(generate(root).boundaryExceptions).toBe(1);
+      writeFileSync(join(root,B+'/Lab.tsx'),'export const clean=1;');
+      expect(()=>generate(root)).toThrow(/match no import any more/);
+    });
+  });
+  it('this repository: the baseline file lists exactly the violations that exist, and says it is not an approval',()=>{
+    const text=readFileSync(BOUNDARY_BASELINE,'utf8');
+    expect(text).toMatch(/NOT an approval/);
+    expect(checkTopicBoundaries('.',readManifests('.'),text)).toBe(parseBoundaryBaseline(text).length);
+  });
+});
+describe('station assets derived from the topics (no list of stations in the build script)',()=>{
+  const plant={plantVisit:{visualizationPolicy:'3d-primary'}};
+  const own=sample('M04','draft',plant),borrower=sample('M01','draft',plant),bench=sample('K01','draft',plant),plain=sample('M02');
+  const withPlant=m=>manifestSource(m)+'\nexport const loadPlant = () => import("./Plant");';
+  const dir=m=>'topics/'+m.directory;
+  it('gives a station its own asset files and those its Plant entry reaches in another topic; a topic without a Plant visit is no station',()=>{
+    inRepo({
+      [dir(own)+'/topic.ts']:withPlant(own),
+      [dir(own)+'/Plant.tsx']:'import light from "./assets/engine-house.hdr?gz";\nconst scene=()=>import("./PlantScene");export { light,scene };',
+      [dir(own)+'/PlantScene.tsx']:'import casting from "./assets/engine-casting.glb?gz";\nimport { stage } from "../../src/shared/plant/stage";export const Engine=[casting,stage];',
+      [dir(own)+'/assets/engine-house.hdr']:'',[dir(own)+'/assets/engine-casting.glb']:'',[dir(own)+'/assets/engine-plate.jpg']:'',
+      [dir(own)+'/assets/README.md']:'',[dir(own)+'/assets/anatomy.svg']:'',[dir(own)+'/assets/src/engine.jpg']:'',
+      [dir(borrower)+'/topic.ts']:withPlant(borrower),
+      [dir(borrower)+'/Plant.tsx']:'import { Engine } from "../'+own.directory+'/PlantScene";\nimport { Next } from "../../src/app/StationNext";export { Engine,Next };',
+      [dir(bench)+'/topic.ts']:withPlant(bench),
+      [dir(bench)+'/Plant.tsx']:'import { stage } from "../../src/shared/plant/stage";export default stage;',
+      [dir(plain)+'/topic.ts']:manifestSource(plain),
+      [dir(plain)+'/assets/unused-plate.jpg']:'',
+      'src/shared/plant/stage.ts':'import studio from "./studio.hdr?gz";export const stage=studio;',
+      'src/shared/plant/studio.hdr':'',
+      'src/app/StationNext.tsx':'import plate from "../../'+dir(plain)+'/assets/unused-plate.jpg?url";export const Next=plate;',
+    },root=>expect(stationAssets(root,readManifests(root))).toEqual({K01:[],M01:['engine-casting.glb'],M04:['engine-casting.glb','engine-house.hdr','engine-plate.jpg']}));
+  });
+  it('fails when a declared Plant entry does not exist',()=>{
+    inRepo({[dir(own)+'/topic.ts']:withPlant(own)},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Missing Plant entry for M04/));
+  });
+});
+describe('topic boundaries: indirect routes (review of 22 December 2026)',()=>{
+  const m1=sample('M01','draft',{modelApiVersion:'1.0.0'}),m2=sample('M02','draft',{modelDependencies:[{topicId:'M01',apiVersion:'1.0.0'}]}),m3=sample('M03');
+  const A='topics/'+m1.directory,B='topics/'+m2.directory,C='topics/'+m3.directory;
+  it('reports a wildcard pattern that can match outside the topic\'s own folder and src/shared',()=>{
+    inRepo({
+      [B+'/Lab.tsx']:['import.meta.glob("../*/view.ts")','import.meta.glob("../M0*/Rig.tsx",{eager:true})','import.meta.glob("../{'+m1.directory+',x}/Rig.tsx")','import.meta.glob("../../src/a*/*.tsx")',
+        'import.meta.glob(["./parts/*.ts","/topics/**/model.ts"])','import.meta.glob("./*/../../'+m1.directory+'/Rig.tsx")','export const late=n=>import(`../${n}/view`)'].join(';\n'),
+      [B+'/Own.tsx']:'import.meta.glob("./assets/*.svg");import.meta.glob("./*.tsx");import.meta.glob("../../src/shared/ui/*.tsx");import.meta.glob(["./parts/**/*.ts","!./parts/skip.ts"]);',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual([B+'/Lab.tsx -> src/a*/*.tsx',B+'/Lab.tsx -> topics/**/model.ts',B+'/Lab.tsx -> topics/*/view',B+'/Lab.tsx -> topics/*/view.ts',
+      B+'/Lab.tsx -> '+B+'/*/../../'+m1.directory+'/Rig.tsx',B+'/Lab.tsx -> topics/M0*/Rig.tsx',B+'/Lab.tsx -> topics/{'+m1.directory+',x}/Rig.tsx'].sort()));
+  });
+  it('does not let shipped code reach the test exemption through its own tests folder',()=>{
+    inRepo({
+      [A+'/model.ts']:'export const a=1;',
+      [C+'/View.tsx']:'export { a } from "./tests/helper";',
+      [C+'/Globbed.tsx']:'import.meta.glob("./tests/*.ts");import.meta.glob("./**/*.ts");import.meta.glob("./{tests,parts}/*.ts");import.meta.glob("./parts/*.ts");',
+      [C+'/tests/helper.ts']:'export { a } from "../../'+m1.directory+'/model";',
+      [C+'/tests/model.test.ts']:'import { a } from "./helper";import fixtures from "./fixtures.json";import.meta.glob("./cases/*.json");export { a,fixtures };',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1,m3]);
+      expect(pairs(found)).toEqual([C+'/Globbed.tsx -> '+C+'/**/*.ts',C+'/Globbed.tsx -> '+C+'/tests/*.ts',C+'/Globbed.tsx -> '+C+'/{tests,parts}/*.ts',C+'/View.tsx -> '+C+'/tests/helper'].sort());
+      expect(found.at(-1).reason).toMatch(/own tests folder/);
+    });
+  });
+  it('scans a folder or file under topics/ that is not a topic, and refuses it as a place to import from',()=>{
+    inRepo({
+      [A+'/model.ts']:'export const a=1;',[A+'/Rig.tsx']:'export const Rig=1;',
+      'topics/_common/util.ts':'export { Rig } from "../'+m1.directory+'/Rig";\nexport { a } from "../'+m1.directory+'/model";\nexport { own } from "./own";',
+      'topics/loose.ts':'export { Rig } from "./'+m1.directory+'/Rig";',
+      [B+'/Lab.tsx']:'import { Rig } from "../_common/util";\nimport { Rig as R } from "../loose";export { Rig,R };',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual([B+'/Lab.tsx -> topics/_common/util',B+'/Lab.tsx -> topics/loose',
+      'topics/_common/util.ts -> '+A+'/Rig','topics/_common/util.ts -> '+A+'/model','topics/loose.ts -> '+A+'/Rig'].sort()));
+  });
+  it('reports any import that leaves the topic for a place other than src/shared or a declared model',()=>{
+    inRepo({
+      [A+'/Lab.tsx']:['import { topicRegistry } from "../../src/topic-registry"','import "../../src/main"','import { courseCatalogue } from "../../src/course-catalogue"','import pkg from "../../package.json"',
+        'import { x } from "../../src/shared/ui/x"','import outside from "../../../elsewhere/x"','export { topicRegistry,courseCatalogue,pkg,x,outside }'].join(';\n'),
+      [A+'/tests/a.test.ts']:'import { helper } from "../../../tests/scaffold/helper";export { helper };',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1]);
+      expect(pairs(found)).toEqual([A+'/Lab.tsx -> ../elsewhere/x',A+'/Lab.tsx -> package.json',A+'/Lab.tsx -> src/course-catalogue',A+'/Lab.tsx -> src/main',A+'/Lab.tsx -> src/topic-registry',A+'/tests/a.test.ts -> tests/scaffold/helper']);
+      expect(found[1].reason).toMatch(/its own files, src\/shared/);
+    });
+  });
+  it('scans topic stylesheets: @import and url()',()=>{
+    inRepo({
+      [A+'/lesson.css']:'.x{}',[B+'/own.css']:'.y{}',
+      [B+'/lesson.css']:['/* @import "../'+m1.directory+'/ignored.css"; */','@import "../'+m1.directory+'/lesson.css";','@import url("../'+m1.directory+'/extra.css");','@import "tailwindcss";','@import "own.css";',
+        '.a{background:url(../'+m1.directory+'/assets/p.jpg)}','.b{background:url(\'./assets/own.jpg\')}','.c{background:url(data:image/png;base64,AAAA)}','.d{background:url(../../src/shared/ui/x.svg)}',
+        '.e{background:url("../../src/app/logo.svg")}','.f{fill:url(#gradient)}'].join('\n'),
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual([B+'/lesson.css -> src/app/logo.svg',B+'/lesson.css -> '+A+'/assets/p.jpg',B+'/lesson.css -> '+A+'/extra.css',B+'/lesson.css -> '+A+'/lesson.css']));
+  });
+  it('treats a path whose letter case differs from the real name as an error of its own, on every operating system',()=>{
+    inRepo({
+      [A+'/Rig.tsx']:'export const Rig=1;',[A+'/model.ts']:'export const a=1;','src/app/StationNext.tsx':'export const Next=1;',[B+'/own.ts']:'export const own=1;',
+      [B+'/Lab.tsx']:['import { Rig } from "../'+m1.directory.toLowerCase()+'/Rig"','import { Next } from "../../src/App/StationNext"','import { Rig as R } from "../../Topics/'+m1.directory+'/Rig"',
+        'import { own } from "../'+m2.directory.replace('test','Test')+'/own"','import { a } from "../'+m1.directory+'/Model"','import { own as o } from "./own"','import { a as b } from "../'+m1.directory+'/model"',
+        'import.meta.glob("../../SRC/shared/*.ts")','export { Rig,Next,R,own,a,o,b }'].join(';\n'),
+    },root=>{
+      const found=findBoundaryViolations(root,[m1,m2]);
+      expect(pairs(found)).toEqual([B+'/Lab.tsx -> SRC/shared/*.ts',B+'/Lab.tsx -> Topics/'+m1.directory+'/Rig',B+'/Lab.tsx -> src/App/StationNext',B+'/Lab.tsx -> '+A+'/Model',
+        B+'/Lab.tsx -> topics/'+m2.directory.replace('test','Test')+'/own',B+'/Lab.tsx -> topics/'+m1.directory.toLowerCase()+'/Rig'].sort());
+      for(const v of found)expect(v.reason,v.imported).toMatch(/letter case/);
+    });
+  });
+  it('reads the less common ways of naming a module: test mocks, require, reference paths, module declarations and JSDoc import types',()=>{
+    inRepo({
+      [C+'/tests/x.test.ts']:['/// <reference path="../../'+m1.directory+'/types.d.ts" />','vi.mock("../../'+m1.directory+'/Rig");','const real=await vi.importActual("../../'+m1.directory+'/view");',
+        'vi.mock(import("../../'+m1.directory+'/Stage"));','const late=require(name);','const fixed=require("../../'+m1.directory+'/station");','declare module "../../'+m1.directory+'/augmented" {}',
+        '/** @type {import("../../'+m1.directory+'/Scene").S} */','export const s=1;','/** @import { T } from "../../'+m1.directory+'/tags" */','export const t=real??late??fixed;'].join('\n'),
+      'src/shared/plant/gz.d.ts':'declare module "*?gz" { const url: string; export default url; }',
+      [C+'/ambient.d.ts']:'declare module "*?gz" { const url: string; export default url; }',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m3]))).toEqual(['(computed)','Rig','Scene','Stage','augmented','station','tags','types.d','view'].map(x=>C+'/tests/x.test.ts -> '+(x.startsWith('(')?x:A+'/'+x)).sort()));
+  });
+});
+describe('station assets: the borrower is charged whichever way it names the file',()=>{
+  const plant={plantVisit:{visualizationPolicy:'3d-primary'}},own=sample('M04','draft',plant),borrower=sample('M01','draft',plant);
+  const withPlant=m=>manifestSource(m)+'\nexport const loadPlant = () => import("./Plant");',dir=m=>'topics/'+m.directory;
+  const owner={[dir(own)+'/topic.ts']:withPlant(own),[dir(own)+'/Plant.tsx']:'export default 1;',[dir(own)+'/assets/engine-casting.glb']:'',[dir(own)+'/assets/engine-house.hdr']:'',
+    [dir(own)+'/assets/engine-plate.jpg']:'',[dir(own)+'/assets/engine-spare.jpg']:'',[dir(borrower)+'/topic.ts']:withPlant(borrower)};
+  it('follows a root-absolute path, a wildcard pattern and a stylesheet url() to another topic\'s plant files',()=>{
+    inRepo({...owner,
+      [dir(borrower)+'/Plant.tsx']:'import plate from "/'+dir(own)+'/assets/engine-plate.jpg?url";\nconst castings=import.meta.glob("../'+own.directory+'/assets/engine-*.glb",{query:"?gz"});\nimport "./plant.css";export { plate,castings };',
+      [dir(borrower)+'/plant.css']:'.room{background:url(../'+own.directory+'/assets/engine-house.hdr)}',
+    },root=>expect(stationAssets(root,readManifests(root)).M01).toEqual(['engine-casting.glb','engine-house.hdr','engine-plate.jpg']));
+  });
+  it('fails, and does not leave a file out silently, when the Plant visit names a module it cannot follow',()=>{
+    inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const late=name=>import(name);'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));
+    inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const all=import.meta.glob("/**/*.jpg");'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));
   });
 });
