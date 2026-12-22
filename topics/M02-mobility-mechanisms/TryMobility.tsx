@@ -8,7 +8,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { MECHANISMS, counted, mechanismById, poseOf } from './mechanisms';
 import type { Mechanism, MechanismId, Pose } from './mechanisms';
 import { fixtureSession } from './plantStore';
-import { RIGS, chooseRig, moveHand, startValues } from './station';
+import { RIGS, caveat, chooseRig, moveHand, startValues } from './station';
 import type { RigId } from './station';
 
 export const instruction = 'Drag the handle and watch which bars move.';
@@ -23,7 +23,7 @@ export function observationFor(m: Mechanism, touched: boolean, atLimit: boolean)
   return atLimit ? 'The bars cannot reach any further: this is the end of the handle’s travel.' : m.sentence;
 }
 
-/** Joint letters that join three or more bars, from the counted incidence. */
+/** Joint letters that join three or more links, from the counted incidence. */
 function sharedPins(m: Mechanism): ReadonlySet<string> {
   return new Set(m.caseRecord.joints.filter((j) => j.type === 'R' && j.members.length > 2).map((j) => letterOf(j.id)));
 }
@@ -57,7 +57,7 @@ export function Stage({ m, pose, showCount }: { m: Mechanism; pose: Pose; showCo
       <circle cx={X(p.x)} cy={Y(p.y)} r={0.17 * u} fill="var(--surface)" stroke="var(--text)" strokeWidth={0.06 * u} />
       {showCount && shared.has(id) && <circle cx={X(p.x)} cy={Y(p.y)} r={0.34 * u} fill="none" stroke="var(--marker)" strokeWidth={0.08 * u} />}
       {/* Frame pivots are labelled outside the mechanism, moving joints up and to the right. */}
-      <text x={pivot ? X(p.x) + (isLeft ? -0.5 : 0.5) * u : X(p.x) + 0.3 * u} y={pivot ? Y(p.y) + 0.1 * u : Y(p.y) - 0.3 * u} textAnchor={isLeft ? 'end' : 'start'} fontSize={label} fill="var(--text)">{id}{showCount && shared.has(id) ? ` (${sharedCount(m, id)} bars)` : ''}</text>
+      <text x={pivot ? X(p.x) + (isLeft ? -0.5 : 0.5) * u : X(p.x) + 0.3 * u} y={pivot ? Y(p.y) + 0.1 * u : Y(p.y) - 0.3 * u} textAnchor={isLeft ? 'end' : 'start'} fontSize={label} fill="var(--text)">{id}{showCount && shared.has(id) ? ` (${sharedCount(m, id)} links)` : ''}</text>
     </g>; })}
   </svg>;
 }
@@ -101,10 +101,10 @@ export function TryMobility() {
     {counting && <div className="mob-count panel" data-testid="count-panel">
       <h2>Count it</h2>
       <p>Links, counting the frame: <strong data-testid="count-n">{c.n}</strong>.</p>
-      <p>Joints: <strong data-testid="count-j">{c.j1}</strong>{shared.length > 0 && <> (the pin{shared.length > 1 ? 's' : ''} at {shared.join(' and ')} join{shared.length > 1 ? '' : 's'} three bars, so each counts as two joints)</>}.</p>
+      <p>Joints: <strong data-testid="count-j">{c.j1}</strong>{shared.length > 0 && <> (the pin{shared.length > 1 ? 's' : ''} at {shared.join(' and ')} join{shared.length > 1 ? '' : 's'} three links, so each counts as two joints)</>}.</p>
       <p className="mob-result">Mobility: <strong data-testid="count-m">{c.mobility}</strong>. {c.mobility === 0 ? 'No hands are needed: the assembly is rigid.' : c.mobility === 1 ? 'One hand fixes every bar.' : c.mobility + ' hands are needed to fix every bar.'}</p>
       <details><summary>Show the equation</summary><p data-testid="count-equation">3 × ({c.n} − 1) − 2 × {c.j1} = {c.freeCoordinates} − {c.constraints} = {c.mobility}</p></details>
-      <p className="muted">This is a nominal count for ordinary independent constraints. Special shapes, such as bars lined up straight, can move or lock differently.</p>
+      <p className="muted">{caveat}</p>
     </div>}
     <div className="try-controls">
       <label className="sr-only" htmlFor="try-mobility-case">Mechanism</label>
@@ -114,7 +114,7 @@ export function TryMobility() {
       <Link className="primary-link" to="/lab/M02/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
     <details className="try-more"><summary>More</summary><div className="try-more-body">
-      <p>The four shapes are drawn from the draft case table: the triangle (F05), the four-bar (F01), the five-bar (F02) and a four-bar with a diagonal brace pinned at B and D.</p>
+      <p>The four shapes are drawn from the draft case table: the triangle, the four-bar, the five-bar and a four-bar with a diagonal brace pinned at B and D.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid bars and frictionless pins, drawn in arbitrary units. Counts are exact integers from the case table; poses come from exact circle intersection. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

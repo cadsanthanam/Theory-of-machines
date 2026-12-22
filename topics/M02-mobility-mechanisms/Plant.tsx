@@ -17,7 +17,7 @@ import { FixtureOverlay } from './PlantOverlay';
 import { LIGHT, partsFor } from './fixtureView';
 import { counted, poseOf } from './mechanisms';
 import { fixtureSession, resetStation } from './plantStore';
-import { GUESSES, RIGS, arrive, caveat, chooseRig, equation, handsNeeded, isTested, learned, limitText, mechanismOf, moveHand, outcome, planeNote, pushFrame, question, setGuess, testPrompt, toggleCounting } from './station';
+import { GUESSES, RIGS, arrive, caveat, chooseRig, countName, equation, handsNeeded, isTested, learned, limitText, mechanismOf, moveHand, outcome, planeNote, pushFrame, question, setGuess, testPrompt, toggleCounting } from './station';
 import { Stage } from './TryMobility';
 import './lesson.css';
 
@@ -45,15 +45,15 @@ const Plant: PlantVisitComponent = () => {
   const shared = m.caseRecord.joints.filter(j => j.type === 'R' && j.members.length > 2).length;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
-    <dl className="fixture-numbers" data-testid="plant-numbers"><div><dt>Bars, counting the frame</dt><dd>{c.n}</dd></div><div><dt>Joints</dt><dd>{c.j1}</dd></div><div><dt>Hands needed (mobility)</dt><dd data-testid="plant-mobility">{c.mobility}</dd></div></dl>
+    <dl className="fixture-numbers" data-testid="plant-numbers"><div><dt>Links, counting the frame</dt><dd>{c.n}</dd></div><div><dt>Joints</dt><dd>{c.j1}</dd></div><div><dt>Hands needed (mobility)</dt><dd data-testid="plant-mobility">{c.mobility}</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="fixture-status-list" data-testid="plant-status-list">
       <li>The counts and the bar poses are the M02 model&rsquo;s, checked against an independent reference in the project&rsquo;s tests.</li>
-      <li>The fixture bay as a setting has no source (chapter SSOT, M02 Station 2). The question and sentences are draft wording, faculty review pending.</li>
+      <li>The fixture bay as a setting has no source yet. The question and sentences are draft wording, faculty review pending.</li>
       <li>The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid bars and frictionless pins. No loads, friction or collisions are modelled or implied.</li>
     </ul>
-    <p>{caveat}{shared > 0 ? ' Pins that join three bars count as two joints.' : ''}</p>
+    <p>{caveat}{shared > 0 ? ' A pin that joins three links counts as two joints.' : ''}</p>
     <PartSelect parts={partsFor(snap.rig)} />
     <Link className="touch-link" to="/lab/M02/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
   </div>;
@@ -86,9 +86,9 @@ const Plant: PlantVisitComponent = () => {
     {learnedText && <p className="fixture-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.counting && <div className="fixture-count panel" data-testid="count-panel">
       <h2>Count it</h2>
-      <p>Bars, counting the frame: <strong data-testid="count-n">{c.n}</strong>. Joints: <strong data-testid="count-j">{c.j1}</strong>{shared > 0 && <> (a pin that joins three bars counts as two joints)</>}.</p>
+      <p>Links, counting the frame: <strong data-testid="count-n">{c.n}</strong>. Joints: <strong data-testid="count-j">{c.j1}</strong>{shared > 0 && <> (a pin that joins three links counts as two joints)</>}.</p>
       <p>Mobility: <strong data-testid="count-m">{handsNeeded(snap.rig)}</strong>. {c.mobility === 0 ? 'No hands are needed: the frame is rigid.' : c.mobility === 1 ? 'One hand fixes every bar.' : `${c.mobility} hands are needed to fix every bar.`}</p>
-      <details><summary>Show the equation</summary><p data-testid="count-equation">{equation(snap.rig)}</p><p data-testid="count-plane-note">{planeNote}</p></details>
+      <details><summary>Show the equation</summary><p data-testid="count-equation">{equation(snap.rig)}</p><p data-testid="count-name">{countName}</p><p data-testid="count-plane-note">{planeNote}</p></details>
       <p className="muted">{caveat}</p>
     </div>}
     <div className="try-controls">

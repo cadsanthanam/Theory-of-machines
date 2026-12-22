@@ -17,7 +17,9 @@ export const rigById = (id: RigId): RigInfo => RIGS.find(r => r.id === id)!;
 export const GUESSES = [0, 1, 2] as const;
 
 export const arrive = 'How many hands does it take to hold every bar still?';
-export const caveat = 'This is a nominal count for ordinary independent constraints. Special shapes, such as bars lined up straight, can move or lock differently.';
+/** The name of the count, shown once beside the equation. Working decision of 22 December 2026 (card C1-01), provisional until faculty ratify the name. */
+export const countName = 'This sum is the mobility count. Its engineering name is the Kutzbach criterion.';
+export const caveat = 'The count is a first check. It assumes ordinary shapes, and joints that each take away something new. Special shapes, such as bars lined up straight, can move or lock differently.';
 
 export interface RigRecord {
   /** The learner's optional guess of the hands needed; null when none was made. Never marked right or wrong in colour or score. */
@@ -119,13 +121,15 @@ export function compareLine(rig: RigId): string {
 }
 /** The model names the table cases' joints J1, J2, ... and the braced case A, B, ...; the drawing always uses letters. */
 export const pinLetter = (id: string): string => (/^J\d+$/.test(id) ? String.fromCharCode(64 + Number(id.slice(1))) : id);
-/** Letters of the pins that join three or more bars, from the counted incidence. */
+/** Letters of the pins that join three or more links (the frame is a link too), from the counted incidence. */
 export const sharedPinLetters = (rig: RigId): readonly string[] => mechanismOf(rig).caseRecord.joints.filter(j => j.type === 'R' && j.members.length > 2).map(j => pinLetter(j.id));
 /** Each such pin counts as one fewer joint than the bars it joins. */
 export function sharedPinNote(rig: RigId): string {
   const shared = sharedPinLetters(rig);
   if (shared.length === 0) return '';
-  return `The pin${plural(shared.length, '', 's')} at ${shared.join(' and ')} join${plural(shared.length, 's', '')} three bars, so each counts as two joints.`;
+  const grounded = mechanismOf(rig).caseRecord.joints.filter(j => j.members.includes(0)).map(j => pinLetter(j.id)).filter(l => shared.includes(l));
+  const frame = grounded.length ? ` (at ${grounded.join(' and ')} the frame is one of them)` : '';
+  return `The pin${plural(shared.length, '', 's')} at ${shared.join(' and ')} join${plural(shared.length, 's', '')} three links${frame}, so each counts as two joints.`;
 }
 /** The outcome line after the test: what was seen, whether the guess matched, and the reason. Empty before the test is done. */
 export function outcome(s: StationSnapshot): string {

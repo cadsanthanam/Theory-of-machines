@@ -53,6 +53,7 @@ describe('M02 Lab: the five written sections', () => {
     expect(screen.getAllByTestId('mob-concept')).toHaveLength(7);
     expect(screen.getByRole('heading', { name: '5. The mobility count' })).toBeTruthy();
     expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByTestId('mob-concepts').textContent!.match(/Kutzbach criterion/g)).toHaveLength(1); // the name of the count, once
     const guess = screen.getByTestId('mob-guess');
     expect(within(guess).getByRole('status').textContent).toBe('This guess is not marked.');
     fireEvent.click(within(guess).getByRole('button', { name: 'Two' }));
@@ -191,6 +192,13 @@ describe('M02 Lab: the five written sections', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Question 5' }));
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Question 5' }));
   });
+  it('a wrong option gets the feedback written for that option', () => {
+    show('assessment');
+    fireEvent.click(screen.getByRole('button', { name: 'Question 8' }));
+    const p = items[7]!, ok = right(p.id), wrong = [0, 2].map((o) => { answer(p.id, [...ok.slice(0, -1), String(o)]); return screen.getByTestId('mob-result').textContent; });
+    expect(wrong[0]).toContain('Can you trust the count here? You took the count as proof.');
+    expect(wrong[1]).toContain('Can you trust the count here? You merged two bars because they line up.');
+  });
   it('a choice is tied to its mark: the group and each option point at it', () => {
     show('assessment');
     fireEvent.click(screen.getByRole('button', { name: 'Question 5' }));
@@ -210,6 +218,7 @@ describe('M02 Lab: the five written sections', () => {
     show('summary');
     expect(screen.getByRole('heading', { name: 'Mobility is the number of separate inputs needed to hold every link in place.' })).toBeTruthy();
     expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByTestId('mob-recap').textContent!.match(/Kutzbach criterion/g)).toHaveLength(1);
     expect(screen.getByTestId('mob-recap').textContent).toContain('which is why the arm has three cylinders');
     expect(screen.getByRole('link', { name: 'Next: Four-bar chain and inversions' }).getAttribute('href')).toBe('/lab/M03/intro');
   });

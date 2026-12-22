@@ -7,8 +7,8 @@ Status: draft topic, preview build only. These tests check that the code and the
 | File | What it checks |
 |---|---|
 | `mobility.test.ts` | The counting model against `reference-mobility.json` (the independent fixture ledger for cases F01 to F23) and against a separate ledger of single restrictions; relabelling, joint order and shared pins. |
-| `station.test.ts`, `fixture-view.test.ts` | The Plant station's frames, hands, drag and part naming. |
-| `content.test.ts` | The written sections. Every marked answer of the sixteen problems, and the three counts quoted in the reading text, against `content-reference.json` (a number for a count, a short key for a choice); the links on each joint against the reference; what each problem says can move, against the rank route on the reference's geometry and on the lesson's own drawing; a whitelist of the numbers stated in steps, explanations, hints and slips; exact whole-number marking; feedback and hints that do not give the answer away, and assessment hints that do not sort the joints; every slip reachable; the learning map against the objectives in `topic.ts`; no assessment question on a mechanism the Experiment shows; no internal identifiers and no formula named after a person on learner screens; short sentences; drawings that match the counted mechanism; every added style rule scoped to the written sections. |
+| `station.test.ts`, `fixture-view.test.ts` | The Plant station's frames, hands, drag and part naming; the name of the count once, beside the equation; part names equal to the lesson's. |
+| `content.test.ts` | The written sections. Every marked answer of the sixteen problems, and the five counts quoted in the reading text, against `content-reference.json` (a number for a count, a short key for a choice); the links on each joint against the reference; what each problem says can move, against the rank route on the reference's geometry and on the lesson's own drawing; a whitelist of the numbers stated in steps, explanations, hints and slips; exact whole-number marking; feedback and hints that do not give the answer away, and assessment hints that do not sort the joints; every wrong option with its own feedback naming the mistake; stems and options that do not give the answer away; every slip reachable; the learning map against the objectives in `topic.ts`; no assessment question on a mechanism the Experiment shows; no internal identifiers; the name "Kutzbach criterion" once in Concepts and once in the glossary, after the words "mobility count" (a working decision, provisional until faculty ratify it); words explained before they are used; short sentences; drawings that match the counted mechanism; every added style rule scoped to the written sections. |
 | `sections.test.tsx` | The six sections rendered through `Lab.tsx` (jsdom): no placeholder text, the draft note, worked steps, the practice flow, one assessment question at a time with answers kept when the learner leaves and returns, the Recap; a hint that stays open through edits, credit kept through an edit of spaces only and withdrawn by a real change, focus on the heading of a new question, the mark tied to a choice and its options, reveal buttons as `aria-expanded` toggles. |
 
 Run only this topic:
@@ -25,7 +25,7 @@ npx --no-install vitest run topics/M02-mobility-mechanisms
 2. Ledger: the counting rule applied by the script to its own list. This is the same rule as the production model, typed a second time. It catches a wrong case, a wrong incidence or a typing slip. It cannot catch an error in the rule itself.
 3. Rank: a different method that never uses the counting formula. Each joint becomes equations on the small motions of the parts it joins; the rank is found by elimination; freedoms = 3 × moving parts − rank. The same elimination says which parts can move.
 
-Routes 1 and 2 must agree on every count. Route 3 must equal the counted mobility for ordinary geometry and must differ for the two problems marked special (the repeated guide and the three pins in one line).
+Routes 1 and 2 must agree on every count. Route 3 must equal the counted mobility for ordinary geometry and must differ for the mechanisms marked special (the repeated guide, the three pins in one line, and the repeated bar of the reading text).
 
 What this does and does not establish:
 
@@ -33,7 +33,7 @@ What this does and does not establish:
 - The numbers of links and joints rest on two typings of one rule, not on two methods.
 - A choice is matched by a short key ("inputs:1", "moves:disk"). The sentence the learner reads is not judged by the script.
 - Route 3 is a first-order calculation at one pose. It does not follow a motion through its range.
-- The reading text is checked only for the three counts it quotes.
+- The reading text is checked only for the five counts it quotes.
 
 ```
 node topics/M02-mobility-mechanisms/tests/reference.mjs --check    # recompute and compare with content-reference.json
@@ -45,9 +45,9 @@ node topics/M02-mobility-mechanisms/tests/reference.mjs --motion   # read mechan
 
 ## Browser tests (Playwright, `e2e/`)
 
-`mobility.spec.ts`, `plant.spec.ts` and `plant-drag.spec.ts` cover the Experiment and the Plant station. There is no browser spec for the written sections yet.
+`mobility.spec.ts`, `plant.spec.ts` and `plant-drag.spec.ts` cover the Experiment and the Plant station. `written.spec.ts` covers a small part of the written sections: the name of the count, the feedback on a wrong option, and the size of the options.
 
-Browser tests need a preview build and installed Playwright browsers. On 22 December 2026 they were not run for this change because no Playwright browsers were installed on the authoring machine: BLOCKED, not passed. The shared spec `tests/scaffold/e2e/plant-visit-entry.spec.ts` was edited (the M02 station now ends at "Next: Solved problems") and is likewise not run.
+Browser tests need a preview build and installed Playwright browsers. On 22 December 2026, for revision 0.3.2-sections, a preview build passed on Chromium only: the M02 specs (22 tests), the shared accessibility sweep (six width and theme passes over every section, and the pass over stations M01 to M04), the M02 tests of `plant-parts.spec.ts` and the Next-link test of `plant-visit-entry.spec.ts`. Firefox, WebKit, real devices and screen readers: not run. For the revisions before it no browser test was run (no browsers were installed on that machine).
 
 ### Manual look at the accessibility rules (not a test run, not a PASS)
 

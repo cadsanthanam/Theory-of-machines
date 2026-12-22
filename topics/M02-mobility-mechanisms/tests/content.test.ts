@@ -31,6 +31,9 @@ function drawn(caseId: string) {
   return { id: caseId, parts: Array.from({ length: k.n }, (_, b) => partName(caseId, b)),
     joints: k.joints.map((j) => ({ letter: letterOf(j.id), kind: KIND[j.type], at: layout.at[j.id], deg: layout.angle?.[j.id] ?? 0, parts: j.members.map((b) => partName(caseId, b)) })) };
 }
+/** Feedback after a check of these typed answers. */
+const said = (p: MobilityProblem, values: readonly string[]) => adviceFor(p, markAll(values, p.fields), values);
+const answered = [...solved.filter((x) => x.kind === 'practice'), ...items];
 const rightValues = (p: MobilityProblem) => p.fields.map((f) => (f.kind === 'number' ? String(f.expected) : String(f.answer)));
 /** Every sentence a learner can read in the written sections. */
 const learnerText = (): string[] => [
@@ -38,14 +41,14 @@ const learnerText = (): string[] => [
   ...concepts.flatMap((c) => [c.title, c.gist, ...c.body, ...(c.list ?? []), ...(c.figure ? [c.figure.title] : [])]),
   ...jointTable.head, ...jointTable.rows.flat(), ...slips.flat(), prediction.question, ...prediction.options, prediction.after,
   recap.takeAway, ...recap.ideas, ...recap.table.flat(), ...recap.answer, ...recap.limits, ...recap.recall.flatMap((r) => [r.prompt, r.answer]), ...recap.glossary.flat(), recap.next.title,
-  ...all.flatMap((p) => [p.title, p.prompt, ...(p.given ?? []), p.hint ?? '', ...Object.values(p.slips), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])])]),
+  ...all.flatMap((p) => [p.title, p.prompt, ...(p.given ?? []), p.hint ?? '', ...Object.values(p.slips), ...Object.values(p.picked), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])])]),
   ...Object.values(FIELD_HELP), ...Object.keys(LAYOUTS).flatMap((id) => sketchFor(id).words)
 ].filter(Boolean);
 
 describe('M02 written sections against the independent reference (tests/reference.mjs)', () => {
   it('the reference script agrees with itself (hand, ledger and rank routes) and with the committed file', () => {
     const out = execFileSync(process.execPath, ['topics/M02-mobility-mechanisms/tests/reference.mjs', '--check'], { encoding: 'utf8' });
-    expect(out).toContain('16 problems and 3 quoted counts agree by hand and by the ledger');
+    expect(out).toContain('16 problems and 5 quoted counts agree by hand and by the ledger');
   });
   it('has four worked examples, four practice problems and eight questions with their stable ids', () => {
     expect(solved.map((p) => p.id)).toEqual([...workedIds, ...practiceIds]);
@@ -69,7 +72,7 @@ describe('M02 written sections against the independent reference (tests/referenc
   it('every number a step, an explanation, a hint or a slip states is a count of that mechanism or a constant of the rule', () => {
     const WORD: Record<string, number> = { four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
     for (const p of all) {
-      const allowed = new Set(facts[p.id]!.numbers), text = [p.hint ?? '', ...Object.values(p.slips), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps)].join(' ');
+      const allowed = new Set(facts[p.id]!.numbers), text = [p.hint ?? '', ...Object.values(p.slips), ...Object.values(p.picked), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps)].join(' ');
       const stated = [...text.matchAll(/\d+/g)].map((m) => Number(m[0])).concat([...text.matchAll(/\b(four|five|six|seven|eight|nine|ten)\b/gi)].map((m) => WORD[m[1]!.toLowerCase()]!));
       for (const n of stated) expect(allowed.has(n), `${p.id} states ${n}`).toBe(true);
     }
@@ -78,6 +81,12 @@ describe('M02 written sections against the independent reference (tests/referenc
     const quoted = reference.quoted as Record<string, { links: number; joints: number; contacts: number; mobility: number }>;
     for (const [name, c] of Object.entries(examples)) expect({ links: c.n, joints: c.j1, contacts: c.j2, mobility: c.mobility }, name).toEqual(quoted[name]);
     expect(concepts[4]!.body.at(-1)).toContain('M = 3 × 3 − 2 × 4 = 9 − 8 = 1');
+    expect(Object.keys(examples).sort()).toEqual(Object.keys(quoted).sort());
+    // The repeated bar counts 0 and still moves (the reference marks it special, so its rank route gives 1). The text must say both.
+    expect(concepts.at(-1)!.body.find((x) => x.startsWith('A repeated bar'))).toMatch(/n = 5 and j₁ = 6, so M = 3 × 4 − 2 × 6 = 12 − 12 = 0, and yet it still moves\.$/);
+    // A cylinder adds two links and three joints, and the mobility of the arm does not change.
+    expect([quoted.armWithCylinder!.links - quoted.arm!.links, quoted.armWithCylinder!.joints - quoted.arm!.joints, quoted.armWithCylinder!.mobility - quoted.arm!.mobility]).toEqual([2, 3, 0]);
+    expect(recap.answer[1]).toContain('would add 2 links, its tube and its rod, and 3 joints, a pin at each end and a slide. That changes M by 3 × 2 − 2 × 3 = 6 − 6 = 0.');
     expect(recap.answer[1]).toContain('M = 3 × 3 − 2 × 3 = 9 − 6 = 3');
     expect(recap.answer[2]).toContain('M = 3 × 3 − 2 × 4 = 9 − 8 = 1');
   });
@@ -109,30 +118,59 @@ describe('M02 marking', () => {
   });
   it('feedback names the first field to look at and its method, and never prints the answer', () => {
     for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) {
-      expect(adviceFor(p, markAll(p.fields.map(() => ''), p.fields))).toBe('Fill in every answer, then check.');
+      expect(said(p, p.fields.map(() => ''))).toBe('Fill in every answer, then check.');
       p.fields.forEach((f, i) => {
         const values = rightValues(p).map((v, k) => (k !== i ? v : f.kind === 'number' ? String(f.expected + 1) : String((f.answer + 1) % f.options.length)));
-        const said = adviceFor(p, markAll(values, p.fields));
+        const line = said(p, values), help = f.kind === 'choice' ? p.picked[optionKeys(f)[Number(values[i])]!] : p.slips[f.id] ?? FIELD_HELP[f.id];
+        expect(help, `${p.id} ${f.id}`).toBeTruthy();
         // A label that is itself a question keeps its question mark and gets no colon after it.
-        expect(said).toBe(`Not yet. ${f.label}${/\?$/.test(f.label) ? '' : ':'} ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
-        expect(said).not.toMatch(/[?.!:]:/);
-        if (f.kind === 'choice') expect(said).not.toContain(f.options[f.answer]!);
+        expect(line).toBe(`Not yet. ${f.label}${/\?$/.test(f.label) ? '' : ':'} ${help}`);
+        expect(line).not.toMatch(/[?.!:]:/);
       });
       const typed = rightValues(p).map((v, k) => (k === 0 ? 'four' : v));
-      expect(adviceFor(p, markAll(typed, p.fields))).toContain('type a whole number');
+      expect(said(p, typed)).toContain('type a whole number');
     }
   });
-  it('every slip of a problem can be reached: it belongs to one of its answers, and every choice has one', () => {
+  it('every slip of a problem can be reached: it belongs to one of its number answers', () => {
     for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) {
-      expect(Object.keys(p.slips).length, p.id).toBeGreaterThan(0);
-      for (const id of Object.keys(p.slips)) expect(p.fields.some((f) => f.id === id), `${p.id} ${id}`).toBe(true);
-      for (const f of p.fields) if (f.kind === 'choice') expect(p.slips[f.id], `${p.id} ${f.id}`).toBeTruthy();
+      expect(Object.keys(p.slips).length + Object.keys(p.picked).length, p.id).toBeGreaterThan(0);
+      for (const id of Object.keys(p.slips)) expect(p.fields.some((f) => f.id === id && f.kind === 'number'), `${p.id} ${id}`).toBe(true);
     }
     // The loose bar counted as a link: the advice is about what belongs to the mechanism, not about the frame.
     const q4 = items.find((x) => x.id === 'M02-P012')!;
-    const said = adviceFor(q4, markAll(['3', '1'], q4.fields));
-    expect(said).toContain('only if joints connect it to the frame');
-    expect(said).not.toContain(FIELD_HELP.links!);
+    expect(said(q4, ['3', '1'])).toContain('only if joints connect it to the frame');
+    expect(said(q4, ['3', '1'])).not.toContain(FIELD_HELP.links!);
+  });
+  it('every wrong option has feedback of its own, which names the mistake behind it and never the right option', () => {
+    for (const p of answered) {
+      const wrong: string[] = [];
+      p.fields.forEach((f, i) => {
+        if (f.kind !== 'choice') return;
+        f.options.forEach((_, o) => {
+          if (o === f.answer) return;
+          const key = optionKeys(f)[o]!, line = said(p, rightValues(p).map((v, k) => (k === i ? String(o) : v)));
+          wrong.push(key);
+          expect(p.picked[key], `${p.id} ${key}`).toMatch(/^You (gave|took|tied|counted|merged) /);
+          expect(line, `${p.id} ${key}`).toContain(p.picked[key]!);
+          expect(line).not.toContain(f.options[f.answer]!);
+        });
+      });
+      expect(Object.keys(p.picked).sort(), p.id).toEqual(wrong.sort());
+      expect(new Set(Object.values(p.picked)).size, p.id).toBe(wrong.length);
+    }
+  });
+  it('no question gives its answer away in the stem or in an option', () => {
+    const at = (caseId: string) => items.find((p) => p.caseId === caseId)!;
+    // The disk: its two freedoms are what the learner has to find, so the stem does not list them.
+    expect(at('F06').prompt).not.toMatch(/\bspin|\bturn|\bslide and\b/);
+    // The loose bar: the right option does not repeat the fact in the stem that decides it.
+    expect(at('F12').prompt).toContain('has no joint');
+    for (const f of at('F12').fields) if (f.kind === 'choice') for (const o of f.options) expect(o).not.toMatch(/joint/);
+    // The straight bars: no option prints the count, which is another answer of the same question, and the right one is not the longest.
+    const trust = at('F14').fields.find((f) => f.id === 'trust')!;
+    if (trust.kind !== 'choice') throw new Error('choice expected');
+    for (const o of trust.options) expect(o).not.toMatch(/\d/);
+    expect(trust.options[trust.answer]!.length).toBeLessThan(Math.max(...trust.options.map((o) => o.length)));
   });
   it('an assessment hint does not say which kind a joint of the question is: sorting the joints is the task', () => {
     for (const p of items) expect(p.hint, p.id).not.toMatch(/\b(is|are) (a|an|the|its own)? ?(contact|slide|pin) joints?\b|\bown (slide|pin|contact) joint\b/i);
@@ -140,10 +178,10 @@ describe('M02 marking', () => {
   it('feedback on a choice whose label is a question reads as two sentences, with no colon after the question mark', () => {
     const p = solved.find((x) => x.id === 'M02-P007')!, i = p.fields.findIndex((f) => f.id === 'free'), f = p.fields[i]!;
     const values = rightValues(p).map((v, k) => (k === i && f.kind === 'choice' ? String((f.answer + 1) % f.options.length) : v));
-    expect(adviceFor(p, markAll(values, p.fields))).toBe('Not yet. Which part can move? The track keeps the centre of the disk at one height. Ask what that does to the arm.');
+    expect(said(p, values)).toBe('Not yet. Which part can move? You took the arm to swing because M is not 0. The track keeps the centre of the disk at one height. Ask what that does to the arm.');
   });
   it('a hint or a slip never states the mobility or the full count of its own problem', () => {
-    for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips)]) {
+    for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips), ...Object.values(p.picked)]) {
       expect(text.length, p.id).toBeGreaterThan(10);
       expect(text, p.id).not.toMatch(/M = [−-]?\d+(?![\d(])|\b\d+ (links|joints|pins)\b/);
     }
@@ -198,8 +236,32 @@ describe('M02 learner wording', () => {
   it('carries no internal identifier', () => {
     for (const s of text) expect(s, s).not.toMatch(/\b(?:[FMKE]\d{1,2}|J\d|LO\d|M02-\w+|OI-\d+)\b/);
   });
-  it('does not name the count after a person: that wording waits for the faculty decision (audit items F-2, A-11)', () => {
-    for (const s of text) expect(s, s).not.toMatch(/kutzbach|gr[uü]e?bler|grashof/i);
+  it('gives the engineering name of the count once in Concepts and once in the glossary, after the words "mobility count" (working decision on card C1-01, provisional until faculty ratify it)', () => {
+    const NAME = /mobility count\b[^]*\bKutzbach criterion\b/i, holds = (xs: readonly string[]) => xs.filter((s) => /kutzbach/i.test(s));
+    const inConcepts = holds(concepts.flatMap((c) => [c.title, c.gist, ...c.body, ...(c.list ?? [])])), inGlossary = holds(recap.glossary.map((row) => row.join(': ')));
+    expect(inConcepts).toHaveLength(1);
+    expect(inConcepts[0]).toMatch(NAME);
+    expect(inGlossary).toHaveLength(1);
+    expect(inGlossary[0]).toMatch(NAME);
+    expect(text.join(' ').match(/kutzbach/gi)).toHaveLength(2); // and nowhere else in the written sections
+    for (const s of text) expect(s, s).not.toMatch(/gr[uü]e?bler|grashof/i);
+  });
+  it('explains a word before it is used: input, joint, cam and follower, the bars of a four-bar, nominal, and a hand in the guess', () => {
+    const before = (list: readonly string[], definition: string, use: RegExp) => {
+      const at = list.findIndex((s) => s.includes(definition)); // the paragraph that explains the word; no earlier one may use it
+      expect(at, definition).toBeGreaterThanOrEqual(0);
+      expect(list.slice(0, at).join(' '), definition).not.toMatch(use);
+    };
+    const reading = concepts.flatMap((c) => [c.gist, ...c.body]);
+    before(overview.paragraphs, 'An input is one motion that you control.', /\binputs?\b/);
+    expect(overview.before).toContain('a joint is a connection between two links');
+    before(reading, 'A cam is a turning part with a shaped edge, and the follower is the part that the edge pushes.', /\b(cam|follower)\b/i);
+    before(reading, 'The crank is the bar you turn. The rocker is the bar on the other fixed pin, which swings. The coupler joins the two.', /\b(crank|rocker|coupler)\b/i);
+    before(reading, 'the nominal mobility, which means the mobility before the real shape is checked', /\bnominal\b/i);
+    expect(prediction.question).toMatch(/^Think of each input as one hand that holds a bar still\./);
+  });
+  it('the caveats name a freedom that belongs to one part only, as the disk of the practice problem has', () => {
+    expect(concepts.at(-1)!.body.some((x) => x.includes('disk or a roller') && x.includes('does not say which part a freedom belongs to'))).toBe(true);
   });
   it('keeps every sentence to 30 words or fewer', () => {
     for (const s of text) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(30);

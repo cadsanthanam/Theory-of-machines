@@ -57,6 +57,11 @@ test('M02 Plant station: guess, test, outcome from the model, then Count it with
  await expect(page.getByTestId('count-m')).toHaveText('1');
  await page.getByText('Show the equation').click();
  await expect(page.getByTestId('count-equation')).toHaveText('3 × (4 − 1) − 2 × 4 = 9 − 8 = 1');
+ await expect(page.getByTestId('count-name')).toBeVisible();
+ await expect(page.getByTestId('count-name')).toContainText('Kutzbach criterion');
+ expect((await page.getByTestId('plant-station').textContent())!.match(/Kutzbach/g)).toHaveLength(1); // once on the station
+ await expect(page.locator('.fixture-chip[data-label="AB"]')).toHaveText('Crank AB · Hand 1');
+ await expect(page.locator('.fixture-chip[data-label="CD"]')).toHaveText('Rocker CD');
 });
 
 test('M02 Plant station: the brace needs no hands, the five-bar needs two, and what did you learn appears after all three',async({page})=>{
@@ -73,7 +78,7 @@ test('M02 Plant station: the brace needs no hands, the five-bar needs two, and w
  await expect(outcome(page)).toContainText('Nothing moved: this frame needs 0 hands, because it is rigid.');
  await expect(outcome(page)).toContainText('You guessed 1; it needs 0.');
  await expect(outcome(page)).toContainText('one more bar adds 3, two more joints take away 4, so 1 + 3 − 4 = 0.');
- await expect(outcome(page)).toContainText('The pins at B and D join three bars, so each counts as two joints.');
+ await expect(outcome(page)).toContainText('The pins at B and D join three links (at D the frame is one of them), so each counts as two joints.');
  await expect(page.getByTestId('plant-learned')).toHaveCount(0);
  await page.getByRole('button',{name:'Swap for a five-bar'}).click();
  await setSlider(page,'Hand 1: left crank angle',80);
@@ -123,7 +128,7 @@ test('M02 Plant station: labels toggle, Move and Hide the panel, and the pins sh
  await expect(panel).toBeVisible();
 });
 
-test('M02 Plant station: Count it rings the pins that join three bars and reads the same model counts',async({page})=>{
+test('M02 Plant station: Count it rings the pins that join three links and reads the same model counts',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByRole('button',{name:'Add a brace'}).click();
