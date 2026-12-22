@@ -718,3 +718,21 @@ for z in (0.1, 0.05):
 out("    TR on the log view at r=10: z=0 %s, z=0.5 %s; at r=0.1: z=0 %s" % (g(tr_rz(10.0, 0.0)), g(tr_rz(10.0, 0.5)), g(tr_rz(0.1, 0.0))))
 for z in (0.1, 0.5):
     out("    z=%g: at 600 rev/min (r=pi) the damper part c w X is %s of the floor force FT (2 z r/sqrt(1+(2 z r)^2); the two parts are a quarter cycle apart)" % (z, g(2 * z * math.pi / math.sqrt(1 + (2 * z * math.pi) ** 2))))
+
+
+# ---------------------------------------------------------------- 16. intermediate steps of the solved problems
+header("16. INTERMEDIATE STEPS AND SCALES CITED BY THE SSOT")
+z, r = 0.05, 1500 / RPM / 40.0
+out("    V04-P001 steps: 2 z r=%s; sqrt(1+(2 z r)^2)=%s; 1-r^2=%s; sqrt((1-r^2)^2+(2 z r)^2)=%s" %
+    (g(2 * z * r), g(math.sqrt(1 + (2 * z * r) ** 2)), g(1 - r * r), g(math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2))))
+r = math.sqrt(11.0)
+kd = 80.0 * (1500 / RPM / r) ** 2
+out("    V04-P003 steps: 2 z r (z=0.05)=%s; (2 z r)^2=%s; c=0.05 x 2 sqrt(k m)=%s N.s/m" % (g(0.1 * r), g((0.1 * r) ** 2), g(0.05 * 2 * math.sqrt(kd * 80.0))))
+r = 2.5
+out("    V04-P004 steps: 1-r^2=%s; sqrt((1-r^2)^2+(2 z r)^2) (z=0.2)=%s" % (g(1 - r * r), g(math.sqrt((1 - r * r) ** 2 + 1.0))))
+a = force_a(100.0, 40000.0, 400.0, 200.0, 600 / RPM)
+out("    C1: spring part + damper part at 600 rev/min=%s N (the floor force is %s N)" % (g(a["spring"] + a["damper"]), g(a["FT"])))
+out("    speeds: 150 rev/min=%s rad/s; 1000 rev/min=%s rad/s; r=4 for the preset=%s rev/min" % (g(150 / RPM), g(1000 / RPM), g(4 * 20 * RPM)))
+out("    arrow scale: 1019.80 N is %s of 1250 N; 137.18 N is %s of 250 N; 200 N is %s of 250 N" %
+    (g(force_a(100, 40000, 400, 200, 20.0)["FT"] / 1250), g(force_a(100, 160000, 400, 200, 600 / RPM)["FT"] / 250), g(200 / 250.0)))
+out("    preset weight m g=%s N; resonance %s rev/min" % (g(100 * G0), g(20 * RPM)))
