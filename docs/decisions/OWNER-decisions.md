@@ -138,7 +138,7 @@ Repository id: OI-14; SR-01; M02 rights question
 
 - **Why it matters.** The project rule is that private notes stay private. A file name can identify the author or the course.
 - **Where it lives.** [STATUS line 51](../../docs/STATUS.md#L51), [Chapter 1 SSOT line 458](../../chapters/CH01-mechanisms-machines/SSOT.md#L458), [Chapter 1 SSOT line 301](../../chapters/CH01-mechanisms-machines/SSOT.md#L301), [M03 SSOT line 25](../../topics/M03-four-bar/SSOT.md#L25), [audit and migration record, line 61](../../AUDIT_AND_MIGRATION.md#L61), [archived SSOT, lines 36 and 42](../../archive/SSOT-v0.1-reference-only.md#L36); case table question: [M02 SSOT line 57](../../topics/M02-mobility-mechanisms/SSOT.md#L57).
-- **What the lab does today.** Name and hash stand in four files. The dimensions stand in the Chapter 1 specification. For M02, a session asked whether the table of counting cases comes from a source that needs clearance; it found no answer in the repository.
+- **What the lab does today.** Name and hash stand in four files. The dimensions stand in the Chapter 1 specification and in the Chapter 1 plan ([Chapter 1 plan line 200](../../chapters/CH01-mechanisms-machines/MASTER_PLAN.md#L200)). For M02, a session asked whether the table of counting cases comes from a source that needs clearance; it found no answer in the repository.
 
 | Option | What would change |
 |---|---|
@@ -162,7 +162,7 @@ Repository id: OI-14 (rights), P4
 
 - **Why it matters.** The chapter file notes that the problems resemble standard textbook examples. The notes' author may not hold the rights.
 - **Where it lives.** [Chapter 1 SSOT line 490](../../chapters/CH01-mechanisms-machines/SSOT.md#L490), [Chapter 2 SSOT line 251](../../chapters/CH02-kinematics/SSOT.md#L251).
-- **What the lab does today.** All problems in the lab use newly chosen numbers. None is copied from the notes, according to the topic files.
+- **What the lab does today.** The topic files say that all problems use newly chosen numbers. One exception was found on a second check: the first practice problem of K03 and of K07 uses the same pivot distance and crank length as one problem of the notes, as the Chapter 1 files state it. Whether that is chance is not known.
 
 | Option | What would change |
 |---|---|
@@ -641,11 +641,13 @@ Repository id: `verify-test-reports.mjs`; Q4
 
 - **Why it matters.** A green result looks stronger than it is. The release gate cannot see the difference.
 - **Where it lives.** [scripts/verify-test-reports.mjs line 6](../../scripts/verify-test-reports.mjs#L6), [scripts/verify-test-reports.mjs line 52](../../scripts/verify-test-reports.mjs#L52); [Master SSOT line 316](../../SSOT.md#L316); [STATUS line 46](../../docs/STATUS.md#L46).
-- **What the lab does today.** The script says about 126 such tests in 23 files, and an estimate of about 27 that really check something in production mode in one browser. For this pack a text search found 118 to 125 early returns in 17 to 19 files, depending on the pattern; the exact number is not settled. There are 47 marked skips, all covered by the proposed list.
+- **What the lab does today.** The script in the repository says about 126 such tests in 23 files. Counted exactly for this pack: of 310 tests written in 51 browser test files, 134 in 26 files can return early because of the build mode. Ten of them check something first, so **124 tests in 25 files check nothing in production mode**. Some are written once and run for several topics, so they give 152 of the 373 results of one browser. There are 47 marked skips, all covered by the proposed list.
+
+**How it was counted.** A script read every `*.spec.ts` file under `tests` and `topics` with the TypeScript parser. It counted each call of `test(…)` whose own body holds an `if` that returns, without looking into nested functions, and all 134 conditions found were read: each one tests the build mode, eight of them through a helper named `open`. A test was set apart when an `expect` runs before the return, also inside the helper. The numbers of results come from `playwright test --list` at `2f8ea5d`; no browser test was run.
 
 | Option | What would change |
 |---|---|
-| A. Turn the early returns into marked skips, and approve the list after that | Tests: about 120 small edits in the test files. The list grows. No product code |
+| A. Turn the early returns into marked skips, and approve the list after that | Tests: 124 small edits in 25 test files. The list grows. No product code |
 | B. Do not run preview-only tests in production mode at all | Test configuration: two groups of tests. The numbers become smaller and honest |
 | C. Accept it as it is | The note in the script stays |
 
