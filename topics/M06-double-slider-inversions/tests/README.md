@@ -35,7 +35,9 @@ Wording and layout rules:
 - the first feedback of a question has no number and no formula;
 - the figure of a worked example draws and reads out only what is given (rendered to markup in the test); the Experiment's own drawing is held as it was;
 - all 20 cases fit the Experiment's drawing frame and none repeats an Experiment preset;
-- each machine is listed with four parts and two sliding joints; the Recap's link does not point at an unwritten section;
+- the right option of a choice does not sit in the same place from question to question (no place holds more than half);
+- a path-only figure can be asked for the trammel alone, by type and by a thrown error;
+- each machine is listed with four parts and two sliding joints; the Recap's link points at a section that the next topic's `Lab.tsx` serves by name (the test fails, not passes, if it cannot tell);
 - no internal identifier and no fixed-link claim in learner text; sentences of 30 words at most.
 
 Not checked by any test:
@@ -48,11 +50,13 @@ Not checked by any test:
 
 `content-reference.mjs` uses Node built-ins only and does not import `model.ts` or `content.ts`. Its routes differ from the model's closed forms (a cos q, b sin q, r cos q, r sin q, e cos q, e sin q):
 
-- trammel: the bar is a rigid rod with one end on each guide. The ends are found by a search: one leg is moved, the other follows from Pythagoras, until the rod stands at the stated angle as read by `atan2`. No sine or cosine of the angle is used. The dot is the point that divides the rod in the stated ratio. Width and height are measured on a sweep of the whole turn;
+- trammel: the bar is a rigid rod with one end on each guide. The ends are found by a search: one leg is moved, the other follows from Pythagoras, until the rod stands at the stated angle as read by `atan2`. This route calls no sine, cosine or tangent. The dot is the point that divides the rod in the stated ratio. Width and height are measured on a sweep of the whole turn;
 - Scotch yoke: the pin is found on the crank circle by the same search and then projected on the line of travel and on the slot; the stroke is measured on a sweep;
 - Oldham coupling: the disc centre is the crossing of the two slot lines (Cramer's rule), with the slot directions from the tangent of the half angle; the circle is the widest gap between swept centres; trips per turn are counted as a winding number;
 - a wanted size is found by bisection on the measured size;
 - each trammel and yoke pose is also cross-checked inside the script against a second route (half-angle tangent and a rotation).
+
+How far the independence goes: the search is a different computation from the closed forms, not different mathematics. `atan2` is the inverse of the same trigonometry, and the half-angle tangent used by the cross-check and by the Oldham route is the sine and cosine by another name. The script is independent in its code and its route, not in the theory it rests on.
 
 What the reference cannot show: every correct route gives the same numbers. It guards against slips (a swapped distance, sine for cosine, a wrong sign or quadrant, a wrong factor of two). It does not guard against a convention that the lesson and the reference share; those conventions (which end of the bar is a, where 0 degrees is) are restated in the script by hand.
 

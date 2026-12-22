@@ -6,7 +6,7 @@
 // Routes, each different from the closed forms in model.ts (which are a cos q, b sin q, r cos q, r sin q, e cos q, e sin q):
 //   trammel    the bar is a rigid rod with one end on each guide. Its ends are found by a numerical search (bisection): the
 //              horizontal leg is moved until the rod, whose other leg follows from Pythagoras, makes the stated angle as measured
-//              by atan2. No sine or cosine of the angle is used. The dot is then the point that divides the rod in the stated
+//              by atan2. This route calls no sine, cosine or tangent. The dot is then the point that divides the rod in the stated
 //              ratio (section formula). Width and height are measured on a sweep of the whole turn, not taken as 2a and 2b;
 //   yoke       the pin is found on the crank circle by the same search, then projected on the line of travel (yoke position)
 //              and on the slot direction (pin position in the slot); the stroke is measured on a sweep, not taken as 2r;
@@ -14,6 +14,9 @@
 //              slot directions from the tangent of the half angle; the circle is measured as the widest gap between swept
 //              centres and the number of trips is counted as a winding number.
 // Each trammel and yoke pose is also cross-checked inside this script against a second route (half-angle tangent and a rotation).
+// How far the independence goes: the search is a different computation from the closed forms, not different mathematics. atan2
+// is the inverse of the same trigonometry, and the half-angle tangent used by the cross-check and by the Oldham route is the
+// sine and cosine by another name. The script is independent in its code and its route, not in the theory it rests on.
 // A wanted size (a design problem) is found by bisection on the swept size, not by halving.
 // What this cannot show: every correct route gives the same numbers, so the script guards against slips (a swapped distance, sine
 // for cosine, a wrong sign or quadrant, a wrong factor of two), not against a convention that both sides share. The conventions
