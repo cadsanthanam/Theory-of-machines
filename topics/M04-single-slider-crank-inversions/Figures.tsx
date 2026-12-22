@@ -62,7 +62,7 @@ export function LinkageFigure({ mode }: { mode: 'parts' | 'triangles' }) {
       {label([-9, -8], 'O', 'end')}{label([A[0] - 3, A[1] - 10], 'A')}{label([B[0], -25], 'B')}
     </svg>
     <Key />
-    <figcaption>{triangles ? 'C is the foot of the perpendicular from A to the line of stroke. Then x = OC + CB. The cylinder is cut short on the right.' : 'The dashed circle is the path of the crank pin A. The chain line is the line of stroke.'}</figcaption>
+    <figcaption>{triangles ? 'C is the foot of the perpendicular from A to the line of stroke. Then x = OC + CB. The cylinder is cut short on the right.' : 'The dashed circle is the path of the crank pin A. The long-dashed line is the line of stroke, the straight path of the piston pin B.'}</figcaption>
   </figure>;
 }
 

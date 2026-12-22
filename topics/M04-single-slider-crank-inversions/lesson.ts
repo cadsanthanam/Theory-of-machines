@@ -17,13 +17,13 @@ export const example = { pose, quarter, dead } as const;
 export const overview = {
   question: 'How far does the piston travel?',
   paragraphs: [
-    'In an air compressor a motor turns a shaft round and round. The piston has to move to and fro in a straight cylinder. A short crank on the shaft and a connecting rod join the two motions.',
+    'In a piston compressor a motor turns a shaft round and round. The piston has to move to and fro in a straight cylinder. A short crank on the shaft and a connecting rod join the two motions.',
     'This mechanism is called a slider-crank. A piston engine uses the same parts the other way round: there the sliding piston turns the shaft.',
   ],
   guessTitle: 'Make a guess first',
   guess: `A crank is ${START_CRANK} mm long. How far does the piston travel from one end of its movement to the other: ${GUESSES.map((g) => `${g * START_CRANK} mm`).join(', ').replace(/, ([^,]*)$/, ' or $1')}?`,
   guessNote: 'Keep your guess in mind. You can test it in the Experiment, which has this crank. Concepts then asks whether a longer rod would change the answer.',
-  scope: 'These pages cover one arrangement: the frame is the fixed link, and the centre line of the cylinder passes through the crank pivot. The same four links make other machines when a different link is held fixed. That part of the topic is still to come.',
+  scope: 'These pages cover one arrangement: the frame is the fixed link, and the centre line of the cylinder passes through the crank pivot, the pin that the crank turns about. The same four links make other machines when a different link is held fixed. That part of the topic is still to come.',
   prior: [
     { to: '/lab/M01/concepts', label: 'Links and joints', text: 'A pin joint lets two parts turn about a pin. A sliding joint lets one part slide along another.' },
     { to: '/lab/M02/experiment', label: 'Counting freedoms', text: 'A mechanism with one freedom needs one input. Here the input is the crank angle.' },
@@ -47,8 +47,8 @@ export const concepts: readonly Concept[] = [
     body: [
       'The frame is the fixed link. It carries the crank pivot O and the cylinder.',
       'The crank OA turns about O. The rod AB is pinned to the crank at A and to the piston at B. The piston slides in the cylinder.',
-      'The Experiment draws the same four links in a plainer way. Its slider is the piston, and its fixed guide stands for the cylinder.',
-      'So there are pin joints at O, A and B, and one sliding joint between the piston and the cylinder. The four links form a closed chain. One input, the crank angle, fixes the position of every link.',
+      'The Experiment draws the same four links in a plainer way. A block stands for the piston and a bar for the cylinder. The piston is the sliding link, or slider, which gives the slider-crank its name.',
+      'So there are pin joints at O, A and B, and one sliding joint between the piston and the cylinder. The four links join up in a closed loop. The cylinder is on one side of O, so one input, the crank angle, fixes the position of every link.',
     ] },
   { id: 'paths', title: 'A circle and a straight line',
     gist: 'The crank pin A goes round a circle. The piston pin B stays on one straight line.',
@@ -74,12 +74,13 @@ export const concepts: readonly Concept[] = [
       'At θ = 0° the crank points at the piston. Crank and rod are stretched out in one line, so x = l + r. This is the extended dead centre. The piston pin is as far from O as it can go.',
       'At θ = 180° the crank points away from the piston. The rod lies back over the crank, so x = l − r. This is the folded dead centre. The piston pin is as near to O as it can come.',
       'At each dead centre the piston stops for an instant and turns back. The crank does not stop.',
-      'The stroke is the distance between the two dead centres. The rod length cancels out. A longer rod moves both dead centres further from O by the same amount, so the stroke stays the same.',
+      'In an engine the extended dead centre is also called top dead centre, and the folded one bottom dead centre.',
+      'The stroke is the distance between the two dead centres. The rod length cancels out. This holds when the rod is longer than the crank and the line of stroke passes through O. A longer rod moves both dead centres further from O by the same amount, so the stroke stays the same.',
     ],
     equation: 'stroke = (l + r) − (l − r) = 2r',
     example: `Example: crank ${EXAMPLE.r} mm, rod ${EXAMPLE.l} mm. The dead centres are at ${f(dead.far, 0)} mm and ${f(dead.near, 0)} mm from O. The stroke is ${f(dead.stroke, 0)} mm.` },
-  { id: 'quarter', title: 'A quarter turn is not mid-stroke', check: 'quarter',
-    gist: 'Mid-stroke is half way between the two dead centres. The piston pin is not there when the crank has made a quarter turn.',
+  { id: 'quarter', title: 'Where is the piston after a quarter turn?', check: 'quarter',
+    gist: 'Mid-stroke is half way between the two dead centres. Work out where the piston pin is when the crank has made a quarter turn.',
     body: [
       'Mid-stroke is at x = l, half way between l + r and l − r.',
       'At θ = 90° the crank pin is r from the line of stroke. The tilted rod then reaches only √(l² − r²) along the line. That is less than l.',
@@ -93,7 +94,7 @@ export const concepts: readonly Concept[] = [
 export const symbols = [
   ['r', 'Crank length OA', 'mm'],
   ['l', 'Rod length AB', 'mm'],
-  ['θ', 'Crank angle from the line of stroke, anticlockwise, 0° pointing at the piston', 'degrees'],
+  ['θ', 'Crank angle, anticlockwise from the line of stroke (the straight path of the piston pin), 0° pointing at the piston', 'degrees'],
   ['x', 'Distance of the piston pin B from the crank pivot O', 'mm'],
 ] as const;
 
@@ -101,9 +102,11 @@ export const symbols = [
 export const checks = {
   quarter: { task: 'The crank has made a quarter turn from the extended dead centre. Where is the piston pin?',
     options: ['Exactly at mid-stroke', 'Not yet at mid-stroke', 'Already past mid-stroke'], answer: 2,
+    slips: ['This takes equal turns of the crank to give equal travel of the piston.', 'This has the tilted rod reach further along the line than its own length. Compare the two.', ''],
     explanation: 'The tilted rod reaches less far along the line than its own length, so the pin is already past the middle.' },
   rod: { task: 'The rod is changed for a longer one. The crank is not changed. What happens to the stroke?',
     options: ['It gets longer', 'It gets shorter', 'It stays the same'], answer: 2,
+    slips: ['This counts the longer rod at the extended dead centre only. Look at the folded dead centre as well.', 'This counts the longer rod at the folded dead centre only. Look at the extended dead centre as well.', ''],
     explanation: 'Both dead centres move further from the crank pivot by the same amount, so the distance between them does not change.' },
 } as const;
 
@@ -115,7 +118,7 @@ export const recap = {
     'The crank pin moves on a circle. The piston pin moves on the line of stroke. The rod keeps them a fixed distance apart.',
     'Two right triangles give the piston position for any crank angle.',
     'At a dead centre the crank and the rod lie in one line, and the piston turns back.',
-    'The stroke is twice the crank length. The rod length does not change it.',
+    'The stroke is twice the crank length when the line of stroke passes through the crank pivot. A longer rod does not change it.',
   ],
   /** Quantity, formula, condition. */
   table: [
@@ -124,9 +127,9 @@ export const recap = {
     ['Extended dead centre', 'x = l + r', 'θ = 0°'],
     ['Folded dead centre', 'x = l − r', 'θ = 180°'],
     ['Stroke', '2r', 'Line of stroke through the crank pivot'],
-    ['Mid-stroke', 'x = l', 'Reached before θ = 90°'],
+    ['Mid-stroke', 'x = l', 'Reached before θ = 90° as the crank turns from 0°'],
   ],
-  mistake: 'A quarter turn of the crank does not bring the piston to mid-stroke. At θ = 90° the piston pin is at √(l² − r²) from O, which is past mid-stroke on the crank side.',
+  mistake: 'A quarter turn of the crank does not bring the piston to mid-stroke. At θ = 90° the piston pin is √(l² − r²) from O. That is less than l, so it is past mid-stroke, on the crank side.',
   limits: 'Ideal rigid links and pins with no play. Positions only: no speed, force or pressure. The line of stroke passes through the crank pivot and the rod is longer than the crank. Machines made by holding a different link fixed are not covered yet.',
   /** One recall prompt per objective. The answers restate the Concepts text. Nothing is stored. */
   recall: [

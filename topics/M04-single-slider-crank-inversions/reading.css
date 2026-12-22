@@ -1,5 +1,5 @@
 /* M04 written sections (Overview, Concepts, Recap) and the topic's narrowing of the shared Solved problems and Assessment pages.
-   Kept apart from lesson.css, which the M01 station also loads. Every class starts with sc-, and every rule is scoped to .sc-read (the root of the three reading pages) or to .slider-lesson (the topic's lesson root);
+   Kept apart from lesson.css, which the Plant station also loads. Every class starts with sc-, and every rule is scoped to .sc-read (the root of the three reading pages) or to .slider-lesson (the topic's lesson root);
    tests/content.test.ts checks that, so no rule here can reach another topic's page. */
 .sc-read{max-width:900px;min-width:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:16px;line-height:25px;overflow-wrap:anywhere}
 .sc-read h2{margin:0 0 8px;font-size:21px;line-height:28px;font-weight:600}.sc-read h3{margin:16px 0 6px;font-size:16px;line-height:24px;font-weight:600}.sc-read .panel>h3:first-child,.sc-read .sc-goals>h3{margin-top:0}
@@ -33,6 +33,3 @@
 @media(forced-colors:active){.slider-lesson :is(.lrn-option,.sc-option) input[type=radio]{appearance:auto;background:none}}
 /* On paper the closed explanations are opened by Sections.tsx before printing, so only their "Full explanation" line is dropped here. */
 @media print{.sc-read .actions,.sc-read .sc-check{display:none}.sc-read .panel{border:0;box-shadow:none;break-inside:avoid}.sc-read .sc-more>summary{display:none}}
-/* This topic has no drawing board, so the shared page's "Checked drawings 0/0" line would only confuse. The count of right answers above it stays.
-   The selector is the shared page's own test id; tests/content.test.ts fails if that id is renamed, so the rule cannot go stale unnoticed. */
-.slider-lesson [data-testid=lrn-parts]{display:none}

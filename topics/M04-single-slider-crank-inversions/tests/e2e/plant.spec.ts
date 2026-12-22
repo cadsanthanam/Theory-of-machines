@@ -22,6 +22,23 @@ const HANDLE='Handle: crank angle';
 /** Turn to both dead centres the way a learner does: a slow turn through the outer one, then the inner one. */
 const seeBothEnds=async(page:Page)=>{for(const a of [30,0,90,170,180])await setSlider(page,HANDLE,a);};
 
+/** The lowest text contrast inside the floating panel; 0 when a text has no opaque background inside the panel. */
+const panelContrast=(page:Page)=>page.getByTestId('plant-panel').evaluate(panel=>{
+ const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!;
+ const rgba=(c:string)=>{pen.clearRect(0,0,1,1);pen.fillStyle=c;pen.fillRect(0,0,1,1);return [...pen.getImageData(0,0,1,1).data];};
+ const lum=(c:number[])=>{const [r,g,b]=c.slice(0,3).map(v=>{const u=v/255;return u<=0.04045?u/12.92:((u+0.055)/1.055)**2.4;}) as [number,number,number];return 0.2126*r+0.7152*g+0.0722*b;};
+ let lowest=21;
+ for(const el of [panel,...panel.querySelectorAll('*')]){
+  if(!el.getClientRects().length||el.closest('.sr-only')||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent!.trim()))continue;
+  let back:number[]|null=null;
+  for(let n:Element|null=el;n&&panel.contains(n)&&!back;n=n.parentElement){const c=rgba(getComputedStyle(n).backgroundColor);if(c[3]===255)back=c;}
+  if(!back)return 0;
+  const a=lum(rgba(getComputedStyle(el).color)),b=lum(back);
+  lowest=Math.min(lowest,(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
+ }
+ return lowest;
+});
+
 test('M04 Plant station opens paused with a question, three crank choices, an optional guess and no outcome yet',async({page})=>{
  await page.goto(url);
  await expect(page.getByTestId('current-section')).toHaveText('Plant visit');
@@ -125,6 +142,13 @@ test('M04 Plant station: labels toggle, Move and Hide the panel, and the pins sh
  await expect(page.locator('.engine-chip')).toHaveCount(4);
  const panel=page.getByTestId('plant-panel'),grip=page.getByTestId('plant-grip');
  await expect(panel).toBeVisible();
+ // The panel is filled, and every text in it stands at 4.5 to 1 or better against its own background, in both themes.
+ for(const theme of ['light','dark']){
+  const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
+  if(await control.count())await control.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await expect.poll(()=>panelContrast(page),{message:theme}).toBeGreaterThanOrEqual(4.5);
+ }
  const before=await panel.boundingBox();
  await grip.focus();
  await page.keyboard.press('ArrowLeft');

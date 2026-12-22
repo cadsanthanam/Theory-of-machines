@@ -10,12 +10,13 @@ test('M04 entry state is uncluttered, paused and shows no observation (X1, X8)',
   await expect(page.locator('.try-controls').getByRole('button')).toHaveCount(2); // Play, Reset (plus the crank choice and Next)
   await expect(page.getByLabel('Crank length',{exact:true})).toHaveValue('40');
   await expect(page.getByRole('button',{name:'Play'})).toBeVisible();
+  await expect(page.getByRole('list',{name:'Key'}).getByRole('listitem')).toHaveText(['Cylinder (the fixed guide)','Crank (handle)','Rod','Piston (the slider)','Stroke']);
 });
 test('M04 stroke is twice the crank length and dead centres are named',async({page})=>{
   if(mode!=='preview')return;
   const handle=page.getByLabel('Handle: crank angle'),obs=page.getByTestId('observation');
   await handle.fill('90');
-  await expect(obs).toHaveText('The piston travels 80 mm between its two dead centres: twice the crank length.');
+  await expect(obs).toHaveText('The piston travels 80 mm between the two ends of its travel, the dead centres: twice the crank length.');
   await handle.fill('0');
   await expect(obs).toContainText('Dead centre');
   await page.getByText('More',{exact:true}).click();
@@ -30,7 +31,7 @@ test('M04 a longer or shorter crank changes the stroke (30, 40, 50 mm)',async({p
   const obs=page.getByTestId('observation');
   for(const [r,s] of [['30','60'],['50','100'],['40','80']] as [string,string][]){
     await page.getByLabel('Crank length',{exact:true}).selectOption(r);
-    await expect(obs).toContainText(`${s} mm between its two dead centres`);
+    await expect(obs).toContainText(`${s} mm between the two ends of its travel`);
   }
 });
 test('M04 Play turns the crank and Reset puts everything back',async({page})=>{

@@ -36,3 +36,8 @@
 }
 .engine-stroke{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
 .engine-pin{background:#fff}
+/* The floating panel and the button that brings it back are filled, so their text is read against the panel and not against the engine behind it.
+   The exhibit's stylesheet leaves them see-through. Scoped to this station's own class: station 1 shows the same exhibit and keeps its own look. */
+@media(min-width:761px){
+  .try-engine.slider-station .plant-float-host:not(:has([data-rung="poster"])) :is(.plant-panel,.plant-reopen){background:var(--surface);color:var(--text)}
+}

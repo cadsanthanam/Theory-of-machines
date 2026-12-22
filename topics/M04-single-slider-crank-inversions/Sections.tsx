@@ -23,14 +23,14 @@ function usePrintOpen(root: RefObject<HTMLDivElement | null>) {
   }, [root]);
 }
 
-/** One-tap check above the explanation that answers it. Unmarked and not stored; a wrong pick gives no answer away.
+/** One-tap check above the explanation that answers it. Unmarked and not stored; a wrong pick names its slip and gives no answer away.
     The question is inside the legend, so a screen reader announces the group with its question. */
-function QuickCheck({ task, options, answer, explanation }: { task: string; options: readonly string[]; answer: number; explanation: string }) {
+function QuickCheck({ task, options, answer, slips, explanation }: { task: string; options: readonly string[]; answer: number; slips: readonly string[]; explanation: string }) {
   const name = useId(), [picked, setPicked] = useState<number | null>(null);
   return <fieldset className="sc-check" data-testid="sc-check"><legend><span className="sc-check-tag">Quick check</span>{' '}<span className="sc-check-task">{task}</span></legend>
     <div className="sc-options">{options.map((o, i) => <label key={o} className={'sc-option' + (picked === i ? ' is-picked' : '')}>
       <input type="radio" name={name} value={i} checked={picked === i} onChange={() => setPicked(i)} />{o}</label>)}</div>
-    <p role="status" className="sc-check-result">{picked === null ? '' : picked === answer ? 'Correct. ' + explanation : 'Not quite. Open the full explanation below, then try again.'}</p>
+    <p role="status" className="sc-check-result">{picked === null ? '' : picked === answer ? 'Correct. ' + explanation : `Not quite. ${slips[picked]} Open the full explanation below, then try again.`}</p>
   </fieldset>;
 }
 const figureOf = (c: Concept) => c.figure === 'parts' ? <LinkageFigure mode="parts" /> : c.figure === 'triangles' ? <LinkageFigure mode="triangles" /> : c.figure === 'ends' ? <EndsFigure /> : null;
