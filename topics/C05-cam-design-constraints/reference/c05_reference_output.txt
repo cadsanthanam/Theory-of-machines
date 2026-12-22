@@ -1,0 +1,235 @@
+C05 cam design constraints reference run (c05_reference.py). Lengths in mm, angles in degrees, unless stated; full precision is the shortest repr that round-trips.
+====================================================================================================
+1. Starter hand-check (C05-F0): which circle the curvature belongs to
+  circle of radius 40.0 mm: curvature 24.999999999999996 per m (formula), 24.999999999999854 per m (three points)
+  circle of radius 35.0 mm: curvature 28.57142857142857 per m (formula), 28.57142857142887 per m (three points)
+  pitch circle 40 mm with a 5 mm roller: the cam is the 35 mm circle; its curvature kp / (1 - Rr kp) = 28.571428571428573 per m; the starter's 25 per m is the pitch circle's
+  the same through the general formula: pitch curve of a 35 mm base, 5 mm roller, zero lift: kappa 24.999999999999996 per m, cam radius rho - Rr = 35.00000000000001 mm
+====================================================================================================
+2. Preset C05-P001 (plan C05-W1): the design brief, limit 30 deg
+  [C05-P001] base 30, roller 10 (prime 40), in line, lift 20 mm; rise 120 SHM, dwell 60, return 60 SHM, dwell 120; cam counter-clockwise
+    cam deg  s mm                  s' mm/rad             radius mm             pressure deg          pitch radius mm (convex +)
+        0   0.0                   0.0                   40.0                  0.0                   91.42857142857147
+       30   2.9289321881345245    10.606601717798213    42.928932188134524    13.878322566115498    62.435751126776225
+       60   9.999999999999998     15.000000000000002    50.0                  16.699244233993625    48.22005972335804
+       90   17.071067811865476    10.606601717798213    57.07106781186548     10.528246168614015    44.55477279702166
+      120   20.0                  0.0                   60.0                  0.0                   60.0
+      150   20.0                  0.0                   60.0                  0.0                   60.0
+      180   20.0                  -0.0                  60.0                  -0.0                  23.999999999999993
+      210   9.999999999999986     -30.00000000000001    49.999999999999986    -30.963756532073543   46.10520102900939
+      240   0.0                   0.0                   40.0                  0.0                   40.00000000000001
+      270   0.0                   0.0                   40.0                  0.0                   40.00000000000001
+      300   0.0                   0.0                   40.0                  0.0                   40.00000000000001
+      330   0.0                   0.0                   40.0                  0.0                   40.00000000000001
+    A largest pressure angle on the rise   17.023866184995768 deg at cam angle 52.308693978123 deg (signed 17.023866184995768)
+    A largest pressure angle on the return 31.482154105293866 deg at cam angle 213.84565301093846 deg (signed -31.482154105293866)
+    B1 largest pressure angles 17.02386618500034 and 31.482154105299355 deg
+    smallest convex pitch radius 23.999999999999993 mm at 180.0 deg (B1 23.99999905840268 mm at 180.0 deg); cam radius there 13.999999999999993 mm
+    least curvature -31.25000000000003 per m at 239.99999999999997 deg (hollow: the pitch curve bends away from the cam centre)
+    least travel rate 30.0 mm/rad at 239.99999999999997 deg: follows
+  over the limit of 30 deg: return yes, rise no. Four ways to bring the return to 30 deg:
+    base radius (roller 10): rise / return largest pressure angle, deg
+      20 mm   21.17130272610359 / 37.76124390703505
+      30 mm   17.023866184995768 / 31.482154105293866
+      40 mm   14.227317837711077 / 26.88922669008246
+      50 mm   12.216348839727269 / 23.413224446370545
+      60 mm   10.70167481970333 / 20.704811054635435
+    (a) least base radius for 30 deg: 32.91502622129201 mm (prime 42.91502622129202 mm); B1 32.915026221338685 mm; search found, 196 grid points of 1 mm, 1 crossing; least whole mm 33
+    (b) follower line 1.7039546155424432 mm to the left (B1 1.7039546155477625 mm); the rise then 18.88209899068122 deg (in line 17.023866184995768 deg)
+      offset -15 mm: rise 33.71535726170558 deg, return 22.02431283704216 deg, low dwell 22.024312837042164 deg
+      offset -10 mm: rise 28.004323692986972 deg, return 22.603236344669963 deg, low dwell 14.477512185929923 deg
+      offset  -5 mm: rise 22.479901885258908 deg, return 27.107151090374405 deg, low dwell 7.180755781458282 deg
+      offset  +5 mm: rise 11.53250345328032 deg, return 35.81583172314747 deg, low dwell 7.180755781458282 deg
+      offset +10 mm: rise 14.477512185929923 deg, return 40.1909967065625 deg, low dwell 14.477512185929923 deg
+      rise and return equal, 25.034236426769844 deg, with the line 7.325551258856193 mm to the left
+    (c) a return of 63.63961030678931 deg (B1 63.639610306814376 deg) gives 30 deg; the bottom dwell becomes 116.36038969321069 deg
+    (d) another law on the 60 deg return: largest return pressure angle; smallest convex pitch radius
+      SHM   31.482154105293866 deg; 23.999999999999993 mm at 180.0 deg
+      P345  36.09760477941262 deg; 22.137176973452735 mm at 191.94825152881063 deg
+      CYC   37.83554767045161 deg; 21.210367517607086 mm at 193.97416885807888 deg
+      PAR   37.37779161177816 deg; 27.02424550752088 mm at 194.95800115124086 deg
+      UV    25.522834353551847 deg; 37.38505060070074 mm at 239.99999999999997 deg
+  roller size with the base kept at 30 mm (C05-P008):
+    roller mm  prime mm  largest return deg      smallest convex pitch radius mm  cam radius there mm
+      5         35       34.36289383300123       20.86206896551723                15.862068965517231
+     10         40       31.482154105293866      23.999999999999993               13.999999999999993
+     12         42       30.451115073479784      25.289473684210513               13.289473684210513
+     13         43       29.95873627747322       25.94117647058823                12.941176470588227
+     15         45       29.01714062460153       27.258064516129018               12.25806451612902
+     20         50       26.88922669008246       30.624999999999993               10.624999999999991
+     30         60       23.413224446370545      37.647058823529406               7.6470588235294095
+    least roller for 30 deg with base 30: 12.915026221292011 mm (search found, 1 crossing); cam radius left 12.97059550104664 mm
+====================================================================================================
+3. C05-P002 (plan C05-W2): undercutting and the flat face on the design brief
+  return angle, smallest convex pitch radius (A; B1) at cam angle, cam radius left (roller 10), verdict
+     90 deg  36.0                 (B1 35.999999400160114  ) at 180.0    deg  25.999999999999996     follows
+     60 deg  23.999999999999993   (B1 23.99999905840268   ) at 180.0    deg  13.999999999999993     follows
+     45 deg  16.36363636363636    (B1 16.36363618925774   ) at 180.0    deg  6.3636363636363615     follows
+     40 deg  13.714285714285715   (B1 13.714285564740194  ) at 180.0    deg  3.714285714285715      follows
+     35 deg  11.094339622641515   (B1 11.094339487200221  ) at 180.0    deg  1.0943396226415145     follows
+     30 deg  8.571428571428578    (B1 8.571428621168945   ) at 180.0    deg  -1.4285714285714213    turns-back
+    the cam comes to a point when the return is 32.86335345030996 deg
+  nose formula rho = r^2 / (r - s''), r = Rp + h = 60 mm, s'' = -h pi^2 / (2 beta^2) at the start of the return:
+    return 90 deg: s'' -40.0 mm, rho 36.0 mm (general formula 36.0 mm)
+    return 60 deg: s'' -90.0 mm, rho 24.0 mm (general formula 23.999999999999993 mm)
+    return 45 deg: s'' -160.0 mm, rho 16.36363636363636 mm (general formula 16.36363636363636 mm)
+    return 30 deg: s'' -360.0 mm, rho 8.571428571428571 mm (general formula 8.571428571428578 mm)
+  roller size on the brief cam, base 30: smallest convex pitch radius and cam radius
+    roller  5 mm: 20.86206896551723 mm, cam 15.862068965517231 mm
+    roller 10 mm: 23.999999999999993 mm, cam 13.999999999999993 mm
+    roller 15 mm: 27.258064516129018 mm, cam 12.25806451612902 mm
+    roller 20 mm: 30.624999999999993 mm, cam 10.624999999999991 mm
+    roller 30 mm: 37.647058823529406 mm, cam 7.6470588235294095 mm
+  flat face, base 30: touching point 15.000000000000002 mm right and 30.00000000000001 mm left; face at least 45.000000000000014 mm
+    least Rb + s + s'' -40.00000000000005 mm at 180.0 deg; base must exceed 70.00000000000004 mm (B1 table 69.99972586387086 mm); negative from 180.0 to 200.0 deg
+    chapter cam for comparison: least Rb + s + s'' 10.000000000000002 mm; base must exceed 19.999999999999996 mm; face at least 35.0 mm
+====================================================================================================
+4. Smoother laws (C05-P004 and the chapter rise); C02's peak coefficients consumed, B1 grids check them
+  chapter rise, lift 20 mm in 0.1 s; base 30, roller 10, in line:
+    law    peak v m/s            peak a m/s2           peak finite jerk m/s3  step in a at the ends m/s2  rise pressure deg     smallest convex pitch mm
+    SHM    0.3141592653589793    9.869604401089356     310.0627668029981      9.869604401089356           17.023866184995768    36.0
+    PAR    0.39999999999999997   7.999999999999998     0.0                    7.999999999999998           20.905450060323783    32.60643656550803
+    CYC    0.39999999999999997   12.56637061435917     789.5683520871485      0.0                         21.22302620118902     31.6108204017442
+    P345   0.37499999999999994   11.547005383792515    1199.9999999999998     0.0                         20.030553560188586    32.978349691543514
+  [C05-P004 (plan C05-P2)] lift 18 mm in 80 deg at 25 rad/s: stroke time 0.05585053606381854 s
+    SHM   peak v 0.5062500000000001 m/s, peak a 28.476562500000007 m/s2, peak finite jerk 1601.8066406250007 m/s3, step in a at each end 28.476562500000007 m/s2
+    CYC   peak v 0.6445775195221762 m/s, peak a 36.25748547312242 m/s2, peak finite jerk 4078.9671157262724 m/s3, step in a at each end 0.0 m/s2
+    P345  peak v 0.6042914245520402 m/s, peak a 33.316332361113766 m/s2, peak finite jerk 6199.286643053378 m/s3, step in a at each end 0.0 m/s2
+====================================================================================================
+5. C05-P003 and C05-P005 to C05-P007
+  [C05-P003 (plan C05-P1, completed)] base 28, roller 9 (prime 37), in line, lift 25 mm; rise 100 CYC, dwell 40, return 120 CYC, dwell 100
+    A largest pressure angle on the rise   30.726434184742008 deg at cam angle 44.79150888667798 deg (signed 30.726434184742008)
+    A largest pressure angle on the return 26.350009334297965 deg at cam angle 206.25018933598648 deg (signed -26.350009334297965)
+    B1 30.72643418474282 and 26.350009334289208 deg
+    least base radius for 30 deg: 29.385049126653485 mm (prime 38.385049126653485 mm; B1 29.385049126631433 mm); search found, 1 crossing; whole mm 30; then the return is 25.693380904498625 deg
+    smallest convex pitch radius on the rise 32.745660163447965 mm at 73.13743714818418 deg; over the whole cam 32.745660163447965 mm at 73.13743714818418 deg; cam 23.745660163447965 mm; follows
+  [C05-P005] the brief cam with the return in 30 deg (dwell 150), roller 10, in line; limit 30 deg
+    base 30: smallest convex pitch radius 8.571428571428578 mm at 180.0 deg, largest return pressure angle 50.76847951640772 deg, turns-back
+    C: nose s'' -359.99999999999966 mm; r^2 = Rr (r - s'') gives r 65.20797289396145 mm, prime 45.20797289396145 mm, base 35.20797289396145 mm
+    A: least base radius for no undercutting 35.207972893961156 mm (search found, 1 crossing; B1 35.20797175734973 mm); there the cam sharp-point, smallest pitch radius at 180.0 deg
+    least base radius for 30 deg: 84.4030650891059 mm (search found); both rules: 84.4030650891059 mm, whole mm 85
+      base 30: smallest pitch radius 8.571428571428578 mm, cam turns-back, return 50.76847951640772 deg
+      base 35: smallest pitch radius 9.941176470588243 mm, cam turns-back, return 47.96888622580269 deg
+      base 36: smallest pitch radius 10.225352112676067 mm, cam follows, return 47.43775247157575 deg
+      base 40: smallest pitch radius 11.395348837209314 mm, cam follows, return 45.403504746535546 deg
+      base 60: smallest pitch radius 18.00000000000001 mm, cam follows, return 37.08668993406381 deg
+      base 61: smallest pitch radius 18.361419068736154 mm, cam follows, return 36.73954124162195 deg
+    B2 drop test, base 30: roller centre held above the program by 0.05169459708989632 mm at 179.7 deg, 0.034156846087887716 mm at 180.3 deg, 0.015890907741858418 mm at 181.0 deg, 0.034300040637938456 mm at 182.0 deg, 0.14910056010489225 mm at 185.0 deg, -9.588765004231448e-06 mm at 200.0 deg
+    B2 drop test at the least base radius: largest difference from the program 1.0634681406329616e-05 mm over 49 angles
+  [C05-P006] the C05-P003 follower (roller 9) with the return in 50 deg CYC (dwell 170); limit 30 deg
+    base 28: largest pressure angle on the rise   30.726434184742008 deg at cam angle 44.79150888667798 deg (signed 30.726434184742008)
+    base 28: largest pressure angle on the return 49.929062364398256 deg at cam angle 167.604245556661 deg (signed -49.929062364398256)
+    base 28: smallest convex pitch radius 15.915060260858333 mm at 150.28652751067855 deg, follows
+    least base radius for no undercutting 8.754344314665557 mm (search found; B1 8.75434434387); for 30 deg 78.37595088010175 mm (search found; B1 78.37595088020952); both 78.37595088010175 mm, whole mm 79
+    whole-mm base: largest pressure angle on the rise   16.006053988057246 deg at cam angle 47.468950890095904 deg (signed 16.006053988057246)
+    whole-mm base: largest pressure angle on the return 29.843732956138386 deg at cam angle 166.26552455495204 deg (signed -29.843732956138386)
+    (at the start of the return the cycloidal s'' is -0.0 mm, so the nose formula gives rho = r there and the smallest radius lies elsewhere)
+  [C05-P007] the C04 preset swinging follower (pivot 85, arm 75, base 30, roller 10, swing 15 deg) with the return in 60 deg; limit 30 deg
+    as given               start 28.072486935852975 deg; largest rise 12.556402571689363 deg at 40.9977442969505, return 35.53433628660828 deg at 209.99371444157669; smallest convex pitch radius 24.267940710740817 mm at 180.0 deg; least travel rate 30.000000000000025 mm/rad: follows
+    base 35, pivot 90      start 29.926434866614255 deg; largest rise 14.229414531886235 deg at 39.05339353987157, return 31.120261281386032 deg at 208.95752820795553; smallest convex pitch radius 27.494815462803782 mm at 180.0 deg; least travel rate 35.00000000000001 mm/rad: follows
+    return 75 deg          start 28.072486935852975 deg; largest rise 12.556402571689363 deg at 40.9977442969505, return 30.778541279491566 deg at 216.31979625587041; smallest convex pitch radius 30.839369918359232 mm at 180.0 deg; least travel rate 30.000000000000025 mm/rad: follows
+    return 80 deg          start 28.072486935852975 deg; largest rise 12.556402571689363 deg at 40.9977442969505, return 29.51804483041055 deg at 218.32143973733173; smallest convex pitch radius 32.74841598596578 mm at 180.0 deg; least travel rate 30.000000000000025 mm/rad: follows
+    chapter return 90 deg  start 28.072486935852975 deg; largest rise 12.556402571689363 deg at 40.9977442969505, return 27.359145768192977 deg at 222.16426248821253; smallest convex pitch radius 36.157988239340845 mm at 180.0 deg; least travel rate 30.000000000000025 mm/rad: follows
+    monotonicity of the largest swinging pressure angle in the base radius (pivot 85, arm 75, return 60):
+      base 20: rise 23.767173, return 36.478306; base 25: rise 17.790177, return 35.740976; base 30: rise 12.556403, return 35.534336; base 35: rise 15.247426, return 35.71048; base 40: rise 17.855726, return 36.176152; base 45: rise 20.391224, return 36.869453
+====================================================================================================
+6. Search policy: monotonicity of the searched quantities on their grids
+  brief cam, largest pressure angle against base radius (roller 10, in line): 196 grid points, 0 steps against the expected direction
+  brief cam, largest pressure angle against base radius (roller 10, 5 mm to the right): 196 grid points, 0 steps against the expected direction
+  30 deg return, least travel rate against base radius (roller 10): 196 grid points, 0 steps against the expected direction
+  C05-P006, least travel rate against base radius (roller 9): 196 grid points, 0 steps against the expected direction
+  brief cam, largest return pressure angle against roller radius (base 30): 100 grid points, 0 steps against the expected direction
+  brief cam, largest return pressure angle against return angle (base 30): 151 grid points, 0 steps against the expected direction
+  swinging follower (pivot 85, arm 75, return 60): largest pressure angle against base radius 15 to 60 mm changes direction 1 times; least 35.53433628660828 deg at base 30 mm
+====================================================================================================
+7. Assessment items C05-P101 to C05-P108 (rule |x - e| <= atol + rtol |e|, rtol 0.01; atol 0.02 mm, 0.2 deg)
+  C05-P101 lift 16 mm, rise 90 SHM, dwell 30, return 120 SHM, dwell 120; base 12, roller 8 (prime 20), in line; limit 30 deg; changes offered: line 4 mm to the right, rise over 100 deg (bottom dwell 110), cycloidal rise
+    as given: rise 30.80698111710518 deg at 36.69922520048987 deg, return 24.094842552110702 deg
+    4 mm right rise 24.194246485789172 deg, return 31.588048252969696 deg: over
+    rise 100   rise 28.220512053403723 deg, return 24.094842552110702 deg: meets
+    cycloidal  rise 36.98173422095193 deg, return 24.094842552110702 deg: over
+    largest pressure angle as given, deg         30.80698111710518 (accept +/- 0.5080698111710518); slips: taken at mid-rise 29.74488129694222, prime radius only, largest slope 38.659808254090095; slips rejected: all
+    largest pressure angle after the change that meets 30 deg, deg 28.220512053403723 (accept +/- 0.48220512053403725); slips: unchanged cam 30.80698111710518, the return's value 24.094842552110702; slips rejected: all
+  C05-P102 the brief cam: which side lowers the return, and the two largest angles with the line 3 mm to that side
+    return with 3 mm to the left, deg            28.86745067211817 (accept +/- 0.48867450672118173); slips: 3 mm to the right 34.0820684219252, in line 31.48; slips rejected: all
+    rise with 3 mm to the left, deg              20.295219173691805 (accept +/- 0.4029521917369181); slips: 3 mm to the right 13.739838805581766, in line 17.02; slips rejected: all
+  C05-P103 nose of a cam: in line, base 25, roller 12, lift 18 mm, simple harmonic return over 50 deg straight after the top dwell
+    s'' at the start of the return -116.64000000000003 mm; nose radius 17.62409694709857 mm; smallest over the cam 17.624096947098582 mm at 150.0 deg; cam follows
+    pitch-curve radius at the nose, mm           17.62409694709857 (accept +/- 0.1962409694709857); slips: r^2 / (r + s'') -49.07527579493832, prime radius used for r 8.910439989586042, the radius r itself 55.0; slips rejected: all
+    radius left for the cam, mm                  5.624096947098572 (accept +/- 0.07624096947098571); slips: roller not taken off 17.62409694709857; slips rejected: all
+  C05-P104 flat face, base 25 mm: lift 15 mm, rise 100 SHM, dwell 20, return 70 SHM, dwell 170; a table of s and s'' at the ends and middles of the strokes
+    rise start    s 0.0 mm, s'' 24.299999999999997 mm, s + s'' 24.299999999999997 mm
+    rise middle   s 7.499999999999999 mm, s'' 1.487945860964034e-15 mm, s + s'' 7.5 mm
+    rise end      s 15.0 mm, s'' -24.299999999999997 mm, s + s'' -9.299999999999999 mm
+    return start  s 15.0 mm, s'' -49.59183673469385 mm, s + s'' -34.59183673469385 mm
+    return middle s 7.5 mm, s'' -3.036624206049047e-15 mm, s + s'' 7.4999999999999964 mm
+    return end    s 0.0 mm, s'' 49.59183673469385 mm, s + s'' 49.59183673469385 mm
+    least s + s'' over the turn -34.59183673469385 mm at 119.99999999999999 deg (C: h (1 - pi^2 / (2 beta^2)) = -34.59183673469388 mm); base must exceed 34.59183673469385 mm; with base 25: turns back
+    least base radius for the flat face, mm      34.59183673469385 (accept +/- 0.3659183673469385); slips: most negative s'' alone 49.59183673469385, the rise end 9.299999999999999, base added to it 59.59183673469385; slips rejected: all
+  C05-P105 least whole-mm base radius for 30 deg on the C05-P101 cam, roller 8, in line
+    least base radius 12.844410203711506 mm (search found, 1 crossing); whole mm 13
+    least whole-mm base radius, mm               13.0 (accept +/- 0.15); slips: rounded down 12.0, prime radius given instead 21.0; slips rejected: all
+  C05-P106 least base radius for no undercutting by the nose formula: lift 20 mm, simple harmonic return over 40 deg after the top dwell, roller 12
+    s'' -202.49999999999994 mm; r 55.65883607174054 mm; base 23.65883607174054 mm (search 23.658836071740105 mm, found)
+    least base radius for no undercutting, mm    23.65883607174054 (accept +/- 0.25658836071740543); slips: prime radius 35.658836071740545, r itself 55.65883607174054, lift not taken off 43.65883607174054; slips rejected: all
+  C05-P107 which laws have no step in acceleration at the ends of a stroke: choice (exact set)
+    UV    acceleration coefficient at u = 0: 0.0
+    SHM   acceleration coefficient at u = 0: 4.934802200544679
+    PAR   acceleration coefficient at u = 0: 4.0
+    CYC   acceleration coefficient at u = 0: 0.0
+    P345  acceleration coefficient at u = 0: 0.0
+    answer: cycloidal and 3-4-5 polynomial
+  C05-P108 lift 15 mm in 90 deg at 30 rad/s: peak acceleration, simple harmonic and cycloidal
+    simple harmonic peak acceleration, m/s2      27.000000000000004 (accept +/- 0.29000000000000004); slips: time in degrees 0.008224670334241131, cycloidal 34.37746770784939; slips rejected: all
+    cycloidal peak acceleration, m/s2            34.37746770784939 (accept +/- 0.3637746770784939); slips: simple harmonic 27.000000000000004, 2 pi h / T 1.8; slips rejected: all
+  every slip listed is outside its acceptance band: yes
+====================================================================================================
+8. Invalid inputs and search states (rules of SSOT 2.6 restated in validate())
+  preset search                              -> valid
+  limit 9 deg                                -> limit-range
+  limit 61 deg                               -> limit-range
+  limit NaN                                  -> not-a-number
+  change 'colour'                            -> unknown-change
+  range 0.2 to 0.005                         -> range-order
+  swinging follower, base-radius search      -> search-needs-translating
+  swinging follower, law comparison          -> valid
+  unknown cam model                          -> unknown-cam-model
+  extra key                                  -> unknown-key
+  no limit                                   -> missing-key
+  search outcomes (valid inputs):
+    brief cam, 30 deg, base 5 to 200 mm            -> found at 32.91502622129201 mm
+    brief cam, 12 deg, base 5 to 200 mm            -> found at 121.49272073258771 mm
+    brief cam, 30 deg, base 40 to 200 mm           -> already-meets at 40.0 mm
+    brief cam, 5 deg, base 5 to 200 mm             -> not-in-range
+    chapter cam, no undercutting, base 5 to 200    -> already-meets at 5.0 mm
+====================================================================================================
+9. Properties
+  plan formula for curvature against (1 - dphi/dtheta) / |V|: largest difference 5.684341886080802e-16 (relative to 1/Rp)
+  travel rate against (1 - dphi/dtheta)(rho - Rr): largest difference 3.191891195797325e-14 (relative to Rp)
+  prime circle kept at 40 mm: the largest return angle does not depend on the roller (rollers 5 and 15): 22.603236344669963, 22.603236344669963, 31.482154105293866, 31.482154105293866, 40.1909967065625, 40.1909967065625
+  same prime circle 40 mm, rollers 5 and 15: smallest pitch radius 23.999999999999993 and 23.999999999999993 mm; cam radius 18.999999999999993 and 8.999999999999995 mm
+  dwell curvature 1/r: low dwell 24.999999999999996 per m (1/40 mm = 25), top dwell 16.666666666666668 per m (1/60 mm)
+  join at 180 deg: curvature 16.666666666666668 per m before, 41.66666666666668 per m after (jumps with s'')
+====================================================================================================
+10. Largest disagreement between methods, per quantity
+  2.80e-07  cam angle of a largest pressure angle, rad (A vs B1)
+  1.06e-14  curvature of a circle (starter formula vs circle through three points), relative
+  3.92e-06  flat-face base limit max(-(s + s'')) (A scan vs B second differences on a 0.1 deg table), relative
+  9.58e-14  largest pressure angle on a stroke, rad (A roots vs B1 grid and golden search)
+  5.00e-05  law peak velocity coefficient (closed form vs B1 grid of differences), relative
+  1.42e-12  least base radius for a pressure-angle limit (A grid and bisection vs B1 regula falsi), relative
+  3.23e-08  least base radius for no undercutting (A grid and bisection on least sigma vs B1 regula falsi on three-point radius), relative
+  1.85e-14  least base radius for no undercutting (A search vs C nose quadratic), relative
+  8.10e-16  nose radius (hand formula vs general curvature), relative
+  1.33e-13  offset for a pressure-angle limit (A bisection vs B1 regula falsi), relative to Rp
+  3.52e-09  pitch-curve curvature (A closed form vs B1 circle through three points), relative to 1/Rp
+  4.97e-13  pressure angle, rad (A atan2 vs B1 numeric tangent of the pitch curve)
+  1.63e-07  program recovered from the finished cam at the no-undercut base (A vs B2 drop test), relative to Rp + h
+  3.92e-08  smallest convex pitch radius (A scan and golden vs B1 three-point circles), relative
+  3.94e-13  stroke angle for a pressure-angle limit (A bisection vs B1 regula falsi), relative
+  4.29e-09  swinging pitch curvature (A vs B1 three-point), relative to 1/Rp
+  8.68e-13  swinging pressure angle, rad (A closed form vs B1 numeric normal)
+====================================================================================================
+11. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
+  257 of 258 cited values print the same digits; known difference: L349 prints 32.636 where this script gives 32.606
+    (uniform acceleration on the chapter cam: the smallest convex pitch radius is 32.60643656550803 mm just before the inner join of the return at 225.0 deg, B1 32.60643549923833 mm; 32.6299723931845 mm at 224.9 deg; the chapter's grid stops short of the join)

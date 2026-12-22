@@ -1,0 +1,317 @@
+C03 translating cam profiles reference run (c03_reference.py). Lengths in mm, angles in degrees, unless stated; full precision is the shortest repr that round-trips.
+====================================================================================================
+1. Starter hand-check (C03-F0) and the frame
+  in-line knife edge, base 30 mm, chapter program: distance of the profile from O on the low dwell (300 deg) 30.0 mm; on the high dwell (150 deg) 50.0 mm
+  starter: 30 mm (correct on the low dwell only; on the high dwell it is base + lift)
+  roller line 5 mm right: prime 40.0 mm, trace point starts 39.68626966596886 mm above O (sqrt(Rp^2 - e^2))
+  inversion: the cam-frame point turned forward through the cam angle is the ground point again: difference 8.673617379884035e-19 m
+====================================================================================================
+2. The preset: the chapter cam (base 30, roller 10, lift 20 mm; rise 120, dwell 60, return 90, dwell 90; SHM both), in line
+  [C03-P001] roller in line: prime 40.0 mm, start height 40.0 mm
+    cam deg  s mm                 s' mm/rad            trace point from O mm   pressure angle deg     profile point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                  40.0                    0.0                    (0.0, 30.0) 30.0
+      30.0  2.9289321881345245   10.606601717798213   42.928932188134524      13.878322566115498     (18.68768472282775, 27.57080417776233) 33.30733858038385
+      60.0  9.999999999999998    15.000000000000002   50.0                    16.699244233993625     (36.442990662913694, 17.72236288765226) 40.52374260577186
+      90.0  17.071067811865476   10.606601717798213   57.07106781186548       10.528246168614015     (47.23941833147498, -1.8272023683043663) 47.274742863296794
+     120.0  20.0                 0.0                  60.0                    0.0                    (43.30127018922193, -24.999999999999986) 49.99999999999999
+     150.0  20.0                 0.0                  60.0                    0.0                    (24.999999999999993, -43.30127018922193) 49.99999999999999
+     180.0  20.0                 -0.0                 60.0                    -0.0                   (6.123233995736765e-15, -49.99999999999999) 49.99999999999999
+     210.0  14.999999999999996   -17.320508075688775  54.99999999999999       -17.480170202760373    (-20.12956525904498, -40.872943854800376) 45.56091457461993
+     240.0  5.000000000000007    -17.320508075688778  45.00000000000001       -21.051724435372922    (-29.09285155882711, -20.94457245790438) 35.847860846476685
+     270.0  0.0                  0.0                  40.0                    0.0                    (-30.0, -5.510910596163089e-15) 30.0
+     300.0  0.0                  0.0                  40.0                    0.0                    (-25.980762113533157, 15.000000000000002) 30.0
+     330.0  0.0                  0.0                  40.0                    0.0                    (-15.000000000000012, 25.98076211353315) 30.0
+      52.5  8.04909677983872     14.711779206048456   48.04909677983872       17.023656851320716     (32.31624376716843, 21.106884664600802) 38.59844804475709
+     225.0  10.0                 -20.0                50.0                    -21.80140948635181     (-26.163888759146797, -31.41614607353571) 40.884267256669055
+    largest pressure angle on the rise   17.023866184995768 deg at cam angle 52.308693978123 deg (signed 17.023866184995768 deg)
+    largest pressure angle on the return 22.207654298596484 deg at cam angle 230.76847951640775 deg (signed -22.207654298596484 deg)
+    at 30 deg the cam is 9.621593607750674 mm inside the trace point along the radius; moving the trace point straight in by the roller radius would give 32.928932188134524 mm from O instead of 33.30733858038385 mm
+    least travel rate along the cam 30.0 mm/rad at 270.0 deg
+    the cam nowhere turns back on itself
+  knife edge in line, base 30 mm, same program (profile = pitch curve):
+    largest pressure angle on the rise   21.171302726103587 deg at cam angle 50.348325209380036 deg (signed 21.171302726103587 deg)
+    largest pressure angle on the return 27.311729924029194 deg at cam angle 232.238756092965 deg (signed -27.311729924029194 deg)
+  same program, prime 40 mm: the knife edge on a base of 40 mm and the roller (30 + 10) share one pitch curve: largest difference 0.0 m
+  [C03-P002] flat face, base 30 mm:
+    cam deg  s mm                 contact offset s' - e mm   profile radius Rb + s + s'' mm   contact point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                        52.50000000000001                (0.0, 30.0) 30.0
+      30.0  2.9289321881345245   10.606601717798213         48.838834764831844               (25.650052629504177, 23.213990935520496) 34.59500794985834
+      60.0  9.999999999999998    15.000000000000002         39.99999999999999                (42.141016151377535, 7.009618943233419) 42.72001872658765
+      90.0  17.071067811865476   10.606601717798213         31.16116523516815                (47.07106781186547, -10.60660171779821) 48.251273816856255
+     120.0  20.0                 0.0                        50.0                             (43.30127018922194, -24.99999999999999) 50.0
+     150.0  20.0                 0.0                        50.0                             (24.999999999999996, -43.30127018922194) 50.0
+     180.0  20.0                 -0.0                       10.000000000000002               (6.123233995736766e-15, -50.0) 50.0
+     210.0  14.999999999999996   -17.320508075688775        25.000000000000018               (-7.5, -47.631397208144115) 48.21825380496477
+     240.0  5.000000000000007    -17.320508075688778        54.99999999999998                (-21.65063509461095, -32.500000000000014) 39.05124837953328
+     270.0  0.0                  0.0                        30.0                             (-30.0, -5.510910596163089e-15) 30.0
+     300.0  0.0                  0.0                        30.0                             (-25.980762113533157, 15.000000000000002) 30.0
+     330.0  0.0                  0.0                        30.0                             (-15.000000000000012, 25.98076211353315) 30.0
+    contact goes 15.000000000000002 mm to the right (at 60.0000000000012 deg) and 20.0 mm to the left (at 225.0000000000009 deg); least face width 35.0 mm
+    least s + s'' = -20.0 mm at 180.0 deg, so the least profile radius is 9.999999999999998 mm and the base must exceed 20.0 mm
+    least travel rate along the cam 10.000000000000002 mm/rad at 180.0 deg
+    the cam nowhere turns back on itself
+  flat face with an offset of 7 mm: same cam (largest difference of the profile 0.0 m); contact offsets from the stem shift by -7 mm, the face width is unchanged
+    offset 7 mm: 8.000000000000004 mm right of the stem, 27.0 mm left; width 35.0 mm
+  drawing: largest gap between the roller cam and straight lines through its 1-degree points, 50 checks inside each degree: 0.0027498502004677113 mm
+====================================================================================================
+3. Activity 3 and C03-P005: the follower line moved (cam counter-clockwise; e > 0 is to the right of O)
+  e = -10 mm: start height 38.72983346207417 mm; largest on the rise 28.004323692986972 deg at 46.98578345513471 deg; on the return 14.477512185929921 deg at 270.0 deg; low dwell 14.477512185929923 deg, high dwell 9.663147542056514 deg
+  e =  -5 mm: start height 39.68626966596886 mm; largest on the rise 22.479901885258908 deg at 49.71833298130198 deg; on the return 17.045358923644923 deg at 229.35774722124515 deg; low dwell 7.180755781458282 deg, high dwell 4.788564797660561 deg
+  e =  +0 mm: start height 40.0 mm; largest on the rise 17.023866184995768 deg at 52.308693978123 deg; on the return 22.207654298596484 deg at 230.76847951640775 deg; low dwell 0.0 deg, high dwell 0.0 deg
+  e =  +5 mm: start height 39.68626966596886 mm; largest on the rise 11.53250345328032 deg at 54.83578099369306 deg; on the return 27.309843198564025 deg at 232.2381959780393 deg; low dwell -7.180755781458282 deg, high dwell -4.788564797660561 deg
+  e = +10 mm: start height 38.72983346207417 mm; largest on the rise 14.477512185929923 deg at 0.0 deg; on the return 32.451644202987666 deg at 233.81882818181685 deg; low dwell -14.477512185929923 deg, high dwell -9.663147542056514 deg
+  [C03-P005] roller 5 mm right of O, construction table:
+    cam deg  s mm                 s' mm/rad            trace point from O mm   pressure angle deg     profile point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                  40.0                    -7.180755781458282     (3.75, 29.764702249476645) 30.0
+      30.0  2.9289321881345245   10.606601717798213   42.90752182387112       7.494983149376541      (21.81008468288802, 25.167387183120177) 33.302810264297946
+      60.0  9.999999999999998    15.000000000000002   49.93721451302002       11.379488336074058     (38.0260940639427, 13.902574952695112) 40.48784286764514
+      90.0  17.071067811865476   10.606601717798213   56.9771476784577        5.641487938625633      (46.80577268593323, -5.983035193975447) 47.1866195744048
+     120.0  20.0                 0.0                  59.89533192694365       -4.788564797660561     (40.977194818910604, -28.46776515416915) 49.89533192694364
+     150.0  20.0                 0.0                  59.89533192694365       -4.788564797660561     (21.253409111916078, -45.14240522193522) 49.89533192694365
+     180.0  20.0                 -0.0                 59.89533192694365       -4.788564797660561     (-4.165210403024612, -49.72117426608524) 49.89533192694365
+     210.0  14.999999999999996   -17.320508075688775  54.91437052337999       -22.203102840266773    (-23.77137982127721, -38.731056148092165) 45.44417684317863
+     240.0  5.000000000000007    -17.320508075688778  44.96512756191946       -26.54183724109433     (-31.217653632907204, -17.40981093723109) 35.74413819375557
+     270.0  0.0                  0.0                  40.0                    -7.180755781458282     (-29.764702249476645, 3.7499999999999942) 30.0
+     300.0  0.0                  0.0                  40.0                    -7.180755781458282     (-23.901988284126595, 18.12994638892997) 30.0
+     330.0  0.0                  0.0                  40.0                    -7.180755781458282     (-11.634755860546694, 27.651988284126592) 30.0
+    largest pressure angle on the rise   11.53250345328032 deg at cam angle 54.83578099369306 deg (signed 11.53250345328032 deg)
+    largest pressure angle on the return 27.309843198564025 deg at cam angle 232.2381959780393 deg (signed -27.309843198564025 deg)
+    at 60 deg: tangent point on the offset circle (cam frame) (2.5000000000000004, -4.330127018922193) mm; the follower line meets the prime circle 39.68626966596886 mm along it; step off s = 9.999999999999998 mm to 49.68626966596885 mm along it
+    least travel rate along the cam 30.0 mm/rad at 270.0 deg
+    the cam nowhere turns back on itself
+====================================================================================================
+4. Solved problems C03-P003, C03-P004, C03-P006 to C03-P008
+  [C03-P003] (plan P1) lift 30 mm; rise 150 UAR, dwell 30, return 120 SHM, dwell 60; roller base 25, roller 8, line 8 mm right: prime 33.0 mm, start height 32.01562118716424 mm
+    cam deg  s mm                 s' mm/rad            trace point from O mm   pressure angle deg     profile point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                  33.0                    -14.029665401288815    (6.0606060606060606, 24.254258475124427) 25.0
+      30.0  2.3999999999999995   9.167324722093168    35.33319942629578       1.9426396092924891     (20.373171658687518, 18.744985039171308) 27.684663399671386
+      60.0  9.599999999999998    18.334649444186336   42.37758755278023       13.94646679068525      (34.280276926784765, 8.327719634955448) 35.27730574314703
+      90.0  20.4                 18.33464944418634    53.02261163349369       11.153791511641412     (44.56672931175761, -9.547545258845725) 45.57794403016861
+     120.0  27.599999999999994   9.167324722093174    60.149998250469345      1.1217568934687718     (40.62345856712159, -32.872414553639025) 52.25764082448559
+     150.0  30.0                 0.0                  62.529491211986155      -7.3505476171355175    (20.998871295050755, -50.32407789688718) 54.529491211986155
+     180.0  30.0                 -0.0                 62.529491211986155      -7.3505476171355175    (-6.9764829561297885, -54.08136552825665) 54.529491211986155
+     210.0  25.60660171779821    -15.909902576697318  58.17491360121801       -22.535633868147503    (-29.389460340277992, -41.03616563907454) 50.47481817154308
+     240.0  15.0                 -22.499999999999996  47.691389533278716      -32.97230375752506     (-36.727484588463064, -16.994433139271372) 40.46873956427303
+     270.0  4.393398282201795    -15.909902576697325  37.27756293966487       -33.293015427246225    (-29.722025204398754, 3.608632593337848) 29.940290770876206
+     300.0  0.0                  0.0                  33.0                    -14.029665401288815    (-17.97450095910874, 17.375768048376997) 25.0
+     330.0  0.0                  0.0                  33.0                    -14.029665401288815    (-6.878490426747446, 24.0351070197148) 24.999999999999996
+    largest pressure angle on the rise   17.604515470681267 deg at cam angle 75.0 deg (signed 17.604515470681267 deg)
+    largest pressure angle on the return 34.91489195407791 deg at cam angle 256.63600499768575 deg (signed -34.91489195407791 deg)
+    least travel rate along the cam 25.0 mm/rad at 300.0 deg
+    the cam nowhere turns back on itself
+  [C03-P004] (plan P2) lift 25 mm; rise 90 UV, dwell 90, return 120 SHM, dwell 60; knife edge in line, base 20 mm
+    cam deg  s mm                 s' mm/rad            trace point from O mm   pressure angle deg     profile point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  15.915494309189533   20.0                    38.51188725396658      (0.0, 20.0) 20.0
+      30.0  8.333333333333334    15.915494309189533   28.333333333333336      29.32393817339826      (14.166666666666666, 24.537386440559096) 28.333333333333336
+      60.0  16.666666666666668   15.915494309189533   36.666666666666664      23.463684998872143     (31.754264805429415, 18.333333333333336) 36.666666666666664
+      90.0  25.0                 0.0                  45.0                    0.0                    (45.0, 2.7554552980815448e-15) 45.0
+     120.0  25.0                 0.0                  45.0                    0.0                    (38.97114317029974, -22.49999999999999) 44.99999999999999
+     150.0  25.0                 0.0                  45.0                    0.0                    (22.499999999999996, -38.97114317029974) 45.0
+     180.0  25.0                 -0.0                 45.0                    -0.0                   (5.5109105961630896e-15, -45.0) 45.0
+     210.0  21.338834764831844   -13.258252147247767  41.33883476483184       -17.78216158457239     (-20.669417382415922, -35.80048106919168) 41.33883476483184
+     240.0  12.5                 -18.749999999999996  32.5                    -29.98163936884933     (-28.145825622994252, -16.250000000000014) 32.5
+     270.0  3.6611652351681623   -13.258252147247772  23.661165235168163      -29.2635708307791      (-23.661165235168163, -4.346485540401798e-15) 23.661165235168163
+     300.0  0.0                  0.0                  20.0                    0.0                    (-17.32050807568877, 10.000000000000002) 20.0
+     330.0  0.0                  0.0                  20.0                    0.0                    (-10.000000000000009, 17.320508075688767) 20.0
+    at 0.0 deg the pressure angle jumps from 0.0 to 38.51188725396658 deg (the velocity steps there)
+    at 90.0 deg the pressure angle jumps from 19.477548933942963 to 0.0 deg (the velocity steps there)
+    largest pressure angle on the rise   38.51188725396658 deg at cam angle 0.0 deg (signed 38.51188725396658 deg)
+    largest pressure angle on the return 32.005383208083494 deg at cam angle 255.07990996536026 deg (signed -32.005383208083494 deg)
+  [C03-P006] lift 16 mm; rise 100 CYC, dwell 50, return 110 SHM, dwell 100; flat face, base 35 mm
+    cam deg  s mm                 contact offset s' - e mm   profile radius Rb + s + s'' mm   contact point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                        35.0                             (0.0, 35.0) 35.0
+      30.0  2.3781544683498974   12.000183854173553         68.76527255853523                (29.0815413019731, 26.370339389083064) 39.25723938324998
+      60.0  11.096782854061821   16.583846215220138         26.698477065420608               (48.21290809196255, 8.68635931219586) 48.98915537937554
+      90.0  15.896782854061822   1.7508032289662045         31.498477065420595               (50.89678285406182, -1.7508032289662014) 50.92688697377918
+     120.0  16.0                 0.0                        51.0                             (44.16729559300637, -25.49999999999999) 50.99999999999999
+     150.0  16.0                 -0.0                       29.57851239669422                (25.499999999999996, -44.16729559300637) 51.0
+     180.0  13.238885871562282   -9.893448973364833         34.21079477746162                (9.893448973364839, -48.23888587156228) 49.24297353651773
+     210.0  6.861481293813718    -12.957662511895846        44.910076837651374               (-9.709075737939783, -42.73193749643768) 43.82105240503139
+     240.0  1.2699717373505557   -7.0774797921460175        54.29087386213089                (-27.87197702301618, -24.264263163444756) 36.95404673424067
+     270.0  0.0                  0.0                        35.0                             (-35.0, -6.429395695523605e-15) 35.0
+     300.0  0.0                  0.0                        35.0                             (-30.31088913245535, 17.500000000000004) 35.0
+     330.0  0.0                  0.0                        35.0                             (-17.500000000000014, 30.310889132455344) 35.0
+    contact 18.33464944418634 mm right at 50.000000000000995 deg, 13.09090909090909 mm left at 205.00000000000108 deg; least face width 31.425558535095433 mm
+    least s + s'' = -18.56239141186472 mm at 73.64999999999999 deg; least profile radius 16.437608588135284 mm
+    least travel rate along the cam 16.437608588135284 mm/rad at 73.64999999999999 deg
+    the cam nowhere turns back on itself
+  [C03-P007] lift 25 mm; rise 90 SHM, dwell 30, return 90 SHM, dwell 150; flat face, base 20 mm
+    cam deg  s mm                 contact offset s' - e mm   profile radius Rb + s + s'' mm   contact point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                        70.0                             (0.0, 20.0) 20.0
+      30.0  6.249999999999998    21.650635094610962         51.25                            (31.875, 11.907849302036036) 34.026643972040496
+      60.0  18.75                21.65063509461097          13.750000000000009               (44.38380194395248, 0.6250000000000006) 44.388202261411756
+      90.0  25.0                 0.0                        45.0                             (45.0, 2.7554552980815448e-15) 45.0
+     120.0  25.0                 -0.0                       -4.999999999999977               (38.97114317029974, -22.49999999999999) 44.99999999999999
+     150.0  18.75                -21.650635094610966        13.750000000000027               (38.125, -22.73316684934152) 44.38820226141176
+     180.0  6.250000000000009    -21.65063509461097         51.249999999999964               (21.650635094610973, -26.250000000000007) 34.0266439720405
+     210.0  0.0                  0.0                        20.0                             (-10.000000000000002, -17.32050807568877) 20.0
+     240.0  0.0                  0.0                        20.0                             (-17.320508075688767, -10.000000000000009) 20.0
+     270.0  0.0                  0.0                        20.0                             (-20.0, -3.673940397442059e-15) 20.0
+     300.0  0.0                  0.0                        20.0                             (-17.32050807568877, 10.000000000000002) 20.0
+     330.0  0.0                  0.0                        20.0                             (-10.000000000000009, 17.320508075688767) 20.0
+      75.0  23.325317547305488   12.5                       0.024047358083548187             (45.08428121489883, -0.8606555122562636) 45.0924953908614
+      80.0  24.246157759823856   8.55050358314172           -2.7384732794715623              (45.05873856822292, -0.737337557079708) 45.06477103051273
+      85.0  24.810096912652604   4.3412044416732565         -4.430290737957803               (45.01794186289528, -0.4192275691104544) 45.01989383956521
+     125.0  24.8100969126526     -4.341204441673273         -4.430290737957768               (39.196295063913496, -22.145909206631178) 45.019893839565206
+     135.0  23.325317547305485   -12.5                      0.024047358083569004             (39.47446059959207, -21.79679106992838) 45.0924953908614
+    least s + s'' = -25.0 mm at 90.0 deg; the base must exceed 25.0 mm
+    least travel rate along the cam -5.000000000000004 mm/rad at 90.0 deg
+    the cam turns back on itself: 75.03678256669288 to 90.0 deg; 119.99999999999999 to 134.96321743330708 deg
+    drop test on the drawn curve: face held off the program by 0.07019112572550362 mm at 80 deg, 0.027615131715993946 mm at 85 deg, 0.08428300593504162 mm at 90 deg, 0.0 mm at 105 deg, 0.08428300593504162 mm at 120 deg, 0.027615131715993946 mm at 125 deg, 0.07019112572550362 mm at 130 deg
+    with base 26 mm the cam can be followed (drop test recovers the program to 3.468986035926047e-10 m)
+    least travel rate along the cam 1.0000000000000009 mm/rad at 90.0 deg
+    the cam nowhere turns back on itself
+  [C03-P008] lift 12 mm; rise 60 UAR, dwell 60, return 120 SHM, dwell 120; flat face, base 25 mm
+    cam deg  s mm                 contact offset s' - e mm   profile radius Rb + s + s'' mm   contact point in the cam frame (x, y) mm and its distance from O
+       0.0  0.0                  0.0                        68.77075133348993                (0.0, 25.0) 25.0
+      15.0  1.5                  11.459155902616466         70.27075133348993                (17.927399329026866, 22.631186608264205) 28.871478209479854
+      30.0  6.0                  22.918311805232932         -12.770751333489926              (35.34784023518451, 15.387631614701133) 38.55190029041213
+      45.0  10.5                 11.459155902616466         -8.270751333489923               (33.2051375775364, 16.999443886708487) 37.30364933891147
+      60.0  12.0                 0.0                        37.00000000000001                (32.04293994002423, 18.500000000000007) 37.00000000000001
+      75.0  12.0                 0.0                        37.00000000000001                (35.739255572695534, 9.576304668793268) 37.00000000000001
+      90.0  12.0                 0.0                        37.00000000000001                (37.00000000000001, 2.2655965784226038e-15) 37.00000000000001
+     105.0  12.0                 0.0                        37.00000000000001                (35.739255572695534, -9.576304668793274) 37.000000000000014
+     120.0  12.0                 -0.0                       23.500000000000004               (32.04293994002424, -18.499999999999996) 37.00000000000001
+     135.0  11.54327719506772    -3.44415089128581          24.07090350616535                (28.275381562069995, -23.404616660754215) 36.70522147484608
+     150.0  10.242640687119282   -6.363961030678933         25.696699141100897               (23.132672264821792, -27.3390416161529) 35.812619599819776
+     165.0  8.29610059419054     -8.314915792601582         28.129874257261825               (16.649256868918584, -30.009504913098418) 34.318626712275524
+     180.0  6.0                  -9.0                       31.0                             (9.000000000000004, -31.0) 32.28002478313795
+     195.0  3.7038994058094583   -8.31491579260158          33.870125742738175               (0.6024760725622871, -29.87789631682381) 29.883970046446038
+     210.0  1.7573593128807112   -6.363961030678923         36.303300858899114               (-7.867327735178214, -26.35453341848229) 27.50375024244156
+     225.0  0.45672280493227824  -3.4441508912858056        37.92909649383465                (-15.565238871495954, -20.43600377281173) 25.68865335764224
+     240.0  0.0                  0.0                        25.0                             (-21.650635094610962, -12.50000000000001) 25.0
+     255.0  0.0                  0.0                        25.0                             (-24.14814565722671, -6.470476127563016) 25.0
+     270.0  0.0                  0.0                        25.0                             (-25.0, -4.592425496802574e-15) 25.0
+     285.0  0.0                  0.0                        25.0                             (-24.148145657226713, 6.470476127563008) 25.000000000000004
+     300.0  0.0                  0.0                        25.0                             (-21.650635094610966, 12.500000000000004) 25.0
+     315.0  0.0                  0.0                        25.0                             (-17.677669529663692, 17.677669529663685) 25.0
+     330.0  0.0                  0.0                        25.0                             (-12.50000000000001, 21.65063509461096) 25.0
+     345.0  0.0                  0.0                        25.0                             (-6.470476127563018, 24.14814565722671) 25.0
+    at 30.0 deg Rb + s + s'' jumps from 74.77075133348993 to -12.770751333489926 mm
+    at 60.0 deg Rb + s + s'' jumps from -6.770751333489922 to 37.00000000000001 mm
+    least s + s'' = -37.770751333489926 mm at 29.999999999999996 deg; the base must exceed 37.770751333489926 mm
+    least travel rate along the cam -12.770751333489926 mm/rad at 29.999999999999996 deg
+    the cam turns back on itself: 29.999999999999996 to 59.99999999999999 deg
+    drop test on the drawn curve: face held off the program by 0.7000547870227164 mm at 35 deg, 0.3753961917533355 mm at 45 deg, 0.9479051619617068 mm at 55 deg
+====================================================================================================
+5. Activity 2 More and the named states: the chapter cam with a smaller base circle
+  flat face, base 30.0 mm: least Rb + s + s'' = 9.999999999999998 mm at 180.0 deg
+    least travel rate along the cam 10.000000000000002 mm/rad at 180.0 deg
+    the cam nowhere turns back on itself
+  flat face, base 20.0 mm: least Rb + s + s'' = 0.0 mm at 180.0 deg
+    least travel rate along the cam 0.0 mm/rad at 180.0 deg
+    the cam comes to a sharp point (travel rate zero) at 180.0 deg and nowhere turns back
+  flat face, base 15.0 mm: least Rb + s + s'' = -5.000000000000001 mm at 180.0 deg
+    least travel rate along the cam -4.999999999999997 mm/rad at 180.0 deg
+    the cam turns back on itself: 180.0 to 196.77865488096035 deg
+    drop test on the drawn curve: held off by 0.10566059825692364 mm at 180 deg, 0.040129783938969155 mm at 185 deg, 0.07134514756820115 mm at 190 deg, 0.1471498822730108 mm at 195 deg, 0.22879729631702234 mm at 200 deg
+  flat face, base 19.999 mm: least travel rate -0.001000000000001 mm/rad; turns back: yes
+  flat face, base 20.001 mm: least travel rate 0.001000000000001 mm/rad; turns back: no
+  roller 10.0 mm, base 30, in line, lift 20 mm; rise 120 SHM, dwell 60, return 30 SHM, dwell 150:
+    least travel rate along the cam -9.99999999999994 mm/rad at 180.0 deg
+    the cam turns back on itself: 180.0 to 183.1781847261055 deg
+  roller 8.0 mm, base 30, in line, lift 20 mm; rise 120 SHM, dwell 60, return 30 SHM, dwell 150:
+    least travel rate along the cam 0.3448275862069361 mm/rad at 180.0 deg
+    the cam nowhere turns back on itself
+    drop test of the 10 mm roller on the drawn curve: held off by 0.044585951650216726 mm at 180 deg, 0.034641541706105505 mm at 182 deg, 0.1500192542650547 mm at 185 deg, 0.0 mm at 190 deg
+  check against the chapter's C05-W2 (brief cam, flat face, base 30): held off 3.5410196624968484 mm at 216 deg
+    least travel rate along the cam -40.00000000000005 mm/rad at 180.0 deg
+    the cam turns back on itself: 180.0 to 200.00000000000003 deg
+====================================================================================================
+6. Assessment items C03-P101 to C03-P108 (rule |x - e| <= atol + rtol |e|, rtol 0.01; construction: 3 percent of the lift in distance and 2 deg in direction)
+  C03-P101 lift 24 mm; rise 120 SHM, dwell 60, return 120 SHM, dwell 60; roller base 25, roller 10, in line (prime 35 mm); missing stations 60, 210, 270 deg
+    station 60 deg                               (40.70319397786861, 23.500000000000007) mm, 47.0 mm from O, 59.99999999999999 deg clockwise from the start line; slips rejected: all
+    station 210 deg                              (-27.74264068711929, -48.051663206218144) mm, 55.48528137423857 mm from O, 210.0 deg clockwise from the start line; slips rejected: all
+    station 270 deg                              (-38.51471862576144, -7.075039032764953e-15) mm, 38.51471862576144 mm from O, 270.0 deg clockwise from the start line; slips rejected: all
+  C03-P102 chapter program, roller base 30, roller 10, line 8 mm right; at 60 deg:
+    height of the roller centre above O mm       49.19183588453085 (accept +/- 0.5119183588453086); slips rejected: all
+    its distance from O mm                       49.838105077246034 (accept +/- 0.5183810507724603); slips rejected: all
+  C03-P103 lift 18 mm; rise 90 SHM, dwell 60, return 90 SHM, dwell 120; roller base 25, roller 12, in line; the four curves at 45 deg, distance from O:
+    A pitch curve 46.00000000000001 mm; B curve touching every roller circle 35.098546568267594 mm; C pitch curve moved in 12 mm along each radius 34.0 mm; D base circle 25.0 mm
+    B and C differ by up to 1.1533384456193507 mm over the turn (they meet on the dwells)
+  C03-P104 lift 18 mm; rise 90 SHM, dwell 60, return 120 SHM, dwell 90; roller base 28, roller 12, in line; at 45 deg: s 9.0 mm, s' 18.0 mm/rad
+    distance of the touching point from O mm     37.96214381207057 (accept +/- 0.3996214381207057); slips rejected: all
+    the touching point is 6.257575811166469 deg off the station line (it lies on the normal, not on the radius)
+  C03-P105 lift 15 mm; rise 100 CYC, dwell 40, return 120 SHM, dwell 100; roller base 22, roller 8, in line (prime 30 mm)
+    pressure angle at 50 deg                     24.625122685543364 (accept +/- 0.4462512268554336); slips rejected: all
+    pressure angle at 25 deg                     15.32465886708033 (accept +/- 0.35324658867080333); slips rejected: all
+    largest pressure angle on the rise   24.985718077651523 deg at cam angle 45.90240329567614 deg (signed 24.985718077651523 deg)
+    largest pressure angle on the return 17.023866184995764 deg at cam angle 207.691306021877 deg (signed -17.023866184995764 deg)
+  C03-P106 same program and cam, line 6 mm right; at 200 deg: s 7.5 mm, s' -11.249999999999998 mm/rad, d 29.393876913398138 mm
+    size of the pressure angle at 200 deg        25.0587811045183 (accept +/- 0.45058781104518303); slips rejected: all
+    (using Rp + s for d + s gives 24.70243022777131 deg, inside the band: the answer rule accepts it)
+    pressure angle on the low dwell              11.536959032815489 (accept +/- 0.3153695903281549); slips rejected: all
+    (atan(e / Rp) = 11.309932474020215 deg is inside the band: the answer rule accepts it)
+    moving the line right raises the return value: in line 16.699244233993618 deg, 6 mm right 25.0587811045183 deg
+    largest pressure angle on the rise   17.04763988768967 deg at cam angle 47.2952348498384 deg (signed 17.04763988768967 deg)
+    largest pressure angle on the return 25.779332123045872 deg at cam angle 211.89843786384958 deg (signed -25.779332123045872 deg)
+  C03-P107 lift 22 mm; rise 110 SHM, dwell 50, return 80 CYC, dwell 120; flat face, base 55 mm
+    furthest right of the stem on the rise mm    17.999999999999996 (accept +/- 0.19999999999999996); slips rejected: all
+    furthest left on the return mm               31.51267873219528 (accept +/- 0.33512678732195283); slips rejected: all
+    least face width mm                          49.512678732195276 (accept +/- 0.5151267873219527); slips rejected: all
+    at 55.00000000000111 deg and 200.0000000000008 deg
+    least Rb + s + s'' 4.0069848135812425 mm at 180.67999999999998 deg
+    least travel rate along the cam 4.006984813581235 mm/rad at 180.67999999999998 deg
+    the cam nowhere turns back on itself
+    with base 40 mm instead:
+    least travel rate along the cam -10.993015186418758 mm/rad at 180.67999999999998 deg
+    the cam turns back on itself: 173.3201287695036 to 188.08050897502974 deg
+  C03-P108 lift 18 mm; rise 120 SHM, dwell 30, return 60 SHM, dwell 150; flat face, base 25 mm; just after 150 deg: s 18.0 mm, s'' -80.99999999999999 mm
+    Rb + s + s'' just after the return starts mm -37.999999999999986 (accept +/- 0.3999999999999999); slips rejected: all
+    least travel rate along the cam -37.999999999999986 mm/rad at 150.0 deg
+    the cam turns back on itself: 150.0 to 170.60711908649003 deg
+    least s + s'' -62.999999999999986 mm at 150.0 deg; the base must exceed 62.999999999999986 mm
+  every slip listed is outside its acceptance band: yes
+====================================================================================================
+7. Properties, seam and boundary
+  roller: the cam is exactly one roller radius from the pitch curve at every degree: largest error 5.204170427930421e-18 m
+  seam: at 0 and 360 deg the profile points (0.0, 30.0) and (-7.347880794884118e-15, 30.0) mm
+  e = +5 mm: dwell pressure angle -7.180755781458282 deg = atan(-e/d) = -7.180755781458282 deg
+  e = -5 mm: dwell pressure angle 7.180755781458282 deg = atan(-e/d) = 7.180755781458282 deg
+  join   0.0 deg, 1e-9 rad either side: pressure angle 0.0 | 3.222887597610881e-08 deg; sigma before 30.0, after 35.625 mm/rad
+  join 120.0 deg, 1e-9 rad either side: pressure angle 2.148592084933597e-08 | 0.0 deg; sigma before 46.25, after 49.99999999999999 mm/rad
+  join 180.0 deg, 1e-9 rad either side: pressure angle 0.0 | -3.819718950250425e-08 deg; sigma before 49.99999999999999, after 43.333333333333336 mm/rad
+  join 270.0 deg, 1e-9 rad either side: pressure angle -5.7295787762111026e-08 | 0.0 deg; sigma before 40.0, after 30.0 mm/rad
+  flat face, join   0.0 deg: Rb + s + s'' before 30.0 mm, after 52.50000000000001 mm
+  flat face, join 120.0 deg: Rb + s + s'' before 27.499999999999996 mm, after 50.0 mm
+  flat face, join 180.0 deg: Rb + s + s'' before 50.0 mm, after 10.000000000000002 mm
+  flat face, join 270.0 deg: Rb + s + s'' before 70.0 mm, after 30.0 mm
+====================================================================================================
+8. Invalid and boundary inputs (rules of SSOT 2.6 restated in validate())
+  preset                                       -> valid
+  knife edge with a roller radius              -> unknown-key
+  follower 'mushroom'                          -> unknown-follower
+  base 4 mm                                    -> base-range
+  base 5 mm                                    -> valid
+  base 201 mm                                  -> base-range
+  roller 0.5 mm                                -> roller-range
+  roller 1 mm                                  -> valid
+  offset 39.999 mm (prime 40)                  -> valid
+  offset 40 mm (prime 40)                      -> offset-too-large
+  offset -40 mm                                -> offset-too-large
+  offset NaN                                   -> not-a-number
+  roller with a uniform-velocity rise          -> unsupported velocity-step-needs-knife-edge
+  knife edge with a uniform-velocity rise      -> valid
+  flat face, offset 50 mm (larger than base)   -> valid
+  flat face with a uniform-velocity rise       -> unsupported velocity-step-needs-knife-edge
+  roller without a roller radius               -> missing-key
+  extremes:
+    lift 100 mm, rise 10 SHM, return 340 CYC, knife edge base 5 mm, line 4.9 mm right: largest pressure angle rise 89.34392529467328 deg, return 79.42407947710096 deg (finite, below 90)
+    lift 1 mm, rise 340 CYC, return 10 P345, roller base 200, roller 100 mm: least travel rate 137.9797373367117 mm/rad; turns back: no
+====================================================================================================
+9. Largest disagreement between methods, per quantity (lengths relative to Rp + h; angles in rad)
+  3.18e-07  cam angle of the largest pressure angle, rad (A vs B1)
+  4.76e-14  flat-face largest contact offsets (A roots of s'' = 0 vs B1 grid of face-line intersections)
+  7.84e-14  flat-face profile point (A (s', Rb + s) vs B1 neighbouring face lines)
+  1.96e-16  knife-edge profile point (A vs B1)
+  2.30e-12  largest pressure angle on a stroke, rad (A roots of dphi = 0 vs B1 golden search)
+  1.96e-16  pitch point in the cam frame (A vs B1 trace point turned back)
+  1.29e-13  pressure angle, rad (A atan2 vs B1 numeric tangent)
+  7.48e-09  program recovered from the finished cam (A height vs B2 drop test), flat-face
+  2.93e-08  program recovered from the finished cam (A height vs B2 drop test), knife-edge
+  1.86e-08  program recovered from the finished cam (A height vs B2 drop test), roller
+  7.41e-12  roller profile point (A normal offset vs B1 neighbouring circles)
+  1.26e-09  travel rate sigma along the cam (A closed form vs B1 difference of B1 points)
+====================================================================================================
+10. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
+  249 of 249 cited values print the same digits
