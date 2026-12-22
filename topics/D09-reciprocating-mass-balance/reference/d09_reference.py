@@ -536,7 +536,7 @@ out("P106 slip: couple arm taken as the full pitch (N m)", s6(P106["P"] * 0.100 
 out("P106 slip: primary force taken as 2 P (N)", s6(2 * P106["P"]))
 print()
 
-head("6. ANSWER RULE: printed answers accepted, slips rejected (fixture D09-F37)")
+head("6. ANSWER RULE: printed answers accepted, slips rejected (fixture D09-F41)")
 check("P001: P 568 N", 568.0, P001["P"], 0.05, True)
 check("P001: exact at 30 deg 566 N", 566.0, P001["at"][30]["exact"], 0.05, True)
 check("P001: short form 563.4 N offered for the exact force", 563.4, P001["at"][30]["exact"], 0.05, True)
@@ -661,7 +661,7 @@ out("ch:L477 starter exact second harmonic (8 s.f.)", f"{f0['H'][2]:.8g} {'same'
 out("cited chapter values printing the same digits", f"{same} of {len(CH) + 1}")
 print()
 
-head("11. QUERY OF THE PRESET FOUR-CYLINDER ENGINE AT CRANK ANGLES (fixture D09-F38)")
+head("11. QUERY OF THE PRESET FOUR-CYLINDER ENGINE AT CRANK ANGLES (fixture D09-F42)")
 al4, z4 = [0, 180, 180, 0], centred(4, 0.1)
 for a in (0, 45, 90, 360):
     th = a * RAD

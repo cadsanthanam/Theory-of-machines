@@ -523,7 +523,7 @@ P106: cranks 0, 120 deg, pitch 100 mm, 1.2 kg, r 40, l 140 mm, 3000 rev/min
   P106 slip: primary force taken as 2 P (N)                   9474.82
 
 ------------------------------------------------------------------------------
-6. ANSWER RULE: printed answers accepted, slips rejected (fixture D09-F37)
+6. ANSWER RULE: printed answers accepted, slips rejected (fixture D09-F41)
 ------------------------------------------------------------------------------
   P001: P 568 N                                               accepted
   P001: exact at 30 deg 566 N                                 accepted
@@ -653,7 +653,7 @@ P106: cranks 0, 120 deg, pitch 100 mm, 1.2 kg, r 40, l 140 mm, 3000 rev/min
   cited chapter values printing the same digits               52 of 52
 
 ------------------------------------------------------------------------------
-11. QUERY OF THE PRESET FOUR-CYLINDER ENGINE AT CRANK ANGLES (fixture D09-F38)
+11. QUERY OF THE PRESET FOUR-CYLINDER ENGINE AT CRANK ANGLES (fixture D09-F42)
 ------------------------------------------------------------------------------
   crank 0 deg: exact force N; primary; secondary; exact couple N m 365.7142857142855; 0.0e+00; 365.714; 0.0e+00
   crank 45 deg: exact force N; primary; secondary; exact couple N m 7.9449867709491855; -1.1e-13; 6.71806e-14; 0.0e+00
