@@ -1,0 +1,26 @@
+/* M06 written sections (Overview, Concepts, Solved problems, Recap). Presentation only: every number on the page comes from content.ts. */
+.ds-read{max-width:960px;margin:0 auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.ds-read h2{margin:0 0 8px;font-size:21px;line-height:28px}.ds-read h3{margin:12px 0 6px;font-size:16px;line-height:24px}.ds-read .panel>h3:first-child,.ds-read section>h3:first-child{margin-top:0}
+.ds-read p{margin:0 0 8px;max-width:72ch;font-size:16px;line-height:25px}
+.ds-read ul{margin:0 0 8px;padding-left:22px}.ds-read li{margin-bottom:6px;max-width:72ch;font-size:16px;line-height:25px}
+.ds-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.ds-aside{display:grid;gap:12px;min-width:0}
+.ds-objectives{list-style:none;padding:0!important}.ds-objectives li{display:flex;align-items:start;gap:8px;font-size:14px;line-height:20px}.ds-objectives svg{flex:none;margin-top:2px;color:var(--muted)}
+.ds-effort{display:flex;align-items:center;gap:8px;font-size:13px!important;line-height:19px!important;color:var(--muted)}
+.ds-figure{margin:0;min-width:0}.ds-figure .ds-stage{max-height:300px;min-height:200px}
+.ds-figure figcaption{margin-top:6px;font-size:13px;line-height:19px;color:var(--muted)}
+.ds-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.ds-gist{font-weight:600}
+.ds-eq{padding:8px 12px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:var(--soft);font-size:17px!important;line-height:26px!important;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.ds-slip{padding:8px 12px;border:1px solid var(--border);border-radius:6px}
+.ds-note{font-size:14px!important;line-height:21px!important;color:var(--muted)}
+.ds-read details{border-top:1px solid var(--border)}.ds-read details>summary{padding:10px 0;font-size:15px;line-height:24px;font-weight:600;cursor:pointer}.ds-read details>p{margin:0 0 10px}
+.ds-scroll{max-width:100%;overflow-x:auto;margin:0 0 8px}.ds-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ds-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}.ds-table th,.ds-table td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.ds-table thead{background:var(--soft)}.ds-table tbody th{font-weight:600}
+.ds-glossary{margin:0;display:grid;gap:6px}.ds-glossary dt{font-weight:600}.ds-glossary dd{margin:0}.ds-glossary div{font-size:15px;line-height:22px}
+.ds-read .actions a,.ds-read .touch-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.ds-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.ds-pair .ds-figure{max-width:420px}
+/* The shared assessment page also counts drawings. This topic has none, so that line would read "0/0". */
+.double-lesson [data-testid="lrn-parts"]{display:none}
+@media(max-width:899px){.ds-intro,.ds-split{grid-template-columns:minmax(0,1fr)}.ds-split .ds-figure{max-width:420px}}
+@media print{.ds-read .actions,.ds-read summary::marker{display:none}.ds-read .panel{border:0;break-inside:avoid}}
