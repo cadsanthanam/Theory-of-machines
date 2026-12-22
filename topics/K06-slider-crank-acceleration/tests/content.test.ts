@@ -12,15 +12,17 @@ const byId = (list: readonly Problem[], id: string) => list.find((p) => p.id ===
 // (from the chapter reference script), never the production model.
 describe('K06 solved problems against the SSOT values', () => {
   it('has the four problems of the SSOT', () => { expect(solved.map((p) => p.id)).toEqual(['K06-W1', 'K06-W2', 'K06-P1', 'K06-P2']); });
-  it('W1: 285 m/s² toward the shaft, |α3| 1975; W2: 22.2, |α3| 215', () => {
+  // Each value meets its topic SSOT 3.3 print to the last printed digit: half a unit of that digit.
+  const pr = (a: number, text: string) => { const d = (text.split('.')[1] ?? '').length; expect(Math.abs(a - Number(text)), text).toBeLessThanOrEqual(0.5 * 10 ** -d + 1e-12); };
+  it('W1 and W2 to their last printed digit: 285 m/s² toward the shaft, |α3| 1975; 22.2, |α3| 215', () => {
     const a = byId(solved, 'K06-W1'), b = byId(solved, 'K06-W2');
-    expect(Math.abs(num(a, 'aB') - 285)).toBeLessThan(0.6); expect(ans(a, 'dir')).toBe(0); expect(Math.abs(Math.abs(num(a, 'alpha3')) - 1975)).toBeLessThan(1);
-    expect(Math.abs(num(b, 'aB') - 22.2)).toBeLessThan(0.06); expect(ans(b, 'dir')).toBe(0); expect(Math.abs(Math.abs(num(b, 'alpha3')) - 215)).toBeLessThan(1);
+    pr(num(a, 'aB'), '285'); expect(ans(a, 'dir')).toBe(0); pr(Math.abs(num(a, 'alpha3')), '1975');
+    pr(num(b, 'aB'), '22.2'); expect(ans(b, 'dir')).toBe(0); pr(Math.abs(num(b, 'alpha3')), '215');
   });
-  it('P1: 50.0 away from the shaft, |α3| 349; P2: 42.4 away, |α3| 375', () => {
+  it('P1 and P2 to their last printed digit: 50.0 away from the shaft, |α3| 349; 42.4 away, |α3| 375', () => {
     const a = byId(solved, 'K06-P1'), b = byId(solved, 'K06-P2');
-    expect(Math.abs(num(a, 'aB') - 50)).toBeLessThan(0.06); expect(ans(a, 'dir')).toBe(1); expect(Math.abs(Math.abs(num(a, 'alpha3')) - 349)).toBeLessThan(1);
-    expect(Math.abs(num(b, 'aB') - 42.4)).toBeLessThan(0.06); expect(ans(b, 'dir')).toBe(1); expect(Math.abs(Math.abs(num(b, 'alpha3')) - 375)).toBeLessThan(1);
+    pr(num(a, 'aB'), '50.0'); expect(ans(a, 'dir')).toBe(1); pr(Math.abs(num(a, 'alpha3')), '349');
+    pr(num(b, 'aB'), '42.4'); expect(ans(b, 'dir')).toBe(1); pr(Math.abs(num(b, 'alpha3')), '375');
   });
   it('the answers printed in the SSOT table 3.3 are marked right; a piston acceleration 10 percent high or the wrong direction is marked wrong', () => {
     // field order: piston acceleration, direction (0 toward the crank shaft, 1 away), rod angular acceleration
