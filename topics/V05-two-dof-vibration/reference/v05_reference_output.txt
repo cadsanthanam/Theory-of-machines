@@ -1,0 +1,344 @@
+Reference numbers for V05 Two-DOF vibration (topic-local script).
+Ideal undamped linear model. Not measurements. Units SI unless printed; displacements printed in mm.
+====================================================================================================
+1. PRESET A (activities 1 and 2): wall - k - m - kc - m - k - wall, m = 2 kg, k = 800 N/m, kc = 500 N/m
+[preset A] m1=2 m2=2 kg; kA=800 kc=500 kB=800 N/m
+    k11=1300 k12=-500 k22=1300; frequency equation 4 L^2 - 5200 L + 1440000 = 0, L = w^2
+    mode 1: w^2=400  w=20 rad/s  f=3.18309886183791 Hz  T=0.314159265358979 s  190.985931710274 rev/min  X2/X1=1  [timed 0.31415926535898]
+    mode 2: w^2=900  w=30 rad/s  f=4.77464829275686 Hz  T=0.20943951023932 s  286.478897565412 rev/min  X2/X1=-1  [timed 0.20943951023932]
+      node of mode 2: fraction 0.5 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  single-mass guesses (V01 natural frequency of one mass): sqrt(k/m)=20 rad/s, sqrt((k+kc)/m)=25.4950975679639 rad/s; the second is not a natural frequency of the pair (modes 20, 30)
+  A001 'together': start (10, 10) mm
+  together start from rest x10=0.01 m, x20=0.01 m: shares at mass 1 A1=0.01 m (mode 1), A2=0 m (mode 2); largest possible |x1| 0.01 m, |x2| 0.01 m
+    t=0.1 s: x1=-4.16146836547142 mm  x2=-4.16146836547142 mm  (route E -4.16146836547143, -4.16146836547143)
+  A001 'opposite': start (10, -10) mm
+  opposite start from rest x10=0.01 m, x20=-0.01 m: shares at mass 1 A1=0 m (mode 1), A2=0.01 m (mode 2); largest possible |x1| 0.01 m, |x2| 0.01 m
+    t=0.1 s: x1=-9.89992496600445 mm  x2=9.89992496600445 mm  (route E -9.89992496600452, 9.89992496600452)
+  A002: mass 1 pulled 10 mm, mass 2 held at its rest position, both released
+  A002 start from rest x10=0.01 m, x20=0 m: shares at mass 1 A1=0.005 m (mode 1), A2=0.005 m (mode 2); largest possible |x1| 0.01 m, |x2| 0.01 m
+    t=0.05 s: x1=3.05519753767921 mm  x2=2.34782552100218 mm  (route E 3.05519753767924, 2.34782552100219)
+    t=0.1 s: x1=-7.03069666573794 mm  x2=2.86922830026652 mm  (route E -7.03069666573798, 2.86922830026654)
+    t=0.2 s: x1=1.53263332893377 mm  x2=-8.06906953756989 mm  (route E 1.53263332893378, -8.06906953757001)
+    t=0.314159265358979 s: x1=0 mm  x2=10 mm  (route E 0, 10.0000000000006)
+    t=0.5 s: x1=-7.99379720967637 mm  x2=-0.396918081088156 mm  (route E -7.99379720967698, -0.396918081088183)
+    t=0.628318530717959 s: x1=10 mm  x2=0 mm  (route E 10.0000000000013, 0)
+  hand-over time pi/(w2 - w1) = 0.314159265358979 s; back at mass 1 at 0.628318530717959 s (product form x1 = 10 cos 5t cos 25t, x2 = 10 sin 5t sin 25t mm)
+----------------------------------------------------------------------------------------------------
+2. WEAK MIDDLE SPRING (A002 what-if): kc = 41 N/m
+[weak] m1=2 m2=2 kg; kA=800 kc=41 kB=800 N/m
+    k11=841 k12=-41 k22=841; frequency equation 4 L^2 - 3364 L + 705600 = 0, L = w^2
+    mode 1: w^2=400  w=20 rad/s  f=3.18309886183791 Hz  T=0.314159265358979 s  190.985931710274 rev/min  X2/X1=1  [timed 0.314159265358978]
+    mode 2: w^2=441  w=21 rad/s  f=3.3422538049298 Hz  T=0.299199300341885 s  200.535228295788 rev/min  X2/X1=-1  [timed 0.299199300341884]
+      node of mode 2: fraction 0.5 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  A002 weak start from rest x10=0.01 m, x20=0 m: shares at mass 1 A1=0.005 m (mode 1), A2=0.005 m (mode 2); largest possible |x1| 0.01 m, |x2| 0.01 m
+    t=3.14159265358979 s: x1=0 mm  x2=10 mm  (route E 0, 9.99999999999724)
+    t=6.28318530717959 s: x1=10 mm  x2=0 mm  (route E 9.99999999999448, 0)
+  hand-over time 3.14159265358979 s, 10 times the preset's
+----------------------------------------------------------------------------------------------------
+3. NAMED STATES OF THE FREE MODEL
+  kc = 0, equal masses and end springs: frequency equation 4 L^2 - 3200 L + 640000 = 0, discriminant 0: double root L=400 (w=20 rad/s = V01 sqrt(k/m)); shape underdetermined (any ratio)
+  kc = 0, kA = 800, kB = 1250 N/m, m = 2 kg each: w = 20 and 25 rad/s (V01 sqrt(k/m) of each mass); mode 1 moves mass 1 only (X2/X1 = 0), mode 2 moves mass 2 only (X2/X1 not defined: X1 = 0)
+[free-free sliders] m1=1 m2=3 kg; kA=0 kc=300 kB=0 N/m
+    k11=300 k12=-300 k22=300; frequency equation 3 L^2 - 1200 L + 0 = 0, L = w^2
+    mode 1: w^2=0 exactly (det K = 0): rigid mode, both move (or turn) together, X2/X1=1; no period
+    mode 2: w^2=400  w=20 rad/s  f=3.18309886183791 Hz  T=0.314159265358979 s  190.985931710274 rev/min  X2/X1=-0.333333333333333  [timed 0.31415926535898]
+      node of mode 2: fraction 0.75 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  translational free-free: w^2 of the rigid mode is 0 exactly (det K = kA kc + kA kB + kc kB = 0)
+[V05-W1 chain] m1=3 m2=1.5 kg; kA=2400 kc=1200 kB=0 N/m
+    k11=3600 k12=-1200 k22=1200; frequency equation 4.5 L^2 - 9000 L + 2880000 = 0, L = w^2
+    mode 1: w^2=400  w=20 rad/s  f=3.18309886183791 Hz  T=0.314159265358979 s  190.985931710274 rev/min  X2/X1=2  [timed 0.314159265358978]
+    mode 2: w^2=1600  w=40 rad/s  f=6.36619772367581 Hz  T=0.15707963267949 s  381.971863420549 rev/min  X2/X1=-1  [timed 0.15707963267949]
+      node of mode 2: fraction 0.5 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  swing limit, W1 chain, mass 1 pulled 1 m: bound on |x1| 1 m, on |x2| 1.33333333333333 m; reached at t = pi/20: x2 = -1.33333333333333 m (route E -1.3333333333333) -> invalid (over 1 m)
+  swing limit, W1 chain, mass 1 pulled 0.75 m: bound on |x1| 0.75 m, on |x2| 1 m; reached at t = pi/20: x2 = -1 m (route E -0.999999999999973) -> valid
+----------------------------------------------------------------------------------------------------
+4. SOLVED CASES, FREE MODEL
+  V05-P001 (plan W1): shown above as 'V05-W1 chain'
+  V05-P002 (plan W3): the W1 chain, m1 pulled 6 mm, m2 held at its rest position, released
+  P002 start from rest x10=0.006 m, x20=0 m: shares at mass 1 A1=0.002 m (mode 1), A2=0.004 m (mode 2); largest possible |x1| 0.006 m, |x2| 0.008 m
+    t=0.05 s: x1=-0.58398273445229 mm  x2=3.82579656966113 mm  (route E -0.583982734452301, 3.82579656966112)
+    t=0.1 s: x1=-3.44686815654873 mm  x2=0.949987137265878 mm  (route E -3.44686815654878, 0.949987137265845)
+    t=0.25 s: x1=-2.78896174537936 mm  x2=4.49093485815871 mm  (route E -2.78896174537945, 4.49093485815884)
+  V05-P005 (plan P1)
+[V05-P005 chain] m1=5 m2=2 kg; kA=4000 kc=1500 kB=0 N/m
+    k11=5500 k12=-1500 k22=1500; frequency equation 10 L^2 - 18500 L + 6000000 = 0, L = w^2
+    mode 1: w^2=419.406289596083  w=20.4794113586324 rad/s  f=3.25939954933866 Hz  T=0.306804975843757 s  195.56397296032 rev/min  X2/X1=2.26864570134639  [timed 0.306804975843757]
+    mode 2: w^2=1430.59371040392  w=37.8231901140546 rad/s  f=6.0197476701563 Hz  T=0.166119919769666 s  361.184860209378 rev/min  X2/X1=-1.10197903467972  [timed 0.166119919769667]
+      node of mode 2: fraction 0.475742138004896 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  P005 start from rest x10=0 m, x20=0.01 m: shares at mass 1 A1=0.00296680905860489 m (mode 1), A2=-0.00296680905860489 m (mode 2); largest possible |x1| 0.00593361811720979 m, |x2| 0.01 m
+    t=0.05 s: x1=2.47695851467368 mm  x2=2.47022846527318 mm  (route E 2.47695851467366, 2.47022846527313)
+    t=0.1 s: x1=1.01588589263571 mm  x2=-5.71193252416359 mm  (route E 1.01588589263568, -5.71193252416355)
+  V05-P006 (plan P2): two rotors on a free shaft (J in kg.m2, kt in N.m/rad)
+[V05-P006 rotors] m1=0.4 m2=0.6 kg.m2; kA=0 kc=2160 kB=0 N.m/rad
+    k11=2160 k12=-2160 k22=2160; frequency equation 0.24 L^2 - 2160 L + 0 = 0, L = w^2
+    mode 1: w^2=0 exactly (det K = 0): rigid mode, both move (or turn) together, X2/X1=1; no period
+    mode 2: w^2=9000  w=94.8683298050514 rad/s  f=15.0987636313461 Hz  T=0.0662305884386407 s  905.925817880767 rev/min  X2/X1=-0.666666666666667  [timed 0.066230588438641]
+      node of mode 2: fraction 0.6 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  short form sqrt(kt (J1+J2)/(J1 J2)) = 94.8683298050514 rad/s (15.0987636313461 Hz, 905.925817880767 rev/min); node J2/(J1+J2) = 0.6 of the shaft from rotor 1
+  V05-P003 (new, worked): rotors J1 = 2, J2 = 6 kg.m2 on a solid steel shaft d = 50 mm, L = 1.2 m, G = 80 GPa (V01 shaft helper)
+    Jp = 6.13592315154257e-07 m^4 (Simpson 6.13592315154256e-07); kt = G Jp/L = 40906.1543436171 N.m/rad
+[V05-P003 rotors] m1=2 m2=6 kg.m2; kA=0 kc=40906.1543436171 kB=0 N.m/rad
+    k11=40906.1543436171 k12=-40906.1543436171 k22=40906.1543436171; frequency equation 12 L^2 - 327249 L + 0 = 0, L = w^2
+    mode 1: w^2=0 exactly (det K = 0): rigid mode, both move (or turn) together, X2/X1=1; no period
+    mode 2: w^2=27270.7695624114  w=165.13863740025 rad/s  f=26.28263043771 Hz  T=0.0380479420570177 s  1576.9578262626 rev/min  X2/X1=-0.333333333333333  [timed 0.0380479420570175]
+      node of mode 2: fraction 0.75 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    node at 0.75 of the shaft from rotor 1 = 0.9 m; slips: node at J1/(J1+J2) = 0.3 m; one-rotor guesses sqrt(kt/J1) = 143.014255134964, sqrt(kt/J2) = 82.5693187001252 rad/s
+----------------------------------------------------------------------------------------------------
+5. PRESET B (activity 3): machine m1 = 20 kg on k1 = 8000 N/m, 40 N at 20 rad/s; absorber m2 = 4 kg
+  machine alone: wn = 20 rad/s; k1 - m1 w^2 = 0 N/m: no steady swing (V03 named state); X0 = F0/k1 = 5 mm
+  [k2=1000] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=15 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1100] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=11.3636363636364 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1200] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=8.33333333333333 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1300] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=5.76923076923077 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1400] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=3.57142857142857 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1500] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=1.66666666666667 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1600] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=0 mm  X2=-25 mm  absorber spring force on the machine -40 N
+      route E, 10 forcing periods started on the steady solution: largest departure of mass 1 8.43070950643518e-13 mm; largest |x2| 25.0000000000011 mm
+  [k2=1700] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-1.47058823529412 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1800] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-2.77777777777778 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=1900] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-3.94736842105263 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=2000] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-5 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=2100] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-5.95238095238095 mm  X2=-25 mm  absorber spring force on the machine -40 N
+  [k2=2200] F0=40 N at w=20 rad/s (190.985931710274 rev/min): X1=-6.81818181818182 mm  X2=-25 mm  absorber spring force on the machine -40 N
+[preset B tuned] m1=20 m2=4 kg; kA=8000 kc=1600 kB=0 N/m
+    k11=9600 k12=-1600 k22=1600; frequency equation 80 L^2 - 70400 L + 12800000 = 0, L = w^2
+    mode 1: w^2=256.696972201766  w=16.0217655769196 rad/s  f=2.54994318862633 Hz  T=0.392165599790757 s  152.99659131758 rev/min  X2/X1=2.79128784747792
+    mode 2: w^2=623.303027798234  w=24.9660374869188 rad/s  f=3.97346827546068 Hz  T=0.251669305169943 s  238.408096527641 rev/min  X2/X1=-1.79128784747792
+      node of mode 2: fraction 0.358257569495584 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  tuned: new natural frequencies 16.0217655769196 and 24.9660374869188 rad/s (152.99659131758 and 238.408096527641 rev/min); ratios to wn 0.801088278845981 and 1.24830187434594; mu closed form 16.0217655769196 and 24.9660374869188
+  [tuned, 19 rad/s] F0=40 N at w=19 rad/s (181.436635124761 rev/min): X1=-2.85098139551884 mm  X2=-29.2408348258343 mm  absorber spring force on the machine -42.2237654885047 N
+      without the absorber (V03, c = 0): X = 51.2820512820513 mm
+  [tuned, 21 rad/s] F0=40 N at w=21 rad/s (200.535228295788 rev/min): X1=2.44054882585791 mm  X2=-23.8102324473943 mm  absorber spring force on the machine -42.0012500372035 N
+      without the absorber (V03, c = 0): X = -48.780487804878 mm
+  A003 curve |X1| against k2, points every 100 N/m joined straight: largest gap to the exact curve 0.0866292212745329 mm
+  tuned absorber started from rest (no damping, so the start never dies away): largest machine swing in 10 forcing periods 11.1752727307295 mm (route E 11.1752727307276 mm)
+  forcing at the new natural frequency 16.0217655769196 rad/s: |Delta| = 1.39698386192322e-09 against the band 0.00512 -> no steady swing (singular)
+  forcing at the new natural frequency 24.9660374869188 rad/s: |Delta| = 9.31322574615479e-10 against the band 0.00512 -> no steady swing (singular)
+  [tuned, 1.001 x lower new frequency] F0=40 N at w=16.0377873424965 rad/s (153.149587908897 rev/min): X1=-1518.6837330693 mm  X2=-4254.3325373595 mm  absorber spring force on the machine -4377.03808686433 N
+----------------------------------------------------------------------------------------------------
+6. SOLVED CASES, ABSORBER
+  V05-P004 (plan W2): machine 150 kg on 540 000 N/m at its resonance; 180 N; absorber swing 4 mm
+    wn = 60 rad/s (572.957795130823 rev/min); k2 = F0/X2 = 45000 N/m; m2 = k2/w^2 = 12.5 kg; mu = 0.0833333333333333
+  [P004 tuned] F0=180 N at w=60 rad/s (572.957795130823 rev/min): X1=0 mm  X2=-4 mm  absorber spring force on the machine -180 N
+      route E, 5 forcing periods started on the steady solution: largest departure of mass 1 3.15500529322456e-13 mm; largest |x2| 4.00000000000219 mm
+[P004 pair] m1=150 m2=12.5 kg; kA=540000 kc=45000 kB=0 N/m
+    k11=585000 k12=-45000 k22=45000; frequency equation 1875 L^2 - 14062500 L + 24300000000 = 0, L = w^2
+    mode 1: w^2=2700  w=51.9615242270663 rad/s  f=8.26993343132688 Hz  T=0.120919957615615 s  496.196005879613 rev/min  X2/X1=4
+    mode 2: w^2=4800  w=69.2820323027551 rad/s  f=11.0265779084358 Hz  T=0.0906899682117109 s  661.59467450615 rev/min  X2/X1=-3
+      node of mode 2: fraction 0.25 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    new natural frequencies 51.9615242270663 and 69.2820323027551 rad/s (496.196005879613 and 661.59467450615 rev/min); ratios 0.866025403784439 and 1.15470053837925
+    slip: m2 = k2/w (not w^2) = 750 kg
+  V05-P007 (plan P3): machine 60 kg on 96 000 N/m, 120 N at 40 rad/s, absorber mass 6 kg
+  [P007 tuned] F0=120 N at w=40 rad/s (381.971863420549 rev/min): X1=0 mm  X2=-12.5 mm  absorber spring force on the machine -120 N
+[P007 pair] m1=60 m2=6 kg; kA=96000 kc=9600 kB=0 N/m
+    k11=105600 k12=-9600 k22=9600; frequency equation 360 L^2 - 1209600 L + 921600000 = 0, L = w^2
+    mode 1: w^2=1167.75006100537  w=34.1723581422964 rad/s  f=5.43869971545305 Hz  T=0.183867477948578 s  326.321982927183 rev/min  X2/X1=3.70156211871642
+    mode 2: w^2=2192.24993899463  w=46.8214687829699 rad/s  f=7.45186819963253 Hz  T=0.134194536619597 s  447.112091977952 rev/min  X2/X1=-2.70156211871642
+      node of mode 2: fraction 0.270156211871643 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    k2 = m2 w^2 = 9600 N/m; X2 = F0/k2 = 12.5 mm; new natural frequencies 34.1723581422964 and 46.8214687829699 rad/s (326.321982927183 and 447.112091977952 rev/min)
+  [P007 at 42 rad/s] F0=120 N at w=42 rad/s (401.070456591576 rev/min): X1=1.28454163794724 mm  X2=-12.5321135409487 mm  absorber spring force on the machine -132.639889717401 N
+      without the absorber (V03, c = 0): X = -12.1951219512195 mm
+----------------------------------------------------------------------------------------------------
+7. ASSESSMENT ITEMS
+  V05-P101 chain m1 = 6, m2 = 2 kg, k1 = 9000, k2 = 3000 N/m
+[P101] m1=6 m2=2 kg; kA=9000 kc=3000 kB=0 N/m
+    k11=12000 k12=-3000 k22=3000; frequency equation 12 L^2 - 42000 L + 27000000 = 0, L = w^2
+    mode 1: w^2=848.612181134003  w=29.1309488539938 rad/s  f=4.6363345070703 Hz  T=0.215687629629619 s  278.180070424218 rev/min  X2/X1=2.30277563773199  [timed 0.21568762962962]
+    mode 2: w^2=2651.387818866  w=51.4916286289917 rad/s  f=8.19514722415618 Hz  T=0.122023433215743 s  491.708833449371 rev/min  X2/X1=-1.30277563773199  [timed 0.122023433215743]
+      node of mode 2: fraction 0.434258545910665 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    slips: single-mass guesses sqrt(k1/m1) = 38.7298334620742, sqrt(k2/m2) = 38.7298334620742, sqrt((k1+k2)/m1) = 44.7213595499958 rad/s
+  V05-P102 choice of equations (no numbers)
+  V05-P103 between walls m1 = 3, m2 = 1 kg, kA = 900, kc = 300, kB = 600 N/m
+[P103] m1=3 m2=1 kg; kA=900 kc=300 kB=600 N/m
+    k11=1200 k12=-300 k22=900; frequency equation 3 L^2 - 3900 L + 990000 = 0, L = w^2
+    mode 1: w^2=345.861873485089  w=18.5973620033888 rad/s  f=2.95986209130872 Hz  T=0.337853578697595 s  177.591725478523 rev/min  X2/X1=0.54138126514911  [timed 0.337853578697597]
+    mode 2: w^2=954.138126514911  w=30.8891263475501 rad/s  f=4.91615714600269 Hz  T=0.203410910249908 s  294.969428760162 rev/min  X2/X1=-5.54138126514911  [timed 0.203410910249909]
+      node of mode 2: fraction 0.152872911616963 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    slip: node at -X2/X1 fraction 0.847127088383037 (that is 1 - correct)
+  V05-P104 rotors J1 = 1.5, J2 = 4.5 kg.m2 on a steel shaft d = 40 mm, L = 0.9 m, G = 80 GPa
+[P104] m1=1.5 m2=4.5 kg.m2; kA=0 kc=22340.2144255274 kB=0 N.m/rad
+    k11=22340.2144255274 k12=-22340.2144255274 k22=22340.2144255274; frequency equation 6.75 L^2 - 134041 L + 0 = 0, L = w^2
+    mode 1: w^2=0 exactly (det K = 0): rigid mode, both move (or turn) together, X2/X1=1; no period
+    mode 2: w^2=19857.9683782466  w=140.91830391488 rad/s  f=22.4278446401792 Hz  T=0.0445874320980676 s  1345.67067841075 rev/min  X2/X1=-0.333333333333333  [timed 0.0445874320980673]
+      node of mode 2: fraction 0.75 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    Jp = 2.51327412287183e-07 m^4; kt = 22340.2144255274 N.m/rad; node 0.675 m from rotor 1; slip node 0.225 m (J1/(J1+J2)); slip kt with d^4/64: w = 99.6442882915187 rad/s
+  V05-P105 chain m1 = 4, m2 = 2 kg, k1 = 4000, k2 = 2000 N/m; start from rest at (9, 3) mm
+[P105] m1=4 m2=2 kg; kA=4000 kc=2000 kB=0 N/m
+    k11=6000 k12=-2000 k22=2000; frequency equation 8 L^2 - 20000 L + 8000000 = 0, L = w^2
+    mode 1: w^2=500  w=22.3606797749979 rad/s  f=3.55881271708589 Hz  T=0.280992589241629 s  213.528763025153 rev/min  X2/X1=2  [timed 0.28099258924163]
+    mode 2: w^2=2000  w=44.7213595499958 rad/s  f=7.11762543417177 Hz  T=0.140496294620815 s  427.057526050306 rev/min  X2/X1=-1  [timed 0.140496294620814]
+      node of mode 2: fraction 0.5 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  P105 start from rest x10=0.009 m, x20=0.003 m: shares at mass 1 A1=0.004 m (mode 1), A2=0.005 m (mode 2); largest possible |x1| 0.009 m, |x2| 0.013 m
+    t=0.05 s: x1=-1.33655953935544 mm  x2=6.58597406814663 mm  (route E -1.33655953935544, 6.58597406814663)
+    slip: shares taken as the starts themselves (9 and 3 mm)
+  V05-P106 the P101 chain: mass 1 pulled 5 mm; mass 2 for a pure mode
+    lower mode: mass 2 pulled 11.51387818866 mm the same way; higher mode: -6.51387818865997 mm (sign: the other way)
+  V05-P107 machine 80 kg on 320 000 N/m, 160 N at 50 rad/s; absorber may swing 5 mm
+    k2 = 32000 N/m; m2 = 12.8 kg; machine wn = 63.2455532033676 rad/s; slip m2 = k2/wn^2 = 8 kg; slip k2 = F0 X2 = 0.8
+  [P107 tuned] F0=160 N at w=50 rad/s (477.464829275686 rev/min): X1=0 mm  X2=-5 mm  absorber spring force on the machine -160 N
+[P107 pair] m1=80 m2=12.8 kg; kA=320000 kc=32000 kB=0 N/m
+    k11=352000 k12=-32000 k22=32000; frequency equation 1024 L^2 - 7065600 L + 10240000000 = 0, L = w^2
+    mode 1: w^2=2070.68857758663  w=45.5048192786943 rad/s  f=7.24231692270757 Hz  T=0.138077359865956 s  434.539015362454 rev/min  X2/X1=5.82327855603343
+    mode 2: w^2=4829.31142241337  w=69.4932473152131 rad/s  f=11.0601938217237 Hz  T=0.0904143287286577 s  663.611629303425 rev/min  X2/X1=-1.07327855603343
+      node of mode 2: fraction 0.482327855603343 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  V05-P108 machine 200 kg on 800 000 N/m, 200 N; absorber 10 kg on 40 000 N/m (tuned to wn)
+[P108 pair] m1=200 m2=10 kg; kA=800000 kc=40000 kB=0 N/m
+    k11=840000 k12=-40000 k22=40000; frequency equation 2000 L^2 - 16400000 L + 32000000000 = 0, L = w^2
+    mode 1: w^2=3200  w=56.5685424949238 rad/s  f=9.00316316157106 Hz  T=0.111072073453959 s  540.189789694264 rev/min  X2/X1=5
+    mode 2: w^2=5000  w=70.7106781186548 rad/s  f=11.2539539519638 Hz  T=0.0888576587631673 s  675.23723711783 rev/min  X2/X1=-4
+      node of mode 2: fraction 0.2 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+    wn = 63.2455532033676 rad/s; new natural frequencies 56.5685424949238 and 70.7106781186548 rad/s (closed form ratios 0.894427190999916, 1.11803398874989)
+  [P108 at wn] F0=200 N at w=63.2455532033676 rad/s (603.950545253844 rev/min): X1=0 mm  X2=-5 mm  absorber spring force on the machine -200 N
+  [P108 at 66 rad/s] F0=200 N at w=66 rad/s (630.253574643906 rev/min): X1=0.478196393646973 mm  X2=-5.37299318704464 mm  absorber spring force on the machine -234.047583227664 N
+      without the absorber at 66 rad/s (V03, c = 0): X = -2.80898876404494 mm
+----------------------------------------------------------------------------------------------------
+8. SAMPLING AND SCALES
+  A001, A002 and A003 time axis 0 to 1.25663706143592 s = 4 periods of mode 1 = 6 periods of mode 2 = 4 forcing periods at 20 rad/s
+  trace samples: 1200 intervals, step 0.0010471975511966 s
+    A002 x1 trace with 600 intervals: largest chord gap 0.00356232288506106 mm
+    A002 x1 trace with 1200 intervals: largest chord gap 0.000890899634422432 mm
+    A002 x1 trace with 2400 intervals: largest chord gap 0.000222744843150074 mm
+  weak what-if axis 0 to 6.28318530717959 s (one round trip), 4200 intervals
+  displacement scale A001, A002: +-12.5 mm (10 mm at 80 percent of the half-height); A003 curve 0 to 20 mm, k2 axis 1000 to 2200 N/m
+----------------------------------------------------------------------------------------------------
+9. STARTER HAND-CHECK (V05-F0): M = I kg, K = [[200, -100], [-100, 200]]
+[starter] m1=1 m2=1 kg; kA=100 kc=100 kB=100 N/m
+    k11=200 k12=-100 k22=200; frequency equation 1 L^2 - 400 L + 30000 = 0, L = w^2
+    mode 1: w^2=100  w=10 rad/s  f=1.59154943091895 Hz  T=0.628318530717959 s  95.4929658551372 rev/min  X2/X1=1  [timed 0.628318530717961]
+    mode 2: w^2=300  w=17.3205080756888 rad/s  f=2.75664447710896 Hz  T=0.362759872846844 s  165.398668626538 rev/min  X2/X1=-1  [timed 0.362759872846845]
+      node of mode 2: fraction 0.5 of the middle spring from mass 1
+    orthogonality m1 + m2 r1 r2 = 0; routes A, B, S agree
+  stated w^2 = 100, 300; shapes (1, 1), (1, -1): CORRECT
+----------------------------------------------------------------------------------------------------
+10. CHAPTER VALUES CITED BY THE SSOT, checked at their printed digits
+  ch:L235 holds 'w^2=400.000000'
+  ch:L235 holds 'w=20.000000 rad/s'
+  ch:L235 holds 'f=3.183099 Hz'
+  ch:L235 holds 'period=0.314159 s'
+  ch:L235 holds 'X2/X1=+1.000000'
+  ch:L236 holds 'w^2=900.000000'
+  ch:L236 holds 'w=30.000000 rad/s'
+  ch:L236 holds 'f=4.774648 Hz'
+  ch:L236 holds 'period=0.209440 s'
+  ch:L236 holds 'X2/X1=-1.000000'
+  ch:L234 holds '4 L^2 - 5200 L + 1440000 = 0'
+  ch:L238 holds 'sqrt(k/m)=20.0000, sqrt((k+kc)/m)=25.4951 rad/s'
+  ch:L240 holds 'x1=+3.05520 mm  x2=+2.34783 mm'
+  ch:L241 holds 'x1=-7.03070 mm  x2=+2.86923 mm'
+  ch:L242 holds 'x1=+1.53263 mm  x2=-8.06907 mm'
+  ch:L243 holds 'x1=+0.00000 mm  x2=+10.00000 mm'
+  ch:L244 holds 'x1=-7.99380 mm  x2=-0.39692 mm'
+  ch:L245 holds '= 0.314159 s and is back at mass 1 at 0.628319 s'
+  ch:L250 holds 'w^2=400.000000'
+  ch:L250 holds 'w=20.000000 rad/s'
+  ch:L250 holds 'f=3.183099 Hz'
+  ch:L250 holds 'period=0.314159 s'
+  ch:L250 holds 'X2/X1=+1.000000'
+  ch:L251 holds 'w^2=441.000000'
+  ch:L251 holds 'w=21.000000 rad/s'
+  ch:L251 holds 'f=3.342254 Hz'
+  ch:L251 holds 'period=0.299199 s'
+  ch:L251 holds 'X2/X1=-1.000000'
+  ch:L253 holds '3.141593 s'
+  ch:L256 holds 'both roots w^2=400.0000 (w=20.0000 rad/s)'
+  ch:L260 holds '4.5 L^2 - 9000 L + 2880000 = 0'
+  ch:L261 holds 'w^2=400.000000'
+  ch:L261 holds 'w=20.000000 rad/s'
+  ch:L261 holds 'f=3.183099 Hz'
+  ch:L261 holds 'period=0.314159 s'
+  ch:L261 holds 'X2/X1=+2.000000'
+  ch:L262 holds 'w^2=1600.000000'
+  ch:L262 holds 'w=40.000000 rad/s'
+  ch:L262 holds 'f=6.366198 Hz'
+  ch:L262 holds 'period=0.157080 s'
+  ch:L262 holds 'X2/X1=-1.000000'
+  ch:L264 holds '= 0.500000 of its length'
+  ch:L266 holds '2.00000 mm (mode 1), 4.00000 mm (mode 2)'
+  ch:L267 holds 'x1=-0.58398 mm  x2=+3.82580 mm'
+  ch:L268 holds 'x1=-3.44687 mm  x2=+0.94999 mm'
+  ch:L269 holds 'x1=-2.78896 mm  x2=+4.49093 mm'
+  ch:L272 holds '10 L^2 - 18500 L + 6000000 = 0'
+  ch:L273 holds 'w^2=419.406290'
+  ch:L273 holds 'w=20.479411 rad/s'
+  ch:L273 holds 'f=3.259400 Hz'
+  ch:L273 holds 'period=0.306805 s'
+  ch:L273 holds 'X2/X1=+2.268646'
+  ch:L274 holds 'w^2=1430.593710'
+  ch:L274 holds 'w=37.823190 rad/s'
+  ch:L274 holds 'f=6.019748 Hz'
+  ch:L274 holds 'period=0.166120 s'
+  ch:L274 holds 'X2/X1=-1.101979'
+  ch:L276 holds 'fraction 0.475742 of spring k2'
+  ch:L278 holds '+2.96681 mm (mode 1), -2.96681 mm (mode 2)'
+  ch:L279 holds 'x1=+2.47696 mm  x2=+2.47023 mm'
+  ch:L280 holds 'x1=+1.01589 mm  x2=-5.71193 mm'
+  ch:L283 holds '0.24 L^2 - 2160 L + 0 = 0'
+  ch:L284 holds 'w^2=0.000000'
+  ch:L284 holds 'X2/X1=+1.000000'
+  ch:L285 holds 'w^2=9000.000000'
+  ch:L285 holds 'w=94.868330 rad/s'
+  ch:L285 holds 'f=15.098764 Hz'
+  ch:L285 holds 'period=0.066231 s'
+  ch:L285 holds 'X2/X1=-0.666667'
+  ch:L288 holds '= 94.868330 rad/s (15.09876 Hz, 905.926 rev/min); node at J2/(J1+J2) = 0.6000'
+  ch:L290 holds 'X0=F0/k1=5.000 mm'
+  ch:L291 holds 'X1=+0.00000 mm  X2=-25.00000 mm  (absorber spring force -40.0000 N)'
+  ch:L292 holds '16.02177 and 24.96604 rad/s (152.997 and 238.408 rev/min)'
+  ch:L293 holds 'largest absorber swing 25.000000 mm'
+  ch:L294 holds 'X1=+8.33333 mm  X2=-25.00000 mm'
+  ch:L295 holds 'X1=+3.57143 mm  X2=-25.00000 mm'
+  ch:L296 holds 'X1=-2.77778 mm  X2=-25.00000 mm'
+  ch:L297 holds 'X1=-5.00000 mm  X2=-25.00000 mm'
+  ch:L298 holds 'X1=-2.85098 mm  X2=-29.24083 mm  (absorber spring force -42.2238 N)'
+  ch:L299 holds '+51.2821 mm'
+  ch:L300 holds 'X1=+2.44055 mm  X2=-23.81023 mm  (absorber spring force -42.0013 N)'
+  ch:L301 holds '-48.7805 mm'
+  ch:L302 holds '60 rad/s (572.958 rev/min)'
+  ch:L303 holds 'k2 = F0/X2 = 45000.00 N/m  m2 = k2/w^2 = 12.50000 kg  mass ratio 0.083333'
+  ch:L304 holds 'X2=-4.00000 mm'
+  ch:L305 holds '51.96152 and 69.28203 rad/s (496.196 and 661.595 rev/min); ratios 0.866025 and 1.154701'
+  ch:L307 holds 'X2=-12.50000 mm'
+  ch:L308 holds 'k2=9600.0 N/m; new natural frequencies 34.17236 and 46.82147 rad/s (326.322 and 447.112 rev/min)'
+  ch:L309 holds 'X1=+1.28454 mm  X2=-12.53211 mm  (absorber spring force -132.6399 N)'
+  ch:L310 holds '-12.1951 mm'
+  ch:L322 holds 'w^2=100.000000000, 300.000000000; ratios +1.000000000, -1.000000000'
+  91 of 91 cited chapter values agree
+----------------------------------------------------------------------------------------------------
+11. LARGEST RELATIVE DISAGREEMENT BETWEEN ROUTES, per quantity
+  absorber at the machine's resonance: X1 = -(F0/(m2 w^2))(1 - m2 w^2/k2)                              1.39e-16
+  absorber at the machine's resonance: X2 = -F0/(m2 w^2) for every k2                                  0.00e+00
+  absorber from rest: closed form / matrix exponential                                                 1.10e-12
+  absorber new natural frequencies: mu closed form / frequency equation                                1.42e-16
+  forced amplitudes: Cramer / sum over modes                                                           1.67e-15
+  forced: largest absorber swing in the time run / Cramer                                              5.49e-13
+  forced: started on the steady solution it stays there (route E), scale |X2|                          7.89e-14
+  free motion: sum of modes / matrix exponential                                                       5.52e-13
+  free motion: sum of modes / product (beat) form                                                      8.67e-17
+  orthogonality m1 + m2 r1 r2 = 0 (scale m1)                                                           5.92e-16
+  period: 2 pi/w / timed zero crossings (route E)                                                      7.31e-15
+  polar second moment: pi d^4/32 / Simpson's rule                                                      3.45e-16
+  shape: first equation / Jacobi rotation                                                              6.58e-16
+  shape: first equation / second equation                                                              1.28e-15
+  starter: shapes (1, 1) and (1, -1)                                                                   0.00e+00
+  starter: w^2 = 100 and 300                                                                           0.00e+00
+  two rotors: node J2/(J1+J2) / node from the shape                                                    1.85e-16
+  two rotors: sqrt(kt (J1+J2)/(J1 J2)) / frequency equation                                            0.00e+00
+  w^2: frequency equation / Jacobi rotation                                                            3.79e-16
+  w^2: frequency equation / determinant bisection                                                      1.88e-16
+====================================================================================================
