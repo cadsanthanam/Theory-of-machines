@@ -1,12 +1,13 @@
 // M06 Plant visit: station 6, the drive line (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
 // The learner guesses whether the output shaft keeps the input's speed when the shafts are offset, turns the input shaft, and reads the circle that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { StationNext } from '../../src/app/StationNext';
-import { Pause, PanelTop, Play, RotateCcw, Ruler, Tag } from 'lucide-react';
+import { Pause, PanelTop, Play, UnfoldHorizontal, RotateCcw, Ruler, Tag } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { FloatingPanel } from '../../src/shared/plant/FloatingPanel';
+import { plantHand } from '../../src/shared/plant/drag';
 import { PartSelect } from '../../src/shared/plant/PartPick';
 import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
@@ -16,7 +17,7 @@ import environmentUrl from './assets/drive-house.hdr?gz';
 import { DriveOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './driveView';
 import { driveSession, resetStation } from './plantStore';
-import { GUESSES, OFFSETS, START_OFFSET, arrive, caveat, chooseOffset, circleMm, equation, foundText, guessLabel, isTested, learned, outcome, question, readout, setGuess, slide, toggleCircle, turnTo } from './station';
+import { GUESSES, OFFSETS, START_OFFSET, apartNote, arrive, caveat, chooseOffset, circleMm, equation, foundText, guessLabel, isTested, learned, outcome, question, readout, setGuess, slide, toggleApart, toggleCircle, turnTo } from './station';
 import { Stage } from './TryDoubleSlider';
 import './lesson.css';
 
@@ -24,6 +25,13 @@ const SPEED = 60; // degrees per second: a full turn in six seconds
 const loadScene = () => import('./PlantScene');
 // The sun and the light map of the rendered house behind the drive line (assets/src/house.py); they travel with the backdrop.
 const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
+
+const putTogether = () => { if (driveSession.get().apart) driveSession.set({ apart: false }); };
+/** The Poster rung: the live schematic. It has no parts to draw apart, so arriving here puts them together. */
+function Poster({ offset, deg }: { offset: number; deg: number }) {
+  useEffect(putTogether, []);
+  return <div className="p-3"><Stage m="oldham" v={[offset, 0]} deg={deg} /><p className="muted">Still-image view: the live schematic of the same drive line, seen along the shafts.</p></div>;
+}
 
 const Plant: PlantVisitComponent = () => {
   // The offset, the angle and the guesses live in the shared page session, so a rung change or a return visit keeps them.
@@ -37,16 +45,32 @@ const Plant: PlantVisitComponent = () => {
   const turn = (deg: number) => apply(turnTo(store.get(), deg));
   // Constant-speed playback; every step goes through turnTo, so playing counts like dragging.
   usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
+  // Taking hold of a knob pauses Play, as the slider does; the scene passes the hand's angle to the same turnTo.
+  useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
+  // The apart drawing belongs to one visit: leaving the station puts the parts together.
+  useEffect(() => putTogether, []);
+  const play = () => { putTogether(); setPlaying(p => !p); };
   const text = outcome(snap), learnedText = learned(snap), now = slide(offset, snap.deg);
-  const poster = <div className="p-3"><Stage m="oldham" v={[offset, 0]} deg={snap.deg} /><p className="muted">Still-image view: the live schematic of the same drive line, seen along the shafts.</p></div>;
+  const poster = <Poster offset={offset} deg={snap.deg} />;
   const more = <div className="try-more-body">
+    <h2>How the parts fit</h2>
+    <ul className="drive-status-list">
+      <li>The input hub has one tongue. It sits in the slot on the back of the middle disc.</li>
+      <li>The output hub has one tongue. It sits in the slot on the front of the middle disc.</li>
+      <li>The two slots are a quarter turn apart.</li>
+    </ul>
+    <div className="drive-apart">
+      <Button aria-pressed={snap.apart} tone={snap.apart ? 'primary' : 'secondary'} onClick={() => { setPlaying(false); apply(toggleApart(store.get())); }}><UnfoldHorizontal size={16} aria-hidden="true" />Draw the parts apart</Button>
+      <p>This pulls the middle disc and the output hub forward along the shafts, so you can see the tongues and slots. The output hub is drawn see-through. It is only a drawing: the machine has not moved and no reading changes. To see the back of the disc, use Inspect 360°.</p>
+      <p>Play, the slider, another offset and Reset put the parts back together first. You cannot drag the yellow knobs while the parts are apart.</p>
+    </div>
     <h2>Numbers</h2>
     <dl className="drive-numbers" data-testid="plant-numbers"><div><dt>Shaft offset</dt><dd>{offset} mm</dd></div><div><dt>Disc slides along the input slot</dt><dd data-testid="plant-slide-s">{now.s.toFixed(1)} mm</dd></div><div><dt>Disc slides along the output slot</dt><dd data-testid="plant-slide-t">{now.t.toFixed(1)} mm</dd></div><div><dt>Circle of the disc centre</dt><dd data-testid="plant-circle-number">{circleMm(offset)} mm across</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="drive-status-list" data-testid="plant-status-list">
       <li>The disc positions and the circle are the M06 model&rsquo;s (the same Oldham model as the 2D Experiment). The output shaft turning exactly with the input follows from the two slot lines being a quarter turn apart through the disc centre; unit tests check that against an independent calculation.</li>
       <li>The 10 and 30 mm offsets are proposals (chapter SSOT M06, OI-06); 0 mm is the chapter&rsquo;s &ldquo;offset zero&rdquo; case. The source for the disc-centre circle diameter is still open, and so is the drive line as a setting (OI-08). The question and sentences are draft wording, faculty review pending.</li>
-      <li>The drive line is a teaching model drawn larger than life, seen along the shafts, not a particular coupling. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
+      <li>The drive line is a teaching model drawn larger than life, seen along the shafts, not a particular coupling. The bar with the two yellow knobs is there for your hand; it is not part of the coupling. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless sliding faces. No torque, backlash, wear or lubrication is modelled or implied.</li>
       <li>The elliptical trammel and the Scotch yoke are in the 2D experiment, not in this station. No inversion view of the double slider is shown (OI-03).</li>
     </ul>
@@ -59,7 +83,7 @@ const Plant: PlantVisitComponent = () => {
   return <section className="try-drive" data-testid="plant-station" aria-label="Drive line station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Drive line: input hub, middle disc and output hub" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<DriveOverlay labels={labelsOn} />} />
+      <PlantVisitShell title={snap.apart ? 'Drive line, drawn apart: input hub, middle disc and output hub' : 'Drive line: input hub, middle disc and output hub'} playing={playing} onPlay={play} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<DriveOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the offset</p>
         <div className="drive-offsets" role="group" aria-label="Change the offset">
@@ -71,11 +95,12 @@ const Plant: PlantVisitComponent = () => {
         </div>
         {driveControl}
         <p className="drive-readout" data-testid="plant-readout">{readout(snap.deg)}</p>
-        <div className="drive-test-row"><Button tone="primary" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="drive-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
+        <div className="drive-test-row"><Button tone="primary" onClick={play}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button><span className="drive-found" data-testid="plant-found" role="status">{foundText(rec)}</span></div>
       </FloatingPanel>
       {/* While the panel is hidden this small group stands in its place and brings it back. Shown only where the panel floats. */}
       <div className="plant-reopen" data-testid="plant-reopen"><Button onClick={() => setPanelOpen(true)}><PanelTop size={16} aria-hidden="true" />Guess and test</Button></div>
     </div>
+    <p className="drive-apart-note" role="status" data-testid="plant-apart-note">{snap.apart ? apartNote : ''}</p>
     <p className="try-observation" role="status" data-testid="plant-outcome">{text}</p>
     {learnedText && <p className="drive-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.circle && <div className="drive-count panel" data-testid="circle-panel">

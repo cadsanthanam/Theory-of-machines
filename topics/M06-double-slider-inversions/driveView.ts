@@ -44,6 +44,20 @@ export const DRIVE = {
   inHubZ: -1.2, discZ: 0, outHubZ: 1.2,
 } as const;
 
+/**
+ * The grip on the input side (plan item P2-2): a turning bar through the input hub, square to its tongue, with a yellow knob at each end.
+ * The middle disc only ever slides along the input tongue, so the ends of a bar square to it stand clear of the disc at every offset and angle.
+ * Two knobs, because at the 30 mm offset the output hub hides one of them for part of the turn; the other is then in view (tests/grip.test.ts checks both).
+ */
+export const GRIP = { r: 6.25, z: 0.2, radius: 0.48, barWidth: 0.55, barDepth: 0.3, dead: 1 } as const;
+export type GripSide = 1 | -1;
+export const GRIP_SIDES: readonly GripSide[] = [1, -1];
+/** The middle of a knob in the machine frame, for an input angle in degrees. `r` picks another point along the bar, at the same depth. */
+export const gripAt = (deg: number, side: GripSide, r: number = GRIP.r): Vec3 => {
+  const q = (deg * Math.PI) / 180;
+  return [DRIVE.a.x - side * r * Math.sin(q), DRIVE.a.y + side * r * Math.cos(q), GRIP.z];
+};
+
 /** A model point (mm in the plane of the shafts, input shaft at the origin, y up) to a scene point, at depth z. */
 export const toScene = (xMm: number, yMm: number, z = 0): Vec3 => [DRIVE.a.x + xMm * DRIVE.k, DRIVE.a.y + yMm * DRIVE.k, z];
 /** The two shaft axes and the disc centre in the scene, for an offset and an input angle. */
@@ -53,6 +67,18 @@ export function poseScene(offset: OffsetMm | number, deg: number): { a: Vec3; b:
 }
 
 export type PartId = 'input' | 'disc' | 'output' | 'frame';
+
+// ---- the parts drawn apart (plan item P6-2; chapter SSOT V7, PV7): a drawing choice, never a pose ----
+/** How far forward along the shafts each part is drawn, in scene units. The input hub stays on its shaft at the back panel. Zero for every part while the coupling is together. */
+const TOGETHER: Readonly<Record<PartId, number>> = { input: 0, disc: 0, output: 0, frame: 0 };
+const APART: Readonly<Record<PartId, number>> = { ...TOGETHER, disc: 4.2, output: 8.4 };
+export const shiftOf = (apart: boolean): Readonly<Record<PartId, number>> => (apart ? APART : TOGETHER);
+/** A point of a part where it is drawn: the same x and y, only further forward along the shafts. */
+export const drawnAt = (point: Vec3, part: PartId, apart: boolean): Vec3 => [point[0], point[1], point[2] + shiftOf(apart)[part]];
+/** The camera for the parts drawn apart: turned to the side, so the gaps show. It lies inside the look-around limits (chapter SSOT PV4); the station's home view comes back when the view closes. */
+export const APART_VIEW: View = { eye: [24.9, 16.6, 25.8], target: [4.1, 8.6, 1.4] };
+/** Where the label chips stand in that view, in the machine frame: above and below the parts, so no chip covers a tongue or a slot. */
+export const APART_CHIPS: Readonly<Record<PartId, Vec3>> = { input: [-0.6, 14.4, -0.9], disc: [0, 16, 4.2], output: [0, 14, 9.6], frame: [-6.4, 0.2, 2.6] };
 export interface PartLabel {
   readonly id: PartId;
   readonly text: string;
@@ -60,20 +86,22 @@ export interface PartLabel {
   readonly anchor: (offset: number, deg: number) => Vec3;
   /** Where the label chip stands, in the machine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`, for faculty review. */
   readonly role: string;
   /** Where the part can be tapped besides its anchor: line pieces on it in the machine frame, for the pose on show (plan item P2-4). */
   readonly reach: (offset: number, deg: number) => readonly (readonly [Vec3, Vec3])[];
 }
 // Short names, four chips: the three moving parts and the frame. Chips stand where the floating panel (right 38% of the stage) does not: above and beside the machine.
 export const LABELS: readonly PartLabel[] = [
-  { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 14.6, 2.6],
-    role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits a slot in the middle disc.', reach: () => [] },
-  { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 14.9, 2.6],
+  { id: 'input', text: 'Input hub', anchor: () => toScene(-DRIVE.hubR * 0.8, DRIVE.hubR * 0.3, DRIVE.inHubZ + 0.3), chip: [-6.2, 16, 2.6],
+    role: 'The input hub is fixed on the input shaft and turns with it. Its tongue fits a slot in the middle disc. The bar with two yellow knobs turns it by hand.',
+    // the two ends of the turning bar, where they stand out past the disc's rim
+    reach: (_, d) => GRIP_SIDES.map(side => [gripAt(d, side, DRIVE.discR + 0.4), gripAt(d, side)] as const) },
+  { id: 'disc', text: 'Middle disc', anchor: (o, d) => { const p = poseScene(o, d); return [p.c[0], p.c[1] + DRIVE.discR * 0.85, 0.3]; }, chip: [0.4, 16.3, 2.6],
     role: 'The middle disc has a slot on each face, a quarter turn apart. When the two shafts are set apart, it slides on the two tongues as they turn.',
     // the part of the disc that shows around the output hub: four short pieces from the hub's edge to the disc's rim
     reach: (o, d) => { const c = poseScene(o, d).c, a = DRIVE.hubR + 0.4, b = DRIVE.discR; return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([x, y]) => [[c[0] + x * a, c[1] + y * a, 0.3], [c[0] + x * b, c[1] + y * b, 0.3]] as [Vec3, Vec3]); } },
-  { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 14.6, 2.6],
+  { id: 'output', text: 'Output hub', anchor: o => toScene(o + DRIVE.hubR * 0.8, -DRIVE.hubR * 0.3, DRIVE.outHubZ + 0.3), chip: [7.2, 16, 2.6],
     role: 'The output hub is fixed on the output shaft. Its tongue fits the other slot of the middle disc, so the disc turns it.',
     // across the front face of the hub, through the output shaft
     reach: o => { const b = toScene(o, 0, DRIVE.outHubZ + 0.3), r = DRIVE.hubR * 0.7; return [[[b[0] - r, b[1], b[2]], [b[0] + r, b[1], b[2]]]]; } },

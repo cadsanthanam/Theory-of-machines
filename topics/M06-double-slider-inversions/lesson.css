@@ -86,5 +86,9 @@
 .try-drive .drive-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-drive .drive-found{font-size:13px;font-weight:600}
 .drive-rule-note{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
 .drive-pin{background:#fff}
-
-
+/* The parts drawn apart (display only): the tag on the stage, the line under it, and the control in More. The still-image view has nothing to draw apart. */
+.drive-apart-tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#f59e0b;color:#0f172a;border-radius:999px;padding:4px 12px;font-size:13px;line-height:18px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.3)}
+.try-drive .drive-apart-note{margin:4px 0 0;font-size:15px;line-height:22px}
+.try-drive .drive-apart-note:empty{margin:0} /* stays in the page while empty, so a screen reader hears it fill */
+.try-drive .drive-apart p{margin:6px 0;font-size:14px;line-height:20px}
+.try-drive:has([data-rung="poster"]) .drive-apart{display:none}
