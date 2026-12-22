@@ -33,7 +33,6 @@
 topics/M01-links-joints/Plant.tsx -> src/app/StationNext
 topics/M01-links-joints/ReferenceRail.tsx -> src/app/ReviewNotebook
 topics/M02-mobility-mechanisms/Plant.tsx -> src/app/StationNext
-topics/M03-four-bar/Lab.tsx -> src/app/course-view
 topics/M03-four-bar/Plant.tsx -> src/app/StationNext
 topics/M03-four-bar/TryFourBar.tsx -> src/app/course-view
 topics/M04-single-slider-crank-inversions/Plant.tsx -> src/app/StationNext
@@ -45,20 +44,11 @@ topics/M08-mechanism-synthesis/Plant.tsx -> src/app/StationNext
 # 2. Chapter 2 topics that import another topic's drawing code, not its model (7).
 #    To remove: move the reused rig and view helpers to src/shared (they are reused, so A3 allows it).
 #    Chapter 2 engineering work.
-topics/K04-instantaneous-centres/TryRodLine.tsx -> topics/K01-relative-velocity-four-bar/Rig
-topics/K04-instantaneous-centres/view.ts -> topics/K01-relative-velocity-four-bar/view
-topics/K05-four-bar-acceleration/TryAccel.tsx -> topics/K01-relative-velocity-four-bar/Rig
-topics/K05-four-bar-acceleration/TryBuild.tsx -> topics/K01-relative-velocity-four-bar/Rig
-topics/K05-four-bar-acceleration/view.ts -> topics/K01-relative-velocity-four-bar/view
-topics/K07-coriolis-acceleration/TryCoriolis.tsx -> topics/K03-compound-linkage-velocity/Rig
-topics/K07-coriolis-acceleration/TryCoriolis.tsx -> topics/K03-compound-linkage-velocity/view
 
 # 3. A model imported from a topic that the importer's manifest does not declare (3).
 #    To remove: the owner approves the model-owner edge (master Q3) and the manifest and topic SSOT
 #    declare it, or the import goes. Declaring it makes the importer depend on that topic being in the build.
 #    Owner decision.
-topics/K04-instantaneous-centres/build.ts -> topics/K02-slider-crank-velocity/model
-topics/K04-instantaneous-centres/model.ts -> topics/K01-relative-velocity-four-bar/model
 topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/model
 
 # 4. The M01 station is built from the M04 station: its scene, view, station data, lesson component,
