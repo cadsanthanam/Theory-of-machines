@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "topicId": "M04",
+ "source": "content-reference.mjs: piston pin found on the line of stroke by bisection, cosine-rule check, searched dead centres. Millimetres and degrees. Independent of model.ts. Draft; not faculty-approved.",
+ "example": {
+  "given": {
+   "r": 35,
+   "l": 125,
+   "deg": 40
+  },
+  "oc": 26.81155550916423,
+  "ac": 22.497566339028875,
+  "cb": 122.95877158145731,
+  "x": 149.77032709062155,
+  "far": 160,
+  "near": 90,
+  "stroke": 70,
+  "mid": 125,
+  "quarterX": 119.99999999999997,
+  "pastMid": 5.000000000000028,
+  "firstQuarter": 40.00000000000003,
+  "secondQuarter": 29.99999999999997
+ },
+ "problems": {
+  "M04-P101": {
+   "given": {
+    "r": 45,
+    "l": 165,
+    "deg": 60
+   },
+   "answers": {
+    "oc": 22.500000000000004,
+    "ac": 38.97114317029974,
+    "cb": 160.33168744823962,
+    "x": 182.83168744823962
+   }
+  },
+  "M04-P102": {
+   "given": {
+    "r": 32,
+    "l": 115,
+    "deg": 130
+   },
+   "answers": {
+    "ac": 24.513422179807296,
+    "cb": 112.3569852436177,
+    "x": 91.78778173364844
+   }
+  },
+  "M04-P103": {
+   "given": {
+    "r": 55,
+    "l": 185,
+    "deg": 90
+   },
+   "answers": {
+    "far": 240,
+    "near": 130.00000000000006,
+    "stroke": 109.99999999999994,
+    "mid": 185.00000000000003,
+    "quarter": 176.63521732655693,
+    "past": 8.364782673443102
+   }
+  },
+  "M04-P104": {
+   "given": {
+    "stroke": 96,
+    "l": 172
+   },
+   "answers": {
+    "crank": 48.000000000000014,
+    "far": 220,
+    "near": 124
+   }
+  },
+  "M04-P105": {
+   "given": {
+    "r": 38,
+    "l": 135,
+    "deg": 75
+   },
+   "answers": {
+    "rod": 2,
+    "ac": 36.70518139898459,
+    "x": 139.74944031706173
+   },
+   "choices": {
+    "rod": "One end goes round a circle and the other end slides along a line."
+   }
+  },
+  "M04-P106": {
+   "given": {
+    "r": 52,
+    "l": 178,
+    "deg": 215
+   },
+   "answers": {
+    "x": 132.88745824693848,
+    "half": 0
+   },
+   "midStroke": 178,
+   "choices": {
+    "half": "Between mid-stroke and the folded dead centre, nearer the crank"
+   }
+  },
+  "M04-P107": {
+   "given": {
+    "r": 58,
+    "l": 205,
+    "longer": 10
+   },
+   "answers": {
+    "far": 263,
+    "near": 147.00000000000006,
+    "stroke": 115.99999999999994,
+    "longer": 2
+   },
+   "gain": 20.000000000000057,
+   "choices": {
+    "longer": "It grows by 20 mm."
+   }
+  },
+  "M04-P108": {
+   "given": {
+    "far": 231,
+    "near": 143
+   },
+   "answers": {
+    "stroke": 87.99999999999994,
+    "crank": 43.999999999999986,
+    "rod": 187
+   }
+  }
+ }
+}
