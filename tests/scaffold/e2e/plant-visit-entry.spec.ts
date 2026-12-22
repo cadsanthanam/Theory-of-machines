@@ -35,7 +35,7 @@ test('the Next link of every station leads to a page that exists',async({page})=
  const exits:Record<string,{name:string;url:RegExp}>={
   M01:{name:'Next: Solved problems',url:/#\/lab\/M01\/solve$/},
   M02:{name:'Next: Station 3',url:/#\/lab\/M03\/experiment\?sub=plant$/},M03:{name:'Next: Station 4',url:/#\/lab\/M04\/experiment\?sub=plant$/},
-  M04:{name:'Next: Station 5',url:/#\/lab\/M05\/experiment\?sub=plant$/},M05:{name:'Next: Station 6',url:/#\/lab\/M06\/experiment\?sub=plant$/},
+  M04:{name:'Next: Solved problems',url:/#\/lab\/M04\/solve$/},M05:{name:'Next: Station 6',url:/#\/lab\/M06\/experiment\?sub=plant$/},
   M06:{name:'Next: Station 7',url:/#\/lab\/M07\/experiment\?sub=plant$/},M07:{name:'Next: Station 8',url:/#\/lab\/M08\/experiment\?sub=plant$/},
   M08:{name:'Back to all stations',url:/#\/plant$/},
  };
@@ -48,7 +48,7 @@ test('the Next link of every station leads to a page that exists',async({page})=
   await expect(page).toHaveURL(exit.url);
   await expect(page.getByRole('heading',{name:'Draft: not written yet'})).toHaveCount(0);
   if(id==='M08')await expect(page.getByRole('heading',{name:'Visit the plant'})).toBeVisible();
-  else if(id!=='M01')await expect(page.getByTestId('plant-station')).toBeVisible();
+  else if(id!=='M01'&&id!=='M04')await expect(page.getByTestId('plant-station')).toBeVisible();
  }
 });
 test('production offers no plant visit anywhere',async({page})=>{
