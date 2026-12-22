@@ -3,7 +3,7 @@
 // a practice answer is marked with a reason, a hint never gives the answer away, and drafts outlive a change of section (master U8).
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { resetWrittenSession } from '../Written';
 import { practice, questions, worked } from '../content';
@@ -11,6 +11,12 @@ import { concepts, outcomes, overview, recap } from '../lesson';
 import { printAnswer } from '../../../src/shared/learning/grade';
 import type { SectionId } from '../../../src/shared/catalogue';
 
+// The written pages are loaded on demand by the lab. Load them once here; after that every render below shows its page at once.
+beforeAll(async () => {
+  const first = render(<MemoryRouter><Lab section="intro" /></MemoryRouter>);
+  await screen.findByTestId('fb-intro', {}, { timeout: 20000 });
+  first.unmount();
+}, 30000);
 beforeEach(() => resetWrittenSession());
 afterEach(() => cleanup());
 
@@ -246,6 +252,19 @@ describe('figures', () => {
     cleanup();
     open('concepts');
     for (const svg of screen.getAllByTestId('fb-figure')) expect(supports(svg)).toBe(2);
+  });
+});
+
+describe('loading', () => {
+  it('the lesson container appears only with its page: a written section, or the Experiment', () => {
+    for (const section of ['intro', 'concepts', 'solve', 'assessment', 'summary'] as const) {
+      open(section);
+      const lesson = screen.getAllByTestId('lesson-content');
+      expect(lesson).toHaveLength(1);
+      expect(lesson[0]!.className).toBe('fourbar-lesson');
+      expect(lesson[0]!.children).toHaveLength(1);
+      cleanup();
+    }
   });
 });
 

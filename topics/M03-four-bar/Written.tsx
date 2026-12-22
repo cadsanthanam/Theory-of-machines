@@ -15,6 +15,7 @@ import { practice, questions, worked } from './content';
 import type { Task } from './content';
 import { concepts, outcomes, overview, recap } from './lesson';
 import { metadata } from './topic';
+import type { SectionId } from '../../src/shared/catalogue';
 
 interface Draft { values?: string[]; result?: Marks | null; hint?: boolean; shown?: number; answers?: boolean }
 /** Session-only learner state, one entry per problem. Module scope outlives the section components, which unmount on navigation. */
@@ -86,6 +87,17 @@ function TaskCard({ task, label, onResult }: { task: Task; label: string; onResu
     {task.figure && <LinkageFigure spec={task.figure} />}
     {task.kind === 'worked' ? <Worked task={task} /> : <Answerable task={task} {...(onResult ? { onResult } : {})} />}
   </article>;
+}
+
+/** The written page for a section, inside the lesson container. Loaded on demand by Lab.tsx; the Experiment is not served from here. */
+export function WrittenSection({ section }: { section: SectionId }) {
+  return <div className="fourbar-lesson" data-testid="lesson-content">
+    {section === 'intro' ? <OverviewPage />
+      : section === 'concepts' ? <ConceptsPage />
+        : section === 'solve' ? <SolvePage />
+          : section === 'assessment' ? <AssessmentPage />
+            : <RecapPage />}
+  </div>;
 }
 
 export function OverviewPage() {

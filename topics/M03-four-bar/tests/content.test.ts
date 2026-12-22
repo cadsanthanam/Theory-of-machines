@@ -425,9 +425,11 @@ describe('coverage and wording', () => {
     expect(steps.reduce((n, s) => n + words(s), 0) / steps.length).toBeLessThan(20);
   });
   it('the lab shows authored pages for all six sections, and the Experiment keeps one assembly', () => {
-    const lab = readFileSync('topics/M03-four-bar/Lab.tsx', 'utf8');
-    expect(lab).not.toMatch(/not written yet/i);
-    for (const page of ['OverviewPage', 'ConceptsPage', 'SolvePage', 'AssessmentPage', 'RecapPage', 'TryFourBar']) expect(lab).toContain(`<${page} />`);
+    const lab = readFileSync('topics/M03-four-bar/Lab.tsx', 'utf8'), pages = readFileSync('topics/M03-four-bar/Written.tsx', 'utf8');
+    expect(lab + pages).not.toMatch(/not written yet/i);
+    expect(lab).toContain('<TryFourBar />');
+    expect(lab).toContain('<WrittenSection section={section} />');
+    for (const page of ['OverviewPage', 'ConceptsPage', 'SolvePage', 'AssessmentPage', 'RecapPage']) expect(pages).toContain(`<${page} />`);
     for (const set of lengthSets) for (const g of [1, 2, 3, 4]) expect(inputOf(set.mm, g).branch).toBe(1);
   });
 });

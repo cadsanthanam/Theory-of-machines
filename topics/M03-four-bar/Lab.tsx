@@ -1,16 +1,14 @@
 // M03 lab (preview, DRAFT): the Experiment and the five written sections. Words in lesson.ts, numbers in content.ts (from model.ts), pages in Written.tsx.
+// The written pages load on demand, so opening the Experiment fetches no more than it did before they existed.
+import { Suspense, lazy } from 'react';
 import type { SectionId } from '../../src/shared/catalogue';
 import { TryFourBar } from './TryFourBar';
-import { AssessmentPage, ConceptsPage, OverviewPage, RecapPage, SolvePage } from './Written';
 import './lesson.css';
 
+const WrittenSection = lazy(() => import('./Written').then(m => ({ default: m.WrittenSection })));
+
 export default function Lab({ section }: { section: SectionId }) {
-  return <div className="fourbar-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TryFourBar />
-      : section === 'intro' ? <OverviewPage />
-        : section === 'concepts' ? <ConceptsPage />
-          : section === 'solve' ? <SolvePage />
-            : section === 'assessment' ? <AssessmentPage />
-              : <RecapPage />}
-  </div>;
+  if (section === 'experiment') return <div className="fourbar-lesson" data-testid="lesson-content"><TryFourBar /></div>;
+  // The lesson container appears together with its page, so nothing measures or reads an empty lesson while the page is on its way.
+  return <Suspense fallback={<p role="status">Loading lesson…</p>}><WrittenSection section={section} /></Suspense>;
 }

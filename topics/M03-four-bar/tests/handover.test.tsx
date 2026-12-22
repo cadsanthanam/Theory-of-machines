@@ -2,7 +2,7 @@
 // Audit A-19: the beam engine station's "Open the 2D experiment" link must land on the station's fixed link (the 80 mm frame),
 // not on the Experiment's own opening case (the 60 mm link). The opening case is named by the address (`?sub=beam-engine` on the
 // Experiment route, master U1), not by memory: so it survives a reload and a new tab, and no other way into the Experiment inherits it.
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter, useSearchParams } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../../src/app/App';
@@ -139,7 +139,8 @@ describe('M03 station to Experiment hand-over (audit A-19)', () => {
 // The same journeys through the real application shell and its hash routes. The lesson registry is empty in a production-mode run.
 describe.runIf(preview)('M03 hand-over in the application (preview registry)', () => {
   const load = (hash: string) => { window.location.hash = hash; return render(<App build={build} />); };
-  const link = async () => (await screen.findByLabelText('Fixed link')) as HTMLSelectElement;
+  // The lesson is a lazily loaded part of the application: allow it time on a busy machine rather than the default second.
+  const link = async () => (await screen.findByLabelText('Fixed link', {}, { timeout: 20000 })) as HTMLSelectElement;
 
   it('the hand-over address opens on the 80 mm frame, again after a reload, and the plain address on the 60 mm link', async () => {
     const first = load(`#${FROM_STATION}`);
@@ -151,7 +152,7 @@ describe.runIf(preview)('M03 hand-over in the application (preview registry)', (
     again.unmount();
     load(`#${EXPERIMENT}`);
     expect((await link()).selectedOptions[0]!.textContent).toBe(ON_60);
-  });
+  }, 60000);
 
   it('after the hand-over, the section bar\'s Experiment link opens the plain case', async () => {
     load(`#${FROM_STATION}`);
@@ -159,6 +160,7 @@ describe.runIf(preview)('M03 hand-over in the application (preview registry)', (
     const tab = within(screen.getByRole('navigation', { name: 'Learning sections' })).getByRole('link', { name: 'Experiment' });
     expect(tab.getAttribute('href')).toBe(`#${EXPERIMENT}`);
     fireEvent.click(tab);
-    expect((await link()).selectedOptions[0]!.textContent).toBe(ON_60);
-  });
+    await waitFor(() => expect(window.location.hash).toBe(`#${EXPERIMENT}`));
+    await waitFor(async () => expect((await link()).selectedOptions[0]!.textContent).toBe(ON_60), { timeout: 20000 });
+  }, 60000);
 });
