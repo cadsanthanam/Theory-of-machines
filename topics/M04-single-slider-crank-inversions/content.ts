@@ -10,6 +10,8 @@ import { choice, f, item, num } from '../../src/shared/learning/authoring';
 
 const MM = 1000, DEG = Math.PI / 180;
 /** Marked lengths are accepted within half a percent, or half the last printed digit where that is wider (shared grade.ts). */
+// Feedback: the shared page shows `slip` after the label of the first wrong field, whichever field that is, and shows no hint for a question.
+// So a question's slip names what to look at again and never states a choice, a formula or a route.
 const TOL = { tol: 0.005 } as const;
 
 /** One pose of the in-line slider-crank, in millimetres. O is the crank pivot, A the crank pin, B the piston pin, C the foot of the perpendicular from A to the line of stroke. */
@@ -85,7 +87,7 @@ const W2: Problem = {
     `Folded dead centre: the rod lies back over the crank. x = ${CASES.W2.l} − ${CASES.W2.r} = ${f(w2.near, 0)} mm.`,
     `Stroke = ${f(w2.far, 0)} − ${f(w2.near, 0)} = ${f(w2.stroke, 0)} mm. That is twice the ${CASES.W2.r} mm crank.`,
     `Mid-stroke is half way between the two: (${f(w2.far, 0)} + ${f(w2.near, 0)}) / 2 = ${f(w2.mid, 0)} mm. That is the rod length.`,
-    `At ${CASES.W2.deg}° the crank pin is ${f(w2q.ac, 0)} mm from the line of stroke. So x = √(${CASES.W2.l}² − ${f(w2q.ac, 0)}²) = ${f(w2q.x, 2)} mm.`,
+    `At ${CASES.W2.deg}° OC = ${CASES.W2.r} × cos ${CASES.W2.deg}° = 0, and the crank pin is ${f(w2q.ac, 0)} mm from the line of stroke. So x = 0 + √(${CASES.W2.l}² − ${f(w2q.ac, 0)}²) = ${f(w2q.x, 2)} mm.`,
     `The piston pin is already ${f(w2past, 2)} mm past mid-stroke, on the crank side.`,
   ] }],
 };
@@ -115,22 +117,24 @@ const HALVES = ['Between mid-stroke and the folded dead centre, nearer the crank
 const t2half = Math.abs(t2.x - t2ends.mid) < 1e-6 ? 2 : t2.x < t2ends.mid ? 0 : 1;
 
 export const items: readonly Problem[] = [
-  item('M04-P105', 'LO1', `A slider-crank has a ${CASES.T1.r} mm crank OA and a ${CASES.T1.l} mm rod AB. The line of stroke passes through the crank pivot O. The crank is at ${CASES.T1.deg}° from the line of stroke. Say how the rod moves. Then find the two distances.`,
+  item('M04-P105', 'LO1', 'A slider-crank stands at the crank angle given. Say how the rod moves. Then find the two distances.',
     [choice('rod', 'How does the rod AB move as the crank turns?', ['It turns about a fixed pivot, as the crank does.', 'It slides along the line of stroke without turning.', 'One end goes round a circle and the other end slides along a line.'], 2), acField(t1.ac), xField(t1.x)],
-    'End A is on the crank and end B is on the piston. Use AC = r sin θ, then x = r cos θ + √(l² − AC²).',
-    `End A goes round with the crank and end B slides with the piston. AC = ${f(t1.ac, 1)} mm and x = ${f(t1.x, 1)} mm.`),
-  item('M04-P106', 'LO1', `A slider-crank has a ${CASES.T2.r} mm crank and a ${CASES.T2.l} mm rod. The line of stroke passes through the crank pivot O. The crank has turned to ${CASES.T2.deg}° from the line of stroke. Find how far the piston pin is from O. Then say where that is in the stroke.`,
+    'For the rod, look at each of its ends on its own. For the lengths, use the two right triangles and keep the rod as the longest side.',
+    `End A goes round with the crank and end B slides with the piston. AC = ${f(t1.ac, 1)} mm and x = ${f(t1.x, 1)} mm.`,
+    { given: [`Crank OA = ${CASES.T1.r} mm`, `Rod AB = ${CASES.T1.l} mm`, angle(CASES.T1.deg), LINE] }),
+  item('M04-P106', 'LO1', 'The crank of a slider-crank has turned past half a turn. Find how far the piston pin is from the crank pivot O. Then say where that is in the stroke.',
     [xField(t2.x), choice('half', 'Where is the piston pin?', HALVES, t2half)],
-    `At ${CASES.T2.deg}° both sin θ and cos θ are negative. Mid-stroke is where x equals the rod length.`,
-    `x = ${f(t2.x, 1)} mm. Mid-stroke is at ${f(t2ends.mid, 0)} mm, so the piston pin is on the crank side of it.`),
+    'The crank now points away from the piston. Check whether its part along the line is added or taken away. Then compare your distance with mid-stroke.',
+    `x = ${f(t2.x, 1)} mm. Mid-stroke is at ${f(t2ends.mid, 0)} mm, so the piston pin is on the crank side of it.`,
+    { given: [`Crank OA = ${CASES.T2.r} mm`, `Rod AB = ${CASES.T2.l} mm`, angle(CASES.T2.deg), LINE] }),
   item('M04-P107', 'LO2', `A slider-crank has a ${CASES.T3.r} mm crank and a ${CASES.T3.l} mm rod. The line of stroke passes through the crank pivot O. Find how far the piston pin is from O at each dead centre. Find the stroke. Then answer the last part.`,
     [farField(t3.far), nearField(t3.near), strokeField(t3.stroke),
       choice('longer', `The crank is changed for one ${CASES.T3.longer} mm longer. The rod is not changed. What happens to the stroke?`, T3_GAINS.map((g) => (g === 0 ? 'It stays the same.' : `It grows by ${g} mm.`)), t3answer)],
-    'At a dead centre the crank and the rod are in one line. Add the two lengths for one end and subtract for the other.',
+    'At a dead centre the crank and the rod are in one line. The crank counts at both ends of the travel, so think about both ends when the crank changes.',
     `The dead centres are ${f(t3.far, 0)} mm and ${f(t3.near, 0)} mm from O. The stroke is ${f(t3.stroke, 0)} mm, and a crank ${CASES.T3.longer} mm longer adds ${f(t3gain, 0)} mm to it.`),
   item('M04-P108', 'LO2', `The piston pin of a slider-crank is ${f(t4.far, 0)} mm from the crank pivot at one end of its travel and ${f(t4.near, 0)} mm at the other. The line of stroke passes through the crank pivot. Find the stroke, the crank length and the rod length.`,
     [strokeField(t4.stroke), num('crank', 'Crank length OA', 'mm', t4.stroke / 2, 0, TOL), num('rod', 'Rod length AB', 'mm', t4.mid, 0, TOL)],
-    'The two distances are rod + crank and rod − crank. Their difference is twice the crank. Their sum is twice the rod.',
+    'One distance is measured at the extended dead centre and the other at the folded one. Write what each is made of, then compare the two.',
     `The stroke is ${f(t4.stroke, 0)} mm, the crank ${f(t4.stroke / 2, 0)} mm and the rod ${f(t4.mid, 0)} mm.`),
 ];
 export const ASSESSMENT_NOTE = 'Work on paper with a calculator set to degrees. Give every length in millimetres.';
