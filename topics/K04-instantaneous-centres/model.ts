@@ -49,7 +49,8 @@ export interface EngineCentres {
   readonly I13?: Vec; readonly distA?: number;
   /** Rod turning speed from the centre, rad/s (magnitude); 0 when the centre is at infinity. */
   readonly omega3?: number;
-  /** Centre I24 above the crank shaft (mm) and the piston speed it gives, m/s (positive away from the crank shaft is x; this is the size with the sign of x velocity). */
+  /** Centre I24 on the line through the crank shaft at right angles to the stroke: its height in mm, signed (positive above the stroke line). The piston speed it gives, m/s:
+   * a size, never negative (|omega| times the distance of I24 from the crank shaft). The signed piston velocity is engineVelocities(...).vB[0]. */
   readonly I24y?: number; readonly pistonSpeed?: number;
   readonly message?: string;
 }
@@ -69,8 +70,10 @@ export function engineCentres(rMm: number, lMm: number, theta: number, omega: nu
   return { status: 'valid', ...base, I13: I, distA, omega3: vA / (distA / 1000) };
 }
 
-/** The two velocities the centres give for the engine (m/s, y up), for crank speed omega (rad/s, counter-clockwise positive). The pin turns about the crank shaft:
- * v_A = omega k x OA. The piston moves with the point of the crank at I24: v_B = omega k x (0, I24y), along the stroke. Null where the centres are not found. */
+/** The two velocities the centres give for the engine (m/s), for crank speed omega (rad/s). The pin turns about the crank shaft: v_A = omega k x OA. The piston moves
+ * with the point of the crank at I24: v_B = omega k x (0, I24y), along the stroke. Null where the centres are not found.
+ * Signs (KV6): x along the stroke away from the crank shaft, y up, omega counter-clockwise positive. So vB[0] is negative while the piston moves toward the crank shaft
+ * (crank angle 0 to 180 degrees for a positive omega) and vB[1] is 0. Pass the signed omega: engineCentres uses only its size, so the sense of the turn enters here. */
 export function engineVelocities(c: EngineCentres, omega: number): { readonly vA: Vec; readonly vB: Vec } | null {
   if ((c.status !== 'valid' && c.status !== 'at-infinity') || !c.A || c.I24y === undefined) return null;
   return { vA: [(-omega * c.A[1]) / 1000, (omega * c.A[0]) / 1000], vB: [(-omega * c.I24y) / 1000, 0] };
