@@ -109,10 +109,13 @@ function checkConditions(conditions: readonly Condition[], members: readonly str
   return [...found.values()];
 }
 
-/** Sun, planet and ring share one centre only when the two centre distances are equal. On one module that is a rule about teeth. */
+/** The ring that shares its centre with the sun: the planet is as far from the ring's centre as from the sun's. On one module that is a rule about teeth, zs + 2 zp. */
+export const ringTeethFor = (zSun: number, zPlanet: number): number => 2 * centreDistance(1, zSun, zPlanet, 'external') + zPlanet;
+/** The second sun that shares its centre with the first, on one module: zA + zB - zC. */
+export const sunDTeethFor = (zA: number, zB: number, zC: number): number => 2 * centreDistance(1, zA, zB, 'external') - zC;
 function checkCentre({ zSun, zPlanet, zRing }: SimpleTeeth): Diagnostic[] {
-  const outer = centreDistance(1, zSun, zPlanet, 'external');
-  return centreDistance(1, zPlanet, zRing, 'internal') === outer ? [] : [note('ring-teeth-mismatch', `These three cannot share one centre: the ring needs ${2 * outer + zPlanet} teeth.`, 'zSun', 'zPlanet', 'zRing')];
+  const needed = ringTeethFor(zSun, zPlanet);
+  return zRing === needed ? [] : [note('ring-teeth-mismatch', `These three cannot share one centre: the ring needs ${needed} teeth.`, 'zSun', 'zPlanet', 'zRing')];
 }
 /** Two separate questions about equally spaced planets. Neither changes a speed. */
 function assemblyOf({ zSun, zPlanet, zRing }: SimpleTeeth, count: number): Assembly {
@@ -195,7 +198,7 @@ function solveTwoSun(input: TwoSunTrainInput): Outcome<TwoSunTrainData> {
   // With the arm held this is a reverted compound train, so G05 also judges whether the two suns share a centre.
   const pair = (zDriver: number, zDriven: number): TrainStage => ({ zDriver, zDriven, mesh: 'external', module_m: m, driverIsPreviousDriven: false });
   const held = solveTrain({ omegaIn_rad_s: 1, reverted: true, stages: [pair(zA, zB), pair(zC, zD)] });
-  if (held.status !== 'valid') return { status: 'infeasible', diagnostics: [note('centre-distance-mismatch', `These two suns cannot share one centre: sun D needs ${zA + zB - zC} teeth.`, 'zA', 'zB', 'zC', 'zD')] };
+  if (held.status !== 'valid') return { status: 'infeasible', diagnostics: [note('centre-distance-mismatch', `These two suns cannot share one centre: sun D needs ${sunDTeethFor(zA, zB, zC)} teeth.`, 'zA', 'zB', 'zC', 'zD')] };
   const [first, planet] = held.data.shaftSpeeds_rad_s as [number, number, number], unit = zA * zC === zB * zD, last = unit ? 1 : held.data.trainValue, extra = unit ? [UNIT] : []; // whole numbers decide the special case, not a rounded quotient
   const solved = solveTable({ A: first, planets: planet, D: last, arm: 0 }, constraints);
   if (solved.status !== 'valid') return { status: solved.status, data: { armHeldTrainValue: last }, diagnostics: [solved.why, ...extra] };
@@ -223,7 +226,8 @@ export function solveTorques(input: TorqueInput): Outcome<TorqueData> {
   if (![...members, 'planet'].includes(torque.member)) bad.push(note('member-unknown', 'This train has no such member.', 'torque.member'));
   const speeds = solveEpicyclic(train as SimpleTrainInput);
   if (speeds.status === 'invalid-input' || bad.length) return { status: 'invalid-input', diagnostics: [...(speeds.status === 'invalid-input' ? speeds.diagnostics : []), ...bad] };
-  if (speeds.status !== 'valid') return { status: speeds.status, diagnostics: speeds.diagnostics };
+  if (speeds.status === 'infeasible' || speeds.status === 'underdetermined') return { status: speeds.status, diagnostics: speeds.diagnostics };
+  if (speeds.status !== 'valid') throw new Error('G06 model: unexpected status ' + speeds.status);
   const d = speeds.data, w: Record<TorqueMember, number> = { sun: d.omegaSun_rad_s, ring: d.omegaRing_rad_s, arm: d.omegaArm_rad_s };
   const atRest = members.filter((k) => w[k] === 0), held = atRest[0], input_ = members.find((k) => k === torque.member), output = members.find((k) => k !== held && k !== input_);
   if (atRest.length !== 1 || !held || !input_ || input_ === held || !output) return { status: 'unsupported', diagnostics: [note('torque-needs-one-held-member', 'Torques are found here only when one of sun, ring and arm is held and the torque acts on one of the other two.', 'constraints', 'torque')] };

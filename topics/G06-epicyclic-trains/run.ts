@@ -47,7 +47,7 @@ const parameters = {
 
 /** A field that a run does not use must hold 0, so that one train has one run identity. */
 function unusedFilled(p: EpicyclicRunInput): boolean {
-  const slots = SLOTS.flatMap((i) => (p[`conditionKind${i}`] === 0 ? [p[`conditionMember${i}`], p[`conditionWith${i}`], p[`conditionOmegaRadS${i}`]] : [p[p[`conditionKind${i}`] === 1 ? `conditionWith${i}` : `conditionOmegaRadS${i}`]]));
+  const slots = SLOTS.flatMap((i) => (p[`conditionKind${i}`] === 0 ? [p[`conditionMember${i}`], p[`conditionWith${i}`], p[`conditionOmegaRadS${i}`]] : [p[`conditionKind${i}`] === 1 ? p[`conditionWith${i}`] : p[`conditionOmegaRadS${i}`]]));
   return [...slots, ...(p.layout === 1 ? [p.teeth4] : [p.planetCount, p.torqueMember]), ...(p.torqueMember === 0 ? [p.torqueNm] : [])].some((x) => x !== 0);
 }
 export const epicyclicRun = defineStaticRun<EpicyclicRunInput, unknown>({
