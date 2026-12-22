@@ -436,6 +436,7 @@ D12-W1: ship turbine rotor 1800 kg, radius of gyration 0.35 m, 3600 rev/min cloc
   bearing forces from the couple, span 1.5 m N         2770.88
   each bearing: weight share N; larger / smaller load N 8825.98; 11596.9 / 6055.1
   front bearing pushes the rotor along; rotor pushes the front bearing along -z; +z
+  downward load of the rotor on the front / back bearing N 6055.1 / 11596.9
 
 D12-W2: aircraft engine and propeller 40 kg, radius of gyration 0.25 m, 2400 rev/min clockwise seen
   from the cockpit; the aircraft turns right at 60 m/s on a 150 m radius

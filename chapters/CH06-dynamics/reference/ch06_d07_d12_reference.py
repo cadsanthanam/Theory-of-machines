@@ -1019,6 +1019,11 @@ def d12_case(label, I, spin_rpm, spin_axis, Om_vec, span=None, weight=None):
             agree_vec("D12 bearing forces make the couple", "closed, cross", Mb, Mc, size)
             line("front bearing pushes the rotor along; rotor pushes the front bearing along",
                  f"{describe(Fv)}; {describe(tuple(-c for c in Fv))}")
+            if weight:
+                # downward push of the rotor on each bearing: its weight share minus the upward part of the couple pair
+                front = weight / 2 + Fv[2]
+                back = weight / 2 - Fv[2]
+                line("downward load of the rotor on the front / back bearing N", f"{sig(front, 6)} / {sig(back, 6)}")
     return Mc
 
 
