@@ -7,6 +7,8 @@ import { walk } from '../../kinematics/Reading';
 import { Plate } from './Plate';
 import { trace, savePose } from './spec';
 import type { Spec, MakeSpec } from './spec';
+import { csv } from '../../notebook-codec';
+import { downloadText } from '../../review-notebook';
 import './bench.css';
 
 function ReadDots() {
@@ -52,7 +54,19 @@ const reduced = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const notes = new Map<string, string>();
-function save(s: Spec, choice: number, observation: string, format: string) {
+/** Build identity an export records (master E2), read from the build itself and never typed by hand. */
+export interface BenchBuild {
+  readonly commit: string;
+  readonly buildId: string;
+  readonly mode: 'production' | 'preview';
+}
+const vectorUnits = { v: 'm/s', 'Δv': 'm/s', a: 'm/s²', n: 'm/s²', c: 'm/s²' } as const;
+/**
+ * The bench's JSON record and its CSV sample table (master E2). Numbers keep full precision; CSV quoting, the spreadsheet
+ * formula guard and line endings come from the shared notebook codec. The Chapter 2 bench models do not yet produce a run
+ * identity (master S2 is not adopted there), so the record carries none rather than an invented one.
+ */
+export function benchExport(s: Spec, choice: number, observation: string, build: BenchBuild, savedUtc: string) {
   const rows = Array.from({ length: 101 }, (_, i) => {
     const r = s.frame(i / 100);
     return {
@@ -62,31 +76,33 @@ function save(s: Spec, choice: number, observation: string, format: string) {
       arrowsSI: r.arrows?.map((a) => ({ kind: a.kind, atMM: a.at, vector: a.value })) ?? [],
     };
   });
-  const csv = [
-    'fraction,cursor_degrees,reading',
-    ...rows.map((r) => [r.fraction, r.cursorDegrees, JSON.stringify(r.reading)].join(',')),
-  ].join('\r\n');
-  const data = {
-    topic: s.id,
-    version: '0.1.0',
-    mode: 'preview',
+  const table = csv([
+    ['fraction of cycle (no unit)', 'cursor (deg)', 'reading (units as written)'],
+    ...rows.map((r) => [r.fraction, r.cursorDegrees, r.reading]),
+  ]);
+  const record = {
+    topicId: s.id,
+    app: { commit: build.commit, buildId: build.buildId, mode: build.mode },
+    savedUtc,
     convention: 'K-xy-ccw-v1',
     case: choice,
     input: s.badge,
     assumptions: 'Ideal rigid mechanism in plane',
     observation,
+    sampling: { coordinate: 'fraction', from: 0, to: 1, samples: rows.length, spacing: 'equal steps of the bench cycle' },
+    units: { fraction: '1', cursorDegrees: 'deg', reading: 'as written in the reading', atMM: 'mm', vector: vectorUnits },
     rows,
   };
-  const url = URL.createObjectURL(
-    new Blob([format === 'csv' ? csv : JSON.stringify(data, null, 2)], {
-      type: format === 'csv' ? 'text/csv' : 'application/json',
-    }),
-  );
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = s.id + '-bench.' + format;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 500);
+  return { csv: table, json: JSON.stringify(record, null, 2) };
+}
+const buildIdentity = (): BenchBuild | undefined =>
+  typeof __TOMM_BUILD_INFO__ === 'undefined' ? undefined : __TOMM_BUILD_INFO__;
+function save(s: Spec, choice: number, observation: string, format: string) {
+  const build = buildIdentity();
+  if (!build) return; // Only a real build knows its commit; an export without one would not meet master E2.
+  const files = benchExport(s, choice, observation, build, new Date().toISOString());
+  if (format === 'csv') downloadText(files.csv, s.id + '-bench.csv', 'text/csv;charset=utf-8');
+  else downloadText(files.json, s.id + '-bench.json');
 }
 export function Bench({ make }: { make: MakeSpec }) {
   const [choice, select] = useState(0),
