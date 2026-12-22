@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "unit": "mm and degrees",
+  "note": "Independent reference for the M06 written sections. No production code is used. Regenerate with --write.",
+  "cases": {
+    "figure-trammel": {
+      "input": {
+        "machine": "trammel",
+        "toV": 55,
+        "toH": 35,
+        "deg": 40
+      },
+      "expected": {
+        "x": 42.132444372,
+        "y": 22.497566339,
+        "width": 110,
+        "height": 70,
+        "shape": "ellipse-wide",
+        "toV": 55,
+        "toH": 35,
+        "bar": 90
+      }
+    },
+    "figure-yoke": {
+      "input": {
+        "machine": "yoke",
+        "r": 28,
+        "deg": 55
+      },
+      "expected": {
+        "X": 16.060140218,
+        "h": 22.93625724,
+        "stroke": 56,
+        "crank": 28,
+        "mid": "middle",
+        "step0to30": 3.751288694,
+        "step60to90": 14
+      }
+    },
+    "figure-oldham": {
+      "input": {
+        "machine": "oldham",
+        "e": 24,
+        "deg": 35
+      },
+      "expected": {
+        "s": 19.659649063,
+        "t": 13.765834472,
+        "cx": 16.10424172,
+        "cy": 11.276311449,
+        "circle": 24,
+        "turns": "2",
+        "half": "same",
+        "zero": "fixed",
+        "squares": 576
+      }
+    },
+    "recap-transfer": {
+      "input": {
+        "machine": "trammel",
+        "width": 200,
+        "height": 120
+      },
+      "expected": {
+        "x": 100,
+        "y": 0,
+        "width": 200,
+        "height": 120,
+        "shape": "ellipse-wide",
+        "toV": 100,
+        "toH": 60,
+        "bar": 160
+      }
+    },
+    "M06-P011": {
+      "input": {
+        "machine": "trammel",
+        "toV": 58,
+        "toH": 32,
+        "deg": 25
+      },
+      "expected": {
+        "x": 52.565851648,
+        "y": 13.523784376,
+        "width": 116,
+        "height": 64,
+        "shape": "ellipse-wide",
+        "toV": 58,
+        "toH": 32,
+        "bar": 90
+      }
+    },
+    "M06-P012": {
+      "input": {
+        "machine": "trammel",
+        "toV": 57,
+        "toH": 28,
+        "deg": 70
+      },
+      "expected": {
+        "x": 19.49514817,
+        "y": 26.311393382,
+        "width": 114,
+        "height": 56,
+        "shape": "ellipse-wide",
+        "toV": 57,
+        "toH": 28,
+        "bar": 85
+      }
+    },
+    "M06-P013": {
+      "input": {
+        "machine": "trammel",
+        "width": 130,
+        "height": 70,
+        "deg": 50
+      },
+      "expected": {
+        "x": 41.78119463,
+        "y": 26.811555509,
+        "width": 130,
+        "height": 70,
+        "shape": "ellipse-wide",
+        "toV": 65,
+        "toH": 35,
+        "bar": 100
+      }
+    },
+    "M06-P014": {
+      "input": {
+        "machine": "trammel",
+        "width": 84,
+        "height": 84,
+        "deg": 135
+      },
+      "expected": {
+        "x": -29.69848481,
+        "y": 29.69848481,
+        "width": 84,
+        "height": 84,
+        "shape": "circle",
+        "toV": 42,
+        "toH": 42,
+        "bar": 84
+      }
+    },
+    "M06-P015": {
+      "input": {
+        "machine": "yoke",
+        "r": 36,
+        "deg": 40
+      },
+      "expected": {
+        "X": 27.577599952,
+        "h": 23.140353949,
+        "stroke": 72,
+        "crank": 36,
+        "mid": "middle",
+        "step0to30": 4.823085464,
+        "step60to90": 18
+      }
+    },
+    "M06-P016": {
+      "input": {
+        "machine": "yoke",
+        "r": 44,
+        "deg": 115
+      },
+      "expected": {
+        "X": -18.595203517,
+        "h": 39.87754263,
+        "stroke": 88,
+        "crank": 44,
+        "mid": "middle",
+        "step0to30": 5.894882233,
+        "step60to90": 22
+      }
+    },
+    "M06-P017": {
+      "input": {
+        "machine": "oldham",
+        "e": 18,
+        "deg": 25
+      },
+      "expected": {
+        "s": 16.313540167,
+        "t": 7.607128711,
+        "cx": 14.785088487,
+        "cy": 6.894399988,
+        "circle": 18,
+        "turns": "2",
+        "half": "same",
+        "zero": "fixed",
+        "squares": 324
+      }
+    },
+    "M06-P018": {
+      "input": {
+        "machine": "oldham",
+        "e": 34,
+        "deg": 60
+      },
+      "expected": {
+        "s": 17,
+        "t": 29.444863729,
+        "cx": 8.5,
+        "cy": 14.722431864,
+        "circle": 34,
+        "turns": "2",
+        "half": "same",
+        "zero": "fixed",
+        "squares": 1156
+      }
+    },
+    "M06-P019": {
+      "input": {
+        "machine": "trammel",
+        "toV": 48,
+        "toH": 22,
+        "deg": 65
+      },
+      "expected": {
+        "x": 20.285676564,
+        "y": 19.938771315,
+        "width": 96,
+        "height": 44,
+        "shape": "ellipse-wide",
+        "toV": 48,
+        "toH": 22,
+        "bar": 70
+      }
+    },
+    "M06-P020": {
+      "input": {
+        "machine": "trammel",
+        "toV": 67,
+        "toH": 37
+      },
+      "expected": {
+        "x": 67,
+        "y": 0,
+        "width": 134,
+        "height": 74,
+        "shape": "ellipse-wide",
+        "toV": 67,
+        "toH": 37,
+        "bar": 104
+      }
+    },
+    "M06-P021": {
+      "input": {
+        "machine": "trammel-pair",
+        "bar": 76
+      },
+      "expected": {
+        "shapeMid": "circle",
+        "widthMid": 76,
+        "shapeEnd": "line-h",
+        "lengthEnd": 152
+      }
+    },
+    "M06-P022": {
+      "input": {
+        "machine": "trammel",
+        "width": 140,
+        "height": 96
+      },
+      "expected": {
+        "x": 70,
+        "y": 0,
+        "width": 140,
+        "height": 96,
+        "shape": "ellipse-wide",
+        "toV": 70,
+        "toH": 48,
+        "bar": 118
+      }
+    },
+    "M06-P023": {
+      "input": {
+        "machine": "yoke",
+        "r": 27,
+        "deg": 20
+      },
+      "expected": {
+        "X": 25.371700761,
+        "h": 9.23454387,
+        "stroke": 54,
+        "crank": 27,
+        "mid": "middle",
+        "step0to30": 3.617314098,
+        "step60to90": 13.5
+      }
+    },
+    "M06-P024": {
+      "input": {
+        "machine": "yoke",
+        "stroke": 76,
+        "deg": 130
+      },
+      "expected": {
+        "X": -24.425929168,
+        "h": 29.109688839,
+        "stroke": 76,
+        "crank": 38,
+        "mid": "middle",
+        "step0to30": 5.091034656,
+        "step60to90": 19
+      }
+    },
+    "M06-P025": {
+      "input": {
+        "machine": "oldham",
+        "e": 26,
+        "deg": 40
+      },
+      "expected": {
+        "s": 19.917155521,
+        "t": 16.712477852,
+        "cx": 15.25742631,
+        "cy": 12.802500789,
+        "circle": 26,
+        "turns": "2",
+        "half": "same",
+        "zero": "fixed",
+        "squares": 676
+      }
+    },
+    "M06-P026": {
+      "input": {
+        "machine": "oldham",
+        "e": 14,
+        "deg": 30
+      },
+      "expected": {
+        "s": 12.124355653,
+        "t": 7,
+        "cx": 10.5,
+        "cy": 6.062177826,
+        "circle": 14,
+        "turns": "2",
+        "half": "same",
+        "zero": "fixed",
+        "squares": 196
+      }
+    }
+  }
+}
