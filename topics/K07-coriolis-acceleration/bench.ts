@@ -1,6 +1,7 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { O, rad, polar, add, bar, pin, block, acc, speed } from '../../src/shared/plant/bench/spec';
+import { O, rad, polar, add, bar, pin, block, acc, speed, quantity } from '../../src/shared/plant/bench/spec';
 import { armAccel } from './model';
+import { armRun } from './run';
 export function bench(choice = 0): Spec {
   const w = choice === 2 ? 0 : 2,
     s = choice === 1 ? 0 : choice === 3 ? -0.5 : 0.5,
@@ -8,6 +9,8 @@ export function bench(choice = 0): Spec {
   const a = armAccel({ omega: w, s, rho: r });
   return {
     id: 'K07',
+    run: armRun.source({ omegaRadS: w, slideMS: s }),
+    results: [quantity('size of the Coriolis part', a.size, 'm/s²')],
     title: 'Slide and turn',
     question: 'When does the Coriolis part act across the arm?',
     guess: ['Turning alone', 'Slide and turn', 'Sliding alone'],
@@ -68,6 +71,12 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: b,
         cursor: theta / rad,
+        coordinateSI: rho,
+        quantities: [
+          quantity('Coriolis part, counter-clockwise side positive', result.coriolis, 'm/s²'),
+          quantity('part toward the pivot', result.towardPivot, 'm/s²'),
+          quantity('distance of the block from the pivot', rho, 'm'),
+        ],
         read:
           'Across ' +
           acc(result.size) +

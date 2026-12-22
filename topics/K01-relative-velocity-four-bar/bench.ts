@@ -1,7 +1,8 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { four, O, rad, wrap, speed, norm, deg, polar, add } from '../../src/shared/plant/bench/spec';
+import { four, O, rad, wrap, speed, norm, deg, polar, add, quantity } from '../../src/shared/plant/bench/spec';
 import { PRESET, poseAt } from './view';
 import { velocitiesAt, rockerStopAngles, peakRockerEndSpeed } from './model';
+import { fourBarVelocityRun } from './run';
 const stops = rockerStopAngles(PRESET);
 const forward = peakRockerEndSpeed(PRESET, 10, 3600, 1)!;
 const back = peakRockerEndSpeed(PRESET, 10, 3600, -1)!;
@@ -28,8 +29,20 @@ export function bench(choice = 0): Spec {
   const from = angle(first),
     to = angle(stops[1]!);
   const arc = Array.from({ length: 41 }, (_, i) => add([80, 0], polar(70, from + (i * (to - from)) / 40)));
+  const [crank, coupler, rocker, frame] = PRESET;
   return {
     id: 'K01',
+    run: fourBarVelocityRun.source({
+      crankM: crank / 1000, couplerM: coupler / 1000, rockerM: rocker / 1000, frameM: frame / 1000,
+      branch: 1, omega2RadS: w, couplerFraction: 0.5,
+    }),
+    results: [
+      quantity('speed of crank pin A', pinSpeed, 'm/s'),
+      quantity('greatest speed of rocker pin B', max, 'm/s'),
+      quantity('crank angle at the greatest speed of B', peak.theta, 'rad'),
+      quantity('crank angle at the first stop of B', stops[0]!, 'rad'),
+      quantity('crank angle at the second stop of B', stops[1]!, 'rad'),
+    ],
     title: 'Two moving pins',
     question: 'Does the rocker tip keep pace with the crank pin?',
     guess: ['The same speed', 'Always slower', 'Stops, can go faster'],
@@ -77,6 +90,11 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: A,
         cursor: d,
+        coordinateSI: d * rad,
+        quantities: [
+          quantity('speed of crank pin A', norm(v.vA!), 'm/s'),
+          quantity('speed of rocker pin B', norm(v.vB!), 'm/s'),
+        ],
         read: 'A ' + speed(norm(v.vA!)) + ' · B ' + speed(norm(v.vB!)),
         traces: [A, B],
         arrows: [

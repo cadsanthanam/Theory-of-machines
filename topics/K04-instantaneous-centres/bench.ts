@@ -1,6 +1,7 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { bar, O, pin, rad, add, times, polar, slider, four, speed } from '../../src/shared/plant/bench/spec';
+import { bar, O, pin, rad, add, times, polar, slider, four, speed, quantity } from '../../src/shared/plant/bench/spec';
 import { wheelAt, wheelVelocity, engineCentres, fourBarCentres } from './model';
+import { engineCentresRun, fourBarCentresRun, wheelRun } from './run';
 const wheel = wheelAt(0.1, 1)!;
 const rotate = (p: V, t: number): V => [
   p[0] * Math.cos(t) - p[1] * Math.sin(t),
@@ -15,8 +16,36 @@ export function bench(choice = 0): Spec {
     fb = fourBarCentres([30, 60, 70, 80], 300 * rad, 10);
   const target: V = sc.I13!,
     cross: V = [fb.I24!, 0];
+  // The scene of a case does not change while it plays, so its numbers are the same in every frame.
+  const numbers = engine
+    ? [
+        quantity('height of the rod centre above the slider', target[1] / 1000, 'm'),
+        quantity('distance from the crank pin to the rod centre', sc.distA! / 1000, 'm'),
+        quantity('turning speed of the rod, size', sc.omega3!, 'rad/s'),
+        quantity('speed of the slider, size', sc.pistonSpeed!, 'm/s'),
+      ]
+    : link
+      ? [
+          quantity('distance from the crossing to the crank pivot', fb.d12! / 1000, 'm'),
+          quantity('distance from the crossing to the rocker pivot', fb.d14! / 1000, 'm'),
+          quantity('rocker speed over crank speed, size', fb.ratio!, '1'),
+          quantity('turning speed of the rocker, size', fb.omega4!, 'rad/s'),
+        ]
+      : [
+          quantity('speed of P, the contact point', wheel.contact.speed, 'm/s'),
+          quantity('speed of C, the hub', wheel.centre, 'm/s'),
+          quantity('speed of S, the side of the rim', wheel.side.speed, 'm/s'),
+          quantity('speed of T, the top of the rim', wheel.top.speed, 'm/s'),
+          quantity('turning speed of the wheel, size', wheel.omega, 'rad/s'),
+        ];
   return {
     id: 'K04',
+    run: engine
+      ? engineCentresRun.source({ crankM: 40 / 1000, rodM: 140 / 1000, omegaRadS: 100 })
+      : link
+        ? fourBarCentresRun.source({ crankM: 30 / 1000, couplerM: 60 / 1000, rockerM: 70 / 1000, frameM: 80 / 1000, omega2RadS: 10 })
+        : wheelRun.source({ radiusM: 0.1, centreSpeedMS: 1 }),
+    results: numbers,
     title: engine ? 'Locate the rod centre' : link ? 'Compare the turns' : 'Find the still point',
     question: engine ? 'Where do the normals to the rod pin velocities meet?' : link ? 'Where does the coupler line meet the frame line?' : 'About which point is the rolling wheel turning at this instant?',
     guess: engine ? ['Above the slider','Below the slider','At the slider'] : link ? ['Between the pivots','Outside the pivots','At infinity'] : ['The hub', 'The contact point', 'No point'],
@@ -82,6 +111,8 @@ export function bench(choice = 0): Spec {
           pivot: O,
           handle: A!,
           cursor: engine ? 60 : 300,
+          coordinateSI: (engine ? 60 : 300) * rad,
+          quantities: numbers,
           read: engine ? 'Rod relative to frame' : 'Rocker relative to crank',
           paths: [
             { pts: engine ? [O, A!, X] : [A!, X, B!], style: 'dash' },
@@ -124,6 +155,7 @@ export function bench(choice = 0): Spec {
         pivot: at,
         handle: chosen,
         cursor: amount * t,
+        quantities: numbers,
         read:
           'P ' +
           speed(wheel.contact.speed) +

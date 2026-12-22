@@ -1,6 +1,7 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { O, rad, wrap, times, bar, pin, block, speed, norm, polar, add } from '../../src/shared/plant/bench/spec';
+import { O, rad, wrap, times, bar, pin, block, speed, norm, polar, add, quantity } from '../../src/shared/plant/bench/spec';
 import { velocitiesAt, peakRamSpeeds, PRESET, PRESET_OMEGA } from './model';
+import { shaperVelocityRun } from './run';
 export function bench(choice = 0): Spec {
   const s = choice === 1 ? { ...PRESET, rMm: 60 } : PRESET,
     w = PRESET_OMEGA,
@@ -13,6 +14,19 @@ export function bench(choice = 0): Spec {
     Array.from({ length: 45 }, (_, i) => add(pivot, polar(s.rMm, (start + 360 * (f + ((t - f) * i) / 44)) * rad)));
   return {
     id: 'K03',
+    run: shaperVelocityRun.source({
+      centreDistanceM: s.dMm / 1000, crankM: s.rMm / 1000, leverM: s.LMm / 1000, rodM: s.rodMm / 1000, omegaRadS: w,
+    }),
+    results: [
+      quantity('greatest ram speed on the forward stroke', peak.cut.speed, 'm/s'),
+      quantity('greatest ram speed on the return stroke', peak.back.speed, 'm/s'),
+      quantity('return peak divided by forward peak', peak.back.speed / peak.cut.speed, '1'),
+      quantity('return time divided by forward time', (1 - cut) / cut, '1'),
+      quantity('crank travel on the forward stroke', cut * 2 * Math.PI, 'rad'),
+      quantity('crank travel on the return stroke', (1 - cut) * 2 * Math.PI, 'rad'),
+      quantity('distance from the lever pivot to the block, middle of the forward stroke', (s.dMm + s.rMm) / 1000, 'm'),
+      quantity('distance from the lever pivot to the block, middle of the return stroke', (s.dMm - s.rMm) / 1000, 'm'),
+    ],
     title: choice === 3 ? 'The slotted lever' : 'Two strokes, one turn',
     question: choice===3 ? 'At equal across-slot speed, when does the lever turn faster?' : 'How does peak ram speed on return compare with the cut?',
     guess: choice===3 ? ['Near the pivot','Far from the pivot','No difference'] : choice===1 ? ['About equal','About twice','Over 2.5 times'] : ['About equal','About twice','About three times'],
@@ -111,6 +125,12 @@ export function bench(choice = 0): Spec {
         pivot,
         handle: b,
         cursor: d,
+        coordinateSI: d * rad,
+        quantities: [
+          quantity('distance from the lever pivot to the block', norm(v.B!), 'm'),
+          quantity('ram velocity, negative on the forward stroke', v.vR!, 'm/s'),
+          quantity('lever speed, counter-clockwise positive', v.omegaL!, 'rad/s'),
+        ],
         read:
           'Block radius ' +
           norm(b).toFixed(1) +
