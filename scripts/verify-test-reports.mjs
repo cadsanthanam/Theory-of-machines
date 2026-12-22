@@ -25,9 +25,9 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 //   on development 339fb2b. It is a listing, not an execution: no browser has run these tests on that machine.
 //   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
 // Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 2367 tests in each mode and
-// "playwright test --list" enumerated 459 tests per project on the integrated suite.
+// "playwright test --list" enumerated 536 tests per project on the integrated suite.
 export const MIN_UNIT_TESTS=194;
-export const MIN_BROWSER_TESTS_PER_PROJECT=459;
+export const MIN_BROWSER_TESTS_PER_PROJECT=536;
 
 // Mandatory browser suites: every test whose title starts with the prefix must have run and passed, with
 // exactly perProject tests in each required project. A mandatory suite may never be skipped.
@@ -82,6 +82,11 @@ export const ALLOWED_SKIPS=[
   ...Object.keys(M).map(id=>({reason:'The '+id+' Plant station exists only in the preview build',projects:ALL,modes:['production'],files:topicFiles(id)})),
   {reason:'Chapter 2 is excluded in production',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/kinematics-walk.spec.ts':2}},
   {reason:'M05 is a draft',projects:ALL,modes:['production'],files:{[plant(M.M05,'direction.spec.ts')]:1}},
+  {reason:'The written sections of M02 exist only in the preview build',projects:ALL,modes:['production'],files:{[plant(M.M02,'written.spec.ts')]:2}},
+  // The guard against internal identifiers on learner pages (22 December 2026): its lesson, station and notebook parts need the preview build.
+  {reason:'The notebook holds records only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':{titles:['no internal identifier in saved notebook records']}}},
+  {reason:'Lessons exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':22}},
+  {reason:'Stations exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':15}},
   // Checks of what the production build must not contain.
   {reason:'Production build only',projects:ALL,modes:['preview'],files:{'tests/scaffold/e2e/plant-visit-entry.spec.ts':{titles:['production offers no plant visit anywhere']}}}
 ];
