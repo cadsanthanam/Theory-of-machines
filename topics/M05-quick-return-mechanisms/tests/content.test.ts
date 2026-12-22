@@ -1,0 +1,173 @@
+import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import stored from './content-reference.json';
+import { EXPERIMENT, example, items, learningMap, solved } from '../content';
+import { concepts, mistakes, overview, recap, symbols, think } from '../lesson';
+import { metadata } from '../topic';
+import { markAll, markField } from '../../../src/shared/learning/grade';
+import { sentences, words } from '../../../src/shared/learning/authoring';
+import type { Problem } from '../../../src/shared/learning/types';
+
+// The right-hand sides come from tests/content-reference.json, written by tests/content-reference.mjs: plain joint geometry, the reversal
+// angles found by bisection, no closed form and no import of the production model. The left-hand sides are what the learner is marked against.
+const REF = stored.cases as unknown as Record<string, Record<string, unknown>>;
+const ref = (id: string, key: string): number => { const v = REF[id]?.[key]; if (typeof v !== 'number') throw new Error(`no reference number ${id}/${key}`); return v; };
+const given = (id: string) => REF[id]!.given as Record<string, number>;
+const all: readonly Problem[] = [...solved, ...items];
+const byId = (id: string) => { const p = all.find((x) => x.id === id); if (!p) throw new Error('no problem ' + id); return p; };
+const field = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id === id); if (!f) throw new Error(`${p.id} has no field ${id}`); return f; };
+const num = (p: Problem, id: string) => { const f = field(p, id); if (f.kind !== 'number') throw new Error('not a number'); return f.expected; };
+const picked = (p: Problem, id: string) => { const f = field(p, id); if (f.kind !== 'choice') throw new Error('not a choice'); return f.options[f.answer]; };
+// Tolerances of the topic SSOT section 2A, in the units the learner sees: angles 1e-9 rad, times 1e-10 s, ratio 1e-10, lengths 1e-10 m, each plus 1e-8 relative.
+const ATOL = { degrees: (1e-9 * 180) / Math.PI, s: 1e-10, ratio: 1e-10, mm: 1e-7 } as const;
+const near = (actual: number, expected: number, atol: number, what: string) => expect(Math.abs(actual - expected), `${what}: ${actual} against ${expected}`).toBeLessThanOrEqual(atol + 1e-8 * Math.abs(expected));
+const text = (v: number, digits: number) => String(Number(v.toFixed(digits)));
+const printed = (p: Problem) => p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : String(f.answer)));
+
+describe('M05 independent reference', () => {
+  const script = fileURLToPath(new URL('./content-reference.mjs', import.meta.url));
+  it('the stored reference is what the script computes now', () => {
+    expect(execFileSync(process.execPath, [script, '--check'], { encoding: 'utf8' })).toContain('10 cases match');
+  });
+  it('the script imports nothing but Node built-ins, so it cannot use the production model', () => {
+    const imports = [...readFileSync(script, 'utf8').matchAll(/^\s*import\s[^'"]*['"]([^'"]+)['"]/gm)].map((m) => m[1]!);
+    expect(imports.length).toBeGreaterThan(0);
+    for (const from of imports) expect(from.startsWith('node:'), from).toBe(true);
+  });
+});
+
+describe('M05 solved problems and questions against the independent reference', () => {
+  it('has two worked examples with their practice problems, then six questions', () => {
+    expect(solved.map((p) => [p.id, p.kind])).toEqual([['M05-P011', 'worked'], ['M05-P012', 'practice'], ['M05-P013', 'worked'], ['M05-P014', 'practice']]);
+    expect(items.map((p) => p.id)).toEqual(['M05-P015', 'M05-P016', 'M05-P017', 'M05-P018', 'M05-P019', 'M05-P020']);
+    expect(items.every((p) => p.kind === 'item')).toBe(true);
+    expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
+    expect(Object.keys(REF).sort()).toEqual(all.map((p) => p.id).sort());
+  });
+  for (const id of ['M05-P011', 'M05-P012', 'M05-P018']) {
+    it(`${id}: angles, times, time ratio and stroke from the given lengths and speed`, () => {
+      const p = byId(id);
+      near(num(p, 'cut'), ref(id, 'cutAngleDeg'), ATOL.degrees, 'cutting angle'); near(num(p, 'back'), ref(id, 'returnAngleDeg'), ATOL.degrees, 'return angle');
+      near(num(p, 'cutTime'), ref(id, 'cutTimeS'), ATOL.s, 'cutting time'); near(num(p, 'backTime'), ref(id, 'returnTimeS'), ATOL.s, 'return time');
+      near(num(p, 'ratio'), ref(id, 'ratio'), ATOL.ratio, 'time ratio'); near(num(p, 'stroke'), ref(id, 'strokeMm'), ATOL.mm, 'stroke');
+      // The learner reads the same lengths and speed that the reference used.
+      const g = given(id), lines = p.given!.join(' | ');
+      for (const part of [`O and C: ${g.d} mm`, `Crank radius: ${g.r} mm`, `rod pin P: ${g.L} mm`, `Rod length: ${g.rod} mm`, `Crank speed: ${g.rpm} rev/min`]) expect(lines).toContain(part);
+      expect(REF[id]!.midCutMovesLeft).toBe(true);
+    });
+  }
+  for (const id of ['M05-P013', 'M05-P014', 'M05-P020']) {
+    it(`${id}: crank radius for the wanted time ratio, then stroke and times`, () => {
+      const p = byId(id), g = given(id);
+      near(ref(id, 'ratio'), g.Q!, 1e-9, 'reference ratio against the wanted ratio');
+      near(num(p, 'alpha'), ref(id, 'alphaDeg'), 1e-7, 'alpha'); near(num(p, 'radius'), ref(id, 'crankRadiusMm'), 1e-7, 'crank radius');
+      near(num(p, 'stroke'), ref(id, 'strokeMm'), 1e-7, 'stroke'); near(num(p, 'cutTime'), ref(id, 'cutTimeS'), 1e-9, 'cutting time'); near(num(p, 'backTime'), ref(id, 'returnTimeS'), 1e-9, 'return time');
+      const lines = p.given!.join(' | ');
+      for (const part of [`Time ratio wanted: ${g.Q}`, `O and C: ${g.d} mm`, `rod pin P: ${g.L} mm`, `Rod length: ${g.rod} mm`, `Crank speed: ${g.rpm} rev/min`]) expect(lines).toContain(part);
+      expect(p.prompt).toContain(`${g.Q} times as long cutting as returning`);
+    });
+  }
+  it('M05-P016: a given cutting angle and speed give the return angle, both times and the ratio', () => {
+    const id = 'M05-P016', p = byId(id), g = given(id);
+    near(num(p, 'back'), ref(id, 'returnAngleDeg'), 1e-7, 'return angle'); near(num(p, 'cutTime'), ref(id, 'cutTimeS'), 1e-9, 'cutting time');
+    near(num(p, 'backTime'), ref(id, 'returnTimeS'), 1e-9, 'return time'); near(num(p, 'ratio'), ref(id, 'ratio'), 1e-9, 'time ratio');
+    expect(p.prompt).toContain(`${g.cutAngleDeg}°`); expect(p.given!.join(' | ')).toContain(`${g.rpm} rev/min`);
+  });
+  it('the keys of the three choice questions follow from the reference, not from the content file', () => {
+    expect(REF['M05-P015']).toEqual({ returnAngleSmallerInEveryCase: true, cutMovesLeftInEveryCase: true });
+    expect(picked(byId('M05-P015'), 'why')).toBe('The crank turns through a smaller angle during the return.');
+    // P017: twice the speed. Both times halve, the ratio and the stroke stay.
+    near(ref('M05-P017', 'cutTimeFactor'), 0.5, 1e-12, 'cutting time factor'); near(ref('M05-P017', 'returnTimeFactor'), 0.5, 1e-12, 'return time factor');
+    near(ref('M05-P017', 'ratioFactor'), 1, 1e-12, 'ratio factor'); near(ref('M05-P017', 'strokeFactor'), 1, 1e-12, 'stroke factor');
+    expect(picked(byId('M05-P017'), 'faster')).toBe('Both times are halved and the time ratio stays the same.');
+    expect(byId('M05-P017').prompt).toContain('30 rev/min'); expect(byId('M05-P017').prompt).toContain('60 rev/min');
+    // P019: a longer crank. Both the ratio and the stroke grow.
+    expect(ref('M05-P019', 'ratioAfter')).toBeGreaterThan(ref('M05-P019', 'ratioBefore') + 0.1);
+    expect(ref('M05-P019', 'strokeAfterMm')).toBeGreaterThan(ref('M05-P019', 'strokeBeforeMm') + 1);
+    expect(picked(byId('M05-P019'), 'longer')).toBe('Both get bigger.');
+    for (const part of ['100 mm to 120 mm', '200 mm apart', '180 mm long']) expect(byId('M05-P019').prompt).toContain(part);
+    expect(byId('M05-P019').explanation).toBe(`A longer crank gives a bigger α. The time ratio goes from ${text(ref('M05-P019', 'ratioBefore'), 2)} to ${text(ref('M05-P019', 'ratioAfter'), 2)} and the stroke from ${text(ref('M05-P019', 'strokeBeforeMm'), 0)} mm to ${text(ref('M05-P019', 'strokeAfterMm'), 0)} mm.`);
+  });
+  it('the printed answers are marked right, and the usual slips are marked wrong', () => {
+    for (const p of all) expect(markAll(printed(p), p.fields).allRight, p.id).toBe(true);
+    const p = byId('M05-P012'), swapped = printed(p);
+    [swapped[0], swapped[1]] = [swapped[1]!, swapped[0]!]; // cutting and return angles exchanged
+    expect(markAll(swapped, p.fields).marks.slice(0, 2)).toEqual(['wrong', 'wrong']);
+    expect(markField((1 / num(p, 'ratio')).toFixed(2), field(p, 'ratio'))).toBe('wrong'); // the ratio the other way up
+    expect(markField(String(2 * given('M05-P012').L!), field(p, 'stroke'))).toBe('wrong'); // twice the lever length, not 2 L r / d
+    for (const q of all) for (const f of q.fields) if (f.kind === 'choice') for (let i = 0; i < f.options.length; i++) expect(markField(String(i), f), q.id).toBe(i === f.answer ? 'right' : 'wrong');
+  });
+  it('an angle is accepted within half a degree; other numbers within 2 percent or the last printed digit', () => {
+    const angle = field(byId('M05-P012'), 'cut'), v = num(byId('M05-P012'), 'cut');
+    expect(markField((v + 0.4).toFixed(2), angle)).toBe('right'); expect(markField((v - 0.6).toFixed(2), angle)).toBe('wrong');
+    for (const p of all) for (const f of p.fields) if (f.kind === 'number') { expect(f.unit === 'degrees' ? f.abs : f.tol, `${p.id} ${f.id}`).toBe(f.unit === 'degrees' ? 0.5 : undefined); expect(f.unit).not.toBe('°'); }
+  });
+  it('worked examples show two methods, a step at a time, in short sentences', () => {
+    const worked = solved.filter((p) => p.kind === 'worked');
+    expect(worked.map((p) => p.methods!.map((m) => m.name))).toEqual([['By calculation', 'By drawing'], ['By calculation', 'By sharing out the turn']]);
+    for (const p of worked) for (const m of p.methods!) for (const step of m.steps) { expect(sentences(step).length, step).toBeLessThanOrEqual(2); for (const x of sentences(step)) expect(words(x), x).toBeLessThanOrEqual(26); }
+    expect(byId('M05-P011').methods![0]!.steps[0]).toBe('The ram turns back where the crank is at right angles to the lever. There sin α = r / d = 100 / 200 = 0.5, so α = 30°.');
+    expect(byId('M05-P013').methods![0]!.steps[1]).toBe(`The crank radius is r = d × sin α = 240 × 0.309 = ${text(ref('M05-P013', 'crankRadiusMm'), 1)} mm.`);
+  });
+  it('practice problems have a hint, and every answerable problem says what to check and why the answer is right', () => {
+    for (const p of solved.filter((x) => x.kind === 'practice')) expect(p.hint, p.id).toBeTruthy();
+    for (const p of all.filter((x) => x.kind !== 'worked')) { expect(p.slip, p.id).toBeTruthy(); expect(p.explanation, p.id).toBeTruthy(); }
+  });
+  it('each objective has one activity, one worked example, one practice problem and at least two questions', () => {
+    expect(learningMap.map((m) => m.objective)).toEqual(metadata.objectives.map((o) => o.id));
+    for (const m of learningMap) {
+      expect(m.activity.length).toBeGreaterThan(0);
+      expect(byId(m.worked).kind).toBe('worked'); expect(byId(m.practice).kind).toBe('practice');
+      expect(m.questions.length).toBeGreaterThanOrEqual(2);
+      expect(items.filter((p) => p.lo === m.objective).map((p) => p.id)).toEqual([...m.questions]);
+    }
+  });
+});
+
+describe('M05 reading sections', () => {
+  const reading: string[] = [
+    overview.question, ...overview.story, overview.guessTitle, overview.guess, overview.figureTitle, ...overview.before.flatMap((b) => [b.title, b.why]),
+    ...concepts.flatMap((c) => [c.title, c.gist, ...c.body, c.formula, c.example ?? '']), ...symbols.flat(), ...mistakes.flat(), think.prompt, think.answer,
+    ...recap.ideas, ...recap.table.flat(), recap.tableNote, ...recap.limits, ...recap.recall.flatMap((r) => [r.prompt, r.answer]), ...recap.glossary.flat(), recap.next.title,
+  ].filter(Boolean);
+  const problems: string[] = all.flatMap((p) => [p.prompt, ...(p.given ?? []), p.hint ?? '', p.slip, p.explanation, ...(p.methods ?? []).flatMap((m) => [m.name, ...m.steps]), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [f.unit])])]).filter(Boolean);
+  it('the example numbers in the text are the reference numbers for the shaper of the Experiment', () => {
+    const id = 'M05-P011';
+    expect(given(id)).toEqual({ ...EXPERIMENT });
+    near(example.alpha, ref(id, 'alphaDeg'), 1e-7, 'alpha'); near(example.cutSpeed, ref(id, 'meanCutMmPerS'), 1e-6, 'mean cutting speed'); near(example.backSpeed, ref(id, 'meanReturnMmPerS'), 1e-6, 'mean return speed');
+    const alpha = text(ref(id, 'alphaDeg'), 1), cut = text(ref(id, 'cutAngleDeg'), 1), back = text(ref(id, 'returnAngleDeg'), 1), turn = text(ref(id, 'turnS'), 2);
+    const example2 = concepts.map((c) => c.example ?? '');
+    expect(example2[1]).toBe(`In the Experiment d = 200 mm and r = 100 mm. So sin α = 0.5 and α = ${alpha}°.`);
+    expect(example2[2]).toBe(`With α = ${alpha}° the crank turns ${cut}° during the cut and ${back}° during the return.`);
+    expect(example2[3]).toBe(`At 30 rev/min one turn takes ${turn} s. The cut takes ${turn} × ${cut} / 360 = ${text(ref(id, 'cutTimeS'), 2)} s and the return ${text(ref(id, 'returnTimeS'), 2)} s. The time ratio is ${text(ref(id, 'ratio'), 2)}.`);
+    expect(example2[4]).toBe(`With L = 180 mm the stroke is 2 × 180 × 100 / 200 = ${text(ref(id, 'strokeMm'), 1)} mm. The average speed is ${text(ref(id, 'meanCutMmPerS'), 0)} mm/s on the cut and ${text(ref(id, 'meanReturnMmPerS'), 0)} mm/s on the return.`);
+    expect(example2[5]).toBe(`For a time ratio of 2: α = 90° × 1 / 3 = ${alpha}°, so r = 200 × 0.5 = 100 mm.`);
+    expect(recap.table.map((row) => row[2])).toEqual([`${alpha}°`, `${cut}°`, `${back}°`, `${turn} s`, `${text(ref(id, 'cutTimeS'), 2)} s`, `${text(ref(id, 'returnTimeS'), 2)} s`, text(ref(id, 'ratio'), 2), `${text(ref(id, 'strokeMm'), 1)} mm`, '100 mm']);
+    expect(overview.guess).toContain(`once every ${turn} seconds`);
+  });
+  it('covers the crank and slotted lever only, in six concepts, with a common mistake and a question to think about', () => {
+    expect(concepts).toHaveLength(6);
+    expect(concepts.map((c) => c.figure ?? null)).toEqual(['parts', 'ends', null, null, null, null]);
+    expect(mistakes.length).toBeGreaterThanOrEqual(1); expect(think.answer).toContain('halved');
+    for (const s of [...reading, ...problems]) expect(/whitworth/i.test(s), s).toBe(false);
+    expect(recap.recall.map((r) => r.objective)).toEqual(expect.arrayContaining(metadata.objectives.map((o) => o.id)));
+  });
+  it('uses "time ratio" as cutting time over return time, and names the quick-return ratio once in Concepts and once in the glossary', () => {
+    expect(concepts[3]!.body.join(' ')).toContain('The time ratio is the cutting time divided by the return time.');
+    expect(concepts.flatMap((c) => [c.gist, ...c.body, c.formula, c.example ?? '']).filter((s) => /quick-return ratio/i.test(s))).toHaveLength(1);
+    expect(recap.glossary.filter((row) => /quick-return ratio/i.test(row[1]))).toHaveLength(1);
+    expect([...reading, ...problems].filter((s) => /quick-return ratio/i.test(s))).toHaveLength(2);
+  });
+  it('carries no internal identifier or build word on a learner screen', () => {
+    for (const s of [...reading, ...problems]) expect(/\b(M0\d|K0\d|LO\d|P0\d\d|SSOT|OI-\d+|F-\d+|fixture|preset|model\.ts)\b/.test(s), s).toBe(false);
+  });
+  it('keeps sentences short enough for a weak reader (30 words or fewer)', () => {
+    for (const s of [...reading, ...problems]) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(30);
+  });
+  it('states the turning convention of the Experiment', () => {
+    expect(concepts[2]!.body.join(' ')).toContain('the crank turns counter-clockwise and the tool cuts while the ram moves left');
+    expect(solved[0]!.given!.join(' ')).toContain('counter-clockwise');
+  });
+});
