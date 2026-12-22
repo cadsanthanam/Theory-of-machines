@@ -1,0 +1,5 @@
+/* G03 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g03-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g03-previous,.g03-cut{margin:6px 0;font-weight:600;color:var(--error)}
+.g03-cut .gear-link{color:var(--accent)}
+.g03-now{margin:4px 0;font-weight:600}
