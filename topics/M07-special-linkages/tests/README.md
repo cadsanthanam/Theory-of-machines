@@ -6,9 +6,9 @@ Status: draft, preview only. These tests show that the code agrees with an indep
 
 | File | What it checks | Independent reference |
 | --- | --- | --- |
-| `model.test.ts` | `model.ts`: toggle clamp poses, the rate, the dead centre, invalid input | `reference.json`, written by `make-reference.py` (mpmath, 50 digits; needs Python, not part of `npm run test`) |
+| `model.test.ts` | `model.ts`: toggle clamp poses, the rate, the toggle position, invalid input | `reference.json`, written by `make-reference.py` (mpmath, 50 digits; needs Python, not part of `npm run test`) |
 | `geometry.test.ts` | Plant station: the scene geometry follows the model's pins and sizes | arithmetic in the test |
-| `station.test.ts` | Plant station numbers, state and sentences (`station.ts`) | `reference.json` and arithmetic in the test |
+| `station.test.ts` | Plant station numbers, state and sentences (`station.ts`); the station says "not a real product"; its part names and sentences are those of Concepts | `reference.json` and arithmetic in the test |
 | `content.test.ts` | The written sections (list below) | `content-reference.json`, written by `content-reference.mjs` |
 | `sections.test.tsx` | The five written sections as rendered pages (jsdom): authored content in every section, steps one at a time, hints on request, per-slip feedback, the count and the kept answers of the Assessment, names for screen readers | the content itself (`content.ts`, `lesson.ts`) |
 
@@ -44,12 +44,15 @@ Marking and feedback:
 
 - the printed answers are marked right; an answer three allowances away is marked wrong; every wrong option is marked wrong;
 - an answer worked from the printed givens, as a learner would work it, is marked right in every field of every problem;
+- a length is accepted within half a percent or half its last printed digit and refused at 1.5 percent; a rate keeps 2 percent;
 - the small-difference answers carry an absolute allowance, and the in-line distance typed for the out-of-line one is marked wrong;
 - each named slip is marked wrong, is not right by accident, cannot be mistaken for another slip of the same field, and gets its own sentence; any other wrong number gets the problem's general pointer; an empty answer and a word get their own messages;
 - each wrong option has its own sentence and the right option has none; the right option is not always in the same place;
 - no stem prints one of its own decimal answers, no hint or slip prints an answer, and no two problems ask the same thing with the same numbers.
 
 Worked lines: the arc, difference, quotient, sine and root lines of the worked steps and explanations are parsed and redone with the printed numbers; each must print the printed result.
+
+Wording added on 22 December 2026: the in-line pose is called "toggle position" everywhere, with its other name given once in Concepts and once in the glossary; a position problem says where angles start and which of the two assemblies the clamp is in; what holds only for these six clamps is said of these clamps; steering with pivots 1.5 m apart, a 2.5 m wheelbase and an inner angle of 45° gives 32.0°.
 
 Structure and wording: 4 worked, 4 practice and 8 questions; two worked, two practice and four questions for each objective of the manifest; each worked example has at least six steps, most with a stated reason, and a practice problem of the same kind on a different clamp; the figures carry letters and no numbers; the Recap link points at a section M08 serves by name; `Lab.tsx` serves all six sections and no longer says "not written yet"; no internal identifier in learner text; no force claim beyond saying that force is not worked out; sentences of 30 words at most; both names of the dead centre and the open steering length are stated; Peaucellier is named without a number.
 
@@ -59,7 +62,7 @@ Also: the model's branch limit is asserted (clamp T at 70° is refused, the othe
 
 | File | What it checks |
 | --- | --- |
-| `e2e/plant.spec.ts`, `e2e/plant-drag.spec.ts` | The Plant station (unchanged on 22 December 2026) |
+| `e2e/plant.spec.ts`, `e2e/plant-drag.spec.ts` | The Plant station, with the button "Show toggle position" |
 | `e2e/sections.spec.ts` | The five written sections in the preview build: authored content in each, the Overview's way into the Experiment, the five Concepts drawings at a readable size, steps one at a time, per-slip feedback for a wrong option and a wrong number, the Assessment's count and kept answers, the Recap's links, every control at least 44 by 44 pixels at 1280 and 390 px wide, no sideways scrolling at 320 px. In the production build each test asserts that the topic is not offered; nothing is skipped. |
 
 Run on one port of your own, after a preview build: `TOMM_E2E_PORT=4181 TOMM_BUILD_MODE=preview npx playwright test topics/M07-special-linkages/tests/e2e --project=chromium --reporter=list`
@@ -84,3 +87,7 @@ Browser, preview build, Chromium only, port 4181, list reporter:
 Mutation check of the new tests (each change made by hand, run, then undone): the jaw distance 1 percent off, the rate 0.2 percent off, the branch guard removed, slip feedback replaced by the general pointer, option feedback replaced by the general pointer, the hint always shown, the steering condition with half the pivot distance, one slip value changed, the placeholder text put back. Each made at least one test fail.
 
 Not run, and so BLOCKED, not passed: Firefox and WebKit, a screen reader, a real phone or tablet, the full browser suite, and any faculty or source review.
+
+## Review and WP-14 run, 22 December 2026 (base `9c3debe`, code as committed, Windows)
+
+`npm run check`, `npm run test` (135 files, 2,097 tests, none skipped) and `npm run build`: PASS in production and in preview. The browser tests of this topic: 28 passed on Chromium (preview build, port 4193). Firefox, WebKit, a screen reader and a real device were not run.

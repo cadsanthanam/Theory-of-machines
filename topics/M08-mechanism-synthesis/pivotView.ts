@@ -51,7 +51,7 @@ export interface PartLabel {
   readonly anchor: (s: StationSnapshot) => Vec3;
   /** Where the label chip stands, in the machine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`, written before this topic's Concepts section and not yet aligned with it. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`, in the words of Concepts (lesson.ts): marks A and B, a peg that is tried as the pivot. */
   readonly role: string;
   /** Where the part can be tapped besides its anchor: line pieces along it in the machine frame, for the state on show (plan item P2-4). */
   readonly reach: (s: StationSnapshot) => readonly (readonly [Vec3, Vec3])[];
@@ -61,14 +61,14 @@ const at = (p: readonly [number, number], h: number): Vec3 => toScene(p[0], p[1]
 // Short names, five chips. Chips stand on the left and above the board, clear of the floating panel (right 38% of the stage).
 export const LABELS: readonly PartLabel[] = [
   { id: 'blade', text: 'Wiper blade', anchor: s => { const m = marksMm(s.case, s.peg, s.turn); return at(mid(m.A, m.B), 3); }, chip: toScene(-88, 58, 40),
-    role: 'The wiper blade is the rigid piece from A to B. It has to get from its first position to the target position.', reach: s => { const m = marksMm(s.case, s.peg, s.turn); return [[at(m.A, 3), at(m.B, 3)]]; } },
+    role: 'The wiper blade is the rigid piece that carries marks A and B. It has to get from position 1 to position 2.', reach: s => { const m = marksMm(s.case, s.peg, s.turn); return [[at(m.A, 3), at(m.B, 3)]]; } },
   { id: 'arm', text: 'Wiper arm', anchor: s => { const m = marksMm(s.case, s.peg, s.turn); return at(mid(s.peg, m.A), 5.5); }, chip: toScene(-88, -14, 40),
     role: 'The wiper arm joins the blade to the peg. Arm and blade turn about the peg as one rigid piece.', // from a quarter of the way out, so a tap on the peg itself names the peg
     reach: s => { const m = marksMm(s.case, s.peg, s.turn); return [[at([s.peg[0] + (m.A[0] - s.peg[0]) * 0.25, s.peg[1] + (m.A[1] - s.peg[1]) * 0.25], 5.5), at(m.A, 5.5)]]; } },
-  { id: 'peg', text: 'Peg (the pivot)', anchor: s => at(s.peg, 8), chip: toScene(-50, -76, 40),
-    role: 'The peg is the pivot the wiper turns about. You choose where it stands on the board.', reach: () => [] },
+  { id: 'peg', text: 'Peg', anchor: s => at(s.peg, 8), chip: toScene(-50, -76, 40),
+    role: 'The peg is the pin that is tried as the pivot. The wiper turns about it, and you choose where it stands on the board.', reach: () => [] },
   { id: 'target', text: 'Target position', anchor: s => { const b = caseOf(s.case).blade; return at(mid([b.A2[0] * MM, b.A2[1] * MM], [b.B2[0] * MM, b.B2[1] * MM]), 1); }, chip: toScene(30, 76, 40),
-    role: 'The target is the second position the blade must reach, with its ends at A2 and B2.', reach: s => { const b = caseOf(s.case).blade; return [[at([b.A2[0] * MM, b.A2[1] * MM], 1), at([b.B2[0] * MM, b.B2[1] * MM], 1)]]; } },
+    role: 'The target is position 2 of the blade, with its marks at A2 and B2.', reach: s => { const b = caseOf(s.case).blade; return [[at([b.A2[0] * MM, b.A2[1] * MM], 1), at([b.B2[0] * MM, b.B2[1] * MM], 1)]]; } },
   { id: 'board', text: 'Drawing board (fixed)', anchor: () => toScene(78, -70, 0), chip: toScene(60, -92, 20),
     role: 'The drawing board does not move. It is the frame the peg is set in.', reach: () => [] },
 ];

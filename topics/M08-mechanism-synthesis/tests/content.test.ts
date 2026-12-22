@@ -238,6 +238,25 @@ describe('M08 content: marking', () => {
       else f.options.forEach((_, i) => expect(markField(String(i), f), `${p.id}.${f.id} option ${i}`).toBe(i === f.answer ? 'right' : 'wrong'));
     });
   });
+  it('a length is marked within half a percent or half its last digit: one 1.5 percent out is refused', () => {
+    let lengths = 0;
+    for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.unit === 'mm' && f.decimals === 1) { lengths++; expect(tolerance(f), `${p.id}.${f.id}`).toBeCloseTo(Math.max(0.005 * f.expected, 0.05), 12); if (f.expected > 5) expect(markField(String(f.expected * 1.015), f), `${p.id}.${f.id}`).toBe('wrong'); }
+    expect(lengths).toBe(21); expect(ASSESSMENT_NOTE).toContain('half a percent or half its last digit');
+  });
+  it('a turn is asked the shorter way round, the page says so, and the longer way is told which way was meant', () => {
+    expect(ASSESSMENT_NOTE).toContain('the shorter way round, from 0° to 180°'); expect(has(concepts.find((c) => c.id === 'turn')).body.join(' ')).toContain('always gives the shorter way');
+    let sizes = 0;
+    for (const p of answerable) for (const f of p.fields) if (f.kind === 'number' && f.id === 'size') { expect(f.label, p.id).toContain('the shorter way round'); if (f.expected > 0) { sizes++; expect(markField(String(360 - f.expected), f), p.id).toBe('wrong'); expect(trapFor(f, p.advice.size, 360 - f.expected)?.says, p.id).toMatch(/longer way round/); } }
+    expect(sizes).toBe(3);
+  });
+  it('one pivot is claimed only for a blade that turns, and centre lines on top of each other are explained', () => {
+    for (const s of [metadata.objectives[1]!.title, recap.ideas[2]!, recap.recall[1]!.prompt]) expect(s, s).toMatch(/turns/);
+    expect(has(concepts.find((c) => c.id === 'slide')).body.join(' ')).toContain('slides square to its own length');
+    // A blade that slides square to its length: both centre lines are the same line, and there is no pivot. One whose marks are in line with the pivot: the same line, and one pivot.
+    const square = blade({ A1: [0, 0], B1: [0, 30], A2: [20, 0], B2: [20, 30] }), radial = pivoted({ A1: [10, 0], B1: [40, 0], A2: [0, 10], B2: [0, 40] });
+    expect(square.lineA.line).toEqual(square.lineB.line); expect(square.count).toBe('none');
+    expect(radial.lineA.line).toEqual(radial.lineB.line); expect(close(radial.pivot[0], 0) && close(radial.pivot[1], 0)).toBe(true);
+  });
   it('a place on the paper is marked to half a millimetre and a turn to 0.2 degree, so a neighbouring answer is not accepted', () => {
     const p = problem('M08-P021'), x = numberField(p, 'x');
     expect(markField(String(x.expected + 0.4), x)).toBe('right'); expect(markField(String(x.expected + 0.6), x)).toBe('wrong');
@@ -278,6 +297,13 @@ describe('M08 content: what a wrong answer is told', () => {
     expect(count).toBeGreaterThanOrEqual(50);
   });
   it('a slip sentence fits the number it is attached to: middles, moves, arms, half turns and peg errors, from the reference', () => {
+    /** The point equally far from A1 and B1, and from A2 and B2: walk along the first centre line by the amount that satisfies the second. */
+    const crossed = (m: Marks): P2 => {
+      const mid = [(m.A1[0] + m.B1[0]) / 2, (m.A1[1] + m.B1[1]) / 2] as const, along = [m.A1[1] - m.B1[1], m.B1[0] - m.A1[0]] as const, u = [m.B2[0] - m.A2[0], m.B2[1] - m.A2[1]] as const;
+      const t = (u[0] * ((m.A2[0] + m.B2[0]) / 2 - mid[0]) + u[1] * ((m.A2[1] + m.B2[1]) / 2 - mid[1])) / (u[0] * along[0] + u[1] * along[1]), X: P2 = [mid[0] + t * along[0], mid[1] + t * along[1]];
+      expect(close(dist(X, m.A1), dist(X, m.B1), 1e-9) && close(dist(X, m.A2), dist(X, m.B2), 1e-9)).toBe(true);
+      return X;
+    };
     const value = (p: PivotProblem, fieldId: string, says: string): number | undefined => {
       const e = p.id === 'M08-P027' ? pair(p.id)[fieldId === 'small' ? 'first' : 'second'] : B(p.id), k = fieldId === 'x' ? 0 : 1;
       const mid = /middle of the move of mark ([AB])\. The middle is/.exec(says), chord = /how far mark ([AB]) moves/.exec(says), arm = /^That is the arm to mark ([AB])\.$/.exec(says);
@@ -285,7 +311,9 @@ describe('M08 content: what a wrong answer is told', () => {
       if (chord) return chord[1] === 'A' ? e.chordA : e.chordB;
       if (arm) return arm[1] === 'A' ? e.armA : e.armB;
       if (/^That is half the turn\./.test(says)) return e.size / 2;
-      if (/left of a half turn|the short way/.test(says)) return 180 - e.size;
+      if (/left of a half turn|without starting from A both times/.test(says)) return 180 - e.size;
+      if (/longer way round/.test(says)) return 360 - e.size;
+      if (/centre lines of A1B1 and A2B2/.test(says)) return crossed(marksOf(p.id))[k];
       if (/peg error itself/.test(says)) return has(e.peg).d;
       if (/whole turn inside the sine/.test(says)) return 2 * Math.sin((e.size * Math.PI) / 180) * (fieldId === 'rate' ? 1 : has(e.peg).d);
       if (/leaves out the 2/.test(says)) return Math.sin((e.size * Math.PI) / 360) * (fieldId === 'rate' ? 1 : has(e.peg).d);
@@ -293,7 +321,7 @@ describe('M08 content: what a wrong answer is told', () => {
     };
     let checked = 0;
     for (const p of answerable) for (const f of p.fields) if (f.kind === 'number') for (const t of p.advice[f.id]?.traps ?? []) { const v = value(p, f.id, t.says); if (v !== undefined) { checked++; expect(close(t.value, v, 1e-6), `${p.id}.${f.id}: "${t.says}" is attached to ${t.value}, the reference gives ${v}`).toBe(true); } }
-    expect(checked).toBeGreaterThanOrEqual(30);
+    expect(checked).toBeGreaterThanOrEqual(40);
   });
   it('no advice gives the answer away: it never holds the printed answer of its field', () => {
     for (const p of answerable) for (const f of p.fields) {
@@ -346,17 +374,18 @@ describe('M08 content: every number in a sentence', () => {
   });
   it('the arithmetic shown in a worked step is true: every root, mean, quotient, product and one-step equation is worked again', () => {
     const v = (t: string) => Number(t.replace(/[()]/g, '').replace('−', '-')), dp = (t: string) => (t.split('.')[1] ?? '').length;
-    /** `got` is the printed result `text`, allowing for a last digit rounded from inputs that were themselves rounded. */
-    const agrees = (got: number, text: string, slack = 0) => Math.abs(got - v(text)) <= 0.5 * 10 ** -dp(text) + slack + 1e-9;
+    /** `got`, worked from the printed inputs, prints as `text`: a learner who redoes the line gets the printed result. */
+    const agrees = (got: number, text: string) => Math.abs(got - v(text)) <= 0.5 * 10 ** -dp(text) + 1e-9;
     const N = '(−?\\d+(?:\\.\\d+)?)';
     const rules: readonly (readonly [string, RegExp, (m: RegExpMatchArray) => boolean])[] = [
       ['root', new RegExp(`√\\(${N}² \\+ ${N}²\\) = ${N}`, 'g'), (m) => agrees(Math.hypot(v(m[1]!), v(m[2]!)), m[3]!)],
       ['mean', new RegExp(`\\(${N} \\+ \\(?${N}\\)?\\) ÷ 2 = ${N}`, 'g'), (m) => agrees((v(m[1]!) + v(m[2]!)) / 2, m[3]!)],
-      ['half chord over arm', new RegExp(`${N} ÷ \\(2 × ${N}\\) = ${N}`, 'g'), (m) => agrees(v(m[1]!) / (2 * v(m[2]!)), m[3]!, 0.002)],
+      ['half chord over arm', new RegExp(`${N} ÷ \\(2 × ${N}\\) = ${N}`, 'g'), (m) => agrees(v(m[1]!) / (2 * v(m[2]!)), m[3]!)],
       ['one-step equation', new RegExp(`${N}([xy]) = ${N}, so \\2 = ${N}`, 'g'), (m) => v(m[1]!) * v(m[4]!) === v(m[3]!)],
       ['angle of a slope', new RegExp(`tan⁻¹\\(${N} ÷ ${N}\\) = ${N}°`, 'g'), (m) => agrees((Math.atan(v(m[1]!) / v(m[2]!)) * 180) / Math.PI, m[3]!)],
-      ['twice a sine', new RegExp(`2 × sin ${N}° = ${N}`, 'g'), (m) => agrees(2 * Math.sin((v(m[1]!) * Math.PI) / 180), m[2]!, 0.004)],
-      ['product', new RegExp(`is ${N} × ${N} = ${N} mm`, 'g'), (m) => agrees(v(m[1]!) * v(m[2]!), m[3]!, 0.05)],
+      ['twice a sine', new RegExp(`2 × sin ${N}° = ${N}`, 'g'), (m) => agrees(2 * Math.sin((v(m[1]!) * Math.PI) / 180), m[2]!)],
+      ['miss', new RegExp(`2 × sin ${N}° × ${N} = ${N} mm`, 'g'), (m) => agrees(2 * Math.sin((v(m[1]!) * Math.PI) / 180) * v(m[2]!), m[3]!)],
+      ['product', new RegExp(`is ${N} × ${N} = ${N} mm`, 'g'), (m) => agrees(v(m[1]!) * v(m[2]!), m[3]!)],
       ['divided line', new RegExp(`: ${N}x \\+ ${N}y = ${N}\\. Divide by ${N}: ${N}x \\+ ${N}y = ${N}\\.`, 'g'), (m) => [0, 1, 2].every((k) => v(m[1 + k]!) === v(m[4]!) * v(m[5 + k]!))],
     ];
     const seen: Record<string, number> = {};
@@ -366,13 +395,17 @@ describe('M08 content: every number in a sentence', () => {
       expect(here, `${p.id} shows working that is checked`).toBeGreaterThanOrEqual(2);
     }
     expect(seen).toEqual({ root: 6, mean: 2, 'half chord over arm': 1, 'one-step equation': 2, 'angle of a slope': 1, 'twice a sine': 1, product: 1, 'divided line': 2 });
+    // The same rules on the sums written in the explanations and in the Concepts.
+    const more: Record<string, number> = {};
+    for (const text of [...all.map((p) => p.explanation), ...concepts.flatMap((c) => [...c.body, ...c.after, ...c.ask]), ...recap.transfer]) for (const [name, pattern, holds] of rules) for (const m of text.matchAll(pattern)) { more[name] = (more[name] ?? 0) + 1; expect(holds(m), `${name}: "${m[0]}"`).toBe(true); }
+    expect(more).toEqual({ miss: 1, 'half chord over arm': 1 });
   });
   it('the numbers in the Concepts and the Recap are the reference values of their figures', () => {
     const text = (id: string) => { const c = has(concepts.find((x) => x.id === id)); return [...c.body, ...c.after].join(' '); };
     const line = entry('figure-line').expected as MoveRef, piv = B('figure-pivot'), mis = has(B('figure-miss').peg), sl = B('figure-slide'), tr = B('recap-transfer'), slid = entry('figure-slide').input as Record<'A1' | 'A2' | 'B1' | 'B2', P2>;
     for (const want of [`moves ${n(line.length)} mm`, `middle ${pt(line.mid)} has the shortest arm, ${n(line.pegs[0]!.reach, 1)} mm`, `at ${pt(line.pegs[1]!.at)}, has an arm of ${n(line.pegs[1]!.reach, 1)} mm`, `at ${pt(line.pegs[2]!.at)}, has an arm of ${n(line.pegs[2]!.reach, 1)} mm`]) expect(text('line')).toContain(want);
     for (const want of [lineText(piv.lineA as [number, number, number]), lineText(piv.lineB as [number, number, number]), `cross at C ${pt(has(piv.pivot))}`, `${n(has(piv.armA), 1)} mm from A1`, `${n(has(piv.armB), 1)} mm from B1`]) expect(text('pivot')).toContain(want);
-    for (const want of [`moves ${n(piv.chordA, 1)} mm`, `θ = ${n(piv.size, 1)}°, ${piv.way}`, `= ${n(piv.chordA / (2 * has(piv.armA)), 3)}`, `farther: ${n(piv.chordB, 1)} mm`]) expect(text('turn')).toContain(want);
+    for (const want of [`moves ${n(piv.chordA, 2)} mm`, `θ = ${n(piv.size, 1)}°, ${piv.way}`, `= ${n(piv.chordA / (2 * has(piv.armA)), 3)}`, `farther: ${n(piv.chordB, 1)} mm`]) expect(text('turn')).toContain(want);
     for (const want of [`d = ${n(mis.d, 1)} mm`, `2 sin(θ/2) = ${n(has(piv.rate), 2)}`, `lands ${n(mis.miss, 1)} mm from its target`, `lands at ${pt(mis.landA, 1)}`]) expect(text('miss')).toContain(want);
     for (const want of [lineText(sl.lineA as [number, number, number]), lineText(sl.lineB as [number, number, number]), `both marks move ${n(slid.A2[0] - slid.A1[0])} across and ${n(slid.A2[1] - slid.A1[1])} up`]) expect(text('slide')).toContain(want);
     expect([slid.B2[0] - slid.B1[0], slid.B2[1] - slid.B1[1]]).toEqual([slid.A2[0] - slid.A1[0], slid.A2[1] - slid.A1[1]]);

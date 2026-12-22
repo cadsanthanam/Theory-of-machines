@@ -45,7 +45,7 @@ test('M07 Plant station opens paused with a question, three windows, an optional
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 0 of 2');
  await expect(page.getByTestId('plant-prompt')).toHaveText('Lower the handle from 60° to 50°.');
  await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm along its arc');
- // X1 and PV3: the controls on screen stay few. Show dead centre, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
+ // X1 and PV3: the controls on screen stay few. Show toggle position, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
  // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
@@ -75,7 +75,7 @@ test('M07 Plant station: all three windows, then the comparison, the guess line 
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await guess(page).getByRole('button',{name:'Guess: Last 10° before the links line up'}).click();
  await doAll(page);
- await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show dead centre explains why.');
+ await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show toggle position explains why.');
  await expect(page.getByTestId('plant-learned')).toContainText('13.7 mm, 21.6 mm, 3.9 mm');
  await expect(page.getByTestId('plant-learned')).toContainText('on the stop, 5° further, it has come back 0.8 mm');
  await expect(page.getByTestId('plant-learned')).toContainText('Draft wording, faculty review pending.');
@@ -99,7 +99,7 @@ test('M07 Plant station: a matching guess is confirmed, and choosing the same gu
  await expect(outcome(page)).toContainText('You guessed middle: that matches.');
 });
 
-test('M07 Plant station: choosing a window puts the handle at its start; Show dead centre gives the numbers and the equation',async({page})=>{
+test('M07 Plant station: choosing a window puts the handle at its start; Show toggle position gives the numbers and the equation',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await windowButton(page,'Last 10°').click();
@@ -109,11 +109,11 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await setSlider(page,HANDLE,5);
  // nothing extra on the clamp until it is asked for (X1): no ghost pose yet
  await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  await expect(page.getByTestId('line-angle')).toHaveText('180.0°');
- // the faint clamp stands at the dead centre, and the rate bar is empty there
+ // the faint clamp stands in the toggle position, and the rate bar is empty there
  await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','1');
- await expect(page.getByTestId('line-ghost')).toContainText('The faint clamp stands at the dead centre, handle at 5°');
+ await expect(page.getByTestId('line-ghost')).toContainText('The faint clamp stands in the toggle position, handle at 5°');
  await expect(page.getByTestId('line-rate-bar')).toHaveAttribute('data-share','0.000');
  await expect(page.getByTestId('line-rate-text')).toHaveText('Jaw movement per degree of handle: 0.00 mm here; the most anywhere in the swing is 2.25 mm, with the handle at 45°.');
  await setSlider(page,HANDLE,45);
@@ -125,7 +125,7 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await expect(page.getByTestId('line-equation')).toContainText('β = 180.0°');
  await setSlider(page,HANDLE,60);
  await expect(page.getByTestId('line-rate')).toHaveText('2.08 mm');
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  await expect(page.getByTestId('line-panel')).toHaveCount(0);
 });
 
@@ -219,11 +219,11 @@ test('M07 Plant station fits a phone: no sideways scroll, panel below the stage,
  await expect(outcome(page)).toContainText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc.');
 });
 
-test('M07 Plant station: no accessibility violations in 3D with Show dead centre open, and on the poster',async({page})=>{
+test('M07 Plant station: no accessibility violations in 3D with Show toggle position open, and on the poster',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await lower(page,105,50);
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
  await page.getByText('More',{exact:true}).click();
  await page.getByLabel('View quality').selectOption('poster');

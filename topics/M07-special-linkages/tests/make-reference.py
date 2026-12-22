@@ -2,9 +2,9 @@
 
 Run: PYTHONPATH=<dir with mpmath> python3 make-reference.py > reference.json
 Method differs from the model on purpose: the model closes the loop with the law of cosines (circle-circle intersection) and a branch rule;
-this script places the pins with a 2x2 rotation matrix and finds the arm angle by Newton's method on |B - C(theta)|^2 = b^2 from the dead-centre arm angle,
+this script places the pins with a 2x2 rotation matrix and finds the arm angle by Newton's method on |B - C(theta)|^2 = b^2 from the toggle-position arm angle,
 then gets d(theta)/d(phi) by numerical differentiation of that solution (not the instantaneous-centre formula).
-Hand check of the dead centre: A = (83, 20) mm, C = (-30, 20) mm, so |AC| = 113 = a + b = 32 + 81: the three pins are in line.
+Hand check of the toggle position: A = (83, 20) mm, C = (-30, 20) mm, so |AC| = 113 = a + b = 32 + 81: the three pins are in line.
 Reference execution, not faculty approval. All dimensions are proposals (chapter SSOT OI-04, OI-06).
 """
 import json
@@ -17,7 +17,7 @@ def rot(v, q):
     R = matrix([[cos(q), -sin(q)], [sin(q), cos(q)]]); w = R * matrix([v[0], v[1]]); return (w[0], w[1])
 
 C_dead = rot(c, pi)
-assert abs(sqrt((A[0] - C_dead[0]) ** 2 + (A[1] - C_dead[1]) ** 2) - (a + b)) < mpf('1e-40'), 'pins not collinear at the dead centre'
+assert abs(sqrt((A[0] - C_dead[0]) ** 2 + (A[1] - C_dead[1]) ** 2) - (a + b)) < mpf('1e-40'), 'pins not collinear in the toggle position'
 phi_dead = atan2(C_dead[1] - A[1], C_dead[0] - A[0])
 
 def theta_near(hrad, t0):
@@ -27,7 +27,7 @@ def theta_near(hrad, t0):
     f = lambda t: (rot(c, t)[0] - B[0]) ** 2 + (rot(c, t)[1] - B[1]) ** 2 - b ** 2
     return B, findroot(f, t0, solver='newton', tol=mpf('1e-60'), maxsteps=100, verify=False)
 
-# walk outward from the dead centre one degree at a time on each side, so every pose starts from the previous root
+# walk outward from the toggle position one degree at a time on each side, so every pose starts from the previous root
 solved = {0: theta_near(mpf(0), pi - mpf('1e-6'))}
 for sgn in (1, -1):
     t = solved[0][1]

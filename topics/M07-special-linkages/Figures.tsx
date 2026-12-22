@@ -33,7 +33,7 @@ function angleMark(corner: P, p: P, q: P, radius: number, letter: string, font: 
   const midAngle = a + turn / 2, at: P = [corner[0] + (radius + font * 0.8) * Math.cos(midAngle), corner[1] + (radius + font * 0.8) * Math.sin(midAngle)];
   return <g>{arc(corner, radius, a, a + turn, 'var(--accent)', font * 0.12)}<text x={at[0]} y={Y(at[1]) + font * 0.35} fontSize={font} fontWeight={700} textAnchor="middle" fill="var(--accent)">{letter}</text></g>;
 }
-const where = (h: number) => (h === 0 ? 'with its links in line' : h > 0 ? `with its handle ${h} degrees back from the in-line position` : `with its handle ${-h} degrees past the in-line position`);
+const where = (h: number) => (h === 0 ? 'with its links in line' : h > 0 ? `with its handle ${h} degrees back from the toggle position` : `with its handle ${-h} degrees past the toggle position`);
 const MARK_WORDS: Record<FigureSpec['marks'][number], string> = {
   beta: 'the angle beta at pin B is marked', zeta: 'the angle zeta at pin C is marked', line: 'a dashed line runs through A, B and C', arc: 'a dashed arc shows the path of the jaw about D',
   AC: 'a dashed line joins A to C', DB: 'a dashed line joins D to B',

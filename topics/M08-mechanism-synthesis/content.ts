@@ -119,8 +119,8 @@ export const optionKeys = (field: ChoiceField): readonly string[] => keys.get(fi
 export const rightKey = (field: ChoiceField): string => optionKeys(field)[field.answer]!;
 /** A place on the paper that is an exact whole number of millimetres: marked to half a millimetre, with no 2 percent allowance. */
 const whole = (id: string, label: string, value: number) => (Math.abs(value - Math.round(value)) < 1e-9 ? num(id, label, 'mm', Math.round(value) + 0, 0, { tol: 0 }) : fail(`${label} is not a whole number: ${value}`));
-/** A length, printed to 0.1 mm and marked by the shared rule (2 percent, or half a unit of the last digit shown). */
-const mm = (id: string, label: string, value: number) => num(id, label, 'mm', value, 1);
+/** A length, printed to 0.1 mm and marked within half a percent, or half a unit of the last digit shown where that is wider (working decision C1-34, provisional). */
+const mm = (id: string, label: string, value: number) => num(id, label, 'mm', value, 1, { tol: 0.005 });
 /** The size of a turn, printed to 0.1 degree. Marked to 0.2 degree, so a neighbouring angle is not taken for it. */
 const deg = (id: string, label: string, value: number) => num(id, label, '°', value, 1, { abs: 0.2 });
 /** A plain number (millimetres of miss for each millimetre of peg error), printed to two decimals. */
@@ -143,7 +143,7 @@ export interface PivotProblem extends Problem {
 const trap = (value: number, says: string): Trap => ({ value, says });
 const say = (options: readonly (readonly [string, string])[], key: string): string => { const text = options.find(([k]) => k === key)?.[1] ?? fail(`no wording for "${key}"`); return text.charAt(0).toLowerCase() + text.slice(1); };
 
-const X_LABEL = 'Pivot, across (x)', Y_LABEL = 'Pivot, up (y)', ARM_A = 'Arm from the pivot to mark A', SIZE = 'Size of the turn', WAY = 'Which way the blade turns';
+const X_LABEL = 'Pivot, across (x)', Y_LABEL = 'Pivot, up (y)', ARM_A = 'Arm from the pivot to mark A', SIZE = 'Size of the turn, the shorter way round', WAY = 'Which way the blade turns';
 const WAYS = [['anticlockwise', 'Anticlockwise'], ['clockwise', 'Clockwise']] as const;
 const CARRY = [['A', 'Carry mark A to A2, but not mark B to B2'], ['both', 'Carry both marks to their targets'], ['B', 'Carry mark B to B2, but not mark A to A2'], ['neither', 'Carry neither mark to its target']] as const;
 const CARRY_ASKED = [['both', 'Carry both marks to their targets'], ['A', 'Carry mark A to A2, but not mark B to B2'], ['neither', 'Carry neither mark to its target'], ['B', 'Carry mark B to B2, but not mark A to A2']] as const;
@@ -161,7 +161,9 @@ const SWAPPED = (now: string, asked: string) => `That is how far ${now} the pivo
 const CHORD = (m: string) => `That is how far mark ${m} moves. The arm is its distance from the pivot.`;
 const OTHER_ARM = (m: string) => `That is the arm to mark ${m}.`;
 const HALF_TURN = 'That is half the turn. The sine you worked out belongs to θ/2.';
-const SHORT_WAY = 'That is the angle between the two blade lines the short way. Keep mark A first in both positions: this blade turns past a right angle.';
+const SHORT_WAY = 'That is the angle between the two blade lines without starting from A both times. This blade turns past a right angle.';
+const LONG_WAY = 'That is the longer way round to the same place. Give the shorter way, which is less than a half turn.';
+const WRONG_PAIRS = 'That is where the centre lines of A1B1 and A2B2 cross. A centre line belongs to one mark: join A1 to A2, and B1 to B2.';
 const REST = 'That is what is left of a half turn. Compare the direction from A to B in the two positions, with A first both times.';
 const WAY_BACK = 'That is the way back, from position 2 to position 1. Follow mark A from A1 to A2 round the pivot.';
 const SUM = 'That adds the across gap and the up gap. The straight distance is shorter: use Pythagoras.';
@@ -177,6 +179,9 @@ const root = (g: Mm) => `√(${n(g[0])}² + ${n(g[1])}²)`;
 const TURN_PROMPT = 'Find the pivot, the length of the arm to mark A, and the turn.';
 const turnFields = (s: ReturnType<typeof pivoted>): Field[] => [whole('x', X_LABEL, s.pivot[0]), whole('y', Y_LABEL, s.pivot[1]), mm('arm', ARM_A, s.armA), deg('size', SIZE, s.size), pick('way', WAY, WAYS, s.way)];
 const quadrant = (p: Mm) => `${p[1] > 0 ? 'up' : p[1] < 0 ? 'down' : fail('arm along the level line')} and to the ${p[0] > 0 ? 'right' : p[0] < 0 ? 'left' : fail('arm along the upright line')}`;
+
+/** Where the centre lines of A1B1 and A2B2 cross: what a learner finds who joins the two marks of one position. */
+const wrongPairs = (c: Marks): Mm => { const p = equalReachLine(c.A1, c.B1), q = equalReachLine(c.A2, c.B2), det = p.a * q.b - p.b * q.a; return det === 0 ? fail('the two positions are parallel') : [(p.c * q.b - p.b * q.c) / det, (p.a * q.c - p.c * q.a) / det]; };
 
 const c13 = cases['M08-P013'], w1 = pivoted(c13);
 const w1arm: Mm = [c13.A1[0] - w1.pivot[0], c13.A1[1] - w1.pivot[1]], w1arm2: Mm = [c13.A2[0] - w1.pivot[0], c13.A2[1] - w1.pivot[1]];
@@ -203,10 +208,10 @@ const P1: PivotProblem = { id: 'M08-P014', kind: 'practice', figure: { id: 'M08-
   slip: 'Take the middle of each move, then cross the two centre lines.',
   explanation: `The centre lines are ${lineText(p1.lineA.line)} and ${lineText(p1.lineB.line)}, so the pivot is at ${pt(p1.pivot)} mm. The arm to mark A is ${n(p1.armA, 1)} mm long. The blade turns ${n(p1.size, 1)}° ${WAY_WORD[p1.way]}.`,
   advice: {
-    x: { check: 'Take the middle of the move of mark A: add its two across values and halve the sum.', traps: [trap((c14.A1[0] - c14.A2[0]) / 2, HALF_GAP), trap(-p1.pivot[0], SIGN)] },
-    y: { check: 'Take the middle of the move of mark B: add its two up values and halve the sum.', traps: [trap((c14.B1[1] - c14.B2[1]) / 2, HALF_GAP), trap(-p1.pivot[1], SIGN)] },
+    x: { check: 'Take the middle of the move of mark A: add its two across values and halve the sum.', traps: [trap((c14.A1[0] - c14.A2[0]) / 2, HALF_GAP), trap(-p1.pivot[0], SIGN), trap(wrongPairs(c14)[0], WRONG_PAIRS)] },
+    y: { check: 'Take the middle of the move of mark B: add its two up values and halve the sum.', traps: [trap((c14.B1[1] - c14.B2[1]) / 2, HALF_GAP), trap(-p1.pivot[1], SIGN), trap(wrongPairs(c14)[1], WRONG_PAIRS)] },
     arm: { check: `${PYTHAGORAS} Take them from the pivot to A1.`, traps: [trap(p1.chordA, CHORD('A'))] },
-    size: { check: 'Use the chord of mark A and its arm: chord = 2 r sin(θ/2).', traps: [trap(p1.size / 2, HALF_TURN)] },
+    size: { check: 'Use the chord of mark A and its arm: chord = 2 r sin(θ/2).', traps: [trap(p1.size / 2, HALF_TURN), trap(360 - p1.size, LONG_WAY)] },
     way: { check: WAY_BACK, options: { anticlockwise: WAY_BACK, clockwise: WAY_BACK } },
   } };
 
@@ -237,9 +242,9 @@ const P2: PivotProblem = { id: 'M08-P016', kind: 'practice', figure: { id: 'M08-
   slip: 'Each equation takes the two places of one mark. Do not pair A1 with B1.',
   explanation: `The centre lines are ${lineText(p2.lineA.line)} and ${lineText(p2.lineB.line)}. They cross at ${pt(p2.pivot)} mm. The blade turns ${n(p2.size, 1)}° ${WAY_WORD[p2.way]}.`,
   advice: {
-    x: { check: 'Check the signs in the two equations, then solve them again.', traps: [trap(p2.midA[0], MID('A')), trap(p2.midB[0], MID('B')), trap(-p2.pivot[0], SIGN)] },
-    y: { check: 'Put your x into either equation and solve for y again.', traps: [trap(p2.midA[1], MID('A')), trap(p2.midB[1], MID('B')), trap(-p2.pivot[1], SIGN)] },
-    size: { check: 'Compare the direction from A to B in the two positions.', traps: [trap(180 - p2.size, REST), trap(p2.size / 2, HALF_TURN)] },
+    x: { check: 'Check the signs in the two equations, then solve them again.', traps: [trap(p2.midA[0], MID('A')), trap(p2.midB[0], MID('B')), trap(-p2.pivot[0], SIGN), trap(wrongPairs(c16)[0], WRONG_PAIRS)] },
+    y: { check: 'Put your x into either equation and solve for y again.', traps: [trap(p2.midA[1], MID('A')), trap(p2.midB[1], MID('B')), trap(-p2.pivot[1], SIGN), trap(wrongPairs(c16)[1], WRONG_PAIRS)] },
+    size: { check: 'Compare the direction from A to B in the two positions.', traps: [trap(180 - p2.size, REST), trap(p2.size / 2, HALF_TURN), trap(360 - p2.size, LONG_WAY)] },
     way: { check: WAY_BACK, options: { anticlockwise: WAY_BACK, clockwise: WAY_BACK } },
   } };
 
@@ -251,7 +256,7 @@ const W3: PivotProblem = { id: 'M08-P017', kind: 'worked', slip: '', explanation
   prompt: PEG_PROMPT, given: [...marks(c17).slice(0, 2), `Peg tried: P ${pt(c17.peg)}`, PAPER], fields: pegFields(w3),
   methods: [{ name: STEPS, steps: [
     'A mark on a turning part stays the same distance from the peg. So compare the distances to its two places.',
-    `Peg to A1: the gaps are ${n(gaps(c17.peg, c17.A1)[0])} across and ${n(gaps(c17.peg, c17.A1)[1])} up, so ${root(gaps(c17.peg, c17.A1))} = ${n(w3.toA1, 1)} mm.`,
+    `Peg to A1: the gaps are ${n(gaps(c17.peg, c17.A1)[0])} across and ${n(gaps(c17.peg, c17.A1)[1])} ${c17.A1[1] < c17.peg[1] ? 'down' : 'up'}, so ${root(gaps(c17.peg, c17.A1))} = ${n(w3.toA1, 1)} mm.`,
     `Peg to A2: ${root(gaps(c17.peg, c17.A2))} = ${n(w3.toA2, 1)} mm. The same, so the peg is on the centre line of mark A.`,
     `Peg to B1: ${root(gaps(c17.peg, c17.B1))} = ${n(w3.toB1, 1)} mm. Peg to B2: ${root(gaps(c17.peg, c17.B2))} = ${n(w3.toB2, 1)} mm.`,
     `These differ. Mark B stays ${n(w3.toB1, 1)} mm from the peg, so it can never reach B2.`,
@@ -303,9 +308,9 @@ export const solved: readonly PivotProblem[] = [W1, P1, W2, P2, W3, P3, W4, P4];
 // ---- Assessment ----
 const question = (id: string, lo: 'LO1' | 'LO2', prompt: string, fields: readonly Field[], slip: string, explanation: string, advice: Readonly<Record<string, Advice>>, figure?: FigureSpec): PivotProblem =>
   ({ id, kind: 'item', lo, prompt, fields, slip, explanation, advice, ...(figure ? { figure } : {}) });
-const pivotAdvice = (s: ReturnType<typeof pivoted>): Record<string, Advice> => ({
-  x: { check: 'Check that each centre line uses the two places of one mark. Then check the signs when you solve the pair.', traps: [trap(s.midA[0], MID('A')), trap(s.midB[0], MID('B')), ...(Math.abs(s.pivot[0] - s.pivot[1]) > 1 ? [trap(s.pivot[1], SWAPPED('up', 'across'))] : [])] },
-  y: { check: 'Check the signs when you put x back into one of the two equations.', traps: [trap(s.midA[1], MID('A')), trap(s.midB[1], MID('B')), ...(Math.abs(s.pivot[0] - s.pivot[1]) > 1 ? [trap(s.pivot[0], SWAPPED('across', 'up'))] : [])] },
+const pivotAdvice = (s: ReturnType<typeof pivoted>, c: Marks): Record<string, Advice> => ({
+  x: { check: 'Check that each centre line uses the two places of one mark. Then check the signs when you solve the pair.', traps: [trap(s.midA[0], MID('A')), trap(s.midB[0], MID('B')), trap(wrongPairs(c)[0], WRONG_PAIRS), ...(Math.abs(s.pivot[0] - s.pivot[1]) > 1 ? [trap(s.pivot[1], SWAPPED('up', 'across'))] : [])] },
+  y: { check: 'Check the signs when you put x back into one of the two equations.', traps: [trap(s.midA[1], MID('A')), trap(s.midB[1], MID('B')), ...([s.midA[1], s.midB[1]].every((v) => Math.abs(v - wrongPairs(c)[1]) > 1) ? [trap(wrongPairs(c)[1], WRONG_PAIRS)] : []), ...(Math.abs(s.pivot[0] - s.pivot[1]) > 1 ? [trap(s.pivot[0], SWAPPED('across', 'up'))] : [])] },
 });
 
 const c21 = cases['M08-P021'], q1 = pivoted(c21);
@@ -337,7 +342,7 @@ export const items: readonly PivotProblem[] = [
     [whole('x', X_LABEL, q1.pivot[0]), whole('y', Y_LABEL, q1.pivot[1])],
     'Check that each centre line uses the two places of one mark. Then check the signs when you solve the pair.',
     `The centre lines are ${lineText(q1.lineA.line)} and ${lineText(q1.lineB.line)}. They cross at ${pt(q1.pivot)} mm.`,
-    pivotAdvice(q1), { id: 'M08-P021', layers: [] }),
+    pivotAdvice(q1, c21), { id: 'M08-P021', layers: [] }),
   question('M08-P022', 'LO1', `A wiper blade must go ${inLine(c22)}. Four pegs are suggested. Which one carries the blade, and how long is its arm to mark B?`,
     [pick('peg', 'The peg that carries the blade', Q2_ORDER.map((k) => [k, pt(q2pegs[k])] as const), q2right[0]!), mm('armB', 'Arm from that peg to mark B', q2.armB)],
     'Check each peg against both marks: it must be as far from A1 as from A2, and as far from B1 as from B2.',
@@ -353,14 +358,14 @@ export const items: readonly PivotProblem[] = [
     'Check the pivot first: it must be equally far from the two places of each mark.',
     `The pivot is at ${pt(q3.pivot)} mm. The arm to mark A is ${n(q3.armA, 1)} mm long, and the blade turns ${n(q3.size, 1)}° ${WAY_WORD[q3.way]}.`,
     { arm: { check: 'Check the pivot first. Then measure from the pivot to A1.', traps: [trap(q3.chordA, CHORD('A')), trap(q3.armB, OTHER_ARM('B'))] },
-      size: { check: 'Compare the direction from A to B in the two positions.', traps: [trap(180 - q3.size, SHORT_WAY), trap(q3.size / 2, HALF_TURN)] },
+      size: { check: 'Compare the direction from A to B in the two positions.', traps: [trap(180 - q3.size, SHORT_WAY), trap(q3.size / 2, HALF_TURN), trap(360 - q3.size, LONG_WAY)] },
       way: { check: WAY_BACK, options: { anticlockwise: WAY_BACK, clockwise: WAY_BACK } } },
     { id: 'M08-P023', layers: [] }),
   question('M08-P024', 'LO1', `A wiper blade must go ${inLine(c24)}. A sensor D is fixed to the blade. In position 1 it is at ${pt(c24.mark)}. Find the pivot. Then find where the sensor is in position 2.`,
     [whole('x', X_LABEL, q4.pivot[0]), whole('y', Y_LABEL, q4.pivot[1]), whole('markX', 'Sensor D in position 2, across (x)', q4mark[0]), whole('markY', 'Sensor D in position 2, up (y)', q4mark[1])],
     'Check the pivot first. Then turn the sensor about it through the same angle as the blade.',
     `The pivot is at ${pt(q4.pivot)} mm and the blade makes a quarter turn ${WAY_WORD[q4.way]}. The sensor stays ${n(Math.hypot(q4rel[0], q4rel[1]), 1)} mm from the pivot and ends at ${pt(q4mark)} mm.`,
-    { ...pivotAdvice(q4),
+    { ...pivotAdvice(q4, c24),
       markX: { check: 'The sensor turns about the pivot through the same angle as the blade, and stays the same distance from it.', traps: [trap(q4other[0], 'That turns the sensor the other way round the pivot. It turns the same way as the blade.'), trap(q4slid[0], 'That slides the sensor by the move of mark A. The blade turns, so each point makes its own move.')] },
       markY: { check: 'The sensor turns about the pivot through the same angle as the blade, and stays the same distance from it.', traps: [trap(q4other[1], 'That turns the sensor the other way round the pivot. It turns the same way as the blade.'), trap(q4slid[1], 'That slides the sensor by the move of mark A. The blade turns, so each point makes its own move.')] } },
     { id: 'M08-P024', layers: ['mark'] }),
@@ -381,7 +386,7 @@ export const items: readonly PivotProblem[] = [
   question('M08-P026', 'LO2', `A wiper blade must go ${inLine(c26)}. Its pivot is at ${pt(q6s.pivot)} and it turns ${n(q6s.size, 1)}° ${WAY_WORD[q6s.way]}. By mistake the wiper is mounted on a peg at ${pt(c26.peg)}. After the full turn, how far does each mark land from its target?`,
     [mm('d', 'Distance from the peg to the pivot (d)', q6.d), mm('miss', 'Miss at each mark', q6.miss)],
     'Check the distance from the peg to the pivot first. Then check which angle goes inside the sine.',
-    `The peg is ${n(q6.d, 1)} mm from the pivot. Each mark lands ${n(q6.miss, 1)} mm from its target: 2 × sin ${n(q6s.size / 2, 1)}° × ${n(q6.d, 1)}.`,
+    `The peg is ${n(q6.d, 2)} mm from the pivot. Each mark lands 2 × sin ${n(q6s.size / 2, 1)}° × ${n(q6.d, 2)} = ${n(q6.miss, 1)} mm from its target.`,
     { d: { check: `${PYTHAGORAS} Take them between the peg and the pivot.`, traps: [trap(sumGap(c26.peg, q6s.pivot), SUM)] },
       miss: { check: 'Check which angle goes inside the sine, and the number in front of it.', traps: [trap(q6.d, PEG_ERROR), trap(2 * sinWhole(q6s) * q6.d, WHOLE_ANGLE), trap(sinHalf(q6s) * q6.d, NO_TWO)] } },
     { id: 'M08-P026', layers: ['pivot', 'peg'] }),
@@ -405,7 +410,7 @@ export const items: readonly PivotProblem[] = [
 
 export const SOLVE_LEAD = 'Study each worked example. Then try its practice problem without looking. Nothing is saved.';
 export const ASSESSMENT_LEAD = 'Try every question. You can change an answer and check again as often as you like. Nothing is saved.';
-export const ASSESSMENT_NOTE = 'Give positions and lengths in millimetres and angles in degrees. Right and up are positive; left and down are negative.';
+export const ASSESSMENT_NOTE = 'Give positions and lengths in millimetres and angles in degrees. Right and up are positive; left and down are negative. Give the size of a turn the shorter way round, from 0° to 180°. A length is accepted within half a percent or half its last digit, whichever is wider.';
 export const FIGURE_NOTE = 'The givens, drawn to scale on 10 mm squares. The answer is left off.';
 /** Which objective each worked and practice problem serves; the assessment items carry their own. */
 export const learningMap = [

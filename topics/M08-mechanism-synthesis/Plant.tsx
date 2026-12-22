@@ -47,7 +47,7 @@ const Plant: PlantVisitComponent = () => {
     <h2>What is checked and what is not</h2>
     <ul className="pivot-status-list" data-testid="plant-status-list">
       <li>The landing points are the M08 model&rsquo;s: a rigid turn about the peg through the angle the two blade positions need. Unit tests check the pivot and every landing against an independent exact calculation (rational arithmetic, complex-number centre formula).</li>
-      <li>Case 1 (A1 (20, 0), B1 (20, 30), A2 (0, 20), B2 (&minus;30, 20) mm, pivot (0, 0), a quarter turn) is the course case. Case 2, the peg range, the half-millimetre tolerance, the setting and the sentences are proposals (chapter SSOT OI-04, OI-06, OI-08). Faculty review pending.</li>
+      <li>Case 1 (A1 (20, 0), B1 (20, 30), A2 (0, 20), B2 (&minus;30, 20) mm, pivot (0, 0), a quarter turn) is the course case. The wiper is a teaching model, not a real product. Case 2, the peg range, the half-millimetre tolerance, the setting and the sentences are proposals (chapter SSOT OI-04, OI-06, OI-08). Faculty review pending.</li>
       <li>The board is a teaching model drawn six times life size. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid arm and blade, positions only: no forces, speeds or collisions, and the sweep between the two positions is not designed here.</li>
       <li>Guided four-bar synthesis and the third position are not built (no validated cases).</li>
