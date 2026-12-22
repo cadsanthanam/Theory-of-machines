@@ -909,3 +909,18 @@ header("12. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the n
 for q in ORDER:
     d, where = WORST[q]
     out("    %-86s %.2e  (%s)" % (q, d, where))
+
+# ---------------------------------------------------------------- 13. query-domain ends (appended; earlier lines keep their numbers)
+header("13. QUERY-DOMAIN ENDS")
+m, k, c, x0, v0 = 2.5, 1000.0, 10.0, 0.020, 0.0
+xa, va = resp_a(m, k, c, x0, v0, 60.0)
+xb, vb = resp_b(m, k, c, x0, v0, 60.0)
+out("    preset c=10 at t=60 s: x=%s m v=%s m/s (route B x=%s m v=%s m/s); curve through the tops there %s m" %
+    (g(xa), g(va), g(xb), g(vb), g(x0 * math.exp(-under_props(m, k, c)[2] * 20.0 * 60.0))))
+c = 0.01
+wn, cc, z, wd, td, dec = under_props(m, k, c)
+nlast = math.floor(math.log(20.0) / dec)
+out("    preset c=0.01: z=%s delta=%s; last top 1 mm or more is top %d at t=%s s (> 60 s, so the band time is outside the query domain)" %
+    (g(z), g(dec), nlast, g(nlast * td)))
+xb60 = resp_b(m, k, c, x0, v0, 60.0)[0]
+out("    preset c=0.01 at t=60 s: x=%s m (route B %s m)" % (g(resp_a(m, k, c, x0, v0, 60.0)[0]), g(xb60)))

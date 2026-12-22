@@ -388,3 +388,8 @@ Ideal linear model m x'' + c x' + k x = 0. Not measurements. SI unless a unit is
     back-check of a measured case: damped period (C)                                       8.17e-14  (P002)
     critical furthest point: closed form / route C                                         1.27e-14  (P004)
     top height: x0 exp(-n delta) / route C                                                 2.57e-14  (P005 top 3)
+====================================================================================================
+13. QUERY-DOMAIN ENDS
+    preset c=10 at t=60 s: x=1.53638129113787e-54 m v=-5.50999726586406e-54 m/s (route B x=1.53638129112643e-54 m v=-5.50999726580376e-54 m/s); curve through the tops there 1.5335296147444e-54 m
+    preset c=0.01: z=0.0001 delta=0.000628318533859551; last top 1 mm or more is top 4767 at t=1497.59722545424 s (> 60 s, so the band time is outside the query domain)
+    preset c=0.01 at t=60 s: x=0.0176689888397575 m (route B 0.0176689888396253 m)
