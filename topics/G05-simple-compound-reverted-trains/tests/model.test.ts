@@ -63,6 +63,7 @@ describe('input rules of a train that have no chapter fixture', () => {
   it('a ring that is not larger than its pinion, in any stage', () => { for (const z of [20, 18]) refused(model.solveTrain(T([S(20, 40), S(20, z, ring)])), 'infeasible', 'ring-not-larger-than-pinion'); });
   it('a ring cannot be an idler, but it can end a simple train and its shaft can carry a second gear', () => {
     refused(model.solveTrain(T([S(20, 60, ring), S(60, 30, idler)])), 'infeasible', 'idler-is-ring');
+    refused(model.solveTrain(T([S(20, 60, ring), S(60, 90, { ...ring, ...idler })])), 'infeasible', 'idler-is-ring'); // a ring round a ring needs outside teeth too
     expect(solved(T([S(24, 18), S(18, 60, { ...ring, ...idler })]))).toMatchObject({ trainKind: 'simple', stagesShareCentreDistance: null });
     expect(solved(T([S(20, 60, ring), S(60, 30)])).trainKind).toBe('compound');
   });

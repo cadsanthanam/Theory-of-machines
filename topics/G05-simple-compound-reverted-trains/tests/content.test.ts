@@ -1,4 +1,6 @@
 // G05 written sections: every number against tests/content-reference.json (written without the model), the printed arithmetic, and the rules for questions.
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -8,10 +10,12 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import ref from './content-reference.json';
 import { CASES, DESIGNS, LIMITS, design, items, reachable, show, solved } from '../content';
 import type { CaseId } from '../content';
+import { figures as drawn } from '../Figures';
 import { lesson } from '../lesson';
 import { loopCanTurn } from '../model';
 import { metadata } from '../topic';
 
+const figures = drawn as Readonly<Record<string, ReactElement>> & { readonly loop: ReactElement };
 type Ref = { rpm: number; reverted: boolean; stages: object[]; n: number[]; a: number[]; r: number[]; e: number };
 const cases = ref.cases as Record<string, Ref>, all = [...solved, ...items], byId = (id: string) => all.find((p) => p.id === 'G05-' + id)!;
 const answers = (p: GearProblem) => p.fields.map((f) => (f.kind === 'choice' ? String(f.answer) : f.expected.toFixed(f.decimals)));
@@ -99,6 +103,31 @@ describe('questions and feedback', () => {
     const values = answers(p).map((x, k) => (k === i ? String(value) : x)), res = markAll(values, p.fields);
     expect(res.marks[i]).toBe('wrong'); expect(adviceFor(p, values, res)).toContain(says);
   });
+  // Wrong methods worked out here from the tooth counts of each problem, for every speed, train value and distance that is asked: none may be accepted.
+  it('no tolerance is wide enough to accept a wrong method', () => {
+    let tried = 0;
+    const refused = (p: GearProblem, i: number, value: number, method: string) => { const f = p.fields[i] as NumberField, values = answers(p).map((x, k) => (k === i ? String(value) : x)); expect(markAll(values, p.fields).marks[i], `${p.id} ${f.id}: ${method} gives ${value}, right is ${f.expected}`).toBe('wrong'); tried++; };
+    for (const p of asked) { const c = cases[{ T3: 'T3b' }[p.id.slice(4)] ?? p.id.slice(4)] as (Ref & { stages: { driver: number; driven: number; moduleMm: number; mesh: string }[] }) | undefined; if (!c) continue;
+      p.fields.forEach((f, i) => { if (f.kind !== 'number' || !/^(n\d|e|size|a\d)$/.test(f.id)) return;
+        if (f.id[0] === 'a') { const s = c.stages[Number(f.id[1]) - 1]!, [z1, z2, m] = [s.driver, s.driven, s.moduleMm]; for (const [method, v] of [['diameters', m * (z1 + z2)], ['no module', (z1 + z2) / 2], ['tooth sum', z1 + z2], ['subtracted', (m * (z2 - z1)) / 2], ['driven radius only', (m * z2) / 2], ['outside radii', (m * (z1 + z2 + 4)) / 2]] as const) refused(p, i, v, method); return; }
+        const k = f.id === 'e' || f.id === 'size' ? c.stages.length : Number(f.id[1]) - 1, used = c.stages.slice(0, k), q = used.map((s) => s.driver / s.driven), unit = f.id === 'e' ? 1 : c.rpm, sense = Math.sign(f.expected);
+        const all = q.reduce((x, y) => x * y, 1), wrong: [string, number][] = [['sign forgotten or added', -f.expected], ['all ratios inverted', sense * Math.abs(unit / all)], ['rounded ratios to one digit', sense * Math.abs(unit) * q.reduce((x, y) => x * Number(y.toFixed(1)), 1)]];
+        if (k > 1) { const sum = q.reduce((x, y) => x + y, 0), first = q[0]!, last = q.at(-1)!, rest = q.slice(1).reduce((x, y) => x * y, 1); wrong.push(['stages added', sense * Math.abs(unit) * sum], ['stages divided', sense * Math.abs(unit) * (first / rest)], ['last stage inverted the other way', sense * Math.abs(unit) * (rest / first)], ['first mesh only', sense * Math.abs(unit) * first], ['last mesh only', sense * Math.abs(unit) * last]);
+          if (!used.slice(1).every((s, j) => s.driver === used[j]!.driven)) wrong.push(['inner gears taken for idlers', sense * Math.abs(unit) * (used[0]!.driver / used.at(-1)!.driven)]); }
+        // Rounding 1/3 to 0.3 is a rounding slip only where it changes the figure; two methods that agree with the right method are not wrong methods here.
+        for (const [method, v] of wrong) if (Math.abs(v - f.expected) > 1e-9 * Math.abs(f.expected)) refused(p, i, v, method); }); }
+    expect(tried).toBeGreaterThan(80);
+  });
+  it('the sum of the ratios is named as a slip with either sign', () => {
+    const p = byId('P2'), at = (id: string, v: number) => { const i = p.fields.findIndex((f) => f.id === id), values = answers(p).map((x, k) => (k === i ? String(v) : x)); return adviceFor(p, values, markAll(values, p.fields)); };
+    for (const s of [1, -1]) { expect(at('e', s * (20 / 50 + 16 / 80))).toContain('were added'); expect(at('n3', s * 1000 * (20 / 50 + 16 / 80))).toContain('were added'); }
+  });
+  it('equal distances are said to allow the reverted layout, never to make a train reverted', () => {
+    const texts = [byId('W3'), byId('P3'), byId('T5')].flatMap((p) => [p.prompt, p.explanation, ...(p.methods?.[0]?.steps ?? [])]);
+    for (const t of texts) expect(t).not.toMatch(/train is reverted|only condition|brings the motion back/);
+    expect(texts.filter((t) => /can (lie|be reverted)/.test(t)).length).toBeGreaterThanOrEqual(5);
+  });
+  it('the loop figure and its caption leave the question open', () => { expect(renderToStaticMarkup(figures.loop)).toMatch(/which way\?/); expect(/<figcaption>(.*)<\/figcaption>/.exec(renderToStaticMarkup(figures.loop))![1]).not.toMatch(/both ways|cannot|lock/); });
   it('signed answers say which direction is positive', () => { for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.unit === 'rev/min') expect(f.label).toMatch(/anticlockwise positive|without a sign/); });
 });
 

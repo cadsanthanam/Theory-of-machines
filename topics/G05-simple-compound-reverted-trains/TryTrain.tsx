@@ -11,7 +11,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { Rig, boxOf } from './Rig';
 import {
   IDLERS_START, IDLER_GUESSES, MODULES, PAIR, SLOW, SPEED, START, TASKS, TEETH,
-  canRevert, checkNone, checkTrain, dataOf, describe, draftOf, fig, idlerSentence, layout, meshRows, nextFrame, ratio, read, rpmOf, setStage, setStageCount, shaftSentence, solvedOf, tidy, trainFigures, turnsText, withIdlers,
+  canRevert, checkNone, checkTrain, dataOf, describe, draftOf, fig, idlerSentence, layout, meshRows, nextFrame, ratio, read, rpmOf, setStage, setStageCount, shaftSentence, solvedOf, speedFig, tidy, trainFigures, turnsText, withIdlers,
 } from './view';
 import type { Direction, Draft, Guess, Settings, Speeder, StageDraft, Verdict } from './view';
 import './lab.css';
@@ -107,7 +107,7 @@ export function TryTrain() {
         {allSeen ? null : <Button tone="primary" disabled={!usable || !data} onClick={showNext} data-testid="g05-next">Show shaft {seen + 2}</Button>}{runButton}{resetButton}
         <span className="gear-note">{allSeen ? `Slow motion: ${Math.round(1 / SLOW)} times slower than real speed.` : 'Show every shaft first. Then you can run the train.'}</span>
       </div>
-      {data && seen > 0 ? <Table testId="g05-table" label="Table of meshes" head={['Mesh', 'ω of driven over driver', 'Product so far', 'Shaft', 'Speed']} rows={meshRows(s, data).slice(0, seen).map((r) => [r.mesh, r.ratio, r.product, r.shaft, r.speed])} /> : null}
+      {data && seen > 0 ? <Table testId="g05-table" label="Table of meshes" head={['Mesh', 'ω of driven over driver', 'Product so far', 'Shaft', 'Speed (rev/min)']} rows={meshRows(s, data).slice(0, seen).map((r) => [r.mesh, r.ratio, r.product, r.shaft, r.speed])} /> : null}
       <div className="gear-controls">{speedControl}</div>
       {draft.stages.map((_, i) => stageCard(i, false))}
       <details className="vel-more" data-testid="g05-layout"><summary>Change the stages and the layout</summary><div className="vel-more-body">
@@ -125,8 +125,8 @@ export function TryTrain() {
       {shown && data && plain ? <>
         <p className="vel-observation" role="status" data-testid="g05-says">{idlerSentence(plain, data, count - 1)}{idlerGuess && count > 1 ? ` You guessed: ${idlerGuess.toLowerCase()}.` : ''}</p>
         <Table testId="g05-compare" label="Table with and without idlers" head={['Train', 'ω_out/ω_in', 'Speed of the last gear', 'Speed of the idlers']} rows={[
-          [`Without an idler: ${s.stages[0]!.driver}, ${s.stages.at(-1)!.driven}`, ratio(plain.trainValue), fig(rpmOf(plain.omegaOut_rad_s), 1) + ' rev/min', 'none'],
-          ...(count > 1 ? [[`Now: ${[s.stages[0]!.driver, ...s.stages.map((g) => g.driven)].join(', ')}`, ratio(data.trainValue), fig(rpmOf(data.omegaOut_rad_s), 1) + ' rev/min', data.shaftSpeeds_rad_s.slice(1, -1).map((w) => fig(rpmOf(w), 1)).join(' and ') + ' rev/min']] : [])]} />
+          [`Without an idler: ${s.stages[0]!.driver}, ${s.stages.at(-1)!.driven}`, ratio(plain.trainValue), speedFig(rpmOf(plain.omegaOut_rad_s)) + ' rev/min', 'none'],
+          ...(count > 1 ? [[`Now: ${[s.stages[0]!.driver, ...s.stages.map((g) => g.driven)].join(', ')}`, ratio(data.trainValue), speedFig(rpmOf(data.omegaOut_rad_s)) + ' rev/min', data.shaftSpeeds_rad_s.slice(1, -1).map((w) => speedFig(rpmOf(w))).join(' and ') + ' rev/min']] : [])]} />
       </> : null}
       <Choice name="g05-idlers" legend="Number of idlers" options={[['0', 'None'], ['1', 'One'], ['2', 'Two']]} value={String(draft.stages.length - 1)} onPick={(n) => { if (usable) setIdlers(+n); }} />
       <div className="gear-controls">

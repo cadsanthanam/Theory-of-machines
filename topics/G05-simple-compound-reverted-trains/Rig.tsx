@@ -29,17 +29,21 @@ export function Rig({ at, width, u, turned = [], painted = false, senses, marked
   // Side view: one row for each plane of gears. The input shaft comes in from the top and the output shaft leaves at the bottom.
   const top = (PART.end * width) / 2 + 26 * u, bottom = box.y + box.height - 26 * u, row = (bottom - top) / at.planeCount, thick = Math.min(row * 0.56, 0.05 * width), rowY = (plane: number) => top + row * (plane + 0.5);
   const planesOf = (shaft: number) => at.gears.filter((g) => g.shaft === shaft).map((g) => g.plane), end = 6 * u;
+  // Arrows sit above the shaft. When the arrow would run into the one of the shaft before it, or the last shaft lies on the first, it sits below.
+  const arrowRadius = (k: number) => { const g = front(k); return Math.max(g.rimMm === undefined ? g.rootMm * 0.62 : (g.rootMm + g.rimMm) / 2, 20 * u); }, below: boolean[] = [];
+  for (const k of all) below.push((at.reverted && k === last) || (k > 0 && !below[k - 1] && at.gears.every((g) => g.rimMm === undefined || g.shaft !== k) && Math.abs(at.shaftX[k]! - at.shaftX[k - 1]!) < 0.8 * (arrowRadius(k) + arrowRadius(k - 1))));
+  // The pinion of a ring stops at the plate of the ring.
+  const drivesRing = (k: number) => at.gears.some((g) => g.rimMm !== undefined && g.shaft === k + 1);
   const body = { stroke: 'var(--text)', strokeWidth: 1.4 * u };
   return <>
     <rect x={box.x} y={box.y} width={box.width} height={box.height} fill="var(--stage)" />
     <GearStage gears={gears} u={u} pitchCircles>
-      {senses ? all.map((k) => { const g = front(k), r = g.rimMm === undefined ? g.rootMm * 0.62 : (g.rootMm + g.rimMm) / 2;
-        return senses[k] == null ? null : <TurnArrow key={k} centreMm={[at.shaftX[k]!, 0]} radiusMm={Math.max(r, 20 * u)} sense={senses[k]!} u={u} middleRad={at.reverted && k === last ? -Math.PI / 2 : Math.PI / 2} colour={k === 0 ? 'var(--moving)' : 'var(--output)'} />; }) : null}
+      {senses ? all.map((k) => senses[k] == null ? null : <TurnArrow key={k} centreMm={[at.shaftX[k]!, 0]} radiusMm={arrowRadius(k)} sense={senses[k]!} u={u} middleRad={below[k] ? -Math.PI / 2 : Math.PI / 2} colour={k === 0 ? 'var(--moving)' : 'var(--output)'} />) : null}
       {labelGroups(at.shaftX, all, 24 * u).map((b) => <StageBadge key={b.text} atMm={[b.x, 0]} text={b.text} u={u} />)}
     </GearStage>
     <g data-view="side">
       <line x1={box.x} x2={box.x + box.width} y1={(PART.end * width) / 2} y2={(PART.end * width) / 2} stroke="var(--border)" strokeWidth={u} />
-      {all.map((k) => { const p = planesOf(k); return <line key={k} data-shaft={k + 1} x1={at.shaftX[k]} x2={at.shaftX[k]} y1={k === last ? rowY(Math.min(...p)) : k === 0 ? top - 8 * u : rowY(Math.min(...p)) - thick / 2 - end} y2={k === last ? bottom + 8 * u : rowY(Math.max(...p)) + thick / 2 + end} stroke="var(--text)" strokeWidth={5 * u} strokeLinecap="round" />; })}
+      {all.map((k) => { const p = planesOf(k); return <line key={k} data-shaft={k + 1} x1={at.shaftX[k]} x2={at.shaftX[k]} y1={k === last ? rowY(Math.min(...p)) : k === 0 ? top - 8 * u : rowY(Math.min(...p)) - thick / 2 - end} y2={k === last ? bottom + 8 * u : rowY(Math.max(...p)) + (drivesRing(k) ? 0 : thick / 2 + end)} stroke="var(--text)" strokeWidth={5 * u} strokeLinecap="round" />; })}
       {backToFront(at).map((g) => { const y = rowY(g.plane) - thick / 2, fill = isMarked(g) ? 'var(--accent-soft)' : 'var(--surface)', stroke = isMarked(g) ? { stroke: 'var(--accent)', strokeWidth: 2.4 * u } : body;
         // A ring is cut open: its rim on both sides, and the plate behind that joins it to its shaft.
         return g.rimMm === undefined ? <rect key={g.id} data-side={g.id} x={g.xMm - g.tipMm} y={y} width={2 * g.tipMm} height={thick} fill={fill} {...stroke} />

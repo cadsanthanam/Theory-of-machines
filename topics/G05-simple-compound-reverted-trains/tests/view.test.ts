@@ -17,12 +17,17 @@ const INNER = settingsOf(fixture('G05-F9')), REVERTED = settingsOf(fixture('G05-
 describe('printed figures equal the chapter fixtures, rounded', () => {
   it.each(cases.filter((c) => c.expected.status === 'valid').map((c) => [c.id, c] as const))('%s', (_, c) => {
     const s = settingsOf(c), o = c.expected.outputs, rows = view.meshRows(s, view.dataOf(s)), figures = view.trainFigures(view.solvedOf(s)).map((r) => r[1]);
-    expect(rows.map((r) => r.speed)).toEqual(o.shaftSpeeds_rad_s.slice(1).map((w) => signed((w * 30) / Math.PI, 1) + ' rev/min'));
+    expect(rows.map((r) => r.speed)).toEqual(o.shaftSpeeds_rad_s.slice(1).map((w) => signed((w * 30) / Math.PI, 1)));
     expect(rows.at(-1)!.product).toBe(figures[0]); expect(Math.abs(Number(figures[0]!.replace('−', '-')) - o.trainValue)).toBeLessThanOrEqual(5e-4 * Math.abs(o.trainValue));
     expect(figures.slice(2, 2 + s.stages.length)).toEqual(o.centreDistances_m.map((a) => (a * 1000).toFixed(2) + ' mm'));
   });
-  it('the start train is the chapter train and prints −420.0 and 120.0 rev/min', () => { expect(START).toEqual(settingsOf(fixture('G05-F3'))); expect(view.meshRows(START, view.dataOf(START)).map((r) => [r.mesh, r.ratio, r.product, r.speed])).toEqual([['18 → 54', '−0.3333', '−0.3333', '−420.0 rev/min'], ['20 → 70', '−0.2857', '0.09524', '120.0 rev/min']]); });
+  it('the start train is the chapter train and prints −420.0 and 120.0 rev/min', () => { expect(START).toEqual(settingsOf(fixture('G05-F3'))); expect(view.meshRows(START, view.dataOf(START)).map((r) => [r.mesh, r.ratio, r.product, r.speed])).toEqual([['18 → 54', '−0.3333', '−0.3333', '−420.0'], ['20 → 70', '−0.2857', '0.09524', '120.0']]); });
   it('four significant figures, a true minus sign, and no minus zero', () => { expect([0.4, -0.08, 0.004629, 1, 12.5, 0].map(view.ratio)).toEqual(['0.4000', '−0.08000', '0.004629', '1.000', '12.50', '0.000']); expect(view.fig(-0.004, 2)).toBe('0.00'); });
+  it('a slow shaft that turns is never printed as 0.0, and a shaft at rest is', () => {
+    const slow: Settings = { rpm: 1, reverted: false, stages: [stage(12, 100, 1), stage(12, 100, 1), stage(12, 100, 1)] }, d = view.dataOf(slow); // 0.12, 0.0144 and 0.001728 of 1 rev/min
+    expect(view.meshRows(slow, d).map((r) => r.speed)).toEqual(['−0.12', '0.014', '−0.0017']); expect(view.trainFigures(view.solvedOf(slow))[1]![1]).toBe('−0.0017 rev/min');
+    expect(view.shaftSentence(slow, d, 1, { pace: null, way: null })).toContain('anticlockwise at 0.014 rev/min'); expect([0, 1, -1.26, 0.5].map(view.speedFig)).toEqual(['0.0', '1.0', '−1.3', '0.50']);
+  });
   it('stages that do not line up give both distances and no speed', () => {
     const r = view.solvedOf(MISS); expect(r.data).toBeNull(); expect(r.centresMm.map((a) => a.toFixed(2))).toEqual(['120.00', '135.00']);
     expect(view.trainFigures(r).map((f) => f[1])).toEqual([view.NOT_DEFINED, view.NOT_DEFINED, '120.00 mm', '135.00 mm']); expect(() => view.dataOf(MISS)).toThrow();
@@ -39,7 +44,7 @@ describe('typed values', () => {
   it('speed', () => { expect(view.read({ ...d, rpm: '3001' }).errors).toEqual({ rpm: 'Use from −3000 to 3000 rev/min.' }); expect(view.read({ ...d, rpm: 'fast' }).errors).toEqual({ rpm: 'Enter the speed as a number.' }); });
   it('a ring that is too small, and a ring used as an idler, give no train and say why', () => {
     expect(view.read(at(1, { mesh: 'internal', driven: '20' }))).toMatchObject({ solved: null, errors: {}, message: 'The ring must have more teeth than the gear inside it.' });
-    expect(view.read(view.setStage(at(0, { mesh: 'internal' }), 1, { idler: true }))).toMatchObject({ solved: null, message: expect.stringContaining('cannot drive the next gear as an idler') });
+    expect(view.read(view.setStage(at(0, { mesh: 'internal' }), 1, { idler: true }))).toMatchObject({ solved: null, message: expect.stringContaining('the ring cannot be an idler here') });
   });
   it('an idler takes the teeth and the module of the gear before it, also when they change, and a bad idler is reported once', () => {
     const one = at(1, { idler: true }); expect(one.stages[1]).toMatchObject({ driver: '54', moduleMm: 3 });
@@ -105,6 +110,11 @@ describe('design tasks against the independent search', () => {
     expect(check(eight, [20, 64, 24, 60])).toEqual({ right: true, text: 'Right. 20/64 × 24/60 = 1/8, and both stages need 105.00 mm. Your train is one of 12 answers within these limits.' });
     expect(check(eight, [18, 54, 18, 54]).text).toBe('Not yet. The train value is 0.1111, not 0.1250.'); expect(check(eight, [18, 54, 24, 64]).text).toContain('Stage 1 needs 90.00 mm');
     expect(check(eight, [16, 64, 27, 54]).text).toContain('Stage'); expect(check(eight, [15, 60, 25, 50])).toEqual({ right: false, text: 'Not yet. 15 teeth: outside the limits of 18 to 90. The train value is right.' }); expect(view.checkNone(eight).right).toBe(false);
+  });
+  it('a train that misses the target by less than the printed digits is told so in words', () => {
+    // 27/82 × 30/79 = 810/6478 = 0.125039, a reverted train within the limits. Four figures would read "0.1250, not 0.1250".
+    expect(check(eight, [27, 82, 30, 79]).text).toBe('Not yet. The train value is 0.125039. That is close to 1/8, but not equal to it.');
+    for (let a = 18; a <= 72; a++) for (let c = 18; c <= 72; c++) for (const S of [100, 109, 111]) { if (S - a > 90 || S - c > 90 || S - a < 18 || S - c < 18) continue; const [, shown, want] = /value is (\S+), not (\S+)\.$/.exec(check(eight, [a, S - a, c, S - c]).text) ?? []; if (shown) expect(shown).not.toBe(want); }
   });
   it('task 3 has no answer, and the reason given is true', () => { expect(content.tasks.value31).toBe(0); expect(view.checkNone(none)).toEqual({ right: true, text: 'Right. No whole tooth counts from 12 to 60 give 1/31. The smallest value of two stages is 12/60 × 12/60 = 1/25, and 1/31 is smaller still.' }); expect(check(none, [12, 60, 12, 60]).right).toBe(false); });
   it('no task starts with its answer', () => { for (const t of view.TASKS) expect(view.checkTrain(t, view.solvedOf(t.start)).right).toBe(false); });
