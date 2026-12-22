@@ -19,7 +19,11 @@ if(mode==='preview'&&!registry.includes('M01-links-joints/topic'))throw new Erro
 writeThirdPartyNotices(resolve(root,'third-party-notices.txt'));
 writeFileSync(resolve(root,'robots.txt'),'User-agent: *\nDisallow: /\n');
 // Review-preview hosting headers (read by Cloudflare static assets; ignored by GitHub Pages). Preview mode only; production mode emits none.
-const reviewHeaders='/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n';
+// The security policy is master D2's, report-only: the browser reports what the policy would stop and stops nothing (decision card OW-06). KaTeX draws nothing
+// in the app today, so there is no style allowance. Files in assets/ carry a fingerprint in their name, so browsers may keep them for a year (OW-27);
+// everything else keeps the host's default, which is to ask again on every visit. scripts/serve-build.mjs sends the lines of this file too.
+const contentPolicy="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; connect-src 'self'";
+const reviewHeaders='/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Content-Security-Policy-Report-Only: '+contentPolicy+'\n/assets/*\n  Cache-Control: public, max-age=31556952, immutable\n';
 if(mode==='preview')writeFileSync(resolve(root,'_headers'),reviewHeaders);
 const legacy={'index.html':'fbc65bfb84c42061442aae4863b4b85ed31910f4','style.css':'d82192e5dab4f6fc1549a4c42aeac1f225e81c89','app.js':'a1cb4a76d46499ca4d487d258ef6a71c038772f9'};
 if(mode==='preview'){
