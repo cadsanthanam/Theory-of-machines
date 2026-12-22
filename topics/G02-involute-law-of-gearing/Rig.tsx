@@ -4,6 +4,7 @@ import { halo } from '../../src/shared/kinematics/ArrowKit';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { GearOutline } from '../../src/shared/gears/GearOutline';
 import { MeshBench } from '../../src/shared/gears/MeshBench';
+import { isSmall, pitchBadgeMm, touchesDisc } from '../../src/shared/gears/benchLabels';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import type { Box, Layout, StringView } from './view';
 
@@ -54,12 +55,12 @@ interface Label { readonly text: string; readonly spots: readonly Vec[] }
 interface Block { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
 const halfWidth = (text: string) => text.length * 3.9 + 1;
 const around = ([x, y]: Vec, r: number): Block => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
-/** Puts each label in its first free place inside the stage. A label with no free place is left out. */
-function placeLabels(labels: readonly Label[], marks: readonly Block[], width: number, height: number): { text: string; at: Vec }[] {
+/** Puts each label in its first free place inside the stage, off the marks and off a small gear. A label with no free place is left out. */
+function placeLabels(labels: readonly Label[], marks: readonly Block[], small: readonly { readonly at: Vec; readonly r: number }[], width: number, height: number): { text: string; at: Vec }[] {
   const taken = [...marks], placed: { text: string; at: Vec }[] = [];
   for (const { text, spots } of labels) for (const at of spots) {
     const b: Block = { x0: at[0] - halfWidth(text), x1: at[0] + halfWidth(text), y0: at[1] - 11, y1: at[1] + 4 };
-    if (b.x0 < 2 || b.x1 > width - 2 || b.y0 < 2 || b.y1 > height - 2 || taken.some((t) => b.x0 < t.x1 && t.x0 < b.x1 && b.y0 < t.y1 && t.y0 < b.y1)) continue;
+    if (b.x0 < 2 || b.x1 > width - 2 || b.y0 < 2 || b.y1 > height - 2 || taken.some((t) => b.x0 < t.x1 && t.x0 < b.x1 && b.y0 < t.y1 && t.y0 < b.y1) || small.some((g) => touchesDisc(b, g.at, g.r))) continue;
     taken.push(b); placed.push({ text, at }); break;
   }
   return placed;
@@ -99,8 +100,9 @@ export function MeshRig({ at, box, u, angles, contactMm, push, base = true, tip 
     ...(inside(l.n1Mm) ? [{ text: 'N1', spots: beside(px(l.n1Mm), 'N1', -1, low) }] : []), ...(inside(l.n2Mm) ? [{ text: 'N2', spots: beside(px(l.n2Mm), 'N2', 1, high) }] : []),
     ...(close ? [{ text: 'first contact', spots: beside(px(l.firstContactMm), 'first contact', 1, low) }, { text: 'last contact', spots: beside(px(l.lastContactMm), 'last contact', -1, high) }] : []),
   ];
-  const marks = [around(P, 5), around([P[0], P[1] - 18], 10), ...[l.n1Mm, l.n2Mm, ...(close ? [l.firstContactMm, l.lastContactMm] : [])].map((p) => around(px(p), 5))];
-  const placed = placeLabels(labels, marks, width, height);
+  const badge = px(pitchBadgeMm({ gear1: at.gear1, gear2: at.gear2, u, pitchPointMm: at.pitchPointMm, lineOfAction: line ? l : undefined })), small = [at.gear1, at.gear2].filter((g) => isSmall(g, u)).map((g) => ({ at: px(g.centreMm), r: g.tipMm / u }));
+  const marks = [around(P, 5), around(badge, 10), ...[l.n1Mm, l.n2Mm, ...(close ? [l.firstContactMm, l.lastContactMm] : [])].map((p) => around(px(p), 5))];
+  const placed = placeLabels(labels, marks, small, width, height);
   return <>
     <Ground box={box} />
     <MeshBench u={u} show={{ ...HIDE, baseCircles: base, tipCircles: tip, pitchPoint, lineOfAction: line }} pitchPointMm={at.pitchPointMm} lineOfAction={l} {...(contactMm ? { contactPointsMm: [contactMm] } : {})}

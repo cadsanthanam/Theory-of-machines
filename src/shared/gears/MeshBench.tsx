@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Vec } from '../kinematics/arrows';
 import { GearOutline } from './GearOutline';
+import { pitchBadgeMm } from './benchLabels';
 
 export interface BenchGear {
   readonly outlineMm: readonly Vec[];
@@ -39,6 +40,8 @@ export function MeshBench({ gear1, gear2, u, show, pitchPointMm, lineOfAction, c
   const gear = (g: BenchGear) => <GearOutline outlineMm={g.outlineMm} centreMm={g.centreMm} angleRad={g.angleRad} u={u}
     {...(g.paintedTooth ? { paintedTooth: true } : {})} {...(g.highlight ? { highlight: true } : {})} {...(g.label ? { label: g.label } : {})} {...(g.rimMm ? { rimMm: g.rimMm } : {})}
     circles={{ ...(show.pitchCircles ? { pitchMm: g.pitchMm } : {}), ...(show.baseCircles ? { baseMm: g.baseMm } : {}), ...(show.tipCircles ? { tipMm: g.tipMm } : {}), ...(show.rootCircles ? { rootMm: g.rootMm } : {}) }} />;
+  // The badge moves off P's upper side only where it would stand on something. A line joins it to P when it is further away.
+  const badge = show.pitchPoint && pitchPointMm ? pitchBadgeMm({ gear1, gear2, u, pitchPointMm, lineOfAction: show.lineOfAction ? lineOfAction : undefined }) : null;
   return <g data-rig="mesh">
     {gear(gear2)}{gear(gear1)}
     <line {...line(gear1.centreMm, gear2.centreMm)} stroke="var(--ground)" strokeWidth={1.2 * u} strokeDasharray={`${10 * u} ${3 * u} ${2 * u} ${3 * u}`} data-line="centres" />
@@ -47,10 +50,11 @@ export function MeshBench({ gear1, gear2, u, show, pitchPointMm, lineOfAction, c
       {lineOfAction.firstContactMm && lineOfAction.lastContactMm ? <line {...line(lineOfAction.firstContactMm, lineOfAction.lastContactMm)} stroke="var(--coupler)" strokeWidth={4.5 * u} data-line="contact" /> : null}
     </g> : null}
     {contactPointsMm.map((p, i) => <circle key={i} cx={p[0]} cy={-p[1]} r={4.5 * u} fill="var(--marker)" stroke="var(--surface)" strokeWidth={1.2 * u} data-contact={i} />)}
-    {show.pitchPoint && pitchPointMm ? <g data-pitch-point="true">
+    {badge && pitchPointMm ? <g data-pitch-point="true">
+      {Math.hypot(badge[0] - pitchPointMm[0], badge[1] - pitchPointMm[1]) > 20 * u ? <line {...line(pitchPointMm, badge)} stroke="var(--accent)" strokeWidth={1.4 * u} data-leader="P" /> : null}
       <circle cx={pitchPointMm[0]} cy={-pitchPointMm[1]} r={4.5 * u} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4 * u} />
-      <circle cx={pitchPointMm[0]} cy={-pitchPointMm[1] - 18 * u} r={9 * u} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4 * u} />
-      <text x={pitchPointMm[0]} y={-pitchPointMm[1] - 13.5 * u} fontSize={13 * u} fontWeight={700} textAnchor="middle" style={{ fill: 'var(--on-accent)' }}>P</text>
+      <circle cx={badge[0]} cy={-badge[1]} r={9 * u} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4 * u} />
+      <text x={badge[0]} y={-badge[1] + 4.5 * u} fontSize={13 * u} fontWeight={700} textAnchor="middle" style={{ fill: 'var(--on-accent)' }}>P</text>
     </g> : null}
     {children}
   </g>;

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { halo } from '../../src/shared/kinematics/ArrowKit';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { MeshBench } from '../../src/shared/gears/MeshBench';
+import { gearNameMm, pitchBadgeMm } from '../../src/shared/gears/benchLabels';
 import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { CLOSE, fig } from './view';
@@ -42,8 +43,13 @@ export function MeshRig({ at, box, u, angles, contactsMm = [], followed = 0, bas
   const { line: l, sense } = at, inside = ([x, y]: Vec) => x > box.x + 26 * u && x < box.x + box.width - 26 * u && -y > box.y + 22 * u && -y < box.y + box.height - 22 * u;
   const close = box.width < (CLOSE + 0.5) * at.moduleMm, up = sense > 0, main = contactsMm[followed];
   const [first, last] = box.width < 420 * u ? ['first', 'last'] : ['first contact', 'last contact']; // a phone has no room for the long names
-  // The mark of P stands just above P. A label at that height keeps clear of it, and every label stays inside the stage.
-  const beside = ([x, y]: Vec, side: 1 | -1): Vec => [y > 0 && y < 48 * u ? side * Math.max(side * x, side * at.pitchPointMm[0]) : x, Math.min(-box.y - 18 * u, Math.max(-box.y - box.height + 18 * u, y))];
+  // A label at the height of the badge of P goes past it, and every label stays inside the stage.
+  const badge = pitchPoint ? pitchBadgeMm({ gear1: at.gear1, gear2: at.gear2, u, pitchPointMm: at.pitchPointMm, lineOfAction: line ? l : undefined }) : null;
+  const beside = ([x, y]: Vec, side: 1 | -1, drop: number): Vec => {
+    const inY = Math.min(-box.y - 18 * u, Math.max(-box.y - box.height + 18 * u, y)), meets = badge && Math.abs(inY - (drop - 4) * u - badge[1]) < 20 * u;
+    return [meets ? side * Math.max(side * x, side * badge[0]) : x, inY];
+  };
+  const stage = { x0: box.x, x1: box.x + box.width, y0: -box.y - box.height, y1: -box.y };
   // The line of action runs from one corner to the opposite one. The names of the gears go into the two free corners.
   const top = -box.y - 20 * u, low = -(box.y + box.height) + 14 * u, corner1: Vec = [box.x + 10 * u, up ? top : low], corner2: Vec = [box.x + box.width - 10 * u, up ? low : top];
   const head = (x: number, y: number) => <path d={`M${x - 5 * u} ${-y + (up ? 0 : -8) * u}h${10 * u}l${-5 * u} ${(up ? -9 : 9) * u}Z`} />;
@@ -54,14 +60,14 @@ export function MeshRig({ at, box, u, angles, contactsMm = [], followed = 0, bas
         {inside(l.n1Mm) ? <><Dot at={l.n1Mm} u={u} /><Letter at={l.n1Mm} dx={-16} dy={up ? 14 : -4} u={u}>N1</Letter></> : null}
         {inside(l.n2Mm) ? <><Dot at={l.n2Mm} u={u} /><Letter at={l.n2Mm} dx={18} dy={up ? -6 : 16} u={u}>N2</Letter></> : null}
         {/* a contact that is cut at N1 or N2 has no first or last contact there, so the name of the point is enough */}
-        {same(l.firstContactMm, l.n1Mm) ? null : <Letter at={beside(l.firstContactMm, 1)} dx={12} dy={up ? 13 : -4} u={u} anchor="start">{first}</Letter>}
-        {same(l.lastContactMm, l.n2Mm) ? null : <Letter at={beside(l.lastContactMm, -1)} dx={-12} dy={up ? -4 : 13} u={u} anchor="end">{last}</Letter>}
+        {same(l.firstContactMm, l.n1Mm) ? null : <Letter at={beside(l.firstContactMm, 1, up ? 13 : -4)} dx={12} dy={up ? 13 : -4} u={u} anchor="start">{first}</Letter>}
+        {same(l.lastContactMm, l.n2Mm) ? null : <Letter at={beside(l.lastContactMm, -1, up ? -4 : 13)} dx={-12} dy={up ? -4 : 13} u={u} anchor="end">{last}</Letter>}
       </> : null}
       {close ? <>
         <Letter at={corner1} dx={moving ? 12 : 0} u={u} anchor="start">Driver</Letter><Letter at={corner2} dx={moving ? -12 : 0} u={u} anchor="end">Driven</Letter>
         {moving ? <g data-testid="g03-way" data-way={up ? 'up' : 'down'} fill="var(--marker)" aria-hidden="true">{head(corner1[0] + 2 * u, corner1[1])}{head(corner2[0] - 2 * u, corner2[1])}</g> : null}
       </> : <>
-        <Letter at={at.gear1.centreMm} dy={24} u={u}>Driver</Letter><Letter at={at.gear2.centreMm} dy={24} u={u}>Driven</Letter>
+        <Letter at={gearNameMm('Driver', at.gear1, at.gear2, stage, u, badge)} u={u}>Driver</Letter><Letter at={gearNameMm('Driven', at.gear2, at.gear1, stage, u, badge)} u={u}>Driven</Letter>
         {moving ? <><TurnArrow centreMm={at.gear1.centreMm} radiusMm={at.gear1.rootMm * 0.66} sense={sense} u={u} middleRad={Math.PI / 2} /><TurnArrow centreMm={at.gear2.centreMm} radiusMm={at.gear2.rootMm * 0.66} sense={-sense} u={u} middleRad={Math.PI / 2} colour="var(--output)" /></> : null}
       </>}
     </> : null}

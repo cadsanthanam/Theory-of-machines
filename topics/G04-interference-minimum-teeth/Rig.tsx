@@ -5,6 +5,7 @@ import { halo } from '../../src/shared/kinematics/ArrowKit';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { GearOutline } from '../../src/shared/gears/GearOutline';
 import { MeshBench } from '../../src/shared/gears/MeshBench';
+import { isSmall, pitchBadgeMm, touchesDisc } from '../../src/shared/gears/benchLabels';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { boxOf } from './view';
 import type { Box, Layout } from './view';
@@ -27,11 +28,12 @@ interface Label { readonly text: string; readonly spots: readonly Vec[]; /** Tri
 interface Block { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
 const halfWidth = (text: string) => text.length * 3.9 + 1;
 const around = ([x, y]: Vec, r: number): Block => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
-function placeLabels(labels: readonly Label[], marks: readonly Block[], width: number, height: number): { text: string; at: Vec }[] {
+/** Puts each label in its first free place inside the stage, off the marks and off a small gear. A label with no free place is left out. */
+function placeLabels(labels: readonly Label[], marks: readonly Block[], small: readonly { readonly at: Vec; readonly r: number }[], width: number, height: number): { text: string; at: Vec }[] {
   const taken = [...marks], placed: { text: string; at: Vec }[] = [];
   const put = ({ text, spots, short }: Label): void => { for (const at of spots) {
     const b: Block = { x0: at[0] - halfWidth(text), x1: at[0] + halfWidth(text), y0: at[1] - 11, y1: at[1] + 4 };
-    if (b.x0 < 2 || b.x1 > width - 2 || b.y0 < 2 || b.y1 > height - 2 || taken.some((t) => b.x0 < t.x1 && t.x0 < b.x1 && b.y0 < t.y1 && t.y0 < b.y1)) continue;
+    if (b.x0 < 2 || b.x1 > width - 2 || b.y0 < 2 || b.y1 > height - 2 || taken.some((t) => b.x0 < t.x1 && t.x0 < b.x1 && b.y0 < t.y1 && t.y0 < b.y1) || small.some((g) => touchesDisc(b, g.at, g.r))) continue;
     taken.push(b); placed.push({ text, at }); return;
   }
   if (short) put(short); };
@@ -68,7 +70,10 @@ export function MeshRig({ at, box, u, base = true, tip = true, tips = true, chil
     ...(inside(n1Mm) ? [{ text: 'N1', spots: beside(px(n1Mm), 'N1', -1, low) }] : []), ...(second && inside(n2Mm) ? [{ text: 'N2', spots: beside(px(n2Mm), 'N2', 1, high) }] : []),
     ...(close ? marks.map((t) => { const first = t.atMm[1] < at.pitchPointMm[1], named = (text: string): Label => ({ text, spots: beside(px(t.atMm), text, first ? 1 : -1, first ? low : high) }), plain = named(`${t.of} tip`); return t.past ? { ...named(`${t.of} tip, too far`), short: plain } : plain; }) : []),
   ];
-  const blocks = [around(P, 5), around([P[0], P[1] - 18], 10), ...[n1Mm, ...(second ? [n2Mm] : []), ...(close ? marks.filter((t) => !t.past).map((t) => t.atMm) : [])].map((p) => around(px(p), 5)), ...(close ? marks.filter((t) => t.past).map((t) => around(px(t.atMm), 9)) : [])];
+  // The shared bench places the badge of P for a pair. The drawing with a rack has its own badge, straight above P.
+  const badge: Vec = at.gear2 ? px(pitchBadgeMm({ gear1: at.gear1, gear2: at.gear2, u, pitchPointMm: at.pitchPointMm, lineOfAction: { n1Mm, n2Mm, firstContactMm: at.usedMm[0], lastContactMm: at.usedMm[1] } })) : [P[0], P[1] - 18];
+  const small = (at.gear2 ? [at.gear1, at.gear2] : []).filter((g) => isSmall(g, u)).map((g) => ({ at: px(g.centreMm), r: g.tipMm / u }));
+  const blocks = [around(P, 5), around(badge, 10), ...[n1Mm, ...(second ? [n2Mm] : []), ...(close ? marks.filter((t) => !t.past).map((t) => t.atMm) : [])].map((p) => around(px(p), 5)), ...(close ? marks.filter((t) => t.past).map((t) => around(px(t.atMm), 9)) : [])];
   const over = <>
     {marks.filter((t) => t.past).map((t) => <g key={t.of} data-testid="g04-past" data-of={t.of}>
       <line {...ends(t.limitMm, t.atMm)} stroke="var(--surface)" strokeWidth={8 * u} /><line {...ends(t.limitMm, t.atMm)} stroke="var(--error)" strokeWidth={6 * u} strokeDasharray={`${3 * u} ${2 * u}`} />
@@ -76,7 +81,7 @@ export function MeshRig({ at, box, u, base = true, tip = true, tips = true, chil
     {close ? marks.map((t) => <g key={t.of} data-tip={t.of} data-past={t.past}><Dot at={t.atMm} u={u} colour={t.past ? 'var(--error)' : 'var(--coupler)'} />{t.past ? <circle cx={t.atMm[0]} cy={-t.atMm[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={2.5 * u} /> : null}</g>) : null}
     {/* N1 and N2 come last: when a tip is only just past one, the point stays visible inside the red ring. */}
     {inside(n1Mm) ? <Dot at={n1Mm} u={u} /> : null}{second && inside(n2Mm) ? <Dot at={n2Mm} u={u} /> : null}
-    {placeLabels(labels, blocks, width, height).map(({ text, at: [x, y] }) => <Letter key={text} at={[box.x + x * u, -(box.y + y * u)]} u={u}>{text}</Letter>)}
+    {placeLabels(labels, blocks, small, width, height).map(({ text, at: [x, y] }) => <Letter key={text} at={[box.x + x * u, -(box.y + y * u)]} u={u}>{text}</Letter>)}
     {children}
   </>;
   if (at.gear2) return <MeshBench u={u} show={{ ...HIDE, baseCircles: base, tipCircles: tip, pitchPoint: true, lineOfAction: true }} pitchPointMm={at.pitchPointMm} lineOfAction={{ n1Mm, n2Mm, firstContactMm: at.usedMm[0], lastContactMm: at.usedMm[1] }}
