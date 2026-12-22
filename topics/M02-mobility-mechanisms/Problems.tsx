@@ -68,7 +68,7 @@ function Answerable({ p, onResult }: { p: MobilityProblem; onResult?: () => void
       {p.kind === 'practice' && res !== null && !res.anyEmpty && <Button onClick={() => { keep(p.id, { solution: true }); setSolution(true); }} aria-pressed={solution} data-testid="mob-solution-button">Show the solution</Button>}
     </div>
     {hint && mayHint && <p className="mob-hint" data-testid="mob-hint">{p.hint}</p>}
-    <p className="mob-result" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? `Right. ${p.explanation}` : adviceFor(p, res)}</p>
+    <p className="mob-feedback" role="status" data-testid="mob-result">{!res ? '' : res.allRight ? `Right. ${p.explanation}` : adviceFor(p, res)}</p>
     {solution && p.kind === 'practice' && !res?.allRight && <p className="mob-solution" data-testid="mob-solution">{p.explanation}</p>}
   </>;
 }
@@ -102,7 +102,7 @@ export function AssessmentSection() {
   return <div className="mob-page" data-testid="mob-assessment">
     <h2>Check your understanding</h2>
     <p className="mob-lead">{ASSESSMENT_LEAD}</p>
-    <p className="mob-count" role="status" data-testid="mob-count">{right.length} of {items.length} right so far</p>
+    <p className="mob-tally" role="status" data-testid="mob-count">{right.length} of {items.length} right so far</p>
     <div className="mob-navigator">
       <nav aria-label="Assessment questions" className="mob-question-grid">{items.map((q, i) => <Button key={q.id} tone={i === at ? 'primary' : 'secondary'} aria-current={i === at ? 'step' : undefined} aria-label={`Question ${i + 1}${isRight(q) ? ', right' : draftOf(q.id).res ? ', tried' : ''}`} onClick={() => go(i)}>{i + 1}{isRight(q) ? ' ✓' : ''}</Button>)}</nav>
       <div className="mob-actions"><Button disabled={at === 0} onClick={() => go(at - 1)}>Previous question</Button><Button disabled={at === items.length - 1} onClick={() => go(at + 1)}>Next question</Button></div>

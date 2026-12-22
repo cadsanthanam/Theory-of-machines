@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import reference from './content-reference.json';
 import { FIELD_HELP, items, solved } from '../content';
@@ -174,5 +175,21 @@ describe('M02 lesson drawings', () => {
   it('every problem and every figure of the reading text has a drawing', () => {
     for (const id of [...all.map((p) => p.caseId), overview.figure.caseId, ...concepts.flatMap((c) => (c.figure ? [c.figure.caseId] : []))]) expect(() => sketchFor(id), id).not.toThrow();
     expect(() => sketchFor('F99')).toThrow();
+  });
+});
+
+describe('M02 styles of the written sections', () => {
+  const css = readFileSync('topics/M02-mobility-mechanisms/lesson.css', 'utf8').replace(/\r\n/g, '\n');
+  const block = css.slice(css.indexOf('/* ---- Written sections')).replace(/\/\*[^]*?\*\//g, '');
+  it('every rule added for the written sections is scoped to their wrapper, so none can reach the Experiment or the Plant station', () => {
+    const selectors = [...block.matchAll(/(?:^|[{}])\s*([^{}@]+)\{/g)].flatMap((m) => m[1]!.split(',')).map((s) => s.trim());
+    expect(selectors.length).toBeGreaterThan(100);
+    for (const s of selectors) expect(s.startsWith('.mob-written '), s).toBe(true);
+    expect(block).not.toContain('.mobility-lesson');
+  });
+  it('the Experiment and the Plant station do not sit inside that wrapper', () => {
+    for (const file of ['TryMobility.tsx', 'Plant.tsx', 'PlantOverlay.tsx', 'PlantScene.tsx']) expect(readFileSync('topics/M02-mobility-mechanisms/' + file, 'utf8'), file).not.toContain('mob-written');
+    const lab = readFileSync('topics/M02-mobility-mechanisms/Lab.tsx', 'utf8');
+    expect(lab.indexOf('<TryMobility />')).toBeLessThan(lab.indexOf('className="mob-written"'));
   });
 });
