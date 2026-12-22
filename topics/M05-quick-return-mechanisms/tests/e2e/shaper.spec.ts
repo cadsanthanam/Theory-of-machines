@@ -89,6 +89,7 @@ test('M05 Overview states the goals and leads to the experiment; Concepts opens 
  await expect(page.locator('[data-concept] details[open]')).toHaveCount(1);
  await expect(page.getByTestId('shaper-parts-figure')).toBeVisible();
  await expect(page.getByTestId('shaper-ends-figure').locator('[data-arc]')).toHaveCount(2);
+ await expect(page.getByTestId('shaper-ends-figure').locator('[data-pin=B]')).toHaveCount(2);
  await expect(page.getByText('sin α = r / d',{exact:true})).toBeVisible();
  // The answer to the question to think about stays closed until it is asked for.
  const think=page.getByTestId('shaper-think');

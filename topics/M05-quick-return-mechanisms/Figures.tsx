@@ -78,12 +78,14 @@ export function EndsFigure(){
   // Small square in the corner at B, between the directions to C and to O.
   const u={x:(C.x-B.x)/R,y:(C.y-B.y)/R},rho=Math.hypot(B.x,B.y),v={x:-B.x/rho,y:-B.y/rho},q=13;
   const corner=`M${X(B.x+u.x*q)} ${Y(B.y+u.y*q)}L${X(B.x+(u.x+v.x)*q)} ${Y(B.y+(u.y+v.y)*q)}L${X(B.x+v.x*q)} ${Y(B.y+v.y*q)}`;
-  return {B,P,Rp,corner,tip:{x:reach*Math.cos(p.slotAngle),y:reach*Math.sin(p.slotAngle)}};});
+  // The label B sits outside the circle, on the line from C through the pin.
+  const name={x:B.x-u.x*(12+size*0.6),y:B.y-u.y*(12+size*0.6)};
+  return {B,P,Rp,corner,name,tip:{x:reach*Math.cos(p.slotAngle),y:reach*Math.sin(p.slotAngle)}};});
  const right=ends[0]!,left=ends[1]!,alpha=run.alpha,a=46;
  const top=onCircle(Math.PI/2),bottom=onCircle(-Math.PI/2),dimY=L+HALF/2+34;
  const cut=n(t.cutAngle*TO_DEG,1),back=n(t.returnAngle*TO_DEG,1);
  return <figure className="shaper-figure" data-testid="shaper-ends-figure">
-  <Frame svgRef={ref} label={`The two turn-back positions of the shaper drive. The lever touches the circle of the crank pin on the right and on the left. At each position the crank is at right angles to the lever. The lever makes the angle alpha with the line O C. The crank pin moves along the long arc, ${cut} degrees, during the cut and along the short arc nearest to O, ${back} degrees, during the return. The ram is shown at both ends of its stroke S.`}>
+  <Frame svgRef={ref} label={`The two turn-back positions of the shaper drive. The lever touches the circle of the crank pin on the right and on the left. The crank pin B is shown at both positions. At each one the crank is at right angles to the lever. The lever makes the angle alpha with the line O C. The crank pin moves along the long arc, ${cut} degrees, during the cut and along the short arc nearest to O, ${back} degrees, during the return. The ram is shown at both ends of its stroke S.`}>
    <Rail/>
    <path d={seg(O,C)} stroke="var(--ground)" strokeWidth="1.5" strokeDasharray="5 5"/>
    {ends.map((e,i)=><g key={i}>
@@ -94,6 +96,7 @@ export function EndsFigure(){
     <path d={seg(C,e.B)} stroke="var(--moving)" strokeWidth="5" strokeLinecap="round"/>
     <path d={e.corner} fill="none" stroke="var(--text)" strokeWidth="1.5"/>
     <circle cx={X(e.B.x)} cy={Y(e.B.y)} r="6" fill="var(--moving)"/>
+    <text fontSize={size} x={X(e.name.x)} y={Y(e.name.y)+size*0.35} textAnchor="middle" data-pin="B">B</text>
    </g>)}
    {/* long arc: the cut; short arc: the return; the arrow heads show the counter-clockwise turn */}
    <path data-arc="cut" d={arc(run.thetaMax,run.thetaMin)} fill="none" stroke="var(--marker)" strokeWidth="5"/>
