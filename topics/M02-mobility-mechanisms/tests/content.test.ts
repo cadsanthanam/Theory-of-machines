@@ -222,7 +222,7 @@ describe('M02 lesson drawings', () => {
     expect(nose && nose.kind === 'disk' && nose.body).toBe(1);
     const touch = s.shapes.find((x) => x.kind === 'touch');
     // The contact point lies on the nose and on the left face of the right block.
-    expect(nose && nose.kind === 'disk' && touch && touch.kind === 'touch' && Math.hypot(touch.p[0] - nose.c[0], touch.p[1] - nose.c[1])).toBeCloseTo(0.2, 9);
+    expect(nose && nose.kind === 'disk' && touch && touch.kind === 'touch' && Math.hypot(touch.p[0] - nose.c[0], touch.p[1] - nose.c[1])).toBeCloseTo(nose && nose.kind === 'disk' ? nose.r : -1, 9);
     expect(s.shapes.filter((x) => x.kind === 'foot' || x.kind === 'bar')).toHaveLength(0);
     expect(items.find((p) => p.caseId === 'F19')!.prompt).toContain('rounded nose');
   });
