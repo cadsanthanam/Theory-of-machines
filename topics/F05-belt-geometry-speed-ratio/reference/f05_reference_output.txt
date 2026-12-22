@@ -1,0 +1,392 @@
+F05 Belt geometry and speed ratio: topic-local reference numbers. Thin, tight belt on two circles.
+SI unless a unit is printed; mm, degrees and rev/min printed as stated. Full precision is %.15g.
+Driver centre (0, 0), driven centre (C, 0); anticlockwise positive; the driver turns anticlockwise.
+
+==== 1. PRESET (chapter plan 6.5 heading 6): pulleys 200 and 500 mm, centres 1.2 m, driver the small pulley
+  [preset open] open drive; driver 0.2 m, driven 0.5 m diameter; centres 1.2 m
+    belt-line angle gamma 0.125327831168065 rad = 7.18075578145828 deg
+    wrap on the driver 2.89093699125366 rad = 165.638488437083 deg; on the driven pulley 3.39224831592592 rad = 194.361511562917 deg; on the smaller pulley 165.638488437083 deg
+    each straight span 1.19058808997907 m; arc on the driver 0.289093699125366 m, on the driven pulley 0.848062078981481 m
+    exact length 3.51833195806498 m (B 3.51833195806498, C 3.51833195805194); short formula 3.51830742875643 m; short by 0.0245293085514575 mm (0.000697185735849332 %); estimate (R -/+ r)^4/(12 C^3) 0.0244140625 mm
+    length along the belt's centre line (radii + t/2, t = 0.005 m) 3.53403992133293 m, 15.7079632679489 mm more than on the pulley radii
+    driver 900 rev/min = 94.2477796076938 rad/s anticlockwise; thickness 0.005 m; total slip 0.03
+    velocity ratio w2/w1: thin, no slip 0.4; with thickness 0.405940594059406; with slip 0.388; both 0.393762376237624
+    driven speed rev/min (signed, anticlockwise +): 360; 365.346534653465; 349.2; 354.386138613861
+    driven pulley turns the same way as the driver; belt speed thin basis 9.42477796076938 m/s, on the belt's centre line 9.66039740978861 m/s
+  [preset crossed] crossed drive; driver 0.2 m, driven 0.5 m diameter; centres 1.2 m
+    belt-line angle gamma 0.295968803358931 rad = 16.9577633000041 deg
+    wrap on the driver 3.73353026030766 rad = 213.915526600008 deg; on the driven pulley 3.73353026030766 rad = 213.915526600008 deg; on the smaller pulley 213.915526600008 deg
+    each straight span 1.1478240283249 m; arc on the driver 0.373353026030766 m, on the driven pulley 0.933382565076914 m
+    exact length 3.60238364775748 m (B 3.60238364775748, C 3.60238364775795); short formula 3.60164076208976 m; short by 0.742885667718074 mm (0.020622058624448 %); estimate (R -/+ r)^4/(12 C^3) 0.723681037808642 mm
+    length along the belt's centre line (radii + t/2, t = 0.005 m) 3.62107308908867 m, 18.68944133119 mm more than on the pulley radii
+    driver 900 rev/min = 94.2477796076938 rad/s anticlockwise; thickness 0.005 m; total slip 0.03
+    velocity ratio w2/w1: thin, no slip -0.4; with thickness -0.405940594059406; with slip -0.388; both -0.393762376237624
+    driven speed rev/min (signed, anticlockwise +): -360; -365.346534653465; -349.2; -354.386138613861
+    driven pulley turns the opposite way to the driver; belt speed thin basis 9.42477796076938 m/s, on the belt's centre line 9.66039740978861 m/s
+  crossed minus open: length 84.0516896925001 mm; wrap on the small pulley 48.2770381629249 deg
+
+==== 2. EXPERIMENT (SSOT 3.3)
+  A001 Open or crossed: the preset both ways -> section 1; Play queries in section 6
+  A002 Measure the belt (Unroll): the four pieces of the preset open belt in running order
+    span-1     from s = 0 to s = 1.19058808997907 m: 1.19058808997907 m
+    arc-driver from s = 1.19058808997907 to s = 1.47968178910443 m: 0.289093699125366 m
+    span-2     from s = 1.47968178910443 to s = 2.6702698790835 m: 1.19058808997907 m
+    arc-driven from s = 2.6702698790835 to s = 3.51833195806498 m: 0.848062078981481 m
+  A003 Move the shafts closer: preset pulleys, open, centre distance steps (mm)
+  [A003 open 1200] open drive; driver 0.2 m, driven 0.5 m diameter; centres 1.2 m
+    belt-line angle gamma 0.125327831168065 rad = 7.18075578145828 deg
+    wrap on the driver 2.89093699125366 rad = 165.638488437083 deg; on the driven pulley 3.39224831592592 rad = 194.361511562917 deg; on the smaller pulley 165.638488437083 deg
+    each straight span 1.19058808997907 m; arc on the driver 0.289093699125366 m, on the driven pulley 0.848062078981481 m
+    exact length 3.51833195806498 m (B 3.51833195806498, C 3.51833195805194); short formula 3.51830742875643 m; short by 0.0245293085514575 mm (0.000697185735849332 %); estimate (R -/+ r)^4/(12 C^3) 0.0244140625 mm
+  [A003 open 900] open drive; driver 0.2 m, driven 0.5 m diameter; centres 0.9 m
+    belt-line angle gamma 0.167448079219689 rad = 9.59406822686046 deg
+    wrap on the driver 2.80669649515041 rad = 160.811863546279 deg; on the driven pulley 3.47648881202917 rad = 199.188136453721 deg; on the smaller pulley 160.811863546279 deg
+    each straight span 0.887411967464942 m; arc on the driver 0.280669649515041 m, on the driven pulley 0.869122203007293 m
+    exact length 2.92461578745222 m (B 2.92461578745222, C 2.92461578744009); short formula 2.92455742875643 m; short by 0.0583586957922932 mm (0.00199543119621646 %); estimate (R -/+ r)^4/(12 C^3) 0.0578703703703704 mm
+  [A003 open 600] open drive; driver 0.2 m, driven 0.5 m diameter; centres 0.6 m
+    belt-line angle gamma 0.252680255142079 rad = 14.4775121859299 deg
+    wrap on the driver 2.63623214330564 rad = 151.04497562814 deg; on the driven pulley 3.64695316387395 rad = 208.95502437186 deg; on the smaller pulley 151.04497562814 deg
+    each straight span 0.580947501931113 m; arc on the driver 0.263623214330564 m, on the driven pulley 0.911738290968488 m
+    exact length 2.33725650916128 m (B 2.33725650916128, C 2.33725650914901); short formula 2.33705742875643 m; short by 0.199080404848395 mm (0.0085176960281452 %); estimate (R -/+ r)^4/(12 C^3) 0.1953125 mm
+  [A003 open 400] open drive; driver 0.2 m, driven 0.5 m diameter; centres 0.4 m
+    belt-line angle gamma 0.384396774495639 rad = 22.0243128370422 deg
+    wrap on the driver 2.37279910459852 rad = 135.951374325916 deg; on the driven pulley 3.91038620258107 rad = 224.048625674084 deg; on the smaller pulley 135.951374325916 deg
+    each straight span 0.370809924354783 m; arc on the driver 0.237279910459852 m, on the driven pulley 0.977596550645268 m
+    exact length 1.95649630981469 m (B 1.95649630981469, C 1.95649630980214); short formula 1.95580742875643 m; short by 0.688881058257929 mm (0.0352099339417194 %); estimate (R -/+ r)^4/(12 C^3) 0.6591796875 mm
+  [A003 open 360] open drive; driver 0.2 m, driven 0.5 m diameter; centres 0.36 m
+    belt-line angle gamma 0.429775431304528 rad = 24.6243183521641 deg
+    wrap on the driver 2.28204179098074 rad = 130.751363295672 deg; on the driven pulley 4.00114351619885 rad = 229.248636704328 deg; on the smaller pulley 130.751363295672 deg
+    each straight span 0.327261363439071 m; arc on the driver 0.228204179098074 m, on the driven pulley 1.00028587904971 m
+    exact length 1.88301278502593 m (B 1.88301278502593, C 1.88301278501334); short formula 1.88205742875643 m; short by 0.955356269501051 mm (0.0507355168853989 %); estimate (R -/+ r)^4/(12 C^3) 0.904224537037037 mm
+  [A003 open 350] centres 0.35 m not more than R + r = 0.35 m: infeasible, the pulleys would touch or overlap
+  [A003 open 340] centres 0.34 m not more than R + r = 0.35 m: infeasible, the pulleys would touch or overlap
+  [A003 crossed 400 (More)] crossed drive; driver 0.2 m, driven 0.5 m diameter; centres 0.4 m
+    belt-line angle gamma 1.06543581651074 rad = 61.0449756281401 deg
+    wrap on the driver 5.27246428661127 rad = 302.08995125628 deg; on the driven pulley 5.27246428661127 rad = 302.08995125628 deg; on the smaller pulley 302.08995125628 deg
+    each straight span 0.193649167310371 m; arc on the driver 0.527246428661127 m, on the driven pulley 1.31811607165282 m
+    exact length 2.23266083493469 m (B 2.23266083493469, C 2.23266083491737); short formula 2.20580742875643 m; short by 26.8534061782586 mm (1.2027534929659 %); estimate (R -/+ r)^4/(12 C^3) 19.5393880208333 mm
+  A003 More, Fit a belt: preset pulleys, open, belt 3.000 m
+  [A003 fit 3.000 m] open drive, driver 0.2 m, driven 0.5 m, belt 3 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 1.86488627401219 m
+    bracket [0.35, 0.950221285621786] m; centre distance 0.938204556667697 m (secant on B 0.938204556667697); check length 3 m
+    short formula centre distance 0.938230630408254 m (ok), 0.0260737405575195 mm from the exact
+    at that centre distance: gamma 9.19992212270519 deg; wrap on the driver 161.60015575459 deg, on the driven pulley 198.39984424541 deg
+
+==== 3. SOLVED PROBLEMS (SSOT 3.4)
+  F05-P001 (worked; plan F05-W1) and F05-P002 (worked; plan F05-W2): the preset -> section 1
+  F05-P003 (practice; plan F05-P1)
+  [P003] open drive; driver 0.15 m, driven 0.45 m diameter; centres 0.9 m
+    belt-line angle gamma 0.167448079219689 rad = 9.59406822686046 deg
+    wrap on the driver 2.80669649515041 rad = 160.811863546279 deg; on the driven pulley 3.47648881202917 rad = 199.188136453721 deg; on the smaller pulley 160.811863546279 deg
+    each straight span 0.887411967464942 m; arc on the driver 0.210502237136281 m, on the driven pulley 0.782209982706564 m
+    exact length 2.76753615477273 m (B 2.76753615477273, C 2.76753615476091); short formula 2.76747779607694 m; short by 0.0583586957922932 mm (0.00210868774710138 %); estimate (R -/+ r)^4/(12 C^3) 0.0578703703703704 mm
+    length along the belt's centre line (radii + t/2, t = 0.006 m) 2.78638571069427 m, 18.8495559215385 mm more than on the pulley radii
+    driver 1440 rev/min = 150.79644737231 rad/s anticlockwise; thickness 0.006 m; total slip 0.02
+    velocity ratio w2/w1: thin, no slip 0.333333333333333; with thickness 0.342105263157895; with slip 0.326666666666667; both 0.335263157894737
+    driven speed rev/min (signed, anticlockwise +): 480; 492.631578947368; 470.4; 482.778947368421
+    driven pulley turns the same way as the driver; belt speed thin basis 11.3097335529233 m/s, on the belt's centre line 11.7621228950402 m/s
+  F05-P004 (practice; plan F05-P2)
+  [P004 crossed] crossed drive; driver 0.3 m, driven 0.6 m diameter; centres 1.5 m
+    belt-line angle gamma 0.304692654015398 rad = 17.4576031237221 deg
+    wrap on the driver 3.75097796162059 rad = 214.915206247444 deg; on the driven pulley 3.75097796162059 rad = 214.915206247444 deg; on the smaller pulley 214.915206247444 deg
+    each straight span 1.43090880212542 m; arc on the driver 0.562646694243088 m, on the driven pulley 1.12529338848618 m
+    exact length 4.5497576869801 m (B 4.5497576869801, C 4.54975768695782); short formula 4.54871669411541 m; short by 1.04099286469506 mm (0.0228801825572828 %); estimate (R -/+ r)^4/(12 C^3) 1.0125 mm
+    length along the belt's centre line (radii + t/2, t = 0.008 m) 4.57981026385779 m, 30.0525768776891 mm more than on the pulley radii
+    driver 240 rev/min = 25.1327412287183 rad/s anticlockwise; thickness 0.008 m; total slip 0.04
+    velocity ratio w2/w1: thin, no slip -0.5; with thickness -0.506578947368421; with slip -0.48; both -0.486315789473684
+    driven speed rev/min (signed, anticlockwise +): -120; -121.578947368421; -115.2; -116.715789473684
+    driven pulley turns the opposite way to the driver; belt speed thin basis 3.76991118430775 m/s, on the belt's centre line 3.87044214922263 m/s
+  [P004 open, for comparison] open drive; driver 0.3 m, driven 0.6 m diameter; centres 1.5 m
+    belt-line angle gamma 0.10016742116156 rad = 5.73917047726679 deg
+    wrap on the driver 2.94125781126667 rad = 168.521659045466 deg; on the driven pulley 3.34192749591291 rad = 191.478340954534 deg; on the smaller pulley 168.521659045466 deg
+    each straight span 1.49248115565993 m; arc on the driver 0.441188671690001 m, on the driven pulley 1.00257824877387 m
+    exact length 4.42872923178374 m (B 4.42872923178374, C 4.42872923177668); short formula 4.42871669411541 m; short by 0.0125376683284273 mm (0.000283098552028153 %); estimate (R -/+ r)^4/(12 C^3) 0.0125 mm
+  F05-P005 (worked, new): preset pulleys, open, stock belt 3.200 m; then crossed
+  [P005 open] open drive, driver 0.2 m, driven 0.5 m, belt 3.2 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 1.86488627401219 m
+    bracket [0.35, 1.05022128562179] m; centre distance 1.0393786063878 m (secant on B 1.0393786063878); check length 3.2 m
+    short formula centre distance 1.03939770972321 m (ok), 0.0191033354033365 mm from the exact
+    at that centre distance: gamma 8.29773004975828 deg; wrap on the driver 163.404539900483 deg, on the driven pulley 196.595460099517 deg
+  [P005 crossed] crossed drive, driver 0.2 m, driven 0.5 m, belt 3.2 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 2.19911485751286 m
+    bracket [0.35, 1.05022128562179] m; centre distance 0.987522157240216 m (secant on B 0.987522157240216); check length 3.2 m
+    short formula centre distance 0.98824257562623 m (ok), 0.720418386013444 mm from the exact
+    at that centre distance: gamma 20.758050444347 deg; wrap on the driver 221.516100888694 deg, on the driven pulley 221.516100888694 deg
+  F05-P006 (practice, new): crossed, pulleys 250 and 350 mm, belt 3.000 m
+  [P006] crossed drive, driver 0.25 m, driven 0.35 m, belt 3 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.3 m): 1.88495559215388 m
+    bracket [0.3, 1.02876110196153] m; centre distance 0.982598007838634 m (secant on B 0.982598007838634); check length 3 m
+    short formula centre distance 0.982982035429199 m (ok), 0.384027590565217 mm from the exact
+    at that centre distance: gamma 17.7769990546454 deg; wrap on the driver 215.553998109291 deg, on the driven pulley 215.553998109291 deg
+
+==== 4. ASSESSMENT ITEMS (SSOT 3.5) and the values of their common slips
+  [P101] open drive; driver 0.12 m, driven 0.36 m diameter; centres 1 m
+    belt-line angle gamma 0.120289882394788 rad = 6.89210257934638 deg
+    wrap on the driver 2.90101288880022 rad = 166.215794841307 deg; on the driven pulley 3.38217241837937 rad = 193.784205158693 deg; on the smaller pulley 166.215794841307 deg
+    each straight span 0.992773891679269 m; arc on the driver 0.174060773328013 m, on the driven pulley 0.608791035308286 m
+    exact length 2.76839959199484 m (B 2.76839959199484, C 2.76839959199223); short formula 2.76838223686155 m; short by 0.0173551332856015 mm (0.00062690130918188 %); estimate (R -/+ r)^4/(12 C^3) 0.01728 mm
+    driver 1450 rev/min = 151.843644923507 rad/s anticlockwise; thickness 0 m; total slip 0
+    velocity ratio w2/w1: thin, no slip 0.333333333333333; with thickness 0.333333333333333; with slip 0.333333333333333; both 0.333333333333333
+    driven speed rev/min (signed, anticlockwise +): 483.333333333333; 483.333333333333; 483.333333333333; 483.333333333333
+    driven pulley turns the same way as the driver; belt speed thin basis 9.1106186954104 m/s, on the belt's centre line 9.1106186954104 m/s
+    slip: ratio inverted (large pulley faster) 4350 rev/min
+  [P102] crossed drive; driver 0.25 m, driven 0.4 m diameter; centres 1.2 m
+    belt-line angle gamma 0.27425861348863 rad = 15.7138610480082 deg
+    wrap on the driver 3.69010988056705 rad = 211.427722096016 deg; on the driven pulley 3.69010988056705 rad = 211.427722096016 deg; on the smaller pulley 211.427722096016 deg
+    each straight span 1.15515150521479 m; arc on the driver 0.461263735070882 m, on the driven pulley 0.738021976113411 m
+    exact length 3.50958872161388 m (B 3.50958872161388, C 3.50958872161439); short formula 3.50903844575002 m; short by 0.550275863860694 mm (0.0156792122242646 %); estimate (R -/+ r)^4/(12 C^3) 0.538032437548225 mm
+    length along the belt's centre line (radii + t/2, t = 0.006 m) 3.53176056090833 m, 22.1718392944541 mm more than on the pulley radii
+    driver 600 rev/min = 62.8318530717959 rad/s anticlockwise; thickness 0.006 m; total slip 0.02
+    velocity ratio w2/w1: thin, no slip -0.625; with thickness -0.630541871921182; with slip -0.6125; both -0.617931034482759
+    driven speed rev/min (signed, anticlockwise +): -375; -378.325123152709; -367.5; -370.758620689655
+    driven pulley turns the opposite way to the driver; belt speed thin basis 7.85398163397448 m/s, on the belt's centre line 8.04247719318987 m/s
+    slips: thickness added to one pulley only 376.32; slip added instead of taken off 385.891625615763 rev/min
+  [P103] open drive; driver 0.18 m, driven 0.54 m diameter; centres 1 m
+    belt-line angle gamma 0.180986451246548 rad = 10.3697598054774 deg
+    wrap on the driver 2.7796197510967 rad = 159.260480389045 deg; on the driven pulley 3.50356555608289 rad = 200.739519610955 deg; on the smaller pulley 159.260480389045 deg
+    each straight span 0.983666610188635 m; arc on the driver 0.250165777598703 m, on the driven pulley 0.94596270014238 m
+    exact length 3.16346169811835 m (B 3.16346169811835, C 3.1634616981138); short formula 3.16337335529233 m; short by 0.0883428260274322 mm (0.00279259983074804 %); estimate (R -/+ r)^4/(12 C^3) 0.08748 mm
+    slips: diameters used as radii, wrap 137.799607951814 deg; plus sign (large pulley's wrap) 200.739519610955 deg
+  [P104] crossed drive; driver 0.16 m, driven 0.4 m diameter; centres 0.8 m
+    belt-line angle gamma 0.35757110364551 rad = 20.4873151147227 deg
+    wrap on the driver 3.85673486088081 rad = 220.974630229445 deg; on the driven pulley 3.85673486088081 rad = 220.974630229445 deg; on the smaller pulley 220.974630229445 deg
+    each straight span 0.749399759807808 m; arc on the driver 0.308538788870465 m, on the driven pulley 0.771346972176163 m
+    exact length 2.57868528066224 m (B 2.57868528066224, C 2.57868528064851); short formula 2.57764594300514 m; short by 1.03933765710185 mm (0.0403049439532586 %); estimate (R -/+ r)^4/(12 C^3) 1.00041666666667 mm
+    slips: open-drive angle used, small wrap 162.746146882643 deg; pi - 2 gamma 139.025369770555 deg
+  [P105] open drive; driver 0.24 m, driven 0.6 m diameter; centres 1.5 m
+    belt-line angle gamma 0.120289882394788 rad = 6.89210257934638 deg
+    wrap on the driver 2.90101288880022 rad = 166.215794841307 deg; on the driven pulley 3.38217241837937 rad = 193.784205158693 deg; on the smaller pulley 166.215794841307 deg
+    each straight span 1.4891608375189 m; arc on the driver 0.348121546656026 m, on the driven pulley 1.01465172551381 m
+    exact length 4.34109494720764 m (B 4.34109494720764, C 4.34109494720199); short formula 4.34106891450771 m; short by 0.0260326999290683 mm (0.000599680501017688 %); estimate (R -/+ r)^4/(12 C^3) 0.02592 mm
+    slips: 2 gamma (R - r) left out 4.29779058954552 m; diameters in pi (R + r) 5.66056386171535 m
+  [P106] crossed drive; driver 0.3 m, driven 0.5 m diameter; centres 0.5 m
+    belt-line angle gamma 0.927295218001612 rad = 53.130102354156 deg
+    wrap on the driver 4.99618308959302 rad = 286.260204708312 deg; on the driven pulley 4.99618308959302 rad = 286.260204708312 deg; on the smaller pulley 286.260204708312 deg
+    each straight span 0.3 m; arc on the driver 0.749427463438953 m, on the driven pulley 1.24904577239825 m
+    exact length 2.59847323583721 m (B 2.59847323583721, C 2.59847323581748); short formula 2.57663706143592 m; short by 21.8361744012898 mm (0.840346327225278 %); estimate (R -/+ r)^4/(12 C^3) 17.0666666666667 mm
+  [P106 open, for the slip] open drive; driver 0.3 m, driven 0.5 m diameter; centres 0.5 m
+    belt-line angle gamma 0.201357920790331 rad = 11.5369590328155 deg
+    wrap on the driver 2.73887681200913 rad = 156.926081934369 deg; on the driven pulley 3.54430849517045 rad = 203.073918065631 deg; on the smaller pulley 156.926081934369 deg
+    each straight span 0.489897948556636 m; arc on the driver 0.41083152180137 m, on the driven pulley 0.886077123792614 m
+    exact length 2.27670454270725 m (B 2.27670454270725, C 2.2767045426996); short formula 2.27663706143592 m; short by 0.0674812713370443 mm (0.00296398896172982 %); estimate (R -/+ r)^4/(12 C^3) 0.0666666666666667 mm
+  [P107] open drive, driver 0.2 m, driven 0.4 m, belt 3 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.3 m): 1.576130602917 m
+    bracket [0.3, 1.02876110196153] m; centre distance 1.02387379449008 m (secant on B 1.02387379449008); check length 3 m
+    short formula centre distance 1.02387770624984 m (ok), 0.00391175975300584 mm from the exact
+    at that centre distance: gamma 5.6049158321204 deg; wrap on the driver 168.790168335759 deg, on the driven pulley 191.209831664241 deg
+  [P108 (a)] crossed drive, driver 0.2 m, driven 0.3 m, belt 1.2 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.5707963267949 m
+    belt too short: no centre distance (infeasible); short formula none (no-root)
+  [P108 (b)] crossed drive, driver 0.2 m, driven 0.3 m, belt 2.4 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.5707963267949 m
+    bracket [0.25, 0.807300918301276] m; centre distance 0.766137835166895 m (secant on B 0.766137835166895); check length 2.4 m
+    short formula centre distance 0.766532937609602 m (ok), 0.395102442707129 mm from the exact
+    at that centre distance: gamma 19.0450835008154 deg; wrap on the driver 218.090167001631 deg, on the driven pulley 218.090167001631 deg
+  [P108 slip open] open drive, driver 0.2 m, driven 0.3 m, belt 1.2 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.25 m): 1.29543190403312 m
+    belt too short: no centre distance (infeasible); short formula 0.201084630169527 (overlap)
+    slip in (a): the open-drive shortest belt 1.29543190403312 m
+
+==== 5. BOUNDARY AND PROPERTY CASES (SSOT 2.6, 5.1)
+  [starter hand-check, equal pulleys open] open drive; driver 0.2 m, driven 0.2 m diameter; centres 0.5 m
+    belt-line angle gamma 0 rad = 0 deg
+    wrap on the driver 3.14159265358979 rad = 180 deg; on the driven pulley 3.14159265358979 rad = 180 deg; on the smaller pulley 180 deg
+    each straight span 0.5 m; arc on the driver 0.314159265358979 m, on the driven pulley 0.314159265358979 m
+    exact length 1.62831853071796 m (B 1.62831853071796, C 1.62831853071801); short formula 1.62831853071796 m; short by 0 mm (0 %); estimate (R -/+ r)^4/(12 C^3) 0 mm
+    driver 600 rev/min = 62.8318530717959 rad/s anticlockwise; thickness 0 m; total slip 0
+    velocity ratio w2/w1: thin, no slip 1; with thickness 1; with slip 1; both 1
+    driven speed rev/min (signed, anticlockwise +): 600; 600; 600; 600
+    driven pulley turns the same way as the driver; belt speed thin basis 6.28318530717959 m/s, on the belt's centre line 6.28318530717959 m/s
+    starter: length 1.628319 m printed as 1.628319; wrap pi printed as 3.141593 rad
+    equal pulleys open: short formula minus exact 0 m (exact for equal pulleys)
+  [equal pulleys crossed] crossed drive; driver 0.2 m, driven 0.2 m diameter; centres 0.5 m
+    belt-line angle gamma 0.411516846067488 rad = 23.5781784782018 deg
+    wrap on the driver 3.96462634572477 rad = 227.156356956404 deg; on the driven pulley 3.96462634572477 rad = 227.156356956404 deg; on the smaller pulley 227.156356956404 deg
+    each straight span 0.458257569495584 m; arc on the driver 0.396462634572477 m, on the driven pulley 0.396462634572477 m
+    exact length 1.70944040813612 m (B 1.70944040813612, C 1.7094404081364); short formula 1.70831853071796 m; short by 1.12187741816316 mm (0.065628343218258 %); estimate (R -/+ r)^4/(12 C^3) 1.06666666666667 mm
+    driver 600 rev/min = 62.8318530717959 rad/s anticlockwise; thickness 0 m; total slip 0
+    velocity ratio w2/w1: thin, no slip -1; with thickness -1; with slip -1; both -1
+    driven speed rev/min (signed, anticlockwise +): -600; -600; -600; -600
+    driven pulley turns the opposite way to the driver; belt speed thin basis 6.28318530717959 m/s, on the belt's centre line 6.28318530717959 m/s
+  [driver the large pulley (speed-up)] open drive; driver 0.5 m, driven 0.2 m diameter; centres 1.2 m
+    belt-line angle gamma 0.125327831168065 rad = 7.18075578145828 deg
+    wrap on the driver 3.39224831592592 rad = 194.361511562917 deg; on the driven pulley 2.89093699125366 rad = 165.638488437083 deg; on the smaller pulley 165.638488437083 deg
+    each straight span 1.19058808997907 m; arc on the driver 0.848062078981481 m, on the driven pulley 0.289093699125366 m
+    exact length 3.51833195806498 m (B 3.51833195806498, C 3.51833195805269); short formula 3.51830742875643 m; short by 0.0245293085514575 mm (0.000697185735849332 %); estimate (R -/+ r)^4/(12 C^3) 0.0244140625 mm
+    driver 360 rev/min = 37.6991118430775 rad/s anticlockwise; thickness 0 m; total slip 0
+    velocity ratio w2/w1: thin, no slip 2.5; with thickness 2.5; with slip 2.5; both 2.5
+    driven speed rev/min (signed, anticlockwise +): 900; 900; 900; 900
+    driven pulley turns the same way as the driver; belt speed thin basis 9.42477796076938 m/s, on the belt's centre line 9.42477796076938 m/s
+  [crossed just beyond touching] crossed drive; driver 0.2 m, driven 0.5 m diameter; centres 0.35000035 m
+    belt-line angle gamma 1.56938211382182 rad = 89.9189715653102 deg
+    wrap on the driver 6.28035688123344 rad = 359.83794313062 deg; on the driven pulley 6.28035688123344 rad = 359.83794313062 deg; on the smaller pulley 359.83794313062 deg
+    each straight span 0.000494974870559125 m; arc on the driver 0.628035688123344 m, on the driven pulley 1.57008922030836 m
+    exact length 2.19911485817282 m (B 2.19911485817282, C 2.19911485815524); short formula 2.14955777875678 m; short by 49.557079416044 mm (2.25350118625543 %); estimate (R -/+ r)^4/(12 C^3) 29.1665791668417 mm
+  [open just beyond touching] open drive; driver 0.2 m, driven 0.5 m diameter; centres 0.35000035 m
+    belt-line angle gamma 0.442910569732518 rad = 25.376906347408 deg
+    wrap on the driver 2.25577151412476 rad = 129.246187305184 deg; on the driven pulley 4.02741379305483 rad = 230.753812694816 deg; on the smaller pulley 129.246187305184 deg
+    each straight span 0.316228153395808 m; arc on the driver 0.225577151412476 m, on the driven pulley 1.00685344826371 m
+    exact length 1.8648869064678 m (B 1.8648869064678, C 1.86488690645523); short formula 1.86384377875649 m; short by 1.04312771130632 mm (0.0559351726739327 %); estimate (R -/+ r)^4/(12 C^3) 0.98396206268812 mm
+  [touching] preset pulleys at centres 0.35 m = R + r: infeasible f05.pulleys-overlap (both drives)
+  [inside] open drive at centres 0.1 m < R - r = 0.15 m: infeasible f05.pulleys-overlap (no tangent at all)
+  [driver at rest] open drive; driver 0.2 m, driven 0.5 m diameter; centres 1.2 m
+    belt-line angle gamma 0.125327831168065 rad = 7.18075578145828 deg
+    wrap on the driver 2.89093699125366 rad = 165.638488437083 deg; on the driven pulley 3.39224831592592 rad = 194.361511562917 deg; on the smaller pulley 165.638488437083 deg
+    each straight span 1.19058808997907 m; arc on the driver 0.289093699125366 m, on the driven pulley 0.848062078981481 m
+    exact length 3.51833195806498 m (B 3.51833195806498, C 3.51833195805194); short formula 3.51830742875643 m; short by 0.0245293085514575 mm (0.000697185735849332 %); estimate (R -/+ r)^4/(12 C^3) 0.0244140625 mm
+    driver 0 rev/min = 0 rad/s anticlockwise; thickness 0 m; total slip 0
+    velocity ratio w2/w1: thin, no slip 0.4; with thickness 0.4; with slip 0.4; both 0.4
+    driven speed rev/min (signed, anticlockwise +): 0; 0; 0; 0
+    driven pulley turns the same way as the driver; belt speed thin basis 0 m/s, on the belt's centre line 0 m/s
+  [driver clockwise] crossed preset, driver -900 rev/min: driven 360 rev/min (anticlockwise)
+  [short formula without a root] crossed, pulleys 200 and 500 mm, belt 1.9 m:
+  [short formula no root] crossed drive, driver 0.2 m, driven 0.5 m, belt 1.9 m
+    shortest belt that fits (pulleys touching, centres R + r = 0.35 m): 2.19911485751286 m
+    belt too short: no centre distance (infeasible); short formula none (no-root)
+  properties over a grid of drives (r from 0.02 to 0.5 m, R/r 1 to 5, C from (R + r)(1 + 1e-3) to 20 (R + r)):
+    140 drives
+    open wraps add to 2 pi: 0
+    crossed minus open length (least), m: 0.00200041697951603
+    exact minus short (least, open): 3.86318234348016e-10
+    exact minus short (least, crossed): 2.41354502941627e-07
+    short error / (e^4/12C^3) at C = 20(R+r), open, furthest from 1: 0.000333501472993936
+    dL/dC by central difference / 2 cos gamma, furthest from 1: 4.666636366224e-08
+    crossed length, R + r fixed, spread: 4.41611767999616e-16
+    open centre-line length minus length, / (pi t) with t = 0.01 r, furthest from 1: 5.03153074760121e-13
+
+==== 6. QUERIES ALONG THE BELT (SSOT 2.8): preset, open and crossed; s from the start of span 1
+  [open] s 0 m: span-1; point (1.16875, 0.248039185412305) m; running direction (-0.992156741649221, -0.125); time from s = 0 0 s; driver turned 0 rad, driven 0 rad (thin belt, no slip)
+  [open] s 0.5 m: span-1; point (0.672671629175389, 0.185539185412305) m; running direction (-0.992156741649221, -0.125); time from s = 0 0.0530516476972984 s; driver turned 5 rad, driven 2 rad (thin belt, no slip)
+  [open] s 1.19058808997907 m: span-1; point (-0.0125, 0.0992156741649222) m; running direction (-0.992156741649221, -0.125); time from s = 0 0.126325319804338 s; driver turned 11.9058808997907 rad, driven 4.76235235991626 rad (thin belt, no slip)
+  [open] s 1.29058808997907 m: arc-driver; point (-0.0902408898712882, 0.0430880702194707) m; running direction (-0.430880702194707, -0.902408898712882); time from s = 0 0.136935649343797 s; driver turned 12.9058808997907 rad, driven 5.16235235991626 rad (thin belt, no slip)
+  [open] s 1.75916597903249 m: span-2; point (0.264792123221494, -0.134151197905929) m; running direction (0.992156741649221, -0.125); time from s = 0 0.186653307521409 s; driver turned 17.5916597903249 rad, driven 7.03666391612996 rad (thin belt, no slip)
+  [open] s 3.41833195806498 m: arc-driven; point (1.26780785234826, 0.240628541864669) m; running direction (-0.962514167458677, 0.271231409393032); time from s = 0 0.362696285503359 s; driver turned 34.1833195806498 rad, driven 13.6733278322599 rad (thin belt, no slip)
+  [open] s 3.51833195806498 m: arc-driven; point (1.16875, 0.248039185412305) m; running direction (-0.992156741649222, -0.125); time from s = 0 0.373306615042819 s; driver turned 35.1833195806498 rad, driven 14.0733278322599 rad (thin belt, no slip)
+  [open] export grid: 100 intervals of 0.0351833195806498 m
+  [crossed] s 0 m: span-1; point (1.12708333333333, -0.239130005901021) m; running direction (-0.956520023604083, 0.291666666666667); time from s = 0 0 s; driver turned 0 rad, driven 0 rad (thin belt, no slip)
+  [crossed] s 0.5 m: span-1; point (0.648823321531292, -0.0932966725676874) m; running direction (-0.956520023604083, 0.291666666666667); time from s = 0 0.0530516476972984 s; driver turned 5 rad, driven -2 rad (thin belt, no slip)
+  [crossed] s 1.1478240283249 m: span-1; point (0.0291666666666666, 0.0956520023604083) m; running direction (-0.956520023604083, 0.291666666666667); time from s = 0 0.121787911938373 s; driver turned 11.478240283249 rad, driven -4.5912961132996 rad (thin belt, no slip)
+  [crossed] s 1.2478240283249 m: arc-driver; point (-0.0647295673705727, 0.0762239011597969) m; running direction (-0.762239011597969, -0.647295673705727); time from s = 0 0.132398241477833 s; driver turned 12.478240283249 rad, driven -4.9912961132996 rad (thin belt, no slip)
+  [crossed] s 1.80119182387874 m: span-2; point (0.297006400620369, -0.0139810279161784) m; running direction (0.956520023604083, 0.291666666666667); time from s = 0 0.191112388151339 s; driver turned 18.0119182387874 rad, driven -7.20476729551496 rad (thin belt, no slip)
+  [crossed] s 3.50238364775748 m: arc-driven; point (1.22596091301486, -0.248648408391116) m; running direction (-0.994593633564463, -0.103843652059427); time from s = 0 0.371614446763218 s; driver turned 35.0238364775748 rad, driven -14.0095345910299 rad (thin belt, no slip)
+  [crossed] s 3.60238364775748 m: arc-driven; point (1.12708333333333, -0.239130005901021) m; running direction (-0.956520023604084, 0.291666666666665); time from s = 0 0.382224776302677 s; driver turned 36.0238364775748 rad, driven -14.4095345910299 rad (thin belt, no slip)
+  [crossed] export grid: 100 intervals of 0.0360238364775748 m
+
+==== 7. ROUTE AGREEMENT (largest relative difference per quantity, case)
+  length: closed form (A) / construction (B)                                  1.99e-16  (A003 crossed 400 (More))
+  length: closed form (A) / walk (C)                                          7.99e-12  (crossed just beyond touching)
+  wrap on the driver: A / B                                                   1.24e-14  (crossed just beyond touching)
+  wrap on the driven pulley: A / B                                            1.24e-14  (crossed just beyond touching)
+  span: A / B                                                                 1.37e-14  (crossed just beyond touching)
+  walk closes on its start (C), m                                             2.29e-16  (P004 crossed)
+  tangency of the spans (B), relative                                         4.30e-14  (crossed just beyond touching)
+  open length: A / outline integral (D)                                       4.17e-15  (P003)
+  open wrap on the driver: A / outline (D)                                    1.95e-16  (A003 open 360)
+  open wrap on the driven pulley: A / outline (D)                             2.22e-16  (A003 open 360)
+  velocity ratio: formula (A) / belt velocity at the driven arc (B)           1.11e-16  (P102 slip)
+  centre distance for a length: bisection on A / secant on B                  6.51e-16  (P107)
+  length at the centre distance found: A / target                             2.96e-16  (P006)
+
+==== 8. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH05-friction-drives/reference/ch05_reference_output.txt)
+    chapter output line 137 prints 7.1808 deg   yes
+    chapter output line 137 prints 165.638 deg  yes
+    chapter output line 137 prints (2.89094 rad) yes
+    chapter output line 137 prints 194.362 deg ( yes
+    chapter output line 138 prints 3.518332 m   yes
+    chapter output line 138 prints span 1.190588 m yes
+    chapter output line 138 prints short formula 3.518307 m yes
+    chapter output line 138 prints short by 0.025 mm yes
+    chapter output line 138 prints (0.0007 %)   yes
+    chapter output line 140 prints 16.9578 deg  yes
+    chapter output line 140 prints 213.916 deg  yes
+    chapter output line 140 prints (3.73353 rad) yes
+    chapter output line 140 prints 213.916 deg ( yes
+    chapter output line 141 prints 3.602384 m   yes
+    chapter output line 141 prints span 1.147824 m yes
+    chapter output line 141 prints short formula 3.601641 m yes
+    chapter output line 141 prints short by 0.743 mm yes
+    chapter output line 141 prints (0.0206 %)   yes
+    chapter output line 142 prints 84.052 mm longer yes
+    chapter output line 142 prints 48.277 deg more yes
+    chapter output line 143 prints ideal 360.000 yes
+    chapter output line 143 prints belt 365.347 yes
+    chapter output line 143 prints slip 349.200 yes
+    chapter output line 143 prints 354.386 (thick belt) yes
+    chapter output line 143 prints basis 9.4248 m/s yes
+    chapter output line 143 prints ideal 360.000 yes
+    chapter output line 146 prints 14.4775 deg  yes
+    chapter output line 146 prints 151.045 deg  yes
+    chapter output line 146 prints (2.63623 rad) yes
+    chapter output line 146 prints 208.955 deg ( yes
+    chapter output line 147 prints 2.337257 m   yes
+    chapter output line 147 prints span 0.580948 m yes
+    chapter output line 147 prints short formula 2.337057 m yes
+    chapter output line 147 prints short by 0.199 mm yes
+    chapter output line 147 prints (0.0085 %)   yes
+    chapter output line 149 prints 22.0243 deg  yes
+    chapter output line 149 prints 135.951 deg  yes
+    chapter output line 149 prints (2.37280 rad) yes
+    chapter output line 149 prints 224.049 deg ( yes
+    chapter output line 150 prints 1.956496 m   yes
+    chapter output line 150 prints span 0.370810 m yes
+    chapter output line 150 prints short formula 1.955807 m yes
+    chapter output line 150 prints short by 0.689 mm yes
+    chapter output line 150 prints (0.0352 %)   yes
+    chapter output line 152 prints 24.6243 deg  yes
+    chapter output line 152 prints 130.751 deg  yes
+    chapter output line 152 prints (2.28204 rad) yes
+    chapter output line 152 prints 229.249 deg ( yes
+    chapter output line 153 prints 1.883013 m   yes
+    chapter output line 153 prints span 0.327261 m yes
+    chapter output line 153 prints short formula 1.882057 m yes
+    chapter output line 153 prints short by 0.955 mm yes
+    chapter output line 153 prints (0.0507 %)   yes
+    chapter output line 155 prints 61.0450 deg  yes
+    chapter output line 155 prints 302.090 deg  yes
+    chapter output line 155 prints (5.27246 rad) yes
+    chapter output line 155 prints 302.090 deg ( yes
+    chapter output line 156 prints 2.232661 m   yes
+    chapter output line 156 prints span 0.193649 m yes
+    chapter output line 156 prints short formula 2.205807 m yes
+    chapter output line 156 prints short by 26.853 mm yes
+    chapter output line 156 prints (1.2028 %)   yes
+    chapter output line 160 prints 9.5941 deg   yes
+    chapter output line 160 prints 160.812 deg  yes
+    chapter output line 160 prints (2.80670 rad) yes
+    chapter output line 160 prints 199.188 deg ( yes
+    chapter output line 161 prints 2.767536 m   yes
+    chapter output line 161 prints span 0.887412 m yes
+    chapter output line 161 prints short formula 2.767478 m yes
+    chapter output line 161 prints short by 0.058 mm yes
+    chapter output line 161 prints (0.0021 %)   yes
+    chapter output line 162 prints ideal 480.000 yes
+    chapter output line 162 prints belt 492.632 yes
+    chapter output line 162 prints slip 470.400 yes
+    chapter output line 162 prints 482.779 (thick belt) yes
+    chapter output line 162 prints basis 11.3097 m/s yes
+    chapter output line 164 prints 17.4576 deg  yes
+    chapter output line 164 prints 214.915 deg  yes
+    chapter output line 164 prints (3.75098 rad) yes
+    chapter output line 164 prints 214.915 deg ( yes
+    chapter output line 165 prints 4.549758 m   yes
+    chapter output line 165 prints span 1.430909 m yes
+    chapter output line 165 prints short formula 4.548717 m yes
+    chapter output line 165 prints short by 1.041 mm yes
+    chapter output line 165 prints (0.0229 %)   yes
+    chapter output line 167 prints 5.7392 deg   yes
+    chapter output line 167 prints 168.522 deg  yes
+    chapter output line 167 prints (2.94126 rad) yes
+    chapter output line 167 prints 191.478 deg ( yes
+    chapter output line 168 prints 4.428729 m   yes
+    chapter output line 168 prints span 1.492481 m yes
+    chapter output line 168 prints short formula 4.428717 m yes
+    chapter output line 168 prints short by 0.013 mm yes
+    chapter output line 168 prints (0.0003 %)   yes
+    chapter output line 169 prints ideal 120.000 yes
+    chapter output line 169 prints belt 121.579 yes
+    chapter output line 169 prints slip 115.200 yes
+    chapter output line 169 prints 116.716 (thick belt) yes
+    chapter output line 169 prints basis 3.7699 m/s yes
+    chapter output line 171 prints length 1.628319 m yes
+    chapter output line 171 prints wrap 3.141593 rad yes
+    101 of 101 cited values print the same digits in the chapter output
