@@ -22,8 +22,8 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
   // Pinned on purpose: production has no eligible topic, preview exactly these owner-authorized draft reviews.
   const preview=process.env.TOMM_BUILD_MODE==='preview';
-  expect(topicRegistry.map(x=>x.metadata.id)).toEqual(preview?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G07']:[]);
-  expect(screen.getByTestId('registry-count').textContent).toBe(preview?'17':'0');
+  expect(topicRegistry.map(x=>x.metadata.id)).toEqual(preview?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G05','G07']:[]);
+  expect(screen.getByTestId('registry-count').textContent).toBe(preview?'18':'0');
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
