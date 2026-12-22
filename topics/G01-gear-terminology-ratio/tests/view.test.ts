@@ -88,6 +88,11 @@ describe('sentences', () => {
     expect(view.guessSentence(d, { faster: 'driven', way: null })).toBe('');
     expect(view.guessSentence(d, { faster: 'driven', way: 'same way' })).toBe('You guessed that the driven gear turns faster and the driven gear turns the same way. The run shows that the driver turns faster and the driven gear turns the opposite way.');
   });
+  it('a run at rest is not said to show which gear turns faster', () => { expect(view.guessSentence(view.pairOf(at({ rpm: 0 })), { faster: 'driver', way: 'opposite way' })).toBe(''); });
+  it('two changes at once do not get the sentence of only one of them', () => {
+    for (const p of [{ z1: 20, z2: 43 }, { moduleMm: 5, z1: 20 }, { mesh: 'internal' as const, z2: 60 }]) expect(view.changeSentence(START, at(p))).toContain('More than one input');
+    expect(view.changeSentence(START, at({ z1: 20, rpm: 100 }))).toContain('The driver changed size');
+  });
   it('the same number of teeth pass the pitch point on both gears', () => {
     for (const t of [0.1, 1, 7.7]) expect(view.teethPassed(t, 18)).toBe(view.teethPassed((t * 18) / 45, 45));
     expect(view.teethPassed(2 * Math.PI, 18)).toBe(18);

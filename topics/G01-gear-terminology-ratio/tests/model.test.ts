@@ -31,6 +31,17 @@ describe('every chapter fixture of this topic', () => {
     if (Object.keys(c.expected.outputs).length === 0) expect(r.data).toBeUndefined();
     for (const d of r.diagnostics) { expect(d.message.length).toBeGreaterThan(10); expect(d.fields.length).toBeGreaterThan(0); for (const f of d.fields) expect(Object.keys(c.inputs)).toContain(f); }
   });
+  it('a ring whose tip circle coincides with its base circle counts as clear, in agreement with the least tooth count', () => {
+    // Tip on base: z (1 - cos phi) = 2 ka. The angle is found from that, so rounding puts one circle a hair inside the other.
+    for (const ka of [0.5, 0.8, 1, 1.25]) for (let z = 15; z <= 160; z++) {
+      const pressureAngle_rad = Math.acos(1 - (2 * ka) / z);
+      if (pressureAngle_rad < model.PRESSURE_ANGLE_MIN_RAD || pressureAngle_rad > model.PRESSURE_ANGLE_MAX_RAD) continue;
+      const ask = (z2: number) => model.solvePair({ module_m: 0.004, z1: 3, z2, mesh: 'internal', pressureAngle_rad, omega1_rad_s: 1, addendumCoefficient: ka });
+      expect(ask(z).data, `${z} teeth, addendum ${ka}`).toMatchObject({ ringTipClearOfBaseCircle: true, smallestRingTeethWithTipsOutsideBaseCircle: z });
+      expect(ask(z).diagnostics).toEqual([]);
+      expect(codes(ask(z - 1))).toEqual(['ring-tip-inside-base-circle']);
+    }
+  });
   it('a driver at rest gives a plain zero, never minus zero', () => {
     const r = model.solvePair(cases.find((c) => c.id === 'G01-F4')!.inputs as unknown as PairInput);
     expect(Object.is(r.data!.omega2_rad_s, 0)).toBe(true);

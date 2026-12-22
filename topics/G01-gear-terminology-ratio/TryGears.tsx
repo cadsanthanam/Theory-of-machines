@@ -65,7 +65,8 @@ export function TryGears() {
   const toggle = (key: CircleKey) => { const on = !show[key]; setShow({ ...show, [key]: on }); setSaid(on ? CIRCLES.find((c) => c.key === key)!.says + (good.mesh === 'internal' && (key === 'tipCircles' || key === 'rootCircles') ? ' ' + RING_NOTE : '') : ''); };
 
   const bench = { ...NONE, ...show, pitchPoint: show.pitchCircles }, usable = entry.settings !== null, names = [[`Driver, ${good.z1}`], [`${good.mesh === 'internal' ? 'Ring' : 'Driven'}, ${good.z2}`]];
-  const counted = names.map((lines, i) => (step === 2 ? [...lines, turnsText(turned[i]!)] : lines)) as unknown as readonly [readonly string[], readonly string[]];
+  // On a narrow stage there is no room for a second line beside each gear; the turns are always in the text below.
+  const counted = names.map((lines, i) => (step === 2 && frame / u >= 480 ? [...lines, turnsText(turned[i]!)] : lines)) as unknown as readonly [readonly string[], readonly string[]];
   const figures = step === 1 ? sizeFigures(good, data) : step === 2 && ran ? speedFigures(data) : null;
   const teeth = <>
     <NumberControl label="Teeth on the driver, z1" text={texts.z1} onText={type('z1')} {...RANGE.z1} error={entry.errors.z1} testId="g01-z1" />
@@ -96,6 +97,7 @@ export function TryGears() {
         <Button onClick={reset} data-testid="g01-reset"><RotateCcw size={16} aria-hidden="true" />Reset</Button>
         <span className="gear-note">Slow motion: {Math.round(1 / SLOW)} times slower than real speed.</span>
       </div>
+      {ran ? <p data-testid="g01-turns">The driver has made {turnsText(turned[0])} and the driven gear {turnsText(turned[1])}.</p> : null}
       {ran ? <p data-testid="g01-teeth">Teeth that have passed P: {teethPassed(turned[0], good.z1)} of the driver and {teethPassed(turned[1], good.z2)} of the driven gear.</p> : null}
     </> : null}
 

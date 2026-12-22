@@ -34,8 +34,9 @@ function TeethFigure({ labels, caption }: { labels: readonly (readonly [text: st
 
 export const figures: Readonly<Record<string, ReactNode>> = {
   external: <PairFigure s={PAIRS.W1} caption="The dashed pitch circles touch at the pitch point P." />,
+  first: <PairFigure s={PAIRS.W1} caption="The teeth of each gear fit into the spaces of the other. Two plain wheels as large as the dashed circles, touching at P, would move in the same way." />,
   internal: <PairFigure s={PAIRS.W2} caption="A gear inside a ring. Both shafts are on the same side of the pitch point P." />,
-  circles: <TeethFigure labels={[['Tip circle', 'Tip circle'], ['Pitch circle', 'Pitch circle'], ['Base circle', 'Base circle'], ['Root circle', 'Root circle']]} caption="Four circles of one gear. The curved side of a tooth starts at the base circle." />,
+  circles: <TeethFigure labels={[['Tip circle', 'Tip circle'], ['Pitch circle', 'Pitch circle'], ['Base circle', 'Base circle'], ['Root circle', 'Root circle']]} caption="Four circles of an 18-tooth gear. The curve of a tooth side begins at the base circle." />,
   letters: <TeethFigure labels={(['A', 'B', 'C', 'D'] as const).map((l) => [l, LETTERS[l]] as const)} caption="The letters are in no special order." />,
   turning: <div className="gear-figures"><PairFigure s={PAIRS.W1} arrows caption="Outside teeth: the gears turn opposite ways." /><PairFigure s={PAIRS.W2} arrows caption="A gear inside a ring: both turn the same way." /></div>,
   distances: <div className="gear-figures"><PairFigure s={PAIRS.W1} distance caption="External pair: the centre distance is the sum of the pitch radii." /><PairFigure s={PAIRS.W2} distance caption="Internal pair: the centre distance is the difference of the pitch radii." /></div>,

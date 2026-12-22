@@ -29,7 +29,7 @@ Sole topic SSOT candidate. It replaces the 0.1 starter. It follows the Gears cha
 
 Model `gear-pair`, API 0.1.0, static, exact within its assumptions, convention `G-xy-ccw-v1`: plane x-y, y up, anticlockwise positive, SI units. Gear 1 is the driver and may be the larger gear. In an internal pair gear 2 is the ring. Rigid gears, fixed shafts, steady speed, standard centre distance, no backlash.
 
-This is a **pitch-circle model**. It does not check whether the teeth of an internal pair with close tooth counts foul each other, or whether a pair has continuous contact. The Experiment says so on screen.
+This is a **pitch-circle model**. It does not check whether teeth foul each other (an internal pair with close tooth counts, or a gear with very few teeth), or whether a pair has continuous contact. The Experiment says so on screen.
 
 ### 2.2 Symbols and units
 
@@ -58,7 +58,7 @@ This is a **pitch-circle model**. It does not check whether the teeth of an inte
 6. Centre distance: external a = m (z1 + z2) / 2; internal a = m (z2 − z1) / 2.
 7. Gear ratio G = larger tooth count / smaller tooth count. It is not ω2/ω1: 18 driving 45 and 45 driving 18 both have G = 2.5.
 8. Two standard gears can mesh when they have the same module and the same pressure angle. Their base pitches are then equal.
-9. Small ring: its tip circle is outside its base circle when r − ka m ≥ r cos φ, that is z ≥ 2 ka / (1 − cos φ). For ka = 1 this gives at least 34 teeth at 20°, 63 at 14.5° and 22 at 25°.
+9. Small ring: its tip circle is outside its base circle when r − ka m ≥ r cos φ, that is z ≥ 2 ka / (1 − cos φ). For ka = 1 this gives at least 34 teeth at 20°, 63 at 14.5° and 22 at 25°. The model compares whole tooth counts, so a ring whose two circles coincide counts as clear.
 10. Choice of a pair: z1 + z2 = 2a/m (external) or z2 − z1 = 2a/m (internal), with z1/z2 equal to the size of ω2/ω1. Two conditions fix two counts, so there is one answer or none.
 
 ### 2.4 Inputs, ranges and API
@@ -109,7 +109,7 @@ One stage, entry paused with the chapter pair, pitch circles and P on, other cir
 | Task | What the learner does | What appears |
 |---|---|---|
 | G01-A001 Name it and size it | Switches on one circle at a time; changes the module or a tooth count | One sentence for each circle; d1, d2, p, pb, a; a sentence that says what changed and that ω2/ω1 did not change with the module |
-| G01-A002 Which way, how fast | Guesses the faster gear and the direction, then presses Run; repeats with an internal pair | Painted teeth, turn counters, direction arrows, teeth counted past P (equal on both gears), the run compared with the guess (not marked), and ω2/ω1, gear ratio, driven speed, centre distance, pitch-line speed. These figures stay hidden until Run |
+| G01-A002 Which way, how fast | Guesses the faster gear and the direction, then presses Run; repeats with an internal pair | Painted teeth, turn counters (beside the gears only on a stage at least 480 px wide, always in the text), direction arrows, teeth counted past P (equal on both gears), the run compared with the guess (not marked), and ω2/ω1, gear ratio, driven speed, centre distance, pitch-line speed. These figures stay hidden until Run |
 | G01-A003 Choose a pair | Picks tooth counts for a given ratio and distance: 3 mm, 120 mm, 1:3; 5 mm, 150 mm, 2:3; 4 mm, 125 mm, 2:5 | What fits and what does not; the third task has no answer and offers 126 mm |
 
 | State | Learner sentence |
@@ -195,4 +195,4 @@ The starter's hand-check (m 2 mm, 20 and 40 teeth, 600 rev/min gives −300 rev/
 
 Open for faculty: FG-1 (symbols; ω2/ω1 in full), FG-2 (20° full depth, 14.5° as an option, list of modules), FG-9 and FG-10 (all numbers and sentences), FG-11 (how far internal gears go), FG-14 (rounding in answers), FG-15 (the wrong ideas). Open for the owner: OG-2 (no station in this pass), OG-9 (student test), and admission of G01 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; ω2/ω1 in full and a separate gear ratio; internal centre distance; meshing condition; ring radii and the small-ring diagnostic; the pitch-circle limit stated; preview build of six sections.
+**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; ω2/ω1 in full and a separate gear ratio; internal centre distance; meshing condition; ring radii and the small-ring diagnostic; the pitch-circle limit stated; preview build of six sections. Same day, after an independent development review (not a faculty review): conditions added to four statements, labels of narrow drawings moved beside the gears, the coinciding-circles case of equation 9 made consistent.

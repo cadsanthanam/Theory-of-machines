@@ -95,11 +95,11 @@ export function solvePair(input: PairInput): Outcome<PairData> {
   if (bad.length) return { status: 'invalid-input', diagnostics: bad };
   const ring = mesh === 'internal';
   if (ring && z2 <= z1) return { status: 'infeasible', diagnostics: [note('ring-not-larger-than-pinion', 'The ring must have more teeth than the gear inside it.', 'z1', 'z2')] };
-  const r1 = pitchRadius(m, z1), ratio = omega2OverOmega1(z1, z2, mesh), base2 = baseRadius(m, z2, phi), tip2 = tipRadius(m, z2, ka, ring);
+  const r1 = pitchRadius(m, z1), ratio = omega2OverOmega1(z1, z2, mesh);
   const data: PairData = {
     pitchRadius1_m: r1, pitchRadius2_m: pitchRadius(m, z2),
-    baseRadius1_m: baseRadius(m, z1, phi), baseRadius2_m: base2,
-    tipRadius1_m: tipRadius(m, z1, ka, false), tipRadius2_m: tip2,
+    baseRadius1_m: baseRadius(m, z1, phi), baseRadius2_m: baseRadius(m, z2, phi),
+    tipRadius1_m: tipRadius(m, z1, ka, false), tipRadius2_m: tipRadius(m, z2, ka, ring),
     rootRadius1_m: rootRadius(m, z1, kf, false), rootRadius2_m: rootRadius(m, z2, kf, ring),
     centreDistance_m: centreDistance(m, z1, z2, mesh),
     circularPitch_m: Math.PI * m, basePitch_m: basePitch(m, phi),
@@ -109,7 +109,7 @@ export function solvePair(input: PairInput): Outcome<PairData> {
   };
   if (!ring) return { status: 'valid', data, diagnostics: [] };
   // A ring's tip is at r - ka m and its base circle at r cos(phi): the tip is outside when z (1 - cos(phi)) >= 2 ka.
-  const smallest = Math.ceil((2 * ka) / (1 - Math.cos(phi)) - 1e-12), clear = tip2 >= base2;
+  const smallest = Math.ceil((2 * ka) / (1 - Math.cos(phi)) - 1e-9), clear = z2 >= smallest; // compared as whole teeth, so the flag and the count always agree, also when the two circles coincide
   return {
     status: 'valid', data: { ...data, ringTipClearOfBaseCircle: clear, smallestRingTeethWithTipsOutsideBaseCircle: smallest },
     diagnostics: clear ? [] : [note('ring-tip-inside-base-circle', `This ring has so few teeth that the tips of its teeth are not involute. Sizes and speeds are right; the tooth shape drawn is only a sketch. At this pressure angle a ring needs at least ${smallest} teeth.`, 'z2')],

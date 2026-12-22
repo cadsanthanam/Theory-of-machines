@@ -26,6 +26,21 @@ test('G01 Overview, Concepts and Recap: question, objectives, five ideas with a 
   expect(errors).toEqual([]);
 });
 
+test('G01 at 320 px: every label of a drawing is inside it, and no table splits a word', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const section of ['intro', 'concepts', 'solve', 'experiment']) {
+    await open(page, section);
+    if (section === 'experiment') { await page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(1).click(); await page.getByTestId('g01-run').click(); await expect(page.getByTestId('g01-turns')).toBeVisible(); }
+    await expect.poll(() => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3; }).map((t) => t.textContent); }))).toEqual([]);
+  }
+  for (const [section, heads] of [['concepts', ['Symbol', 'Unit']], ['summary', ['Formula']]] as const) {
+    await open(page, section);
+    for (const name of heads) expect((await page.getByRole('columnheader', { name, exact: true }).boundingBox())!.height).toBeLessThan(45); // one line
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
 test('G01 Solved problems: steps one at a time, then a practice problem with a hint, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');

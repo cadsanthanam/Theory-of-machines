@@ -83,7 +83,7 @@ const teethAdvice = (z: { z1: number; z2: number }): Readonly<Record<string, Adv
 const teethFields = (z: { z1: number; z2: number }) => [num('z1', 'Teeth on the driver', '', z.z1, 0, EXACT), num('z2', 'Teeth on the driven gear', '', z.z2, 0, EXACT)];
 
 export const solved: readonly GearProblem[] = [
-  { id: 'G01-W1', kind: 'worked', prompt: 'A motor pinion drives a larger gear. Find the sizes, the centre distance, the driven speed and the pitch-line speed.', given: given(PAIRS.W1), figure: 'external',
+  { id: 'G01-W1', kind: 'worked', prompt: 'A small gear on a motor shaft drives a larger gear. Find the sizes, the centre distance, the driven speed and the pitch-line speed.', given: given(PAIRS.W1), figure: 'external',
     fields: [num('d1', 'Pitch diameter of the driver', 'mm', w1.d1, 2), num('d2', 'Pitch diameter of the driven gear', 'mm', w1.d2, 2), ...pairFields(w1, true)], methods: [{ name: 'Solution', steps: [...pairSteps(w1), ...speedSteps(w1)] }], slip: '', explanation: '' },
   { id: 'G01-P1', kind: 'practice', prompt: 'Two gears with outside teeth are in mesh. Find the centre distance, ω2/ω1, the driven speed and the pitch-line speed.', given: given(PAIRS.P1),
     fields: pairFields(p1, true), advice: pairAdvice(p1), methods: [{ name: 'Solution', steps: [...pairSteps(p1), ...speedSteps(p1)] }],

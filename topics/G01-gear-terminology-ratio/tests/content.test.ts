@@ -10,6 +10,7 @@ import { DESIGNS, LETTERS, MATES, PAIRS, design, items, mates, show, solved } fr
 import type { PairId } from '../content';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
+import { CIRCLES } from '../view';
 
 const pairs = ref.pairs as Record<string, Record<string, number | string>>, all = [...solved, ...items], byId = (id: string) => all.find((p) => p.id === 'G01-' + id)!;
 const expected = (id: string, field: string) => (byId(id).fields.find((f) => f.id === field) as NumberField).expected;
@@ -81,11 +82,40 @@ describe('questions and feedback', () => {
       for (const says of [advice.otherwise, ...advice.slips.map((s) => s.says)]) expect(says.split(/[^\d.]+/).filter(Boolean).map((x) => x.replace(/\.$/, ''))).not.toContain(printed);
     });
   });
+  // Values of wrong methods, worked out here from the given data and not from the slips listed in content.ts.
+  const cos = (deg: number) => Math.cos((deg * Math.PI) / 180), RAD = Math.PI / 30;
+  it.each<[string, string, string, number]>([
+    ['P1', 'a', 'pitch diameters added', 5 * 52], ['P1', 'a', 'radii subtracted', 5 * 6], ['P1', 'a', 'tip radii added', 5 * 27],
+    ['P1', 'ratio', 'sign left out', 20 / 32], ['P1', 'ratio', 'upside down', -32 / 20], ['P1', 'ratio', 'driver over the sum of the teeth', -20 / 52],
+    ['P1', 'n2', 'clockwise driver taken as positive', -600], ['P1', 'n2', 'divided by the ratio', 1536], ['P1', 'n2', 'equal speeds', 960],
+    ['P1', 'v', 'pitch diameter', 960 * RAD * 0.1], ['P1', 'v', 'radius of the driven gear', 960 * RAD * 0.08], ['P1', 'v', 'driven speed with the driver radius', 600 * RAD * 0.05], ['P1', 'v', 'rev/min not converted', 48], ['P1', 'v', 'tip radius', 960 * RAD * 0.055], ['P1', 'v', 'base radius', 960 * RAD * 0.05 * cos(20)],
+    ['P2', 'a', 'radii added', 108], ['P2', 'a', 'diameters subtracted', 144], ['P2', 'ratio', 'sign of an external pair', -0.2], ['P2', 'ratio', 'driver over the difference', 18 / 72], ['P2', 'n2', 'opposite way', 200], ['P2', 'n2', 'upside down', -5000],
+    ['P3', 'z1', 'gears swapped', 20], ['P3', 'z2', 'gears swapped', 50], ['P3', 'z1', 'the 2 left out', 25], ['P3', 'z1', 'one tooth out', 51],
+    ['T2', 'd', 'radius', 66], ['T2', 'd', 'tip diameter', 144], ['T2', 'd', 'root diameter', 117], ['T2', 'd', 'base diameter', 132 * cos(20)], ['T2', 'p', 'base pitch', 6 * Math.PI * cos(20)], ['T2', 'p', 'one tooth', 3 * Math.PI], ['T2', 'pb', 'circular pitch', 6 * Math.PI], ['T2', 'pb', 'pressure angle 14.5', 6 * Math.PI * cos(14.5)], ['T2', 'pb', 'cosine of 20 rad', 6 * Math.PI * Math.cos(20)],
+    ['T3', 'ratio', 'sign left out', 0.375], ['T3', 'ratio', 'driver over the sum', -15 / 55], ['T3', 'n2', 'both gears clockwise', -450], ['T3', 'n2', 'upside down', 3200], ['T4', 'speed', 'upside down', 3375], ['T4', 'speed', 'radii subtracted first', (900 * 20) / 55],
+    ['T5', 'ae', 'subtracted', 50], ['T5', 'ai', 'added', 110], ['T5', 'ae', 'diameters', 220], ['T6', 'pbA', 'circular pitch', 3 * Math.PI], ['T6', 'pbA', 'angle of gear D', 3 * Math.PI * cos(14.5)], ['T6', 'pbD', 'angle of gear A', 3 * Math.PI * cos(20)],
+    ['T7', 'z1', 'gears swapped', 40], ['T7', 'z2', 'the 2 left out', 20], ['T8', 'sum', 'the 2 left out', 24],
+  ])('%s %s refuses the wrong method "%s"', (id, field, _method, value) => { const p = byId(id), k = p.fields.findIndex((f) => f.id === field); expect(markAll(p.fields.map((_f, n) => (n === k ? String(value) : '0')), p.fields).marks[k]).toBe('wrong'); });
   it('an empty answer and a word get their own reply', () => {
     const p = byId('T3'); expect(adviceFor(p, ['', ''], markAll(['', ''], p.fields))).toBe('Fill in every answer, then check.');
     expect(adviceFor(p, ['x', '1'], markAll(['x', '1'], p.fields))).toContain('type a number only');
   });
   it('signed answers say which direction is positive', () => { for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.unit === 'rev/min') expect(f.label).toMatch(/anticlockwise positive|without a sign/); });
+});
+
+describe('statements hold for every pair they speak of', () => {
+  it('the base circle of the 45-tooth gear is below its root circle, so no text says that every tooth side starts at the base circle', () => {
+    expect(4 * 22.5 * Math.cos(Math.PI / 9)).toBeLessThan(4 * 22.5 - 5);
+    expect(JSON.stringify([lesson, CIRCLES])).not.toMatch(/side of (a|each) tooth starts at the base circle/);
+    expect(CIRCLES.find((c) => c.key === 'baseCircles')!.says).toContain('many teeth');
+  });
+  it('the Recap gives the kind of pair as the source of the sign, and limits the meshing rule to standard gears', () => {
+    const ideas = lesson.recap.ideas.join(' '); expect(ideas).toContain('the kind of pair gives its sign'); expect(ideas).toContain('Two standard gears');
+  });
+  it('the Overview says what "in mesh" means, and no text uses "pinion", which the topic does not define', () => {
+    expect(lesson.overview.paragraphs.join(' ')).toContain('The gears are in mesh: the teeth of one fit into the spaces of the other');
+    expect(JSON.stringify([lesson, all])).not.toMatch(/pinion/i);
+  });
 });
 
 describe('language', () => {
