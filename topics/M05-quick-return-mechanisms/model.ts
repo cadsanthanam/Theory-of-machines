@@ -18,10 +18,10 @@ const DOMAIN = { d: [0.02, 0.5], r: [0, 0.4], L: [0.02, 0.3], rodLength: [0.022,
 
 /** Plain names for the messages below. Learners meet them in the topics that read this model. */
 const NAME = { d: 'The distance between the fixed pivots', r: 'The crank radius', L: 'The lever length', rodLength: 'The rod length', omega: 'The crank speed' } as const;
-// The speed limits stay unrounded in rad/s: a test of K07 (K07-F17) reads those digits. The rev/min beside them are what a learner can use.
+// The speed limits are rounded here, in the message only: the check itself uses DOMAIN. The rev/min beside them are exact.
 const limits = (key: keyof typeof DOMAIN): string => {
   const [lo, hi] = DOMAIN[key];
-  return key === 'omega' ? `${lo} and ${hi} rad/s, which is ${Math.round((lo * 30) / Math.PI)} to ${Math.round((hi * 30) / Math.PI)} rev/min` : `${Math.round(lo * 1000)} and ${Math.round(hi * 1000)} mm`;
+  return key === 'omega' ? `${lo.toPrecision(3)} and ${hi.toPrecision(3)} rad/s, which is ${Math.round((lo * 30) / Math.PI)} to ${Math.round((hi * 30) / Math.PI)} rev/min` : `${Math.round(lo * 1000)} and ${Math.round(hi * 1000)} mm`;
 };
 
 export function validateCsl(p: CslParams): CslReject | { readonly ok: true } {

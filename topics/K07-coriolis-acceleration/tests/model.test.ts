@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ARM_CASES, ARM_PRESET, accelerationsAt, armAccel, coriolisZeros, peakCoriolis } from '../model';
 import type { Shaper } from '../model';
 import { velocitiesAt } from '../../K03-compound-linkage-velocity/model';
+import { validateCsl } from '../../M05-quick-return-mechanisms/model';
 import ref from './reference.json';
 
 const DEG = Math.PI / 180, W = Math.PI, RPM = (2 * Math.PI) / 60;
@@ -99,7 +100,9 @@ describe('K07 shaper against the topic SSOT fixtures (preset at 30 rev/min)', ()
   it('invalid input (crank speed 0.5 rad/s, below the M05 range) carries the M05 range message (π/3 to 4π rad/s) and no numbers (K07-F17)', () => {
     const a = at(30, PRESET, 0.5);
     expect(a.status).toBe('invalid-input');
-    expect(a.message).toMatch(new RegExp(`between ${String(Math.PI / 3).replace('.', '\\.')} and ${String(4 * Math.PI).replace('.', '\\.')}`));
+    // the sentence belongs to M05, so it is read from its model and not repeated here
+    const m05 = validateCsl({ d: 0.2, r: 0.1, L: 0.18, rodLength: 0.27, omega: 0.5 });
+    expect(m05.ok).toBe(false); expect(a.message).toBe(m05.ok ? '' : m05.reason); expect(a.message).toMatch(/rad\/s/);
     for (const k of [...KEYS, 's', 'omegaL', 'aB', 'residual'] as const) expect(a[k], k).toBeUndefined();
   });
 });
