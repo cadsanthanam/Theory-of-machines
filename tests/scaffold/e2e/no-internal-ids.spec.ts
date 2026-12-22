@@ -99,7 +99,7 @@ for(const topic of [...mechanisms,...kinematics])test(`no internal identifier in
  const problems=new Set<string>(),page=await (await browser.newContext(context)).newPage(),hash=`lab/${topic}/experiment?sub=plant`,bench=topic.startsWith('K');
  const seen=await visit(page,hash,bench?'[data-testid=bench-stage]':'[data-testid=plant-stage][data-ready=true]',problems);
  if(!bench){
-  expect(seen,'the More panel was opened').toContain('What is checked and what is not');
+  expect(seen,'the More panel was opened').toContain(topic==='M05'?'Numbers':'What is checked and what is not');
   await page.goto('about:blank');await page.goto(base+hash);
   await page.getByRole('button',{name:'Inspect 360°'}).click({timeout:60000});
   await expect(page.getByLabel('Plant station',{exact:true})).toBeVisible();

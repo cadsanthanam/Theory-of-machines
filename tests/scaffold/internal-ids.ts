@@ -21,15 +21,14 @@ const ALLOWED: readonly { readonly name: RegExp; readonly where: RegExp }[] = [
   { name: /^[AB][12]$/, where: /^M08$/ }, // the first and second places of the wiper marks A and B
   { name: /^P[12]$/, where: /^M08$/ }, // the two trial pegs of one problem
   { name: /^C[AB][12]$/, where: /^M08$/ }, // distances from the pivot C to those marks, as in CA1 = CA2
-  { name: /^[ON][12]$/, where: /^G02$/ }, // gear centres, and the points where the line of action touches the base circles
-  { name: /^PN[12]$/, where: /^G02$/ }, // distances from the pitch point P to those points
+  { name: /^[ON][12]$/, where: /^G0[234]$/ }, // gear centres, and the points where the line of action touches the base circles
+  { name: /^PN[12]$/, where: /^G0[234]$/ }, // distances from the pitch point P to those points
   { name: /^O[24]$/, where: /^K0[1-7]$|^shared$/ }, // fixed pivots of links 2 and 4; also in the shared kinematics figures
   { name: /^I(?:12|13|14|23|24|34)$/, where: /^K04$/ }, // instantaneous centre of each pair of links
 ];
 
-/** Topics other workers are editing on 22 December 2026, so this sweep could not correct them.
- * TODO (22 December 2026): when the branches for these five topics are merged, correct what the tests then report and empty this list. */
-export const EXCLUDED_TOPICS: readonly string[] = ['M05', 'G03', 'G05', 'G06', 'G07'];
+/** Topics left out of the sweep. Empty since the integration of 22 December 2026: every topic is checked. */
+export const EXCLUDED_TOPICS: readonly string[] = [];
 
 /** Every internal identifier in the text, as "kind: match". */
 export function internalIds(text: string, where = 'app'): string[] {
