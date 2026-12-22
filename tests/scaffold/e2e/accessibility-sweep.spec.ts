@@ -8,6 +8,9 @@ import {readFileSync} from 'node:fs';
 // Checks axe (WCAG 2.x A/AA rules), target size (chapter SSOT X9: 44x44 CSS px) and horizontal overflow.
 // The app reads prefers-color-scheme once, when it mounts, and styles dark mode by :root[data-theme=dark]; every measurement first asserts that attribute,
 // so a "dark" result can never be a measurement of the light theme.
+// Every context runs with reduced motion: the app then zeroes all transitions, so axe never samples a colour pair halfway through a theme change.
+// Status (22 December 2026): this version of the sweep has not yet been executed anywhere, and K01 to K07 and the Kinematics chapter map have never
+// been through axe or the 44 px rule. Its first run may report real violations in those pages; that is the sweep working, not a defect in the sweep.
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
 const mechanisms=['M01','M02','M03','M04','M05','M06','M07','M08'];
 const kinematics=['K01','K02','K03','K04','K05','K06','K07'];
@@ -29,10 +32,16 @@ async function open(page:Page,{section,hash,wait}:Target){
  if(section===station)for(const b of await page.locator('[data-testid=plant-station] button[aria-expanded=false]').all())if(await b.isVisible())await b.click();
 }
 // Put the page in the given theme with the app's own control (the theme is read from prefers-color-scheme only at mount), and keep the media feature in step.
+// The switch is made at the desktop width, where the header control is in its full layout and no station panel can cover it; the caller resizes afterwards.
 async function useTheme(page:Page,theme:Theme){
- await page.emulateMedia({colorScheme:theme});
+ await page.setViewportSize({width:viewports[0]!.width,height:viewports[0]!.height});
+ await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
  const html=page.locator('html');
- if(await html.getAttribute('data-theme')!==theme)await page.getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'}).click();
+ if(await html.getAttribute('data-theme')!==theme){
+  const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
+  await expect(control).toBeVisible();
+  await control.click(); // Playwright clicks only once the control is visible, stable and the element that receives the click
+ }
  await expect(html).toHaveAttribute('data-theme',theme);
 }
 // The page as it stands: axe, the 44 px rule and horizontal overflow. The theme attribute is asserted first.
@@ -55,7 +64,7 @@ for(const vp of viewports)for(const theme of themes){
   test.skip(mode!=='preview','Preview lesson sections exist only in the preview build');
   test.setTimeout(300000);
   // A fresh context per theme: the app mounts with this colour scheme, so it starts in this theme.
-  const context=await browser.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:theme});
+  const context=await browser.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:theme,reducedMotion:'reduce'});
   const page=await context.newPage();
   const problems:string[]=[];
   // Entry pages first (home, catalogue, plant map, Kinematics chapter map), then every topic section.
@@ -80,7 +89,7 @@ for(const group of groups){
   test.setTimeout(300000);
   const problems:string[]=[];
   for(const topic of group.topics){
-   const context=await browser.newContext({viewport:{width:viewports[0]!.width,height:viewports[0]!.height},colorScheme:themes[0]});
+   const context=await browser.newContext({viewport:{width:viewports[0]!.width,height:viewports[0]!.height},colorScheme:themes[0],reducedMotion:'reduce'});
    const page=await context.newPage();
    await open(page,{topic,section:station,hash:`lab/${topic}/${station}`,wait:group.wait});
    for(const theme of themes){
@@ -94,6 +103,8 @@ for(const group of groups){
    if(group.poster){
     // The still-image view (the fallback when 3D is not available), at the narrowest width, where its schematic has to scroll inside the stage.
     await useTheme(page,'light');
+    await page.setViewportSize({width:viewports[2]!.width,height:viewports[2]!.height});
+    await settle(page);
     await page.getByLabel('View quality').selectOption('poster');
     await page.waitForSelector('[data-testid=plant-poster]');
     await measure(page,`${topic} station still-image view`,'light',problems);
