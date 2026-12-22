@@ -21,8 +21,8 @@ export const overview = {
     'This mechanism is called a slider-crank. A piston engine uses the same parts the other way round: there the sliding piston turns the shaft.',
   ],
   guessTitle: 'Make a guess first',
-  guess: `A crank is ${START_CRANK} mm long. How far does the piston travel from one end of its movement to the other: ${GUESSES.map((g) => `${g * START_CRANK} mm`).join(', ').replace(/, ([^,]*)$/, ' or $1')}? Would a longer rod change your answer?`,
-  guessNote: 'Keep your guess in mind. The Experiment lets you test it.',
+  guess: `A crank is ${START_CRANK} mm long. How far does the piston travel from one end of its movement to the other: ${GUESSES.map((g) => `${g * START_CRANK} mm`).join(', ').replace(/, ([^,]*)$/, ' or $1')}?`,
+  guessNote: 'Keep your guess in mind. You can test it in the Experiment, which has this crank. Concepts then asks whether a longer rod would change the answer.',
   scope: 'These pages cover one arrangement: the frame is the fixed link, and the centre line of the cylinder passes through the crank pivot. The same four links make other machines when a different link is held fixed. That part of the topic is still to come.',
   prior: [
     { to: '/lab/M01/concepts', label: 'Links and joints', text: 'A pin joint lets two parts turn about a pin. A sliding joint lets one part slide along another.' },
@@ -47,6 +47,7 @@ export const concepts: readonly Concept[] = [
     body: [
       'The frame is the fixed link. It carries the crank pivot O and the cylinder.',
       'The crank OA turns about O. The rod AB is pinned to the crank at A and to the piston at B. The piston slides in the cylinder.',
+      'The Experiment draws the same four links in a plainer way. Its slider is the piston, and its fixed guide stands for the cylinder.',
       'So there are pin joints at O, A and B, and one sliding joint between the piston and the cylinder. The four links form a closed chain. One input, the crank angle, fixes the position of every link.',
     ] },
   { id: 'paths', title: 'A circle and a straight line',
@@ -62,7 +63,8 @@ export const concepts: readonly Concept[] = [
       'Measure the crank angle θ from the line of stroke, anticlockwise. At θ = 0° the crank points at the piston.',
       'Drop a perpendicular from A to the line of stroke. Call its foot C. In triangle OCA, OC = r cos θ and AC = r sin θ.',
       'In triangle ACB the rod AB is the longest side. So CB = √(l² − AC²). The piston pin is at x = OC + CB from O.',
-      'Beyond 90° cos θ is negative. C is then on the other side of O, and OC is taken away.',
+      'Between 90° and 270° cos θ is negative. C is then on the other side of O, and OC is taken away.',
+      'Between 180° and 360° sin θ is negative, because A is on the other side of the line. AC is a length, so drop the minus sign.',
     ],
     equation: 'x = r cos θ + √(l² − r² sin² θ)',
     example: `Example: crank ${EXAMPLE.r} mm, rod ${EXAMPLE.l} mm, θ = ${EXAMPLE.deg}°. OC = ${f(pose.oc, 2)} mm, AC = ${f(pose.ac, 2)} mm, CB = ${f(pose.cb, 2)} mm, so x = ${f(pose.x, 2)} mm.` },
@@ -77,7 +79,7 @@ export const concepts: readonly Concept[] = [
     equation: 'stroke = (l + r) − (l − r) = 2r',
     example: `Example: crank ${EXAMPLE.r} mm, rod ${EXAMPLE.l} mm. The dead centres are at ${f(dead.far, 0)} mm and ${f(dead.near, 0)} mm from O. The stroke is ${f(dead.stroke, 0)} mm.` },
   { id: 'quarter', title: 'A quarter turn is not mid-stroke', check: 'quarter',
-    gist: 'Mid-stroke is half way between the two dead centres. The crank does not reach it at 90°.',
+    gist: 'Mid-stroke is half way between the two dead centres. The piston pin is not there when the crank has made a quarter turn.',
     body: [
       'Mid-stroke is at x = l, half way between l + r and l − r.',
       'At θ = 90° the crank pin is r from the line of stroke. The tilted rod then reaches only √(l² − r²) along the line. That is less than l.',
@@ -117,7 +119,7 @@ export const recap = {
   ],
   /** Quantity, formula, condition. */
   table: [
-    ['Crank pin from the line of stroke', 'AC = r sin θ', 'Any crank angle'],
+    ['Crank pin from the line of stroke', 'AC = r sin θ', 'Drop the minus sign beyond θ = 180°'],
     ['Piston pin from the crank pivot', 'x = r cos θ + √(l² − r² sin² θ)', 'Rod longer than the crank'],
     ['Extended dead centre', 'x = l + r', 'θ = 0°'],
     ['Folded dead centre', 'x = l − r', 'θ = 180°'],
@@ -128,8 +130,9 @@ export const recap = {
   limits: 'Ideal rigid links and pins with no play. Positions only: no speed, force or pressure. The line of stroke passes through the crank pivot and the rod is longer than the crank. Machines made by holding a different link fixed are not covered yet.',
   /** One recall prompt per objective. The answers restate the Concepts text. Nothing is stored. */
   recall: [
-    { objective: 'LO1', prompt: 'Why does the piston pin slide along a line while the crank pin goes round a circle?', answer: 'The cylinder lets the piston pin move only along the line of stroke. The rod joins it to the crank pin and tilts as the crank pin goes round, so the rod length stays the same.' },
+    { objective: 'LO1', prompt: 'Why does the piston pin slide along a line while the crank pin goes round a circle?', answer: 'The crank pin is always one crank length from the pivot, so it goes round a circle. The cylinder lets the piston pin move only along the line of stroke. The rod has a fixed length, so it tilts and moves the piston pin along that line.' },
     { objective: 'LO2', prompt: 'How do you get the stroke from the two dead centres?', answer: 'Subtract one from the other: (l + r) − (l − r) = 2r. Only the crank length is left.' },
   ],
-  next: { to: '/lab/M05/intro', label: 'Next topic: Quick-return mechanisms' },
+  /** The next topic's Experiment exists on the development branch today; its Overview is written in a separate change, so the link does not depend on it. */
+  next: { to: '/lab/M05/experiment', label: 'Next topic: Quick-return mechanisms' },
 } as const;
