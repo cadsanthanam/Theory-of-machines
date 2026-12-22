@@ -5,7 +5,7 @@ procedural materials only (no photograph, no downloaded model or texture, no AI-
 Run: PYTHONPATH=<bpy> python3 house.py <outdir> [scale=1.0] [samples=128]"""
 import sys, math, random, bpy, mathutils
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'M05-quick-return-mechanisms', 'assets', 'src'))  # shared helpers
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', '..', 'topics', 'M05-quick-return-mechanisms', 'assets', 'src'))  # shared helpers
 from common import *
 
 out = sys.argv[1]; scale = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0; samples = int(sys.argv[3]) if len(sys.argv) > 3 else 128

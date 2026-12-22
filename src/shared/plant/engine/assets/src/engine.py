@@ -6,7 +6,7 @@ G roughness, B metalness) for three.js MeshStandardMaterial. The crank with its 
 the scene builds them from the topic model's poses. The crank pivot O (-4.2, 10.0), the bore (radius 1.1) and the head face must equal ENGINE in ../../engineView.ts.
 Run: PYTHONPATH=<bpy+numpy> python3 engine.py <outdir> [atlas=1536] [samples=32]"""
 import sys, os, math, bpy, bmesh, mathutils
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'M05-quick-return-mechanisms', 'assets', 'src'))  # shared helpers
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', '..', 'topics', 'M05-quick-return-mechanisms', 'assets', 'src'))  # shared helpers
 from common import *
 import numpy as np
 

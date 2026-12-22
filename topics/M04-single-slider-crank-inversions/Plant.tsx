@@ -12,10 +12,11 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
-import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/engine-house.hdr?gz';
+import type { PlantVisitComponent } from '../../src/shared/plant/contract';
+import { ENGINE_SETTING } from '../../src/shared/plant/engine/setting';
+import '../../src/shared/plant/engine/exhibit.css';
 import { EngineOverlay } from './PlantOverlay';
-import { LIGHT, PARTS } from './engineView';
+import { PARTS } from './engineView';
 import { engineSession, resetStation } from './plantStore';
 import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, stepsLine, strokeMm, toggleStroke, turnTo } from './station';
 import { Stage } from './TrySliderCrank';
@@ -23,8 +24,6 @@ import './lesson.css';
 
 const SPEED = 45; // degrees per second, the same as the 2D experiment
 const loadScene = () => import('./PlantScene');
-// The sun and the light map of the rendered house behind the engine (assets/src/house.py); they travel with the backdrop.
-const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 
 const Plant: PlantVisitComponent = () => {
   // The crank, the angle and the guesses live in the shared page session, so a rung change or a return visit keeps them.
@@ -62,7 +61,7 @@ const Plant: PlantVisitComponent = () => {
   return <section className="try-engine" data-testid="plant-station" aria-label="Engine and pump house station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Engine: crank, rod and piston" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<EngineOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Engine: crank, rod and piston" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={ENGINE_SETTING} overlay={<EngineOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the crank</p>
         <div className="engine-cranks" role="group" aria-label="Change the crank">
