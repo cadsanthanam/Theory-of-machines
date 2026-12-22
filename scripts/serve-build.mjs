@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 const root=resolve('dist');
 // TOMM_E2E_PORT (default 4173) lets two checkouts serve their builds at once; playwright.config.ts reads the same variable.
-const rawPort=process.env.TOMM_E2E_PORT??'4173';
-if(!/^[0-9]+$/.test(rawPort)||Number(rawPort)<1||Number(rawPort)>65535){console.error('TOMM_E2E_PORT must be an integer port from 1 to 65535, got '+JSON.stringify(rawPort));process.exit(1);}
+const rawPort=process.env.TOMM_E2E_PORT||'4173'; // empty means unset
+if(!/^[1-9][0-9]{0,4}$/.test(rawPort)||Number(rawPort)>65535){console.error('TOMM_E2E_PORT must be an integer port from 1 to 65535, got '+JSON.stringify(rawPort));process.exit(1);}
 const port=Number(rawPort);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2','.gz':'application/gzip','.hdr':'application/octet-stream','.jpg':'image/jpeg','.glb':'model/gltf-binary'};
 createServer(async(req,res)=>{
