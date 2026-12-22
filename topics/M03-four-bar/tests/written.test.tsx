@@ -1,0 +1,212 @@
+// @vitest-environment jsdom
+// M03 written sections in the page: each of the five sections shows authored content (no placeholder), worked steps open one at a time,
+// a practice answer is marked with a reason, a hint never gives the answer away, and drafts outlive a change of section (master U8).
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import Lab from '../Lab';
+import { resetWrittenSession } from '../Written';
+import { resetExperimentCase } from '../experimentCase';
+import { practice, questions, worked } from '../content';
+import { concepts, outcomes, overview, recap } from '../lesson';
+import { printAnswer } from '../../../src/shared/learning/grade';
+import type { SectionId } from '../../../src/shared/catalogue';
+
+beforeEach(() => { resetWrittenSession(); resetExperimentCase(); });
+afterEach(() => cleanup());
+
+const open = (section: SectionId) => render(<MemoryRouter><Lab section={section} /></MemoryRouter>);
+const card = (id: string) => within(screen.getByTestId(`fb-${id}`));
+const type = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
+
+describe('every section of the topic shows authored content', () => {
+  const sections: [SectionId, string][] = [['intro', 'fb-intro'], ['concepts', 'fb-concepts'], ['solve', 'fb-solve'], ['assessment', 'fb-assessment'], ['summary', 'fb-summary']];
+  for (const [section, testId] of sections) it(`${section}: its own page, no placeholder, no internal identifier`, () => {
+    open(section);
+    const page = screen.getByTestId(testId), text = page.textContent ?? '';
+    expect(screen.getByTestId('lesson-content').contains(page)).toBe(true);
+    expect(text.length).toBeGreaterThan(400);
+    expect(text).not.toMatch(/not written yet|coming soon|undefined|NaN|\[object/i);
+    expect(text).not.toMatch(/M03|LO\d|OI-\d|SSOT|P0\d\d/);
+    expect(within(page).getAllByRole('heading').length).toBeGreaterThan(1);
+  });
+
+  it('Overview: the question, the four outcomes, the time, what to know first and a way into the Experiment', () => {
+    open('intro');
+    expect(screen.getByRole('heading', { name: overview.heading })).toBeTruthy();
+    expect(screen.getByText(overview.question)).toBeTruthy();
+    for (const o of outcomes) expect(screen.getByText(o.text)).toBeTruthy();
+    expect(screen.getByText(/About 45 minutes/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Start the experiment/ }).getAttribute('href')).toBe('/lab/M03/experiment');
+    for (const b of overview.before) expect(screen.getByRole('link', { name: b.label }).getAttribute('href')).toBe(b.to);
+    expect(screen.getAllByTestId('fb-figure')).toHaveLength(1);
+  });
+
+  it('Concepts: six ideas, each with a one-line idea, a full explanation and a check; figures have a text alternative', () => {
+    open('concepts');
+    concepts.forEach((c, i) => {
+      const box = within(screen.getByTestId(`fb-concept-${i + 1}`));
+      expect(box.getByRole('heading', { name: `${i + 1}. ${c.title}` })).toBeTruthy();
+      expect(box.getByText(c.gist)).toBeTruthy();
+      expect(box.getByText('Full explanation')).toBeTruthy();
+      expect(box.getByText(`Check yourself: ${c.check.question}`)).toBeTruthy();
+      expect(box.getByText(c.check.answer)).toBeTruthy();
+    });
+    const figures = screen.getAllByTestId('fb-figure');
+    expect(figures.length).toBeGreaterThanOrEqual(3);
+    for (const svg of figures) { expect(svg.getAttribute('role')).toBe('img'); expect((svg.getAttribute('aria-label') ?? '').length).toBeGreaterThan(20); expect(svg.closest('figure')!.querySelector('figcaption')!.textContent!.length).toBeGreaterThan(10); }
+    expect(screen.getByRole('table')).toBeTruthy();
+  });
+
+  it('Recap: the ideas, the table, the limits, a recall prompt for each outcome and the way on', () => {
+    open('summary');
+    for (const idea of recap.ideas) expect(screen.getByText(idea)).toBeTruthy();
+    for (const r of recap.recall) { expect(screen.getByText(r.prompt)).toBeTruthy(); expect(screen.getByText(r.answer)).toBeTruthy(); }
+    expect(screen.getAllByRole('row')).toHaveLength(recap.table.rows.length + 1);
+    expect(screen.getByRole('link', { name: new RegExp(recap.next.label) }).getAttribute('href')).toBe(recap.next.to);
+    expect(screen.getByRole('button', { name: 'Print this page' })).toBeTruthy();
+  });
+});
+
+describe('Solved problems', () => {
+  it('four worked examples, each paired with a practice problem on the same outcome', () => {
+    open('solve');
+    worked.forEach((w, i) => {
+      expect(screen.getByRole('heading', { name: `Worked example ${i + 1}: ${w.title}` })).toBeTruthy();
+      expect(screen.getByRole('heading', { name: `Practice ${i + 1}: ${practice[i]!.title}` })).toBeTruthy();
+    });
+    expect(screen.getAllByTestId('fb-step')).toHaveLength(4);
+    expect(screen.getAllByTestId('fb-check')).toHaveLength(4);
+  });
+
+  it('a worked example opens one step at a time and shows its answers only when asked', () => {
+    open('solve');
+    const w = worked[0]!, box = card(w.id), steps = w.steps!;
+    expect(box.queryByRole('list', { name: '' })).toBeNull();
+    expect(box.queryByText(steps[0]!)).toBeNull();
+    expect(box.queryByTestId('fb-answer-list')).toBeNull();
+    fireEvent.click(box.getByTestId('fb-step'));
+    expect(box.getByText(steps[0]!)).toBeTruthy();
+    expect(box.queryByText(steps[1]!)).toBeNull();
+    for (let i = 1; i < steps.length; i++) fireEvent.click(box.getByTestId('fb-step'));
+    for (const s of steps) expect(box.getByText(s)).toBeTruthy();
+    expect((box.getByTestId('fb-step') as HTMLButtonElement).disabled).toBe(true);
+    expect(box.getByTestId('fb-step').textContent).toBe('All steps shown');
+    fireEvent.click(box.getByTestId('fb-answers'));
+    const answers = box.getByTestId('fb-answer-list').textContent!;
+    for (const f of w.fields) expect(answers).toContain(printAnswer(f));
+  });
+
+  it('practice: an empty check asks for answers, a wrong answer gets the reason, the right answers are confirmed, and the solution opens after a try', () => {
+    open('solve');
+    const p = practice[0]!, box = card(p.id), result = () => box.getByTestId('fb-result').textContent;
+    const [AD, mu] = box.getAllByRole('textbox') as [HTMLInputElement, HTMLInputElement];
+    expect(result()).toBe('');
+    expect(box.queryByTestId('fb-solution')).toBeNull();
+    fireEvent.click(box.getByTestId('fb-check'));
+    expect(result()).toBe('Fill in every answer, then check.');
+    expect(box.queryByTestId('fb-solution')).toBeNull();
+    type(AD, '130 mm'); type(mu, '91.8');
+    fireEvent.click(box.getByTestId('fb-check'));
+    expect(result()).toBe('Enter each number without its unit, then check.');
+    type(AD, '120'); type(mu, '91.8');
+    fireEvent.click(box.getByTestId('fb-check'));
+    expect(result()).toBe(`Not yet. ${p.slip} You can change an answer and check again.`);
+    expect(box.getAllByTestId('fb-mark').map(m => m.textContent)).toEqual(['check this one', 'right']);
+    expect(AD.getAttribute('aria-invalid')).toBe('true');
+    expect(box.getByTestId('fb-solution').textContent).toContain(p.steps![0]!);
+    type(AD, '130');
+    expect(result()).toBe('');
+    fireEvent.click(box.getByTestId('fb-check'));
+    expect(result()).toBe(`Right. ${p.explanation}`);
+    expect(AD.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('a hint is shown on request and does not contain a marked answer', () => {
+    open('solve');
+    for (const p of practice) {
+      const box = card(p.id);
+      expect(box.queryByTestId('fb-hint')).toBeNull();
+      fireEvent.click(box.getByTestId('fb-hint-button'));
+      expect(box.getByTestId('fb-hint').textContent).toBe(p.hint);
+    }
+  });
+
+  it('answers typed in Solved problems are still there after visiting another section', () => {
+    const first = open('solve'), p = practice[1]!;
+    const inputs = card(p.id).getAllByRole('textbox') as HTMLInputElement[];
+    type(inputs[0]!, '205');
+    fireEvent.click(card(worked[2]!.id).getByTestId('fb-step'));
+    first.unmount();
+    open('concepts'); cleanup();
+    open('solve');
+    expect((card(p.id).getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('205');
+    expect(card(worked[2]!.id).getByText(worked[2]!.steps![0]!)).toBeTruthy();
+  });
+});
+
+describe('Assessment', () => {
+  const count = () => screen.getByTestId('fb-count').textContent;
+  it('eight questions, one at a time, with no worked steps and no answers on the page', () => {
+    open('assessment');
+    expect(within(screen.getByRole('navigation', { name: 'Assessment questions' })).getAllByRole('button')).toHaveLength(8);
+    expect(screen.getByRole('heading', { name: 'Question 1 of 8' })).toBeTruthy();
+    expect(count()).toBe('0 of 8 questions right');
+    expect(screen.queryByTestId('fb-step')).toBeNull();
+    expect(screen.queryByTestId('fb-answers')).toBeNull();
+    expect(screen.queryByTestId('fb-solution')).toBeNull();
+    expect((screen.getByRole('button', { name: 'Previous question' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('a right answer is counted against its outcome, kept when another question is opened, and withdrawn when the answer is changed', () => {
+    open('assessment');
+    fireEvent.click(screen.getByRole('button', { name: 'Question 3' }));
+    const q = questions[2]!, box = () => card(q.id);
+    expect(screen.getByRole('heading', { name: `Question 3: ${q.title}` })).toBeTruthy();
+    type(box().getByRole('textbox'), '130');
+    fireEvent.click(box().getByRole('radio', { name: 'Yes' }));
+    fireEvent.click(box().getByTestId('fb-check'));
+    expect(box().getByTestId('fb-result').textContent).toContain('Not yet.');
+    expect(count()).toBe('0 of 8 questions right');
+    fireEvent.click(box().getByRole('radio', { name: 'No' }));
+    fireEvent.click(box().getByTestId('fb-check'));
+    expect(box().getByTestId('fb-result').textContent).toBe(`Right. ${q.explanation}`);
+    expect(count()).toBe('1 of 8 questions right');
+    expect(screen.getByTestId('fb-outcome-2').textContent).toBe('1 of 2 right');
+    expect(screen.getByTestId('fb-outcome-1').textContent).toBe('0 of 2 right');
+    expect(screen.getByRole('button', { name: 'Question 3, right' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    expect(screen.getByRole('heading', { name: 'Question 4 of 8' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous question' }));
+    expect((box().getByRole('textbox') as HTMLInputElement).value).toBe('130');
+    expect(box().getByTestId('fb-result').textContent).toContain('Right.');
+    type(box().getByRole('textbox'), '131');
+    expect(count()).toBe('0 of 8 questions right');
+    expect(screen.getByRole('button', { name: 'Question 3' })).toBeTruthy();
+  });
+
+  it('every question can be answered right from its own printed answers', () => {
+    open('assessment');
+    questions.forEach((q, i) => {
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Question ${i + 1}(, right)?$`) }));
+      const box = card(q.id), boxes = box.queryAllByRole('textbox'), groups = box.queryAllByRole('group');
+      let n = 0, g = 0;
+      for (const f of q.fields) {
+        if (f.kind === 'number') type(boxes[n++]!, f.expected.toFixed(f.decimals));
+        else fireEvent.click(within(groups[g++]!).getAllByRole('radio')[f.answer]!);
+      }
+      fireEvent.click(box.getByTestId('fb-check'));
+      expect(box.getByTestId('fb-result').textContent, q.id).toBe(`Right. ${q.explanation}`);
+    });
+    expect(count()).toBe('8 of 8 questions right');
+    for (const n of [1, 2, 3, 4]) expect(screen.getByTestId(`fb-outcome-${n}`).textContent).toBe('2 of 2 right');
+  });
+});
+
+describe('the Experiment is still the Experiment', () => {
+  it('the experiment section renders the linkage lab, not a written page', () => {
+    open('experiment');
+    expect(screen.getByLabelText('Fixed link')).toBeTruthy();
+    expect(screen.queryByTestId('fb-intro')).toBeNull();
+  });
+});

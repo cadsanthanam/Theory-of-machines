@@ -65,3 +65,57 @@ test('M03 an unreachable handle angle stops at the real limit, where the links l
   await page.getByText('More',{exact:true}).click();
   await expect(page.getByTestId('fb-numbers')).toContainText('0.0°'); // the drawn pose is the aligned one (coupler and output in line), not the old pose
 });
+// The five written sections (preview, DRAFT). Every number shown is checked in tests/content.test.ts; here only the page is exercised.
+const written:[string,string,string][]=[['intro','fb-intro','Four links, one loop'],['concepts','fb-concepts','Six short ideas'],['solve','fb-solve','Worked examples and practice'],['assessment','fb-assessment','Check your understanding'],['summary','fb-summary','Key ideas']];
+test('M03 every written section shows authored content and fits a phone screen',async({page})=>{
+  if(mode!=='preview')return;
+  for(const width of [1280,360]){
+    await page.setViewportSize({width,height:800});
+    for(const [section,testId,heading] of written){
+      await page.goto(`/Theory-of-machines/#/lab/M03/${section}`);
+      await expect(page.getByTestId(testId)).toBeVisible();
+      await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
+      await expect(page.getByTestId('lesson-content')).not.toContainText('not written yet');
+      // No sideways scrolling of the page (tables scroll inside their own box).
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),`${section} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+test('M03 Solved problems: steps open one at a time, a practice answer is marked, and drafts survive a visit to another section',async({page})=>{
+  if(mode!=='preview')return;
+  await page.goto('/Theory-of-machines/#/lab/M03/solve');
+  const example=page.getByTestId('fb-M03-P007'),practice=page.getByTestId('fb-M03-P011');
+  await expect(example.locator('.fb-steps li')).toHaveCount(0);
+  await example.getByTestId('fb-step').click();
+  await expect(example.locator('.fb-steps li')).toHaveCount(1);
+  await practice.getByTestId('fb-check').click();
+  await expect(practice.getByTestId('fb-result')).toHaveText('Fill in every answer, then check.');
+  await practice.getByRole('textbox').nth(0).fill('130');
+  await practice.getByRole('textbox').nth(1).fill('80');
+  await practice.getByTestId('fb-check').click();
+  await expect(practice.getByTestId('fb-result')).toContainText('Not yet.');
+  await expect(practice.getByTestId('fb-solution')).toBeVisible();
+  await practice.getByRole('textbox').nth(1).fill('91.8');
+  await practice.getByTestId('fb-check').click();
+  await expect(practice.getByTestId('fb-result')).toContainText('Right.');
+  await page.getByRole('link',{name:'Next: Assessment'}).click();
+  await expect(page.getByTestId('fb-assessment')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('fb-M03-P011').getByRole('textbox').nth(0)).toHaveValue('130');
+  await expect(page.getByTestId('fb-M03-P007').locator('.fb-steps li')).toHaveCount(1);
+});
+test('M03 Assessment: a right answer is counted and a changed answer is not',async({page})=>{
+  if(mode!=='preview')return;
+  await page.goto('/Theory-of-machines/#/lab/M03/assessment');
+  await expect(page.getByTestId('fb-count')).toHaveText('0 of 8 questions right');
+  await page.getByRole('button',{name:'Question 3',exact:true}).click();
+  const card=page.getByTestId('fb-M03-P017');
+  await card.getByRole('textbox').fill('130');
+  await card.getByRole('radio',{name:'No'}).check();
+  await card.getByTestId('fb-check').click();
+  await expect(card.getByTestId('fb-result')).toContainText('Right.');
+  await expect(page.getByTestId('fb-count')).toHaveText('1 of 8 questions right');
+  await expect(page.getByTestId('fb-outcome-2')).toHaveText('1 of 2 right');
+  await card.getByRole('textbox').fill('131');
+  await expect(page.getByTestId('fb-count')).toHaveText('0 of 8 questions right');
+});
