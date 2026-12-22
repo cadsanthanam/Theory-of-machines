@@ -127,6 +127,8 @@ Python standard library only; g = 9.80665 m/s^2; SI units unless a label says ot
   least T (N m) at crank angle (deg): golden                 -2.95355554824488 at 15.1358160879747
   least T (N m) at crank angle (deg): slope                  -2.95355554824488 at 15.1358160391683
   T at 15 deg and at 330 deg, no load (N m)                  -2.95343014106761; 1.80613452361063
+  grid of 360 intervals: greatest T at deg; least T at deg (N m) 1.80798524348364 at 329; -2.95343014106761 at 15
+  grid of 3600 intervals: greatest T at deg; least T at deg (N m) 1.8080210746861 at 329.1; -2.95354683406805 at 15.1
   mean T over a turn with M4 = -1.5 N m, 3600 steps (N m)    5.3537421409702e-17
   mean T over a turn, slow-turning limit, M4 = -1.5 N m (N m) 2.44557460702153e-17
   largest and least T over a turn, slow-turning limit (N m)  0.650824087964315; -0.913874857051938
@@ -521,6 +523,10 @@ P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
   P106 T = 4 x (w4/w2), exact ratio; with 0.9813/8           0.490659551532647; 0.49065
   P107 at 150 rad/s: T (N m); |F43| (N)                      2.05411037140232; 40.7001174576092
   P107 from the 100 rad/s values to 4 figures x 2.25         2.054025; 40.7025
+  P001 aA; aB (m/s^2)                                        (-1.83697019872103e-14, -300); (-126.431727492826, -160.81865097606)
+  P001 (G4-O4) x P4; (G3-A) x P3 (N m)                       -0.769490442482373; 0.941079457299639
+  P001 power terms m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W) 58.3316846017335; -4.03036411722729; 27.744355350031; 9.24811845001033
+  largest |F12|, |F43|, |F14| over a turn at 100 rad/s, 0.1 deg grid (N at deg) 166.411564101775 at 28.4; 93.4750043683032 at 26.3; 76.0625481469949 at 29.3
 
 ==============================================================================
 16. CHAPTER OUTPUT VALUES CITED BY THE SPECIFICATION (ch06_d07_d12_reference_output.txt)

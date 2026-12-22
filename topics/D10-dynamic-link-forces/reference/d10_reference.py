@@ -657,6 +657,11 @@ def section_turn():
     line("least T (N m) at crank angle (deg): golden", f"{full(-vg2)} at {full(tg2 / DEG)}")
     line("least T (N m) at crank angle (deg): slope", f"{full(-vs2)} at {full(ts2 / DEG)}")
     line("T at 15 deg and at 330 deg, no load (N m)", f"{full(f(15 * DEG))}; {full(f(330 * DEG))}")
+    for n in (360, 3600):   # the display grids of 2.8: 1 deg and 0.1 deg, both endpoints
+        Tg = [f(TAU * i / n) for i in range(n + 1)]
+        ig, il = max(range(n + 1), key=lambda i: Tg[i]), min(range(n + 1), key=lambda i: Tg[i])
+        line(f"grid of {n} intervals: greatest T at deg; least T at deg (N m)",
+             f"{full(Tg[ig])} at {full(360.0 * ig / n)}; {full(Tg[il])} at {full(360.0 * il / n)}")
     cite(281, "1.80802", vg); cite(281, "329.125", tg / DEG)
     cite(282, "-2.95356", -vg2); cite(282, "15.1358", tg2 / DEG)
     # with the constant load couple
@@ -861,6 +866,32 @@ def section_assessment():
     line("P107 at 150 rad/s: T (N m); |F43| (N)", f"{full(R['S']['T'])}; {full(math.hypot(*R['S']['F43']))}")
     line("P107 from the 100 rad/s values to 4 figures x 2.25", f"{full(0.9129 * 2.25)}; {full(18.09 * 2.25)}")
     # P108: in section 6
+    # worked-step terms of P001 that the specification prints (the preset, 3.4)
+    case = mk(PRE, 90.0, 100.0, **PROP)
+    K = kin_angle(case["geo"], case["th2"], case["w2"])
+    dot = lambda p, q: p[0] * q[0] + p[1] * q[1]
+    O4 = (case["geo"][3], 0.0)
+    P3 = (-case["m3"] * K["aG3"][0], -case["m3"] * K["aG3"][1])
+    P4 = (-case["m4"] * K["aG4"][0], -case["m4"] * K["aG4"][1])
+    line("P001 aA; aB (m/s^2)", vec(K["aA"]) + "; " + vec(K["aB"]))
+    line("P001 (G4-O4) x P4; (G3-A) x P3 (N m)",
+         f"{full(cross((K['G4'][0] - O4[0], K['G4'][1] - O4[1]), P4))}; "
+         f"{full(cross((K['G3'][0] - K['A'][0], K['G3'][1] - K['A'][1]), P3))}")
+    line("P001 power terms m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W)",
+         f"{full(case['m3'] * dot(K['aG3'], K['vG3']))}; {full(case['I3'] * K['al3'] * K['w3'])}; "
+         f"{full(case['m4'] * dot(K['aG4'], K['vG4']))}; {full(case['I4'] * K['al4'] * K['w4'])}")
+    # largest pin forces over a turn at 100 rad/s, no load, on the 0.1 deg grid (display scale of A003)
+    big = {}
+    for i in range(3601):
+        th = TAU * i / 3600
+        Ki = kin_angle(case["geo"], th, case["w2"])
+        Si = forces_solve(dict(case, th2=th), Ki)
+        for key in ("F12", "F43", "F14"):
+            v = math.hypot(*Si[key])
+            if key not in big or v > big[key][0]:
+                big[key] = (v, 360.0 * i / 3600)
+    line("largest |F12|, |F43|, |F14| over a turn at 100 rad/s, 0.1 deg grid (N at deg)",
+         "; ".join(f"{full(big[k][0])} at {full(big[k][1])}" for k in ("F12", "F43", "F14")))
 
 
 def rnd(x, n=4):
