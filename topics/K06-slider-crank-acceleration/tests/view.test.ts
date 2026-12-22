@@ -41,7 +41,7 @@ describe('K06 stage layout (KV2, KV4)', () => {
   });
   it('activity 3: rig, exact arrow and short-formula arrow stay inside the stage for every rod and angle, and the scale bar fits', () => {
     const s = rodsScale();
-    for (const l of RODS) for (let i = 0; i < 3600; i += 3) {
+    for (const l of RODS) for (let i = 0; i < 3600; i++) {
       const deg = i / 10, pose = poseAt(deg, l)!, a = at(deg, l), B = toStage(pose.B), sh = shortFormulaAccel(R_MM, l, deg * DEG, OMEGA);
       expect(inside([B[0] + a.aB![0] * s.unitsPer, B[1]], 12)).toBe(true);
       expect(inside([B[0] + sh * s.unitsPer, B[1] + 16], 12)).toBe(true);

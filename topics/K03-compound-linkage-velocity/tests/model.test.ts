@@ -44,7 +44,7 @@ describe('K03 velocities against the topic SSOT fixtures (preset d 200, r 100, L
 
 describe('K03 consistency, whatever the angle', () => {
   it('the two parts of the pin velocity add to the pin velocity; the rod pin P and the ram pin obey the rigid-body rule', () => {
-    for (let i = 0; i < 3600; i += 13) {
+    for (let i = 0; i < 3600; i++) {
       const v = at(i / 10);
       expect(v.status).toBe('valid');
       expect(Math.hypot(v.along!, v.across!)).toBeCloseTo(Math.hypot(v.vB![0], v.vB![1]), 12);

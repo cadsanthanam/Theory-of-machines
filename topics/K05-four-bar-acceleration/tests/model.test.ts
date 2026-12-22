@@ -23,7 +23,7 @@ describe('K05 accelerations against the independent reference (fixtures K05-F1 t
 
 describe('K05 properties (SSOT 5.1)', () => {
   it('the loop closes at 3600 crank angles: a_A + a_BA parts = a_B normal + tangential parts', () => {
-    for (let i = 0; i < 3600; i += 3) {
+    for (let i = 0; i < 3600; i++) {
       const a = accelerationsAt(P, (2 * Math.PI * i) / 3600, 10);
       if (a.status !== 'valid') continue;
       for (let k = 0; k < 2; k++) expect(Math.abs(a.aA![k]! + a.aBAn![k]! + a.aBAt![k]! - a.aB![k]!)).toBeLessThan(1e-9);

@@ -44,7 +44,7 @@ describe('K04 slider-crank centres against the independent reference (F2 to F4, 
     expect(b.distA!).toBeCloseTo(271.29, 2); expect(b.omega3!).toBeCloseTo(14.74, 2); expect(b.I24y!).toBeCloseTo(39.75, 2); expect(b.pistonSpeed!).toBeCloseTo(3.975, 3);
   });
   it('the centres agree with K02 over 3600 angles: the rod turns at v_BA / AB and the piston at omega times the height of I24', () => {
-    for (let i = 0; i < 3600; i += 7) {
+    for (let i = 0; i < 3600; i++) {
       const t = (2 * Math.PI * i) / 3600, c = engineCentres(40, 140, t, 100), v = slider(40, 140, t, 100);
       if (c.status === 'infeasible' || v.status !== 'valid') continue;
       near(c.pistonSpeed!, Math.abs(v.vB![0]), 4); near(Math.abs(c.omega3 ?? 0), Math.abs(v.omega3!), 100);
@@ -75,7 +75,7 @@ describe('K04 four-bar centres against the independent reference (F5 with its co
     expect(fourBarCentres([50, 120, 100, 150], 45 * DEG, 8).d12!).toBeCloseTo(20.97, 2); expect(fourBarCentres([50, 120, 100, 150], 45 * DEG, 8).omega4!).toBeCloseTo(0.98, 2);
   });
   it('the ratio from the centre equals omega4 / omega2 of K01 over 3600 angles, with the same sense', () => {
-    for (let i = 0; i < 3600; i += 5) {
+    for (let i = 0; i < 3600; i++) {
       const t = (2 * Math.PI * i) / 3600, c = fourBarCentres([30, 60, 70, 80], t, 10), v = fourbar([30, 60, 70, 80], t, 10);
       if (c.status !== 'valid' || v.status !== 'valid') continue;
       near(c.omega4!, Math.abs(v.omega4!), 10); expect(c.sameSense).toBe(v.omega4! > 0);
@@ -101,7 +101,7 @@ describe('K04 geometry and counting (F13)', () => {
 describe('K04 toggle clamp fixtures (F8 to F12): no K04 implementation; the M07 ratio against the reference (open for the owner)', () => {
   // chapters/CH02-kinematics/reference/ch02_reference_output.txt, "[K04 clamp]" rows: handle angle, arm/handle speed ratio, jaw mm per handle degree
   const rows: [string, number, number, number][] = [['K04-F8', 100, -0.7061, 1.294], ['K04-F9', 55, -1.182, 2.166], ['K04-F10', 15, -0.4363, 0.8], ['K04-F11', 6, -0.0396, 0.072]];
-  for (const [id, H, ratio, jaw] of rows) it(`${id}, handle ${H} degrees: M07 armPerHandle gives ${ratio} and the jaw ${jaw} mm per handle degree, to the four decimals of the reference`, () => {
+  for (const [id, H, ratio, jaw] of rows) it(`${id}, handle ${H} degrees: M07 armPerHandle gives ${ratio} and the jaw ${jaw} mm per handle degree, the ratio to the four decimals of the reference and the jaw to its three`, () => {
     const r = armPerHandle(DIMS, toggleAt(DIMS, (H - OVER) * DEG))!;
     expect(Math.abs(r - ratio)).toBeLessThanOrEqual(5e-5); expect(Math.abs(perDegree(H) - jaw)).toBeLessThanOrEqual(5e-4);
   });

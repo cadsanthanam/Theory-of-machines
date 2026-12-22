@@ -18,7 +18,7 @@ describe('K06 accelerations against the independent reference (fixtures K06-F0 t
     if (c.alpha === 0) near(shortFormulaAccel(c.rMm, c.lMm, c.thetaRad, c.omega), c.expected.short, natural);
   });
   it('the loop closes: a_B = a_A + a_BA normal part + a_BA tangential part, and the tangential part is at right angles to the rod', () => {
-    for (let i = 0; i < 3600; i += 3) {
+    for (let i = 0; i < 3600; i++) {
       const t = (2 * Math.PI * i) / 3600, a = accelerationsAt(40, 140, t, 100);
       if (a.status !== 'valid') continue;
       const x = a.aA![0] + a.aBAn![0] + a.aBAt![0], y = a.aA![1] + a.aBAn![1] + a.aBAt![1];
@@ -100,7 +100,7 @@ describe('K06 signs, reversal and boundaries', () => {
     near(p1 - p2, c17.expected.aB[0]! - c18.expected.aB[0]!, 0.05 * (40 * 40 + 200));
     expect(p1).toBeCloseTo(50, 1); expect(p2).toBeCloseTo(42.4, 1); // SSOT 5.1 prints 50 and 42.4
   });
-  it('invalid input says so: l <= r, a zero or oversized speed, a huge alpha, an angle outside 0 to 2 pi', () => {
+  it('invalid input says so: a zero or oversized speed, a huge alpha, an angle outside 0 to 2 pi; l <= r pins current behaviour (open for the owner, K06-F20 below)', () => {
     expect(accelerationsAt(60, 50, 1, 100).status).toBe('invalid-input');
     for (const w of [0, NaN, 1001]) expect(accelerationsAt(40, 140, 1, w).status).toBe('invalid-input');
     expect(accelerationsAt(40, 140, 1, 100, 2e5).status).toBe('invalid-input');

@@ -46,7 +46,7 @@ describe('K07 shaper against the topic SSOT fixtures (preset at 30 rev/min)', ()
     printed(c, '-0.369', 'K07-F5 coriolis'); expect(c).toBeLessThan(0);
   });
   it('the pin acceleration is 0.987 m/s2 (r ω²) at every angle, pointing at the crank centre (0, d)', () => {
-    for (let i = 0; i < 3600; i += 17) {
+    for (let i = 0; i < 3600; i++) {
       const a = at(i / 10), B = a.B!, toCentre = [0 - B[0], 0.2 - B[1]];
       near(Math.hypot(a.aB![0], a.aB![1]), 0.1 * W * W, 0.1 * W * W, 'size');
       near(a.aB![0], W * W * toCentre[0]!, 0.1 * W * W, 'x'); near(a.aB![1], W * W * toCentre[1]!, 0.1 * W * W, 'y');

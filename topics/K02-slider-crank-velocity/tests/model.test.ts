@@ -91,7 +91,7 @@ describe('K02 rubbing speed (F19) and the short formula (F20)', () => {
 });
 
 describe('K02 boundaries (F21 to F23)', () => {
-  it('l <= r is not offered: a rod equal to or shorter than the crank is invalid input with its sentence and no numbers', () => {
+  it('pins current behaviour: a rod equal to or shorter than the crank (l <= r) returns invalid-input with its sentence and no numbers; for r 60, l 50 this is open for the owner (K02-F21 below)', () => {
     for (const [r, l] of [[60, 60], [60, 50]] as const) { const v = velocitiesAt(r, l, 1, 100); expect(v.status).toBe('invalid-input'); expect(v.message).toBe('This topic offers a rod longer than the crank.'); expect(v.vB).toBeUndefined(); expect(v.omega3).toBeUndefined(); }
   });
   // Open for the owner: topic SSOT 5.1 (K02-F21, K02-F22) expects 'infeasible' and 'singular' for r 60, l 50 mm; the model refuses l <= r first and
