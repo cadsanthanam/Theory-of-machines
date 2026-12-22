@@ -190,7 +190,7 @@ export const recap = {
   next: { to: '/lab/M04/intro', label: 'Next topic: Single-slider crank inversions' },
 } as const;
 
-// Stable content identifiers (topic SSOT section 3A). They are never shown to the learner.
+// Stable content identifiers (topic SSOT section 2C). They are never shown to the learner.
 export const workedIds = worked.map(t => t.id), practiceIds = practice.map(t => t.id), questionIds = questions.map(t => t.id);
 /** The three activity groups of the Experiment, by the names the chapter gives them. */
 export const activities = ['Turn the crank', 'Change a length', 'Fix a different link'] as const;

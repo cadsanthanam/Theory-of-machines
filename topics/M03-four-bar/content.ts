@@ -1,6 +1,8 @@
 // M03 written sections: every number of the Solved problems, the Assessment and the worked examples inside Concepts.
-// Each marked answer, and each number printed in a step, is computed here from the M03 position model (model.ts); none is typed in.
-// tests/content.test.ts compares every one with tests/content-reference.mjs, an independent calculation that does not import the model.
+// None is typed in. The position science comes from the M03 model (model.ts): margins, classifications, reachable arcs, pose points, angles.
+// This file does the plain arithmetic a worked step shows on top of that (sorting and adding the given lengths, squares, cosines of model
+// angles, a distance from a model point), so it is not free of calculation; topic SSOT section 2C lists what is done here.
+// tests/content.test.ts compares every number with tests/content-reference.mjs, an independent calculation that does not import the model.
 // The link lengths are newly authored for this lesson: none is taken from the lecture notes, from the earlier demonstration or from
 // the problem drafts in section 3 of the topic SSOT (docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md D.7, rights item OI-14).
 // DRAFT: wording and numbers have had no faculty review. No inversion is tied to a named machine (chapter SSOT OI-02).
@@ -97,7 +99,7 @@ export interface FigureSpec {
   readonly alt: string; readonly caption: string;
 }
 export interface Task {
-  /** Stable id (topic SSOT section 3A). Never shown to the learner. */
+  /** Stable id (topic SSOT section 2C). Never shown to the learner. */
   readonly id: string;
   readonly kind: 'worked' | 'practice' | 'question';
   /** Which of the four outcomes of lesson.ts the problem belongs to (1 to 4). */

@@ -2,7 +2,7 @@
 // Topic-local pages: the shared Chapter 2 pages (src/shared/kinematics/Reading.tsx, src/shared/learning/Learning.tsx) assume a strobe bench,
 // a vector drawing board and velocity wording, so only their pure parts are used here (grade.ts marking, authoring.ts, read-only).
 // The words are in lesson.ts, the numbers in content.ts (computed from model.ts). Answers are marked by the shared grade.ts.
-// Drafts live in a page session keyed by problem, so opening another section and coming back keeps them (master U8). Nothing is saved
+// Drafts live in a page session keyed by problem, so opening another section and coming back keeps them (master U8, Solve and Assessment: "preserve answers within active session"). Nothing is saved
 // beyond the page: a reload starts the sections again, and no record or score is kept.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
