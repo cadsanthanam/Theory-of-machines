@@ -257,3 +257,51 @@ test('M08: the peg, the turn and the case are one session across the 2D Experime
  await expect(stage(page)).toBeVisible();
  await expect(page.getByTestId('plant-readout')).toHaveText(/^Peg \(-3, -7\) mm · Turn 0° of 90°$/);
 });
+
+/** The fill and text colour of an element, and the lowest text contrast inside it with see-through layers blended; 0 when a text has no opaque background inside the element. */
+const paint=(page:Page,id:string)=>page.getByTestId(id).evaluate(root=>{
+ const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!;
+ const rgba=(c:string)=>{pen.clearRect(0,0,1,1);pen.fillStyle=c;pen.fillRect(0,0,1,1);return [...pen.getImageData(0,0,1,1).data];};
+ const over=(top:number[],under:number[])=>[0,1,2].map(i=>top[i]!*top[3]!/255+under[i]!*(1-top[3]!/255));
+ const lum=(c:number[])=>{const [r,g,b]=c.slice(0,3).map(v=>{const u=v/255;return u<=0.04045?u/12.92:((u+0.055)/1.055)**2.4;}) as [number,number,number];return 0.2126*r+0.7152*g+0.0722*b;};
+ const lowest=()=>{
+  let low=21,texts=0;
+  for(const el of [root,...root.querySelectorAll('*')]){
+   if(!el.getClientRects().length||el.closest('.sr-only')||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent!.trim()))continue;
+   texts++;
+   const layers:number[][]=[];
+   for(let n:Element|null=el;n&&root.contains(n)&&layers.at(-1)?.[3]!==255;n=n.parentElement)layers.push(rgba(getComputedStyle(n).backgroundColor));
+   if(layers.at(-1)![3]!==255)return 0;
+   const back=layers.reduceRight((under,top)=>over(top,under),[0,0,0]);
+   const a=lum(over(rgba(getComputedStyle(el).color),back)),b=lum(back);
+   low=Math.min(low,(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
+  }
+  return texts?low:0;
+ };
+ const probe=document.createElement('i');probe.style.cssText='background:var(--surface);color:var(--text)';root.append(probe);
+ const colours=(el:Element)=>{const s=getComputedStyle(el);return s.backgroundColor+' / '+s.color;},is=colours(root),wanted=colours(probe);probe.remove();
+ return {is,wanted,lowest:lowest()};
+});
+
+test('M08 Plant station: the floating panel and its reopen button are filled and their text is readable in light and dark',async({page},info)=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await guess(page).getByRole('button').first().click(); // a chosen guess has its own colours
+ const soft=expect.configure({soft:true,timeout:5000});
+ for(const theme of ['light','dark']){
+  const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
+  if(await control.count())await control.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  for(const part of ['plant-panel','plant-reopen']){
+   if(part==='plant-reopen')await page.getByTestId('plant-hide').click();
+   await expect(page.getByTestId(part)).toBeVisible();
+   await soft.poll(async()=>{const p=await paint(page,part);return p.is===p.wanted?'filled':`${p.is}, not ${p.wanted}`;},{message:`${part} ${theme}: fill`}).toBe('filled');
+   await soft.poll(async()=>(await paint(page,part)).lowest,{message:`${part} ${theme}: contrast`}).toBeGreaterThanOrEqual(4.5);
+   const p=await paint(page,part);
+   info.annotations.push({type:'contrast',description:`M08 ${part} ${theme} ${p.is} ${p.lowest.toFixed(2)}`});
+  }
+  await page.getByTestId('plant-reopen').getByRole('button').click();
+ }
+});
