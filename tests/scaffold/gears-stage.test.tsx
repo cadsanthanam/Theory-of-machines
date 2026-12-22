@@ -18,6 +18,13 @@ describe('meshedDrawAngleRad', () => {
       expect(fromTooth(angle2, mesh === 'external' ? beta + Math.PI : beta, z2)).toBeCloseTo(0.5, 9);
     }
   });
+  it('a gear that meshes with two neighbours stays in a space of both while the row turns, also when the row is bent', () => {
+    const phase = (angle: number, direction: number, z: number) => ((direction - angle) * z) / (2 * Math.PI), half = (x: number) => Math.abs(x - Math.floor(x) - 0.5);
+    for (const [first, second, inRing] of [[0, 1.1, 2.3], [0.7, -0.9, Math.PI], [-2.1, 3, 0.4]] as const) for (const turn of [0, 0.05, 2.2, 300]) { // up to 48 turns
+      const a = 0.31 + turn, b = meshedDrawAngleRad(a, 20, 35, 'external', first), c = meshedDrawAngleRad(b, 35, 50, 'external', second), ring = meshedDrawAngleRad(b, 35, 90, 'internal', inRing);
+      expect(half(phase(a, first, 20) + phase(b, first + Math.PI, 35))).toBeLessThan(1e-9); expect(half(phase(b, second, 35) + phase(c, second + Math.PI, 50))).toBeLessThan(1e-9); expect(half(phase(ring, inRing, 90) - phase(b, inRing, 35))).toBeLessThan(1e-9);
+    }
+  });
   it('turns the driven gear by the ratio of the teeth, and equals the one-pair rule for a pitch point on +x', () => {
     for (const mesh of ['external', 'internal'] as const) for (const beta of directions) {
       const turned = meshedDrawAngleRad(1.3, 20, 50, mesh, beta) - meshedDrawAngleRad(0.3, 20, 50, mesh, beta);
