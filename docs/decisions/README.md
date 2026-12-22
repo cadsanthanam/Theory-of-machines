@@ -10,6 +10,13 @@ These packs put every open question of the project into short cards, so that fac
 
 Prepared on 22 December 2026 against commit `2f8ea5d`. File and line references are correct for that commit only.
 
+## Working decisions meanwhile
+
+- [Working decisions](WORKING-DECISIONS.md): one row for each of the 90 cards. They were taken by the coordinating agent under the owner's standing delegation of 22 December 2026, so that draft work can go on. Each one is provisional until the owner or faculty ratify it on the card. The file ends with the work packages.
+- [Proposed amendments](PROPOSED-AMENDMENTS.md): exact wording for clauses of the master and chapter specifications. Nothing in it is in force.
+
+A working decision is not an answer to a card. The decision lines stay empty until a person fills them in.
+
 ## What the packs are not
 
 - They are **not a specification** and give no authority to change code or content. The three kinds of specification are the [master SSOT](../../SSOT.md), the chapter SSOTs and the topic SSOTs (master P2).
