@@ -1,0 +1,662 @@
+D09 reciprocating mass balance: topic-local reference (d09_reference.py)
+Python 3.11.9 ; standard library only; deterministic
+
+------------------------------------------------------------------------------
+1. PRESET AND EXPERIMENT (fixtures D09-F1 to D09-F9)
+------------------------------------------------------------------------------
+Preset: the D01 engine rig, one cylinder
+  r, l mm; n = l / r; m_R kg                                  40, 140; 3.5; 0.8
+  omega rad/s (full); rev/min                                 100.0; 954.93
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             320.0; 320
+  secondary amplitude S = P / n, N (full; 6 s.f.)             91.42857142857142; 91.4286
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      411.4285714285714; 411.429
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -228.57142857142864; -228.571
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           320, 93.3695, -1.98737, 0.0475903, -0.00112556
+  exact 2nd harmonic (full) against S                         93.36945274371813 against 91.4286
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -3.0e-14, -3.0e-14, -3.0e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       3.977; 90; 1.24281
+  at 0 deg: exact; primary; secondary; P + S sum, N           411.429; 320; 91.4286; 411.429
+  at 0 deg: exact (full); short form misses, % of P           411.4285714285714; -8.88178e-15
+  at 30 deg: exact; primary; secondary; P + S sum, N          324.76; 277.128; 45.7143; 322.842
+  at 30 deg: exact (full); short form misses, % of P          324.75952641916456; 0.599097
+  at 60 deg: exact; primary; secondary; P + S sum, N          114.357; 160; -45.7143; 114.286
+  at 60 deg: exact (full); short form misses, % of P          114.35709879031018; 0.0223077
+  at 90 deg: exact; primary; secondary; P + S sum, N          -95.4056; 1.95943e-14; -91.4286; -91.4286
+  at 90 deg: exact (full); short form misses, % of P          -95.405567039991; -1.24281
+  at 120 deg: exact; primary; secondary; P + S sum, N         -205.643; -160; -45.7143; -205.714
+  at 120 deg: exact (full); short form misses, % of P         -205.64290120968985; 0.0223077
+  at 150 deg: exact; primary; secondary; P + S sum, N         -229.497; -277.128; 45.7143; -231.414
+  at 150 deg: exact (full); short form misses, % of P         -229.49673200287626; 0.599097
+  at 180 deg: exact; primary; secondary; P + S sum, N         -228.571; -320; 91.4286; -228.571
+  at 180 deg: exact (full); short form misses, % of P         -228.57142857142864; -1.77636e-14
+  at 270 deg: exact; primary; secondary; P + S sum, N         -95.4056; -5.8783e-14; -91.4286; -91.4286
+  at 270 deg: exact (full); short form misses, % of P         -95.40556703999107; -1.24281
+
+A001 two harmonics: cursor values every 30 deg (exact, primary, secondary, sum, N)
+    0 deg                                                       411.429;   320.000;   91.429;   411.429
+   30 deg                                                       324.760;   277.128;   45.714;   322.842
+   60 deg                                                       114.357;   160.000;  -45.714;   114.286
+   90 deg                                                       -95.406;     0.000;  -91.429;   -91.429
+  120 deg                                                      -205.643;  -160.000;  -45.714;  -205.714
+  150 deg                                                      -229.497;  -277.128;   45.714;  -231.414
+  180 deg                                                      -228.571;  -320.000;   91.429;  -228.571
+  210 deg                                                      -229.497;  -277.128;   45.714;  -231.414
+  240 deg                                                      -205.643;  -160.000;  -45.714;  -205.714
+  270 deg                                                       -95.406;    -0.000;  -91.429;   -91.429
+  300 deg                                                       114.357;   160.000;  -45.714;   114.286
+  330 deg                                                       324.760;   277.128;   45.714;   322.842
+  360 deg                                                       411.429;   320.000;   91.429;   411.429
+
+A002 counterweight shares on the preset (exact force includes every harmonic)
+  c = 0: largest primary along / across / any, N              320 / 0 / 320
+  c = 0: largest exact along / across / any, N                411.429 / 0 / 411.429
+  c = 0.5: largest primary along / across / any, N            160 / 160 / 160
+  c = 0.5: largest exact along / across / any, N              251.429 / 160 / 251.429
+  c = 0.6667: largest primary along / across / any, N         106.667 / 213.333 / 213.333
+  c = 0.6667: largest exact along / across / any, N           198.095 / 213.333 / 236.525
+  c = 1: largest primary along / across / any, N              0 / 320 / 320
+  c = 1: largest exact along / across / any, N                95.4056 / 320 / 333.919
+  c = 0.5: size of the primary left, least and largest over a turn, N 160, 160
+  c = 0.5: direction of the primary left at crank 0 and 90 deg 0, 270 (turns the other way)
+
+A002 residual harmonics before and after (along the stroke unless stated), N
+  c = 0: 1st along; 1st across; 2nd; 4th; 6th                 320; 0; 93.3695; 1.98737; 0.0475903
+  c = 0.5: 1st along; 1st across; 2nd; 4th; 6th               160; 160; 93.3695; 1.98737; 0.0475903
+  c = 0.6667: 1st along; 1st across; 2nd; 4th; 6th            106.667; 213.333; 93.3695; 1.98737; 0.0475903
+  c = 1: 1st along; 1st across; 2nd; 4th; 6th                 0; 320; 93.3695; 1.98737; 0.0475903
+
+A003 engines: the preset cylinder, pitch 100 mm, z measured from the centre plane
+A003-one cylinders
+  cylinders; crank angles alpha deg; z mm                     1; 0; 0
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     1 at 0 deg; 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     1 at 0 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    320.0; 320
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  91.42857142857143; 91.4286
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            320, 93.3695, 1.98737, 0.0475903, 0.00112556
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   411.429; 0
+  largest exact couple over a turn N m; at deg                0
+  state                                                       neither order fully balanced
+
+A003-two cylinders
+  cylinders; crank angles alpha deg; z mm                     2; 0, 180; -50, 50
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 100 mm at 180 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     2 at 360 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 32.0; 32
+  secondary force amplitude N (full; 6 s.f.)                  182.85714285714286; 182.857
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 186.739, 3.97474, 0.0951805, 0.00225111
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         32, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   190.811; 90
+  largest exact couple over a turn N m; at deg                32; 0
+  state                                                       neither order fully balanced
+
+A003-three cylinders
+  cylinders; crank angles alpha deg; z mm                     3; 0, 120, 240; -100, 0, 100
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 173.205 mm at 210 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 173.205 mm at 150 deg
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 55.425625842204084; 55.4256
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               15.83589309777259; 15.8359
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.142771, 0
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         55.4256, 16.1721, 0.344223, 0, 0.000194952
+  largest exact force over a turn N; at deg                   0.142773; 90
+  largest exact couple over a turn N m; at deg                62.3127; 126.5
+  state                                                       neither order fully balanced
+
+A003-four cylinders
+  cylinders; crank angles alpha deg; z mm                     4; 0, 180, 180, 0; -150, -50, 50, 150
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     4 at 360 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  365.7142857142857; 365.714
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 373.478, 7.94949, 0.190361, 0.00450222
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   381.622; 90
+  largest exact couple over a turn N m; at deg                0
+  state                                                       primary fully balanced only
+
+A003-six cylinders
+  cylinders; crank angles alpha deg; z mm                     6; 0, 240, 120, 120, 240, 0; -250, -150, -50, 50, 150, 250
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.285542, 0
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   0.285545; 90
+  largest exact couple over a turn N m; at deg                0
+  state                                                       primary and secondary fully balanced
+
+Diagrams (A003): phasor arrows of unit length at alpha (primary) and 2 alpha (secondary)
+  two: directions at alpha; at 2 alpha (deg)                  0, 180; 0, 0
+  three: directions at alpha; at 2 alpha (deg)                0, 120, 240; 0, 240, 120
+  four: directions at alpha; at 2 alpha (deg)                 0, 180, 180, 0; 0, 0, 0, 0
+  six: directions at alpha; at 2 alpha (deg)                  0, 240, 120, 120, 240, 0; 0, 120, 240, 240, 120, 0
+
+Speed and mass scaling (preset)
+  200 rad/s: P, S, exact at 0 deg, N; ratio to 100 rad/s      1280, 365.714, 1645.71; 4
+  1.6 kg: exact at 0 deg, N; ratio to 0.8 kg                  822.857; 2
+
+------------------------------------------------------------------------------
+2. STARTER HAND-CHECK (fixture D09-F0)
+------------------------------------------------------------------------------
+F0 starter: m 2 kg, r 50 mm, l 200 mm, 10 rad/s
+  r, l mm; n = l / r; m_R kg                                  50, 200; 4; 2
+  omega rad/s (full); rev/min                                 10.0; 95.493
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             10.0; 10
+  secondary amplitude S = P / n, N (full; 6 s.f.)             2.5; 2.5
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      12.5; 12.5
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -7.5; -7.5
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           10, 2.54025, -0.0409811, 0.00074379, -1.33329e-05
+  exact 2nd harmonic (full) against S                         2.5402504230697525 against 2.5
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -9.5e-16, -9.4e-16, -9.2e-16
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       0.0819889; 270; 0.819889
+  at 0 deg: exact; primary; secondary; P + S sum, N           12.5; 10; 2.5; 12.5
+  at 0 deg: exact (full); short form misses, % of P           12.5; 0
+  at 90 deg: exact; primary; secondary; P + S sum, N          -2.58199; 6.12323e-16; -2.5; -2.5
+  at 90 deg: exact (full); short form misses, % of P          -2.5819888974716108; -0.819889
+  at 180 deg: exact; primary; secondary; P + S sum, N         -7.5; -10; 2.5; -7.5
+  at 180 deg: exact (full); short form misses, % of P         -7.5; 0
+
+  starter stated: primary 10 N, secondary 2.5 N; computed short form 10 N, 2.5 N -> correct
+  exact second harmonic (full; 8 s.f.)                        2.5402504230697525; 2.5402504
+  exact second harmonic is larger than S by, %                1.61002
+
+------------------------------------------------------------------------------
+3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D09-F10 to D09-F21)
+------------------------------------------------------------------------------
+  F10 m_R = 0: P, S, exact at 0 and 90 deg, N                 0.0, 0.0, 0.0, -0.0
+  F11 omega = 0: P, S, exact at 0 and 90 deg, N               0.0, 0.0, 0.0, -0.0
+  F12 one cylinder at z = 0: couples (primary, secondary), N m 0.0, 0.0; state: neither order fully balanced
+  F13 every crank angle + 37 deg: change of the four amplitudes (N, N m) 0.0e+00
+  F14 three cylinders in reverse order: change of the four amplitudes 0.0e+00
+  F15 cranks 0, 90, pitch 120: about z = 0 mm: primary couple N m 27.1529
+  F15 cranks 0, 90, pitch 120: about z = -60 mm: primary couple N m 38.4
+  F15 cranks 0, 90, pitch 120: about z = 60 mm: primary couple N m 38.4
+  F15 four cylinders about a plane 300 mm away: primary couple N m 0.0
+  F16 c = 0.5: primary left least and largest over a turn N   160, 160
+F17 short rod: r 120 mm, l 150 mm (n 1.25), 0.8 kg, 100 rad/s
+  r, l mm; n = l / r; m_R kg                                  120, 150; 1.25; 0.8
+  omega rad/s (full); rev/min                                 100.0; 954.93
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             960.0; 960
+  secondary amplitude S = P / n, N (full; 6 s.f.)             768.0; 768
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      1728.0; 1728
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -191.99999999999997; -192
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           960, 952.44, -236.213, 66.1669, -18.3349
+  exact 2nd harmonic (full) against S                         952.4402294822064 against 768
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -1.4e-13, -1.2e-13, -1.3e-13
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       512; 90; 53.3333
+  at 90 deg: exact; primary; secondary; P + S sum, N          -1280; 5.8783e-14; -768; -768
+  at 90 deg: exact (full); short form misses, % of P          -1280.0; -53.3333
+
+F18 upper domain: 50 kg, r 120 mm, l 300 mm, 1000 rad/s
+  r, l mm; n = l / r; m_R kg                                  120, 300; 2.5; 50
+  omega rad/s (full); rev/min                                 1000.0; 9549.3
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             6000000.0; 6e+06
+  secondary amplitude S = P / n, N (full; 6 s.f.)             2400000.0; 2.4e+06
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      8400000.0; 8.4e+06
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -3600000.0; -3.6e+06
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           6e+06, 2.50395e+06, -109048, 5343.36, -258.605
+  exact 2nd harmonic (full) against S                         2503951.629775758 against 2.4e+06
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -6.4e-10, -6.2e-10, -6.3e-10
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       218615; 90; 3.64358
+  at 0 deg: exact; primary; secondary; P + S sum, N           8.4e+06; 6e+06; 2.4e+06; 8.4e+06
+  at 0 deg: exact (full); short form misses, % of P           8400000.0; 0
+
+F19 eight cylinders, cranks 0, 180, 90, 270, 270, 90, 180, 0, pitch 100 mm
+  cylinders; crank angles alpha deg; z mm                     8; 0, 180, 90, 270, 270, 90, 180, 0; -350, -250, -150, -50, 50, 150, 250, 350
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  0.8; 40, 140; 100; 320, 91.4286
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 15.899, 0, 0.00900445
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   15.908; 0
+  largest exact couple over a turn N m; at deg                0
+  state                                                       primary and secondary fully balanced
+
+  F20 n 1.25: trapezoid on 360 points against the series, worst harmonic, of P 3.8e-16
+  F20 preset: trapezoid on 360 points against the series, worst harmonic, of P 1.7e-16
+  F20 n 1.25: trapezoid on 720 points against the series, worst harmonic, of P 4.0e-16
+  F20 preset: trapezoid on 720 points against the series, worst harmonic, of P 1.9e-16
+  F20 n 1.25: trapezoid on 4096 points against the series, worst harmonic, of P 2.4e-16
+  F20 preset: trapezoid on 4096 points against the series, worst harmonic, of P 1.3e-16
+  F21 rod 100 mm (n 2.5): largest short-form error, % of P; at deg 3.64358; 90
+  F21 rod 140 mm (n 3.5): largest short-form error, % of P; at deg 1.24281; 90
+  F21 rod 200 mm (n 5): largest short-form error, % of P; at deg 0.412415; 90
+
+------------------------------------------------------------------------------
+4. SOLVED PROBLEMS (D09-P001 to D09-P008)
+------------------------------------------------------------------------------
+P001 (plan W1): r 60 mm, l 240 mm, 2.4 kg, 600 rev/min, c = 2/3, crank at 30 deg
+  r, l mm; n = l / r; m_R kg                                  60, 240; 4; 2.4
+  omega rad/s (full); rev/min                                 62.83185307179586; 600
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             568.4892135027469; 568.489
+  secondary amplitude S = P / n, N (full; 6 s.f.)             142.12230337568673; 142.122
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      710.6115168784337; 710.612
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -426.3669101270603; -426.367
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           568.489, 144.41, -2.32973, 0.0422837, -0.000757962
+  exact 2nd harmonic (full) against S                         144.4104965110944 against 142.122
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -5.2e-14, -5.1e-14, -5.1e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       4.66098; 90; 0.819889
+  at 30 deg: exact; primary; secondary; P + S sum, N          565.654; 492.326; 71.0612; 563.387
+  at 30 deg: exact (full); short form misses, % of P          565.6543166842972; 0.398788
+  counterweight share c; m_c r_c = c m_R r, kg mm             0.666667; 96
+  counterweight mass at 80 mm, kg (full; 6 s.f.)              1.1999999999999997; 1.2
+  largest primary left: along; across; any direction, N       189.496; 378.993; 378.993
+  largest exact force left: along (deg); across; any (deg), N 331.619 (0); 378.993; 410.897 (97.35)
+  secondary amplitude, unchanged by the counterweight, N      142.122
+  at 30 deg: primary left along; across; size, N              164.109; -189.496; 250.68
+  at 30 deg: exact force left along; size with across, N      237.437; 303.785
+
+P002: r 50 mm, l 200 mm, 1.6 kg, 1500 rev/min, c = 0.6 at 80 mm, crank at 45 deg
+  r, l mm; n = l / r; m_R kg                                  50, 200; 4; 1.6
+  omega rad/s (full); rev/min                                 157.07963267948966; 1500
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             1973.9208802178723; 1973.92
+  secondary amplitude S = P / n, N (full; 6 s.f.)             493.4802200544681; 493.48
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      2467.40110027234; 2467.4
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -1480.4406601634041; -1480.44
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           1973.92, 501.425, -8.08935, 0.146818, -0.00263181
+  exact 2nd harmonic (full) against S                         501.4253351079668 against 493.48
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -1.9e-13, -1.9e-13, -1.8e-13
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       16.184; 90; 0.819889
+  at 45 deg: exact; primary; secondary; P + S sum, N          1403.86; 1395.77; 3.02169e-14; 1395.77
+  at 45 deg: exact (full); short form misses, % of P          1403.8595561366794; 0.409678
+  counterweight share c; m_c r_c = c m_R r, kg mm             0.6; 48
+  counterweight mass at 80 mm, kg (full; 6 s.f.)              0.6; 0.6
+  largest primary left: along; across; any direction, N       789.568; 1184.35; 1184.35
+  largest exact force left: along (deg); across; any (deg), N 1283.05 (0); 1184.35; 1318.39 (100.3)
+  secondary amplitude, unchanged by the counterweight, N      493.48
+  at 45 deg: primary left along; across; size, N              558.309; -837.464; 1006.51
+  at 45 deg: exact force left along; size with across, N      566.396; 1011.01
+
+  P002 before (c = 0): largest exact any direction N; primary along N 2467.4; 1973.92
+  P002 with c = 0.5: largest primary left in any direction N  986.96
+
+P003 (plan W2): cranks 0, 90 deg, pitch 120 mm, 1.5 kg, r 50, l 200 mm, 1200 rev/min
+  cylinders; crank angles alpha deg; z mm                     2; 0, 90; -60, 60
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1.5; 50, 200; 125.664; 1184.35, 296.088
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     1.41421 at 45 deg; 84.8528 mm at 135 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 120 mm at 180 deg
+  primary force amplitude N (full; 6 s.f.)                    1674.9274079133313; 1674.93
+  primary couple amplitude N m (full; 6 s.f.)                 100.49564447479986; 100.496
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               35.530575843921696; 35.5306
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            1674.93, 0, 9.70722, 0, 0.00315817
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         100.496, 36.1026, 0, 0.0105709, 0
+  largest exact force over a turn N; at deg                   1684.63; 315
+  largest exact couple over a turn N m; at deg                118.77; 18.87
+  state                                                       neither order fully balanced
+
+P004: cranks 0, 120, 240 deg, pitch 150 mm, 1.0 kg, r 40, l 160 mm, 2000 rev/min
+  cylinders; crank angles alpha deg; z mm                     3; 0, 120, 240; -150, 0, 150
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1; 40, 160; 209.44; 1754.6, 438.649
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 259.808 mm at 210 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 259.808 mm at 150 deg
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 455.8575006211245; 455.858
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               113.96437515528106; 113.964
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 0, 0.391516, 0
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         455.858, 115.799, 1.86815, 0, 0.000607791
+  largest exact force over a turn N; at deg                   0.391518; 90
+  largest exact couple over a turn N m; at deg                501.251; 128.4
+  state                                                       neither order fully balanced
+
+P005 (plan P1): r 50 mm, l 225 mm, 1.8 kg, 900 rev/min, crank at 45 deg
+  r, l mm; n = l / r; m_R kg                                  50, 225; 4.5; 1.8
+  omega rad/s (full); rev/min                                 94.24777960769379; 900
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             799.4379564882379; 799.438
+  secondary amplitude S = P / n, N (full; 6 s.f.)             177.65287921960842; 177.653
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      977.0908357078463; 977.091
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -621.7850772686295; -621.785
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           799.438, 179.898, -2.27751, 0.0324378, -0.000456299
+  exact 2nd harmonic (full) against S                         179.8984058240884 against 177.653
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -7.5e-14, -7.2e-14, -6.7e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       4.55594; 90; 0.569893
+  at 45 deg: exact; primary; secondary; P + S sum, N          567.565; 565.288; 1.08781e-14; 565.288
+  at 45 deg: exact (full); short form misses, % of P          567.5650583286882; 0.284832
+
+P006: r 45 mm, l 180 mm, 2.0 kg, 1200 rev/min, c = 0.5 at 60 mm, crank at 120 deg
+  r, l mm; n = l / r; m_R kg                                  45, 180; 4; 2
+  omega rad/s (full); rev/min                                 125.66370614359172; 1200
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             1421.2230337568676; 1421.22
+  secondary amplitude S = P / n, N (full; 6 s.f.)             355.3057584392169; 355.306
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      1776.5287921960844; 1776.53
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -1065.9172753176508; -1065.92
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           1421.22, 361.026, -5.82433, 0.105709, -0.0018949
+  exact 2nd harmonic (full) against S                         361.026241277736 against 355.306
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -1.3e-13, -1.3e-13, -1.3e-13
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       11.6525; 90; 0.819889
+  at 120 deg: exact; primary; secondary; P + S sum, N         -888.106; -710.612; -177.653; -888.264
+  at 120 deg: exact (full); short form misses, % of P         -888.1058331799773; 0.0111568
+  counterweight share c; m_c r_c = c m_R r, kg mm             0.5; 45
+  counterweight mass at 60 mm, kg (full; 6 s.f.)              0.75; 0.75
+  largest primary left: along; across; any direction, N       710.612; 710.612; 710.612
+  largest exact force left: along (deg); across; any (deg), N 1065.92 (0); 710.612; 1065.92 (0)
+  secondary amplitude, unchanged by the counterweight, N      355.306
+  at 120 deg: primary left along; across; size, N             -355.306; -615.408; 710.612
+  at 120 deg: exact force left along; size with across, N     -532.8; 814.004
+
+P007 (plan P2): cranks 0, 180, 180, 0, pitch 110 mm, 1.2 kg, r 45, l 160 mm, 3000 rev/min
+  cylinders; crank angles alpha deg; z mm                     4; 0, 180, 180, 0; -165, -55, 55, 165
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1.2; 45, 160; 314.159; 5329.59, 1498.95
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     4 at 360 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  5995.784673661785; 5995.78
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 6118.96, 126.035, 2.92056, 0.0668423
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   6247.99; 90
+  largest exact couple over a turn N m; at deg                0
+  state                                                       primary fully balanced only
+
+P008: cranks 0, 90, 270, 180 deg, pitch 100 mm, 1.0 kg, r 40, l 150 mm, 1800 rev/min
+  cylinders; crank angles alpha deg; z mm                     4; 0, 90, 270, 180; -150, -50, 50, 150
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1; 40, 150; 188.496; 1421.22, 378.993
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 316.228 mm at 198.435 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     0 (balanced); 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 449.4301849766072; 449.43
+  secondary force amplitude N (full; 6 s.f.)                  0.0; 0
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 0, 28.4667, 0, 0.0120984
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         449.43, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   28.4788; 0
+  largest exact couple over a turn N m; at deg                449.43; 161.6
+  state                                                       secondary fully balanced only
+
+Working tables (4 s.f.): cos and sin of alpha and 2 alpha, z, z cos, z sin
+  P003 order 1: cos; sin                                      1, 0; 0, 1
+  P003 order 1: z cos mm; z sin mm                            -60, 0; 0, 60
+  P003 order 2: cos; sin                                      1, -1; 0, 0
+  P003 order 2: z cos mm; z sin mm                            -60, -60; 0, 0
+  P004 order 1: cos; sin                                      1, -0.5, -0.5; 0, 0.866, -0.866
+  P004 order 1: z cos mm; z sin mm                            -150, 0, -75; 0, 0, -129.9
+  P004 order 2: cos; sin                                      1, -0.5, -0.5; 0, -0.866, 0.866
+  P004 order 2: z cos mm; z sin mm                            -150, 0, -75; 0, 0, 129.9
+  P007 order 1: cos; sin                                      1, -1, -1, 1; 0, 0, 0, 0
+  P007 order 1: z cos mm; z sin mm                            -165, 55, -55, 165; 0, 0, 0, 0
+  P007 order 2: cos; sin                                      1, 1, 1, 1; 0, 0, 0, 0
+  P007 order 2: z cos mm; z sin mm                            -165, -55, 55, 165; 0, 0, 0, 0
+  P008 order 1: cos; sin                                      1, 0, 0, -1; 0, 1, -1, 0
+  P008 order 1: z cos mm; z sin mm                            -150, 0, 0, -150; 0, -50, -50, 0
+  P008 order 2: cos; sin                                      1, -1, -1, 1; 0, 0, 0, 0
+  P008 order 2: z cos mm; z sin mm                            -150, 50, -50, 150; 0, 0, 0, 0
+
+------------------------------------------------------------------------------
+5. ASSESSMENT ITEMS (D09-P101 to D09-P106)
+------------------------------------------------------------------------------
+P101: r 55 mm, l 220 mm, 1.5 kg, 1000 rev/min, crank at 60 deg
+  r, l mm; n = l / r; m_R kg                                  55, 220; 4; 1.5
+  omega rad/s (full); rev/min                                 104.71975511965977; 1000
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             904.7137367665246; 904.714
+  secondary amplitude S = P / n, N (full; 6 s.f.)             226.17843419163114; 226.178
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      1130.8921709581555; 1130.89
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -678.5353025748932; -678.535
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           904.714, 229.82, -3.70762, 0.0672917, -0.00120625
+  exact 2nd harmonic (full) against S                         229.81994525781798 against 226.178
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -8.6e-14, -8.4e-14, -8.0e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       7.41765; 90; 0.819889
+  at 60 deg: exact; primary; secondary; P + S sum, N          339.369; 452.357; -113.089; 339.268
+  at 60 deg: exact (full); short form misses, % of P          339.3685883301964; 0.0111568
+
+P102: r 40 mm, l 120 mm, 1.0 kg, 1500 rev/min, crank at 90 deg
+  r, l mm; n = l / r; m_R kg                                  40, 120; 3; 1
+  omega rad/s (full); rev/min                                 157.07963267948966; 1500
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             986.9604401089358; 986.96
+  secondary amplitude S = P / n, N (full; 6 s.f.)             328.9868133696453; 328.987
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      1315.947253478581; 1315.95
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -657.9736267392906; -657.974
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           986.96, 338.635, -9.96739, 0.330071, -0.0107956
+  exact 2nd harmonic (full) against S                         338.6345924427558 against 328.987
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -1.0e-13, -1.0e-13, -9.8e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       19.9564; 90; 2.02201
+  at 90 deg: exact; primary; secondary; P + S sum, N          -348.943; 6.04339e-14; -328.987; -328.987
+  at 90 deg: exact (full); short form misses, % of P          -348.9432099819439; -2.02201
+
+  P102 slip: S taken as P n (N); short form at 90 deg then    2960.88; -2960.88
+P103: r 60 mm, l 300 mm, 3.0 kg, 600 rev/min, c = 0.75, crank at 60 deg
+  r, l mm; n = l / r; m_R kg                                  60, 300; 5; 3
+  omega rad/s (full); rev/min                                 62.83185307179586; 600
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             710.6115168784338; 710.612
+  secondary amplitude S = P / n, N (full; 6 s.f.)             142.12230337568676; 142.122
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      852.7338202541205; 852.734
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -568.489213502747; -568.489
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           710.612, 143.571, -1.46514, 0.0168209, -0.000190732
+  exact 2nd harmonic (full) against S                         143.57081292413136 against 142.122
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -6.4e-14, -6.4e-14, -6.0e-14
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       2.93067; 90; 0.412415
+  at 60 deg: exact; primary; secondary; P + S sum, N          284.27; 355.306; -71.0612; 284.245
+  at 60 deg: exact (full); short form misses, % of P          284.26983802406255; 0.00355064
+  counterweight share c; m_c r_c = c m_R r, kg mm             0.75; 135
+  largest primary left: along; across; any direction, N       177.653; 532.959; 532.959
+  largest exact force left: along (deg); across; any (deg), N 319.775 (0); 532.959; 554.077 (94.22)
+  secondary amplitude, unchanged by the counterweight, N      142.122
+  at 60 deg: primary left along; across; size, N              88.8264; -461.556; 470.025
+  at 60 deg: exact force left along; size with across, N      17.7905; 461.898
+
+  P103 slip: across taken as (1 - c) P sin (N)                153.852
+P104: r 50 mm, l 200 mm, 2.0 kg, 1200 rev/min, c = 0.5, counterweight at 75 mm
+  r, l mm; n = l / r; m_R kg                                  50, 200; 4; 2
+  omega rad/s (full); rev/min                                 125.66370614359172; 1200
+  primary amplitude P = m r w^2, N (full; 6 s.f.)             1579.1367041742972; 1579.14
+  secondary amplitude S = P / n, N (full; 6 s.f.)             394.7841760435743; 394.784
+  exact force at 0 deg (extended stop), N (full; 6 s.f.)      1973.9208802178714; 1973.92
+  exact force at 180 deg (folded stop), N (full; 6 s.f.)      -1184.352528130723; -1184.35
+  exact harmonics 1, 2, 4, 6, 8 (signed, N, 6 s.f.)           1579.14, 401.14, -6.47148, 0.117455, -0.00210545
+  exact 2nd harmonic (full) against S                         401.14026808637334 against 394.784
+  odd harmonics 3, 5, 7 (trapezoid, N)                        -1.5e-13, -1.5e-13, -1.4e-13
+  largest |exact - (P cos + S cos 2)| N; at deg; % of P       12.9472; 90; 0.819889
+  counterweight share c; m_c r_c = c m_R r, kg mm             0.5; 50
+  counterweight mass at 75 mm, kg (full; 6 s.f.)              0.6666666666666667; 0.666667
+  largest primary left: along; across; any direction, N       789.568; 789.568; 789.568
+  largest exact force left: along (deg); across; any (deg), N 1184.35 (0); 789.568; 1184.35 (0)
+  secondary amplitude, unchanged by the counterweight, N      394.784
+
+  P104 slip: share 1 (full counterweight): largest left N     1579.14
+P105 before: cranks 0, 180, 0, 180, pitch 90 mm, 1.0 kg, r 45, l 150 mm, 2400 rev/min
+  cylinders; crank angles alpha deg; z mm                     4; 0, 180, 0, 180; -135, -45, 45, 135
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1; 45, 150; 251.327; 2842.45, 852.734
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 180 mm at 180 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     4 at 360 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 511.6402921524724; 511.64
+  secondary force amplitude N (full; 6 s.f.)                  3410.9352810164823; 3410.94
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 3491.1, 82.291, 2.18228, 0.0571583
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         511.64, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   3575.63; 90
+  largest exact couple over a turn N m; at deg                511.64; 0
+  state                                                       neither order fully balanced
+
+P105 after: cranks 0, 180, 180, 0, pitch 90 mm, the same cylinders
+  cylinders; crank angles alpha deg; z mm                     4; 0, 180, 180, 0; -135, -45, 45, 135
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1; 45, 150; 251.327; 2842.45, 852.734
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     0 (balanced); 0 (balanced)
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     4 at 360 deg; 0 (balanced)
+  primary force amplitude N (full; 6 s.f.)                    0.0; 0
+  primary couple amplitude N m (full; 6 s.f.)                 0.0; 0
+  secondary force amplitude N (full; 6 s.f.)                  3410.9352810164823; 3410.94
+  secondary couple amplitude N m (full; 6 s.f.)               0.0; 0
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            0, 3491.1, 82.291, 2.18228, 0.0571583
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         0, 0, 0, 0, 0
+  largest exact force over a turn N; at deg                   3575.63; 90
+  largest exact couple over a turn N m; at deg                0
+  state                                                       primary fully balanced only
+
+P106: cranks 0, 120 deg, pitch 100 mm, 1.2 kg, r 40, l 140 mm, 3000 rev/min
+  cylinders; crank angles alpha deg; z mm                     2; 0, 120; -50, 50
+  each: m_R kg; r, l mm; omega rad/s; P, S N                  1.2; 40, 140; 314.159; 4737.41, 1353.55
+  order 1: |sum e^(i1a)|; |sum z e^(i1a)|                     1 at 60 deg; 86.6025 mm at 150 deg
+  order 2: |sum e^(i2a)|; |sum z e^(i2a)|                     1 at 300 deg; 86.6025 mm at 210 deg
+  primary force amplitude N (full; 6 s.f.)                    4737.4101125228935; 4737.41
+  primary couple amplitude N m (full; 6 s.f.)                 410.2717505590121; 410.272
+  secondary force amplitude N (full; 6 s.f.)                  1353.5457464351114; 1353.55
+  secondary couple amplitude N m (full; 6 s.f.)               117.22050015971776; 117.221
+  exact harmonic force amplitudes 1, 2, 4, 6, 8, N            4737.41, 1382.28, 29.4219, 1.40909, 0.0166632
+  exact harmonic couple amplitudes 1, 2, 4, 6, 8, N m         410.272, 119.709, 2.54801, 0, 0.00144307
+  largest exact force over a turn N; at deg                   6088.84; 120
+  largest exact couple over a turn N m; at deg                461.252; 6.468
+  state                                                       neither order fully balanced
+
+  P106 slip: couple arm taken as the full pitch (N m)         820.544
+  P106 slip: primary force taken as 2 P (N)                   9474.82
+
+------------------------------------------------------------------------------
+6. ANSWER RULE: printed answers accepted, slips rejected (fixture D09-F37)
+------------------------------------------------------------------------------
+  P001: P 568 N                                               accepted
+  P001: exact at 30 deg 566 N                                 accepted
+  P001: short form 563.4 N offered for the exact force        accepted
+  P002: across at 45 deg -837 N                               accepted
+  P101: S 225 N                                               accepted
+  P101: S slip P n = 3600 N                                   rejected
+  P102: exact at 90 deg                                       accepted
+  P102: short form offered for the exact at 90 deg            rejected
+  P102: slip S = P n                                          rejected
+  P103: across at 60 deg                                      accepted
+  P103: across slip (1 - c) P sin                             rejected
+  P104: share 0.5                                             accepted
+  P104: share 1 offered                                       rejected
+  P104: counterweight mass                                    accepted
+  P105: after, secondary force                                accepted
+  P106: primary force P                                       accepted
+  P106: slip 2 P                                              rejected
+  P106: primary couple                                        accepted
+  P106: slip full pitch                                       rejected
+  P005: secondary at 45 deg is 0                              accepted
+  P001: exact against short form at its angle, % of the exact 0.400786
+  P005: exact against short form at its angle, % of the exact 0.401198
+  P101: exact against short form at its angle, % of the exact 0.0297426
+  P102: exact against short form at its angle, % of the exact 5.7191
+  items behaving as intended                                  20 of 20
+
+------------------------------------------------------------------------------
+7. WORKING (4 s.f.) FOR THE SOLVED PROBLEMS
+------------------------------------------------------------------------------
+  P001: n; omega rad/s; omega^2; m r kg m; P; S               4; 62.83; 3948; 0.144; 568.5; 142.1
+  P001: cos, sin at 30 deg; cos 2a                            0.866, 0.5; 0.5
+  P002: n; omega rad/s; omega^2; m r kg m; P; S               4; 157.1; 2.467e+04; 0.08; 1974; 493.5
+  P002: cos, sin at 45 deg; cos 2a                            0.7071, 0.7071; 6.123e-17
+  P005: n; omega rad/s; omega^2; m r kg m; P; S               4.5; 94.25; 8883; 0.09; 799.4; 177.7
+  P005: cos, sin at 45 deg; cos 2a                            0.7071, 0.7071; 6.123e-17
+  P006: n; omega rad/s; omega^2; m r kg m; P; S               4; 125.7; 1.579e+04; 0.09; 1421; 355.3
+  P006: cos, sin at 120 deg; cos 2a                           -0.5, 0.866; -0.5
+  P101: n; omega rad/s; omega^2; m r kg m; P; S               4; 104.7; 1.097e+04; 0.0825; 904.7; 226.2
+  P101: cos, sin at 60 deg; cos 2a                            0.5, 0.866; -0.5
+  P102: n; omega rad/s; omega^2; m r kg m; P; S               3; 157.1; 2.467e+04; 0.04; 987; 329
+  P102: cos, sin at 90 deg; cos 2a                            6.123e-17, 1; -1
+  P103: n; omega rad/s; omega^2; m r kg m; P; S               5; 62.83; 3948; 0.18; 710.6; 142.1
+  P103: cos, sin at 60 deg; cos 2a                            0.5, 0.866; -0.5
+
+------------------------------------------------------------------------------
+8. RANDOM PROPERTY SWEEP (seeded)
+------------------------------------------------------------------------------
+  100 random engines: crank angles all shifted, change of force amplitudes, of N P 5.9e-16
+  100 random engines: order reversed (z -> -z), change of force amplitudes 0.0e+00
+  100 random cylinders: first exact harmonic minus m r w^2, relative 3.7e-16
+  100 random cylinders: exact force closed against fd at a random angle, of P 3.9e-09
+
+------------------------------------------------------------------------------
+9. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the named scale)
+------------------------------------------------------------------------------
+  Each quantity is compared in every case where it occurs; the worst case is named.
+  engine exact force at the largest (closed, h   19 cases; worst 2.8e-16 (P105)
+  engine phasor sums (complex, components)     3190 cases; worst 3.0e-16 (sweep)
+  engine primary couple amplitude (phasor, sam  319 cases; worst 8.4e-16 (sweep)
+  engine primary force amplitude (phasor, samp  319 cases; worst 8.5e-16 (sweep)
+  engine secondary couple amplitude (phasor, s  319 cases; worst 1.8e-15 (sweep)
+  engine secondary force amplitude (phasor, sa  319 cases; worst 1.6e-15 (sweep)
+  exact force (closed against fd, 1e-9 expecte   24 cases; worst 2.1e-09 (P103)
+  exact force (closed against harmonic sum to    24 cases; worst 3.1e-12 (F17)
+  exact force at the stops                       34 cases; worst 2.5e-16 (P101)
+  exact harmonic amplitudes                      95 cases; worst 2.4e-16 (F17)
+  largest primary residual with a counterweigh   33 cases; worst 2.3e-16 (P002)
+  primary residual at an angle (components, ph   10 cases; worst 3.0e-16 (P103)
+  4705 comparisons in 12 quantities; largest exact-route      1.8e-15
+
+------------------------------------------------------------------------------
+10. VALUES CITED FROM THE CHAPTER OUTPUT (ch06_d07_d12_reference_output.txt)
+------------------------------------------------------------------------------
+  ch:L152 preset P                                            320 same
+  ch:L153 preset S                                            91.4286 same
+  ch:L154 preset exact 0                                      411.429 same
+  ch:L155 preset exact 180                                    -228.571 same
+  ch:L156 largest gap (4 s.f.)                                3.977 same
+  ch:L156 angle of the largest gap                            90 same
+  ch:L157 gap % of P (4 s.f.)                                 1.243 same
+  ch:L158 harmonic 1                                          320 same
+  ch:L158 harmonic 2                                          93.3695 same
+  ch:L158 harmonic 4                                          1.98737 same
+  ch:L158 harmonic 6                                          0.0475903 same
+  ch:L162 c0 along                                            320 same
+  ch:L162 c0 any                                              320 same
+  ch:L163 c.5 along                                           160 same
+  ch:L163 c.5 across                                          160 same
+  ch:L163 c.5 any                                             160 same
+  ch:L164 c2/3 along                                          106.667 same
+  ch:L164 c2/3 across                                         213.333 same
+  ch:L164 c2/3 any                                            213.333 same
+  ch:L165 c1 across                                           320 same
+  ch:L165 c1 any                                              320 same
+  ch:L169 two primary couple                                  32 same
+  ch:L170 two secondary force                                 182.857 same
+  ch:L172 three primary couple                                55.4256 same
+  ch:L173 three secondary couple                              15.8359 same
+  ch:L176 four secondary force                                365.714 same
+  ch:L183 W1 P                                                568.489 same
+  ch:L184 W1 S                                                142.122 same
+  ch:L185 W1 exact 0                                          710.612 same
+  ch:L186 W1 exact 180                                        -426.367 same
+  ch:L187 W1 primary 30                                       492.326 same
+  ch:L188 W1 secondary 30                                     71.0612 same
+  ch:L189 W1 exact 30                                         565.654 same
+  ch:L189 W1 sum 30                                           563.387 same
+  ch:L190 W1 counterweight kg mm                              96 same
+  ch:L191 W1 along 30                                         164.109 same
+  ch:L192 W1 across 30                                        -189.496 same
+  ch:L193 W1 largest                                          378.993 same
+  ch:L197 W2 primary force                                    1674.93 same
+  ch:L197 W2 primary couple                                   100.496 same
+  ch:L198 W2 secondary couple                                 35.5306 same
+  ch:L202 P1 P                                                799.438 same
+  ch:L203 P1 S                                                177.653 same
+  ch:L204 P1 exact 0                                          977.091 same
+  ch:L205 P1 exact 180                                        -621.785 same
+  ch:L206 P1 primary 45                                       565.288 same
+  ch:L207 P1 sum 45                                           565.288 same
+  ch:L207 P1 exact 45                                         567.565 same
+  ch:L212 P2 secondary force                                  5995.78 same
+  ch:L476 starter P                                           10 same
+  ch:L476 starter S                                           2.5 same
+  ch:L477 starter exact second harmonic (8 s.f.)              2.5402504 same
+  cited chapter values printing the same digits               52 of 52
+
+------------------------------------------------------------------------------
+11. QUERY OF THE PRESET FOUR-CYLINDER ENGINE AT CRANK ANGLES (fixture D09-F38)
+------------------------------------------------------------------------------
+  crank 0 deg: exact force N; primary; secondary; exact couple N m 365.7142857142855; 0.0e+00; 365.714; 0.0e+00
+  crank 45 deg: exact force N; primary; secondary; exact couple N m 7.9449867709491855; -1.1e-13; 6.71806e-14; 0.0e+00
+  crank 90 deg: exact force N; primary; secondary; exact couple N m -381.62226815996416; -7.8e-14; -365.714; 0.0e+00
+  crank 360 deg: exact force N; primary; secondary; exact couple N m 365.7142857142855; 0.0e+00; 365.714; 0.0e+00
+  seam: direct evaluation at 2 pi differs from 0 by, N        0.0e+00
