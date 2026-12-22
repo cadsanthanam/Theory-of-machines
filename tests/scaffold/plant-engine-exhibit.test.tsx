@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { EngineSchematic } from '../../src/shared/plant/engine/EngineSchematic';
+import { endsPassed } from '../../src/shared/plant/engine/engineView';
 import * as exhibit from '../../src/shared/plant/engine/engineView';
 import * as station1 from '../../topics/M01-links-joints/station';
 import { Stage } from '../../topics/M04-single-slider-crank-inversions/TrySliderCrank';
@@ -47,16 +48,39 @@ describe('the exhibit\'s flat drawing', () => {
     }
   });
   it('is unchanged by the move out of the M04 lesson: the markup of the 40 mm crank at 60 degrees, and of all three cranks at eight angles', () => {
-    const at = (crank: number, deg: number) => renderToStaticMarkup(<Stage x={station4.inputOf(crank)} run={station4.runFor(crank)} deg={deg} />);
+    // Three changes of wording since then are undone here before the comparison: the accessible name says piston and cylinder, the length of the stroke waits until
+    // both ends have been seen, and a line for screen readers follows the picture. Every shape, position and number must still be the recorded one.
+    const at = (crank: number, deg: number) => {
+      const html = renderToStaticMarkup(<Stage x={station4.inputOf(crank)} run={station4.runFor(crank)} deg={deg} />), length = `Stroke ${station4.strokeMm(crank)} mm`;
+      const before = html.replace('piston in a fixed cylinder.', `slider on a fixed guide. ${length}.`).replace('>Stroke</text>', `>${length}</text>`);
+      return before.slice(0, before.indexOf('</svg>') + '</svg>'.length);
+    };
     // Recorded from the stage as it was in topics/M04-single-slider-crank-inversions/TrySliderCrank.tsx at 2f8ea5d, before the drawing became shared.
     expect(sha(at(40, 60))).toBe('fdb6e4a2e48e7eb3bab1749ba78a02199f93f5ac027b08e393f12e0953de7b54');
     expect(sha([30, 40, 50].flatMap(c => [0, 17, 60, 90, 135, 180, 270, 359].map(d => at(c, d))).join('\n'))).toBe('f0ccc3e5089f9a1e6d39582b6c223d3e9109b980b140b6e166507a39f84be13f');
   });
-  it('names the lengths it is given and solves nothing: the accessible name and the stroke label come from the props', () => {
+  it('names the lengths it is given and solves nothing, in the words of the lessons: a piston in a cylinder, with no length for the stroke yet', () => {
     const html = renderToStaticMarkup(<EngineSchematic crankMm={25} rodMm={90} a={[0, 25]} b={[86.5, 0]} xMin={65} xMax={115} strokeMm={50} />);
-    expect(html).toContain('aria-label="Slider-crank: crank 25 mm turns about a fixed pivot, rod 90 mm, slider on a fixed guide. Stroke 50 mm."');
-    expect(html).toContain('>Stroke 50 mm</text>'); expect(html).toContain('<circle cx="0" cy="0" r="25"'); expect(html).toContain('>90</text>');
+    expect(html).toContain('aria-label="Slider-crank: crank 25 mm turns about a fixed pivot, rod 90 mm, piston in a fixed cylinder."');
+    expect(html).toContain('>Stroke</text>'); expect(html).not.toMatch(/50 mm/); expect(html).not.toMatch(/slider on|guide/);
+    expect(html).toContain('<circle cx="0" cy="0" r="25"'); expect(html).toContain('>90</text>');
     expect(html).toContain('class="sc-stage"');
+  });
+  it('counts an end when the crank reaches or passes it, either way round, and not when it leaps over it', () => {
+    const none = { out: false, in: false }, out = { out: true, in: false }, inn = { out: false, in: true };
+    for (const [from, to, want] of [[60, 61, none], [10, 350, out], [350, 10, out], [5, 0, out], [359, 360, out], [170, 190, inn], [-170, 170, inn], [60, 180, inn], [60, 0, out], [90, 270, none],
+      [20, 40, none], [359, 60, none], [300, 60, none]] as const) expect(endsPassed(from, to), `${from} to ${to}`).toEqual(want);
+  });
+});
+
+describe('the floating panel', () => {
+  it('and the button that brings it back are filled with the surface colour, with the text colour on it', () => {
+    const css = readFileSync('src/shared/plant/engine/exhibit.css', 'utf8');
+    for (const name of ['plant-panel', 'plant-reopen']) {
+      const rules = [...css.matchAll(new RegExp(`\\.${name}\\{([^}]*box-shadow[^}]*)\\}`, 'g'))].map(m => m[1]!);
+      expect(rules, name).toHaveLength(1);
+      expect(rules[0], name).toContain('background:var(--surface);color:var(--text)');
+    }
   });
 });
 

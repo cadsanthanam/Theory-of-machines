@@ -1,8 +1,7 @@
 /* The engine exhibit as a Plant station page (station 1, M01, and station 4, M04): the page frame, the guess-and-test floating panel, and what a station draws
    over the 3D stage (leader lines and label chips). Moved as they were from the M04 lesson stylesheet when the exhibit became shared; a station keeps its own extras.
-   One spelling differs. The floating panel and its reopen button asked for a 97% surface fill and the ink colour through two theme names that a topic stylesheet
-   never received, so neither applied: the panel was see-through and took the page text colour. Here those names would resolve and change the look, so the two
-   rules state what the learner saw (transparent, inherit). Whether the panel should be filled is a design question for every station, not for this move. */
+   The floating panel and the button that brings it back are filled with the surface colour and use the text colour, so their words are read against the panel
+   and not against the engine behind it, in light and dark. */
 .try-engine{max-width:820px;margin:0 auto}.try-engine .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
 .try-engine .try-handle{margin:10px 0 2px}.try-engine .try-handle label{display:block}
 .try-engine .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
@@ -18,7 +17,7 @@
 .try-engine .plant-panel-title{margin:0;font-size:13px;font-weight:700;color:inherit}
 @media(min-width:761px){
   .try-engine .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-engine .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:transparent;color:inherit;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
   .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-panel-bar{display:flex;align-items:stretch;gap:6px;margin:-4px -4px 0}
@@ -27,7 +26,7 @@
   .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-engine .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-engine .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-engine .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:transparent;color:inherit;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-engine .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-engine .plant-panel-bar,.try-engine .plant-reopen{display:none}
 /* ---- drawn over the stage: vignette, leader lines, label chips ---- */

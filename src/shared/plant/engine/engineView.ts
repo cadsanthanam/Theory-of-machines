@@ -68,6 +68,21 @@ export interface EngineMotion {
   readonly gauge?: (crankMm: number) => StrokeGauge;
 }
 
+/**
+ * Which ends of the piston's travel the crank reaches or passes when it turns from one angle to the next, in degrees, the short way round. The cylinder line goes
+ * through the crank pivot, so the ends are at 0 (out) and 180 (in). A jump of 60 degrees or more counts only where it lands: that is a leap, not a turn, and it keeps
+ * Reset, which jumps back to 60 degrees, from counting as a pass over 0.
+ */
+export function endsPassed(from: number, to: number): { readonly out: boolean; readonly in: boolean } {
+  const short = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180, turn = short(to - from);
+  const reaches = (end: number) => {
+    if (Math.abs(short(to - end)) <= 1.5) return true;
+    const ahead = short(end - from);
+    return Math.abs(turn) < 60 && (turn >= 0 ? ahead >= 0 && ahead <= turn : ahead <= 0 && ahead >= turn);
+  };
+  return { out: reaches(0), in: reaches(180) };
+}
+
 /** The two walls of the cylinder as line pieces in the engine frame (assets/src/engine.py: the half shell runs from 3.4 units right of O to the head face, between the bore and the outer radius). */
 export const CYLINDER_WALLS: readonly (readonly [Vec3, Vec3])[] = [1, -1].map(side => {
   const y = ENGINE.o.y + (side * (ENGINE.bore + ENGINE.wall)) / 2;
