@@ -92,14 +92,16 @@ test('no internal identifier in saved notebook records',async({browser})=>{
 });
 for(const topic of [...mechanisms,...kinematics,...gears])test(`no internal identifier in the sections of ${topic}`,async({browser})=>{
  test.skip(mode!=='preview','Lessons exist only in the preview build');
- test.setTimeout(300000);
+ test.setTimeout(600000); // every disclosure, option and answer of six sections is opened; WebKit on a loaded machine needed more than five minutes for K01
  const problems=new Set<string>(),page=await (await browser.newContext(context)).newPage();
  for(const s of sections)await visit(page,`lab/${topic}/${s}`,'[data-testid=lesson-content]',problems);
  expect([...problems]).toEqual([]);
 });
-for(const topic of [...mechanisms,...kinematics])test(`no internal identifier in the station of ${topic}`,async({browser})=>{
+for(const topic of [...mechanisms,...kinematics])test(`no internal identifier in the station of ${topic}`,async({browser,browserName})=>{
  test.skip(mode!=='preview','Stations exist only in the preview build');
- test.setTimeout(300000);
+ // The 3D stations of M01 to M08 are opened on Chromium only, as in every other Plant spec; the Chapter 2 benches are flat drawings and run everywhere.
+ test.skip(topic.startsWith('M')&&browserName!=='chromium','WebGL runs on Chromium only');
+ test.setTimeout(600000);
  const problems=new Set<string>(),page=await (await browser.newContext(context)).newPage(),hash=`lab/${topic}/experiment?sub=plant`,bench=topic.startsWith('K');
  const seen=await visit(page,hash,bench?'[data-testid=bench-stage]':'[data-testid=plant-stage][data-ready=true]',problems);
  if(!bench){
