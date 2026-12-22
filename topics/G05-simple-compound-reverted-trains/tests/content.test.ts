@@ -107,7 +107,7 @@ describe('questions and feedback', () => {
   it('no tolerance is wide enough to accept a wrong method', () => {
     let tried = 0;
     const refused = (p: GearProblem, i: number, value: number, method: string) => { const f = p.fields[i] as NumberField, values = answers(p).map((x, k) => (k === i ? String(value) : x)); expect(markAll(values, p.fields).marks[i], `${p.id} ${f.id}: ${method} gives ${value}, right is ${f.expected}`).toBe('wrong'); tried++; };
-    for (const p of asked) { const c = cases[{ T3: 'T3b' }[p.id.slice(4)] ?? p.id.slice(4)] as (Ref & { stages: { driver: number; driven: number; moduleMm: number; mesh: string }[] }) | undefined; if (!c) continue;
+    for (const p of asked) { const c = cases[{ T3: 'T3b' }[p.id.slice(4)] ?? p.id.slice(4)] as (Omit<Ref, 'stages'> & { stages: { driver: number; driven: number; moduleMm: number; mesh: string }[] }) | undefined; if (!c) continue;
       p.fields.forEach((f, i) => { if (f.kind !== 'number' || !/^(n\d|e|size|a\d)$/.test(f.id)) return;
         if (f.id[0] === 'a') { const s = c.stages[Number(f.id[1]) - 1]!, [z1, z2, m] = [s.driver, s.driven, s.moduleMm]; for (const [method, v] of [['diameters', m * (z1 + z2)], ['no module', (z1 + z2) / 2], ['tooth sum', z1 + z2], ['subtracted', (m * (z2 - z1)) / 2], ['driven radius only', (m * z2) / 2], ['outside radii', (m * (z1 + z2 + 4)) / 2]] as const) refused(p, i, v, method); return; }
         const k = f.id === 'e' || f.id === 'size' ? c.stages.length : Number(f.id[1]) - 1, used = c.stages.slice(0, k), q = used.map((s) => s.driver / s.driven), unit = f.id === 'e' ? 1 : c.rpm, sense = Math.sign(f.expected);
