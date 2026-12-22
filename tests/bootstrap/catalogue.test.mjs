@@ -151,9 +151,12 @@ describe('topic boundaries (master SSOT A3)',()=>{
       [A+'/Own.tsx']:'export const page=n=>import(`./pages/${n}.tsx`);export const art=n=>new URL(`./assets/${n}.jpg`,import.meta.url);',
     },root=>{
       const found=findBoundaryViolations(root,[m1]);
-      expect(pairs(found)).toEqual([A+'/Lab.tsx -> (computed)',A+'/Lab.tsx -> src/app/StationNext',A+'/tests/a.test.ts -> (computed)']);
+      expect(pairs(found)).toEqual([A+'/Lab.tsx -> (computed:2)',A+'/Lab.tsx -> src/app/StationNext',A+'/tests/a.test.ts -> (computed:1)']);
       expect(found[0].reason).toMatch(/plain string/);
       expect(checkTopicBoundaries(root,[m1],pairs(found).join('\n'))).toBe(3);
+      // The line carries the count, so a listed file cannot gain a second computed loader unnoticed.
+      writeFileSync(join(root,A+'/tests/a.test.ts'),'export const load=p=>import(p);export const more=p=>import(p);');
+      expect(()=>checkTopicBoundaries(root,[m1],pairs(found).join('\n'))).toThrow(/New violation[^]*a\.test\.ts -> \(computed:2\)[^]*match no import any more[^]*a\.test\.ts -> \(computed:1\)/);
     });
   });
   it('baseline: a listed violation passes, an unlisted one fails, and a line that matches no import fails',()=>{
@@ -291,8 +294,80 @@ describe('topic boundaries: indirect routes (review of 22 December 2026)',()=>{
         '/** @type {import("../../'+m1.directory+'/Scene").S} */','export const s=1;','/** @import { T } from "../../'+m1.directory+'/tags" */','export const t=real??late??fixed;'].join('\n'),
       'src/shared/plant/gz.d.ts':'declare module "*?gz" { const url: string; export default url; }',
       [C+'/ambient.d.ts']:'declare module "*?gz" { const url: string; export default url; }',
-    },root=>expect(pairs(findBoundaryViolations(root,[m1,m3]))).toEqual(['(computed)','Rig','Scene','Stage','augmented','station','tags','types.d','view'].map(x=>C+'/tests/x.test.ts -> '+(x.startsWith('(')?x:A+'/'+x)).sort()));
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m3]))).toEqual(['(computed:1)','Rig','Scene','Stage','augmented','station','tags','types.d','view'].map(x=>C+'/tests/x.test.ts -> '+(x.startsWith('(')?x:A+'/'+x)).sort()));
   });
+});
+describe('topic boundaries: routes the build really bundles (second review of 22 December 2026)',()=>{
+  const m1=sample('M01','draft',{modelApiVersion:'1.0.0'}),m2=sample('M02','draft',{modelDependencies:[{topicId:'M01',apiVersion:'1.0.0'}]});
+  const A='topics/'+m1.directory,B='topics/'+m2.directory,up='../'+m1.directory;
+  it('reads the base option of a wildcard pattern, and reports options it cannot read',()=>{
+    inRepo({
+      [B+'/Lab.tsx']:['import.meta.glob("./*.ts",{base:"'+up+'",eager:true})','import.meta.glob("./Rig.tsx",{base:"'+up+'"})','import.meta.glob("./*.tsx",{base:"/'+A+'"})','import.meta.glob("./*.ts",{base:where})',
+        'import.meta.glob("./*.ts",options)','import.meta.glob("./*.ts",{...options})','import.meta.glob("./*.ts",{base})'].join(';\n'),
+      [B+'/Own.tsx']:'import.meta.glob("./*.svg",{base:"./assets"});import.meta.glob("./*.ts",{base:"./parts",eager,import:"default"});import.meta.glob("./*.tsx",{base:"../../src/shared/ui"});',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual([B+'/Lab.tsx -> (computed:4)',B+'/Lab.tsx -> '+A+'/*.ts',B+'/Lab.tsx -> '+A+'/*.tsx',B+'/Lab.tsx -> '+A+'/Rig']));
+  });
+  it('scans every stylesheet kind the build accepts, not only .css',()=>{
+    const borrow='@import "'+up+'/lesson.css";\n.a{background:url('+up+'/assets/p.jpg)}';
+    inRepo({
+      [B+'/borrow.pcss']:borrow,[B+'/more.postcss']:borrow,[B+'/x.scss']:'@use "'+up+'/vars";\n@forward "'+up+'/mixins";\n@use "sass:math";',[B+'/x.less']:'@import (reference) "'+up+'/ref.less";',
+      [B+'/x.sass']:'@import '+up+'/plain',[B+'/x.styl']:'@import "'+up+'/s.styl"',[B+'/x.stylus']:'@require "'+up+'/t.styl"',[B+'/x.sss']:'@import "'+up+'/u.css"',[B+'/Lab.tsx']:'import "./borrow.pcss";',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual([['borrow.pcss','assets/p.jpg'],['borrow.pcss','lesson.css'],['more.postcss','assets/p.jpg'],['more.postcss','lesson.css'],['x.less','ref.less'],
+      ['x.sass','plain'],['x.scss','mixins'],['x.scss','vars'],['x.sss','u.css'],['x.styl','s.styl'],['x.stylus','t.styl']].map(([from,to])=>B+'/'+from+' -> '+A+'/'+to)));
+  });
+  it('reads image-set() with bare strings, @import with no space, and the other ways a stylesheet pulls in a file',()=>{
+    inRepo({
+      [B+'/lesson.css']:['@import"'+up+'/lesson.css";','@import\turl('+up+'/tabbed.css);','.a{background:image-set("'+up+'/assets/q.jpg" 1x, "./assets/own.jpg" 2x type("image/jpeg"))}',
+        '.b{background:-webkit-image-set(url('+up+'/assets/r.jpg) 1x, url("./assets/own2.jpg") 2x)}','.c{composes: card from "'+up+'/cards.module.css"}','@value brand from "'+up+'/values.css";',
+        '.d{background:image-set("data:image/png;base64,AAAA" 1x)}','@important-looking {}'].join('\n'),
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m2]))).toEqual(['assets/q.jpg','assets/r.jpg','cards.module.css','lesson.css','tabbed.css','values.css'].map(to=>B+'/lesson.css -> '+A+'/'+to)));
+  });
+  it('a new URL() in a test is path arithmetic unless it names a code file; in shipped code the build bundles it, so it is an import',()=>{
+    inRepo({
+      [A+'/tests/a.test.ts']:['export const rootUrl=new URL("../../..",import.meta.url)','export const doc=new URL("../../../docs/x.md",import.meta.url)','export const any=n=>new URL(n,import.meta.url)',
+        'export const fixture=n=>new URL(`./fixtures/${n}.json`,import.meta.url)','export const other=new URL("../../'+m2.directory+'/station.ts",import.meta.url)','export const data=new URL("../../'+m2.directory+'/tests/reference.json",import.meta.url)'].join(';\n'),
+      [A+'/Lab.tsx']:'export const rootUrl=new URL("../..",import.meta.url);export const doc=new URL("../../docs/x.md",import.meta.url);import "../../src/app/My File";',
+      ['topics/'+m1.directory+'/Odd name.tsx']:'import "../../src/app/Next";',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1,m2]);
+      expect(pairs(found)).toEqual([A+'/Lab.tsx -> .',A+'/Lab.tsx -> docs/x.md',A+'/Lab.tsx -> src/app/My%20File',A+'/Odd%20name.tsx -> src/app/Next',A+'/tests/a.test.ts -> '+B+'/station']);
+      // Every line is well formed, so the baseline can hold any of them.
+      expect(parseBoundaryBaseline(pairs(found).join('\n'))).toEqual(pairs(found));
+      expect(checkTopicBoundaries(root,[m1,m2],pairs(found).join('\n'))).toBe(5);
+    });
+  });
+});
+describe('src/shared never imports topics or the application (master SSOT A3), whichever way the module is named',()=>{
+  const inside={'src/shared/ui/x.ts':'export const x=1;','src/shared/ui/y.css':'.y{}'};
+  const escapes=(files,pattern=/escapes shared boundary/)=>inRepo({...inside,...files},root=>expect(()=>checkSharedBoundaries(root)).toThrow(pattern));
+  it('allows files inside src/shared, packages and addresses with a scheme',()=>{
+    inRepo({...inside,
+      'src/shared/a.ts':['import { x } from "./ui/x"','import { y } from "/src/shared/ui/x"','import React from "react"','import.meta.glob("./ui/*.ts")','import.meta.glob("./*.ts",{base:"./ui"})','export const late=n=>import(`./ui/${n}.ts`)',
+        'export const pic=new URL("./ui/p.png",import.meta.url)','export { x,y,React }'].join(';\n'),
+      'src/shared/gz.d.ts':'declare module "*?gz" { const url: string; export default url; }',
+      'src/shared/design.css':'@import "tailwindcss" source(none);\n@import "./ui/y.css";\n@font-face{src:url("@fontsource-variable/inter/files/inter.woff2")}\n.a{background:url(data:image/png;base64,AAAA);fill:url(#g)}',
+    },root=>expect(()=>checkSharedBoundaries(root)).not.toThrow());
+  });
+  it('refuses every route out: relative and root-absolute paths, wildcard patterns and their base, stylesheets, new URL, require',()=>{
+    escapes({'src/shared/a.ts':'import "../app/App";'});
+    escapes({'src/shared/a.ts':'export { secret } from "/src/app/Secret";'},/escapes shared boundary: src\/shared\/a\.ts -> src\/app\/Secret/);
+    escapes({'src/shared/a.ts':'import.meta.glob("/topics/*/Rig.ts");'},/a\.ts -> topics\/\*\/Rig\.ts/);
+    escapes({'src/shared/a.ts':'import.meta.glob("./*.ts",{base:"../../topics/M01-links-joints"});'});
+    escapes({'src/shared/a.ts':'import.meta.glob("./*/../../app/*.tsx");'});
+    escapes({'src/shared/a.mts':'export const late=n=>import(`../app/${n}.tsx`);'});
+    escapes({'src/shared/a.ts':'export const pic=new URL("../app/logo.png",import.meta.url);'});
+    escapes({'src/shared/a.ts':'const m=require("../../topics/M01-links-joints/model");export { m };'});
+    escapes({'src/shared/a.ts':'export type T=import("../topic-registry").T;'});
+    escapes({'src/shared/b.css':'@import"../app/app.css";'});
+    escapes({'src/shared/b.css':'.a{background:url(../../topics/M01-links-joints/assets/p.jpg)}'});
+    escapes({'src/shared/b.pcss':'.a{background:image-set("../../topics/M01-links-joints/assets/p.jpg" 1x)}'});
+  });
+  it('refuses a module that is not named by a plain string, and a path in the wrong letter case',()=>{
+    escapes({'src/shared/a.ts':'export const late=n=>import(n);'},/Computed import in shared src\/shared\/a\.ts/);
+    escapes({'src/shared/a.ts':'import.meta.glob("./*.ts",options);'},/Computed import in shared/);
+    escapes({'src/shared/a.ts':'import { x } from "./UI/x";export { x };'},/letter case/);
+  });
+  it('this repository: src/shared passes',()=>expect(()=>checkSharedBoundaries('.')).not.toThrow());
 });
 describe('station assets: the borrower is charged whichever way it names the file',()=>{
   const plant={plantVisit:{visualizationPolicy:'3d-primary'}},own=sample('M04','draft',plant),borrower=sample('M01','draft',plant);
@@ -304,6 +379,14 @@ describe('station assets: the borrower is charged whichever way it names the fil
       [dir(borrower)+'/Plant.tsx']:'import plate from "/'+dir(own)+'/assets/engine-plate.jpg?url";\nconst castings=import.meta.glob("../'+own.directory+'/assets/engine-*.glb",{query:"?gz"});\nimport "./plant.css";export { plate,castings };',
       [dir(borrower)+'/plant.css']:'.room{background:url(../'+own.directory+'/assets/engine-house.hdr)}',
     },root=>expect(stationAssets(root,readManifests(root)).M01).toEqual(['engine-casting.glb','engine-house.hdr','engine-plate.jpg']));
+  });
+  it('follows a wildcard pattern with a base, a .pcss stylesheet and image-set() to another topic\'s plant files',()=>{
+    inRepo({...owner,
+      [dir(borrower)+'/Plant.tsx']:'const castings=import.meta.glob("./*.glb",{base:"../'+own.directory+'/assets",query:"?gz"});\nimport "./borrow.pcss";\nimport "./plant.css";export { castings };',
+      [dir(borrower)+'/borrow.pcss']:'.room{background:url(../'+own.directory+'/assets/engine-house.hdr)}',
+      [dir(borrower)+'/plant.css']:'.plate{background:image-set("../'+own.directory+'/assets/engine-plate.jpg" 1x)}',
+    },root=>expect(stationAssets(root,readManifests(root)).M01).toEqual(['engine-casting.glb','engine-house.hdr','engine-plate.jpg']));
+    inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const all=import.meta.glob("./*.glb",options);'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));
   });
   it('fails, and does not leave a file out silently, when the Plant visit names a module it cannot follow',()=>{
     inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const late=name=>import(name);'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));

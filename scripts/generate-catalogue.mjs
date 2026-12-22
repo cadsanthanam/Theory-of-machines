@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, lstatSync } from 'node:fs';
-import { resolve, relative, sep, dirname, basename } from 'node:path';
+import { resolve, relative, sep, dirname, basename, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { catalogueEntrySchema, familyOf, topicMetadataSchema } from '../src/shared/catalogue.ts';
@@ -144,26 +144,6 @@ function walk(directory,pattern=/\.(ts|tsx)$/){
     return pattern.test(e.name)?[p]:[];
   });
 }
-export function checkSharedBoundaries(root){
-  const shared=resolve(root,'src/shared');
-  for(const file of walk(shared)){
-    const tree=ts.createSourceFile(file,readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true);
-    function inspect(node){
-      let spec;
-      if((ts.isImportDeclaration(node)||ts.isExportDeclaration(node))&&node.moduleSpecifier&&ts.isStringLiteral(node.moduleSpecifier))spec=node.moduleSpecifier.text;
-      if(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword){
-        if(node.arguments.length!==1||!ts.isStringLiteral(node.arguments[0]))fail('Computed import in shared '+file);
-        spec=node.arguments[0].text;
-      }
-      if(spec?.startsWith('.')){
-        const target=resolve(dirname(file),spec);
-        if(target!==shared&&!target.startsWith(shared+sep))fail('Shared import escapes shared boundary: '+relative(root,file));
-      }
-      ts.forEachChild(node,inspect);
-    }
-    inspect(tree);
-  }
-}
 // ---- Topic boundaries (master SSOT A3) ------------------------------------------------------------------------------------------------------------
 // A3: "Topic-to-topic imports allowed only via declared owner public model APIs", and src/app loads topics, never the other way round.
 // What this check enforces for every code file and stylesheet under topics/ (each folder there, whatever its name, and any loose file):
@@ -180,12 +160,19 @@ export function checkSharedBoundaries(root){
 //   4. A path whose letter case differs from the real folder or file name is a violation of its own (it works on Windows and breaks elsewhere, and
 //      would hide the real target from the rules above).
 //   5. A module that is not named by a plain string at all (import(variable), require(variable), new URL(variable, import.meta.url)) is reported as
-//      "<file> -> (computed)". It is an ordinary violation line, not a hard stop: the scan goes on, every problem is reported in one run, and the
-//      baseline could carry the line with the owner's word. A hard stop hid every other finding and left the owner no route at all.
+//      "<file> -> (computed:N)", N being how many there are in the file, so a listed file cannot gain another unnoticed. It is an ordinary
+//      violation line, not a hard stop: the scan goes on, every problem is reported in one run, and the baseline could carry the line with the
+//      owner's word. A hard stop hid every other finding and left the owner no route at all.
+//   6. new URL("...", import.meta.url): in shipped code the build bundles the file it names, whatever its kind, so it is an import like any other.
+//      In a test file it is path arithmetic (finding the repository root, reading a document or a data file) and is not an import, unless it names
+//      a code file or stylesheet by a plain string.
 // Packages and addresses with a scheme (data:, https:) are not this check's business.
-// Read as module names: import and export ... from, import(), import types, import x = require(), require(), import.meta.glob, new URL(..., import.meta.url),
-// vi.mock and its relatives, /// <reference path>, declare module "...", JSDoc import("...") types and @import tags; in stylesheets @import, @reference,
-// @plugin, @config and url().
+// Read as module names: import and export ... from, import(), import types, import x = require(), require(), import.meta.glob with its base option,
+// new URL(..., import.meta.url), vi.mock and its relatives, /// <reference path>, declare module "...", JSDoc import("...") types and @import tags.
+// In stylesheets of every kind the build accepts (.css, .pcss, .postcss, .scss, .sass, .less, .styl, .stylus, .sss): @import (with or without a
+// space, with url() or Less options), @use, @forward, @require, @reference, @plugin, @config, url(), image-set() with bare strings, and the CSS-modules forms
+// "composes: a from" and "@value v from".
+// Spaces in a path are written %20 and the repository root is written ".", so every line has the form the baseline file can hold.
 // Known limits, not read: a loader obtained from createRequire, a path assembled in one place and passed to a loader in another (the loader call
 // itself is reported as computed), Tailwind's @source (it scans for class names and imports nothing), and files that are neither code nor
 // stylesheets. A baseline line is an importer and module pair, so a listed pair can grow in the symbols it uses without failing.
@@ -194,7 +181,8 @@ export function checkSharedBoundaries(root){
 export const BOUNDARY_BASELINE='scripts/topic-boundary-baseline.txt';
 const TOPIC_DIRECTORY=/^([MKGCFDV][0-9]{2})-/;
 const CODE=/\.(?:[cm]?[jt]s|[jt]sx)$/;
-const SCANNED=/\.(?:[cm]?[jt]s|[jt]sx|css)$/;
+const STYLE=/\.(?:css|pcss|postcss|scss|sass|less|styl|stylus|sss)$/;
+const SCANNED=/\.(?:[cm]?[jt]s|[jt]sx|css|pcss|postcss|scss|sass|less|styl|stylus|sss)$/;
 const WILDCARD=/[*?{[]/;
 const COMPUTED='(computed)';
 const MOCK_CALLS=new Set(['mock','doMock','unmock','doUnmock','importActual','importMock','requireActual','requireMock']);
@@ -203,27 +191,50 @@ const withoutQuery=spec=>spec.replace(/[?#].*$/,'');
 const within=(p,directory)=>p===directory||p.startsWith(directory+sep);
 function styleReferences(source){
   const text=source.replace(/\/\*[^]*?\*\//g,''),out=[];
-  for(const m of text.matchAll(/@(?:import|reference|plugin|config)\s+(?:url\(\s*)?["']?([^"')\s;]+)/g))out.push({spec:m[1],style:'at'});
+  // @import "x", @import"x", @import url(x), Less @import (reference) "x", Sass @use and @forward (quoted or not), Stylus @require, Tailwind @reference, @plugin, @config.
+  for(const m of text.matchAll(/@(?:import|require|reference|plugin|config|use|forward)(?![\w-])\s*(?:\([^)]*\)\s*)?(?:url\(\s*)?["']?([^"')\s;]+)/g))out.push({spec:m[1],style:'at'});
   for(const m of text.matchAll(/url\(\s*["']?([^"')]+?)["']?\s*\)/g))out.push({spec:m[1].trim(),style:'url'});
+  // image-set("a.jpg" 1x, ...) takes bare strings as well as url(); its type("image/jpeg") is not a file.
+  for(const set of text.matchAll(/image-set\(((?:[^()]|\([^()]*\))*)\)/g))for(const m of set[1].replace(/type\([^)]*\)/g,'').matchAll(/["']([^"']+)["']/g))out.push({spec:m[1],style:'url'});
+  // CSS modules: "composes: a from 'x.css'" and "@value v from 'x.css'".
+  for(const m of text.matchAll(/(?:composes\s*:|@value\s)[^;{}]*?\bfrom\s+["']([^"']+)["']/g))out.push({spec:m[1],style:'url'});
   return out;
 }
 /**
  * Every module a code file or stylesheet names (the forms are listed above). Each is {spec} for a plain string, {spec, glob:true} for a wildcard
- * pattern, {spec, style} in a stylesheet, or {computed:true} when the module is not named by a string at all.
+ * pattern, {spec, style} in a stylesheet, or {computed:true} when the module is not named by a string at all. One that comes from
+ * new URL(..., import.meta.url) also carries url:true.
  */
 export function moduleReferences(file,source=readFileSync(file,'utf8')){
-  if(file.endsWith('.css'))return styleReferences(source);
+  if(STYLE.test(file))return styleReferences(source);
   const tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true),out=[];
   const importMeta=node=>ts.isMetaProperty(node)&&node.keywordToken===ts.SyntaxKind.ImportKeyword;
   const isImportCall=node=>node&&ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword;
-  const named=(node,pattern=false)=>{
-    if(node&&(ts.isStringLiteral(node)||ts.isNoSubstitutionTemplateLiteral(node))){
+  const string=node=>node&&(ts.isStringLiteral(node)||ts.isNoSubstitutionTemplateLiteral(node));
+  // pattern: an import.meta.glob pattern. base: its base option ('' when none; a pattern is then read from that folder). url: from new URL().
+  const named=(node,{pattern=false,base='',url=false}={})=>{
+    const tag=url?{url:true}:{};
+    if(string(node)){
       if(pattern&&node.text.startsWith('!'))return;
-      out.push(pattern&&WILDCARD.test(node.text)?{spec:node.text,glob:true}:{spec:node.text});
+      if(base&&!/^[./]/.test(base))return void out.push({computed:true,...tag});
+      const joined=base&&!node.text.startsWith('/')?posix.normalize(base+'/'+node.text):node.text,spec=base&&!/^[./]/.test(joined)?'./'+joined:joined;
+      out.push(pattern&&WILDCARD.test(spec)?{spec,glob:true,...tag}:{spec,...tag});
     }
     // The build turns a template string into a wildcard pattern with one * for each ${...}; it is judged as that pattern.
-    else if(node&&ts.isTemplateExpression(node))out.push({spec:withoutQuery(node.head.text+node.templateSpans.map(s=>'*'+s.literal.text).join('')),glob:true});
-    else out.push({computed:true});
+    else if(node&&ts.isTemplateExpression(node))out.push({spec:withoutQuery(node.head.text+node.templateSpans.map(x=>'*'+x.literal.text).join('')),glob:true,...tag});
+    else out.push({computed:true,...tag});
+  };
+  // The base option of import.meta.glob: '' when there is none, null when the options cannot be read (a variable, a spread, base not a plain string).
+  const baseOf=options=>{
+    if(!options)return '';
+    if(!ts.isObjectLiteralExpression(options))return null;
+    let base='';
+    for(const p of options.properties){
+      const key=p.name&&(ts.isIdentifier(p.name)||ts.isStringLiteral(p.name))?p.name.text:null;
+      if(key===null)return null;
+      if(key==='base'){if(!ts.isPropertyAssignment(p)||!string(p.initializer))return null;base=p.initializer.text;}
+    }
+    return base;
   };
   for(const reference of tree.referencedFiles)out.push({spec:/^[./]/.test(reference.fileName)?reference.fileName:'./'+reference.fileName});
   function inspect(node){
@@ -235,13 +246,16 @@ export function moduleReferences(file,source=readFileSync(file,'utf8')){
     else if(ts.isCallExpression(node)){
       const callee=node.expression,first=node.arguments[0];
       if(callee.kind===ts.SyntaxKind.ImportKeyword||(ts.isIdentifier(callee)&&callee.text==='require'))named(first);
-      else if(ts.isPropertyAccessExpression(callee)&&importMeta(callee.expression)&&/^glob/.test(callee.name.text))
-        for(const pattern of first&&ts.isArrayLiteralExpression(first)?first.elements:[first])named(pattern,true);
+      else if(ts.isPropertyAccessExpression(callee)&&importMeta(callee.expression)&&/^glob/.test(callee.name.text)){
+        const base=baseOf(node.arguments[1]);
+        if(base===null)out.push({computed:true});
+        else for(const pattern of first&&ts.isArrayLiteralExpression(first)?first.elements:[first])named(pattern,{pattern:true,base});
+      }
       // vi.mock(import("./x")) names its module through the import() inside, which is read on its own.
       else if(ts.isPropertyAccessExpression(callee)&&ts.isIdentifier(callee.expression)&&['vi','vitest','jest'].includes(callee.expression.text)&&MOCK_CALLS.has(callee.name.text)&&!isImportCall(first))named(first);
     }
     else if(ts.isNewExpression(node)&&ts.isIdentifier(node.expression)&&node.expression.text==='URL'&&node.arguments?.length===2
-      &&ts.isPropertyAccessExpression(node.arguments[1])&&node.arguments[1].name.text==='url'&&importMeta(node.arguments[1].expression))named(node.arguments[0]);
+      &&ts.isPropertyAccessExpression(node.arguments[1])&&node.arguments[1].name.text==='url'&&importMeta(node.arguments[1].expression))named(node.arguments[0],{url:true});
     ts.forEachChild(node,inspect);
   }
   inspect(tree);
@@ -315,6 +329,8 @@ const REASON={
 /** Judges one reference of one file: null when it is allowed, else {imported, reason}. */
 function judge(scope,file,ref){
   const {root,topics,shared,app,home,isTest,declared,listing}=scope,label=p=>slash(relative(root,p)),tests=resolve(home,'tests');
+  // In a test, new URL() is path arithmetic unless it names a code file or stylesheet by a plain string (rule 6).
+  if(ref.url&&isTest&&(ref.computed||ref.glob||!SCANNED.test(targetOf(root,file,ref)??'')))return null;
   if(ref.computed)return {imported:COMPUTED,reason:REASON.computed};
   if(ref.glob){
     const parts=patternParts(root,file,ref.spec);
@@ -342,7 +358,36 @@ function judge(scope,file,ref){
   if(!['model','model/index'].includes(inner.join('/')))return {imported,reason:REASON.model};
   return isTest||declared.has(id)?null:{imported,reason:id+' is not in the modelDependencies of '+scope.name};
 }
-/** Every import under topics/ that breaks the rules above, sorted: {importer, imported, reason}, both paths relative to the repository root. */
+/**
+ * src/shared never imports topics or the application (A3). Every form the topic check reads is read here, in code files and stylesheets alike: a path,
+ * relative or root-absolute, must stay inside src/shared; so must the fixed part of a wildcard pattern, which may not step up a folder after its
+ * first wildcard; a module that is not named by a plain string, and a path in the wrong letter case, fail too. There is no baseline for src/shared.
+ */
+export function checkSharedBoundaries(root){
+  root=resolve(root);
+  const shared=resolve(root,'src/shared'),listing=new Map(),label=p=>slash(relative(root,p));
+  for(const file of walk(shared,SCANNED)){
+    const name=label(file),escapes=to=>fail('Shared import escapes shared boundary: '+name+' -> '+to),computed=()=>fail('Computed import in shared '+name+': name the module with a plain string');
+    const cased=path=>{const wrong=caseDifference(root,path,listing);if(wrong)fail('Shared import in '+name+': '+wrong);};
+    for(const ref of moduleReferences(file)){
+      if(ref.computed)computed();
+      if(ref.glob){
+        const parts=patternParts(root,file,ref.spec)??computed();
+        if(!within(parts.fixed,shared)||parts.rest.includes('..'))escapes([label(parts.fixed),...parts.rest].filter(Boolean).join('/'));
+        cased(label(parts.fixed));
+        continue;
+      }
+      const target=targetOf(root,file,ref);
+      if(!target)continue;
+      if(!within(target,shared))escapes(label(target).replace(CODE,'')||'.');
+      cased(label(target));
+    }
+  }
+}
+/**
+ * Every import under topics/ that breaks the rules above, sorted: {importer, imported, reason}, both paths relative to the repository root, with
+ * spaces written %20 and the root written ".", so that "importer -> imported" is always a line the baseline file can hold.
+ */
 export function findBoundaryViolations(root,manifests){
   root=resolve(root);
   const topics=resolve(root,'topics'),found=new Map(),listing=new Map();
@@ -354,10 +399,16 @@ export function findBoundaryViolations(root,manifests){
     const home=resolve(topics,e.name),files=e.isDirectory()?walk(home,SCANNED):SCANNED.test(e.name)?[home]:[];
     for(const file of files){
       const scope={root,topics,shared:resolve(root,'src/shared'),app:resolve(root,'src/app'),home,name:e.name,isTest:slash(relative(home,file)).startsWith('tests/'),declared:declared.get(e.name)??new Set(),listing};
+      const tidy=text=>text.replace(/\s/g,'%20')||'.',importer=tidy(slash(relative(root,file)));
+      const add=verdict=>found.set(importer+' -> '+tidy(verdict.imported),{importer,imported:tidy(verdict.imported),reason:verdict.reason});
+      let computed=0;
       for(const ref of moduleReferences(file)){
-        const verdict=judge(scope,file,ref),importer=slash(relative(root,file));
-        if(verdict)found.set(importer+' -> '+verdict.imported,{importer,...verdict});
+        const verdict=judge(scope,file,ref);
+        if(verdict?.imported===COMPUTED)computed++;
+        else if(verdict)add(verdict);
       }
+      // One line for the file, carrying the count: a second computed loader in a listed file is a new line, and the old line goes stale.
+      if(computed)add({imported:'(computed:'+computed+')',reason:REASON.computed+(computed>1?' ('+computed+' places in this file)':'')});
     }
   }
   return [...found.keys()].sort().map(k=>found.get(k));
