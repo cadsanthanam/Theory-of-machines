@@ -232,6 +232,13 @@ describe('M02 lesson drawings', () => {
     expect(nose && nose.kind === 'disk' && touch && touch.kind === 'touch' && Math.hypot(touch.p[0] - nose.c[0], touch.p[1] - nose.c[1])).toBeCloseTo(nose && nose.kind === 'disk' ? nose.r : -1, 9);
     expect(s.shapes.filter((x) => x.kind === 'foot' || x.kind === 'bar')).toHaveLength(0);
     expect(items.find((p) => p.caseId === 'F19')!.prompt).toContain('rounded nose');
+    // The nose is no taller than its block, sits on the block's end face, and stays clear of the guide the blocks stand on.
+    const block = s.shapes.find((x) => x.kind === 'block' && x.body === 1);
+    if (!nose || nose.kind !== 'disk' || !block || block.kind !== 'block') throw new Error('nose and block expected');
+    expect(nose.r).toBeLessThanOrEqual(block.h / 2);
+    expect(nose.c[1]).toBeCloseTo(block.c[1], 9);
+    expect(nose.c[0]).toBeCloseTo(block.c[0] + block.w / 2, 9);
+    for (const t of s.shapes) if (t.kind === 'track') expect(Math.min(t.a[1], t.b[1])).toBeLessThanOrEqual(nose.c[1] - nose.r);
   });
   it('the words under a drawing list every joint with the parts it joins, and a part with no joint', () => {
     expect(sketchFor('F03').words).toEqual(['Pin A joins the frame and the left bar.', 'Pin B joins the frame and the right bar.', 'Pin C joins the left bar, the right bar and the third bar.']);
