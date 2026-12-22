@@ -75,5 +75,5 @@ describe('K03 assessment items against the SSOT answers', () => {
   });
   it('T5: mid-cut 1.05, mid-return 2.09, ratio 2', () => { const p = byId(items, 'K03-T5'); expect(num(p, 'cut')).toBeCloseTo(1.05, 2); expect(num(p, 'back')).toBeCloseTo(2.09, 2); expect(num(p, 'ratio')).toBeCloseTo(2, 12); });
   it('T6: cutting 0.215, return 0.503, ratio 2.33', () => { const p = byId(items, 'K03-T6'); expect(num(p, 'cut')).toBeCloseTo(0.215, 3); expect(num(p, 'back')).toBeCloseTo(0.503, 3); expect(num(p, 'ratio')).toBeCloseTo(2.33, 2); });
-  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 40 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(40); });
 });

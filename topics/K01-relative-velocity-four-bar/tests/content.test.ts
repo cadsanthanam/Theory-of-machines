@@ -93,5 +93,5 @@ describe('K01 assessment items against the SSOT answers', () => {
     expect(solve([30, 60, 70, 80], 120, 10).vB).toBeCloseTo(0.303, 3); expect(solve([30, 60, 70, 80], 120, 10).omega4).toBeCloseTo(4.33, 2);
     expect(solve([30, 60, 70, 80], 90, 10).vA).toBeCloseTo(0.3, 6); expect(solve([30, 60, 70, 80], 90, 10).vB).toBeCloseTo(0.252, 3);
   });
-  it('each prompt and slip has sentences of 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 25 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
 });

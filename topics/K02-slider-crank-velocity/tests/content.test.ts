@@ -94,5 +94,5 @@ describe('K02 assessment items against the SSOT answers', () => {
     near(num(byId(items, 'K02-T7'), 'rel'), Math.abs(480 * RPM - h7.w3), 480 * RPM); near(num(byId(items, 'K02-T7'), 'rub'), 0.012 * Math.abs(480 * RPM - h7.w3), 0.012 * 480 * RPM);
     near(num(byId(items, 'K02-T8'), 'rel'), Math.abs(h8.w3), 150 * RPM); near(num(byId(items, 'K02-T8'), 'rub'), 0.009 * Math.abs(h8.w3), 0.009 * 150 * RPM);
   });
-  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
 });

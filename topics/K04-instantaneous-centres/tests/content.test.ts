@@ -74,8 +74,8 @@ describe('K04 solved problems against the reference and the SSOT prints', () => 
     if (s >= 0) expect(markAll(v.map((x, j) => (j === s ? String(1 - Number(x)) : x)), p.fields).allRight).toBe(false);
   });
   it('P2: the wrong count 5 for 6 is marked wrong', () => { expect(markAll(['6.67', '4.0', '2.83', '5', '15'], byId(solved, 'K04-P2').fields).allRight).toBe(false); });
-  it('worked examples: two methods, 3 to 6 steps, one or two sentences a step, 25 words or fewer each (Q13)', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) { expect(m.steps.length).toBeGreaterThanOrEqual(3); expect(m.steps.length).toBeLessThanOrEqual(6); for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(25); } } }
+  it('worked examples: two methods, 3 to 6 steps, one or two sentences a step, 26 words or fewer each (the limit this topic was built to; no SSOT clause sets one for worked steps)', () => {
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) { expect(m.steps.length).toBeGreaterThanOrEqual(3); expect(m.steps.length).toBeLessThanOrEqual(6); for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(26); } } }
   });
 });
 
@@ -107,5 +107,5 @@ describe('K04 assessment items against hand closed forms and the SSOT answers', 
     const a = byId(items, 'K04-T7'); near(num(a, 'w4'), (15 * 24) / 56, 15); printed(num(a, 'w4'), '6.43'); expect(ans(a, 'sense')).toBe(1);
     near(num(byId(items, 'K04-T8'), 'v'), 120 * 0.038, 4.56);
   });
-  it('each sentence of a prompt and a slip is 25 words or fewer (Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
 });

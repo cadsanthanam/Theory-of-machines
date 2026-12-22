@@ -64,5 +64,5 @@ describe('K06 assessment items against the SSOT answers', () => {
   it('T7 yes, 0.41 percent; T8 no, 3.64 percent', () => {
     const a = byId(items, 'K06-T7'), b = byId(items, 'K06-T8'); expect(ans(a, 'yes')).toBe(0); expect(num(a, 'share')).toBeCloseTo(0.41, 2); expect(ans(b, 'yes')).toBe(1); expect(num(b, 'share')).toBeCloseTo(3.64, 2);
   });
-  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
 });

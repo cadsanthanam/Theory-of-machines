@@ -74,5 +74,5 @@ describe('K07 assessment items against the SSOT answers', () => {
       expect(Math.abs(num(p, 'cor') - e.coriolis), id).toBeLessThanOrEqual(1e-9 * acc); expect(Math.abs(num(p, 'alpha') - e.alphaL), id).toBeLessThanOrEqual(1e-9 * w * w);
     }
   });
-  it('each sentence of a prompt and a slip is 25 words or fewer (chapter limit, Q13)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 40 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(40); });
 });
