@@ -227,6 +227,28 @@ describe('Assessment', () => {
   });
 });
 
+describe('figures', () => {
+  const supports = (svg: Element) => svg.querySelectorAll('.fb-support').length;
+  it('a figure with a fixed link draws its two supports; a loop with no link fixed draws none', () => {
+    open('solve');
+    for (const t of [...worked, ...practice]) if (t.figure) expect(supports(card(t.id).getByTestId('fb-figure')), t.id).toBe(t.figure.look === 'plain' ? 0 : 2);
+    // Worked example 3 fixes each link in turn, practice 3 asks about two different fixed links: neither drawing may ground one.
+    expect(supports(card(worked[2]!.id).getByTestId('fb-figure'))).toBe(0);
+    expect(supports(card(practice[2]!.id).getByTestId('fb-figure'))).toBe(0);
+    expect(supports(card(worked[0]!.id).getByTestId('fb-figure'))).toBe(2);
+    cleanup();
+    open('assessment');
+    questions.forEach((q, i) => {
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Question ${i + 1}(, right)?$`) }));
+      const figure = card(q.id).queryByTestId('fb-figure');
+      if (q.figure) expect(supports(figure!), q.id).toBe(q.figure.look === 'plain' ? 0 : 2); else expect(figure).toBeNull();
+    });
+    cleanup();
+    open('concepts');
+    for (const svg of screen.getAllByTestId('fb-figure')) expect(supports(svg)).toBe(2);
+  });
+});
+
 describe('the Experiment is still the Experiment', () => {
   it('the experiment section renders the linkage lab, not a written page', () => {
     open('experiment');

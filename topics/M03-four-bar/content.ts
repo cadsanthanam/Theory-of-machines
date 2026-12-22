@@ -79,7 +79,8 @@ export interface FigureSpec {
   readonly mm: Loop; readonly ground: number; readonly input: number;
   /** Input angles to draw, in degrees; the first is the main pose, any others are drawn faintly. */
   readonly degs: readonly number[];
-  /** 'roles' colours the links as the Experiment does; 'plain' gives every link the same line, for questions that ask about roles. */
+  /** 'roles' draws one link fixed: fixed-pivot supports under its two pins and the Experiment's colours. 'plain' draws the loop with no link fixed:
+   * every link the same line and no supports, for problems that ask which link is fixed or what a link does. `ground` then only sets which link lies along the bottom. */
   readonly look: 'roles' | 'plain';
   readonly letters?: boolean; readonly diagonal?: boolean; readonly angle?: boolean; readonly mirror?: boolean;
   readonly alt: string; readonly caption: string;

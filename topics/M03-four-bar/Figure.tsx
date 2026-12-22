@@ -1,6 +1,7 @@
 // M03 lesson figures: one four-bar drawn to scale for the Overview, the Concepts and the problems.
 // Every point drawn is a pose of the M03 model (queryAt); this file only draws, it solves nothing (master S3, chapter SSOT X3).
 // Link colours and names are those of the Experiment (X2). Colour is never the only cue: every link carries its length and the key names the roles.
+// Fixed-pivot supports are drawn only where a link is fixed ('roles'); a loop with no link fixed ('plain') has none.
 import { useEffect, useRef, useState } from 'react';
 import { queryAt, roles } from './model';
 import type { Pt } from './model';
@@ -38,7 +39,10 @@ export function LinkageFigure({ spec }: { spec: FigureSpec }) {
   }, [w]);
   // Labels are sized in drawing units so that they come out at 13 CSS px (never under 12) at the width the figure is shown at.
   const fs = scale > 0 ? Math.max(PREFERRED_LABEL_PX, MIN_LABEL_PX) / scale : size / 14, thick = size / 34, Y = (v: number) => -v;
-  const colour = spec.look === 'roles' ? { ground: 'var(--ground)', input: 'var(--moving)', coupler: 'var(--coupler)', output: 'var(--output)' } : { ground: 'var(--text)', input: 'var(--text)', coupler: 'var(--text)', output: 'var(--text)' };
+  // A 'plain' figure shows a loop with no link fixed: no role colours and no fixed-pivot supports, so the drawing cannot answer for the learner
+  // (or mislead, where the question fixes a different link from the one drawn along the bottom).
+  const fixed = spec.look === 'roles';
+  const colour = fixed ? { ground: 'var(--ground)', input: 'var(--moving)', coupler: 'var(--coupler)', output: 'var(--output)' } : { ground: 'var(--text)', input: 'var(--text)', coupler: 'var(--text)', output: 'var(--text)' };
   const line = (p: Pt, q: Pt, stroke: string, key: string, dim = false) => <line key={key} x1={p[0]} y1={Y(p[1])} x2={q[0]} y2={Y(q[1])} stroke={stroke} strokeWidth={dim ? thick * 0.7 : thick} strokeLinecap="round" opacity={dim ? 0.4 : 1} />;
   const centre: Pt = [(O[0] + D[0] + main.A[0] + main.B[0]) / 4, (O[1] + D[1] + main.A[1] + main.B[1]) / 4];
   // A pin letter goes where it is furthest, by angle, from everything drawn at that pin: the links that meet there and, at a fixed pin, its support.
@@ -59,7 +63,7 @@ export function LinkageFigure({ spec }: { spec: FigureSpec }) {
     const off = thick / 2 + fs * 0.3 + Math.abs(nx) * label.length * fs * 0.29 + Math.abs(ny) * fs * 0.55;
     return text([mid[0] + nx * off, mid[1] + ny * off], label, key);
   };
-  const support = (p: Pt, key: string) => <path key={key} d={`M${p[0] - thick * 1.6} ${Y(p[1]) + thick * 2.6}L${p[0]} ${Y(p[1])}L${p[0] + thick * 1.6} ${Y(p[1]) + thick * 2.6}Z`} fill="var(--surface)" stroke={colour.ground} strokeWidth={thick / 3} />;
+  const support = (p: Pt, key: string) => <path key={key} className="fb-support" d={`M${p[0] - thick * 1.6} ${Y(p[1]) + thick * 2.6}L${p[0]} ${Y(p[1])}L${p[0] + thick * 1.6} ${Y(p[1]) + thick * 2.6}Z`} fill="var(--surface)" stroke={colour.ground} strokeWidth={thick / 3} />;
   // The arc at B between BA and BD: the shorter way round, so it is the angle between the two links.
   const arc = () => {
     const { A, B } = main, a0 = Math.atan2(A[1] - B[1], A[0] - B[0]), a1 = Math.atan2(D[1] - B[1], D[0] - B[0]), rad = Math.min(r.b, r.c) * 0.22;
@@ -71,13 +75,13 @@ export function LinkageFigure({ spec }: { spec: FigureSpec }) {
     <svg ref={svg} viewBox={`${x0} ${-(y0 + h)} ${w} ${h}`} role="img" aria-label={spec.alt} data-testid="fb-figure">
       <rect x={x0} y={-(y0 + h)} width={w} height={h} fill="var(--stage)" />
       {faint.map((p, i) => <g key={i}>{line(O, p.A, colour.input, 'i', true)}{line(p.A, p.B, colour.coupler, 'c', true)}{line(D, p.B, colour.output, 'o', true)}</g>)}
-      {line(O, D, colour.ground, 'ground')}{support(O, 'sO')}{support(D, 'sD')}
+      {line(O, D, colour.ground, 'ground')}{fixed && support(O, 'sO')}{fixed && support(D, 'sD')}
       {spec.diagonal && <line x1={main.A[0]} y1={Y(main.A[1])} x2={D[0]} y2={Y(D[1])} stroke="var(--text)" strokeWidth={thick / 3} strokeDasharray={`${thick} ${thick}`} />}
       {line(O, main.A, colour.input, 'input')}{line(main.A, main.B, colour.coupler, 'coupler')}{line(D, main.B, colour.output, 'output')}
       {spec.angle && arc()}
       {beside(O, D, `${r.g} mm`, 'lg')}{beside(O, main.A, `${r.a} mm`, 'la')}{beside(main.A, main.B, `${r.b} mm`, 'lb')}{beside(D, main.B, `${r.c} mm`, 'lc')}
       {[O, D, main.A, main.B].map((p, i) => <circle key={i} cx={p[0]} cy={Y(p[1])} r={thick * 0.9} fill="var(--surface)" stroke="var(--text)" strokeWidth={thick / 3} />)}
-      {spec.letters && text(letterAt(O, [D, main.A], true), 'O', 'O', true)}{spec.letters && text(letterAt(D, [O, main.B], true), 'D', 'D', true)}
+      {spec.letters && text(letterAt(O, [D, main.A], fixed), 'O', 'O', true)}{spec.letters && text(letterAt(D, [O, main.B], fixed), 'D', 'D', true)}
       {spec.letters && text(letterAt(main.A, spec.diagonal ? [O, main.B, D] : [O, main.B], false), 'A', 'A', true)}{spec.letters && text(letterAt(main.B, [main.A, D], false), 'B', 'B', true)}
     </svg>
     {spec.look === 'roles' && <ul className="fb-key" aria-label="Key"><li><i className="key-ground" aria-hidden="true" />Fixed link</li><li><i className="key-in" aria-hidden="true" />Input</li><li><i className="key-co" aria-hidden="true" />Coupler</li><li><i className="key-out" aria-hidden="true" />Output</li></ul>}

@@ -234,9 +234,12 @@ describe('figures are drawn from model poses', () => {
       expect(s.caption.length).toBeGreaterThan(10);
     }
   });
-  it('a figure for a question about roles does not colour the links by role', () => {
-    expect(task('M03-P015').figure!.look).toBe('plain');
-    for (const id of ['M03-P009', 'M03-P013', 'M03-P019', 'M03-P020']) expect(task(id).figure!.look).toBe('plain');
+  it('a figure for a problem about roles or about the fixed link shows a loop with no link fixed, and says so', () => {
+    for (const id of ['M03-P009', 'M03-P013', 'M03-P015', 'M03-P019', 'M03-P020']) expect(task(id).figure!.look, id).toBe('plain');
+    // The caption and the drawing agree: "no link is marked" only on a plain figure (tests/written.test.tsx checks that a plain figure draws no support).
+    for (const s of specs) expect(/No link is marked/.test(s.caption), s.caption).toBe(s.look === 'plain');
+    // Where the answer depends on which link is fixed, the problem must not come with a figure that fixes one.
+    for (const t of all) if (t.fields.some(f => /fixed/.test(f.label))) expect(t.figure?.look ?? 'plain', t.id).toBe('plain');
   });
 });
 
