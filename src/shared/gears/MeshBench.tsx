@@ -1,7 +1,6 @@
 // Two gears in mesh, in end view: the 2D rig shared by G01 to G04 (Gears chapter plan, section 10.2). Display only.
 // Every position is passed in, in mm with y up. Nothing is solved here: no speed, no contact point, no pitch point.
 import type { ReactNode } from 'react';
-import { halo } from '../kinematics/ArrowKit';
 import type { Vec } from '../kinematics/arrows';
 import { GearOutline } from './GearOutline';
 
@@ -50,7 +49,8 @@ export function MeshBench({ gear1, gear2, u, show, pitchPointMm, lineOfAction, c
     {contactPointsMm.map((p, i) => <circle key={i} cx={p[0]} cy={-p[1]} r={4.5 * u} fill="var(--marker)" stroke="var(--surface)" strokeWidth={1.2 * u} data-contact={i} />)}
     {show.pitchPoint && pitchPointMm ? <g data-pitch-point="true">
       <circle cx={pitchPointMm[0]} cy={-pitchPointMm[1]} r={4.5 * u} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4 * u} />
-      <text x={pitchPointMm[0]} y={-pitchPointMm[1] - 12 * u} fontSize={13 * u} fontWeight={700} textAnchor="middle" fill="var(--accent)" {...halo(u)}>P</text>
+      <circle cx={pitchPointMm[0]} cy={-pitchPointMm[1] - 18 * u} r={9 * u} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4 * u} />
+      <text x={pitchPointMm[0]} y={-pitchPointMm[1] - 13.5 * u} fontSize={13 * u} fontWeight={700} textAnchor="middle" style={{ fill: 'var(--on-accent)' }}>P</text>
     </g> : null}
     {children}
   </g>;
