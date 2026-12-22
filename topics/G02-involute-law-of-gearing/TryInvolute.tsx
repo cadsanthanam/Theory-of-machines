@@ -113,6 +113,7 @@ export function TryInvolute() {
       {note ? <p className="gear-note" data-testid="g02-cut">{note}</p> : null}
       <p className="vel-observation" role="status" data-testid="g02-says">{step === 3 ? (moved ? pushSentence(mesh, q, where) : pushSentence(mesh, { ...q, driverAngle_rad: 0 }, null)) : good.extraMm > 0 ? spreadAnswers(standard, mesh, guess).join(' ') : 'The shafts are at the standard distance.'}</p>
       {step === 4 ? <p className="g02-hand" role="status" data-testid="g02-hand">{handOver(good)}</p> : null}
+      {step === 4 && good.extraMm > 0 ? <p className="gear-note" data-testid="g02-gap">A gap has opened between the other sides of the teeth. It is called backlash. This page does not measure it.</p> : null}
       <div className="vel-controls">
         {runButton}
         <Button disabled={!usable} onClick={() => { setPlaying(false); move(from); }}>First contact</Button><Button disabled={!usable} onClick={() => { setPlaying(false); move(0); }}>Pitch point</Button><Button disabled={!usable} onClick={() => { setPlaying(false); move(to); }}>Last contact</Button>
@@ -137,7 +138,7 @@ export function TryInvolute() {
         <NumberControl label="Teeth on the driven gear, z2" text={texts.z2} onText={type('z2')} {...RANGE.z2} error={entry.errors.z2} testId="g02-z2" />
       </div>
       <p>Full-depth teeth, rigid and exact. The string is unwrapped from the base circle of the driver. While it runs, the driver turns {TURN_RATE}° in each second.</p>
-      <p>The page follows one side of each tooth: the side that pushes. When the shafts are moved apart, a gap opens between the other sides. It is called backlash, and this page does not measure it.</p>
+      <p>The page follows one side of each tooth: the side that pushes.</p>
       <p>The picture does not check whether real teeth of these sizes would fit or foul each other. Draft content, faculty review pending.</p>
     </div></details>}
   </section>;

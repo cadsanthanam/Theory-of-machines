@@ -41,8 +41,8 @@ export const PART_BUILT: { readonly baseMm: number; readonly doneDeg: readonly n
   ends: [
     { letter: 'A', at: from(-back[1], back[0], 34), says: 'straight out from the centre' },
     { letter: 'B', at: from(back[0], back[1], shorter), says: 'at right angles to the radius, towards S, as long as the string at 40 degrees' },
-    { letter: 'C', at: [t1.x, t1.y], says: 'at right angles to the radius, towards S, as long as the arc from S to T' },
-    { letter: 'D', at: from(-back[0], -back[1], t1.string), says: 'at right angles to the radius, away from S, as long as the arc from S to T' },
+    { letter: 'C', at: [t1.x, t1.y], says: 'at right angles to the radius, towards S, half as long again as the string at 40 degrees' },
+    { letter: 'D', at: from(-back[0], -back[1], t1.string), says: 'at right angles to the radius, away from S, half as long again as the string at 40 degrees' },
   ],
 };
 /** The law with numbers of its own: where the common normal crosses, and how far apart the shafts are. */
