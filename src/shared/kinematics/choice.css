@@ -1,0 +1,19 @@
+/* A radio or checkbox row in a Chapter 2 activity whose whole row is the control (chapter rule X9: targets of 44 by 44 px).
+   The label carries kin-choice; the native input is stretched over the row and is see-through, and a drawn dot (kin-choice-dot) shows its state.
+   The selectors are heavier than the 20 px input rules in lab.css, so the order of the two files does not matter. */
+.try-velocity label.kin-choice,.vel-rods label.kin-choice{position:relative;display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;cursor:pointer}
+/* one pixel past the row on every side: a row with a 1 px border is then covered to its outer edge */
+.try-velocity label.kin-choice input[type],.vel-rods label.kin-choice input[type]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);margin:0;opacity:0;cursor:inherit}
+.kin-choice .kin-choice-dot{box-sizing:border-box;width:20px;height:20px;flex:none;border:2px solid var(--control-border);border-radius:50%;background:var(--surface)}
+.kin-choice input[type=checkbox]~.kin-choice-dot{border-radius:4px}
+.kin-choice input:checked~.kin-choice-dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.kin-choice:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.try-velocity label.kin-choice:has(input:disabled),.vel-rods label.kin-choice:has(input:disabled){cursor:default}
+.kin-choice input:disabled~.kin-choice-dot{opacity:.55}
+/* Forced colours (Windows high contrast): backgrounds and shadows are replaced by the system, so the dot is drawn in system colours. */
+@media(forced-colors:active){
+  .kin-choice .kin-choice-dot{forced-color-adjust:none;border-color:ButtonText;background:Canvas}
+  .kin-choice input:checked~.kin-choice-dot{border-color:Highlight;background:Highlight;box-shadow:inset 0 0 0 3px Canvas}
+  .kin-choice input:disabled~.kin-choice-dot{border-color:GrayText;opacity:1}
+  .kin-choice:has(input:focus-visible){outline-color:Highlight}
+}

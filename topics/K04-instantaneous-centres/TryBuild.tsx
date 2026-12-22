@@ -11,6 +11,7 @@ import { fixedScale } from '../../src/shared/kinematics/arrows';
 import { SliderRig } from '../../src/shared/kinematics/SliderRig';
 import { DONE_CAPTION, compare, describeItems, hintFor, hintStep, kit, readings, refusalFor, solved, START_POINTS } from './build';
 import { BUILD_DEGS, ENGINE, SCALE_BAR_E, STAGE_E, badge, speedNote, toStage } from './view';
+import '../../src/shared/kinematics/choice.css';
 import type { Kit } from './build';
 
 const make = (k: Kit): BuildSpec => {
@@ -39,7 +40,7 @@ export function TryBuild({ onNext }: { onNext: () => void }) {
   const spec = useMemo(() => make(kit(deg)), [deg]);
   return <>
     <fieldset className="vel-rods" data-testid="k04-angles" style={{ maxWidth: 900, margin: '0 auto 8px' }}><legend>Crank angle</legend>
-      {BUILD_DEGS.map((d) => <label key={d} className="vel-rod-opt"><input type="radio" name="k04-angle" value={d} checked={deg === d} data-testid={`k04-angle-${d}`} onChange={() => setDeg(d)} />{d}°</label>)}
+      {BUILD_DEGS.map((d) => <label key={d} className="vel-rod-opt kin-choice"><input type="radio" name="k04-angle" value={d} checked={deg === d} data-testid={`k04-angle-${d}`} onChange={() => setDeg(d)} /><span className="kin-choice-dot" aria-hidden="true" />{d}°</label>)}
     </fieldset>
     <BuildActivity key={deg} spec={spec} />
     <div className="try-velocity"><div className="vel-controls"><Button className="vel-next" onClick={onNext} data-testid="vel-next">Next: three centres in a line<ArrowRight size={16} aria-hidden="true" /></Button></div></div>
