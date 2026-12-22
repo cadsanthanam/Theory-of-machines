@@ -166,6 +166,15 @@ describe('M05 reading sections', () => {
   it('keeps sentences short enough for a weak reader (30 words or fewer)', () => {
     for (const s of [...reading, ...problems]) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(30);
   });
+  it('states the true condition for the stroke formula: a rail at right angles to the line of the fixed pivots, at any height', () => {
+    const heights = (stored as unknown as { checks: { experimentStrokeAtRailHeights: { railMm: number; strokeMm: number; cutAngleDeg: number }[] } }).checks.experimentStrokeAtRailHeights;
+    expect(heights.map((h) => h.railMm)).toEqual([100, 180, 260]);
+    for (const h of heights) { near(h.strokeMm, ref('M05-P011', 'strokeMm'), 1e-7, `stroke with the rail at ${h.railMm} mm`); near(h.cutAngleDeg, ref('M05-P011', 'cutAngleDeg'), 1e-7, `cutting angle with the rail at ${h.railMm} mm`); }
+    const body = concepts[4]!.body.join(' ');
+    expect(body).toContain('The rail is at right angles to the line OC.'); expect(body).toContain('The height of the rail and the length of the rod do not change the stroke.');
+    expect(recap.limits.join(' ')).toContain('The stroke formula needs the rail at right angles to the line through O and C.');
+    for (const s of [...reading, ...problems]) expect(/this layout only|level with the pin P/.test(s), s).toBe(false);
+  });
   it('states the turning convention of the Experiment', () => {
     expect(concepts[2]!.body.join(' ')).toContain('the crank turns counter-clockwise and the tool cuts while the ram moves left');
     expect(solved[0]!.given!.join(' ')).toContain('counter-clockwise');

@@ -80,7 +80,9 @@ export const concepts: readonly Concept[] = [
     gist: 'The ram travels the same distance each way, so the shorter time means a higher average speed.',
     body: [
       'The stroke S is the distance between the two ends of the ram\'s travel.',
-      'In this shaper the rail is level with the pin P when the lever stands upright. Then the stroke is S = 2 × L × r / d.',
+      'The rail is at right angles to the line OC. So the two end positions of the lever are mirror images, with the pin P at the same height in both.',
+      'Between them P moves 2 × L × sin α sideways, and the ram moves just as far. So the stroke is S = 2 × L × r / d.',
+      'The height of the rail and the length of the rod do not change the stroke.',
       'Average speed is the stroke divided by the time. The return is not shorter. It is faster.',
       'The ram does not move at one speed. It stops for an instant at each end and is fastest near the middle.',
     ],
@@ -146,7 +148,7 @@ export const recap = {
   tableNote: `Example: the shaper of the Experiment, with d = ${s.d} mm, r = ${s.r} mm, L = ${s.L} mm and N = ${s.rpm} rev/min.`,
   limits: [
     'These formulas are for the crank and slotted lever with the crank shorter than the distance between the fixed pivots.',
-    'The stroke formula is for this layout only: the rail is level with the pin P when the lever stands upright.',
+    'The stroke formula needs the rail at right angles to the line through O and C. The rod must also be long enough to keep the ram moving one way between its two ends.',
     'The parts are taken as rigid and the crank speed as steady. Friction, forces, wear and loose fits are left out.',
     'The drive is a general shaper drive, not a particular machine. This is draft content that teachers have not yet reviewed.',
   ],

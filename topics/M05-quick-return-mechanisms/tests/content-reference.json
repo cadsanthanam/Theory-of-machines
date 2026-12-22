@@ -183,5 +183,24 @@
    "midCutMovesLeft": true,
    "crankRadiusMm": 39.93908086338544
   }
+ },
+ "checks": {
+  "experimentStrokeAtRailHeights": [
+   {
+    "railMm": 100,
+    "strokeMm": 180,
+    "cutAngleDeg": 239.99999999999997
+   },
+   {
+    "railMm": 180,
+    "strokeMm": 180,
+    "cutAngleDeg": 239.99999999999997
+   },
+   {
+    "railMm": 260,
+    "strokeMm": 180,
+    "cutAngleDeg": 239.99999999999997
+   }
+  ]
  }
 }
