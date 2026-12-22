@@ -1,2 +1,4 @@
 # C02 references
 Only cleared public links/permitted locators. Private originals, extracted pages and restricted images stay outside public Git. T0 pending.
+
+`c02_reference.py` (Python standard library, shares no code with the application or the chapter script) and its committed output `c02_reference_output.txt` supply every C02 number at full precision, including those that `chapters/CH04-cams/reference/ch04_reference_output.txt` prints with too few digits or does not hold, and check that the chapter values cited in the C02 SSOT print the same digits. Run from this folder: `py -3.11 -B c02_reference.py > c02_reference_output.txt` (any Python 3.8+). The output has line-feed endings on every platform. It contains no source material.

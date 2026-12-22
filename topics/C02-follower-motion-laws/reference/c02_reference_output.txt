@@ -1,0 +1,313 @@
+C02 follower motion laws reference run (c02_reference.py). SI unless stated; full precision is the shortest repr that round-trips.
+====================================================================================================
+1. The five laws on the unit stroke (method A closed form; B1 agreement in section 9)
+  law    u      f                     f'                    f''                   f'''
+  UV     0.00  0.0                   1.0                   0.0                   0.0
+  UV     0.25  0.25                  1.0                   0.0                   0.0
+  UV     0.50  0.5                   1.0                   0.0                   0.0
+  UV     0.75  0.75                  1.0                   0.0                   0.0
+  UV     1.00  1.0                   1.0                   0.0                   0.0
+  SHM    0.00  0.0                   0.0                   4.934802200544679     -0.0
+  SHM    0.25  0.1464466094067262    1.1107207345395915    3.4894320998194397    -10.962374249993157
+  SHM    0.50  0.49999999999999994   1.5707963267948966    3.021694859661178e-16 -15.503138340149908
+  SHM    0.75  0.8535533905932737    1.1107207345395915    -3.4894320998194392   -10.962374249993157
+  SHM    1.00  1.0                   1.9236706937217898e-16 -4.934802200544679    -1.8985868745003195e-15
+  UAR    0.00  0.0                   0.0                   4.0                   0.0
+  UAR    0.25  0.125                 1.0                   4.0                   0.0
+  UAR    0.50  0.5                   2.0                   -4.0                  0.0
+  UAR    0.75  0.875                 1.0                   -4.0                  0.0
+  UAR    1.00  1.0                   0.0                   -4.0                  0.0
+  CYC    0.00  0.0                   0.0                   0.0                   39.47841760435743
+  CYC    0.25  0.09084505690810465   0.9999999999999999    6.283185307179586     2.4173558877289423e-15
+  CYC    0.50  0.5                   2.0                   7.694682774887159e-16 -39.47841760435743
+  CYC    0.75  0.9091549430918954    1.0000000000000002    -6.283185307179586    -7.252067663186827e-15
+  CYC    1.00  1.0                   0.0                   -1.5389365549774318e-15 39.47841760435743
+  P345   0.00  0.0                   0.0                   0.0                   60.0
+  P345   0.25  0.103515625           1.0546875             5.625                 -7.5
+  P345   0.50  0.5                   1.875                 0.0                   -30.0
+  P345   0.75  0.896484375           1.0546875             -5.625                -7.5
+  P345   1.00  1.0                   0.0                   -0.0                  60.0
+  uniform acceleration and retardation at u = 1/2, before: 0.5, 2.0, 4.0, 0.0; after: 0.5, 2.0, -4.0, 0.0
+  end values just inside the stroke (f', f'', f''') at u -> 0 and at u -> 1, exact:
+  UV    u->0: 1.0, 0.0, 0.0 | u->1: 1.0, 0.0, 0.0
+  SHM   u->0: 0.0, 4.934802200544679, 0.0 | u->1: 0.0, -4.934802200544679, 0.0
+  UAR   u->0: 0.0, 4.0, 0.0 | u->1: 0.0, -4.0, 0.0
+  CYC   u->0: 0.0, 0.0, 39.47841760435743 | u->1: 0.0, 0.0, 39.47841760435743
+  P345  u->0: 0.0, 0.0, 60.0 | u->1: 0.0, 0.0, 60.0
+  peak constants (largest |f'|, largest |f''| inside, largest finite |f'''| inside) and where:
+  UV    1.0 at every u; 0.0 at -; 0.0 at -
+  SHM   1.5707963267948966 at u = 1/2; 4.934802200544679 at u -> 0 and u -> 1; 15.503138340149908 at u = 1/2
+  UAR   2.0 at u = 1/2; 4.0 at every u; 0.0 at -
+  CYC   2.0 at u = 1/2; 6.283185307179586 at u = 1/4 and 3/4; 39.47841760435743 at u -> 0, u = 1/2, u -> 1
+  P345  1.875 at u = 1/2; 5.773502691896258 at u = (3 -/+ sqrt 3)/6; 60.0 at u -> 0 and u -> 1
+  3-4-5: f'' largest at u = 0.21132486540518713, f''(u) = 5.773502691896258 = 10/sqrt 3; f'''(1/2) = -30.0
+  symmetry of every law: f(u) + f(1 - u) = 1, f'(u) = f'(1 - u), f''(u) = -f''(1 - u) at 101 points:
+    UV    largest departure 0.00e+00
+    SHM   largest departure 6.66e-16
+    UAR   largest departure 2.22e-16
+    CYC   largest departure 6.66e-16
+    P345  largest departure 1.33e-15
+====================================================================================================
+2. The preset: the chapter cam (lift 20 mm; rise 120, dwell 60, return 90, dwell 90; SHM both) at 200 rev/min
+  cam speed w = 20.94395102393195 rad/s; one turn 0.30000000000000004 s
+  rise         120 deg lasts 0.1 s
+  top dwell     60 deg lasts 0.05 s
+  return        90 deg lasts 0.07500000000000001 s
+  bottom dwell  90 deg lasts 0.07500000000000001 s
+  rise:   h/T = 0.19999999999999998 m/s, h/T^2 = 1.9999999999999996 m/s2, h/T^3 = 19.999999999999996 m/s3
+  return: h/T = 0.2666666666666666 m/s, h/T^2 = 3.5555555555555545 m/s2, h/T^3 = 47.40740740740738 m/s3
+  table every 30 deg (s mm, v m/s, a m/s2, j m/s3; at a join the value on the segment that starts there):
+    0 deg: s 0.0 mm, v 0.0 m/s, a 9.869604401089358 m/s2, j -0.0 m/s3
+    30 deg: s 2.9289321881345245 mm, v 0.22214414690791828 m/s, a 6.9788641996388785 m/s2, j -219.24748499986313 m/s3
+    60 deg: s 9.999999999999998 mm, v 0.3141592653589793 m/s, a 6.043389719322355e-16 m/s2, j -310.0627668029981 m/s3
+    90 deg: s 17.071067811865476 mm, v 0.22214414690791828 m/s, a -6.9788641996388785 m/s2, j -219.24748499986313 m/s3
+    120 deg: s 20.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    150 deg: s 20.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    180 deg: s 20.0 mm, v -0.0 m/s, a -17.54596337971441 m/s2, j 0.0 m/s3
+    210 deg: s 14.999999999999996 mm, v -0.3627598728468436 m/s, a -8.772981689857197 m/s2, j 636.4971444600575 m/s3
+    240 deg: s 5.000000000000007 mm, v -0.3627598728468437 m/s, a 8.772981689857195 m/s2, j 636.4971444600576 m/s3
+    270 deg: s 0.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    300 deg: s 0.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    330 deg: s 0.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    52.5 deg: s 8.04909677983872 mm, v 0.30812278316637937 m/s, a 1.925464300780318 m/s2, j -304.10499768148 m/s3
+    210 deg: s 14.999999999999996 mm, v -0.3627598728468436 m/s, a -8.772981689857197 m/s2, j 636.4971444600575 m/s3
+    225 deg: s 10.0 mm, v -0.41887902047863906 m/s, a -1.0743803945461962e-15 m/s2, j 734.9635953848842 m/s3
+    240 deg: s 5.000000000000007 mm, v -0.3627598728468437 m/s, a 8.772981689857195 m/s2, j 636.4971444600576 m/s3
+  joins (steps are after - before):
+      0.00 deg: before v 0.0 a 0.0 j 0.0 | after v 0.0 a 9.869604401089358 j -0.0
+             steps dv 0.0, da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+    120.00 deg: before v 3.8473413874435795e-17 a -9.869604401089358 j -3.797173749000638e-14 | after v 0.0 a 0.0 j 0.0
+             steps dv 0.0, da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+    180.00 deg: before v 0.0 a 0.0 j 0.0 | after v -0.0 a -17.54596337971441 j 0.0
+             steps dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+    270.00 deg: before v -5.129788516591439e-17 a 17.54596337971441 j 9.000708145779289e-14 | after v 0.0 a 0.0 j 0.0
+             steps dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  peaks per stroke (closed form; search agreement in section 9):
+    rise   SHM              T 0.1 s: |v| 0.3141592653589793 m/s, |a| 9.869604401089356 m/s2, finite |j| 310.0627668029981 m/s3
+    return SHM              T 0.07500000000000001 s: |v| 0.41887902047863906 m/s, |a| 17.54596337971441 m/s2, finite |j| 734.9635953848841 m/s3
+  the same program at 400 rev/min (twice the speed), at 30 deg: ratio to 200 rev/min of v, a, j
+    s 2.9289321881345245 and 2.9289321881345245 mm; v x 2.0; a x 4.0; j x 8.0
+  sampling: largest error of straight lines between the 1-degree samples, against a 50-point check inside each degree
+    s: 0.00152281646843333 mm
+    v: 6.378758706654386e-05 m/s
+    a: 0.002671928198918039 m/s2
+    j: 0.11192146667531233 m/s3
+====================================================================================================
+3. Activities 2 and 3: the chapter cam with each law on the rise (return stays simple harmonic), 200 rev/min
+  UV    rise: |v| 0.19999999999999998, |a| 0.0, finite |j| 0.0 | return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+      30 deg: s 5.0 mm, v 0.19999999999999998 m/s, a 0.0 m/s2, j 0.0 m/s3
+      60 deg: s 10.0 mm, v 0.19999999999999998 m/s, a 0.0 m/s2, j 0.0 m/s3
+      90 deg: s 15.0 mm, v 0.19999999999999998 m/s, a 0.0 m/s2, j 0.0 m/s3
+     join   0.00 deg: dv 0.19999999999999998, da 0.0, dj 0.0: velocity steps: acceleration and jerk not finite here
+     join 120.00 deg: dv -0.19999999999999998, da 0.0, dj 0.0: velocity steps: acceleration and jerk not finite here
+     join 180.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+     join 270.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  SHM   rise: |v| 0.3141592653589793, |a| 9.869604401089356, finite |j| 310.0627668029981 | return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+      30 deg: s 2.9289321881345245 mm, v 0.22214414690791828 m/s, a 6.9788641996388785 m/s2, j -219.24748499986313 m/s3
+      60 deg: s 9.999999999999998 mm, v 0.3141592653589793 m/s, a 6.043389719322355e-16 m/s2, j -310.0627668029981 m/s3
+      90 deg: s 17.071067811865476 mm, v 0.22214414690791828 m/s, a -6.9788641996388785 m/s2, j -219.24748499986313 m/s3
+     join   0.00 deg: dv 0.0, da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+     join 120.00 deg: dv 0.0, da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+     join 180.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+     join 270.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  UAR   rise: |v| 0.39999999999999997, |a| 7.999999999999998, finite |j| 0.0 | return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+      30 deg: s 2.5 mm, v 0.19999999999999998 m/s, a 7.999999999999999 m/s2, j 0.0 m/s3
+      60 deg: s 10.0 mm, v 0.39999999999999997 m/s, a -7.999999999999999 m/s2, j 0.0 m/s3
+      90 deg: s 17.5 mm, v 0.19999999999999998 m/s, a -7.999999999999999 m/s2, j 0.0 m/s3
+      60 deg (before): s 10.0 mm, v 0.39999999999999997 m/s, a 7.999999999999999 m/s2, j 0.0 m/s3
+     join   0.00 deg: dv 0.0, da 7.999999999999999, dj 0.0: acceleration steps: jerk not finite here
+     join  60.00 deg: dv 0.0, da -15.999999999999998, dj 0.0: acceleration steps: jerk not finite here
+     join 120.00 deg: dv 0.0, da 7.999999999999999, dj 0.0: acceleration steps: jerk not finite here
+     join 180.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+     join 270.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  CYC   rise: |v| 0.39999999999999997, |a| 12.56637061435917, finite |j| 789.5683520871485 | return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+      30 deg: s 1.8169011381620932 mm, v 0.19999999999999996 m/s, a 12.566370614359172 m/s2, j 4.834711775457884e-14 m/s3
+      60 deg: s 10.0 mm, v 0.39999999999999997 m/s, a 1.5389365549774318e-15 m/s2, j -789.5683520871486 m/s3
+      90 deg: s 18.18309886183791 mm, v 0.20000000000000004 m/s, a -12.566370614359172 m/s2, j -1.450413532637365e-13 m/s3
+     join   0.00 deg: dv 0.0, da 0.0, dj 789.5683520871486: jerk steps by a finite amount
+     join 120.00 deg: dv 0.0, da 0.0, dj -789.5683520871486: jerk steps by a finite amount
+     join 180.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+     join 270.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  P345  rise: |v| 0.37499999999999994, |a| 11.547005383792515, finite |j| 1199.9999999999998 | return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+      30 deg: s 2.0703125 mm, v 0.2109375 m/s, a 11.25 m/s2, j -149.99999999999997 m/s3
+      60 deg: s 10.0 mm, v 0.37499999999999994 m/s, a 0.0 m/s2, j -599.9999999999999 m/s3
+      90 deg: s 17.9296875 mm, v 0.2109375 m/s, a -11.25 m/s2, j -149.99999999999997 m/s3
+     join   0.00 deg: dv 0.0, da 0.0, dj 1199.9999999999998: jerk steps by a finite amount
+     join 120.00 deg: dv 0.0, da 0.0, dj -1199.9999999999998: jerk steps by a finite amount
+     join 180.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+     join 270.00 deg: dv 0.0, da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+  the same four laws on both strokes (for the plot ranges): return peaks
+  UV    return: |v| 0.2666666666666666, |a| 0.0, finite |j| 0.0
+  SHM   return: |v| 0.41887902047863906, |a| 17.54596337971441, finite |j| 734.9635953848841
+  UAR   return: |v| 0.5333333333333332, |a| 14.222222222222218, finite |j| 0.0
+  CYC   return: |v| 0.5333333333333332, |a| 22.340214425527414, finite |j| 1871.5694271695368
+  P345  return: |v| 0.4999999999999999, |a| 20.52800957118669, finite |j| 2844.444444444443
+====================================================================================================
+4. Solved problems C02-P001 to C02-P008
+  C02-P001 (W1) SHM rise 30 mm in 150 deg at 240 rev/min: w 25.132741228718345 rad/s, T 0.10416666666666667 s, h/T 0.288, h/T^2 2.7647999999999997
+    50 deg: s 7.499999999999998 mm, v 0.391780662674591 m/s, a 6.821870562032965 m/s2, j -356.3569292631412 m/s3
+    peaks |v| 0.45238934211693016 m/s at 75 deg, |a| 13.643741124065928 m/s2 at 0+ and 150-
+  C02-P002 (W2) UAR rise 36 mm in 90 deg at 15 rad/s (143.2394487827058 rev/min): T 0.10471975511965977 s
+    30 deg: s 8.0 mm, v 0.4583662361046586 m/s, a 13.131225400046977 m/s2, j 0.0 m/s3
+    60 deg: s 28.0 mm, v 0.45836623610465865 m/s, a -13.131225400046977 m/s2, j 0.0 m/s3
+    45 deg (before): s 18.0 mm, v 0.6875493541569879 m/s, a 13.131225400046977 m/s2, j 0.0 m/s3
+    45 deg: s 18.0 mm, v 0.6875493541569879 m/s, a -13.131225400046977 m/s2, j 0.0 m/s3
+    peaks |v| 0.687549354156988 m/s at 45 deg, |a| 13.131225400046977 m/s2 on each half
+  C02-P003 (P1) cycloidal rise 25 mm in 100 deg at 300 rev/min: w 31.41592653589793 rad/s, T 0.05555555555555556 s
+    25 deg: s 2.271126422702616 mm, v 0.44999999999999996 m/s, a 50.893800988154645 m/s2, j 3.5245048843087976e-13 m/s3
+    50 deg: s 12.5 mm, v 0.9 m/s, a 6.232693047658599e-15 m/s2, j -5755.953286715313 m/s3
+    peaks |v| 0.9 m/s at 50 deg, |a| 50.893800988154645 m/s2 at 25 and 75 deg, finite |j| 5755.953286715312 m/s3 at 0+, 50, 100-
+  C02-P004 (P2) lift 16 mm at 12 rad/s (114.59155902616465 rev/min); rise 90 SHM, dwell 45, return 135 UAR, dwell 90
+    rise time 0.1308996938995747 s, top dwell 0.06544984694978735 s, return time 0.19634954084936207 s, bottom dwell 0.1308996938995747 s, turn 0.5235987755982988 s
+    60 deg: s 11.999999999999998 mm, v 0.16627687752661224 m/s, a -2.3039999999999994 m/s2, j -95.77548145532865 m/s3
+    120 deg: s 16.0 mm, v 0.0 m/s, a 0.0 m/s2, j 0.0 m/s3
+    180 deg: s 12.444444444444445 mm, v -0.10864977448406722 m/s, a -1.660046272796062 m/s2, j -0.0 m/s3
+    240 deg: s 1.5802469135802486 mm, v -0.07243318298937818 m/s, a 1.660046272796062 m/s2, j -0.0 m/s3
+    rise peaks |v| 0.19200000000000003, |a| 4.6080000000000005; return peaks |v| 0.16297466172610084 at 202.5 deg, |a| 1.660046272796062
+  C02-P005 worked: joins of the chapter cam at 200 rev/min, SHM both strokes, then cycloidal both
+    SHM    0.00 deg: before a 0.0 j 0.0; after a 9.869604401089358 j -0.0; da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+    SHM  120.00 deg: before a -9.869604401089358 j -3.797173749000638e-14; after a 0.0 j 0.0; da 9.869604401089358, dj 0.0: acceleration steps: jerk not finite here
+    SHM  180.00 deg: before a 0.0 j 0.0; after a -17.54596337971441 j 0.0; da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+    SHM  270.00 deg: before a 17.54596337971441 j 9.000708145779289e-14; after a 0.0 j 0.0; da -17.54596337971441, dj 0.0: acceleration steps: jerk not finite here
+    CYC    0.00 deg: before a 0.0 j 0.0; after a 0.0 j 789.5683520871486; da 0.0, dj 789.5683520871486: jerk steps by a finite amount
+    CYC  120.00 deg: before a -3.0778731099548636e-15 j 789.5683520871486; after a 0.0 j 0.0; da 0.0, dj -789.5683520871486: jerk steps by a finite amount
+    CYC  180.00 deg: before a 0.0 j 0.0; after a -0.0 j -1871.569427169537; da 0.0, dj -1871.569427169537: jerk steps by a finite amount
+    CYC  270.00 deg: before a 5.471774417697534e-15 j -1871.569427169537; after a 0.0 j 0.0; da 0.0, dj 1871.569427169537: jerk steps by a finite amount
+  C02-P006 practice: lift 12 mm, 20 rad/s; rise 80 UAR, no dwell, return 120 cycloidal, dwell 160
+      0.00 deg: before v 0.0 a 0.0 j 0.0; after v 0.0 a 9.848419050035233 j 0.0
+            dv 0.0, da 9.848419050035233, dj 0.0: acceleration steps: jerk not finite here
+     40.00 deg: before v 0.3437746770784939 a 9.848419050035233 j 0.0; after v 0.3437746770784939 a -9.848419050035233 j 0.0
+            dv 0.0, da -19.696838100070465, dj 0.0: acceleration steps: jerk not finite here
+     80.00 deg: before v 0.0 a -9.848419050035233 j 0.0; after v -0.0 a -0.0 j -412.5296124941931
+            dv 0.0, da 9.848419050035233, dj -412.5296124941931: acceleration steps: jerk not finite here
+    200.00 deg: before v -0.0 a 1.6840102316483713e-15 j -412.5296124941931; after v 0.0 a 0.0 j 0.0
+            dv 0.0, da 0.0, dj 412.5296124941931: jerk steps by a finite amount
+  C02-P007 worked ranking: lift 20 mm in 120 deg at 200 rev/min: w 20.94395102393195 rad/s, T 0.1 s, h/T 0.19999999999999998 m/s, h/T^2 1.9999999999999996 m/s2
+    UV    |v| 0.19999999999999998 m/s, |a| 0.0 m/s2, finite |j| 0.0 m/s3
+    SHM   |v| 0.3141592653589793 m/s, |a| 9.869604401089356 m/s2, finite |j| 310.0627668029981 m/s3
+    UAR   |v| 0.39999999999999997 m/s, |a| 7.999999999999998 m/s2, finite |j| 0.0 m/s3
+    CYC   |v| 0.39999999999999997 m/s, |a| 12.56637061435917 m/s2, finite |j| 789.5683520871485 m/s3
+  C02-P008 practice ranking: lift 12 mm in 60 deg at 500 rev/min: w 52.35987755982988 rad/s, T 0.02 s, h/T 0.6 m/s, h/T^2 30.0 m/s2
+    UV    |v| 0.6 m/s, |a| 0.0 m/s2, finite |j| 0.0 m/s3
+    SHM   |v| 0.9424777960769379 m/s, |a| 148.04406601634037 m/s2, finite |j| 23254.707510224856 m/s3
+    UAR   |v| 1.2 m/s, |a| 120.0 m/s2, finite |j| 0.0 m/s3
+    CYC   |v| 1.2 m/s, |a| 188.49555921538757 m/s2, finite |j| 59217.62640653614 m/s3
+    at 250 rev/min every acceleration is divided by 4.0; cycloidal 47.12388980384689 m/s2
+====================================================================================================
+5. Assessment items C02-P101 to C02-P108 (answer rule |x - e| <= atol + 0.01 |e|)
+  C02-P101 lift 24 mm; rise 150, dwell 30, return 120, dwell 60 at 180 rev/min (w 18.84955592153876 rad/s)
+    rise time s                        0.1388888888888889 (accept +/- 0.001588888888888889); slips rejected: all
+    return time s                      0.1111111111111111 (accept +/- 0.0013111111111111112); slips rejected: all
+    back at lowest, cam angle deg      300.0 (accept +/- 3.5); slips rejected: all
+  C02-P102 a 90 deg rise in 0.050 s: w 31.41592653589793 rad/s
+    cam speed rev/min                  300.0 (accept +/- 3.5); slips rejected: all
+    45 deg dwell time s                0.025 (accept +/- 0.00045); slips rejected: all
+  C02-P103 SHM return 22 mm over 200 to 300 deg at 150 rev/min; at 240 deg (u = 0.4):
+    s mm                               14.399186938124418 (accept +/- 0.16399186938124416); slips rejected: all
+    v m/s (signed)                     -0.2957953843094141 (accept +/- 0.004957953843094141); slips rejected: all
+    a m/s2 (signed)                    -2.7174390595356974 (accept +/- 0.047174390595356976); slips rejected: all
+    peaks of the return |v| 0.3110176727053895 m/s, |a| 8.793817521370618 m/s2, return time 0.1111111111111111 s
+  C02-P104 UAR rise 28 mm in 140 deg at 250 rev/min: T 0.09333333333333334 s
+    largest v m/s                      0.6 (accept +/- 0.008); slips rejected: all
+    largest a m/s2                     12.857142857142856 (accept +/- 0.14857142857142855); slips rejected: all
+    cam angle of largest v deg         70.0 (accept +/- 1.2000000000000002); slips rejected: all
+    s at 105 deg mm                    24.500000000000004 (accept +/- 0.26500000000000007); slips rejected: all
+    v at 105 deg 0.2999999999999998 m/s, a -12.857142857142856 m/s2
+  C02-P105 lift 18 mm; rise 0-100 cycloidal, dwell to 160, return 160-280 SHM, dwell; 240 rev/min
+    join   0.00 deg: da 0.0 m/s2, dj 2121.874619614733 m/s3: jerk steps by a finite amount
+    join 100.00 deg: da 0.0 m/s2, dj -2121.874619614733 m/s3: jerk steps by a finite amount
+    join 160.00 deg: da -12.79100730381181 m/s2, dj 0.0 m/s3: acceleration steps: jerk not finite here
+    join 280.00 deg: da -12.79100730381181 m/s2, dj 0.0 m/s3: acceleration steps: jerk not finite here
+    50 deg is inside a stroke, not a join: jerk finite there (-2121.874619614733 m/s3)
+    220 deg is inside a stroke, not a join: jerk finite there (482.20961493202293 m/s3)
+    size of the acceleration jump at 160 deg m/s2 12.79100730381181 (accept +/- 0.1479100730381181); slips rejected: all
+  C02-P106 uniform-velocity rise 20 mm in 60 deg at 150 rev/min; joins at 0 and 60 deg:
+      0.0 deg: dv 0.30000000000000004 m/s: velocity steps: acceleration and jerk not finite here
+     60.0 deg: dv -0.30000000000000004 m/s: velocity steps: acceleration and jerk not finite here
+    velocity jump m/s                  0.30000000000000004 (accept +/- 0.005000000000000001); slips rejected: all
+  C02-P107 lift 15 mm in 75 deg at 400 rev/min: T 0.03125000000000001 s, h/T 0.47999999999999987, h/T^2 15.359999999999992
+    UV    |v| 0.47999999999999987 m/s, |a| 0.0 m/s2
+    SHM   |v| 0.7539822368615501 m/s, |a| 75.79856180036624 m/s2
+    UAR   |v| 0.9599999999999997 m/s, |a| 61.43999999999997 m/s2
+    CYC   |v| 0.9599999999999997 m/s, |a| 96.5097263182784 m/s2
+    cycloidal largest a m/s2           96.5097263182784 (accept +/- 0.985097263182784); slips rejected: all
+  C02-P108 lift 20 mm at 300 rev/min: A = SHM in 90 deg (T 0.05 s), B = cycloidal in 120 deg (T 0.06666666666666667 s)
+    A largest a m/s2                   39.478417604357425 (accept +/- 0.41478417604357426); slips rejected: all
+    B largest a m/s2                   28.27433388230814 (accept +/- 0.30274333882308146); slips rejected: all
+    B at 450 rev/min m/s2              63.61725123519332 (accept +/- 0.6561725123519333); slips rejected: all
+  every slip listed is outside its acceptance band: yes
+====================================================================================================
+6. Properties, boundary and seam
+  return of the same law and angle is the rise turned upside down (s_r = h - s, v_r = -v, a_r = -a), 91 angles: largest departure 1.14e-14
+  SHM rise 180 + SHM return 180, no dwell, lift 20 mm, against C01's flat face on the disc cam (R 40, q 10 mm): largest difference 6.938893903907228e-18 m over 73 angles
+    join   0.00 deg: dv 0.0, da 0.0, dj 0.0: smooth to third order
+    join 180.00 deg: dv 0.0, da 0.0, dj 0.0: smooth to third order
+  SHM rise 120 straight into SHM return 120, 200 rev/min: at 120 deg a before -9.869604401089358, after -9.869604401089358; da 0.0, dj 0.0: smooth to third order
+  SHM rise 120 straight into SHM return 90, 200 rev/min: at 120 deg a before -9.869604401089358, after -17.54596337971441; da -7.6763589786250535, dj 0.0: acceleration steps: jerk not finite here
+  UV rise 120 straight into UV return 90, 200 rev/min: at 120 deg v before 0.19999999999999998, after -0.26666666666666666; dv -0.4666666666666667: velocity steps: acceleration and jerk not finite here
+  rise 180 cycloidal, dwell 60, return 120 SHM, no bottom dwell: at the seam 360/0 deg a before 9.869604401089354, after 0.0; da -9.869604401089354, dj 233.9461783961921: acceleration steps: jerk not finite here
+  preset at 0 and at 2 pi (same position): 0.0, 0.0, 9.869604401089358, -0.0 | 0.0, 0.0, 9.869604401089358, -0.0
+  preset one-sided at the joins, 1e-9 rad either side (boundary tests):
+       0.0 deg -1e-9: v 0.0 a 0.0 | +1e-9: v 4.71238898038469e-10 a 9.869604401089358
+     120.0 deg -1e-9: v 4.712389755023642e-10 a -9.869604401089358 | +1e-9: v 0.0 a 0.0
+     180.0 deg -1e-9: v 0.0 a 0.0 | +1e-9: v -8.377581102736892e-10 a -17.54596337971441
+     270.0 deg -1e-9: v -8.377581615715744e-10 a 17.54596337971441 | +1e-9: v 0.0 a 0.0
+====================================================================================================
+7. Starter hand-check (C02-F0) and the chapter cam's return
+  SHM h=0.02 m, beta=pi, w=10 rad/s, u=0.5: method A s 0.009999999999999998 m, v 0.1 m/s, a 6.123233995736765e-17 m/s2, j -10.0 m/s3
+                                          method B1 s 0.009999999999999998 m, v 0.1 m/s, a 6.123233995736766e-17 m/s2, j -10.0 m/s3
+  starter: s = .01, v = .1, a = 0 (correct; a is zero to rounding, |a| < 1e-15)
+  chapter cam return 90 deg SHM at 200 rev/min: T 0.07500000000000001 s, |v| 0.41887902047863906 m/s, |a| 17.54596337971441 m/s2, finite |j| 734.9635953848841 m/s3
+====================================================================================================
+8. Invalid and boundary inputs, judged by the rules of SSOT 2.4 restated in validate() above
+  preset                                     -> valid
+  angles add to 350 deg (bottom dwell 80)    -> angles-sum
+  angles add to 360 deg + 2e-9 rad           -> angles-sum
+  angles add to 360 deg + 5e-10 rad          -> valid
+  rise 9 deg (top dwell 171)                 -> rise-range
+  rise 10 deg (top dwell 170)                -> valid
+  return 341 deg, rise 19, dwells 0          -> return-range
+  top dwell -10 deg (bottom 100)             -> dwell-negative
+  both dwells 0 (rise 180, return 180)       -> valid
+  lift 0                                     -> lift-range
+  lift 0.001 m                               -> valid
+  lift 0.1001 m                              -> lift-range
+  cam speed 0                                -> speed-range
+  cam speed -20.9 rad/s                      -> speed-range
+  cam speed 200 rad/s                        -> valid
+  cam speed 200.5 rad/s                      -> speed-range
+  rise law 'parabolic'                       -> unknown-law
+  lift NaN                                   -> not-a-number
+  cam speed infinite                         -> not-a-number
+  extra key 'offset'                         -> unknown-key
+  missing key 'camSpeed'                     -> missing-key
+  query theta = -0.1                   -> unsupported angle-out-of-range
+  query theta = 0.0                    -> valid
+  query theta = 6.283185307179586      -> valid
+  query theta = 6.283185308179586      -> unsupported angle-out-of-range
+  query theta = 7.0                    -> unsupported angle-out-of-range
+  query theta = nan                    -> unsupported angle-out-of-range
+  extremes valid: lift 20 mm, rise 10 SHM, return 340 UV, w 0.1 rad/s: rise |a| 0.03240000000000001 m/s2, return |v| 0.00033703399713577834 m/s
+  extremes valid: lift 100 mm, rise 340 CYC, return 10 P345, w 200 rad/s: return |a| 758131.651950679 m/s2, finite |j| 9028365543.092163 m/s3
+====================================================================================================
+9. Largest disagreement between methods, per quantity (relative to its natural scale)
+  3.94e-31  law f, f', f'', f''' (closed form A vs Taylor arithmetic B1)
+  3.60e-10  law end values (exact constants A vs Taylor arithmetic at 1e-12 inside, B1)
+  6.00e-12  law peak constants (exact A vs grid and golden search on B1)
+  2.26e-15  program s in cam angle (closed form A vs Taylor arithmetic B1)
+  3.51e-15  program s' in cam angle (closed form A vs Taylor arithmetic B1)
+  2.31e-14  program s'' in cam angle (closed form A vs Taylor arithmetic B1)
+  1.81e-14  program s''' in cam angle (closed form A vs Taylor arithmetic B1)
+  2.26e-15  program s in time (chain rule A vs Taylor arithmetic seeded in time B1)
+  2.39e-15  program v in time (chain rule A vs Taylor arithmetic seeded in time B1)
+  1.25e-14  program a in time (chain rule A vs Taylor arithmetic seeded in time B1)
+  4.32e-14  program j in time (chain rule A vs Taylor arithmetic seeded in time B1)
+  1.08e-11  program s' (closed form A vs Richardson difference of s, B2)
+  9.70e-10  program s'' (closed form A vs Richardson difference of s, B2)
+  8.04e-07  program s''' (closed form A vs Richardson difference of s, B2)
+  2.06e-09  join steps of v, a, j (exact end values A vs one-sided Taylor B1)
+  3.50e-13  program change of s, v, a over a piece (A vs Simpson integral of the next rate, B2)
+  3.65e-10  peak |v|, |a|, |j| inside a stroke (closed-form constant A vs grid and golden search on B1)
+====================================================================================================
+10. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
+  120 of 120 cited values print the same digits
