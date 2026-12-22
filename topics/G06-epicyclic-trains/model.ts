@@ -184,7 +184,7 @@ function solveSimple(input: SimpleTrainInput): Outcome<SimpleTrainData> {
   const { x, y, speed, redundant } = solved.table, classification = classify(speed.sun, speed.ring, speed.arm, x), assembly = count === undefined ? undefined : assemblyOf(input, count);
   const point = (radius_m: number, omega: number): LinePoint => ({ radius_m, speed_m_s: Math.sign(omega) * pitchLineSpeed(omega, radius_m) + 0 });
   const diagnostics = [...(redundant ? [REDUNDANT] : []), ...(classification === 'locked' ? [LOCKED] : []),
-    ...(assembly && !assembly.equallySpaced ? [note('planets-not-equally-spaced', `This train cannot hold ${count} equally spaced planets: ${zSun} + ${zRing} does not divide by ${count}. Speeds are not affected.`, 'planetCount')] : []),
+    ...(assembly && !assembly.equallySpaced ? [note('planets-not-equally-spaced', `This train cannot hold ${count} equally spaced planets: ${zSun} + ${zRing} = ${zSun + zRing}, and ${zSun + zRing} / ${count} is not a whole number. Speeds are not affected.`, 'planetCount')] : []),
     ...(assembly && !assembly.neighboursClear ? [note('planets-overlap', `${count} planets of this size do not fit round the sun: neighbours would overlap. Speeds are not affected.`, 'planetCount', 'zPlanet')] : [])];
   return { status: 'valid', diagnostics, data: {
     omegaSun_rad_s: speed.sun, omegaRing_rad_s: speed.ring, omegaArm_rad_s: speed.arm, omegaPlanet_rad_s: speed.planet, tableX_rad_s: x, tableY_rad_s: y, classification, rowOne: { first, planet, last },

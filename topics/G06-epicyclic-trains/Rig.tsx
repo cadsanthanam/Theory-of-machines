@@ -5,7 +5,7 @@ import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { halo } from '../../src/shared/kinematics/ArrowKit';
 import type { LinePoint } from './model';
-import { STILL, fig, gearsAt, pins } from './view';
+import { STILL, gearsAt, pins, small } from './view';
 import type { Layout, Turned } from './view';
 
 /** The sign of each member's speed or torque. A member that is left out shows no arrow. */
@@ -37,9 +37,10 @@ export function Rig({ at, width, u, turned = STILL, senses = {} }: RigProps) {
       {senses.planet ? <TurnArrow centreMm={centres[0]!} radiusMm={Math.max(planet.rootMm * 0.72, 16 * u)} sense={senses.planet} u={u} middleRad={start} colour="var(--marker)" /> : null}
       {senses.last ? <TurnArrow centreMm={[0, 0]} radiusMm={ring === undefined ? sunArrow(at.last) : (at.last.rootMm + ring) / 2} sense={senses.last} u={u} middleRad={ring === undefined ? Math.PI : 0.3} colour="var(--output)" /> : null}
       {senses.arm ? <TurnArrow centreMm={[0, 0]} radiusMm={at.armMm} sense={senses.arm} u={u} middleRad={between} colour="var(--coupler)" /> : null}
+      {/* The P stands on the last planet, so that it never covers the turn arrow of the first one. */}
       {simple ? <>
         <StageBadge atMm={[0, 0]} text="S" u={u} />
-        <StageBadge atMm={on(at.armMm + planet.pitchMm * 0.5, start)} text="P" u={u} />
+        <StageBadge atMm={on(at.armMm + planet.pitchMm * 0.5, at.places.at(-1)! + turned.arm)} text="P" u={u} />
         <StageBadge atMm={on((at.last.rootMm + ring!) / 2, -Math.PI / 4)} text="R" u={u} />
         <StageBadge atMm={on(at.armMm * 0.62, at.places[1]! + turned.arm)} text="Arm" u={u} />
       </> : <>
@@ -71,16 +72,17 @@ export function SideView({ at }: { readonly at: Layout }) {
 
 /** Speeds along one radius through a planet. Radius goes up, speed goes right (anticlockwise) or left (clockwise). */
 export function SpeedLine({ points }: { readonly points: readonly [LinePoint, LinePoint, LinePoint] }) {
-  const W = 420, H = 190, { svg, u } = useStageScale(W), most = Math.max(...points.map((p) => Math.abs(p.speed_m_s))), x = (v: number) => W / 2 + (most === 0 ? 0 : (v / most) * 130), y = (r: number) => H - 24 - (r / points[2].radius_m) * (H - 50), names = ['sun mesh point', 'planet centre', 'ring mesh point'];
-  const told = points.map((p, i) => `${names[i]} ${fig(p.speed_m_s, 2)} m/s`);
+  const W = 420, H = 190, { svg, u } = useStageScale(W), most = Math.max(...points.map((p) => Math.abs(p.speed_m_s))), x = (v: number) => W / 2 + (most === 0 ? 0 : (v / most) * 130), y = (r: number) => H - 24 - (r / points[2].radius_m) * (H - 50), names = ['sun pitch point', 'planet centre', 'ring pitch point'];
+  const told = points.map((p, i) => `${names[i]} ${small(p.speed_m_s, 2)} m/s`);
   return <svg ref={svg} className="g06-line" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Speeds along one radius, anticlockwise positive: ${told.join(', ')}.`} data-testid="g06-line">
     <line x1={W / 2} x2={W / 2} y1={12} y2={H - 14} stroke="var(--text)" strokeWidth={1.4 * u} />
     <text x={W / 2 + 6 * u} y={H - 5} fontSize={12 * u} fill="var(--text)">centre, speed 0</text>
+    <text x={W / 2 - 6 * u} y={H - 5} fontSize={12 * u} textAnchor="end" fill="var(--text)">speeds in m/s</text>
     <line data-line="speed" x1={x(points[0].speed_m_s)} y1={y(points[0].radius_m)} x2={x(points[2].speed_m_s)} y2={y(points[2].radius_m)} stroke="var(--accent)" strokeWidth={3 * u} />
     {points.map((p, i) => { const left = p.speed_m_s < 0; return <g key={i}>
       <line x1={W / 2} x2={x(p.speed_m_s)} y1={y(p.radius_m)} y2={y(p.radius_m)} stroke="var(--output)" strokeWidth={1.6 * u} strokeDasharray={`${4 * u} ${3 * u}`} />
       <circle cx={x(p.speed_m_s)} cy={y(p.radius_m)} r={5 * u} fill="var(--accent)" />
-      <text x={W / 2 + (left ? 9 : -9) * u} y={y(p.radius_m) + 4 * u} fontSize={12 * u} textAnchor={left ? 'start' : 'end'} fill="var(--text)" {...halo(u)}>{['sun', 'planet centre', 'ring'][i]} {fig(p.speed_m_s, 2)} m/s</text>
+      <text x={W / 2 + (left ? 9 : -9) * u} y={y(p.radius_m) + 4 * u} fontSize={12 * u} textAnchor={left ? 'start' : 'end'} fill="var(--text)" {...halo(u)}>{['sun', 'planet centre', 'ring'][i]} {small(p.speed_m_s, 2)}</text>
     </g>; })}
   </svg>;
 }

@@ -5,6 +5,8 @@
 .g06-previous{margin:6px 0;font-weight:600;color:var(--error)}
 .g06-note{margin:6px 0;font-weight:600}
 .g06-table{margin:10px 0}.g06-table .gear-table{font-variant-numeric:tabular-nums}
+.g06-rows .gear-table{table-layout:fixed}.g06-rows th[scope=rowgroup]{border-bottom:0;padding-bottom:0}
+@container lesson (max-width:480px){.g06-table .gear-table :is(th,td){padding-inline:4px}}
 .g06-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 20px;margin:12px 0}
 .g06-line,.g06-side{display:block;width:100%;max-width:460px;height:auto;margin:10px auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
 .g06-xy{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}.g06-xy label{display:grid;gap:2px;font-size:14px;font-weight:600}.g06-xy input{width:120px;min-height:44px}

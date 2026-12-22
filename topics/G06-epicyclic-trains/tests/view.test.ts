@@ -1,8 +1,11 @@
 // G06 view: what the Experiment prints and draws. Printed numbers are compared with the chapter fixtures; the rest checks the rules of the view.
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
 import content from './content-reference.json';
 import type { SimpleTrainInput, TorqueInput, TwoSunTrainInput } from '../model';
+import { Rig } from '../Rig';
 import * as view from '../view';
 import type { Cond, Train } from '../view';
 
@@ -34,7 +37,18 @@ describe('printed figures equal the chapter fixtures, rounded', () => {
     const rows = view.torqueRows(dataOf(view.torquesOf(t, h.member as 'sun', d.member as 'sun', d.rpm, i.torque.torque_N_m)));
     expect(rows.map((r) => r[1]!.replace('+', ''))).toEqual([o.torqueSun_N_m, o.torqueRing_N_m, o.torqueArm_N_m].map((x) => minus(x!, 2)));
   });
-  it('signs: a plus for anticlockwise, a true minus, and no signed zero', () => { expect([1, -2, 0, -0.01, 0.01].map((x) => view.signed(x))).toEqual(['+1.0', '−2.0', '0.0', '0.0', '0.0']); expect([1, -1, 0].map(view.way)).toEqual(['anticlockwise', 'clockwise', 'at rest']); });
+  it('signs: a plus for anticlockwise, a true minus, and no signed zero', () => { expect([1, -2, 0, -1e-12, 1e-12].map((x) => view.signed(x))).toEqual(['+1.0', '−2.0', '0.0', '0.0', '0.0']); expect([1, -1, 0].map(view.way)).toEqual(['anticlockwise', 'clockwise', 'at rest']); });
+});
+
+describe('small values', () => {
+  it('a slow member that turns, or a small torque, is never printed as zero', () => {
+    expect([-0.01, 0.0286, 0.5, 0.96, 0.999, 1.04].map((x) => view.signed(x))).toEqual(['−0.010', '+0.029', '+0.50', '+0.96', '+1.00', '+1.0']);
+    const slow = held('ring', 'sun', 0.1); // arm 0.1 x 24 / 84
+    expect(view.holdSentence(slow, 'ring', 'sun', null)).toContain('at 0.029 rev/min'); expect(view.recordRow(slow, 'ring', 'sun')[2]).toBe('Arm +0.029');
+    const t = dataOf(view.torquesOf(START, 'sun', 'ring', 350, 0.01)); // sun 0.01 x 24 / 60
+    expect(view.torqueSentence(t, 'ring', null)).toContain('held with 0.0040 N m'); expect(view.torqueRows(t)[0]![1]).toBe('+0.0040');
+    expect(view.turnsText(0.001)).toBe('0.00'); // the turn counter keeps two decimals, so that it does not jump while it runs
+  });
 });
 
 describe('typed values', () => {
@@ -68,6 +82,31 @@ describe('the drawing', () => {
     for (const g of gaps(4).slice(1)) expect(g).toBeCloseTo(Math.PI / 2, 9);
     const five = gaps(5).slice(1); expect(Math.max(...five) - Math.min(...five)).toBeGreaterThan(0.05); for (const g of five) expect(Math.abs(g - (2 * Math.PI) / 5)).toBeLessThanOrEqual((2 * Math.PI) / 84);
   });
+  const SETS = [[at('ring', 0), at('sun', 350)], [at('sun', 0), at('ring', 255)], [at('sun', 0), at('arm', -100)], [at('arm', 0), at('sun', 350)], [at('arm', 0), at('ring', -90)], [at('sun', 350), at('ring', -70)], [at('sun', 120), at('ring', 120)]];
+  it('teeth stay in mesh for every fixed member after hundreds of turns made in small steps', () => {
+    for (const t of TRAINS) for (const cs of SETS) {
+      const l = view.layoutOf(t), w = view.speedsOf(dataOf(solveTrain(t, cs))); let turned = view.STILL; for (let k = 0; k < 2000; k++) turned = view.advance(turned, w, 0.0371);
+      const gears = view.gearsAt(l, turned), off = (x: number) => Math.abs(x - Math.floor(x) - 0.5), teeth = (id: string, z: number, q: number) => ((q - gears.find((g) => g.id === id)!.angleRad) * z) / (2 * Math.PI);
+      l.places.forEach((p, i) => { const q = p + turned.arm, id = 'planet-' + (i + 1); expect(off(teeth('first', t.sun, q) + teeth(id, t.planet, q + Math.PI))).toBeLessThan(1e-6); expect(off(teeth('last', t.ring, q) - teeth(id, t.planet, q))).toBeLessThan(1e-6); });
+    }
+  });
+  it('the arrows turn the way of the printed signs, in both layouts', () => {
+    const seen = (l: view.Layout, w: view.Speeds) => { const s = Math.sign, html = renderToStaticMarkup(createElement(Rig, { at: l, width: l.needMm, u: 0.5, senses: { first: s(w.first), planet: s(w.planet), last: s(w.last), arm: s(w.arm) } })); const by = Object.fromEntries([...html.matchAll(/data-turn="(\w+)"[^>]*><path[^>]*stroke="var\(--(\w+)\)"/g)].map((m) => [m[2]!, m[1]!])); return ['coupler', 'moving', 'marker', 'output'].map((k) => by[k] ?? 'at rest'); };
+    const said = (row: readonly string[]) => row.slice(1).map((x) => (x.startsWith('+') ? 'anticlockwise' : x.startsWith('−') ? 'clockwise' : 'at rest'));
+    for (const cs of SETS) { const d = dataOf(solveTrain(START, cs)); expect(seen(view.layoutOf(START), view.speedsOf(d))).toEqual(said(view.tableRows(d.rowOne, { x: rpm(d.tableX_rad_s), y: rpm(d.tableY_rad_s) })[2]!)); }
+    for (const cs of [[at('A', 0), at('arm', 270)], [at('D', 0), at('arm', -120)], [at('A', 350), at('D', -70)]] as const) { const d = dataOf(solveDouble(DOUBLE, cs)); expect(seen(view.layoutDouble(DOUBLE), view.speedsOf(d))).toEqual(said(view.tableRows(d.rowOne, { x: rpm(d.tableX_rad_s), y: rpm(d.tableY_rad_s) })[2]!)); }
+  });
+  it('the letter P never covers the turn arrow of the first planet', () => {
+    for (const t of [START, { ...START, planets: 2 }, { sun: 60, planet: 12, ring: 84, moduleMm: 2.5, planets: 6 }]) {
+      const l = view.layoutOf(t), u = l.needMm / 280, html = renderToStaticMarkup(createElement(Rig, { at: l, width: l.needMm, u, senses: { planet: 1 } })), [, x, y] = html.match(/data-badge="P"[^>]*><rect[^>]*><\/rect><text x="([^"]+)" y="([^"]+)"/)!, pin = view.pins(l, view.STILL)[0]!;
+      const radius = Math.max(l.planets[0]![0]!.rootMm * 0.72, 16 * u); expect(Math.hypot(Number(x) - pin[0], -Number(y) + 4.6 * u - pin[1])).toBeGreaterThan(radius + 12 * u);
+    }
+  });
+  it('says so when planets at the nearest places overlap in the picture, although equal steps would clear', () => {
+    // Sun 12, planets 12: 48 steps for 5 planets, so the smallest gap is 9 steps of 7.5 degrees: 24 sin(33.75) = 13.33, less than 14. Equal steps give 24 sin(36) = 14.11.
+    const tight = { sun: 12, planet: 12, ring: 36, moduleMm: 2.5, planets: 5 }; expect(solveTrain(tight, [at('ring', 0), at('sun', 1)]).diagnostics.map((d) => d.code)).toEqual(['planets-not-equally-spaced']);
+    expect(view.placesNote(view.layoutOf(tight))).toContain('Some of them overlap there.'); expect(view.placesNote(view.layoutOf({ ...START, planets: 5 }))).toBe('The picture puts them at the nearest places where the teeth fit.');
+  });
   it('everything stays inside the stage, and the smaller of two suns is in front', () => {
     for (const t of TRAINS) { const l = view.layoutOf(t); expect(l.needMm / 2).toBeGreaterThan(l.last.rimMm!); }
     const l = view.layoutDouble(DOUBLE), ids = view.gearsAt(l, view.STILL).map((g) => g.id); expect(ids).toEqual(['last', 'planet-C', 'first', 'planet-B']); expect(l.armMm).toBeCloseTo(70, 9); expect(l.needMm / 2).toBeGreaterThan(l.armMm + l.planets[0]![0]!.tipMm);
@@ -78,7 +117,7 @@ describe('the drawing', () => {
 describe('sentences', () => {
   it('says what holding one member does, and repeats the guess', () => {
     expect(view.holdSentence(held('ring', 'sun', 350), 'ring', 'sun', 'reversed')).toBe('The arm turns anticlockwise at 100.0 rev/min. Compared with the sun, it turns slower, the same way. You guessed: the opposite way.');
-    expect(view.holdSentence(held('arm', 'sun', 350), 'arm', 'sun', null)).toBe('The ring turns clockwise at 140.0 rev/min. Compared with the sun, it turns the opposite way and slower than the sun.');
+    expect(view.holdSentence(held('arm', 'sun', 350), 'arm', 'sun', null)).toBe('The ring turns clockwise at 140.0 rev/min. Compared with the sun, it turns the opposite way and slower.');
     expect(view.holdSentence(held('ring', 'arm', -100), 'ring', 'arm', null)).toContain('The sun turns clockwise at 350.0 rev/min. Compared with the arm, it turns faster, the same way.');
     expect(view.holdSentence(held('ring', 'sun', 0), 'ring', 'sun', null)).toBe('Nothing turns, because the sun is at rest and the ring is held.');
     expect(view.recordRow(held('sun', 'ring', 140), 'sun', 'ring')).toEqual(['Sun', 'Ring +140.0', 'Arm +100.0', '0.7143']);
@@ -90,6 +129,13 @@ describe('sentences', () => {
     const locked = [at('sun', 120), { kind: 'lock', member: 'sun', with: 'arm' } as const]; expect(view.checkXY(row, locked, 0, 120).right).toBe(true); expect(view.checkXY(row, locked, 120, 0).text).toContain('locked together');
     const pair = view.rowOneOf(DOUBLE), d = content.double.W4; expect(view.checkXY(pair, [at('A', 0), at('arm', 270)], d.x, d.y).right).toBe(true); expect(view.checkXY(pair, [at('A', 0), at('arm', 270)], 270, 270).right).toBe(false);
   });
+  it('x and y: rounding to one decimal is accepted, a wrong method is not, however small the change it makes', () => {
+    const row = view.rowOneOf(START);
+    for (const cs of [[at('sun', 0), at('ring', 255)], [at('ring', 0), at('sun', 100)], [at('sun', 733), at('ring', -91)]]) { const d = dataOf(solveTrain(START, cs)), one = (w: number) => Number(rpm(w).toFixed(1)); expect(view.checkXY(row, cs, one(d.tableX_rad_s), one(d.tableY_rad_s)).right).toBe(true); }
+    expect(view.checkXY(row, [at('sun', 2000), at('arm', 3)], 2000, 3).right).toBe(false); // x taken as the sun's own speed, not as seen from the arm
+    expect(view.checkXY(row, [at('sun', 2000), { kind: 'lock', member: 'sun', with: 'ring' }], 2, 1998).right).toBe(false); // a lock needs x = 0
+    expect(view.checkXY(row, [at('sun', 2000), { kind: 'lock', member: 'sun', with: 'ring' }], 0, 2000).right).toBe(true);
+  });
   it('row 1 sums and the one-line check', () => { expect(view.rowOneSums(START)).toEqual(['Planet: −24 / 18', 'Ring: −24 / 60']); expect(view.rowOneSums(DOUBLE)[1]).toBe('Sun D: +40 / 30 × 25 / 45'); expect(view.oneLine(START, dataOf(solveTrain(START, [at('sun', 350), at('ring', -70)])))).toBe('24 × (+350.0) + 60 × (−70.0) = 84 × (+50.0)'); });
   it('torques: slower output, faster output, a torque against the motion, and no torque', () => {
     const say = (h: 'sun' | 'ring' | 'arm', d: 'sun' | 'ring' | 'arm', n: number, T: number, g: 'larger' | null = null) => view.torqueSentence(dataOf(view.torquesOf(START, h, d, n, T)), d, g);
@@ -97,5 +143,6 @@ describe('sentences', () => {
     expect(say('sun', 'arm', 100, 40)).toBe('The ring delivers 28.57 N m. This is only 0.7143 of the input torque, because the ring turns 1.40 times faster. The sun must be held with 11.43 N m, clockwise.');
     expect(say('ring', 'sun', 350, -30)).toContain('This torque acts against the turning of the sun'); expect(say('ring', 'sun', 350, 0)).toBe('Without an input torque, every torque is zero.');
     expect(view.torqueRows(dataOf(view.torquesOf(START, 'ring', 'sun', 350, 30))).map((r) => r[0])).toEqual(['Sun (input)', 'Ring (held)', 'Arm (output)']);
+    expect(view.torqueRows(dataOf(view.torquesOf(START, 'ring', 'sun', 350, -30))).map((r) => r[0])).toEqual(['Sun (output)', 'Ring (held)', 'Arm (input)']); // the sun takes power out
   });
 });

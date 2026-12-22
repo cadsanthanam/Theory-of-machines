@@ -18,7 +18,7 @@ test('G06 Overview, Concepts and Recap: question, objectives, eight ideas with a
   await expect(page.locator('[data-concept=torque] [data-turn]')).toHaveCount(3);
   await open(page, 'summary');
   await expect(page.getByRole('region', { name: 'Table of formulas' }).locator('tbody tr')).toHaveCount(7);
-  await page.getByText('Which member do you hold to reverse the direction?').click(); await expect(page.getByText('Then the planets are idlers')).toBeVisible();
+  await page.getByText('which member do you hold to reverse the direction?').click(); await expect(page.getByText('Then the planets are idlers')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -48,5 +48,5 @@ test('G06 Assessment: eight questions, feedback names the slip, and no answer or
 test('G06 no written section overflows at 320 px', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const section of ['intro', 'concepts', 'solve', 'assessment', 'summary']) { await open(page, section); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), section).toBeLessThanOrEqual(0); }
+  for (const section of ['intro', 'concepts', 'solve', 'assessment', 'summary']) { await open(page, section); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), section).toBeLessThanOrEqual(0); expect(await page.locator('.gear-scroll').evaluateAll((all) => all.map((e) => e.scrollWidth - e.clientWidth).filter((x) => x > 0)), section + ' tables').toEqual([]); }
 });

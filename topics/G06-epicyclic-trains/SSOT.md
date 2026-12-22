@@ -69,11 +69,12 @@ Additions to the planned results: `rowOne`, `speedLine` (three signed points), a
 | Status | Code | When |
 |---|---|---|
 | `invalid-input` | `teeth-not-integer`, `teeth-out-of-range`, `module-not-positive`, `speed-not-finite` | as named |
+| `invalid-input` | `lock-needs-two-members` | as named |
 | `invalid-input` | `condition-unknown`, `member-unknown`, `layout-unknown`, `planet-count-out-of-range`, `torque-not-finite` | **new here** |
 | `infeasible` | `ring-teeth-mismatch`, `conditions-conflict` | as named |
 | `infeasible` | `centre-distance-mismatch` | **new here** for two suns that are not on one centre; G05's code |
 | `underdetermined` | `needs-two-conditions` | fewer than two independent conditions |
-| `unsupported` | `lock-needs-two-members`, `torque-needs-one-held-member` | as named |
+| `unsupported` | `torque-needs-one-held-member` | as named |
 | `valid`, with a note | `locked-train`, `redundant-condition`, `unit-train-value`, `planets-not-equally-spaced`, `planets-overlap` | as named |
 
 ### 2.6 Run contract (master S2)
@@ -86,7 +87,7 @@ Learner text is in `lesson.ts`, `content.ts` and `view.ts` with `TryEpicyclic.ts
 
 ### 3.1 Overview, Concepts, Recap
 
-C1 parts and two freedoms; C2 seen from the arm; C3 the three-row table; C4 the one-line equation as a check; C5 hold each member, with speed lines; C6 which teeth and planets fit; C7 double planet and locked train; C8 torques (draft). Each has a quick check whose replies name the slip. Recap: ideas, formulas with conditions, the four wrong ideas, limits, one recall question per objective.
+C1 parts and two freedoms; C2 seen from the arm; C3 the three-row table; C4 the one-line equation as a check; C5 hold each member of a train of sun, planets and ring, with speed lines (with two suns a held sun can reverse the direction); C6 which teeth and planets fit; C7 double planet and locked train; C8 torques (draft). Each has a quick check whose replies name the slip. Recap: ideas, formulas with conditions, the four wrong ideas, limits, one recall question per objective.
 
 ### 3.2 Experiment
 
@@ -101,8 +102,10 @@ End view with a turning arm; paused at entry; 20 times slower than real speed. P
 | State | Learner sentence |
 |---|---|
 | Entry not usable, or ring that does not fit | A sentence with the range or the needed ring; the previous train stays and is labelled previous |
-| Planets not equally spaced | The model's sentence; the picture puts them at the nearest places where the teeth fit, and says so |
+| Planets not equally spaced, in any activity | The model's sentence; the picture puts them at the nearest places where the teeth fit, and says so; it also says when some of them overlap there |
 | One condition; conflict; lock; equal suns | The model's sentence |
+| x and y typed | Accepted when each is right to one decimal; nothing wider, because a wrong method can change a speed by very little |
+| A value below the last printed digit | Two significant figures, so that a member that turns is never printed as 0.0 |
 | Torque asked at zero speed | "Nothing turns at this speed, so the power balance gives no torque." |
 
 ### 3.3 Solved problems
@@ -181,4 +184,4 @@ Codes without a chapter fixture have their own tests in `tests/model.test.ts`. N
 
 Open for faculty: FG-6 (are torques taught, and with which sign convention; which method is primary; the bevel differential; how many double-planet layouts), FG-1 (symbols), FG-9 and FG-10 (all numbers and sentences), FG-14 (rounding), FG-15 (the wrong ideas). Open for the owner: OG-10 (torques as a draft third activity), OG-2 (no station), OG-6 (topic order), OG-9 (student test), and admission of G06 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; two layouts, conditions with locks, planet rules, draft torques; preview build of six sections.
+**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; two layouts, conditions with locks, planet rules, draft torques; preview build of six sections. Same day, after an independent development review (not a source or faculty review): no number of the model or of the answer key changed; x and y are checked to one decimal; small values, narrow tables, labels, conditions of the rules, draft marks and slips repaired.
