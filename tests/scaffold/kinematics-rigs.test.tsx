@@ -1,21 +1,22 @@
 // The two rigs shared by the Chapter 2 topics (src/shared/kinematics): they draw the pose and sizes they are given and solve nothing, and each
 // topic's thin wrapper passes its own preset. Markup is read as text; no browser.
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReactElement } from 'react';
 import { FourBarRig } from '../../src/shared/kinematics/FourBarRig';
 import { ShaperRig } from '../../src/shared/kinematics/ShaperRig';
 import { Rig as Rig1 } from '../../topics/K01-relative-velocity-four-bar/Rig';
-import { PRESET as PRESET1, STAGE as STAGE1, SCALE_BAR_AT as BAR1, poseAt } from '../../topics/K01-relative-velocity-four-bar/view';
+import { DEG as DEG1, FRAME_MM as FRAME1, PRESET as PRESET1, SLOW as SLOW1, STAGE as STAGE1, SCALE_BAR_AT as BAR1, poseAt } from '../../topics/K01-relative-velocity-four-bar/view';
 import { Rig as Rig3 } from '../../topics/K03-compound-linkage-velocity/Rig';
 import { PRESET as SHAPER } from '../../topics/K03-compound-linkage-velocity/model';
-import { at as velocities3 } from '../../topics/K03-compound-linkage-velocity/view';
+import { RAIL_MM as RAIL3, at as velocities3 } from '../../topics/K03-compound-linkage-velocity/view';
 import { Rig as Rig4 } from '../../topics/K04-instantaneous-centres/Rig';
-import { FOUR, FOUR_STAGE, fourPose } from '../../topics/K04-instantaneous-centres/view';
+import { DEG as DEG4, FOUR, FOUR_STAGE, fourPose } from '../../topics/K04-instantaneous-centres/view';
 import { Rig as Rig5 } from '../../topics/K05-four-bar-acceleration/Rig';
-import { PRESET as PRESET5, STAGE as STAGE5, SCALE_BAR_AT as BAR5, poseAt as poseAt5 } from '../../topics/K05-four-bar-acceleration/view';
+import { DEG as DEG5, FRAME_MM as FRAME5, PRESET as PRESET5, SLOW as SLOW5, STAGE as STAGE5, SCALE_BAR_AT as BAR5, poseAt as poseAt5 } from '../../topics/K05-four-bar-acceleration/view';
 import { Rig as Rig7 } from '../../topics/K07-coriolis-acceleration/Rig';
-import { at3 as accelerations7 } from '../../topics/K07-coriolis-acceleration/view';
+import { RAIL_MM as RAIL7, at3 as accelerations7 } from '../../topics/K07-coriolis-acceleration/view';
 
 const svg = (el: ReactElement) => renderToStaticMarkup(<svg>{el}</svg>);
 const count = (markup: string, piece: string) => markup.split(piece).length - 1;
@@ -67,6 +68,13 @@ describe('four-bar wrappers of K01, K04 and K05', () => {
     expect(STAGE5).toEqual(STAGE1);
     expect(BAR5).toEqual(BAR1);
   });
+  it('the constants K04 and K05 hold as their own copies equal the ones of K01', () => {
+    expect(DEG4).toBe(DEG1);
+    expect(DEG5).toBe(DEG1);
+    expect(SLOW5).toBe(SLOW1);
+    expect(FRAME5).toBe(FRAME1);
+    expect(FRAME5).toBe(PRESET5[3]);
+  });
   it('each wrapper is the shared rig with its topic preset, at every tenth degree', () => {
     for (let deg = 0; deg < 360; deg += 10) {
       const pose = poseAt(deg)!;
@@ -113,6 +121,7 @@ describe('shared shaper rig', () => {
 });
 
 describe('shaper wrappers of K03 and K07', () => {
+  it('the two topics hold the same rail ends', () => { expect([...RAIL7]).toEqual([...RAIL3]); });
   it('each wrapper is the shared rig with the shaper preset and the model pose in mm, at every tenth degree', () => {
     const mm = (p: readonly [number, number]) => [p[0] * 1000, p[1] * 1000] as const;
     for (let deg = 0; deg <= 360; deg += 10) {
@@ -126,5 +135,33 @@ describe('shaper wrappers of K03 and K07', () => {
   it('draw nothing where the model has no valid pose', () => {
     expect(svg(<Rig3 v={{ status: 'invalid-input', message: 'x' }} u={1} />)).toBe('<svg></svg>');
     expect(svg(<Rig7 a={{ status: 'invalid-input', message: 'x' }} u={1} />)).toBe('<svg></svg>');
+  });
+});
+
+// Every line, radius, offset and label of the two shared rigs, at fixed poses typed here (no model). Five topics draw with these files, so a change to either
+// must be meant: if one of these fails after an intended change to a shared rig, look at K01, K03, K04, K05 and K07 in the browser and then replace the value.
+describe('the drawing of each shared rig is pinned', () => {
+  const sha = (el: ReactElement) => createHash('sha256').update(svg(el)).digest('hex');
+  const four = { A: [12, 34] as const, B: [70, 55] as const }, low = { A: [-20.5, -22] as const, B: [61, 48.25] as const };
+  const up = { B: [60, 280] as const, P: [40, 170] as const, R: [300, 190] as const, e: [0.6, 0.8] as const };
+  const left = { B: [-56, 192] as const, P: [-50.4, 172.8] as const, R: [210, 180] as const, e: [-0.28, 0.96] as const };
+  const near = { B: [60, 80] as const, P: [108, 144] as const, R: [330, 180] as const, e: [0.6, 0.8] as const };
+  it('four-bar rig: plain, with handle and a hinted rod at another scale, and crank only', () => {
+    expect(sha(<FourBarRig pose={four} crankMm={36.5} frameMm={91} u={1} />)).toBe('0fc6c84447e64b9b9d26324b9ec5d82c2712dac9ab55d36292355d5e437545d1');
+    expect(sha(<FourBarRig pose={low} crankMm={30} frameMm={80} u={0.7} handle highlight="rod" />)).toBe('e639b3e16daaf4e9d09482ba8cbb9a8e9ea04f77add6c6b4d1fb16faea132a8f');
+    expect(sha(<FourBarRig pose={four} crankMm={30} frameMm={80} u={1.3} handle crankOnly />)).toBe('247fe68ccd7169c130f89fdd2f46cafb6355256f46622d593061405e15b402f5');
+  });
+  it('shaper rig: lever to the right, lever to the left with the handle, and the pin nearer the pivot than the rod pin', () => {
+    expect(sha(<ShaperRig pose={up} dMm={210} rMm={90} LMm={190} railMm={[150, 380]} u={1} />)).toBe('f8d690c38bacbfee030fd640ff654523300a6e7ffcca362f3570ae23c61fed7a');
+    expect(sha(<ShaperRig pose={left} dMm={200} rMm={100} LMm={180} railMm={[170, 360]} u={0.7} handle />)).toBe('503cc5c7b7183545d769a62596edcda7b761f76f5221647bdd81e837ac90cef8');
+    expect(sha(<ShaperRig pose={near} dMm={200} rMm={100} LMm={180} railMm={[170, 360]} u={1.3} handle />)).toBe('dcb6114bb9dd669e556977be92a824039ede320458b077d11ab9f17d91efc2a9');
+  });
+  it('shaper rig, in words: the block is turned to lie along the slot, the slot stops 14 mm short of the lever end, and the name of P sits on the side the lever leans from', () => {
+    const right = svg(<ShaperRig pose={up} dMm={210} rMm={90} LMm={190} railMm={[150, 380]} u={1} />), leaning = svg(<ShaperRig pose={left} dMm={200} rMm={100} LMm={180} railMm={[170, 360]} u={1} />);
+    expect(right).toContain(`transform="rotate(${(Math.atan2(-280, 60) * 180) / Math.PI} 60 -280)"`);
+    const reach = Math.hypot(60, 280) + 28;
+    expect(right).toContain(`x1="36" y1="-48" x2="${0.6 * (reach - 14)}" y2="${-0.8 * (reach - 14)}" stroke="var(--stage)" stroke-width="4"`);
+    expect(right).toContain('<text x="54" y="-152"'); // P at (40, -170): 14 to the right, 18 below
+    expect(leaning).toContain(`<text x="${-50.4 - 14}" y="${-172.8 + 18}"`); // lever to the left: 14 to the left
   });
 });
