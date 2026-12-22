@@ -1,0 +1,288 @@
+====================================================================================================
+F01 Friction and inclined plane
+[F01 preset] crate 40 kg (W = 392.40 N) on a ramp at 20 deg, mu_s = 0.3, mu_k = 0.25; friction angle 16.699 deg; angle of repose 16.699 deg
+    no applied force: N = 368.735 N, friction needed = 134.209 N, limit mu_s N = 110.621 N -> slides down the plane
+    [preset] force at 0 deg above the plane to start it up the plane: 244.829 N (resolved balance 244.829 N), N = 368.735 N, mu N = 110.621 N
+    [preset] force at 0 deg above the plane to keep it from sliding down: 23.588 N (resolved balance 23.588 N), N = 368.735 N, mu N = 110.621 N
+    least force to start it up: 234.504 N at 16.699 deg above the plane (search: 234.504 N at 16.699 deg)
+    horizontal force to start it up: 292.478 N (resolved balance 292.478 N)
+    released: slides down at 1.0506 m/s2; after 2 m the speed is 2.0500 m/s by work and energy, 2.0500 m/s by time stepping (1.9512 s)
+    pulled straight off the plane (90 deg): contact is lost at W cos(alpha) = 368.735 N
+    same crate at 15 deg, no applied force: N = 379.029 N, friction acting = 101.561 N, limit = 113.709 N -> at rest, friction holds
+    same crate at 10 deg, no applied force: N = 386.439 N, friction acting = 68.140 N, limit = 115.932 N -> at rest, friction holds
+    [preset at 15 deg] force at 0 deg above the plane to start it up the plane: 215.269 N (resolved balance 215.269 N), N = 379.029 N, mu N = 113.709 N
+    [preset at 15 deg] force at 0 deg above the plane to keep it from sliding down: -12.148 N (resolved balance -12.148 N), N = 379.029 N, mu N = 113.709 N
+-- F01 solved and practice cases
+[F01-W2] 60 kg, ramp 12 deg, mu = 0.25 (friction angle 14.036 deg), rope at 25 deg above the plane; W = 588.60 N
+    [F01-W2 rope] force at 25 deg above the plane to start it up the plane: 263.163 N (resolved balance 263.163 N), N = 464.520 N, mu N = 116.130 N
+    [F01-W2 rope] force at 25 deg above the plane to keep it from sliding down: -26.925 N (resolved balance -26.925 N), N = 587.117 N, mu N = 146.779 N
+    [F01-W2 along the plane] force at 0 deg above the plane to start it up the plane: 266.311 N (resolved balance 266.311 N), N = 575.738 N, mu N = 143.934 N
+    [F01-W2 along the plane] force at 0 deg above the plane to keep it from sliding down: -21.558 N (resolved balance -21.558 N), N = 575.738 N, mu N = 143.934 N
+    least force 258.360 N at 14.036 deg (search 258.360 N at 14.036 deg)
+[F01-P1] 25 kg, plane 35 deg, mu = 0.4 (friction angle 21.801 deg); W = 245.25 N
+    [F01-P1 along the plane] force at 0 deg above the plane to start it up the plane: 221.028 N (resolved balance 221.028 N), N = 200.897 N, mu N = 80.359 N
+    [F01-P1 along the plane] force at 0 deg above the plane to keep it from sliding down: 60.311 N (resolved balance 60.311 N), N = 200.897 N, mu N = 80.359 N
+    horizontal force to start it up 374.801 N; horizontal force that just holds it 57.517 N (resolved balance 374.801, 57.517)
+[F01-P2] 15 kg, plane 10 deg, mu_s = 0.35, mu_k = 0.3; W = 147.15 N, W sin = 25.552 N
+    push of 0 N up the plane: N = 144.914 N, friction needed +25.552 N (up-slope positive), limit 50.720 N -> at rest, friction holds; friction acting +25.552 N, acceleration +0.0000 m/s2
+    push of 20 N up the plane: N = 144.914 N, friction needed +5.552 N (up-slope positive), limit 50.720 N -> at rest, friction holds; friction acting +5.552 N, acceleration +0.0000 m/s2
+    push of 90 N up the plane: N = 144.914 N, friction needed -64.448 N (up-slope positive), limit 50.720 N -> slides up the plane; friction acting -43.474 N, acceleration +1.3982 m/s2
+    [F01-P2] force at 0 deg above the plane to start it up the plane: 76.272 N (resolved balance 76.272 N), N = 144.914 N, mu N = 50.720 N
+    [F01-P2] force at 0 deg above the plane to keep it from sliding down: -25.168 N (resolved balance -25.168 N), N = 144.914 N, mu N = 50.720 N
+-- F01 starter hand-check (10 kg, 30 deg, g = 9.81)
+    N = 84.957 N (starter 84.957); down-slope part of the weight = 49.050 N (starter 49.05); least mu_s to stay = tan 30 = 0.57735 (starter 0.57735)
+====================================================================================================
+F02 Power screws and screw jack
+[F02 preset] square thread, outside dia 30 mm, pitch 6 mm -> mean dia 27 mm
+[F02 preset, single start] W = 8000 N, mean dia 27 mm, lead 6 mm, mu = 0.15
+    lead angle 4.046 deg, friction angle 8.531 deg -> self-locking (the load stays)
+    thread torque to raise 24.095 N.m (force balance 24.095, work balance 24.095)
+    thread torque to lower 8.471 N.m (force balance 8.471, work balance 8.471)
+    efficiency of the thread alone 31.71 % (work ratio 31.71 %)
+    collar: mu_c = 0.12, friction radius 20 mm -> collar torque 19.200 N.m; total to raise 43.295 N.m, total to lower 27.671 N.m; overall efficiency 17.65 %
+    force at the end of a 400 mm handle: raise 108.24 N, lower 69.18 N
+[F02 preset, two starts] W = 8000 N, mean dia 27 mm, lead 12 mm, mu = 0.15
+    lead angle 8.052 deg, friction angle 8.531 deg -> self-locking (the load stays)
+    thread torque to raise 32.161 N.m (force balance 32.161, work balance 32.161)
+    thread torque to lower 0.902 N.m (force balance 0.902, work balance 0.902)
+    efficiency of the thread alone 47.51 % (work ratio 47.51 %)
+    collar: mu_c = 0.12, friction radius 20 mm -> collar torque 19.200 N.m; total to raise 51.361 N.m, total to lower 20.102 N.m; overall efficiency 29.75 %
+    force at the end of a 400 mm handle: raise 128.40 N, lower 50.25 N
+[F02 preset, three starts] W = 8000 N, mean dia 27 mm, lead 18 mm, mu = 0.15
+    lead angle 11.981 deg, friction angle 8.531 deg -> overhauling (the load runs down)
+    thread torque to raise 40.404 N.m (force balance 40.404, work balance 40.404)
+    torque needed to hold the load back while lowering 6.511 N.m (force balance 6.511, work balance 6.511)
+    efficiency of the thread alone 56.72 % (work ratio 56.72 %)
+    collar: mu_c = 0.12, friction radius 20 mm -> collar torque 19.200 N.m; total to raise 59.604 N.m, total to lower 12.689 N.m; overall efficiency 38.45 %
+    force at the end of a 400 mm handle: raise 149.01 N, lower 31.72 N
+    mu = 0.15: best thread efficiency 74.16 % at a lead angle of 40.735 deg (search 74.16 % at 40.735 deg)
+    mu = 0.15: efficiency when the lead angle equals the friction angle 48.875 % = (1 - mu^2)/2 = 48.875 %
+-- F02 solved and practice cases
+[F02-P1] W = 25000 N, mean dia 46 mm, lead 16 mm, mu = 0.12
+    lead angle 6.318 deg, friction angle 6.843 deg -> self-locking (the load stays)
+    thread torque to raise 134.448 N.m (force balance 134.448, work balance 134.448)
+    thread torque to lower 5.268 N.m (force balance 5.268, work balance 5.268)
+    efficiency of the thread alone 47.35 % (work ratio 47.35 %)
+    collar: mu_c = 0.1, friction radius 30 mm -> collar torque 75.000 N.m; total to raise 209.448 N.m, total to lower 80.268 N.m; overall efficiency 30.40 %
+    force at the end of a 600 mm handle: raise 349.08 N, lower 133.78 N
+[F02-P2] W = 5000 N, mean dia 40 mm, lead 20 mm, mu = 0.1
+    lead angle 9.043 deg, friction angle 5.711 deg -> overhauling (the load runs down)
+    thread torque to raise 26.335 N.m (force balance 26.335, work balance 26.335)
+    torque needed to hold the load back while lowering 5.823 N.m (force balance 5.823, work balance 5.823)
+    efficiency of the thread alone 60.44 % (work ratio 60.44 %)
+-- F02 starter hand-check (W 1000 N, dm 0.04 m, mu 0.1, tan(lambda) 0.05)
+    raise 3.015075 N.m (starter 3.015075), lower 0.995025 N.m (starter 0.995025); force balance 3.015075, 0.995025
+====================================================================================================
+F03 Pivot and collar bearings
+[F03 preset collar] W = 12000 N, mu = 0.05, inner radius 30 mm, outer radius 60 mm, 240 rev/min (25.1327 rad/s)
+    uniform pressure: friction radius 46.6667 mm, torque 28.0000 N.m (integration 28.0000), power lost 703.72 W; pressure 1.4147 MPa everywhere
+    uniform wear: friction radius 45.0000 mm, torque 27.0000 N.m (integration 27.0000), power lost 678.58 W; pressure 2.1221 MPa at the inner edge, 1.0610 MPa at the outer edge
+    uniform pressure gives 3.704 % more torque than uniform wear (ratio 1.03704)
+[F03 preset, solid pivot of the same outer radius] W = 12000 N, mu = 0.05, inner radius 0 mm, outer radius 60 mm, 240 rev/min (25.1327 rad/s)
+    uniform pressure: friction radius 40.0000 mm, torque 24.0000 N.m (integration 24.0000), power lost 603.19 W; pressure 1.0610 MPa everywhere
+    uniform wear: friction radius 30.0000 mm, torque 18.0000 N.m (integration 18.0000), power lost 452.39 W; pressure without limit at the centre, 0.5305 MPa at the outer edge
+    uniform pressure gives 33.333 % more torque than uniform wear (ratio 1.33333)
+[F03 preset, narrow ring 55 to 60 mm] W = 12000 N, mu = 0.05, inner radius 55 mm, outer radius 60 mm, 240 rev/min (25.1327 rad/s)
+    uniform pressure: friction radius 57.5362 mm, torque 34.5217 N.m (integration 34.5217), power lost 867.63 W; pressure 6.6430 MPa everywhere
+    uniform wear: friction radius 57.5000 mm, torque 34.5000 N.m (integration 34.5000), power lost 867.08 W; pressure 6.9449 MPa at the inner edge, 6.3662 MPa at the outer edge
+    uniform pressure gives 0.063 % more torque than uniform wear (ratio 1.00063)
+-- F03 solved and practice cases
+[F03-W2 solid flat pivot, 100 mm shaft] W = 20000 N, mu = 0.06, inner radius 0 mm, outer radius 50 mm, 150 rev/min (15.7080 rad/s)
+    uniform pressure: friction radius 33.3333 mm, torque 40.0000 N.m (integration 40.0000), power lost 628.32 W; pressure 2.5465 MPa everywhere
+    uniform wear: friction radius 25.0000 mm, torque 30.0000 N.m (integration 30.0000), power lost 471.24 W; pressure without limit at the centre, 1.2732 MPa at the outer edge
+    uniform pressure gives 33.333 % more torque than uniform wear (ratio 1.33333)
+[F03-P1 multi-collar] bearing area of one collar 10367.26 mm2, load one collar may take at 0.4 MPa = 4146.9 N, collars needed 7.234 -> 8; pressure with 8 collars 0.3617 MPa
+[F03-P1 torque (the same for any number of collars; pressures for 8)] W = 30000 N, mu = 0.04, inner radius 40 mm, outer radius 70 mm, 120 rev/min (12.5664 rad/s)
+    uniform pressure: friction radius 56.3636 mm, torque 67.6364 N.m (integration 67.6364), power lost 849.94 W; pressure 0.3617 MPa everywhere
+    uniform wear: friction radius 55.0000 mm, torque 66.0000 N.m (integration 66.0000), power lost 829.38 W; pressure 0.4974 MPa at the inner edge, 0.2842 MPa at the outer edge
+    uniform pressure gives 2.479 % more torque than uniform wear (ratio 1.02479)
+[F03-P2] W = 9000 N, mu = 0.05, inner radius 45 mm, outer radius 75 mm, 300 rev/min (31.4159 rad/s)
+    uniform pressure: friction radius 61.2500 mm, torque 27.5625 N.m (integration 27.5625), power lost 865.90 W; pressure 0.7958 MPa everywhere
+    uniform wear: friction radius 60.0000 mm, torque 27.0000 N.m (integration 27.0000), power lost 848.23 W; pressure 1.0610 MPa at the inner edge, 0.6366 MPa at the outer edge
+    uniform pressure gives 2.083 % more torque than uniform wear (ratio 1.02083)
+-- F03 starter hand-check (ri 0.02, ro 0.04 m, W 1000 N, mu 0.1)
+    uniform wear 3.000000 N.m (starter 3), uniform pressure 3.111111 N.m (starter 3.111111)
+        by integration (uniform wear): 3.000000 N.m
+        by integration (uniform pressure): 3.111111 N.m
+====================================================================================================
+F04 Friction clutches
+[F04 preset] single-plate clutch, 2 pairs of rubbing surfaces, W = 3200 N, mu = 0.3, radii 80 and 120 mm
+    uniform wear: friction radius 100.0000 mm, torque 192.0000 N.m (integration 192.0000); pressure 0.1592 MPa inner, 0.1061 MPa outer; power at 2400 rev/min 48.255 kW
+    uniform pressure: friction radius 101.3333 mm, torque 194.5600 N.m (integration 194.5600); pressure 0.1273 MPa inner, 0.1273 MPa outer; power at 2400 rev/min 48.898 kW
+    one rubbing pair only, uniform wear: 96.0000 N.m; double the spring force: 384.0000 N.m
+-- F04 solved and practice cases
+[F04-W2 sizing] target 120 N.m, 2 pairs, mu = 0.3, pressure limit 0.1 MPa (uniform wear), outer = 1.5 x inner
+    inner radius 79.859 mm (bisection 79.859), outer 119.788 mm, axial force 2003.53 N; check torque 120.0000 N.m
+    rounded to 80 and 120 mm: axial force at the pressure limit 2010.62 N, torque 120.6372 N.m
+[F04-P1 multi-plate, 3 + 2 discs = 4 pairs] uniform wear: W = 1500 N, mu = 0.1, radii 60/90 mm -> torque 45.0000 N.m (integration 45.0000), inner-edge pressure 0.1326 MPa
+[F04-P1 multi-plate, 3 + 2 discs = 4 pairs] uniform pressure: W = 1500 N, mu = 0.1, radii 60/90 mm -> torque 45.6000 N.m (integration 45.6000), inner-edge pressure 0.1061 MPa
+[F04-P2 cone clutch] half-angle 12.5 deg, mean radius 100 mm, face width 50 mm -> radii 94.589 and 105.411 mm; W = 600 N, mu = 0.25
+    uniform wear: torque 69.3034 N.m (integration over the cone 69.3034); total normal force 2772.14 N = W / sin(beta) = 2772.14 N; slant length 50.000 mm
+    uniform pressure: torque 69.3710 N.m (integration over the cone 69.3710); total normal force 2772.14 N = W / sin(beta) = 2772.14 N; slant length 50.000 mm
+    flat single pair with the same W and mean radius: 15.0000 N.m; wedge gain 1/sin(beta) = 4.6202; friction angle 14.036 deg (half-angle 12.5 deg)
+    uniform wear: p r = 8823.982 N/m -> normal pressure 0.09329 MPa at the small end, 0.08371 MPa at the large end
+[F04-W3 slip] rotor 1: 0.5 kg.m2 at 150 rad/s; rotor 2: 1.5 kg.m2 at 0 rad/s; friction torque 120 N.m, no other torque
+    common speed 37.5000 rad/s (time stepping 37.5000); slip lasts 0.46875 s (time stepping 0.46875)
+    kinetic energy before 5625.00 J, after 1406.25 J; heat 4218.75 J (summed 4218.75), which is 75.00 % of the starting energy
+    driver held at 150 rad/s by its engine: slip lasts 1.87500 s; work put in 33750.00 J; energy given to rotor 2 16875.00 J; heat 16875.00 J (summed 16875.00)
+-- F04 starter hand-check (2 faces, W 1000 N, mu 0.3, Reff 0.05 m)
+    torque 30.000000 N.m (starter 30)
+====================================================================================================
+F05 Belt geometry and speed ratio
+[F05 preset open] open drive, pulleys 200 and 500 mm, centres 1200 mm
+    belt-line angle 7.1808 deg; wrap on the small pulley 165.638 deg (2.89094 rad), on the large pulley 194.362 deg (3.39225 rad) (construction 165.638, 194.362)
+    exact belt length 3.518332 m (construction 3.518332; each straight span 1.190588 m, out of square by 5.6e-17 m); short formula 3.518307 m, short by 0.025 mm (0.0007 %)
+[F05 preset crossed] crossed drive, pulleys 200 and 500 mm, centres 1200 mm
+    belt-line angle 16.9578 deg; wrap on the small pulley 213.916 deg (3.73353 rad), on the large pulley 213.916 deg (3.73353 rad) (construction 213.916, 213.916)
+    exact belt length 3.602384 m (construction 3.602384; each straight span 1.147824 m, out of square by 5.6e-17 m); short formula 3.601641 m, short by 0.743 mm (0.0206 %)
+    the crossed belt is 84.052 mm longer than the open belt and wraps the small pulley 48.277 deg more
+    [F05 preset] driver 900 rev/min: ideal 360.000 rev/min; with a 5 mm thick belt 365.347; with 3 % total slip 349.200 (thin belt), 354.386 (thick belt); belt speed on the thin-belt basis 9.4248 m/s
+    open drive: both pulleys turn the same way; crossed drive: opposite ways
+[F05 preset open, centres 600 mm] open drive, pulleys 200 and 500 mm, centres 600 mm
+    belt-line angle 14.4775 deg; wrap on the small pulley 151.045 deg (2.63623 rad), on the large pulley 208.955 deg (3.64695 rad) (construction 151.045, 208.955)
+    exact belt length 2.337257 m (construction 2.337257; each straight span 0.580948 m, out of square by 8.3e-17 m); short formula 2.337057 m, short by 0.199 mm (0.0085 %)
+[F05 preset open, centres 400 mm] open drive, pulleys 200 and 500 mm, centres 400 mm
+    belt-line angle 22.0243 deg; wrap on the small pulley 135.951 deg (2.37280 rad), on the large pulley 224.049 deg (3.91039 rad) (construction 135.951, 224.049)
+    exact belt length 1.956496 m (construction 1.956496; each straight span 0.370810 m, out of square by 8.3e-17 m); short formula 1.955807 m, short by 0.689 mm (0.0352 %)
+[F05 preset open, centres 360 mm] open drive, pulleys 200 and 500 mm, centres 360 mm
+    belt-line angle 24.6243 deg; wrap on the small pulley 130.751 deg (2.28204 rad), on the large pulley 229.249 deg (4.00114 rad) (construction 130.751, 229.249)
+    exact belt length 1.883013 m (construction 1.883013; each straight span 0.327261 m, out of square by 9.7e-17 m); short formula 1.882057 m, short by 0.955 mm (0.0507 %)
+[F05 preset crossed, centres 400 mm] crossed drive, pulleys 200 and 500 mm, centres 400 mm
+    belt-line angle 61.0450 deg; wrap on the small pulley 302.090 deg (5.27246 rad), on the large pulley 302.090 deg (5.27246 rad) (construction 302.090, 302.090)
+    exact belt length 2.232661 m (construction 2.232661; each straight span 0.193649 m, out of square by 1.4e-17 m); short formula 2.205807 m, short by 26.853 mm (1.2028 %)
+[F05 preset, centres 340 mm] crossed drive, pulleys 200 and 500 mm, centres 340 mm: the pulleys would overlap (centre distance must exceed 350 mm); no belt length is given
+-- F05 solved and practice cases
+[F05-P1 open] open drive, pulleys 150 and 450 mm, centres 900 mm
+    belt-line angle 9.5941 deg; wrap on the small pulley 160.812 deg (2.80670 rad), on the large pulley 199.188 deg (3.47649 rad) (construction 160.812, 199.188)
+    exact belt length 2.767536 m (construction 2.767536; each straight span 0.887412 m, out of square by 1.1e-16 m); short formula 2.767478 m, short by 0.058 mm (0.0021 %)
+    [F05-P1] driver 1440 rev/min: ideal 480.000 rev/min; with a 6 mm thick belt 492.632; with 2 % total slip 470.400 (thin belt), 482.779 (thick belt); belt speed on the thin-belt basis 11.3097 m/s
+[F05-P2 crossed] crossed drive, pulleys 300 and 600 mm, centres 1500 mm
+    belt-line angle 17.4576 deg; wrap on the small pulley 214.915 deg (3.75098 rad), on the large pulley 214.915 deg (3.75098 rad) (construction 214.915, 214.915)
+    exact belt length 4.549758 m (construction 4.549758; each straight span 1.430909 m, out of square by 1.1e-16 m); short formula 4.548717 m, short by 1.041 mm (0.0229 %)
+[F05-P2 open, for comparison] open drive, pulleys 300 and 600 mm, centres 1500 mm
+    belt-line angle 5.7392 deg; wrap on the small pulley 168.522 deg (2.94126 rad), on the large pulley 191.478 deg (3.34193 rad) (construction 168.522, 191.478)
+    exact belt length 4.428729 m (construction 4.428729; each straight span 1.492481 m, out of square by 1.9e-16 m); short formula 4.428717 m, short by 0.013 mm (0.0003 %)
+    [F05-P2] driver 240 rev/min: ideal 120.000 rev/min; with a 8 mm thick belt 121.579; with 4 % total slip 115.200 (thin belt), 116.716 (thick belt); belt speed on the thin-belt basis 3.7699 m/s
+-- F05 starter hand-check (equal radii 0.1 m, centres 0.5 m)
+    length 1.628319 m (starter 1.628319; construction 1.628319); wrap 3.141593 rad = pi (construction 3.141593)
+====================================================================================================
+F06 Belt tension and power
+[F06 preset, flat belt on the F05 open drive] mu (effective) = 0.30000, wrap 165.638 deg (2.89094 rad), belt 0.35 kg/m at 9.4248 m/s
+    ratio of the gripping tensions at the point of slipping 2.38043 (belt elements 2.38043); centrifugal tension 31.089 N
+    tight side at its limit 900.000 N -> slack side 396.112 N, pull on the rim 503.888 N, power 4749.03 W, initial tension 648.056 N
+    same case with the belt's mass ignored: slack side 378.083 N, power 4918.95 W (3.58 % too high)
+    most power 10186.78 W at 29.2770 m/s, where the centrifugal tension is Tmax/3 = 300.000 N (search 10186.78 W at 29.2770 m/s); no power at all at 50.7093 m/s
+        power at 5 m/s with the tight side at 900 N: 2584.21 W
+        power at 20 m/s with the tight side at 900 N: 8814.60 W
+        power at 40 m/s with the tight side at 900 N: 7886.75 W
+    part load 3000 W with the initial tension kept at 648.056 N: tight 807.211 N, slack 488.901 N, ratio of gripping tensions 1.69529, below the limit 2.38043 -> no slip
+    initial tension 648.056 N: the belt slips when the power reaches 4749.03 W (tight 900.000 N, slack 396.112 N)
+    initial tension 500.000 N: the belt slips when the power reaches 3609.39 W (tight 691.484 N, slack 308.516 N)
+    initial tension 400.000 N: the belt slips when the power reaches 2839.65 W (tight 550.648 N, slack 249.352 N)
+[F06 V-belt, groove angle 40 deg, same wrap, mass and limit] mu (effective) = 0.87714, wrap 165.638 deg (2.89094 rad), belt 0.35 kg/m at 9.4248 m/s
+    ratio of the gripping tensions at the point of slipping 12.62603 (belt elements 12.62603); centrifugal tension 31.089 N
+    tight side at its limit 900.000 N -> slack side 99.908 N, pull on the rim 800.092 N, power 7540.69 W, initial tension 499.954 N
+    same case with the belt's mass ignored: slack side 71.281 N, power 7810.49 W (3.58 % too high)
+    effective coefficient mu / sin(beta) = 0.87714
+-- F06 solved and practice cases
+[F06-P1] mu (effective) = 0.25000, wrap 160.000 deg (2.79253 rad), belt 0.5 kg/m at 15.0000 m/s
+    ratio of the gripping tensions at the point of slipping 2.00999 (belt elements 2.00999); centrifugal tension 112.500 N
+    to carry 7500 W the rim pull is 500.000 N -> least slack-side tension 607.552 N, tight side 1107.552 N, initial tension 857.552 N
+[F06-P2 V-belt, groove angle 38 deg] mu (effective) = 0.86003, wrap 150.000 deg (2.61799 rad), belt 0.4 kg/m at 20.0000 m/s
+    ratio of the gripping tensions at the point of slipping 9.50261 (belt elements 9.50261); centrifugal tension 160.000 N
+    tight side at its limit 1200.000 N -> slack side 269.444 N, pull on the rim 930.556 N, power 18611.13 W, initial tension 734.722 N
+    same case with the belt's mass ignored: slack side 126.281 N, power 21474.38 W (15.38 % too high)
+    belts needed for 40 kW: 2.149 -> 3
+-- F06 starter hand-check (mu 0.3, wrap pi, slack-side gripping tension 100 N, 10 m/s)
+    tight 256.633 N (starter 256.633; belt elements 256.633); power 1566.33 W (starter 1566.33)
+====================================================================================================
+F07 Brakes and dynamometers
+[F07 preset block brake] effort 180 N at 600 mm from the pivot, block at 240 mm, rubbing face 40 mm below the pivot, drum radius 160 mm, mu = 0.35
+    drum turning counter-clockwise: N = 477.876 N (vector moments 477.876), braking torque 26.7611 N.m; torque on the drum -26.7611 N.m (counter-clockwise positive)
+    drum turning clockwise: N = 425.197 N (vector moments 425.197), braking torque 23.8110 N.m; torque on the drum +23.8110 N.m (counter-clockwise positive)
+    counter-clockwise torque / clockwise torque = (b + mu c)/(b - mu c) = 1.1239
+    rubbing face level with the pivot (c = 0): N = 450.000 N, torque 25.2000 N.m for both directions
+    the brake grips by itself (no effort needed) when c reaches b / mu = 685.71 mm, counter-clockwise drum only
+        c = 200 mm, counter-clockwise: N = 635.29 N, torque 35.576 N.m (1.412 times the c = 0 value)
+        c = 400 mm, counter-clockwise: N = 1080.00 N, torque 60.480 N.m (2.400 times the c = 0 value)
+        c = 600 mm, counter-clockwise: N = 3600.00 N, torque 201.600 N.m (8.000 times the c = 0 value)
+[F07 preset band brake] effort 120 N at 500 mm, band end 100 mm from the pivot, other end on the pivot pin, drum radius 200 mm, wrap 225 deg, mu = 0.25
+    slack end on the lever (drum surface runs from the pin end toward the lever end): ratio 2.66912, tight 1601.470 N, slack 600.000 N, braking torque 200.2940 N.m (summed element friction 200.2940)
+    tight end on the lever (drum reversed): ratio 2.66912, tight 600.000 N, slack 224.793 N, braking torque 75.0413 N.m (summed element friction 75.0413)
+    effort for 150 N.m: slack end on the lever 89.868 N; tight end on the lever 239.868 N
+-- F07 solved and practice cases
+[F07-P1] braking torque 60 N.m, drum radius 150 mm, mu = 0.3, a/b/c = 750/300/50 mm, drum counter-clockwise: N = 1333.333 N, effort 506.667 N (check: torque from this effort 60.0000 N.m)
+[F07-P1] braking torque 60 N.m, drum radius 150 mm, mu = 0.3, a/b/c = 750/300/50 mm, drum clockwise: N = 1333.333 N, effort 560.000 N (check: torque from this effort 60.0000 N.m)
+[F07-P2 rope brake] dead weight 400 N, spring balance 35 N, drum 1200 mm, rope 20 mm, 250 rev/min: torque 222.650 N.m, power 5828.96 W (work per turn route 5828.96); ignoring the rope's thickness 5733.41 W
+    if the rope makes 1 turn(s) and is slipping, mu = ln(400/35) / wrap = 0.3877
+    if the rope makes 1.5 turn(s) and is slipping, mu = ln(400/35) / wrap = 0.2585
+-- F07 starter hand-check (tight 300 N, slack 100 N, r 0.2 m, 10 rad/s)
+    torque 40.000000 N.m (starter 40), power 400.000000 W (starter 400)
+====================================================================================================
+F08 Chain drives
+[F08 preset] pitch 15.875 mm, 17 and 38 teeth, driver 300 rev/min
+    pitch-circle diameters 86.395 and 192.239 mm (by the chord: 86.395, 192.239)
+    driven speed 134.211 rev/min, same direction of rotation; ratio of pitch diameters 2.22513 against ratio of teeth 2.23529
+    chain speed: greatest 1.35709, least 1.33398, mean 1.34937 m/s (numerical 1.35709, 1.33398, 1.34937); change 1.703 % of the greatest; the strand rises and falls 0.736 mm
+[F08 preset length] centres wanted 500 mm: length by the short formula 90.8468 pitches; chain treated as a belt on the pitch circles 90.9155 pitches; next even number 92
+    centre distance for 92 links: 509.204 mm by the short formula (quadratic 509.204), 508.656 mm treating the chain as a belt on the pitch circles; chain length 1.4605 m
+    change of chain speed with the number of teeth on the driver, 1 - cos(pi/z):
+        z=7: 9.903 %; z=9: 6.031 %; z=11: 4.051 %; z=13: 2.906 %; z=15: 2.185 %; z=17: 1.703 %; z=19: 1.364 %; z=21: 1.117 %; z=23: 0.931 %; z=25: 0.789 %; z=30: 0.548 %; z=40: 0.308 %
+        z = 21: 1.1169 %
+        z = 22: 1.0179 %
+        z = 23: 0.9314 %
+-- F08 solved and practice cases
+[F08-P1] pitch 19.05 mm, 21 and 57 teeth, driver 480 rev/min
+    pitch-circle diameters 127.816 and 345.812 mm (by the chord: 127.816, 345.812)
+    driven speed 176.842 rev/min, same direction of rotation; ratio of pitch diameters 2.70554 against ratio of teeth 2.71429
+    chain speed: greatest 3.21237, least 3.17649, mean 3.20040 m/s (numerical 3.21237, 3.17649, 3.20040); change 1.117 % of the greatest; the strand rises and falls 0.714 mm
+[F08-P1 length] centres wanted 760 mm: length by the short formula 119.6129 pitches; chain treated as a belt on the pitch circles 119.6657 pitches; next even number 120
+    centre distance for 120 links: 763.725 mm by the short formula (quadratic 763.725), 763.217 mm treating the chain as a belt on the pitch circles; chain length 2.2860 m
+[F08-P2 small driver] pitch 12.7 mm, 11 and 33 teeth, driver 600 rev/min
+    pitch-circle diameters 45.078 and 133.605 mm (by the chord: 45.078, 133.605)
+    driven speed 200.000 rev/min, same direction of rotation; ratio of pitch diameters 2.96386 against ratio of teeth 3.00000
+    chain speed: greatest 1.41617, least 1.35881, mean 1.39700 m/s (numerical 1.41617, 1.35881, 1.39700); change 4.051 % of the greatest; the strand rises and falls 0.913 mm
+[F08-P2 larger driver, same ratio] pitch 12.7 mm, 25 and 75 teeth, driver 600 rev/min
+    pitch-circle diameters 101.330 and 303.279 mm (by the chord: 101.330, 303.279)
+    driven speed 200.000 rev/min, same direction of rotation; ratio of pitch diameters 2.99299 against ratio of teeth 3.00000
+    chain speed: greatest 3.18337, least 3.15827, mean 3.17500 m/s (numerical 3.18337, 3.15827, 3.17500); change 0.789 % of the greatest; the strand rises and falls 0.400 mm
+-- F08 starter hand-check (pitch 0.0127 m, 20 teeth; 20 driving 40)
+    pitch radius 0.040592078 m (by the chord 0.040592078); the starter prints 0.040593, the value to six decimals is 0.040592; ratio 20/40 = 0.500000 (starter 0.5)
+====================================================================================================
+Largest relative disagreement between the two methods, per quantity
+    1.02e-15  F01 effort at the point of slipping (resolved balance vs friction-angle form)
+    2.42e-16  F01 least effort (search vs closed form)
+    5.61e-08  F01 angle of least effort (search vs friction angle)
+    2.47e-16  F01 horizontal effort (resolved balance vs W tan(alpha + phi))
+    2.50e-12  F01 speed after sliding (time stepping vs work and energy)
+    9.85e-16  F02 thread torque (force balance vs tan(phi +/- lambda))
+    3.45e-15  F02 thread torque (work balance over one turn vs force balance)
+    2.34e-16  F02 thread efficiency (work ratio vs tan(lambda)/tan(lambda + phi))
+    0.00e+00  F02 best efficiency (search vs (1 - sin phi)/(1 + sin phi))
+    5.28e-09  F02 lead angle of best efficiency (search vs 45 deg - phi/2)
+    5.03e-14  F03 bearing torque (integration of the pressure vs effective radius)
+    1.16e-13  F03 axial load recovered from the pressure (integration vs given)
+    3.20e-14  F04 plate clutch torque (integration vs effective radius)
+    0.00e+00  F04 clutch inner radius for a target torque (bisection vs cube root)
+    1.21e-14  F04 cone clutch torque (integration over the cone vs closed form)
+    9.19e-14  F04 cone normal force (integration vs W / sin(beta))
+    3.65e-12  F04 slip time (time stepping vs closed form)
+    1.61e-12  F04 common speed after slip (time stepping vs momentum balance)
+    1.49e-12  F04 heat in the slip (summed T x slip speed x dt vs energy balance)
+    0.00e+00  F04 heat in the slip (closed form vs kinetic energy lost)
+    2.01e-16  F05 belt length (tangent construction vs closed form)
+    2.22e-16  F05 angle of wrap (tangent construction vs closed form)
+    7.15e-11  F06 tension ratio at the point of slipping (belt elements vs exp(mu theta))
+    5.27e-09  F06 belt speed for most power (search vs sqrt(Tmax / 3m))
+    3.57e-16  F06 greatest power (search vs closed form)
+    2.52e-16  F06 power at slip for a given initial tension (2 x 2 solve vs closed form)
+    0.00e+00  F07 block brake normal force (vector moments vs lever formula)
+    0.00e+00  F07 block brake torque (vector moment about the drum centre vs mu N r)
+    2.31e-11  F07 band tension ratio (band elements vs exp(mu theta))
+    6.82e-13  F07 band brake torque (summed element friction vs (T1 - T2) r)
+    0.00e+00  F07 dynamometer power (work per turn x turns per second vs torque x angular speed)
+    2.17e-16  F08 pitch radius (bisection on the chord vs p / (2 sin(pi/z)))
+    6.69e-11  F08 greatest and least chain speed (finite differences vs closed form)
+    2.78e-16  F08 mean chain speed (distance per tooth over time per tooth vs z p n)
+    2.18e-16  F08 centre distance for a whole number of links (bisection vs quadratic formula)
+Largest of all: 5.61e-08
