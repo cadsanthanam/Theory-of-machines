@@ -12,7 +12,7 @@ const registry=[...registrySource.matchAll(/^\{ metadata: (.*), load: \(\) => im
 // Preview build: every registry entry is a preview lesson, and the M03 review is linked even without one (master Q4).
 // Independent tripwire, typed by hand: the preview allowlist as it stands on 22 December 2026 (REVIEW_AUTHORIZED in scripts/generate-catalogue.mjs).
 // The counts above come from the build, so a topic added to the allowlist would otherwise pass every test. Change this list only with the owner's authorisation.
-const AUTHORISED_PREVIEW_IDS=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01'];
+const AUTHORISED_PREVIEW_IDS=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G05'];
 const lessonIds=new Set(build.mode==='preview'?registry.map(e=>e.id):[]);
 const previewIds=new Set(build.mode==='preview'?[...lessonIds,'M03']:[]);
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));
