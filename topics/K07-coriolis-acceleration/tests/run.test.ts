@@ -28,8 +28,7 @@ describe('K07 shaper run outputs equal the direct model call exactly', () => {
       }
     }
   });
-  // Open for the owner: topic SSOT 5.1 prints 0.369 for K07-F5; the model and the independent reference give -0.369.
-  it('K07-F5: the Coriolis part at 150 degrees keeps the sign of the model, -0.369 (open for the owner)', async () => {
+  it('K07-F5: the Coriolis part at 150 degrees is -0.369, sign included', async () => {
     const q = shaperAccelerationRun.model.query(await shaperAccelerationRun.run(INPUT), (150 * Math.PI) / 180);
     expect(q.data!.coriolis).toBeCloseTo(-0.369, 3);
   });

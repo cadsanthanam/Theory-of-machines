@@ -21,7 +21,7 @@ export const shaperAccelerationRun = defineSweptRun({
     crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
     leverM: { label: 'distance from the lever pivot to the rod pin', unitSI: 'm', inMillimetres: true },
     rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
-    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omegaRadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
   },
   solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },
   coordinate: crankAngle,
@@ -42,7 +42,7 @@ export const armRun = defineSweptRun({
   upstream: [],
   conventionId: 'K-xy-ccw-v1',
   parameters: {
-    omegaRadS: { label: 'arm speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omegaRadS: { label: 'arm speed, anticlockwise positive', unitSI: 'rad/s' },
     slideMS: { label: 'sliding speed of the block, outward positive', unitSI: 'm/s' },
   },
   solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },

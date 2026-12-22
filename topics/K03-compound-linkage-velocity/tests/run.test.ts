@@ -17,20 +17,17 @@ const CHANGED = { centreDistanceM: 0.201, crankM: 0.101, leverM: 0.181, rodM: 0.
 describe('K03 run outputs equal the direct model call exactly', () => {
   ref.cases.forEach((c, i) => it(`reference case ${i + 1}, crank ${c.rig.rMm} mm at ${c.degrees} degrees and ${c.omega} rad/s`, async () => {
     const theta = (c.degrees * Math.PI) / 180, direct = velocitiesAt(c.rig, theta, c.omega);
-    // The model refuses a reversed crank today (K03-F19, open for the owner); the adapter then gives the same answer and no run.
-    if (direct.status !== 'valid') {
-      const checked = shaperVelocityRun.model.validate(metres(c.rig, c.omega));
-      expect(checked.ok ? '' : checked.diagnostics[0]!.message).toBe(direct.message);
-      return;
-    }
+    expect(direct.status).toBe('valid');
     const run = await shaperVelocityRun.run(metres(c.rig, c.omega));
     expect(shaperVelocityRun.model.query(run, theta)).toEqual({ status: 'valid', data: direct, diagnostics: [] });
   }));
-  it('at 720 crank angles', async () => {
-    const run = await shaperVelocityRun.run(INPUT);
-    for (let i = 0; i <= 720; i++) {
-      const theta = (i / 720) * 2 * Math.PI;
-      expect(shaperVelocityRun.model.query(run, theta).data).toEqual(velocitiesAt(PRESET, theta, Math.PI));
+  it('at 720 crank angles, both senses of the crank', async () => {
+    for (const w of [Math.PI, -Math.PI]) {
+      const run = await shaperVelocityRun.run({ ...INPUT, omegaRadS: w });
+      for (let i = 0; i <= 720; i++) {
+        const theta = (i / 720) * 2 * Math.PI, q = shaperVelocityRun.model.query(run, theta);
+        expect(q.status).toBe('valid'); expect(q.data).toEqual(velocitiesAt(PRESET, theta, w));
+      }
     }
   });
 });
@@ -70,7 +67,7 @@ describe('K03 refusals', () => {
     metres({ ...PRESET, rMm: 180 }, Math.PI),
     metres({ ...PRESET, rodMm: 100 }, Math.PI),
     metres(PRESET, 0.5),
-    metres(PRESET, -Math.PI),
+    metres(PRESET, -0.5),
     metres(PRESET, 0),
     ...Object.keys(INPUT).flatMap((key) => [NaN, Infinity, '1', undefined].map((value) => ({ ...INPUT, [key]: value }))),
     Object.fromEntries(Object.entries(INPUT).slice(1)),

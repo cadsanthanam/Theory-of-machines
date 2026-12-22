@@ -1,9 +1,9 @@
 import type { Lesson } from '../../src/shared/kinematics/Reading';
 export const lesson: Lesson = {
   id: 'K07',
-  question: 'Does sliding along a swinging lever add anything?',
+  question: 'When is there a Coriolis part?',
   intro:
-    'Follow a block sliding in a rotating slot. Compare it with a block fixed to the arm and with a block sliding while the arm stands still.',
+    'The Coriolis part is an extra acceleration that points across a slot. Follow a block sliding in a rotating slot. Compare it with a block fixed to the arm and with a block sliding while the arm stands still.',
   task: 'Trace the block first. Then look across the slot for the extra part of the acceleration.',
   prior: [
     ['K03', 'Resolve the pin velocity along and across the slot.'],

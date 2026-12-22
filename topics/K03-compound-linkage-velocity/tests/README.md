@@ -17,7 +17,7 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - Against `reference.json` and the hand closed forms: KM3 of topic SSOT 2.1, 1e-9 relative to the natural scale, with an absolute floor of 1e-12.
 - Against an SSOT print: within half a unit of the last printed digit. A printed 0 is an exact zero and gets the KM3 tolerance.
 - Marking uses each field's own tolerance from the topic SSOT (2 percent for a calculated answer, 5 percent for a measured one), or half a unit of the printed digit if that is larger.
-- Word limits on worked steps and on item prompts and slips are the limits each topic was built to. No SSOT clause sets them; the titles give the number.
+- Every sentence a learner reads has 25 words or fewer (KF3; one limit for all text, working decision of 22 December 2026).
 
 ## Files
 
@@ -28,8 +28,9 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - `view.test.ts`: consistency checks only: the view (arrows, scales, layout) against the topic model and its own rules. These do not use independent values.
 - Browser tests (Playwright, `e2e/`): `experiment.spec.ts`.
 
-## Open for the owner
+## Working decisions these tests follow
 
-- K03-F19: the model returns invalid-input for a negative crank speed where topic SSOT 5.1 expects the velocities with their signs changed (`precision.test.ts`).
+Provisional until the owner ratifies them (working decisions of 22 December 2026, topic SSOT 5.4).
 
-These tests pin what the code does now and say so in their titles. They do not settle the disagreement.
+- K03-F19: a reversed motor changes the sign of every velocity; M05 checks the size of the speed only.
+- K03-F17: the range sentence is read from the M05 model, which owns it.

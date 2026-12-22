@@ -17,7 +17,7 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - Against `reference.json` and the hand closed forms: KM3 of topic SSOT 2.1, 1e-9 relative to the natural scale, with an absolute floor of 1e-12.
 - Against an SSOT print: within half a unit of the last printed digit. A printed 0 is an exact zero and gets the KM3 tolerance.
 - Marking uses each field's own tolerance from the topic SSOT (2 percent for a calculated answer, 5 percent for a measured one), or half a unit of the printed digit if that is larger.
-- Word limits on worked steps and on item prompts and slips are the limits each topic was built to. No SSOT clause sets them; the titles give the number.
+- Every sentence a learner reads has 25 words or fewer (KF3; one limit for all text, working decision of 22 December 2026).
 
 ## Files
 
@@ -28,9 +28,9 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - `view.test.ts`: consistency checks only: the view (arrows, scales, layout) against the topic model and its own rules. These do not use independent values.
 - Browser tests (Playwright, `e2e/`): `experiment.spec.ts`.
 
-## Open for the owner
+## Working decisions these tests follow
 
-- K07-F5: the model and the reference give the Coriolis part at 150 degrees as -0.369, where topic SSOT 5.1 prints 0.369 (`model.test.ts`).
-- K07-F16: the closure bound 1e-15 of topic SSOT 5.1 is kept, but the largest measured residual is 7.0e-16, so the headroom is under a factor of 1.6 (`model.test.ts`).
+Provisional until the owner ratifies them (working decisions of 22 December 2026, topic SSOT 5.4).
 
-These tests pin what the code does now and say so in their titles. They do not settle the disagreement.
+- K07-F5: the Coriolis part at 150 degrees is -0.369. K03 owns the sign of a reversed crank.
+- K07-F16: the closure limit is 2^-48 times the sum of the sizes of the four parts (topic SSOT 2.4), at every tabled position.

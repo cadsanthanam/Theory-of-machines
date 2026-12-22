@@ -38,7 +38,7 @@ const FIELDS = (r: ReturnType<typeof solve>, tol?: number): Problem['fields'] =>
 const given = (s: Shaper, thetaDeg: number, speed: string): string[] => [
   `Pivot distance OC ${s.dMm} mm, crank CB ${s.rMm} mm, lever OP ${s.LMm} mm, rod PR ${s.rodMm} mm`,
   'The crank centre C is straight above the lever pivot O',
-  `The ram R slides on a horizontal guide ${s.LMm} mm above O (the lever length), and the rod runs to the right from P to R`,
+  `The ram R slides on a horizontal guide ${s.LMm} mm above O (the lever length). The rod runs to the right from P to R`,
   `Crank angle ${thetaDeg}°, measured anticlockwise from the horizontal line that runs from C to the right`,
   `Crank turning anticlockwise at ${speed}, steady`];
 
@@ -67,7 +67,7 @@ function worked(id: string, prompt: string, s: Shaper, thetaDeg: number, rpm: nu
         `Divide the part along the path by ρ: α_L = ${sg(r.path, 4)} ÷ ${f(rho, 5)} = ${sg(r.alpha, 2)} rad/s². The last set of steps finds the ram.`] },
       { name: 'By the equations', steps: [
         speed,
-        `Place B from O: across x = ${f(rad, 3)} × cos ${thetaDeg}° = ${f(Bx, 5)} m, and up y = ${f(d, 3)} + ${f(rad, 3)} × sin ${thetaDeg}° = ${f(By, 5)} m. Later steps carry one more figure than each result shows.`,
+        `B from O: across x = ${f(rad, 3)} × cos ${thetaDeg}° = ${f(Bx, 5)} m, up y = ${f(d, 3)} + ${f(rad, 3)} × sin ${thetaDeg}° = ${f(By, 5)} m. Later steps carry one more figure than each result shows.`,
         `So ρ = OB = √(${f(Bx, 5)}² + ${f(By, 5)}²) = ${f(rho, 4)} m. The slot makes the angle φ with the horizontal, where tan φ = y/x, so φ = ${f(phi, 3)}°.`,
         `The crank is at ${thetaDeg}° − ${f(phi, 3)}° = ${sg(turn, 3)}° from the slot. This angle splits every arrow of the pin into a part along the slot and a part across it.`,
         `The pin moves at r ω, at right angles to the crank. Along the slot, with plus away from O, this gives s = −${f(rad, 3)} × ${W} × sin(${sg(turn, 3)}°) = ${sg(sl, 4)} m/s.`,
@@ -82,7 +82,7 @@ function worked(id: string, prompt: string, s: Shaper, thetaDeg: number, rpm: nu
       { name: 'Then the ram, through the rod', steps: [
         `The end P of the lever is ${f(L, 3)} m from O, at the same angle φ. So P is ${f(L, 3)} × cos ${f(phi, 3)}° = ${f(Px, 5)} m across and ${f(L, 3)} × sin ${f(phi, 3)}° = ${f(Py, 5)} m up.`,
         `The guide is ${f(L, 3)} m up, so the rod rises b = ${f(L, 3)} − ${f(Py, 5)} = ${f(b, 5)} m. It runs a = √(${f(rod, 3)}² − ${f(b, 5)}²) = ${f(a, 4)} m to the right.`,
-        `The ram cannot move up or down, so the rod turns to cancel the upward velocity of P: ω_R = −${f(wl, 5)} × ${f(Px, 5)} ÷ ${f(a, 5)} = ${sg(w, 4)} rad/s.`,
+        `The ram cannot move up or down, so the rod turns to cancel the upward velocity of P. So ω_R = −${f(wl, 5)} × ${f(Px, 5)} ÷ ${f(a, 5)} = ${sg(w, 4)} rad/s.`,
         'P moves in a circle about O, so it has α_L × OP along its path and ω_L² × OP toward O. Split both into across and up.',
         `Across: a_P = −${br(r.alpha, 4)} × ${f(Py, 5)} − ${WL}² × ${f(Px, 5)} = ${sg(aPx, 4)} m/s².`,
         `Up: a_P = ${sg(r.alpha, 4)} × ${f(Px, 5)} − ${WL}² × ${f(Py, 5)} = ${sg(aPy, 4)} m/s².`,
@@ -101,9 +101,9 @@ function practice(id: string, prompt: string, s: Shaper, thetaDeg: number, omega
 
 /** The plain arm problem (K07-P2): numbers from the model, the direction by the quarter-turn rule. */
 const armProblem = (id: string, kind: 'practice' | 'worked', prompt: string, given: string[], c: ArmCase, hint: string): Problem => {
-  const a = armAccel(c), sideIdx = a.side === 'counter-clockwise' ? 2 : 3;
+  const a = armAccel(c), sideIdx = a.side === 'anticlockwise' ? 2 : 3;
   return { diagram:diagram('m/s²',['Part toward the pivot',[-armAccel(c).towardPivot,0],'Take the arm pointing right. The pivot is to the left.'],['Coriolis part',[0,armAccel(c).coriolis],'Turn the slide arrow in the rotation sense.']),id, kind, prompt, given, hint, slip: 'Turn the sliding arrow a quarter turn the way the arm turns. Here the sliding arrow points inward and the arm turns clockwise.',
-    explanation: `The Coriolis part is 2 × ${Math.abs(c.omega)} × ${Math.abs(c.s)} = ${f(a.size, 2)} m/s², ${a.side === 'counter-clockwise' ? 'on the anticlockwise side' : 'on the clockwise side'} of the arm. The part toward the pivot is ω² ρ = ${f(a.towardPivot, 2)} m/s².`,
+    explanation: `The Coriolis part is 2 × ${Math.abs(c.omega)} × ${Math.abs(c.s)} = ${f(a.size, 2)} m/s², ${a.side === 'anticlockwise' ? 'on the anticlockwise side' : 'on the clockwise side'} of the arm. The part toward the pivot is ω² ρ = ${f(a.towardPivot, 2)} m/s².`,
     fields: [num('cor', 'Size of the Coriolis part', 'm/s²', a.size, 2), num('toward', 'Size of the part toward the pivot', 'm/s²', a.towardPivot, 2), choice('side', 'Direction of the Coriolis part', SIDES, sideIdx)] };
 };
 
@@ -111,7 +111,7 @@ const POINT = 'The pin B slides in the slot of the lever. The lever point is the
 const FIND = `${POINT} Find the four parts of the pin's acceleration, the angular acceleration of the lever and the acceleration of the ram.`;
 const W1 = worked('K07-W1', 'A shaper is driven by a crank and a slotted lever. ' + FIND, PRESET, 30, 30);
 const W2 = worked('K07-W2', 'The same method on a shaper of another size. ' + FIND, shaper(240, 90, 300, 400), 45, 40);
-const P1 = practice('K07-P1', 'This shaper drive is on its return side. ' + FIND, shaper(300, 120, 300, 420), 240, 4,
+const P1 = practice('K07-P1', 'This shaper drive is on its return side. ' + FIND, shaper(260, 110, 280, 400), 230, 4,
   'Start with the pin\'s acceleration r ω². Then find the sliding speed and the angular speed of the lever from the velocity triangle, with their signs.');
 const P2 = armProblem('K07-P2', 'practice', 'A block slides on a turning arm. Find the Coriolis part, the part toward the pivot, and the direction of the Coriolis part.',
   ['Arm turning clockwise at 3 rad/s, steady', 'Block 0.25 m from the pivot, sliding inward at a steady 0.40 m/s'], { omega: -3, rho: 0.25, s: -0.4 }, 'The Coriolis part is 2 ω s. The part toward the pivot is ω² ρ. For the side, use the quarter-turn rule.');
@@ -131,10 +131,10 @@ const questions: readonly Problem[] = [
     [choice('rev', 'The Coriolis part', ['It reverses.', 'It is unchanged.', 'It becomes zero.'], 1)],
     'If you said it reverses: two things reverse together, the sliding speed and the turning of the lever, so look at their product. If you said zero: the block still slides and the lever still turns.', 'It is unchanged: the sliding speed s and the lever\'s angular speed ω_L both change sign, so 2 s ω_L does not.'),
   item('K07-T3', 'LO2', 'An arm turns anticlockwise at 4.0 rad/s. A block 0.35 m out slides outward at 0.60 m/s. Find the size and direction of its Coriolis part.',
-    [num('cor', 'Size of the Coriolis part', 'm/s²', T3.size, 1), choice('side', 'Direction of the Coriolis part', SIDES, T3.side === 'counter-clockwise' ? 2 : 3)],
+    [num('cor', 'Size of the Coriolis part', 'm/s²', T3.size, 1), choice('side', 'Direction of the Coriolis part', SIDES, T3.side === 'anticlockwise' ? 2 : 3)],
     'The size is 2 ω s: do not leave out the 2. For the direction, turn the sliding arrow a quarter turn the way the arm turns.', `2 ω s = 2 × 4.0 × 0.60 = ${f(T3.size, 1)} m/s², on the anticlockwise side of the arm.`),
   item('K07-T4', 'LO2', 'An arm turns clockwise at 2.5 rad/s. A block slides inward at 0.80 m/s. Find the size and direction of its Coriolis part.',
-    [num('cor', 'Size of the Coriolis part', 'm/s²', T4.size, 1), choice('side', 'Direction of the Coriolis part', SIDES, T4.side === 'counter-clockwise' ? 2 : 3)],
+    [num('cor', 'Size of the Coriolis part', 'm/s²', T4.size, 1), choice('side', 'Direction of the Coriolis part', SIDES, T4.side === 'anticlockwise' ? 2 : 3)],
     'The size is 2 ω s: do not leave out the 2. For the direction, start with the arrow pointing inward, then turn it a quarter turn clockwise. Both the slide and the turning are the other way from the usual case.', `2 ω s = 2 × 2.5 × 0.80 = ${f(T4.size, 1)} m/s², on the anticlockwise side of the arm.`),
   item('K07-T5', 'LO3', `${POINT} Complete the acceleration diagram of the pin. Give its four parts, the angular acceleration of the lever and the acceleration of the ram.`,
     FIELDS(T5, 0.05),

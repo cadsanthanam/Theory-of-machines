@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PRESET, PRESET_OMEGA, peakRamSpeeds, topSpeedRatio, velocitiesAt } from '../model';
 import type { Shaper } from '../model';
+import { validateCsl } from '../../M05-quick-return-mechanisms/model';
 import ref from './reference.json';
 
 const DEG = Math.PI / 180;
@@ -70,8 +71,27 @@ describe('K03 consistency, whatever the angle', () => {
       expect(b.R).toEqual(a.R); expect(b.P).toEqual(a.P); expect(b.B).toEqual(a.B);
     }
   });
-  it('invalid input carries the M05 message and no numbers: ω = 0.5 rad/s (K03-F17) and r = 180 mm (K03-F18)', () => {
-    const slow = at(10, PRESET, 0.5); expect(slow.status).toBe('invalid-input'); expect(slow.message).toBe('omega must be between 1.0471975511965976 and 12.566370614359172'); expect(slow.vR).toBeUndefined();
-    const big = at(10, { ...PRESET, rMm: 180 }); expect(big.status).toBe('invalid-input'); expect(big.message).toBe('r/d must be 0 or between 0.01 and 0.8'); expect(big.vR).toBeUndefined(); expect(big.omegaL).toBeUndefined();
+  it('K03-F19, motor reversed (ω = -π rad/s) at 30 degrees: every velocity changes sign, to the printed values, and no position moves', () => {
+    const a = at(30), b = at(30, PRESET, -PRESET_OMEGA);
+    expect(b.status).toBe('valid');
+    printed(Math.hypot(b.vB![0], b.vB![1]), '0.3142', 'pin'); printed(b.along!, '-0.2057', 'along'); printed(b.across!, '-0.2375', 'across');
+    printed(b.omegaL!, '-0.8976', 'omegaL'); printed(b.vR!, '0.1507', 'vR'); printed(b.omegaRod!, '0.196', 'omegaRod');
+    for (let i = 0; i < 360; i++) {
+      const f = at(i), r = at(i, PRESET, -PRESET_OMEGA);
+      for (const k of ['along', 'across', 'vR', 'omegaL', 'omegaRod'] as const) expect(r[k]! + f[k]!, `${k} at ${i}`).toBeCloseTo(0, 14);
+      expect([r.B, r.P, r.R]).toEqual([f.B, f.P, f.R]);
+    }
+    expect(b.R).toEqual(a.R);
+  });
+  it('motor reversed: the stroke toward -x is now the quick one, so the two greatest ram speeds change places', () => {
+    const p = peakRamSpeeds(PRESET, -PRESET_OMEGA)!;
+    expect(p.cut.speed).toBeCloseTo(0.56549, 4); expect(p.cut.theta / DEG).toBeCloseTo(270, 1);
+    expect(p.back.speed).toBeCloseTo(0.1885, 4); expect(p.back.theta / DEG).toBeCloseTo(90, 1);
+  });
+  it('invalid input carries the M05 message and no numbers: ω = 0.5 rad/s in either sense (K03-F17), ω = 0 or not a number, and r = 180 mm (K03-F18)', () => {
+    // the sentences belong to M05, so they are read from its model and not repeated here
+    const m05 = (rMm: number, omega: number) => { const c = validateCsl({ d: 0.2, r: rMm / 1000, L: 0.18, rodLength: 0.27, omega }); return c.ok ? '' : c.reason; };
+    for (const w of [0.5, -0.5, 0, NaN]) { const v = at(10, PRESET, w); expect(v.status, String(w)).toBe('invalid-input'); expect(v.message, String(w)).toBe(m05(100, Math.abs(w))); expect(v.message!.length).toBeGreaterThan(10); expect(v.vR).toBeUndefined(); }
+    const big = at(10, { ...PRESET, rMm: 180 }); expect(big.status).toBe('invalid-input'); expect(big.message).toBe(m05(180, PRESET_OMEGA)); expect(big.message!.length).toBeGreaterThan(10); expect(big.vR).toBeUndefined(); expect(big.omegaL).toBeUndefined();
   });
 });

@@ -12,7 +12,7 @@ export function bench(choice = 0): Spec {
     run: armRun.source({ omegaRadS: w, slideMS: s }),
     results: [quantity('size of the Coriolis part', a.size, 'm/s²')],
     title: 'Slide and turn',
-    question: 'When does the Coriolis part act across the arm?',
+    question: 'When is there a Coriolis part?',
     guess: ['Turning alone', 'Slide and turn', 'Sliding alone'],
     instruction: 'Run the sweep and watch the chalk trace on the fixed plate.',
     badge: 'Arm ' + w + ' rad/s · ' + speed(s) + (s < 0 ? ' inward' : s > 0 ? ' outward' : ' locked'),
@@ -73,7 +73,7 @@ export function bench(choice = 0): Spec {
         cursor: theta / rad,
         coordinateSI: rho,
         quantities: [
-          quantity('Coriolis part, counter-clockwise side positive', result.coriolis, 'm/s²'),
+          quantity('Coriolis part, anticlockwise side positive', result.coriolis, 'm/s²'),
           quantity('part toward the pivot', result.towardPivot, 'm/s²'),
           quantity('distance of the block from the pivot', rho, 'm'),
         ],
