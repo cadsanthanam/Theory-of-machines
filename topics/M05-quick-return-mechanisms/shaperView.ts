@@ -64,8 +64,8 @@ const wheelCentre = (c: CaseValues) => pivotHeight(c.L) + c.d / 100;
 export const shaperLabels: readonly ShaperLabel[] = [
   { id: 'crank', text: 'Crank', anchor: c => [-0.8, wheelCentre(c) + 0.8, 0], chip: [-9.6, 7.6, 1] },
   { id: 'lever', text: 'Lever', anchor: c => [0.05, pivotHeight(c.L) + 0.75, 0.1], chip: [-9.6, 4.9, 1] },
-  { id: 'rod', text: 'Rod', anchor: () => [1.3, RAM_LINE, 0.3], chip: [5.2, 9.2, 1] },
-  { id: 'ram', text: 'Ram', anchor: (c, theta) => [ramX(c, theta), RAM_LINE + 0.1, 0.5], chip: [10.8, 9.6, 1] },
+  { id: 'rod', text: 'Rod', anchor: () => [1.3, RAM_LINE, 0.3], chip: [2.6, 9.6, 1] },
+  { id: 'ram', text: 'Ram', anchor: (c, theta) => [ramX(c, theta), RAM_LINE + 0.1, 0.5], chip: [6.2, 9.6, 1] },
   { id: 'frame', text: 'Frame', anchor: () => [5.8, 0.5, 3.3], chip: [10.8, 0.4, 3.5] },
 ];
 

@@ -16,7 +16,7 @@ const mm=(p:Pt):Pt=>({x:p.x/MM,y:p.y/MM});
 const seg=(a:Pt,b:Pt)=>`M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}`;
 const HALF=36,L=EXPERIMENT.L,R=EXPERIMENT.r,C:Pt={x:0,y:EXPERIMENT.d},O:Pt={x:0,y:0};
 const onCircle=(theta:number):Pt=>({x:C.x+R*Math.cos(theta),y:C.y+R*Math.sin(theta)});
-/** Counter-clockwise arc on the crank-pin circle from angle a to angle b. */
+/** Anticlockwise arc on the crank-pin circle from angle a to angle b. */
 const arc=(a:number,b:number)=>{const p=onCircle(a),q=onCircle(b),large=((b-a+TURN)%TURN)>Math.PI?1:0;return `M${X(p.x)} ${Y(p.y)}A${R} ${R} 0 ${large} 0 ${X(q.x)} ${Y(q.y)}`;};
 
 /** Label height in drawing units for at least 13 CSS px on screen at any width (master U2: 12 px minimum). */
@@ -98,7 +98,7 @@ export function EndsFigure(){
     <circle cx={X(e.B.x)} cy={Y(e.B.y)} r="6" fill="var(--moving)"/>
     <text fontSize={size} x={X(e.name.x)} y={Y(e.name.y)+size*0.35} textAnchor="middle" data-pin="B">B</text>
    </g>)}
-   {/* long arc: the cut; short arc: the return; the arrow heads show the counter-clockwise turn */}
+   {/* long arc: the cut; short arc: the return; the arrow heads show the anticlockwise turn */}
    <path data-arc="cut" d={arc(run.thetaMax,run.thetaMin)} fill="none" stroke="var(--marker)" strokeWidth="5"/>
    <path data-arc="return" d={arc(run.thetaMin,run.thetaMax)} fill="none" stroke="var(--marker)" strokeWidth="5" strokeDasharray="2 9" strokeLinecap="round"/>
    <path d={`M${X(top.x)-11} ${Y(top.y)}l15 -9v18Z`} fill="var(--marker)"/>

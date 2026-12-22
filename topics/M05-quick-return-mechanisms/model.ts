@@ -16,16 +16,24 @@ export type CslReject = { readonly ok: false; readonly reason: string };
 /** Domain from the draft SSOT parameter table (inclusive). */
 const DOMAIN = { d: [0.02, 0.5], r: [0, 0.4], L: [0.02, 0.3], rodLength: [0.022, 0.9], omega: [Math.PI / 3, 4 * Math.PI] } as const;
 
+/** Plain names for the messages below. Learners meet them in the topics that read this model. */
+const NAME = { d: 'The distance between the fixed pivots', r: 'The crank radius', L: 'The lever length', rodLength: 'The rod length', omega: 'The crank speed' } as const;
+// The speed limits stay unrounded in rad/s: a test of K07 (K07-F17) reads those digits. The rev/min beside them are what a learner can use.
+const limits = (key: keyof typeof DOMAIN): string => {
+  const [lo, hi] = DOMAIN[key];
+  return key === 'omega' ? `${lo} and ${hi} rad/s, which is ${Math.round((lo * 30) / Math.PI)} to ${Math.round((hi * 30) / Math.PI)} rev/min` : `${Math.round(lo * 1000)} and ${Math.round(hi * 1000)} mm`;
+};
+
 export function validateCsl(p: CslParams): CslReject | { readonly ok: true } {
   for (const key of ['d', 'r', 'L', 'rodLength', 'omega'] as const) {
     const v = p[key];
-    if (typeof v !== 'number' || !Number.isFinite(v)) return { ok: false, reason: `${key} must be a finite number` };
+    if (typeof v !== 'number' || !Number.isFinite(v)) return { ok: false, reason: `${NAME[key]} must be a number.` };
     const [lo, hi] = DOMAIN[key];
-    if (v < lo || v > hi) return { ok: false, reason: `${key} must be between ${lo} and ${hi}` };
+    if (v < lo || v > hi) return { ok: false, reason: `${NAME[key]} must be between ${limits(key)}.` };
   }
   const k = p.r / p.d;
-  if (p.r > 0 && (k < 0.01 || k > 0.8)) return { ok: false, reason: 'r/d must be 0 or between 0.01 and 0.8' };
-  if (p.rodLength < 1.1 * p.L || p.rodLength > 3 * p.L) return { ok: false, reason: 'rod length must be between 1.1 and 3 times L' };
+  if (p.r > 0 && (k < 0.01 || k > 0.8)) return { ok: false, reason: 'The crank radius must be zero, or between 1 and 80 percent of the distance between the fixed pivots.' };
+  if (p.rodLength < 1.1 * p.L || p.rodLength > 3 * p.L) return { ok: false, reason: 'The rod must be between 1.1 and 3 times as long as the lever.' };
   return { ok: true };
 }
 

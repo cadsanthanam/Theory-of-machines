@@ -70,26 +70,26 @@
   },
   "M05-P014": {
    "given": {
-    "d": 180,
+    "d": 190,
     "L": 150,
     "rod": 300,
     "rpm": 20,
-    "Q": 3
+    "Q": 2.2
    },
-   "alphaDeg": 45.00000000000051,
-   "cutAngleDeg": 270.000000000001,
-   "returnAngleDeg": 89.99999999999898,
+   "alphaDeg": 33.74999999999709,
+   "cutAngleDeg": 247.49999999999417,
+   "returnAngleDeg": 112.50000000000583,
    "turnS": 3,
-   "cutTimeS": 2.2500000000000084,
-   "returnTimeS": 0.7499999999999916,
-   "ratio": 3.000000000000045,
-   "xLeftMm": 190.69955554465355,
-   "xRightMm": 402.83158990061975,
-   "strokeMm": 212.1320343559662,
-   "meanCutMmPerS": 94.28090415820685,
-   "meanReturnMmPerS": 282.84271247462476,
+   "cutTimeS": 2.0624999999999516,
+   "returnTimeS": 0.9375000000000485,
+   "ratio": 2.1999999999998345,
+   "xLeftMm": 215.59747416366974,
+   "xRightMm": 382.2685440695377,
+   "strokeMm": 166.67106990586797,
+   "meanCutMmPerS": 80.81021571193789,
+   "meanReturnMmPerS": 177.78247456624996,
    "midCutMovesLeft": true,
-   "crankRadiusMm": 127.27922061357968
+   "crankRadiusMm": 105.55834427371639
   },
   "M05-P015": {
    "given": {
@@ -136,20 +136,20 @@
     "r": 154,
     "L": 160,
     "rod": 280,
-    "rpm": 60
+    "rpm": 75
    },
    "alphaDeg": 44.42700400080571,
    "cutAngleDeg": 268.85400800161136,
    "returnAngleDeg": 91.14599199838867,
-   "turnS": 1,
-   "cutTimeS": 0.7468166888933648,
-   "returnTimeS": 0.25318331110663517,
-   "ratio": 2.9497074101334517,
+   "turnS": 0.8,
+   "cutTimeS": 0.5974533511146919,
+   "returnTimeS": 0.20254664888530813,
+   "ratio": 2.949707410133452,
    "xLeftMm": 164.23923246732966,
    "xRightMm": 388.23923246732966,
    "strokeMm": 224,
-   "meanCutMmPerS": 299.93973532102484,
-   "meanReturnMmPerS": 884.7344598698932,
+   "meanCutMmPerS": 374.924669151281,
+   "meanReturnMmPerS": 1105.9180748373665,
    "midCutMovesLeft": true
   },
   "M05-P019": {

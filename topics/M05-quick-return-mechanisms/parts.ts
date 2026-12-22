@@ -22,11 +22,11 @@ export interface PartInfo {
 }
 
 export const parts: readonly PartInfo[] = [
-  { id: 'crank', name: 'Crank', role: 'The crank turns at a steady speed. Its pin slides in the slot of the lever and swings the lever.', param: 'r', changeLabel: 'Change the crank radius',
+  { id: 'crank', name: 'Crank', role: 'The crank turns at a steady speed. The block on its pin slides in the slot and swings the lever.', param: 'r', changeLabel: 'Change the crank radius',
     choices: [{ value: 80, label: 'Crank 80 mm' }, { value: 100, label: 'Crank 100 mm (start)' }, { value: 120, label: 'Crank 120 mm' }] },
-  { id: 'lever', name: 'Slotted lever', role: 'The lever swings about its fixed pivot. The slot lets the crank pin slide along it.', param: 'L', changeLabel: 'Change the lever length',
+  { id: 'lever', name: 'Slotted lever', role: 'The lever swings about its fixed pivot. The block on the crank pin slides along its slot.', param: 'L', changeLabel: 'Change the lever length',
     choices: [{ value: 150, label: 'Lever 150 mm' }, { value: 180, label: 'Lever 180 mm (start)' }, { value: 210, label: 'Lever 210 mm' }] },
-  { id: 'rod', name: 'Connecting rod', role: 'The rod joins the end of the lever to the ram.', param: 'rod', changeLabel: 'Change the rod length',
+  { id: 'rod', name: 'Connecting rod', role: 'The rod joins a pin on the lever to the ram. The pin stands beside the slot, so the block can slide past it.', param: 'rod', changeLabel: 'Change the rod length',
     choices: [{ value: 240, label: 'Rod 240 mm' }, { value: 270, label: 'Rod 270 mm (start)' }, { value: 310, label: 'Rod 310 mm' }] },
   { id: 'ram', name: 'Ram', role: 'The ram carries the cutting tool. The cutting stroke takes longer than the return over the same distance.', hint: 'Its stroke follows the crank radius, the lever length and the pivot distance. Select one of those to change it.', choices: [] },
   { id: 'frame', name: 'Frame', role: 'The frame holds the two fixed pivots and guides the ram.', param: 'd', changeLabel: 'Change the pivot distance',

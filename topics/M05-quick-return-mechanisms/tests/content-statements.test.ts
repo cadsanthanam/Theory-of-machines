@@ -126,7 +126,7 @@ describe('M05 worked steps and explanations carry the reference numbers', () => 
       [turn, cut, 360, r2(id, 'cutTimeS'), turn, back, 360, r2(id, 'returnTimeS')],
       [cut, back, r2(id, 'ratio'), r2(id, 'ratio')],
       [2, 2, g.L, g.r, g.d, r1(id, 'strokeMm')],
-      [r0(id, 'meanCutMmPerS'), r0(id, 'meanReturnMmPerS')],
+      [r1(id, 'strokeMm'), round(ref(id, 'cutTimeS'), 3), r0(id, 'meanCutMmPerS'), r1(id, 'strokeMm'), round(ref(id, 'returnTimeS'), 3), r0(id, 'meanReturnMmPerS')],
     ]);
     // By drawing, 1 mm on paper for every 2 mm on the machine: each length is given on the machine and then on paper.
     expect(drawing!.steps.map(numbers)).toEqual([

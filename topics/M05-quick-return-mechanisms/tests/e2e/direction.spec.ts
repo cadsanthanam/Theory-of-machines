@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 test.skip(JSON.parse(readFileSync('dist/build-info.json', 'utf8')).mode !== 'preview', 'M05 is a draft');
 
 // Capture the real station clock through the shared angle, independent of WebGL and wall time.
-test('M05 advances counter-clockwise across the seam and hands the cut to Experiment', async ({ page }) => {
+test('M05 advances anticlockwise across the seam and hands the cut to Experiment', async ({ page }) => {
   await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,id:string,...rest:unknown[]){return /webgl/.test(id)?null:(original as (...a: unknown[])=>unknown).call(this,id,...rest);} as typeof original;});
   await page.goto('/#/lab/M05/experiment');
   const angle = page.getByRole('slider', { name: 'Handle: crank angle' });
