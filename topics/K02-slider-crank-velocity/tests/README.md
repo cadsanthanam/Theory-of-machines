@@ -28,8 +28,6 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - `build.test.ts`: consistency checks only: the construction steps against the topic model. These do not use independent values.
 - Browser tests (Playwright, `e2e/`): `build.spec.ts`, `experiment.spec.ts`.
 
-## Open for the owner
+## Ruled on 22 December 2026, provisional until ratified
 
-- K02-F21 and K02-F22: the model returns invalid-input where topic SSOT 5.1 expects infeasible and singular (`model.test.ts`).
-
-These tests pin what the code does now and say so in their titles. They do not settle the disagreement.
+- K02-F21 (infeasible) and K02-F22 (singular at exactly arcsin(5/6)): the model now gives the status of topic SSOT 5.1 (`model.test.ts`, `run.test.ts`).

@@ -21,10 +21,24 @@ export interface Velocities {
 export const rigInput = (rMm: number, lMm: number): SliderCrankInput => ({ r: rMm / 1000, l: lMm / 1000, e: 0, branch: 1 });
 const MESSAGES = { 'invalid-input': 'Crank from 20 to 120 mm, rod from 40 to 300 mm.' } as const;
 
+/**
+ * The crank angles at which crank and rod can be assembled (topic SSOT 2.1, Boundary). A rod longer than the crank reaches the stroke line all the
+ * way round. Otherwise it needs |sin theta| <= l/r, and at each end of an interval it stands at right angles to the stroke (`singular`).
+ * With l = r the piston pin stands on the crank shaft from 90 to 270 degrees; every angle has a pose, and the two singular ones are events.
+ * Null when M04 refuses the lengths. The learner is only offered a rod longer than the crank.
+ */
+export function reachOf(rMm: number, lMm: number) {
+  if (queryAt(rigInput(rMm, lMm), 0).status === 'invalid-input') return null;
+  const full = 2 * Math.PI, turns = (intervals: readonly (readonly [number, number])[], ends: readonly number[], fullAngularCoverage: boolean) =>
+    ({ status: ends.length ? 'event-limited' : 'valid', domain: { intervals, events: ends.map((theta) => ({ theta, kind: 'tangent' })), fullAngularCoverage } }) as const;
+  if (lMm > rMm) return turns([[0, full]], [], true);
+  const end = Math.asin(lMm / rMm), ends = lMm === rMm ? [end, Math.PI + end] : [end, Math.PI - end, Math.PI + end, full - end];
+  return lMm === rMm ? turns([[0, full]], ends, true) : turns([[0, ends[0]!], [ends[1]!, ends[2]!], [ends[3]!, full]], ends, false);
+}
+
 /** Velocities at crank angle theta (radians, 0 to 2 pi) for crank speed omega (rad/s, counter-clockwise). omega of zero, not finite, or over 1000 in size is invalid input. */
 export function velocitiesAt(rMm: number, lMm: number, theta: number, omega: number): Velocities {
   if (!Number.isFinite(omega) || omega === 0 || Math.abs(omega) > 1000) return { status: 'invalid-input', message: 'The crank speed must be a steady non-zero value of at most 1000 rad/s.' };
-  if (!(lMm > rMm)) return { status: 'invalid-input', message: 'This topic offers a rod longer than the crank.' };
   const q = queryAt(rigInput(rMm, lMm), theta);
   if (q.status === 'invalid-input') return { status: 'invalid-input', message: MESSAGES['invalid-input'] };
   if (q.status === 'infeasible') return { status: 'infeasible' };
@@ -52,8 +66,9 @@ export function stationaryAngle(rMm: number, lMm: number, omega: number): number
 }
 
 const peaks = new Map<string, Readonly<{speed:number;theta:number}>>();
-/** Greatest piston speed over a turn, and a crank angle in [0, pi] where it occurs: grid of 3600 then golden section (at most 200 steps). */
+/** Greatest piston speed over a turn, and a crank angle in [0, pi] where it occurs: grid of 3600 then golden section (at most 200 steps). Null for a rod no longer than the crank, which gives no full turn. */
 export function peakPistonSpeed(rMm: number, lMm: number, omega: number): { speed: number; theta: number } | null {
+  if (!(lMm > rMm)) return null;
   const key = [rMm,lMm,omega].join('/');
   const cached = peaks.get(key);
   if (cached) return cached;

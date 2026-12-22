@@ -27,8 +27,6 @@ Consistency checks compare one part of the code with another, so they cannot fin
 - `view.test.ts`: consistency checks only: the view (arrows, scales, layout) against the topic model and its own rules. These do not use independent values.
 - Browser tests (Playwright, `e2e/`): `experiment.spec.ts`.
 
-## Open for the owner
+## Ruled on 22 December 2026, provisional until ratified
 
-- K06-F20: the model returns invalid-input where topic SSOT 5.1 expects infeasible (`model.test.ts`).
-
-These tests pin what the code does now and say so in their titles. They do not settle the disagreement.
+- K06-F20 (infeasible): the model now gives the status of topic SSOT 5.1 (`model.test.ts`, `run.test.ts`).

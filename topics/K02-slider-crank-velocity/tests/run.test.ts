@@ -32,10 +32,19 @@ describe('K02 statuses', () => {
   it('the inline crank turns fully', async () => {
     expect((await sliderCrankVelocityRun.run(INPUT)).result).toMatchObject({ status: 'valid', data: { periodic: true, events: [] } });
   });
-  // Open for the owner: topic SSOT 5.1 expects 'infeasible' and 'singular'. The adapter passes on what the model says today.
-  it('K02-F21 and K02-F22 (r 60, l 50): refused as invalid-input with the model sentence, so no run and no angle is reached (open for the owner)', () => {
-    const checked = sliderCrankVelocityRun.model.validate(metres(60, 50, 100));
-    expect(checked.ok ? '' : checked.diagnostics[0]!.message).toBe('This topic offers a rod longer than the crank.');
+  it('K02-F21 and K02-F22 (r 60, l 50): the run exists and is limited by events; it answers infeasible at 90 degrees and singular at exactly arcsin(5/6)', async () => {
+    const run = await sliderCrankVelocityRun.run(metres(60, 50, 100)), end = Math.asin(5 / 6), ends = [end, Math.PI - end, Math.PI + end, 2 * Math.PI - end];
+    if (run.result.status !== 'event-limited') throw new Error(run.result.status);
+    const { periodic, intervals, events } = run.result.data;
+    expect(periodic).toBe(false);
+    [0, ...ends, 2 * Math.PI].forEach((x, i) => expect(Math.abs(intervals.flatMap((v) => [v.minSI, v.maxSI])[i]! - x)).toBeLessThan(1e-15));
+    expect(intervals).toHaveLength(3); expect(events.map((e) => e.kind)).toEqual(['tangent', 'tangent', 'tangent', 'tangent']);
+    const infeasible = sliderCrankVelocityRun.model.query(run, Math.PI / 2);
+    expect(infeasible).toEqual({ status: 'infeasible', diagnostics: [{ code: 'infeasible', message: 'The rod cannot reach the stroke line at this crank angle.', fields: [] }] });
+    const singular = sliderCrankVelocityRun.model.query(run, end);
+    expect(singular.status).toBe('singular'); expect(singular.diagnostics[0]!.message).toBe('The rod is at right angles to the stroke, so the speeds are not fixed here.');
+    expect(sliderCrankVelocityRun.model.query(run, (56.4427 * Math.PI) / 180).status).toBe('infeasible');
+    expect(sliderCrankVelocityRun.model.query(run, 0.5).status).toBe('valid');
   });
 });
 
@@ -71,8 +80,6 @@ describe('K02 run identity', () => {
 
 describe('K02 refusals', () => {
   const REFUSED: Record<string, unknown>[] = [
-    metres(60, 50, 100),
-    metres(60, 60, 100),
     metres(10, 140, 100),
     metres(40, 301, 100),
     metres(40, 140, 0),

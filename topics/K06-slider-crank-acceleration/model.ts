@@ -41,8 +41,9 @@ export const shortFormulaAccel = (rMm: number, lMm: number, theta: number, omega
 export const zeroAcceleration = stationaryAngle;
 
 const errors = new Map<string, Readonly<{ share: number; theta: number }>>();
-/** KM2. Find the worst absolute approximation error using a uniform angular grid and golden section. */
+/** KM2. Find the worst absolute approximation error using a uniform angular grid and golden section. Refuses a rod no longer than the crank: no full turn. */
 export function worstShortFormulaError(rMm: number, lMm: number, omega: number) {
+  if (!(lMm > rMm)) throw new RangeError('The comparison needs a valid full-turn slider-crank.');
   const key = [rMm, lMm, omega].join('/');
   const cached = errors.get(key);
   if (cached) return cached;

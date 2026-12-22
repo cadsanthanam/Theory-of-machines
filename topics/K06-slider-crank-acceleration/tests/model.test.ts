@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
 import { accelerationsAt, shortFormulaAccel, worstShortFormulaError, zeroAcceleration } from '../model';
+import { bench } from '../bench';
+import { RODS, R_MM } from '../view';
 import { peakPistonSpeed, velocitiesAt } from '../../K02-slider-crank-velocity/model';
 
 const tol = (natural: number) => Math.max(ref.tolerance.relative * natural, ref.tolerance.floor);
@@ -98,8 +100,7 @@ describe('K06 signs, reversal and boundaries', () => {
     near(p1 - p2, c17.expected.aB[0]! - c18.expected.aB[0]!, 0.05 * (40 * 40 + 200));
     expect(p1).toBeCloseTo(50, 1); expect(p2).toBeCloseTo(42.4, 1); // SSOT 5.1 prints 50 and 42.4
   });
-  it('invalid input says so: a zero or oversized speed, a huge alpha, an angle outside 0 to 2 pi; l <= r pins current behaviour (open for the owner, K06-F20 below)', () => {
-    expect(accelerationsAt(60, 50, 1, 100).status).toBe('invalid-input');
+  it('invalid input says so: a zero or oversized speed, a huge alpha, an angle outside 0 to 2 pi', () => {
     for (const w of [0, NaN, 1001]) expect(accelerationsAt(40, 140, 1, w).status).toBe('invalid-input');
     expect(accelerationsAt(40, 140, 1, 100, 2e5).status).toBe('invalid-input');
     expect(accelerationsAt(40, 140, 7, 100).status).toBe('invalid-input');
@@ -107,9 +108,16 @@ describe('K06 signs, reversal and boundaries', () => {
   it('K06-F21: a 10 mm crank (below the M04 range) is invalid input and the sentence names the range 20 to 120 mm', () => {
     const a = accelerationsAt(10, 140, 1, 100); expect(a.status).toBe('invalid-input'); expect(a.message).toBe('Crank from 20 to 120 mm, rod from 40 to 300 mm.'); expect(a.aB).toBeUndefined();
   });
-  // Open for the owner: topic SSOT 5.1 (K06-F20) expects 'infeasible' for r 60, l 50 mm at 90 degrees; the K02 layer the model uses refuses l <= r first
-  // and returns 'invalid-input'. This test pins the current behaviour; it does not settle which is right.
-  it('K06-F20 (r 60, l 50, 90 degrees): the model returns invalid-input, not the infeasible of topic SSOT 5.1 (open for the owner)', () => {
-    expect(accelerationsAt(60, 50, Math.PI / 2, 100).status).toBe('invalid-input');
+  // Ruled on 22 December 2026 (working decision, provisional): the lengths are inside their ranges, but the rod cannot reach the stroke line.
+  it('K06-F20 (r 60, l 50, 90 degrees): infeasible, with no numbers; at exactly arcsin(5/6) it is singular', () => {
+    expect(accelerationsAt(60, 50, Math.PI / 2, 100)).toEqual({ status: 'infeasible' });
+    const a = accelerationsAt(60, 50, Math.asin(5 / 6), 100); expect(a.status).toBe('singular'); expect(a.aB).toBeUndefined();
+  });
+  it('the searches over a full turn refuse a rod no longer than the crank', () => {
+    for (const l of [50, 60]) { expect(accelerationsAt(60, l, 0.5, 100).status).toBe('valid'); expect(() => worstShortFormulaError(60, l, 100)).toThrow(RangeError); expect(zeroAcceleration(60, l, 100)).toBeNull(); }
+  });
+  it('every rod the Experiment and the station offer is longer than the crank', () => {
+    for (const l of RODS) expect(l).toBeGreaterThan(R_MM);
+    for (const choice of [0, 1, 2, 3]) { const parts = bench(choice).frame(0).parts, len = (name: string) => { const p = parts.find((x) => x.name === name)!; return Math.hypot(p.q[0] - p.p[0], p.q[1] - p.p[1]); }; expect(len('Rod')).toBeGreaterThan(len('Crank')); }
   });
 });
