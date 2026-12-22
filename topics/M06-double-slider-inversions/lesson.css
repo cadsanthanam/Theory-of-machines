@@ -1,4 +1,4 @@
-.double-lesson{min-width:0}.double-draft{max-width:640px;margin:0 auto}
+.double-lesson{min-width:0}
 .try-double{max-width:820px;margin:0 auto}.try-double .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
 .ds-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
 .ds-stage{max-height:calc(100vh - 330px);min-height:240px}.ds-stage text{fill:var(--text)}.ds-key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:20px}.ds-key li{display:flex;align-items:center;gap:6px}.ds-key i{display:inline-block;width:16px;height:10px;border-radius:3px}.key-crank{background:var(--moving)}.key-lever{background:var(--coupler)}.key-rod{background:var(--output)}.key-cut,.key-ret{width:12px!important;height:12px!important;border-radius:50%!important;border:2px solid var(--marker);box-sizing:border-box}.key-cut{background:var(--marker)}.key-ret{background:var(--surface)}
@@ -13,7 +13,7 @@
 @media(max-width:600px){.try-double .try-controls .primary-link{margin-left:0}}
 .ds-key .key-ground{background:var(--ground)}.ds-key .key-in{background:var(--moving)}.ds-key .key-co{background:var(--coupler)}.ds-key .key-out{background:var(--output)}.ds-key .key-arc{background:var(--success);opacity:.6}
 .try-double .ds-crank{display:grid;gap:4px;font-size:14px}.try-double .ds-crank select{min-height:44px;max-width:100%}
-.try-double .ds-earlier,.double-draft a[data-testid=legacy-review-link]{display:inline-flex;align-items:center;min-height:44px}
+.try-double .ds-earlier{display:inline-flex;align-items:center;min-height:44px}
 .try-double .try-more-body{grid-template-columns:minmax(0,1fr)}.try-double .ds-crank select{width:100%}.try-double .ds-numbers div{flex-wrap:wrap}.try-double .ds-numbers dd{overflow-wrap:anywhere}
 /* ---- drive line station: guess, test and explain, inside the floating panel (same pattern as the fixture bay) ---- */
 .try-drive{max-width:820px;margin:0 auto}.try-drive .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}

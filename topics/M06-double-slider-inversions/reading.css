@@ -20,7 +20,15 @@
 .ds-glossary{margin:0;display:grid;gap:6px}.ds-glossary dt{font-weight:600}.ds-glossary dd{margin:0}.ds-glossary div{font-size:15px;line-height:22px}
 .ds-read .actions a,.ds-read .touch-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .ds-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.ds-pair .ds-figure{max-width:420px}
-/* The shared assessment page also counts drawings. This topic has none, so that line would read "0/0". */
+/* The shared assessment page also counts drawings. This topic has none, so that line would read "0/0". The shared line has no
+   class, so its test id is the only handle; tests/content.test.ts fails if the shared page drops that id, so this rule cannot go stale unseen. */
 .double-lesson [data-testid="lrn-parts"]{display:none}
+/* Chapter SSOT X9: every control is at least 44 by 44 px. The shared radio is 44 px tall but only as wide as the browser's dot, so
+   on this topic's pages it gets a 44 px square of its own with the dot drawn inside. Scoped to this lesson; src/shared is untouched. */
+.double-lesson .lrn-option{gap:2px;cursor:pointer}
+.double-lesson .lrn-option input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
+.double-lesson .lrn-option input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
+.double-lesson .lrn-option input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+@media(forced-colors:active){.double-lesson .lrn-option input[type=radio]{appearance:auto;-webkit-appearance:auto;background:none}}
 @media(max-width:899px){.ds-intro,.ds-split{grid-template-columns:minmax(0,1fr)}.ds-split .ds-figure{max-width:420px}}
-@media print{.ds-read .actions,.ds-read summary::marker{display:none}.ds-read .panel{border:0;break-inside:avoid}}
+@media print{.ds-read .actions{display:none}.ds-read .panel{border:0;break-inside:avoid}}
