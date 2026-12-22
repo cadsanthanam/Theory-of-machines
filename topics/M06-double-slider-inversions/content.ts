@@ -206,10 +206,12 @@ const c23 = cases['M06-P023'], q5 = yoke(c23.r, c23.deg);
 const c24 = cases['M06-P024'], q6 = yokeFor(c24.stroke, c24.deg);
 const c25 = cases['M06-P025'], q7 = oldham(c25.e, c25.deg);
 const c26 = cases['M06-P026'], q8 = oldham(c26.e, c26.deg);
-const PATHS = [['ellipse-wide', 'An ellipse'], ['circle', 'A circle'], ['line-h', 'A straight line along the horizontal guide'], ['line-v', 'A straight line along the vertical guide']] as const;
-const SHAPES = [['circle', 'A circle'], ['ellipse-wide', 'An ellipse, wider than it is tall'], ['ellipse-tall', 'An ellipse, taller than it is wide'], ['line-h', 'A straight line']] as const;
-const MID = [['right', 'At the right end of its travel'], ['middle', 'At the middle of its travel'], ['left', 'At the left end of its travel']] as const;
-const HALF = [['opposite', 'On the opposite side of its circle'], ['same', 'Back at the same point'], ['input', 'On the input shaft axis']] as const;
+// The order of the options is set so that the right one does not sit in the same place from question to question
+// (tests/content.test.ts counts the places). The right option itself is always found from the model, never from its place.
+const PATHS = [['line-h', 'A straight line along the horizontal guide'], ['ellipse-wide', 'An ellipse'], ['line-v', 'A straight line along the vertical guide'], ['circle', 'A circle']] as const;
+const SHAPES = [['ellipse-wide', 'An ellipse, wider than it is tall'], ['ellipse-tall', 'An ellipse, taller than it is wide'], ['circle', 'A circle'], ['line-h', 'A straight line']] as const;
+const MID = [['right', 'At the right end of its travel'], ['left', 'At the left end of its travel'], ['middle', 'At the middle of its travel']] as const;
+const HALF = [['opposite', 'On the opposite side of its circle'], ['input', 'On the input shaft axis'], ['same', 'Back at the same point']] as const;
 const ZERO = [['circles', `It still moves on a circle ${c26.e} mm across`], ['fixed', 'It stays on the shaft axis and nothing slides'], ['stuck', 'It cannot be found']] as const;
 
 export const items: readonly Problem[] = [

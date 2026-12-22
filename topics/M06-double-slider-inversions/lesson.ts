@@ -6,7 +6,7 @@ import { cases, oldham, trammel, trammelFor, yoke } from './content';
 import type { Machine } from './TryDoubleSlider';
 
 /** show: what a figure of a problem draws. 'machine' is the machine as given, without the path and sizes the problem asks for. 'path' is for a design problem: only the wanted path, because the machine is the answer. Left out, the figure draws everything (Overview and Concepts). */
-export interface FigureSpec { readonly m: Machine; readonly v: readonly [number, number]; readonly deg: number; readonly show?: 'machine' | 'path' }
+export type FigureSpec = { readonly v: readonly [number, number]; readonly deg: number } & ({ readonly m: Machine; readonly show?: 'machine' } | { readonly m: 'trammel'; readonly show: 'path' });
 const ct = cases['figure-trammel'], cy = cases['figure-yoke'], co = cases['figure-oldham'];
 const T = trammel(ct.toV, ct.toH, ct.deg), Y = yoke(cy.r, cy.deg), O = oldham(co.e, co.deg);
 const c13 = cases['M06-P013'], design = trammelFor(c13.width, c13.height, c13.deg);

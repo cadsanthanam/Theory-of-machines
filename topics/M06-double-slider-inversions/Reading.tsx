@@ -14,7 +14,7 @@ import './reading.css';
 
 const BASE = '/lab/M06/';
 function Figure({ spec, caption }: { spec: FigureSpec; caption: string }) {
-  return <figure className="ds-figure"><Stage m={spec.m} v={spec.v} deg={spec.deg} show={spec.show ?? 'all'} names /><figcaption>{caption}</figcaption></figure>;
+  return <figure className="ds-figure"><Stage {...spec} names /><figcaption>{caption}</figcaption></figure>;
 }
 function Table({ head, rows, label }: { head: readonly string[]; rows: readonly (readonly string[])[]; label: string }) {
   return <div className="ds-scroll" role="region" aria-label={label} tabIndex={0}><table className="ds-table">
