@@ -14,7 +14,7 @@ export const lesson: Lesson = {
   concepts: [
     [
       'The instantaneous centre',
-      'The bottom point of the wheel has no velocity relative to the ground. The point of a moving link that has no velocity at this instant is its instantaneous centre. The Experiment also calls it the still point. The top is twice as far from contact as the hub and travels twice as fast.',
+      'The bottom point of the wheel has no velocity relative to the ground. The point of a moving link that has no velocity at this instant is its instantaneous centre. A plain name for it is the still point. The top is twice as far from contact as the hub and travels twice as fast.',
       'speed = angular speed × distance from contact',
     ],
     [
@@ -44,7 +44,7 @@ export const lesson: Lesson = {
     ],
     [
       'Read the ratio',
-      'At the common centre of two links the two velocities coincide. If the centre lies between their fixed pivots the rotations have opposite senses. In the toggle clamp, the handle and the link come into one line at the closed position. That line passes through the handle pivot O₂, so I₂₄ is at O₂. The distance O₂I₂₄ is zero, so the arm and its jaw stop while the handle still moves.',
+      'At the common centre of two links the two velocities coincide. If the centre lies between their fixed pivots the rotations have opposite senses. The two clamp pictures show the link line crossing the line through the pivots. When the handle and the link come into one line, the crossing is at the handle pivot O₂. The distance O₂I₂₄ is zero, so the arm and its jaw stop while the handle still moves.',
       'abs(ω₄/ω₂) = O₂I₂₄ / O₄I₂₄',
     ],
   ],

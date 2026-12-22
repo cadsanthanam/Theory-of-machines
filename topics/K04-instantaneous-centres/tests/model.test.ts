@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
-import { centreCount, engineCentres, fourBarCentres, meet, wheelAt, wheelVelocity } from '../model';
+import { CLAMP, CLAMP_IN_LINE, CLAMP_OPEN, centreCount, clampCentres, engineCentres, fourBarCentres, meet, wheelAt, wheelVelocity } from '../model';
 import { velocitiesAt as slider } from '../../K02-slider-crank-velocity/model';
 import { velocitiesAt as fourbar } from '../../K01-relative-velocity-four-bar/model';
 import { armPerHandle, toggleAt } from '../../M07-special-linkages/model';
-import type { ToggleDims } from '../../M07-special-linkages/model';
 
 const DEG = Math.PI / 180;
 const tol = (natural: number) => Math.max(ref.tolerance.relative * natural, ref.tolerance.floor);
@@ -94,26 +93,41 @@ describe('K04 geometry and counting (F13)', () => {
   });
 });
 
-// Open for the owner: topic SSOT 5.1 lists the toggle clamp fixtures K04-F8 to K04-F12 (the crossing point I24 on the line DA, the arm/handle speed
-// ratio and the jaw travel per handle degree), but no K04 code computes clamp centres. The only executable part is the speed ratio, which the SSOT
-// says equals M07 armPerHandle to four decimals. This test checks that part against the chapter reference output and pins that K04 itself has no
-// clamp model; it does not settle where the clamp centres belong.
-describe('K04 toggle clamp fixtures (F8 to F12): no K04 implementation; the M07 ratio against the reference (open for the owner)', () => {
-  // The clamp of the chapter reference script (ch02_reference.py, TOG): pivots, links and jaw in metres; the handle angle H is 5 degrees over the model
-  // angle, so the links are in line at H = 5. The jaw moves |ratio| x jaw x (1 degree in radians) per handle degree, the formula of the script.
-  const CLAMP: ToggleDims = { A: [0.083, 0.02], a: 0.032, b: 0.081, c: [0.03, -0.02], jaw: 0.105 }, OVER = 5;
-  const ratioAt = (H: number) => armPerHandle(CLAMP, toggleAt(CLAMP, (H - OVER) * DEG));
-  const jawPerDegree = (H: number) => Math.abs(ratioAt(H) ?? 0) * CLAMP.jaw * DEG * 1000;
-  // chapters/CH02-kinematics/reference/ch02_reference_output.txt, "[K04 clamp]" rows: handle angle, arm/handle speed ratio, jaw mm per handle degree
-  const rows: [string, number, number, number][] = [['K04-F8', 100, -0.7061, 1.294], ['K04-F9', 55, -1.182, 2.166], ['K04-F10', 15, -0.4363, 0.8], ['K04-F11', 6, -0.0396, 0.072]];
-  for (const [id, H, ratio, jaw] of rows) it(`${id}, handle ${H} degrees: M07 armPerHandle gives ${ratio} and the jaw ${jaw} mm per handle degree, the ratio to the four decimals of the reference and the jaw to its three`, () => {
-    expect(Math.abs(ratioAt(H)! - ratio)).toBeLessThanOrEqual(5e-5); expect(Math.abs(jawPerDegree(H) - jaw)).toBeLessThanOrEqual(5e-4);
+// The clamp of topic SSOT 5.1, K04-F8 to K04-F12. The expected values come from the chapter reference script through reference.json: the crossing of two lines,
+// and `rate`, the arm's turn per handle turn by central differences, which uses no centre (its own error is about 1e-9).
+describe('K04 toggle clamp (F8 to F12): the centre of the handle and the arm, found from the M07 pose', () => {
+  const at = (deg: number) => clampCentres(deg * DEG), SPAN = Math.hypot(83, 20);
+  // topic SSOT 5.1: handle angle, distance from the arm pivot D, from the handle pivot A, speed ratio, jaw travel per handle degree
+  const rows: [string, number, string, string, string, string][] = [
+    ['K04-F8', 100, '50.04', '35.33', '0.706', '1.29'], ['K04-F9', 55, '39.13', '46.25', '1.18', '2.17'], ['K04-F10', 15, '59.44', '25.94', '0.436', '0.80'],
+    ['K04-F11', 6, '82.13', '3.248', '0.0396', '0.0725'], ['K04-F12', 5, '85.38', '0', '0', '0']];
+  const digits = (a: number, text: string, what: string) => expect(Math.abs(a - Number(text)), `${what} against ${text}`).toBeLessThanOrEqual(text === '0' ? 1e-9 : 0.5 * 10 ** -(text.split('.')[1] ?? '').length + 1e-12);
+  it.each(rows)('%s, handle %d degrees: the values of the reference and the printed ones', (id, deg, d14, d12, ratio, jaw) => {
+    const c = at(deg), e = ref.clamps.find((x) => x.id === id)!;
+    expect(e.handleDeg).toBe(deg); expect(c.status).toBe('valid');
+    for (const k of ['B', 'C', 'J', 'I24'] as const) for (const j of [0, 1] as const) near(c[k]![j], e[k][j]!, 105);
+    near(c.d12!, e.d12, SPAN); near(c.d14!, e.d14, SPAN); near(c.ratio!, e.ratio, 1); near(c.jawPerDegree!, e.jawPerDegree, 1);
+    expect(Math.abs(c.ratio! - Math.abs(e.rate))).toBeLessThanOrEqual(1e-8);
+    digits(c.d14!, d14, 'to D'); digits(c.d12!, d12, 'to A'); digits(c.ratio!, ratio, 'ratio'); digits(c.jawPerDegree!, jaw, 'jaw');
+    // the arm turns against the handle; in line it does not turn at all, so there is no sense to name
+    expect(c.sameSense).toBe(deg === 5 ? undefined : false);
   });
-  it('K04-F12, handle 5 degrees (the links in line): the ratio and the jaw travel are zero', () => {
-    expect(Math.abs(ratioAt(OVER)!)).toBeLessThanOrEqual(1e-12); expect(jawPerDegree(OVER)).toBeLessThanOrEqual(1e-12);
+  it('over the whole swing: the assembly is the built one, the centre is between the pivots and on the link line, and the ratio is the one M07 gives', () => {
+    for (let i = 0; i <= 1000; i++) {
+      const deg = 5 + i / 10, c = at(deg), pose = toggleAt(CLAMP, (deg - 5) * DEG);
+      expect(c.status, String(deg)).toBe('valid');
+      // the built clamp has pin C anticlockwise from pin B seen from the arm pivot; the mirror assembly has it the other way
+      expect(c.B![0] * c.C![1] - c.B![1] * c.C![0], String(deg)).toBeGreaterThan(0);
+      expect(Math.hypot(c.C![0] - c.B![0], c.C![1] - c.B![1])).toBeCloseTo(81, 9);
+      expect(c.d12! + c.d14!).toBeCloseTo(SPAN, 9); expect(c.d12!).toBeLessThanOrEqual(SPAN);
+      const off = (c.C![0] - c.B![0]) * (c.I24![1] - c.B![1]) - (c.C![1] - c.B![1]) * (c.I24![0] - c.B![0]); expect(Math.abs(off) / 81).toBeLessThan(1e-9);
+      expect(Math.abs(c.ratio! - Math.abs(armPerHandle(CLAMP, pose)!))).toBeLessThanOrEqual(1e-9);
+    }
   });
-  it('the K04 model exports no toggle clamp function: the crossing-point values of F8 to F12 have no implementation to test', async () => {
-    const k04 = await import('../model');
-    expect(Object.keys(k04).filter((k) => /clamp|toggle/i.test(k))).toEqual([]);
+  it('the sizes and the two end angles are the ones the topic SSOT 2.2 lists for the clamp of station 7', () => {
+    expect(CLAMP).toEqual({ A: [0.083, 0.02], a: 0.032, b: 0.081, c: [0.03, -0.02], jaw: 0.105 }); expect(CLAMP_IN_LINE / DEG).toBeCloseTo(5, 12); expect(CLAMP_OPEN / DEG).toBeCloseTo(105, 12);
+  });
+  it('a handle angle outside 5 to 105 degrees, or not a number, is invalid input with no numbers', () => {
+    for (const deg of [4.9, 105.1, -10, NaN, Infinity]) { const c = at(deg); expect(c.status, String(deg)).toBe('invalid-input'); expect(Object.keys(c).sort()).toEqual(['message', 'status']); }
   });
 });

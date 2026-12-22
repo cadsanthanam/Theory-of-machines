@@ -1,5 +1,5 @@
 import { initialAngle } from '../../src/shared/plant/bench/spec';
-// K04 Experiment activity 1 (task K04-A001): "Speed from the still point". A wheel rolls without slip; its contact point is still, and every other point
+// K04 Experiment activity 1 (task K04-A001): "Speed from the contact point". A wheel rolls without slip; its contact point is still, and every other point
 // moves at the wheel's turning speed times its distance from it. One stage, one handle (the slider that rolls the wheel), one action (X1, KF12).
 // Every number comes from model.ts through view.ts; this file draws and solves nothing.
 import { useEffect, useRef, useState } from 'react';
@@ -68,7 +68,7 @@ export function TryWheel({ onNext }: { onNext: () => void }) {
     <div className="vel-controls">
       <Button tone="primary" onClick={() => setMeasured(true)} aria-pressed={measured} data-testid="k04-measure-button">{MEASURE_LABEL}</Button>
       <Button onClick={reset} data-testid="vel-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      <Button className="vel-next" onClick={onNext} data-testid="vel-next">Next: the rod's still point<ArrowRight size={16} aria-hidden="true" /></Button>
+      <Button className="vel-next" onClick={onNext} data-testid="vel-next">Next: the rod's centre<ArrowRight size={16} aria-hidden="true" /></Button>
     </div>
     <details className="vel-more"><summary>More</summary><div className="vel-more-body">
       <dl className="vel-numbers" data-testid="vel-numbers" aria-label="Speeds of four points of the wheel">

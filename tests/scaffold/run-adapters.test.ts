@@ -12,6 +12,7 @@ import type {RunSource,Upstream} from '../../src/shared/plant/bench/runAdapter';
 import {metadata as m03} from '../../topics/M03-four-bar/topic';
 import {metadata as m04} from '../../topics/M04-single-slider-crank-inversions/topic';
 import {metadata as m05} from '../../topics/M05-quick-return-mechanisms/topic';
+import {metadata as m07} from '../../topics/M07-special-linkages/topic';
 import {metadata as k01} from '../../topics/K01-relative-velocity-four-bar/topic';
 import {metadata as k02} from '../../topics/K02-slider-crank-velocity/topic';
 import {metadata as k03} from '../../topics/K03-compound-linkage-velocity/topic';
@@ -27,7 +28,7 @@ import {fourBarCentres} from '../../topics/K04-instantaneous-centres/model';
 import {fourBarVelocityRun} from '../../topics/K01-relative-velocity-four-bar/run';
 import {sliderCrankVelocityRun} from '../../topics/K02-slider-crank-velocity/run';
 import {shaperVelocityRun} from '../../topics/K03-compound-linkage-velocity/run';
-import {engineCentresRun,fourBarCentresRun,wheelRun} from '../../topics/K04-instantaneous-centres/run';
+import {clampCentresRun,engineCentresRun,fourBarCentresRun,wheelRun} from '../../topics/K04-instantaneous-centres/run';
 import {fourBarAccelerationRun} from '../../topics/K05-four-bar-acceleration/run';
 import {sliderCrankAccelerationRun} from '../../topics/K06-slider-crank-acceleration/run';
 import {armRun,shaperAccelerationRun} from '../../topics/K07-coriolis-acceleration/run';
@@ -123,11 +124,11 @@ describe('the run ID follows the solver settings and the upstream models',()=>{
     expect(new Set(ids).size).toBe(ids.length);expect(await id(9,[M03])).toBe(ids[0]);
   });
   // topics may import only each other's model, so the adapters read the declared versions; here they are compared with the owners' own manifests
-  const own:Record<string,string>=Object.fromEntries([m03,m04,m05,k01,k02,k03].map(m=>[m.id,m.modelApiVersion]));
+  const own:Record<string,string>=Object.fromEntries([m03,m04,m05,m07,k01,k02,k03].map(m=>[m.id,m.modelApiVersion]));
   const arm=swept(armRun),wheel=wheelRun as unknown as Swept;
   it.each([
     [k01,[[ANGLE[0]!,['M03']]]],[k02,[[ANGLE[1]!,['M04']]]],[k03,[[ANGLE[2]!,['M05']]]],
-    [k04,[[ANGLE[3]!,['M04']],[ANGLE[4]!,['M03']],[{adapter:wheel,input:{radiusM:0.1,centreSpeedMS:1}},[]]]],
+    [k04,[[ANGLE[3]!,['M04']],[ANGLE[4]!,['M03']],[{adapter:wheel,input:{radiusM:0.1,centreSpeedMS:1}},[]],[{adapter:swept(clampCentresRun),input:{}},['M07']]]],
     [k05,[[ANGLE[5]!,['K01','M03']]]],[k06,[[ANGLE[6]!,['K02','M04']]]],[k07,[[ANGLE[7]!,['K03','M05']],[{adapter:arm,input:{omegaRadS:2,slideMS:0.5}},[]]]],
   ] as [{id:string;modelDependencies:readonly {topicId:string}[]},[{adapter:Swept;input:Input},string[]][]][])('$id records the version each upstream topic gives itself, and covers all it declares',async(meta,runs)=>{
     const seen=new Set<string>();

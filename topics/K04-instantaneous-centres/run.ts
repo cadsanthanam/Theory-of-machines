@@ -1,9 +1,9 @@
-// K04 run adapters (master S2; topic SSOT 2.1): the rolling wheel, the engine and the four-bar. They call the K04 model and
+// K04 run adapters (master S2; topic SSOT 2.1): the rolling wheel, the engine, the four-bar and the toggle clamp. They call the K04 model and
 // repackage the answer; they solve nothing.
 import { defineStaticRun, defineSweptRun, frozenCopy, millimetres, outcomeOf, rangeFromPositions, wholeRange } from '../../src/shared/plant/bench/runAdapter';
 import type { Diagnostic, Failure, Outcome } from '../../src/shared/scientific-run';
 import { runOf } from '../M03-four-bar/model';
-import { engineCentres, fourBarCentres, SINGULAR_RELATIVE, wheelAt } from './model';
+import { CLAMP, CLAMP_IN_LINE, CLAMP_OPEN, clampCentres, engineCentres, fourBarCentres, SINGULAR_RELATIVE, wheelAt } from './model';
 import type { CentreStatus } from './model';
 import { metadata } from './topic';
 
@@ -67,7 +67,7 @@ export const engineCentresRun = defineSweptRun({
   parameters: {
     crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
     rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
-    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omegaRadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
   },
   solver: { method: closedForm, parallelRelative },
   coordinate: crankAngle,
@@ -99,7 +99,7 @@ export const fourBarCentresRun = defineSweptRun({
     couplerM: { label: 'coupler length', unitSI: 'm', inMillimetres: true },
     rockerM: { label: 'rocker length', unitSI: 'm', inMillimetres: true },
     frameM: { label: 'frame length', unitSI: 'm', inMillimetres: true },
-    omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omega2RadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
   },
   // The assembly is not a parameter: fourBarCentres always takes the open one.
   solver: {
@@ -127,4 +127,30 @@ export const fourBarCentresRun = defineSweptRun({
       { infeasible: 'The links cannot reach this crank angle.' },
     );
   },
+});
+
+const handleAngle = { label: 'handle angle from the stop', unitSI: 'rad', minSI: CLAMP_IN_LINE, maxSI: CLAMP_OPEN } as const;
+const metres = (label: string, value: number) => ({ label, unitSI: 'm', value });
+/** One clamp only, so there is no input: its sizes are fixed for this model version and are recorded with the settings (topic SSOT 2.2). */
+export const clampCentresRun = defineSweptRun({
+  ...shared,
+  modelId: 'toggle-clamp-centres',
+  upstream: from('M07'),
+  parameters: {},
+  solver: {
+    method: closedForm,
+    parallelRelative,
+    singularRelative: { label: 'relative cross product taken as singular', unitSI: '1', value: SINGULAR_RELATIVE },
+    handlePivotX: metres('handle pivot, x from the arm pivot', CLAMP.A[0]),
+    handlePivotY: metres('handle pivot, y from the arm pivot', CLAMP.A[1]),
+    handleCrank: metres('handle crank length', CLAMP.a),
+    link: metres('link length', CLAMP.b),
+    armPinX: metres('link pin on the arm, along the arm', CLAMP.c[0]),
+    armPinY: metres('link pin on the arm, across the arm', CLAMP.c[1]),
+    jaw: metres('distance from the arm pivot to the jaw', CLAMP.jaw),
+  },
+  coordinate: handleAngle,
+  refuse: () => null,
+  solve: () => wholeRange(handleAngle, false),
+  at: (_p, handle) => outcomeOfCentres(clampCentres(handle), [], { infeasible: 'The links cannot reach this handle angle.' }),
 });

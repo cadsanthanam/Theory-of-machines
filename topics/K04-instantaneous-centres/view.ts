@@ -3,8 +3,8 @@
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
 import { formatSpeed } from '../../src/shared/kinematics/arrows';
-import { engineCentres, fourBarCentres, wheelAt } from './model';
-import type { FourBarCentres, Vec } from './model';
+import { clampCentres, engineCentres, fourBarCentres, wheelAt } from './model';
+import type { ClampCentres, FourBarCentres, Vec } from './model';
 export { formatSpeed };
 export const DEG = Math.PI / 180;
 
@@ -72,3 +72,18 @@ export function fourPose(deg: number): { A: Vec; B: Vec } | null {
   return q.A && q.B ? { A: q.A, B: q.B } : null;
 }
 export const toStage = (p: readonly [number, number]): Vec => [p[0], -p[1]];
+
+/* ---------- toggle clamp (Concepts C7): two still pictures ---------- */
+/** Handle angles of the two pictures, degrees from the stop: about the middle of the swing, and the three pins in one line. */
+export const CLAMP_DEGS = [55, 5] as const;
+/** The stage of both pictures in mm (y down), one scale for both. */
+export const CLAMP_STAGE = { x: -130, y: -98, w: 292, h: 158 } as const;
+export const clampAt = (handleDeg: number): ClampCentres => clampCentres(handleDeg * DEG);
+export const clampTitle = (handleDeg: number): string => (handleDeg === 5 ? 'Handle and link in one line' : 'Handle part way') + ` (handle at ${handleDeg}°)`;
+/** What the picture shows, from the model. The distances are measured from I24 to the two fixed pivots. */
+export function clampSentence(c: ClampCentres): string {
+  if (c.status !== 'valid') return 'The clamp has no position here.';
+  const d12 = c.d12!.toFixed(1), d14 = c.d14!.toFixed(1), ratio = c.ratio!.toFixed(2);
+  if (c.sameSense === undefined) return `I₂₄ is at O₂. Arm speed / handle speed = ${d12} / ${d14} = ${ratio}. The jaw does not move at this instant, although the handle does.`;
+  return `I₂₄ is ${d12} mm from O₂ and ${d14} mm from O₄. Arm speed / handle speed = ${d12} / ${d14} = ${ratio}. The jaw moves ${c.jawPerDegree!.toFixed(1)} mm for each degree of the handle.`;
+}
