@@ -25,9 +25,9 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 //   on development 339fb2b. It is a listing, not an execution: no browser has run these tests on that machine.
 //   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
 // Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 2367 tests in each mode and
-// "playwright test --list" enumerated 536 tests per project on the integrated suite.
+// "playwright test --list" enumerated 539 tests per project on the integrated suite.
 export const MIN_UNIT_TESTS=194;
-export const MIN_BROWSER_TESTS_PER_PROJECT=536;
+export const MIN_BROWSER_TESTS_PER_PROJECT=539;
 
 // Mandatory browser suites: every test whose title starts with the prefix must have run and passed, with
 // exactly perProject tests in each required project. A mandatory suite may never be skipped.
@@ -66,7 +66,7 @@ const M={M01:'M01-links-joints',M02:'M02-mobility-mechanisms',M03:'M03-four-bar'
 // Tests per project in each topic's Plant specs: [plant.spec.ts, plant-drag.spec.ts or 0 when absent], as listed on
 // development 339fb2b. Each must equal the listed count of the integrated suite; M03's plant.spec.ts is still changing,
 // so its value is set at integration (17 on the integrated suite, 22 December 2026). M05 has 20 since its station loop of 22 December 2026.
-const topicPlant={M01:[13,1],M02:[12,5],M03:[17,5],M04:[12,4],M05:[20,0],M06:[14,7],M07:[15,5],M08:[16,5]};
+const topicPlant={M01:[13,1],M02:[13,5],M03:[17,5],M04:[12,4],M05:[20,0],M06:[14,7],M07:[16,5],M08:[17,5]};
 const topicFiles=id=>Object.fromEntries([[plant(M[id],'plant.spec.ts'),topicPlant[id][0]],...(topicPlant[id][1]?[[plant(M[id],'plant-drag.spec.ts'),topicPlant[id][1]]]:[])]);
 const sharedPlant={'tests/scaffold/e2e/plant-frames.spec.ts':1,'tests/scaffold/e2e/plant-gz.spec.ts':3,'tests/scaffold/e2e/plant-look-around.spec.ts':24,'tests/scaffold/e2e/plant-parts.spec.ts':10,'tests/scaffold/e2e/plant-engine-exhibit.spec.ts':2};
 export const ALLOWED_SKIPS=[
