@@ -1,0 +1,433 @@
+Chapter 6 draft plan (Dynamics, D01 to D06): reference run. DRAFT PROPOSAL, newly authored numbers.
+Python 3.11, standard library only. Standard gravity 9.80665 m/s2.
+====================================================================================================
+D01 Slider-crank forces and torque
+[D01-F0] starter hand-check: r = 0.05 m, theta = 90 deg, 1000 N on the piston away from the shaft
+    agree crank torque: statics vs virtual work A=-5.000000000000e+01  B=-5.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=-5.000000000000e+01  B=-5.000000000000e+01  rel=1.76e-14  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=-1.032795558989e+03  B=-1.032795558989e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=-2.581988897472e+02  B=-2.581988897472e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=-1.000000000000e+03  B=-1.000000000000e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+2.581988897472e+02  B=+2.581988897472e+02  rel=5.68e-17  tol=1e-12  PASS
+    agree speed ratio dx/dtheta at 90 deg    A=-5.000000000000e-02  B=-5.000000000000e-02  rel=0.00e+00  tol=1e-12  PASS
+    dx/dtheta = -0.050000 m/rad; crank torque = -50.000000 N m (starter states -50 N m): confirmed
+[D01-F1] preset engine rig: r = 40 mm, l = 140 mm (n = 3.50), m_R = 0.8 kg, 100 rad/s, gas load 1200 N toward the shaft, horizontal
+    r w2 = 400.00 m/s2; inertia force scale m r w2 = 320.00 N
+    theta   x(mm)    v(m/s)    a(m/s2)   F_I(N)   F_P(N)   F_Q(N)   F_N(N)   F_T(N)   F_R(N)   T(N m)  | short: a(m/s2)  F_P(N)  T(N m)
+        0  180.000   -0.0000   -514.286   +411.43  +788.57  +788.57    +0.00    +0.00  +788.57   +0.000 |  -514.286  +788.57   +0.000
+    agree crank torque: statics vs virtual work A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+0.000000000000e+00  B=-0.000000000000e+00  rel=0.00e+00  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+7.885714285714e+02  B=+7.885714285714e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=-0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+7.885714285714e+02  B=+7.885714285714e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=-5.142857142857e+02  B=-5.142857147552e+02  rel=1.17e-09  tol=1e-07  PASS
+       30  173.205   -2.5000   -405.949   +324.76  +875.24  +884.31  +126.33  +547.03  +694.82  +21.881 |  -403.553  +877.16  +21.884
+    agree crank torque: statics vs virtual work A=+2.188101183952e+01  B=+2.188101183952e+01  rel=7.40e-17  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+2.188101183952e+01  B=+2.188101183953e+01  rel=2.45e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+8.843105652982e+02  B=+8.843105652982e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+1.263300807569e+02  B=+1.263300807569e+02  rel=1.18e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+5.470252959880e+02  B=+5.470252959880e+02  rel=9.47e-17  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+6.948154441629e+02  B=+6.948154441629e+02  rel=9.47e-17  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=-4.059494080240e+02  B=-4.059494078159e+02  rel=5.20e-10  tol=1e-07  PASS
+       60  155.647   -3.9749   -142.946   +114.36 +1085.64 +1120.49  +277.25 +1078.82  +302.72  +43.153 |  -142.857 +1085.71  +42.983
+    agree crank torque: statics vs virtual work A=+4.315273693379e+01  B=+4.315273693379e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+4.315273693379e+01  B=+4.315273693379e+01  rel=1.24e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.120485191280e+03  B=+1.120485191280e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+2.772481829180e+02  B=+2.772481829180e+02  rel=4.74e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+1.078818423345e+03  B=+1.078818423345e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+3.027174810448e+02  B=+3.027174810448e+02  rel=4.74e-17  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=-1.429463734879e+02  B=-1.429463738813e+02  rel=9.84e-10  tol=1e-07  PASS
+       90  134.164   -4.0000   +119.257    -95.41 +1295.41 +1351.75  +386.22 +1295.41  -386.22  +51.816 |  +114.286 +1291.43  +51.657
+    agree crank torque: statics vs virtual work A=+5.181622268160e+01  B=+5.181622268160e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+5.181622268160e+01  B=+5.181622268159e+01  rel=2.31e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.351753622955e+03  B=+1.351753622955e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+3.862153208444e+02  B=+3.862153208444e+02  rel=4.74e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+1.295405567040e+03  B=+1.295405567040e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=-3.862153208444e+02  B=-3.862153208444e+02  rel=1.42e-16  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=+1.192569588000e+02  B=+1.192569596548e+02  rel=2.14e-09  tol=1e-07  PASS
+      120  115.647   -2.9533   +257.054   -205.64 +1405.64 +1450.76  +358.97 +1037.84 -1013.70  +41.514 |  +257.143 +1405.71  +41.739
+    agree crank torque: statics vs virtual work A=+4.151352224646e+01  B=+4.151352224646e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+4.151352224646e+01  B=+4.151352224643e+01  rel=5.32e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.450755173067e+03  B=+1.450755173067e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+3.589688098708e+02  B=+3.589688098708e+02  rel=4.74e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+1.037838056161e+03  B=+1.037838056161e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=-1.013697559119e+03  B=-1.013697559119e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=+2.570536265121e+02  B=+2.570536265326e+02  rel=5.13e-11  tol=1e-07  PASS
+      150  103.923   -1.5000   +286.871   -229.50 +1429.50 +1444.31  +206.33  +536.06 -1341.15  +21.442 |  +289.267 +1431.41  +21.545
+    agree crank torque: statics vs virtual work A=+2.144245098004e+01  B=+2.144245098004e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+2.144245098004e+01  B=+2.144245098005e+01  rel=6.79e-14  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.444310565298e+03  B=+1.444310565298e+03  rel=1.89e-16  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+2.063300807569e+02  B=+2.063300807569e+02  rel=2.37e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+5.360612745011e+02  B=+5.360612745011e+02  rel=9.47e-17  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=-1.341145524920e+03  B=-1.341145524920e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=+2.868709150036e+02  B=+2.868709155062e+02  rel=1.26e-09  tol=1e-07  PASS
+      180  100.000   -0.0000   +285.714   -228.57 +1428.57 +1428.57    +0.00    +0.00 -1428.57   +0.000 |  +285.714 +1428.57   +0.000
+    agree crank torque: statics vs virtual work A=+4.998558363867e-15  B=+4.998558363867e-15  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+4.998558363867e-15  B=-0.000000000000e+00  rel=1.04e-16  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.428571428571e+03  B=+1.428571428571e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+4.998558363867e-14  B=+4.998558363867e-14  rel=0.00e+00  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+1.249639590967e-13  B=+1.749495427353e-13  rel=4.17e-17  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=-1.428571428571e+03  B=-1.428571428571e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=+2.857142857143e+02  B=+2.857142856564e+02  rel=1.45e-10  tol=1e-07  PASS
+    torque arm -dx/dtheta is greatest at 75.136 deg: 41.6098 mm = 1.04024 r (at 90 deg it is exactly r = 40 mm)
+    preset torque over the outward stroke is greatest at 88.00 deg: 51.862 N m (grid of 0.05 deg)
+    with no inertia (w = 0) the same gas load gives at most 49.932 N m at 75.15 deg
+    what-if table for the Experiment (preset, horizontal):
+          0 rad/s: at the extended stop inertia force     +0.00 N, piston effort  +1200.00 N; at 30 deg piston effort  +1200.00 N, torque  +30.000 N m; at 75.14 deg torque  +49.932 N m
+         50 rad/s: at the extended stop inertia force   +102.86 N, piston effort  +1097.14 N; at 30 deg piston effort  +1118.81 N, torque  +27.970 N m; at 75.14 deg torque  +49.932 N m
+        100 rad/s: at the extended stop inertia force   +411.43 N, piston effort   +788.57 N; at 30 deg piston effort   +875.24 N, torque  +21.881 N m; at 75.14 deg torque  +49.932 N m
+        150 rad/s: at the extended stop inertia force   +925.71 N, piston effort   +274.29 N; at 30 deg piston effort   +469.29 N, torque  +11.732 N m; at 75.14 deg torque  +49.932 N m
+        200 rad/s: at the extended stop inertia force  +1645.71 N, piston effort   -445.71 N; at 30 deg piston effort    -99.04 N, torque   -2.476 N m; at 75.14 deg torque  +49.932 N m
+        300 rad/s: at the extended stop inertia force  +3702.86 N, piston effort  -2502.86 N; at 30 deg piston effort  -1722.84 N, torque  -43.071 N m; at 75.14 deg torque  +49.932 N m
+      gas load      0 N at 100 rad/s, 90 deg: piston effort    +95.41 N, rod force    +99.56 N, side thrust    28.44 N, torque   +3.816 N m
+      gas load    600 N at 100 rad/s, 90 deg: piston effort   +695.41 N, rod force   +725.65 N, side thrust   207.33 N, torque  +27.816 N m
+      gas load   1200 N at 100 rad/s, 90 deg: piston effort  +1295.41 N, rod force  +1351.75 N, side thrust   386.22 N, torque  +51.816 N m
+      gas load   2400 N at 100 rad/s, 90 deg: piston effort  +2495.41 N, rod force  +2603.95 N, side thrust   743.99 N, torque  +99.816 N m
+[D01-F2] two-harmonic (short) forms against exact, largest error over a turn
+    n = 2.5: acceleration 3.644 % of r w2 at 270.00 deg; speed ratio 1.144 % of r at 240.82 deg
+    n = 3.5: acceleration 1.243 % of r w2 at 90.00 deg; speed ratio 0.397 % of r at 60.40 deg
+    n = 5.0: acceleration 0.412 % of r w2 at 90.00 deg; speed ratio 0.133 % of r at 60.19 deg
+    preset torque, outward stroke: largest |short - exact| = 0.2495 N m = 0.481 % of the largest torque 51.862 N m
+[D01-F3] vertical engine, cylinder above the shaft: r 60 mm, l 240 mm, m_R 1.5 kg, 900 rev/min, 40 deg, 0.70 MPa (gauge) on a 90 mm bore
+    agree crank torque: statics vs virtual work A=+1.757842556823e+02  B=+1.757842556823e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+1.757842556823e+02  B=+1.757842556822e+02  rel=1.65e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+3.867462797748e+03  B=+3.867462797748e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+6.214892918291e+02  B=+6.214892918291e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+2.929737594705e+03  B=+2.929737594705e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+2.524659604411e+03  B=+2.524659604411e+03  rel=1.02e-16  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=-4.338113834859e+02  B=-4.338113833078e+02  rel=3.34e-10  tol=1e-07  PASS
+    w = 94.2478 rad/s; gas load = 4453.21 N; weight = 14.710 N; a = -433.811 m/s2; inertia force = +650.72 N (+ is away from the shaft)
+    F_P = 3817.20 N; rod force = 3867.46 N; side thrust = 621.49 N; crank-pin effort = 2929.74 N; radial = 2524.66 N; torque = 175.784 N m; rod slant = 9.247 deg
+    same engine laid horizontal: F_P = 3802.49 N, torque = 175.107 N m; short-form torque (vertical) = 175.579 N m
+[D01-F4] horizontal double-acting: r 100 mm, l 300 mm, bore 150 mm, piston rod 30 mm, 0.50 MPa cover side, 0.10 MPa crank side, m_R 12 kg, 240 rev/min, 60 deg
+    agree crank torque: statics vs virtual work A=+7.001785505756e+02  B=+7.001785505756e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+7.001785505756e+02  B=+7.001785505753e+02  rel=4.31e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+7.192429739469e+03  B=+7.192429739469e+03  rel=2.55e-16  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+2.076275623105e+03  B=+2.076275623105e+03  rel=6.37e-17  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+7.001785505756e+03  B=+7.001785505756e+03  rel=1.27e-16  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+1.645006166733e+03  B=+1.645006166733e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree piston acceleration: closed form vs 2nd difference A=-2.108684184017e+01  B=-2.108684185739e+01  rel=2.72e-10  tol=1e-07  PASS
+    cover area = 17671.46 mm2; crank-side area = 16964.60 mm2; gas load = 7139.27 N; w = 25.1327 rad/s
+    a = -21.087 m/s2; inertia force = +253.04 N; F_P = 6886.23 N; rod force = 7192.43 N; side thrust = 2076.28 N; crank-pin effort = 7001.79 N; torque = 700.179 N m
+    short form: a = -21.055 m/s2, F_P = 6886.61 N, torque = 695.797 N m
+[D01-F5] speed at which the piston effort reverses
+    agree reversal speed: closed form vs root of F_P(w) A=+1.707825127660e+02  B=+1.707825127660e+02  rel=1.66e-16  tol=1e-10  PASS
+    preset, horizontal, extended stop: 170.7825 rad/s = 1630.9 rev/min; F_P at 0.9x = +228.00 N, at 1.1x = -252.00 N
+    agree reversal speed: closed form vs root of F_P(w) A=+1.713398713895e+02  B=+1.713398713895e+02  rel=0.00e+00  tol=1e-10  PASS
+    preset, vertical with the cylinder above, extended stop: 171.3399 rad/s = 1636.2 rev/min; F_P at 0.9x = +229.49 N, at 1.1x = -253.65 N
+    agree reversal speed: closed form vs root of F_P(w) A=+1.702233292048e+02  B=+1.702233292048e+02  rel=0.00e+00  tol=1e-10  PASS
+    preset, vertical with the cylinder below, extended stop: 170.2233 rad/s = 1625.5 rev/min; F_P at 0.9x = +226.51 N, at 1.1x = -250.35 N
+    agree reversal speed: closed form vs root of F_P(w) A=+3.239358832020e+02  B=+3.239358832020e+02  rel=0.00e+00  tol=1e-10  PASS
+    preset, horizontal, 60 deg: 323.9359 rad/s = 3093.4 rev/min; F_P at 0.9x = +228.00 N, at 1.1x = -252.00 N
+    preset, horizontal, 120 deg: no reversal speed (per-quantity status infeasible). d2x/dtheta2 = +0.025705 m
+[D01-F6] crank at rest (w = 0): a static force analysis, no inertia force
+    agree crank torque: statics vs virtual work A=+3.000000000000e+01  B=+3.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree crank torque: statics vs numeric ratio A=+3.000000000000e+01  B=+3.000000000002e+01  rel=3.36e-13  tol=1e-08  PASS
+    agree rod force: vectors vs angle form   A=+1.212435565298e+03  B=+1.212435565298e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree wall force: vectors vs angle form  A=+1.732050807569e+02  B=+1.732050807569e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree crank-pin effort: vectors vs angle form A=+7.500000000000e+02  B=+7.500000000000e+02  rel=9.47e-17  tol=1e-12  PASS
+    agree radial force: vectors vs angle form A=+9.526279441629e+02  B=+9.526279441629e+02  rel=0.00e+00  tol=1e-12  PASS
+    30 deg: F_P = 1200.00 N (equals the gas load), torque = 30.000 N m, inertia force = +0.0 N
+[D01-F7] invalid inputs
+    rod 40 mm shorter than crank 50 mm: status invalid-input; codes D01.rod-not-longer-than-crank
+    rod equal to crank, 50 mm: status invalid-input; codes D01.rod-not-longer-than-crank
+    crank 150 mm, outside the 20 to 120 mm of the position model: status invalid-input; codes D01.crank-out-of-range
+    speed 1200 rad/s, above the 1000 rad/s of the velocity model: status invalid-input; codes D01.speed-out-of-range
+    clockwise speed, not offered by this topic: status invalid-input; codes D01.speed-out-of-range
+[D01-F8] the two stops: a large piston effort and no torque
+    agree torque at the stop                 A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    agree acceleration at the stop vs r w2 (1 +/- 1/n) A=-5.142857142857e+02  B=-5.142857142857e+02  rel=0.00e+00  tol=1e-12  PASS
+      0 deg: a = -514.2857 m/s2, inertia force = +411.429 N, F_P = +788.571 N, rod force = +788.571 N, torque = +0.00e+00 N m
+    agree torque at the stop                 A=+4.998558363867e-15  B=+0.000000000000e+00  rel=1.04e-16  tol=1e-12  PASS
+    agree acceleration at the stop vs r w2 (1 +/- 1/n) A=+2.857142857143e+02  B=+2.857142857143e+02  rel=1.42e-16  tol=1e-12  PASS
+    180 deg: a = +285.7143 m/s2, inertia force = -228.571 N, F_P = +1428.571 N, rod force = +1428.571 N, torque = +5.00e-15 N m
+[D01-F9] inertia torque alone: its work from 0 to theta is -(1/2) m v2, and zero over a turn
+    agree inertia work 0 to 60 deg           A=-6.319790605174e+00  B=-6.319790605174e+00  rel=0.00e+00  tol=1e-09  PASS
+    0 to  60 deg: closed -6.319791 J, Simpson(4000) -6.319791 J
+    agree inertia work 0 to 75 deg           A=-6.925441949803e+00  B=-6.925441949803e+00  rel=1.11e-15  tol=1e-09  PASS
+    0 to  75 deg: closed -6.925442 J, Simpson(4000) -6.925442 J
+    agree inertia work 0 to 180 deg          A=-4.897174800529e-32  B=-3.043100302962e-13  rel=4.75e-14  tol=1e-09  PASS
+    0 to 180 deg: closed -0.000000 J, Simpson(4000) -0.000000 J
+    agree inertia work 0 to 360 deg          A=-6.346738541485e-31  B=-8.216691542038e-16  rel=1.28e-16  tol=1e-09  PASS
+    0 to 360 deg: closed -0.000000 J, Simpson(4000) -0.000000 J
+    largest inertia torque in a turn: 8.397 N m at 36.0 deg; (1/2) m (r w)2 = 6.400 J
+====================================================================================================
+D02 Turning moment and energy
+[D02-F0] starter hand-check: T = 10 + 2 sin(theta) N m over one turn
+    agree fluctuation of energy: analytic vs grid 3600 A=+4.000000000000e+00  B=+4.000000000000e+00  rel=2.66e-15  tol=1e-07  PASS
+    agree fluctuation of energy: analytic vs grid 7200 A=+4.000000000000e+00  B=+4.000000000000e+00  rel=1.89e-15  tol=1e-07  PASS
+    work per cycle = 62.831853 J; mean = 10.000000 N m; crossings at 0.000, 180.000 deg
+    E max = +4.000000 J at 180.000 deg; E min = +0.000000 J at 0.000 deg; fluctuation = 4.000000 J; coefficient = 0.063662
+    grid 3600: 4.000000000 J; grid 7200: 4.000000000 J; bound without the in-cell triangle, 7200 cells = 3.81e-07 J; closure = -7.00e-16 J
+    agree fluctuation vs starter value 4 J   A=+4.000000000000e+00  B=+4.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    agree work vs starter value 20 pi J      A=+6.283185307180e+01  B=+6.283185307180e+01  rel=0.00e+00  tol=1e-12  PASS
+    starter states mean 10 N m, work 20 pi J, fluctuation 4 J: confirmed
+[D02-F1] preset: T = 1000 + 400 sin(2 theta) - 150 cos(4 theta) N m over one turn, load equal to the mean
+    agree fluctuation of energy: analytic vs grid 3600 A=+4.245110680567e+02  B=+4.245110674964e+02  rel=1.32e-09  tol=1e-07  PASS
+    agree fluctuation of energy: analytic vs grid 7200 A=+4.245110680567e+02  B=+4.245110680154e+02  rel=9.74e-11  tol=1e-07  PASS
+    work per cycle = 6283.185307 J; mean = 1000.000000 N m; crossings at 8.884, 81.116, 188.884, 261.116 deg
+    E max = +412.255534 J at 81.116 deg; E min = -12.255534 J at 8.884 deg; fluctuation = 424.511068 J; coefficient = 0.067563
+    grid 3600: 424.511067496 J; grid 7200: 424.511068015 J; bound without the in-cell triangle, 7200 cells = 2.32e-04 J; closure = -8.18e-13 J
+      E =    +0.0000 J at    0.000 deg, T =   850.000 N m
+      E =   -12.2555 J at    8.884 deg, T =  1000.000 N m
+      E =  +412.2555 J at   81.116 deg, T =  1000.000 N m
+      E =   -12.2555 J at  188.884 deg, T =  1000.000 N m
+      E =  +412.2555 J at  261.116 deg, T =  1000.000 N m
+    largest torque 1550.00 N m first at 45.00 deg; smallest 716.67 N m first at 110.91 deg; E at the largest torque = +200.000 J
+    what-if table for the Experiment (load always equal to the mean, 1000 N m):
+      sin(2 theta) term 400, cos(4 theta) term -150 N m: fluctuation 424.511 J, coefficient 0.06756, energy highest at 81.12 deg, lowest at 8.88 deg
+      sin(2 theta) term 200, cos(4 theta) term -150 N m: fluctuation 238.886 J, coefficient 0.03802, energy highest at 76.68 deg, lowest at 13.32 deg
+      sin(2 theta) term 600, cos(4 theta) term -150 N m: fluctuation 617.500 J, coefficient 0.09828, energy highest at 83.51 deg, lowest at 6.49 deg
+      sin(2 theta) term 400, cos(4 theta) term +0 N m: fluctuation 400.000 J, coefficient 0.06366, energy highest at 90.00 deg, lowest at 0.00 deg
+      sin(2 theta) term 400, cos(4 theta) term -300 N m: fluctuation 477.772 J, coefficient 0.07604, energy highest at 76.68 deg, lowest at 13.32 deg
+[D02-F2] engine T = 1500 + 450 sin(3 theta) against a load T = 1500 + 180 sin(theta) N m
+    agree fluctuation of energy: analytic vs grid 3600 A=+4.969507017804e+02  B=+4.969507025990e+02  rel=1.65e-09  tol=1e-07  PASS
+    agree fluctuation of energy: analytic vs grid 7200 A=+4.969507017804e+02  B=+4.969507018301e+02  rel=1.00e-10  tol=1e-07  PASS
+    engine minus load: work per cycle = 9424.777961 J; mean = 1500.000000 N m; crossings at 0.000, 53.729, 126.271, 180.000, 233.729, 306.271 deg
+    E max = +218.475351 J at 53.729 deg; E min = -278.475351 J at 126.271 deg; fluctuation = 496.950702 J; coefficient = 0.052728
+    grid 3600: 496.950702599 J; grid 7200: 496.950701830 J; bound without the in-cell triangle, 7200 cells = 2.74e-04 J; closure = -2.08e-14 J
+    agree crossing near 0.0 deg: closed form vs bisection A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-11  PASS
+    agree crossing near 53.7 deg: closed form vs bisection A=+9.377444904051e-01  B=+9.377444904051e-01  rel=0.00e+00  tol=1e-11  PASS
+    agree crossing near 126.3 deg: closed form vs bisection A=+2.203848163185e+00  B=+2.203848163185e+00  rel=0.00e+00  tol=1e-11  PASS
+    agree crossing near 180.0 deg: closed form vs bisection A=+3.141592653590e+00  B=+3.141592653590e+00  rel=1.41e-16  tol=1e-11  PASS
+    agree crossing near 233.7 deg: closed form vs bisection A=+4.079337143995e+00  B=+4.079337143995e+00  rel=2.83e-16  tol=1e-11  PASS
+    agree crossing near 306.3 deg: closed form vs bisection A=+5.345440816774e+00  B=+5.345440816774e+00  rel=2.83e-16  tol=1e-11  PASS
+    agree fluctuation: hand integral vs crossings A=+4.969507017804e+02  B=+4.969507017804e+02  rel=2.29e-16  tol=1e-12  PASS
+    closed-form crossings at 0.000, 53.729, 126.271, 180.000, 233.729, 306.271 deg
+[D02-F3] piecewise-linear curve, vertices (deg, N m): (0,0) (60,900) (150,400) (180,0) (240,-300) (330,-100) (360,0)
+    agree fluctuation: exact segments vs grid 1001 (corners not on nodes) A=+1.085058469606e+03  B=+1.085057642230e+03  rel=7.63e-07  tol=1e-05  PASS
+    agree fluctuation: exact segments vs grid 2003 (corners not on nodes) A=+1.085058469606e+03  B=+1.085058384776e+03  rel=7.82e-08  tol=1e-05  PASS
+    agree fluctuation: exact segments vs grid 3600 (corners on nodes) A=+1.085058469606e+03  B=+1.085058469606e+03  rel=6.29e-16  tol=1e-07  PASS
+    work = 1099.557429 J; mean = 175.000000 N m; crossings at 11.667, 166.875 deg
+    E max = +1067.241567 J at 166.875 deg; E min = -17.816903 J at 11.667 deg; fluctuation = 1085.058470 J; coefficient = 0.986814
+    grid errors: 1001 cells 8.274e-04 J, 2003 cells 8.483e-05 J, 3600 cells 6.821e-13 J
+[D02-F4] area ledger: areas above (+) and below (-) the mean line in mm2: +320 -410 +280 -350 +490 -330; 1 mm = 400 N m, 1 mm = 5 deg
+    agree fluctuation in mm2: running total vs largest run of neighbours A=+4.900000000000e+02  B=+4.900000000000e+02  rel=0.00e+00  tol=1e-12  PASS
+    running totals at the crossings: +0, +320, -90, +190, -160, +330, +0 mm2; closes to +0
+    1 mm2 = 34.906585 J; fluctuation = 490 mm2 = 17104.227 J (highest at crossing 6, lowest at crossing 5)
+    if the angle scale were used in degrees instead of radians the answer would be 980000, wrong by a factor of 57.296
+    with the last area -300 instead of -330 the ledger leaves +30 mm2: status invalid-input
+[D02-F5] the D01 engine rig as a double-acting engine: gas load 1200 N driving on both strokes, 100 rad/s
+    agree work per turn: 4 r F vs quadrature A=+1.920000000000e+02  B=+1.920000000000e+02  rel=3.38e-14  tol=1e-10  PASS
+    agree work per turn: closed-form energy vs 4 r F A=+1.920000000000e+02  B=+1.920000000000e+02  rel=1.48e-16  tol=1e-12  PASS
+    agree fluctuation: closed-form energy vs grid 3600 A=+2.815269718037e+01  B=+2.815269717600e+01  rel=1.55e-10  tol=1e-07  PASS
+    agree fluctuation: closed-form energy vs grid 7200 A=+2.815269718037e+01  B=+2.815269718016e+01  rel=7.34e-12  tol=1e-07  PASS
+    work per turn = 192.000000 J (= 4 r F); mean torque = 30.557749 N m; crossings at 41.482, 137.067, 242.369, 337.233 deg
+    E max = +11.415079 J at 137.067 deg; E min = -16.737618 J at 242.369 deg; fluctuation = 28.152697 J; coefficient = 0.146629
+    without the inertia of the reciprocating parts the fluctuation would be 27.202814 J (coefficient 0.141681)
+[D02-F6] a torque that never leaves its mean: T = 250 N m, constant
+    agree fluctuation: zero vs grid          A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    work = 1570.796327 J; fluctuation = 0 J; no crossings; status valid with a note
+[D02-F7] a declared load the engine never reaches: preset curve against a steady load of 1600 N m
+    agree net work per cycle: closed form vs quadrature A=-3.769911184308e+03  B=-3.769911184308e+03  rel=2.77e-15  tol=1e-10  PASS
+    largest torque 1550.00 N m is below the load; crossings found: 0; net work per cycle = -3769.9112 J (a loss every cycle)
+[D02-F8] zero net work: the inertia torque of the engine rig alone
+    agree fluctuation: (1/2) m v_max2 vs grid A=+6.925489629214e+00  B=+6.925489629689e+00  rel=6.85e-11  tol=1e-07  PASS
+    agree fluctuation vs (1/2) m v_max2      A=+6.925489629214e+00  B=+6.925489578730e+00  rel=7.29e-09  tol=1e-07  PASS
+    work per turn = -6.35e-31 J; fluctuation = 6.925490 J = (1/2) m v_max2 with v_max = 4.16098 m/s; coefficient: no value (status singular)
+====================================================================================================
+D03 Flywheel sizing and speed
+[D03-F0] starter hand-check: I = 2 kg m2, speed between 9 and 11 rad/s
+    agree energy: half I (w1^2 - w2^2) vs I w_mid^2 Cs A=+4.000000000000e+01  B=+4.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    fluctuation of energy = 40.000 J; midpoint speed 10 rad/s; coefficient of fluctuation of speed = 0.200: starter values 40 J, 10, 0.2 confirmed
+[D03-F1] size a flywheel for the D02 preset (fluctuation 424.5111 J) at 300 rev/min, speed to stay within 2 % in total
+    agree energy check: half I (w_max^2 - w_min^2) vs fluctuation A=+4.245110680567e+02  B=+4.245110680567e+02  rel=3.21e-15  tol=1e-12  PASS
+    agree coefficient recovered              A=+2.000000000000e-02  B=+2.000000000000e-02  rel=5.55e-15  tol=1e-12  PASS
+    w_mid = 31.415927 rad/s; I = 21.505982 kg m2; w_max = 31.730086 rad/s (303.000 rev/min); w_min = 31.101767 rad/s (297.000 rev/min)
+    stored energy at the midpoint speed = 10612.777 J; the fluctuation is 4.000 % of it
+    read as +/- 2 % (4 % in total) the same data would give I = 10.752991 kg m2, half as much
+    with 0.5 x I: coefficient of fluctuation of speed = 0.04000; fluctuation of energy unchanged at 424.5111 J
+    with 2.0 x I: coefficient of fluctuation of speed = 0.01000; fluctuation of energy unchanged at 424.5111 J
+    what-if table for the Experiment (D02 preset, midpoint speed 300 rev/min):
+      I =   2.0 kg m2: coefficient 0.21506, speed   267.74 to   332.26 rev/min
+      I =   5.0 kg m2: coefficient 0.08602, speed   287.10 to   312.90 rev/min
+      I =  10.0 kg m2: coefficient 0.04301, speed   293.55 to   306.45 rev/min
+      I =  20.0 kg m2: coefficient 0.02151, speed   296.77 to   303.23 rev/min
+      I =  40.0 kg m2: coefficient 0.01075, speed   298.39 to   301.61 rev/min
+      I =   0.2 kg m2: no running solution at this mean speed (the formula's coefficient would be 2.151, 2 or more)
+      I =   0.1 kg m2: no running solution at this mean speed (the formula's coefficient would be 4.301, 2 or more)
+      the flywheel stops carrying the cycle at this mean speed below I = 0.215060 kg m2
+[D03-F2] the speed curve: exact (energy balance) against the linearised form, and against time stepping
+    the sized flywheel: I = 21.505982 kg m2; exact w_max = 31.730086, w_min = 31.101767 rad/s; coefficient = 0.020000
+    agree w_max: exact curve vs midpoint formula A=+3.173008580126e+01  B=+3.173008580126e+01  rel=1.12e-16  tol=1e-12  PASS
+    agree w_max: linearised vs exact         A=+3.173008580126e+01  B=+3.173008580126e+01  rel=0.00e+00  tol=1e-12  PASS
+      linearised and exact agree at both extremes by construction; between them they differ by at most 1.571e-03 rad/s (0.0050 % of w_mid) at 224.9 deg
+      RK4 dt = 2e-04 s: w_max = 31.730082019, w_min = 31.101767271, end speed = 31.101767271, cycle time = 0.200003786 s, largest |w - exact| = 1.641e-11 rad/s
+      RK4 dt = 1e-04 s: w_max = 31.730085057, w_min = 31.101767271, end speed = 31.101767271, cycle time = 0.200003786 s, largest |w - exact| = 1.037e-12 rad/s
+    agree w_max: energy balance vs largest time-stepped sample (dt 1e-4) A=+3.173008580126e+01  B=+3.173008505734e+01  rel=2.37e-08  tol=1e-05  PASS
+    agree speed after one cycle returns to w_min A=+3.110176727054e+01  B=+3.110176727054e+01  rel=4.52e-16  tol=1e-08  PASS
+    agree whole curve: time stepping vs energy balance A=+1.037392394210e-12  B=+0.000000000000e+00  rel=3.30e-14  tol=1e-08  PASS
+    agree cycle time: integral of dtheta / w vs time stepping A=+2.000037862837e-01  B=+2.000037862837e-01  rel=4.32e-14  tol=1e-08  PASS
+      midpoint speed 31.415927; time-mean speed (turn / cycle time) 31.415332; angle-mean speed 31.416776 rad/s; time-mean differs from midpoint by -0.0019 %
+    a flywheel twenty times lighter: I = 1.075299 kg m2; exact w_max = 37.699112, w_min = 25.132741 rad/s; coefficient = 0.400000
+    agree w_max: exact curve vs midpoint formula A=+3.769911184308e+01  B=+3.769911184308e+01  rel=0.00e+00  tol=1e-12  PASS
+    agree w_max: linearised vs exact         A=+3.769911184308e+01  B=+3.769911184308e+01  rel=0.00e+00  tol=1e-12  PASS
+      linearised and exact agree at both extremes by construction; between them they differ by at most 6.283e-01 rad/s (2.0000 % of w_mid) at 222.8 deg
+      RK4 dt = 2e-04 s: w_max = 37.699094029, w_min = 25.132741228, end speed = 25.132741228, cycle time = 0.201556631 s, largest |w - exact| = 6.664e-10 rad/s
+      RK4 dt = 1e-04 s: w_max = 37.699094029, w_min = 25.132741229, end speed = 25.132741229, cycle time = 0.201556631 s, largest |w - exact| = 4.091e-11 rad/s
+    agree w_max: energy balance vs largest time-stepped sample (dt 1e-4) A=+3.769911184308e+01  B=+3.769909402860e+01  rel=5.67e-07  tol=1e-05  PASS
+    agree speed after one cycle returns to w_min A=+2.513274122872e+01  B=+2.513274122869e+01  rel=1.00e-12  tol=1e-08  PASS
+    agree whole curve: time stepping vs energy balance A=+4.091305072507e-11  B=+0.000000000000e+00  rel=1.30e-12  tol=1e-08  PASS
+    agree cycle time: integral of dtheta / w vs time stepping A=+2.015566308165e-01  B=+2.015566308167e-01  rel=8.60e-13  tol=1e-08  PASS
+      midpoint speed 31.415927; time-mean speed (turn / cycle time) 31.173300; angle-mean speed 31.755956 rad/s; time-mean differs from midpoint by -0.7723 %
+[D03-F3] reference speed given at theta = 0 instead of the midpoint: exact against linearised
+    agree w_max: energy balance vs largest time-stepped sample A=+4.187760906270e+01  B=+4.187759444448e+01  rel=4.65e-07  tol=1e-05  PASS
+    agree w_min: energy balance vs smallest time-stepped sample A=+3.105101912532e+01  B=+3.105101976356e+01  rel=2.03e-08  tol=1e-05  PASS
+    I = 1.075299 kg m2, 31.415927 rad/s at 0 deg: exact w_max = 41.877609, w_min = 31.051019; linearised w_max = 43.619509, w_min = 31.053138
+    linearised error: +4.1595 % at the top, +0.0068 % at the bottom; exact coefficient about the midpoint = 0.296909
+[D03-F4] a flywheel too light to carry the cycle: the machine stalls
+    agree stall angle: energy balance vs time stepping A=+2.831751048491e+00  B=+2.831751048491e+00  rel=8.48e-16  tol=1e-06  PASS
+    speed 6.283185 rad/s (60 rev/min) at the fastest point, 81.116 deg: the smallest inertia that completes the cycle is 2 dE / w2 = 21.505982 kg m2
+    with I = 17.204786 kg m2 (0.8 of that): stored energy at the fastest point = 339.6089 J, but the cycle takes 424.5111 J out before giving any back
+    stall at 162.2474 deg by energy balance; time stepping stops at 162.2474 deg after 0.42280 s (stalled = True)
+[D03-F5] midpoint speed given, flywheel too light for any full cycle
+    I = 4.838846 kg m2 at 6.283185 rad/s: 2 I w_mid2 = 382.0600 J is less than the fluctuation 424.5111 J; the formula would give w_min = -0.6981 rad/s, which is not a running speed
+[D03-F6] rim-type flywheel (optional; not in the catalogue row): mass at a mean rim radius, rim speed and hoop stress
+    agree hoop stress: rho v2 vs half-rim force balance by quadrature A=+1.467911986945e+06  B=+1.467911986945e+06  rel=3.57e-14  tol=1e-10  PASS
+    agree inertia recovered from the rim     A=+2.150598194239e+01  B=+2.150598194239e+01  rel=1.65e-16  tol=1e-12  PASS
+    I = 21.5060 kg m2 at mean rim radius 0.45 m: mass = 106.202 kg; cast iron 7200 kg/m3: section = 5216.9 mm2 (thickness 51.07 mm, width 102.15 mm)
+    rim speed at w_max = 14.2785 m/s; hoop stress = 1.4679 MPa; a limit of 6 MPa would allow 28.868 m/s
+[D03-F7] how good is the usual idealisation? Engine rig of D02-F5 with a flywheel of 0.05 kg m2
+    agree energy equation holds at 75 deg    A=+2.101180773660e+00  B=+2.101180773660e+00  rel=1.26e-15  tol=1e-10  PASS
+    usual method: fluctuation 28.1527 J, w between 97.1847 and 102.8153 rad/s, coefficient 0.056305
+    with the moving mass in the energy equation: w between 97.2154 and 102.7846 rad/s, coefficient 0.055693; difference +1.100 % of the coefficient
+    largest m (dx/dtheta)2 = 0.001385 kg m2 against the flywheel's 0.05 kg m2
+====================================================================================================
+D05 Four-stroke idealised torque
+[D05-F0] starter hand-check: mean torque 10 N m at 1200 rev/min on a 720 degree cycle
+    agree power: work x cycles per second vs mean torque x speed A=+1.256637061436e+03  B=+1.256637061436e+03  rel=0.00e+00  tol=1e-12  PASS
+    work per cycle = 125.663706 J (40 pi = 125.663706); power = 1256.637061 W (400 pi = 1256.637061): starter values confirmed
+[D05-F1] preset: stroke works -30, -220, +1050, -50 J (suction, compression, expansion, exhaust), each stroke a triangle, 1500 rev/min
+    agree net work: sum of strokes vs area of the curve A=+7.500000000000e+02  B=+7.500000000000e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree fluctuation: similar triangles vs exact segments A=+8.708705357143e+02  B=+8.708705357143e+02  rel=0.00e+00  tol=1e-12  PASS
+    agree fluctuation: exact segments vs grid 7200 A=+8.708705357143e+02  B=+8.708705357143e+02  rel=1.31e-16  tol=1e-06  PASS
+    agree power: work x cycles per second vs mean torque x speed A=+9.375000000000e+03  B=+9.375000000000e+03  rel=0.00e+00  tol=1e-12  PASS
+    net work per cycle = 750.000 J; mean torque = 59.683104 N m; expansion peak = 668.450761 N m; power = 9375.000 W
+    excess energy is highest at 531.964 deg and lowest at 368.036 deg; fluctuation = 870.870536 J; coefficient = 1.161161
+    peaks of the other strokes: suction -19.0986, compression -140.0563, exhaust -31.8310 N m
+    the wrong power, using revolutions instead of cycles: 18750.000 W, exactly twice
+    what-if table for the Experiment (triangles, 1500 rev/min unless stated):
+      preset: net work 750.0 J, mean torque 59.6831 N m, power 9375.0 W, fluctuation 870.871 J
+      compression -320 J: net work 650.0 J, mean torque 51.7254 N m, power 8125.0 W, fluctuation 893.787 J
+      expansion +1250 J: net work 950.0 J, mean torque 75.5986 N m, power 11875.0 W, fluctuation 1023.781 J
+      preset at 3000 rev/min: net work 750.0 J, mean torque 59.6831 N m, power 18750.0 W, fluctuation 870.871 J
+    flywheel for a 4 % total speed fluctuation at 1500 rev/min (D03 formula): I = 0.882376 kg m2
+[D05-F2] the same four stroke works with a steady gas load in each stroke, through the engine rig's crank (r 40 mm, l 140 mm), no inertia
+    agree suction work: force x stroke vs quadrature A=-3.000000000000e+01  B=-3.000000000000e+01  rel=1.02e-15  tol=1e-09  PASS
+    agree compression work: force x stroke vs quadrature A=-2.200000000000e+02  B=-2.200000000000e+02  rel=7.06e-15  tol=1e-09  PASS
+    agree expansion work: force x stroke vs quadrature A=+1.050000000000e+03  B=+1.050000000000e+03  rel=3.18e-14  tol=1e-09  PASS
+    agree exhaust work: force x stroke vs quadrature A=-5.000000000000e+01  B=-5.000000000000e+01  rel=1.60e-15  tol=1e-09  PASS
+    agree fluctuation: closed-form energy vs grid 7200 A=+8.698897892641e+02  B=+8.698897893029e+02  rel=4.46e-11  tol=1e-07  PASS
+    gas loads toward the shaft: -375.0, +2750.0, +13125.0, +625.0 N; net work = 750.000000 J; mean torque = 59.683104 N m (unchanged)
+    expansion peak = 546.1281 N m at 435.15 deg of the cycle (crank 75.15 deg past the stop); fluctuation = 869.889789 J (triangles gave 870.870536 J)
+[D05-F3] a cycle that gives no net work: expansion 280 J against 30 + 220 + 50 J of losses
+    agree net work: sum of strokes vs area   A=-2.000000000000e+01  B=-2.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    net work = -20.000 J per cycle; mean torque = -1.591549 N m; power = -250.000 W: the cycle absorbs work
+[D05-F4] 360 degree basis against 720 degree basis: one 1050 J pulse per turn is not the four-stroke engine
+    agree power ratio two-stroke basis / four-stroke basis A=+2.000000000000e+00  B=+2.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    one 1050 J pulse every 360 deg: mean torque 167.1127 N m, power 26250.0 W; every 720 deg: mean torque 83.5563 N m, power 13125.0 W
+====================================================================================================
+D04 Multi-cylinder torque
+[D04-F0] starter hand-check: two curves 10 + 2 sin(theta) N m, half a turn apart
+    agree sum of the two vs constant 20 N m (largest gap over 720 angles) A=+2.000000000000e+01  B=+2.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    largest departure of the sum from 20 N m over 720 angles: 0.00e+00 N m: starter value confirmed
+[D04-F1] three cylinders on a 360 degree basis, cranks 120 deg apart; each T = 400 + 250 sin(th) - 90 cos(2 th) + 60 sin(3 th) + 25 cos(6 th) N m
+    agree combined curve: sum of shifted singles vs 3 x (multiples of 3 only) A=+1.200000000000e+03  B=+1.200000000000e+03  rel=5.68e-16  tol=1e-12  PASS
+    agree combined fluctuation: closed form of the direct curve vs grid of the summed curve A=+1.288540813764e+02  B=+1.288540814046e+02  rel=2.19e-10  tol=1e-07  PASS
+    largest gap between the summed and the direct curve: 6.82e-13 N m; combined T = 1200 + 180 sin(3 th) + 75 cos(6 th) N m
+    one cylinder: work 2513.2741 J, fluctuation 550.615196 J, coefficient 0.219083
+    three cylinders: work 7539.8224 J, fluctuation 128.854081 J, coefficient 0.017090
+    equal basis (one cylinder scaled to the same 1200 N m mean): fluctuation 1651.845587 J, 12.820 times the three-cylinder value
+[D04-F2] four-stroke cylinders of D05-F1 on one shaft, 720 degree basis
+    agree combined work: n x single vs area of the summed curve A=+7.500000000000e+02  B=+7.499999999999e+02  rel=7.34e-14  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+8.708705357140e+02  B=+8.708705357143e+02  rel=3.68e-13  tol=1e-06  PASS
+    one cylinder: work 750.00 J per 720 deg, mean 59.6831 N m, largest 668.4508, smallest -140.0563 N m
+        fluctuation 870.8705 J, coefficient 1.161161; a single cylinder of the same total work: 870.8705 J (1.000 times)
+    agree combined work: n x single vs area of the summed curve A=+1.500000000000e+03  B=+1.500000000000e+03  rel=2.74e-14  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+6.794669117647e+02  B=+6.794669117647e+02  rel=7.56e-14  tol=1e-06  PASS
+    two cylinders firing 360 deg apart: work 1500.00 J per 720 deg, mean 119.3662 N m, largest 649.3522, smallest -171.8873 N m
+        fluctuation 679.4669 J, coefficient 0.452978; a single cylinder of the same total work: 1741.7411 J (2.563 times)
+    agree combined work: n x single vs area of the summed curve A=+1.500000000000e+03  B=+1.500000000000e+03  rel=6.65e-14  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+1.118756588855e+03  B=+1.118756588855e+03  rel=1.81e-13  tol=1e-06  PASS
+    two cylinders firing 180 deg then 540 deg apart: work 1500.00 J per 720 deg, mean 119.3662 N m, largest 636.6198, smallest -159.1549 N m
+        fluctuation 1118.7566 J, coefficient 0.745838; a single cylinder of the same total work: 1741.7411 J (1.557 times)
+    agree combined work: n x single vs area of the summed curve A=+2.250000000000e+03  B=+2.250000000000e+03  rel=1.21e-15  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+4.300377672237e+02  B=+4.300377672237e+02  rel=4.02e-14  tol=1e-06  PASS
+    three cylinders firing 240 deg apart: work 2250.00 J per 720 deg, mean 179.0493 N m, largest 611.1550, smallest -106.1033 N m
+        fluctuation 430.0378 J, coefficient 0.191128; a single cylinder of the same total work: 2612.6116 J (6.075 times)
+    agree combined work: n x single vs area of the summed curve A=+3.000000000000e+03  B=+3.000000000000e+03  rel=2.73e-14  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+1.875000000000e+02  B=+1.875000000001e+02  rel=1.91e-13  tol=1e-06  PASS
+    agree four cylinders: fluctuation vs net work of one cylinder / 4 A=+1.875000000000e+02  B=+1.875000000000e+02  rel=1.88e-13  tol=1e-12  PASS
+    agree four cylinders: peak of the combined triangle vs 2 x net work / pi A=+4.774648292757e+02  B=+4.774648292757e+02  rel=6.57e-14  tol=1e-12  PASS
+    four cylinders firing 180 deg apart: work 3000.00 J per 720 deg, mean 238.7324 N m, largest 477.4648, smallest 0.0000 N m
+        fluctuation 187.5000 J, coefficient 0.062500; a single cylinder of the same total work: 3483.4821 J (18.579 times)
+    agree combined work: n x single vs area of the summed curve A=+4.500000000000e+03  B=+4.500000000000e+03  rel=2.63e-15  tol=1e-12  PASS
+    agree combined fluctuation: exact polyline vs grid of summed singles A=+7.549632352946e+01  B=+7.549632352942e+01  rel=5.08e-13  tol=1e-06  PASS
+    six cylinders firing 120 deg apart: work 4500.00 J per 720 deg, mean 358.0986 N m, largest 534.7606, smallest 261.0141 N m
+        fluctuation 75.4963 J, coefficient 0.016777; a single cylinder of the same total work: 5225.2232 J (69.212 times)
+[D04-F3] firing order changes which cylinder fires, not the combined curve
+    agree combined curve under the two firing orders (largest gap) A=+1.000000000000e+00  B=+1.000000000000e+00  rel=1.14e-13  tol=1e-12  PASS
+    delays by cylinder for 1-3-4-2: [0, 540, 180, 360] deg; for 1-2-4-3: [0, 180, 540, 360] deg; largest gap between the two combined curves 1.14e-13 N m
+[D04-F4] two double-acting engine rigs (D02-F5) with cranks at right angles
+    agree combined fluctuation: sum of closed-form energies vs grid 7200 A=+1.803139193028e+01  B=+1.803139192716e+01  rel=1.73e-10  tol=1e-07  PASS
+    one engine: fluctuation 28.1527 J, coefficient 0.146629; two at 90 deg: fluctuation 18.0314 J, coefficient 0.046957
+    equal basis: one engine of twice the work would have 56.3054 J, 3.123 times the two-cylinder value
+[D04-F5] invalid and unsupported requests
+    D04-F5a: status invalid-input, code D04.firing-order-not-a-permutation
+    D04-F5b: status invalid-input, code D04.delay-count-mismatch
+    D04-F5c: status invalid-input, code D04.delay-outside-cycle
+    D04-F5d: status unsupported, code D04.mixed-cycle-basis
+====================================================================================================
+D06 Intermittent machines
+[D06-F0] starter hand-check: a 120 J pulse every 3 s, taking 1 s
+    agree flywheel gives during the pulse = motor stores during the rest A=+8.000000000000e+01  B=+8.000000000000e+01  rel=0.00e+00  tol=1e-12  PASS
+    average power 40.0 W; motor gives 40.0 J during the pulse; flywheel gives 80.0 J: starter values 40 W, 40 J, 80 J confirmed
+[D06-F1] punching press: 20 mm hole in 12 mm plate, shear strength 300 MPa, stroke 100 mm, 30 holes a minute, flywheel at 270 rev/min (9 turns per hole)
+    agree fluctuation of energy: bookkeeping vs integrated torque pulse A=+1.275737944770e+03  B=+1.275737944770e+03  rel=0.00e+00  tol=1e-12  PASS
+    agree cycle balance: integrated net torque over the cycle A=+0.000000000000e+00  B=+0.000000000000e+00  rel=0.00e+00  tol=1e-12  PASS
+    largest punch force = 226194.67 N; energy per hole = 1357.1680 J; punching takes 0.0600 of the cycle = 0.1200 s of 2.0 s
+    motor power = 678.5840 W; motor gives 81.4301 J while punching; flywheel gives 1275.7379 J
+    on the flywheel shaft: cycle 3240 deg, pulse 194.40 deg, motor torque 24.000000 N m, pulse torque 400.0000 N m
+    flywheel for a 0.10 coefficient at 270 rev/min: I = 15.957936 kg m2; speed falls from 29.68805 to 26.86062 rad/s (283.500 to 256.500 rev/min)
+    what-if table for the Experiment (same press, flywheel 270 rev/min at the midpoint):
+      plate 8 mm: force 150.80 kN, energy per hole 603.19 J, motor 301.59 W, flywheel gives 579.06 J, coefficient 0.04539, speed 276.13 to 263.87 rev/min
+      plate 12 mm: force 226.19 kN, energy per hole 1357.17 J, motor 678.58 W, flywheel gives 1275.74 J, coefficient 0.10000, speed 283.50 to 256.50 rev/min
+      plate 16 mm: force 301.59 kN, energy per hole 2412.74 J, motor 1206.37 W, flywheel gives 2219.72 J, coefficient 0.17400, speed 293.49 to 246.51 rev/min
+      plate 20 mm: force 376.99 kN, energy per hole 3769.91 J, motor 1884.96 W, flywheel gives 3392.92 J, coefficient 0.26596, speed 305.90 to 234.10 rev/min
+      12 mm plate, I = 16.0 kg m2: coefficient 0.09974, speed 283.46 to 256.54 rev/min
+      12 mm plate, I =  8.0 kg m2: coefficient 0.19947, speed 296.93 to 243.07 rev/min
+      12 mm plate, I =  4.0 kg m2: coefficient 0.39895, speed 323.86 to 216.14 rev/min
+      12 mm plate, I =  2.0 kg m2: coefficient 0.79790, speed 377.72 to 162.28 rev/min
+      12 mm plate, I =  1.0 kg m2: coefficient 1.59579, speed 485.43 to 54.57 rev/min
+      limit: below I = 0.797897 kg m2 the flywheel cannot give the 1275.74 J at this mean speed
+    agree speed after the punch: energy balance vs time stepping A=+2.686061718819e+01  B=+2.686061718819e+01  rel=5.57e-14  tol=1e-10  PASS
+    agree speed after the recharge returns to the start A=+2.968805057642e+01  B=+2.968805057645e+01  rel=9.57e-13  tol=1e-10  PASS
+    time stepping: punch lasts 0.120000 s, recharge 1.880000 s, cycle 2.000000 s; share of the time 0.060000 against share of the angle 0.060000
+    the cycle time at the midpoint speed would be 2.000000 s; the stepped cycle time differs by -0.0000 %
+[D06-F2] the same press with a triangular torque pulse (same energy, same angle): shape matters a little
+    agree fluctuation: similar triangles vs exact segments A=+1.276959395993e+03  B=+1.276959395993e+03  rel=1.78e-16  tol=1e-12  PASS
+    agree speed after the pulse: energy balance vs time stepping A=+2.685926362966e+01  B=+2.685926363418e+01  rel=1.68e-10  tol=1e-09  PASS
+    peak pulse torque 800.0000 N m; fluctuation 1276.9594 J against 1275.7379 J for the rectangle (+0.096 %); speed 29.68940 to 26.85926 rad/s
+[D06-F3] the press with a flywheel far too light: it stalls inside the punch
+    agree stall angle: energy balance vs time stepping A=+2.544690049408e+00  B=+2.544690049408e+00  rel=3.47e-14  tol=1e-09  PASS
+    I = 2.393690 kg m2 at 28.27433 rad/s stores 956.8035 J but the punch needs 1275.7379 J from the flywheel
+    stall at 145.8000 deg of flywheel angle (75.00 % of the punch); time stepping 145.8000 deg after 0.18000 s; smallest inertia that gets through from this speed: 3.191587 kg m2
+[D06-F4] a motor too small for the duty: 500 W against the 678.6 W the holes need
+    energy in per cycle 1000.00 J, out 1357.1680 J: short by 357.1680 J every hole; fastest steady rate with this motor 22.105 holes a minute
+[D06-F5] riveting machine: 2.2 kW motor, each rivet takes 8 kJ in 0.8 s, flywheel 30 kg m2 at 320 rev/min before the rivet
+    agree speed after the operation: energy balance vs time stepping at constant power A=+2.658837445768e+01  B=+2.658837445768e+01  rel=7.48e-15  tol=1e-10  PASS
+    flywheel gives 6240.0 J; speed falls from 33.51032 to 26.58837 rad/s (320.00 to 253.90 rev/min); fastest steady rate 990.0 rivets an hour; recharge time 2.8364 s
+[D06-F6] invalid duty fractions
+    the operation takes no part of the cycle: status invalid-input
+    the operation takes longer than the cycle: status invalid-input
+====================================================================================================
+Summary
+fixtures: D01 25, D02 10, D03 9, D04 14, D05 5, D06 8; total 71
+two-method agreements checked: 176; failed: 0
+largest relative disagreement, closed form: 1.880e-13
+largest relative disagreement, finite difference: 2.137e-09
+largest relative disagreement, quadrature: 7.625e-07
+largest relative disagreement, root finding: 2.827e-16
+largest relative disagreement, time stepping: 1.683e-10
+largest relative disagreement, time stepping (sampled extreme): 5.671e-07
