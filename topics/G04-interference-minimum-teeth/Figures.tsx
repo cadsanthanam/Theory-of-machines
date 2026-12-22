@@ -29,7 +29,7 @@ const Table = ({ label, head, rows, caption }: { label: string; head: readonly s
   <tbody>{rows.map(([first, ...rest]) => <tr key={first}><th scope="row">{first}</th>{rest.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div><figcaption>{caption}</figcaption></figure>;
 const ratio = (id: 'fixTeeth' | 'fixAngle' | 'fixShort') => fig(show(id).ratio!, 3);
 
-const cut = <DrawnFigure at={mesh(CASES.cut)} caption="12 and 30 teeth. The tip circle of the wheel cuts the line of action beyond N1. The red striped part is too much." says="Close view of a pinion with 12 teeth on the left and a wheel with 30 teeth. The tip circle of the wheel cuts the line of action below N1, beyond its end." />;
+const cut = <DrawnFigure at={mesh(CASES.cut)} caption="12 and 30 teeth. The tip circle of the wheel cuts the line of action at the red ring, beyond N1. That is too far. Below the dotted base circle the drawn tooth sides are only a sketch. A real pinion with 12 teeth can also lose a part of its tooth side when it is cut, and that is not drawn." says="Close view of a pinion with 12 teeth on the left and a wheel with 30 teeth. The tip circle of the wheel cuts the line of action below N1, beyond its end." />;
 export const figures: Readonly<Record<string, ReactNode>> = {
   cut,
   ends: <div className="gear-figures">
@@ -39,10 +39,11 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   triangle: <TriangleFigure />,
   counts: <Table label="Table of the fewest pinion teeth" head={['Gear ratio G', ...TABLE.angles.map((a) => `φ = ${a}°`)]} rows={TABLE.rows.map((r) => [r.name, ...r.least.map(String)])} caption="Fewest pinion teeth that avoid interference in mesh, with an addendum of 1 module on both gears. The wheel must still be a whole number." />,
   rack: <DrawnFigure at={rackLayout(...RACKS.fourteen)} caption="A pinion with 14 teeth and a rack, 20°, full depth. The tip line of the rack lies past N1. A cutter of this shape would cut into the tooth there. The cut itself is not drawn." says="Close view of a pinion with 14 teeth on the left and a rack with straight-sided teeth on the right. The upright tip line of the rack cuts the line of action beyond N1." />,
+  rackW3: <DrawnFigure at={rackLayout(...RACKS.W3)} caption="The pinion with 16 teeth and a rack-shaped cutter. The tip line of the straight part lies a little past N1, so the cutter would cut into the tooth there. The cut itself is not drawn." says="Close view of a pinion with 16 teeth on the left and a rack with straight-sided teeth on the right. The upright tip line of the rack cuts the line of action a little beyond N1." />,
   remedies: <Table label="Table of remedies" head={['Change to the pair with 12 and 30 teeth', 'Price', 'Contact ratio']} rows={[
     ['16 and 40 teeth', `Larger gears: the shafts are ${show('fixTeeth').a} mm apart, not ${show('cut').a} mm`, ratio('fixTeeth')],
-    ['Pressure angle 25°', 'Smaller contact ratio, more force that pushes the shafts apart', ratio('fixAngle')],
-    ['Addendum 0.8 module (stub teeth)', 'Smaller contact ratio', ratio('fixShort')],
+    ['Pressure angle 25°', 'Smaller contact ratio than with more teeth, more force that pushes the shafts apart', ratio('fixAngle')],
+    ['Addendum 0.8 module (stub teeth)', 'Smaller contact ratio than with more teeth', ratio('fixShort')],
     ['Profile shift (not calculated here)', 'Thinner tips on the pinion, often another centre distance', 'not calculated'],
   ]} caption="Module 4 mm, and 20° with an addendum of 1 module unless the table says something else. Each change removes the interference." />,
 };

@@ -30,7 +30,7 @@ export function fig(x: number, decimals: number): string {
 /** The size of a small distance in mm: two decimals, or as many as its first figure needs. */
 export function gapText(metres: number): string {
   const x = Math.abs(1000 * metres);
-  for (let n = 2; n < 9; n++) if (x >= 10 ** -n) return x.toFixed(n) + ' mm';
+  for (let n = 2; n < 16; n++) if (x >= 10 ** -n) return x.toFixed(n) + ' mm';
   return '0.00 mm';
 }
 export const NOT_DEFINED = 'Not defined';
@@ -43,6 +43,8 @@ function must<T>(r: { status: string; data?: unknown; diagnostics: readonly { me
   return r.data as T;
 }
 export const checkOf = (s: Settings): PairCheckData => must(checkPair(inputOf(s)));
+/** Which tips the model says reach past the end of the line of action. */
+export const pastOf = (s: Settings): { readonly wheel: boolean; readonly pinion: boolean } => { const codes = checkPair(inputOf(s)).diagnostics.map((d) => d.code); return { wheel: codes.includes('wheel-tip-interference'), pinion: codes.includes('pinion-tip-interference') }; };
 export const rackOf = (moduleMm: number, z: number, phiDeg: number, k: number): RackCheckData => must(checkRack({ module_m: moduleMm / 1000, pinionTeeth: z, pressureAngle_rad: phiDeg * DEG, addendumCoefficient: k }));
 export const fewestOf = (gearRatio: number | 'rack', phiDeg: number, k: number): MinimumTeethData => must(minimumPinionTeeth({ gearRatio, pressureAngle_rad: phiDeg * DEG, addendumCoefficient: k }));
 
@@ -110,7 +112,7 @@ export function layout(s: Settings, shown: Shown): Layout {
   const d = checkOf(s), mesh = must<MeshData>(standardMesh({ module_m: s.moduleMm / 1000, z1: s.z1, z2: s.z2, cutterPressureAngle_rad: s.phiDeg * DEG, addendumCoefficient1: s.k1, addendumCoefficient2: s.k2 }));
   const g1 = gearOf(s.moduleMm, s.z1, s.phiDeg, s.k1), g2 = gearOf(s.moduleMm, s.z2, s.phiDeg, s.k2), P: Vec = [g1.pitchMm, 0], u = mesh.lineOfActionDirection, along = (metres: number): Vec => [P[0] + 1000 * metres * u[0], 1000 * metres * u[1]];
   const n1Mm = along(-mesh.interferencePoint1Distance_m), n2Mm = along(mesh.interferencePoint2Distance_m), names = d.pinionIsGear === 1 ? ['pinion', 'wheel'] as const : ['wheel', 'pinion'] as const;
-  const band = 1e-9 * s.moduleMm, over = { wheel: 1000 * d.wheelTipExcess_m > band, pinion: 1000 * d.pinionTipExcess_m > band };
+  const over = pastOf(s);
   return {
     moduleMm: s.moduleMm, gear1: { ...g1, centreMm: [0, 0] }, gear2: { ...g2, centreMm: [g1.pitchMm + g2.pitchMm, 0] }, rack: null, names, pitchPointMm: P, n1Mm, n2Mm, usedMm: [along(mesh.contactStart_m), along(mesh.contactEnd_m)],
     tips: [{ of: names[1], atMm: along(mesh.drivenTipCrossing_m), limitMm: n1Mm, past: over[names[1]] }, { of: names[0], atMm: along(mesh.driverTipCrossing_m), limitMm: n2Mm, past: over[names[0]] }],
@@ -136,7 +138,8 @@ export function rackLayout(moduleMm: number, z: number, phiDeg: number, k: numbe
 export interface Box { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 export type Zoom = 'close' | 'whole';
 export function boxOf(at: Layout, zoom: Zoom): Box {
-  if (zoom === 'close') { const width = 15 * at.moduleMm, height = width * RATIO; return { x: at.pitchPointMm[0] - width / 2, y: -height / 2, width, height }; }
+  // The close view is wider when a tip reaches so far past the end that it would fall outside (tall teeth at 14.5°).
+  if (zoom === 'close') { const far = Math.max(0, ...at.tips.filter((t) => t.past).map((t) => Math.abs(t.atMm[1] - at.pitchPointMm[1]))), width = Math.max(15 * at.moduleMm, (2.4 * far) / RATIO), height = width * RATIO; return { x: at.pitchPointMm[0] - width / 2, y: -height / 2, width, height }; }
   const left = -at.gear1.tipMm, right = at.gear2 ? at.gear2.centreMm[0] + at.gear2.tipMm : at.pitchPointMm[0] + 6 * at.moduleMm, width = Math.max(1.06 * (right - left), (2.12 * Math.max(at.gear1.tipMm, at.gear2?.tipMm ?? 0)) / RATIO), height = width * RATIO;
   return { x: (left + right) / 2 - width / 2, y: -height / 2, width, height };
 }
@@ -144,13 +147,13 @@ export function boxOf(at: Layout, zoom: Zoom): Box {
 // ---- the sentences ---------------------------------------------------------------------------------------------------------
 export type Rows = readonly (readonly [string, string])[];
 const NAMES = { wheel: 'wheel', pinion: 'pinion', rack: 'rack' } as const;
-const reach = (of: Part, excess: number, module_m: number): string => {
+const reach = (of: Part, excess: number, module_m: number, past = false): string => {
   const what = of === 'rack' ? 'The tip line of the rack' : `The ${NAMES[of]}’s tip circle`;
-  if (Math.abs(excess) <= 1e-9 * module_m) return `${what} passes exactly through the interference point.`;
+  if (!past && Math.abs(excess) <= 1e-9 * module_m) return `${what} passes exactly through the interference point.`;
   return excess > 0 ? (of === 'rack' ? `${what} reaches ${gapText(excess)} too far.` : `${what} is too large by ${gapText(excess)}.`) : `${what} clears its limit by ${gapText(excess)}.`;
 };
-export const wheelSentence = (s: Settings, d = checkOf(s)): string => reach('wheel', d.wheelTipExcess_m, s.moduleMm / 1000);
-export const pinionSentence = (s: Settings, d = checkOf(s)): string => reach('pinion', d.pinionTipExcess_m, s.moduleMm / 1000);
+export const wheelSentence = (s: Settings, d = checkOf(s)): string => reach('wheel', d.wheelTipExcess_m, s.moduleMm / 1000, pastOf(s).wheel);
+export const pinionSentence = (s: Settings, d = checkOf(s)): string => reach('pinion', d.pinionTipExcess_m, s.moduleMm / 1000, pastOf(s).pinion);
 export function verdict(d: PairCheckData): string {
   if (d.classification === 'clear') return 'No interference.';
   if (d.classification === 'limit') return 'The tip passes exactly through the interference point. This is the largest addendum this pair allows.';
@@ -197,7 +200,9 @@ export function wheelFor(c: Choice2): { readonly z: number } | { readonly needed
   const r = pairForRatio({ pinionTeeth: c.pinion, gearRatio: g, pressureAngle_rad: c.phiDeg * DEG, addendumCoefficient: c.k });
   if (r.status === 'valid') return { z: r.data.wheelTeeth };
   const next = r.data?.nextWholePair ?? null, needed = r.data?.wheelTeethRequired ?? NaN;
-  return { needed, next, says: `${c.pinion} teeth cannot make ${c.ratio} with a whole wheel.${next ? ` The next pair that works is ${next[0]} and ${next[1]}.` : ''}` };
+  // A pair can be free of interference and still lose contact, so "works" is said only when the contact ratio is above 1 too.
+  const good = next && checkOf(settingsOf({ ...c, pinion: next[0] }, next[1])).contactClassification === 'continuous';
+  return { needed, next, says: `${c.pinion} teeth cannot make ${c.ratio} with a whole wheel.${next ? ` The next pair ${good ? 'that works' : 'without interference'} is ${next[0]} and ${next[1]}.${good ? '' : ' But its contact ratio is not above 1.'}` : ''}` };
 }
 export const settingsOf = (c: Choice2, wheel: number): Settings => ({ moduleMm: c.moduleMm, z1: c.pinion, z2: wheel, phiDeg: c.phiDeg, k1: c.k, k2: c.k });
 export function rackVerdict(d: RackCheckData): string {
@@ -209,8 +214,13 @@ export function rackVerdict(d: RackCheckData): string {
   return said[d.classification];
 }
 export const rackSentence = (c: Choice2): string => reach('rack', rackOf(c.moduleMm, c.pinion, c.phiDeg, c.k).rackTipExcess_m, c.moduleMm / 1000);
-/** The other question, asked of the same pinion: what happened when it was cut. */
-export const cutSentence = (moduleMm: number, z: number, phiDeg: number, k: number): string => (rackOf(moduleMm, z, phiDeg, k).classification === 'interference' ? `A rack-shaped cutter would undercut a gear with ${z} teeth.` : `A rack-shaped cutter would not undercut a gear with ${z} teeth.`);
+/** The other question, asked of the same pinion: what happened when it was cut. k is the height of the straight part of the cutter's tooth. The cutter makes the
+ * space for the wheel's tips, so this is the wheel's addendum and not the pinion's. */
+export const cutSentence = (moduleMm: number, z: number, phiDeg: number, k: number): string => (rackOf(moduleMm, z, phiDeg, k).classification === 'interference' ? `A rack-shaped cutter would undercut a gear with ${z} teeth.` : `A rack-shaped cutter would not undercut a gear with ${z} teeth.`) + ` This is for a cutter whose straight part is ${k} module high.`;
+/** Addendum of the gear with more teeth, in modules. */
+export const wheelAddendumOf = (s: Settings): number => (s.z1 <= s.z2 ? s.k2 : s.k1);
+/** Said beside the picture when a real pinion like the drawn one could not have the drawn tooth side. */
+export const notDrawn = (moduleMm: number, z: number, phiDeg: number, k: number): string => (rackOf(moduleMm, z, phiDeg, k).classification === 'interference' ? ` A rack-shaped cutter would cut away a part of the tooth side of a real gear with ${z} teeth. That is not drawn.` : ' No undercut is drawn.');
 export function fewestRows(c: Choice2): Rows {
   const g = ratioValue(c.ratio), d = fewestOf(g, c.phiDeg, c.k), rack = fewestOf('rack', c.phiDeg, c.k);
   if (g === 'rack') return [['The formula for a rack gives', fig(d.thresholdTeeth, 2)], ['Fewest teeth with a rack, or with a rack-shaped cutter', String(d.minimumPinionTeeth)]];
@@ -220,6 +230,7 @@ export function fewestRows(c: Choice2): Rows {
 export function guessAnswer(c: Choice2, guess: Guess | null): string {
   if (!guess || c.ratio !== START2.ratio || c.phiDeg !== START2.phiDeg || c.k !== START2.k) return '';
   const pair = fewestOf(2.5, c.phiDeg, c.k).smallestWholePair![0];
+  if (Number(guess) > pair && 'needed' in wheelFor({ ...c, pinion: Number(guess) })) return `You guessed ${guess}. That is enough teeth to avoid interference, but ${guess} teeth cannot make 5:2 with a whole wheel. A smaller pinion works.`;
   return Number(guess) === pair ? `You guessed ${guess}. That is right.` : `You guessed ${guess}.${Number(guess) > pair ? ' That pinion has no interference, but a smaller one works too.' : ' That pinion is too small.'}`;
 }
 
@@ -230,17 +241,20 @@ export const REPAIRS: readonly { readonly id: Repair; readonly name: string; rea
   { id: 'angle', name: 'A larger pressure angle', cost: 'Cost: the contact ratio is smaller than with more teeth, and the teeth push the shafts apart harder.' },
   { id: 'short', name: 'Shorter teeth', cost: 'Cost: the contact ratio is smaller than with more teeth.' },
 ];
-const sameRatio = (a: Settings, b: Settings) => a.z1 * b.z2 === a.z2 * b.z1;
+const small = (s: Settings) => Math.min(s.z1, s.z2), large = (s: Settings) => Math.max(s.z1, s.z2);
+/** The gear ratio is larger over smaller, so it does not matter which gear is on the left. */
+const sameRatio = (a: Settings, b: Settings) => small(a) * large(b) === large(a) * small(b);
 export const works = (s: Settings): boolean => { const d = checkOf(s); return d.classification !== 'interference' && d.contactClassification === 'continuous'; };
 /** The one way in which this pair repairs the failing pair, or null when it does not work, has another ratio, or changes several things. */
 export function repairOf(s: Settings): Repair | null {
-  if (!works(s) || !sameRatio(s, FAILING)) return null;
-  const changed: Repair[] = [...(s.z1 !== FAILING.z1 ? ['teeth' as const] : []), ...(s.phiDeg !== FAILING.phiDeg ? ['angle' as const] : []), ...(s.k1 !== FAILING.k1 || s.k2 !== FAILING.k2 ? ['short' as const] : [])];
+  // Another module changes the sizes too, and a taller tooth is not a shorter one: neither belongs to a single repair.
+  if (!works(s) || !sameRatio(s, FAILING) || s.moduleMm !== FAILING.moduleMm || s.k1 > FAILING.k1 || s.k2 > FAILING.k2) return null;
+  const changed: Repair[] = [...(small(s) !== small(FAILING) ? ['teeth' as const] : []), ...(s.phiDeg !== FAILING.phiDeg ? ['angle' as const] : []), ...(s.k1 !== FAILING.k1 || s.k2 !== FAILING.k2 ? ['short' as const] : [])];
   return changed.length === 1 ? changed[0]! : null;
 }
 export function repairSentence(s: Settings): string {
   const d = checkOf(s), centres = (x: Settings) => 1000 * (pitchRadius(x.moduleMm / 1000, x.z1) + pitchRadius(x.moduleMm / 1000, x.z2));
-  if (d.classification === 'interference') return s.moduleMm !== FAILING.moduleMm && s.z1 === FAILING.z1 && s.z2 === FAILING.z2 && s.phiDeg === FAILING.phiDeg && s.k1 === FAILING.k1 && s.k2 === FAILING.k2
+  if (d.classification === 'interference') return s.moduleMm !== FAILING.moduleMm && small(s) === small(FAILING) && large(s) === large(FAILING) && s.phiDeg === FAILING.phiDeg && s.k1 === FAILING.k1 && s.k2 === FAILING.k2
     ? 'Still interference. Another module changes every length by the same factor, so it does not help.' : 'This pair fails: interference.';
   if (d.contactClassification !== 'continuous') return d.contactClassification === 'limit' ? 'This pair fails in another way: one pair of teeth leaves at the instant the next arrives.' : 'This pair fails in another way: there is no interference, but the contact ratio is less than 1. For part of the time no teeth touch.';
   if (!sameRatio(s, FAILING)) return 'This pair works, but its gear ratio is no longer 5:2. Keep the ratio.';

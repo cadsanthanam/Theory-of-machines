@@ -15,6 +15,7 @@ No gate is claimed here and no result is recorded here: results belong in the ev
 - `view.test.ts`: printed figures against the fixtures; typed values and their messages; the drawn tip stands on the line of action and touches the other tooth when there is no interference; the rack; the sentences.
 - `rig.test.tsx`: labels of the drawings inside the stage and clear of one another at 270, 296 and 860 px. Text widths are estimates.
 - `content.test.ts`: every marked answer and the table against `content-reference.json`; the answers in words; printed arithmetic worked out again; one reply for every slip; no reply contains the answer; language rules, among them that 17 never stands without its condition.
+- `wrong-methods.test.ts`: wrong methods worked out from the printed questions without a model, each refused; agreement with G03 at the limit; sentences and conditions repaired after the independent review.
 - `e2e/experiment.spec.ts` and `e2e/sections.spec.ts`: browser tests. In a production build only the first test of `experiment.spec.ts` asserts anything (that the route is closed); the others return at once.
 
 ## Tolerances

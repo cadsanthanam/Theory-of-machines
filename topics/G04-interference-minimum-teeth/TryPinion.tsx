@@ -9,7 +9,7 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { MeshRig, Stage } from './Rig';
 import {
   FAILING, FIRSTS, GUESSES, MODULES, PRESSURE_ANGLES, RANGE, RATIOS, REPAIRS, START, START2,
-  boxOf, checkOf, contactText, cutSentence, fewestRows, fig, firstAnswer, guessAnswer, layout, pairRows, pinionSentence, pointed, pointedNote, rackLayout, rackOf, rackSentence, rackVerdict, read, readPinion, repairOf, repairSentence, settingsOf, telling, textsOf, verdict, wheelFor, wheelSentence,
+  boxOf, checkOf, contactText, cutSentence, notDrawn, wheelAddendumOf, fewestRows, fig, firstAnswer, guessAnswer, layout, pairRows, pinionSentence, pointed, pointedNote, rackLayout, rackOf, rackSentence, rackVerdict, read, readPinion, repairOf, repairSentence, settingsOf, telling, textsOf, verdict, wheelFor, wheelSentence,
 } from './view';
 import type { Choice2, First, Guess, RatioName, Repair, Rest, Rows, Settings, Shown, Texts, Zoom } from './view';
 import './lab.css';
@@ -80,13 +80,13 @@ export function TryPinion() {
     {step === 1 ? <Choice name="g04-first" legend="My guess: the pinion gets smaller and the wheel stays. What goes wrong first?" options={FIRSTS} value={first} onPick={setFirst} />
       : step === 2 ? <Choice name="g04-guess" legend="My guess: the smallest pinion for the ratio 5:2, at 20° with an addendum of 1 module" options={GUESSES.map((g) => [g, g + ' teeth'] as const)} value={guess} onPick={setGuess} /> : null}
     <Stage box={box} testId="g04-stage" label={label} data={{ 'data-pair': rack ? `${two.pinion} rack` : `${pair.z1} ${pair.z2}`, 'data-past': past.join(' ') }}>{(u) => <MeshRig at={at} box={box} u={u} base={show.base} tip={show.tip} />}</Stage>
-    <p className="gear-note">{rack ? 'The upright line is the tip line of the rack. The line of action starts at N1.' : 'The line of action ends at N1 and N2.'} Its thick part is where the teeth can touch.{past.length ? ' The red striped part lies beyond the end.' : ''} Below the base circle the drawn side of a tooth is only a sketch, and no undercut is drawn.</p>
+    <p className="gear-note">{rack ? 'The upright line is the tip line of the rack. The line of action starts at N1.' : 'The line of action ends at N1 and N2.'} Its thick part is where the teeth can touch.{past.length ? ' The red ring marks a tip that reaches past the end, and the red stripes show how far.' : ''} Below the base circle the drawn side of a tooth is only a sketch.{rack ? notDrawn(two.moduleMm, two.pinion, two.phiDeg, two.k) : notDrawn(pair.moduleMm, pinionTeeth, pair.phiDeg, wheelAddendumOf(pair))}</p>
     {stale ? <p className="g04-previous" role="status" data-testid="g04-previous">{broken && !bad ? broken.says + ' ' : ''}The picture and the numbers still show the previous pair: {previous}.</p> : null}
     <p className="vel-observation" role="status" data-testid="g04-says">{says}{step === 1 && firstAnswer(d, first) ? ' ' + firstAnswer(d, first) : ''}</p>
     {rack ? <p className="g04-line" data-testid="g04-rack">{rackSentence(two)}</p> : <>
       <p className="g04-line" data-testid="g04-wheel">{wheelSentence(pair, d)}</p><p className="g04-line" data-testid="g04-pinion">{pinionSentence(pair, d)}</p>
       <p className="g04-line" data-testid="g04-ratio">Contact ratio: {contactText(d)}{typeof d.contactRatio === 'number' ? '' : ', because a tip reaches past the end of the line of action'}.</p>
-      {step === 1 ? null : <p className="g04-line" data-testid="g04-cut">The other question: {cutSentence(pair.moduleMm, pinionTeeth, pair.phiDeg, pair.z1 <= pair.z2 ? pair.k1 : pair.k2).replace(/^A/, 'a')}</p>}</>}
+      {step === 1 ? null : <p className="g04-line" data-testid="g04-cut">The other question: {cutSentence(pair.moduleMm, pinionTeeth, pair.phiDeg, wheelAddendumOf(pair)).replace(/^A/, 'a')}</p>}</>}
     {pair.z1 === pair.z2 && !rack ? <p className="gear-note">The two gears are equal. The left one is called the pinion here.</p> : null}
     {thin ? <p className="g04-warn" data-testid="g04-pointed">{thin}</p> : null}
     {step === 3 ? <><p role="status" className="g04-line" data-testid="g04-repair">{repairSentence(good)}</p>

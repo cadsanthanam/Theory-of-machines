@@ -27,6 +27,14 @@ describe('labels of the drawings', () => {
       if (zoom === 'close') for (const [n, p] of [['N1', at.n1Mm], ...(at.gear2 ? [['N2', at.n2Mm] as const] : [])] as const) if (Math.abs(p[1]) < box.height / 2 - 14 * u && Math.abs(p[0] - box.x - box.width / 2) < box.width / 2 - 12 * u) expect(names, `${what} ${n}`).toContain(n);
     }
   });
+  it('in the close view every tip past its end has its red ring, its point and its words, also for a small pinion with a rack', () => {
+    for (const px of [270, 296, 860]) for (const { what, at } of [...PAIRS, ...RACKS]) {
+      const box = boxOf(at, 'close'), u = box.width / px, { container } = render(<svg><MeshRig at={at} box={box} u={u} /></svg>), seen = [...container.querySelectorAll('[data-tip]')], said = [...container.querySelectorAll('text')].map((t) => t.textContent);
+      for (const t of at.tips) if (t.past) { const mark = seen.find((e) => e.getAttribute('data-tip') === t.of); expect(mark?.querySelectorAll('circle'), `${what} ${px} ${t.of}`).toHaveLength(2); expect(said.some((x) => x === `${t.of} tip, too far` || x === `${t.of} tip`), `${what} ${px} ${t.of}`).toBe(true); if (px === 860) expect(said, what).toContain(`${t.of} tip, too far`); }
+      for (const t of at.tips) if (!t.past) expect(said).not.toContain(`${t.of} tip, too far`);
+      cleanup();
+    }
+  });
   it('a tip past the end is marked, and a tip inside is not', () => {
     const marks = (z1: number, z2: number) => { const at = layout({ ...START, z1, z2 }, 2), box = boxOf(at, 'close'), { container } = render(<svg><MeshRig at={at} box={box} u={0.1} /></svg>), of = [...container.querySelectorAll('[data-testid=g04-past]')].map((e) => e.getAttribute('data-of')); cleanup(); return of; };
     expect(marks(18, 45)).toEqual([]); expect(marks(12, 30)).toEqual(['wheel']); expect(marks(60, 12)).toEqual(['wheel']); expect(marks(12, 12).sort()).toEqual(['pinion', 'wheel']);
