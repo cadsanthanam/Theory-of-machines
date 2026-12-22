@@ -1,26 +1,24 @@
-import { readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync,statSync,realpathSync } from 'node:fs';
+import { readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync,realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join,dirname,delimiter } from 'node:path';
+import { join,dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
-// The npm checked is the one a plain "npm ci" would run: the first npm on PATH. Run it without a shell on Windows
-// and Linux: on Windows "npm" is npm.cmd, which execFileSync cannot start without a shell, so run the npm-cli.js
-// beside that shim with this Node binary; on Unix the npm on PATH links to npm-cli.js.
+// The npm checked is the one a plain "npm ci" would run, asked directly. On Windows that is "npm" typed at a
+// command prompt: run it through cmd.exe, so the npm.cmd shim (or a Volta-style shim) makes its own choice, such as
+// npm.cmd switching to the npm under the global prefix after "npm i -g npm@x". execFileSync cannot start npm.cmd
+// without a shell. On Unix it is the npm on PATH, run directly.
 const windows=process.platform==='win32';
-const shimNames=windows?['npm.cmd','npm.ps1','npm.exe']:['npm'];
-const pathNpm=(process.env.PATH??'').split(delimiter).filter(Boolean).flatMap(dir=>shimNames.map(name=>join(dir,name))).find(path=>existsSync(path)&&statSync(path).isFile());
-if(!pathNpm)throw Error('No npm on PATH');
-const cliFor=shim=>{
-  const candidate=windows?join(dirname(shim),'node_modules','npm','bin','npm-cli.js'):realpathSync(shim);
-  return /npm-cli\.js$/.test(candidate)&&existsSync(candidate)?realpathSync(candidate):undefined;
+const cmdArg=arg=>{
+  if(/["%!^\r\n]/.test(arg))throw Error('Argument unsafe to pass through cmd.exe: '+JSON.stringify(arg));
+  return '"'+arg+'"';
 };
-const npmCli=cliFor(pathNpm);
-if(windows&&!npmCli)throw Error('Cannot find npm-cli.js for '+pathNpm);
-const runNpm=(args,options)=>npmCli?execFileSync(process.execPath,[npmCli,...args],options):execFileSync(pathNpm,args,options);
-// The npm installed beside this Node (Windows layout, then Unix layout). If it is not the npm on PATH, report both.
+const runNpm=(args,options)=>windows
+  ?execFileSync(process.env.ComSpec||'cmd.exe',['/d','/s','/c','"npm '+args.map(cmdArg).join(' ')+'"'],{...options,windowsVerbatimArguments:true})
+  :execFileSync('npm',args,options);
+// The npm installed beside this Node (Windows layout, then Unix layout), for the report when it is not the one that runs.
 const besideCli=[join(dirname(process.execPath),'node_modules','npm','bin','npm-cli.js'),join(dirname(process.execPath),'..','lib','node_modules','npm','bin','npm-cli.js')].find(path=>existsSync(path));
-const npmBesideNode=besideCli&&realpathSync(besideCli)!==npmCli?{path:realpathSync(besideCli),version:execFileSync(process.execPath,[besideCli,'--version'],{encoding:'utf8'}).trim()}:undefined;
+const besideVersion=besideCli?execFileSync(process.execPath,[besideCli,'--version'],{encoding:'utf8'}).trim():undefined;
 // Read one file from a gzipped tar archive (npm pack output) without an external tar, whose Windows
 // builds differ (Git's GNU tar reads "C:" in a path as a remote host). Handles ustar prefixes and pax paths;
 // refuses GNU long-name entries and a path that occurs more than once, as tar -xO would not give one answer.
@@ -54,8 +52,9 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const packageBytes=readFileSync('package.json'),lockBytes=readFileSync('package-lock.json');
 const p=JSON.parse(packageBytes),l=JSON.parse(lockBytes);
 const npm=runNpm(['--version'],{encoding:'utf8'}).trim();
-if(npmBesideNode)console.warn('The npm on PATH ('+(npmCli??pathNpm)+', '+npm+') is not the npm beside this Node ('+npmBesideNode.path+', '+npmBesideNode.version+'); checking the one on PATH, which npm ci runs');
-if(process.versions.node!==p.engines.node||npm!==p.engines.npm||p.packageManager!=='npm@'+npm||l.lockfileVersion!==3)throw new Error('Toolchain mismatch: node '+process.versions.node+', npm '+npm+' from '+(npmCli??pathNpm));
+const npmBesideNode=besideCli&&besideVersion!==npm?{path:realpathSync(besideCli),version:besideVersion}:undefined;
+if(npmBesideNode)console.warn('The npm that runs ("npm --version" gives '+npm+') is not the npm beside this Node ('+npmBesideNode.path+', '+npmBesideNode.version+'); checking the one that runs, which npm ci uses');
+if(process.versions.node!==p.engines.node||npm!==p.engines.npm||p.packageManager!=='npm@'+npm||l.lockfileVersion!==3)throw new Error('Toolchain mismatch: node '+process.versions.node+', npm '+npm+(npmBesideNode?' (beside Node: '+npmBesideNode.version+')':''));
 for(const [name,version] of Object.entries({...p.dependencies,...p.devDependencies})){
   if(!/^\d+\.\d+\.\d+$/.test(version)||l.packages['node_modules/'+name]?.version!==version)throw new Error('Unpinned direct dependency '+name);
 }
@@ -87,6 +86,6 @@ for(const [path,entry] of Object.entries(l.packages)){
   licences.push({path,version:entry.version,license:entry.license??null,dev:!!entry.dev,optional:!!entry.optional});
 }
 mkdirSync('w1-evidence',{recursive:true});
-const report={node:process.versions.node,npm,npmPath:npmCli??pathNpm,...(npmBesideNode?{npmBesideNode}:{}),packageSha256:sha(packageBytes),lockSha256:sha(lockBytes),directCount:Object.keys({...p.dependencies,...p.devDependencies}).length,lockEntries:Object.keys(l.packages).length,licences};
+const report={node:process.versions.node,npm,npmRunAs:windows?'cmd.exe npm':'npm on PATH',...(npmBesideNode?{npmBesideNode}:{}),packageSha256:sha(packageBytes),lockSha256:sha(lockBytes),directCount:Object.keys({...p.dependencies,...p.devDependencies}).length,lockEntries:Object.keys(l.packages).length,licences};
 writeFileSync('w1-evidence/toolchain.json',JSON.stringify(report,null,2)+'\n');
 console.log('Exact toolchain',JSON.stringify({...report,licences:undefined}));
