@@ -41,7 +41,7 @@ for(const base of ['/','/Theory-of-machines/']){
     expect(checked).toBe(312);
     expect(errors).toEqual([]);expect(failed).toEqual([]);expect(external).toEqual([]);
     expect(await page.evaluate(()=>localStorage.length)).toBe(0);
-    await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,checked,errors,failed,external}),contentType:'application/json'});
+    await testInfo.attach('route-coverage',{body:JSON.stringify({base,mode:build.mode,buildId:build.buildId,checked,errors,failed,external}),contentType:'application/json'});
     console.log('Canonical routes checked',JSON.stringify({project:testInfo.project.name,mode:build.mode,base,checked}));
   });
 }
@@ -115,7 +115,7 @@ test('responsive shell, accessible drawer and theme preference',async({page},tes
   await page.getByRole('button',{name:'Switch to light theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
-  await testInfo.attach('reflow-coverage',{body:JSON.stringify({mode:build.mode,checked:reflowChecks,sizes}),contentType:'application/json'});
+  await testInfo.attach('reflow-coverage',{body:JSON.stringify({mode:build.mode,buildId:build.buildId,checked:reflowChecks,sizes}),contentType:'application/json'});
   console.log('Reflow checks',JSON.stringify({project:testInfo.project.name,mode:build.mode,checked:reflowChecks}));
 });
 test('preview-only exact M03 bytes and real legacy section navigation',async({page},testInfo)=>{
