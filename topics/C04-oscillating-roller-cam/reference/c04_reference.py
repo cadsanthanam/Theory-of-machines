@@ -732,6 +732,17 @@ def block_cases():
     print_rho(c1)
     print_turnback(c1)
     drop_check(c1, "P003")
+    w = 200 * TAU / 60
+    for kind, t0, t1, law in p1.strokes():
+        bb = t1 - t0
+        l1A, l2A = 2 * p1.A / bb, TAU * p1.A / bb / bb
+        grid = [t0 + bb * (i + 0.5) / 4000 for i in range(4000)]
+        l1B = max(abs((p1.lamB(x + 1e-5) - p1.lamB(x - 1e-5)) / 2e-5) for x in grid)
+        l2B = max(abs((p1.lamB(x + 1e-4) - 2 * p1.lamB(x) + p1.lamB(x - 1e-4)) / 1e-8) for x in grid)
+        worst_set(WORST, "largest angular velocity (closed form vs B1 grid of differences), relative", abs(l1A - l1B) / l1A)
+        print("    at 200 rev/min, %-6s largest angular velocity %s rad/s (B1 %s), angular acceleration %s rad/s2 "
+              "(B1 %s); roller centre %s m/s" % (kind, g(w * l1A), g(w * l1B), g(w * w * l2A), g(w * w * l2B),
+                                                 g(c1.L * w * l1A)))
     print("  [C04-P004 (plan C04-P2)] arm 90, pivot 110, prime 45 mm; roller centre to travel 24 mm along its arc")
     L, c, Rp, arc = 0.09, 0.11, 0.045, 0.024
     sw = arc / L

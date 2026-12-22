@@ -70,6 +70,8 @@ C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angl
     smallest convex radius of the pitch curve 46.99999999999999 mm at 0.0 deg (B1 46.99999749690528 mm); cam radius there 34.99999999999999 mm
     least travel rate along the cam 34.99999999999999 mm/rad at 0.0 deg
     the cam nowhere turns back on itself
+    at 200 rev/min, rise   largest angular velocity 5.585053606381854 rad/s (B1 5.585052744874233), angular acceleration 140.36770703771532 rad/s2 (B1 140.3676675169686); roller centre 0.5585053606381856 m/s
+    at 200 rev/min, return largest angular velocity 6.981317007977321 rad/s (B1 6.98131593059141), angular acceleration 219.32454224643035 rad/s2 (B1 219.32447516871937); roller centre 0.6981317007977321 m/s
   [C04-P004 (plan C04-P2)] arm 90, pivot 110, prime 45 mm; roller centre to travel 24 mm along its arc
     swing 0.26666666666666666 rad = 15.278874536821952 deg; start arm direction 23.374788265890846 deg; at full swing the roller centre is 68.82928873224327 mm from O (B1 68.8292887322433), gain 23.82928873224327 mm
     slips: radial gain taken as the arc (24 mm): 69.0 mm from O; swing in degrees read as radians: 0.26666666666666666 deg
@@ -186,7 +188,7 @@ C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angl
 10. Largest disagreement between methods, per quantity (lengths relative to Rp + L x swing; angles in rad)
   9.21e-06  cam angle of the largest pressure angle, rad (A vs B1)
   4.67e-16  full-swing distance from O (cosine rule vs turned point)
-  7.72e-08  largest angular velocity (closed form vs B1 grid of differences), relative
+  1.54e-07  largest angular velocity (closed form vs B1 grid of differences), relative
   8.64e-12  largest pressure angle on a stroke, rad (A roots of dphi = 0 vs B1 golden search)
   1.08e-15  pitch point in the cam frame (A vs B1 crossing circles, turned about the pivot)
   3.81e-08  pitch-curve radius of curvature (A vs B1 circle through three points)
