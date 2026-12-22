@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""F03 Pivot and collar bearings: topic-local independent reference numbers.
+
+Pure Python standard library. Nothing here imports or copies the application's code, the chapter
+reference script (chapters/CH05-friction-drives/reference/ch05_reference.py), the F01 script or the
+F02 script. It is a separate implementation written for topics/F03-pivot-collar-bearings/SSOT.md.
+
+It does three things:
+  1. prints every F03 fixture value at full double precision (the chapter output prints two to four
+     decimals, too few for the 1e-9 relative fixture tolerance of the SSOT);
+  2. computes the numbers the chapter output does not hold: the Experiment sweeps, the conical
+     pivots, the new solved problems F03-P003, F03-P006, F03-P007, the part added to F03-P001, the
+     six assessment items F03-P101 to F03-P106 with the values of their common slips, and the
+     boundary and property cases;
+  3. checks, value by value, that each chapter output line cited by the SSOT prints the same digits
+     as this script, by formatting this script's value with the chapter's format.
+
+Routes (no route shares a formula with another for the same quantity):
+  A  closed forms: friction radius (2/3)(ro^3 - ri^3)/(ro^2 - ri^2) (uniform pressure) and
+     (ro + ri)/2 (uniform wear); torque mu W R_f / sin(beta); power M omega;
+  B  surface elements in three dimensions: the face (flat, beta = 90 deg, or a cone of half-angle
+     beta) is cut into Nr x Nt facets by the midpoint rule in r and theta; each facet gets its
+     normal force from the stated pressure and its slant area; the axial load, the normal force
+     and the friction torque (r x friction vector) are summed as vectors; two grid sizes are
+     combined by Richardson extrapolation;
+  C  energy: the friction power is the sum over facets of mu dN times the facet's sliding speed
+     omega r, and the torque is that power over omega; uniform wear is checked by the wear rate
+     p x v being the same on every facet.
+
+Run (Windows, this machine):  py -3.11 -B f03_reference.py > f03_reference_output.txt
+Run (elsewhere):              python3 -B f03_reference.py > f03_reference_output.txt
+
+Frame: the shaft axis is z, up positive; the shaft turns about +z at omega (rad/s). The bearing face
+lies between radii ri and ro; for a cone, beta is the half-angle between the face and the axis
+(beta = 90 deg is a flat face). SI inside; mm, MPa, degrees and rev/min only when printed.
+"""
+import math
+import os
+import sys
+
+DEG = math.pi / 180.0
+RPM = 2.0 * math.pi / 60.0
+ROWS = []
+
+
+def P(text=""):
+    sys.stdout.write(text + "\n")
+
+
+def F(x):
+    if x is None:
+        return "None"
+    return "%.15g" % (x + 0.0)
+
+
+def head(text):
+    P("=" * 100)
+    P(text)
+
+
+def agree(quantity, case, a, b, scale=None):
+    s = scale if scale is not None else max(abs(a), abs(b), 1e-300)
+    ROWS.append((quantity, case, abs(a - b) / s))
+
+
+# -------------------------------------------------------------------------------------- route A
+def a_radius(ri, ro, assumption):
+    """Friction radius. Uniform pressure in the factored form (2/3)(ro^2 + ro ri + ri^2)/(ro + ri), which
+    equals (2/3)(ro^3 - ri^3)/(ro^2 - ri^2) but does not lose digits for a narrow ring (section 7)."""
+    if assumption == "up":
+        return (2.0 / 3.0) * (ro * ro + ro * ri + ri * ri) / (ro + ri)
+    return (ro + ri) / 2.0
+
+
+def a_radius_difference_form(ri, ro):
+    return (2.0 / 3.0) * (ro ** 3 - ri ** 3) / (ro ** 2 - ri ** 2)
+
+
+def a_pressure(W, ri, ro, assumption, r, collars=1):
+    """Normal pressure on the face at radius r (the same for a flat face and a cone)."""
+    w = W / collars
+    if assumption == "up":
+        return w / (math.pi * (ro ** 2 - ri ** 2))
+    if r == 0.0:
+        return None  # unbounded
+    return w / (2.0 * math.pi * (ro - ri)) / r
+
+
+def a_bearing(W, ri, ro, mu, omega, beta=math.pi / 2.0):
+    out = {}
+    for asn in ("up", "uw"):
+        Rf = a_radius(ri, ro, asn)
+        M = mu * W * Rf / math.sin(beta)
+        out[asn] = {"Rf": Rf, "Reff": Rf / math.sin(beta), "M": M, "P": M * omega}
+    out["N"] = W / math.sin(beta)
+    out["width"] = (ro - ri) / math.sin(beta)
+    out["ratio"] = out["up"]["M"] / out["uw"]["M"] if out["uw"]["M"] != 0 else None
+    return out
+
+
+# -------------------------------------------------------------------------------------- route B
+def b_elements(W, ri, ro, mu, beta, assumption, Nr, Nt, omega):
+    """Facets of the face. Returns (axial load, normal force, torque about z, friction power, wear spread)."""
+    sb, cb = math.sin(beta), math.cos(beta)
+    dr = (ro - ri) / Nr
+    dt = 2.0 * math.pi / Nt
+    Wz = Nn = Mz = Pw = 0.0
+    pv_min, pv_max = float("inf"), 0.0
+    # pressure law up to its constant: up -> 1; uw -> 1/r; constant fixed by the load from this grid
+    raw = []
+    for i in range(Nr):
+        r = ri + (i + 0.5) * dr
+        slant = dr / sb                     # facet length along the face
+        area = r * dt * slant               # facet area (midpoint in r)
+        shape = 1.0 if assumption == "up" else 1.0 / r
+        raw.append((r, area, shape))
+    # axial component of a facet's normal force: dN x sin(beta) (unit normal has z-part sin beta)
+    axial_per_unit = sum(area * shape * sb for (r, area, shape) in raw) * Nt
+    C = W / axial_per_unit
+    for (r, area, shape) in raw:
+        for j in range(Nt):
+            t = (j + 0.5) * dt
+            p = C * shape
+            dN = p * area
+            # unit normal of the face pointing into the shaft (up and inward for a cone)
+            n = (-cb * math.cos(t), -cb * math.sin(t), sb)
+            Wz += dN * n[2]
+            Nn += dN
+            # friction on the shaft opposes its motion: along -e_theta
+            et = (-math.sin(t), math.cos(t), 0.0)
+            f = (-mu * dN * et[0], -mu * dN * et[1], 0.0)
+            pos = (r * math.cos(t), r * math.sin(t), 0.0)
+            Mz += pos[0] * f[1] - pos[1] * f[0]     # z of pos x f (negative: against the turning)
+            v = omega * r
+            Pw += mu * dN * v
+            pv = p * v
+            pv_min, pv_max = min(pv_min, pv), max(pv_max, pv)
+    return Wz, Nn, -Mz, Pw, (pv_max - pv_min) / pv_max if pv_max > 0 else 0.0
+
+
+def b_torque(W, ri, ro, mu, beta, assumption, omega, N=400):
+    """Richardson extrapolation of the facet sum on N and 2N rings (midpoint error ~ h^2)."""
+    _, n1, m1, p1, _ = b_elements(W, ri, ro, mu, beta, assumption, N, 64, omega)
+    wz, n2, m2, p2, s2 = b_elements(W, ri, ro, mu, beta, assumption, 2 * N, 64, omega)
+    m = (4.0 * m2 - m1) / 3.0
+    pw = (4.0 * p2 - p1) / 3.0
+    nn = (4.0 * n2 - n1) / 3.0
+    return wz, nn, m, pw, s2
+
+
+# -------------------------------------------------------------------------------------- printing
+def bearing(tag, W, ri, ro, mu, rpm, beta_deg=90.0, collars=1, allowed=None, quiet=False):
+    beta = beta_deg * DEG
+    omega = rpm * RPM
+    A = a_bearing(W, ri, ro, mu, omega, beta)
+    shape = "flat" if beta_deg == 90.0 else "cone, half-angle %s deg" % F(beta_deg)
+    kind = ("solid" if ri == 0.0 else "ring") + (" flat" if beta_deg == 90.0 else " conical")
+    P("  [%s] %s (%s): W=%s N, mu=%s, ri=%s mm, ro=%s mm, %s rev/min (%s rad/s)%s"
+      % (tag, kind, shape, F(W), F(mu), F(ri * 1e3), F(ro * 1e3), F(rpm), F(omega),
+         "" if collars == 1 else ", %d collars" % collars))
+    if beta_deg != 90.0:
+        P("      total normal force W/sin(beta) = %s N; face width along the cone %s mm"
+          % (F(A["N"]), F(A["width"] * 1e3)))
+    for asn, name in (("up", "uniform pressure"), ("uw", "uniform wear")):
+        a = A[asn]
+        if mu > 0.0:
+            wz, nn, mb, pb, spread = b_torque(W, ri, ro, mu, beta, asn, omega if omega > 0 else 1.0)
+            agree("friction torque: closed form (A) / 3D facet sum (B)", tag + " " + name, a["M"], mb)
+            if asn == "up" and ri < ro:
+                ROWS.append(("uniform-pressure radius: factored form / difference-of-cubes form", tag,
+                             abs(a["Rf"] - a_radius_difference_form(ri, ro)) / a["Rf"]))
+            agree("axial load recovered from the pressure: given (A) / facet sum (B)", tag + " " + name, W, wz)
+            agree("total normal force: W/sin(beta) (A) / facet sum (B)", tag + " " + name, A["N"], nn)
+            if omega > 0:
+                agree("power lost: M omega (A) / sum of mu dN v (C)", tag + " " + name, a["P"], pb)
+            mc = pb / (omega if omega > 0 else 1.0)
+            agree("friction torque: closed form (A) / power over omega (C)", tag + " " + name, a["M"], mc)
+            if asn == "uw":
+                ROWS.append(("uniform wear: spread of p x v over the facets (should be 0)", tag, spread))
+        line = ("      %s: friction radius %s mm; effective radius %s mm; torque %s N.m; power lost %s W"
+                % (name, F(a["Rf"] * 1e3), F(a["Reff"] * 1e3), F(a["M"]), F(a["P"])))
+        P(line)
+        if asn == "up":
+            p = a_pressure(W, ri, ro, "up", ri, collars)
+            P("          pressure %s MPa everywhere%s" % (F(p / 1e6), "" if collars == 1 else " (per collar)"))
+        else:
+            pin = a_pressure(W, ri, ro, "uw", ri, collars)
+            pout = a_pressure(W, ri, ro, "uw", ro, collars)
+            P("          pressure %s at the inner edge, %s MPa at the outer edge; p x r = %s N/m"
+              % ("without limit (unbounded)" if pin is None else F(pin / 1e6) + " MPa", F(pout / 1e6),
+                 F(W / collars / (2.0 * math.pi * (ro - ri)))))
+    if A["ratio"] is not None:
+        P("      uniform pressure / uniform wear torque = %s (%s %% more)" % (F(A["ratio"]), F(100 * (A["ratio"] - 1))))
+    if allowed is not None:
+        area = math.pi * (ro ** 2 - ri ** 2)
+        per = allowed * area
+        need = W / per
+        n = math.ceil(need - 1e-12)
+        P("      sizing at %s MPa (uniform pressure): area of one collar %s mm2; one collar may carry %s N; "
+          "collars needed %s -> %d; pressure with %d: %s MPa"
+          % (F(allowed / 1e6), F(area * 1e6), F(per), F(need), n, n, F(W / (n * area) / 1e6)))
+        A["n"], A["need"], A["area"], A["per"] = n, need, area, per
+    return A
+
+
+def ring_shares(tag, W, ri, ro, mu, radii):
+    """Load and torque carried per millimetre of radius at r (the query of the model)."""
+    C = W / (2.0 * math.pi * (ro - ri))
+    pu = W / (math.pi * (ro ** 2 - ri ** 2))
+    for r in radii:
+        dWu = pu * 2.0 * math.pi * r * 1e-3
+        dWw = C * 2.0 * math.pi * 1e-3
+        P("    [%s] ring at %s mm, 1 mm wide: uniform pressure carries %s N, torque %s N.m; "
+          "uniform wear carries %s N, torque %s N.m"
+          % (tag, F(r * 1e3), F(dWu), F(mu * dWu * r), F(dWw), F(mu * dWw * r)))
+
+
+def check_chapter(lines, rows):
+    bad = 0
+    for ln, fmt, val in rows:
+        token = fmt % val
+        ok = token in lines[ln - 1]
+        bad += 0 if ok else 1
+        P("    chapter output line %3d prints %-10s %s" % (ln, token, "yes" if ok else "NO"))
+    return bad
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(newline="\n", encoding="utf-8")
+    P("F03 Pivot and collar bearings: topic-local reference numbers. Ideal pressure assumptions, not measurements.")
+    P("SI unless a unit is printed; mm, MPa, degrees and rev/min printed as stated. Full precision is %.15g.")
+    P("Both assumptions are always shown: uniform pressure (new faces) and uniform wear (run-in faces).")
+
+    head("1. PRESET COLLAR (chapter plan 6.3 heading 6): W 12 kN, radii 30 and 60 mm, mu 0.05, 240 rev/min")
+    pre = bearing("preset collar", 12000.0, 0.030, 0.060, 0.05, 240.0)
+    sol = bearing("preset, solid pivot 0 to 60 mm", 12000.0, 0.0, 0.060, 0.05, 240.0)
+    nar = bearing("preset, narrow ring 55 to 60 mm", 12000.0, 0.055, 0.060, 0.05, 240.0)
+
+    head("2. EXPERIMENT (SSOT 3.3)")
+    P("  A001 See the pressure: preset collar -> section 1; inner to outer pressure ratio under uniform wear = ro/ri = 2")
+    P("  A002 Where does the torque come from? preset collar, a ring 1 mm wide at radius r")
+    ring_shares("A002", 12000.0, 0.030, 0.060, 0.05, (0.030, 0.040, 0.0466666666666667, 0.050, 0.060))
+    P("  A003 Change the hole: preset, outer radius 60 mm, inner radius 0 to 55 mm in 5 mm steps")
+    sweep = []
+    for k in range(0, 12):
+        ri = 0.005 * k
+        A = a_bearing(12000.0, ri, 0.060, 0.05, 240.0 * RPM)
+        sweep.append(A["ratio"])
+        pin = a_pressure(12000.0, ri, 0.060, "uw", ri)
+        P("    ri %4.1f mm: friction radius %s / %s mm; torque %s / %s N.m; up/uw %s (%s %% more); wear inner pressure %s"
+          % (ri * 1e3, F(A["up"]["Rf"] * 1e3), F(A["uw"]["Rf"] * 1e3), F(A["up"]["M"]), F(A["uw"]["M"]),
+             F(A["ratio"]), F(100 * (A["ratio"] - 1)), "unbounded" if pin is None else F(pin / 1e6) + " MPa"))
+    assert all(sweep[i] > sweep[i + 1] for i in range(len(sweep) - 1))
+    P("    the ratio falls at every step: yes")
+    P("  A003 More, the same ring as a cone (half-angle 60 deg and 30 deg)")
+    c60 = bearing("preset collar as a cone 60 deg", 12000.0, 0.030, 0.060, 0.05, 240.0, beta_deg=60.0)
+    c30 = bearing("preset collar as a cone 30 deg", 12000.0, 0.030, 0.060, 0.05, 240.0, beta_deg=30.0)
+
+    head("3. SOLVED PROBLEMS (SSOT 3.4)")
+    P("  F03-P001 (worked; plan F03-W1): the preset collar -> section 1; part (c) sizing at 1.0 MPa")
+    p1 = bearing("P001 sizing", 12000.0, 0.030, 0.060, 0.05, 240.0, allowed=1.0e6)
+    P("  F03-P002 (worked; plan F03-W2): solid flat pivot under a 100 mm shaft")
+    p2 = bearing("P002", 20000.0, 0.0, 0.050, 0.06, 150.0)
+    P("  F03-P003 (worked, new): truncated conical pivot, radii 25 and 50 mm, half-angle 60 deg")
+    p3 = bearing("P003", 15000.0, 0.025, 0.050, 0.08, 200.0, beta_deg=60.0)
+    p3f = bearing("P003 as a flat collar", 15000.0, 0.025, 0.050, 0.08, 200.0)
+    P("  F03-P004 (practice; plan F03-P1): multi-collar thrust bearing, pressure not above 0.4 MPa")
+    p4 = bearing("P004", 30000.0, 0.040, 0.070, 0.04, 120.0, allowed=0.4e6)
+    p4c = bearing("P004 with 8 collars", 30000.0, 0.040, 0.070, 0.04, 120.0, collars=8)
+    P("  F03-P005 (practice; plan F03-P2)")
+    p5 = bearing("P005", 9000.0, 0.045, 0.075, 0.05, 300.0)
+    P("  F03-P006 (practice, new): solid conical pivot, half-angle 45 deg")
+    p6 = bearing("P006", 8000.0, 0.0, 0.040, 0.10, 120.0, beta_deg=45.0)
+    P("  F03-P007 (practice, new): the collar of the F02 screw jack as a ring 15 to 25 mm (not turning: power 0)")
+    p7 = bearing("P007", 8000.0, 0.015, 0.025, 0.12, 0.0)
+
+    head("4. ASSESSMENT ITEMS (SSOT 3.5) and the values of the common slips")
+    P("  F03-P101: collar 40 to 80 mm, 16 kN: pressures")
+    q1 = bearing("P101", 16000.0, 0.040, 0.080, 0.05, 0.0)
+    P("    slips: diameters used for radii in the area -> %s MPa; uniform wear inner and outer swapped"
+      % F(16000.0 / (math.pi * (0.16 ** 2 - 0.08 ** 2)) / 1e6))
+    P("  F03-P102: solid pivot 50 mm, 10 kN, uniform wear: pressure at the centre and at 10 mm; load inside 10 mm")
+    C102 = 10000.0 / (2.0 * math.pi * 0.050)
+    P("    p x r = %s N/m; centre: unbounded; at 10 mm %s MPa; at 50 mm %s MPa; load inside 10 mm %s N (%s of W)"
+      % (F(C102), F(C102 / 0.010 / 1e6), F(C102 / 0.050 / 1e6), F(2 * math.pi * C102 * 0.010), F(0.010 / 0.050)))
+    disc = b_elements(10000.0, 0.0, 0.050, 0.1, math.pi / 2, "uw", 5000, 8, 1.0)
+    P("    slip: uniform pressure instead -> %s MPa everywhere, load inside 10 mm %s N"
+      % (F(10000.0 / (math.pi * 0.05 ** 2) / 1e6), F(10000.0 * (0.010 / 0.050) ** 2)))
+    P("  F03-P103: collar 35 to 65 mm, 18 kN, mu 0.06, 360 rev/min, uniform wear")
+    q3 = bearing("P103", 18000.0, 0.035, 0.065, 0.06, 360.0)
+    P("    slips: rev/min used as rad/s -> power %s W; diameter used for radius -> torque %s N.m"
+      % (F(q3["uw"]["M"] * 360.0), F(2 * q3["uw"]["M"])))
+    P("  F03-P104: truncated cone, radii 30 and 60 mm, half-angle 75 deg, 10 kN, mu 0.07, 180 rev/min, uniform pressure")
+    q4 = bearing("P104", 10000.0, 0.030, 0.060, 0.07, 180.0, beta_deg=75.0)
+    P("    slips: sin(beta) left out -> torque %s N.m; multiplied by sin(beta) -> %s N.m; cos(beta) used -> %s N.m"
+      % (F(q4["up"]["M"] * math.sin(75 * DEG)), F(q4["up"]["M"] * math.sin(75 * DEG) ** 2),
+         F(q4["up"]["M"] * math.sin(75 * DEG) / math.cos(75 * DEG))))
+    P("  F03-P105: three rings of outer radius 60 mm (inner 0, 30, 50 mm), W 12 kN, mu 0.05")
+    for ri in (0.0, 0.030, 0.050):
+        A = a_bearing(12000.0, ri, 0.060, 0.05, 0.0)
+        P("    ri %s mm: uniform pressure %s N.m, uniform wear %s N.m, %s %% more" %
+          (F(ri * 1e3), F(A["up"]["M"]), F(A["uw"]["M"]), F(100 * (A["ratio"] - 1))))
+    P("  F03-P106: worn collar 20 to 100 mm, 5 kN, mu 0.1")
+    q6 = bearing("P106", 5000.0, 0.020, 0.100, 0.10, 0.0)
+
+    head("5. BOUNDARY AND PROPERTY CASES (SSOT 2.6, 5.1)")
+    P("  F03-F0 starter hand-check: ri 0.02 m, ro 0.04 m, W 1000 N, mu 0.1")
+    f0 = bearing("F0", 1000.0, 0.020, 0.040, 0.10, 0.0)
+    P("    uniform wear %.6f N.m (starter 3), uniform pressure %.6f N.m (starter 3.111111)" % (f0["uw"]["M"], f0["up"]["M"]))
+    P("  Very narrow ring: ri = ro - 1e-6 (ro 60 mm)")
+    vn = bearing("very narrow", 12000.0, 0.060 - 1e-6, 0.060, 0.05, 240.0)
+    P("    both friction radii tend to ro = 60 mm; the ratio tends to 1")
+    P("  Smooth faces: mu = 0, preset collar")
+    z = a_bearing(12000.0, 0.030, 0.060, 0.0, 240.0 * RPM)
+    P("    torque %s and %s N.m; power %s and %s W; friction radii %s and %s mm (still defined)"
+      % (F(z["up"]["M"]), F(z["uw"]["M"]), F(z["up"]["P"]), F(z["uw"]["P"]), F(z["up"]["Rf"] * 1e3), F(z["uw"]["Rf"] * 1e3)))
+    P("  Shaft still: omega = 0, preset collar: torque as in section 1 (the torque to start it turning), power 0")
+    P("  Cone at 90 deg equals the flat face; cone at the smallest allowed half-angle, 10 deg")
+    c90 = a_bearing(12000.0, 0.030, 0.060, 0.05, 240.0 * RPM, 90.0 * DEG)
+    agree("cone at 90 deg / flat face, torque", "preset", c90["up"]["M"], pre["up"]["M"])
+    c10 = bearing("preset collar as a cone 10 deg", 12000.0, 0.030, 0.060, 0.05, 240.0, beta_deg=10.0)
+    P("  Solid face under uniform wear: pressure near the centre (query) and the load it carries")
+    C = 12000.0 / (2.0 * math.pi * 0.060)
+    for r in (1e-3, 1e-6, 1e-9):
+        P("    r = %s m: pressure %s MPa; load per mm of radius %s N (the same at every radius)"
+          % (F(r), F(C / r / 1e6), F(2.0 * math.pi * C * 1e-3)))
+    P("  Property: uniform pressure never gives less torque than uniform wear; for a solid face the ratio is 4/3")
+    worst = float("inf")
+    for i in range(0, 1000):
+        k = i / 1000.0
+        ratio = a_radius(k, 1.0, "up") / a_radius(k, 1.0, "uw")
+        worst = min(worst, ratio)
+    P("    sweep ri/ro from 0 to 0.999: smallest ratio %s (> 1); solid ratio %s; 4/3 = %s"
+      % (F(worst), F(a_radius(0.0, 1.0, "up") / a_radius(0.0, 1.0, "uw")), F(4.0 / 3.0)))
+    P("    closed form of the ratio: 4 (1 + k + k^2) / (3 (1 + k)^2) with k = ri/ro; at k = 0.5: %s" %
+      F(4.0 * (1 + 0.5 + 0.25) / (3.0 * 1.5 ** 2)))
+    P("  Property: torque and power scale with W; radii and the ratio do not (preset collar at 2 W)")
+    d = a_bearing(24000.0, 0.030, 0.060, 0.05, 240.0 * RPM)
+    P("    2 W: torques %s and %s N.m; ratio %s" % (F(d["up"]["M"]), F(d["uw"]["M"]), F(d["ratio"])))
+    P("  F02's collar: friction radius 20 mm is the uniform-wear radius of a 15 to 25 mm ring -> section 3 P007")
+
+    head("6. QUERIES OF THE PRESSURE STRIP (SSOT 2.8): preset collar, 100 intervals from ri to ro")
+    for r in (0.030, 0.0303, 0.045, 0.060):
+        pu, pwr = a_pressure(12000.0, 0.03, 0.06, "up", r), a_pressure(12000.0, 0.03, 0.06, "uw", r)
+        P("    r=%s m: uniform pressure %s Pa, load per metre %s N/m, torque per metre %s N; "
+          "uniform wear %s Pa, load per metre %s N/m, torque per metre %s N"
+          % (F(r), F(pu), F(pu * 2 * math.pi * r), F(0.05 * pu * 2 * math.pi * r * r),
+             F(pwr), F(pwr * 2 * math.pi * r), F(0.05 * pwr * 2 * math.pi * r * r)))
+    P("    grid step (ro - ri)/100 = %s m; query outside [ri, ro] -> unsupported" % F(0.0003))
+    P("  solid pivot 0 to 60 mm: query at r = 0 -> uniform pressure %s Pa; uniform wear: singular (unbounded)"
+      % F(a_pressure(12000.0, 0.0, 0.06, "up", 0.0)))
+
+    head("7. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the larger value)")
+    worst = {}
+    for q, case, dd in ROWS:
+        if q not in worst or dd > worst[q][0]:
+            worst[q] = (dd, case)
+    for q, (dd, case) in worst.items():
+        P("    %.2e  %s  [worst at: %s]" % (dd, q, case))
+
+    head("8. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH05-friction-drives/reference/ch05_reference_output.txt)")
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "..", "..", "..", "chapters", "CH05-friction-drives", "reference",
+                        "ch05_reference_output.txt")
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+
+    def pr(W, ri, ro):
+        return W / (math.pi * (ro ** 2 - ri ** 2)) / 1e6
+
+    def pw(W, ri, ro, r):
+        return W / (2 * math.pi * (ro - ri)) / r / 1e6
+    rows = [(78, "%.4f", 240.0 * RPM)]
+    for ln, A, W, ri, ro in ((79, pre, 12000.0, 0.03, 0.06), (83, sol, 12000.0, 0.0, 0.06), (87, nar, 12000.0, 0.055, 0.06),
+                             (92, p2, 20000.0, 0.0, 0.05), (97, p4, 30000.0, 0.04, 0.07), (101, p5, 9000.0, 0.045, 0.075)):
+        rows += [(ln, "%.4f", A["up"]["Rf"] * 1e3), (ln, "%.4f", A["up"]["M"]), (ln, "%.2f", A["up"]["P"])]
+        rows += [(ln + 1, "%.4f", A["uw"]["Rf"] * 1e3), (ln + 1, "%.4f", A["uw"]["M"]), (ln + 1, "%.2f", A["uw"]["P"])]
+        k = 8.0 if ln == 97 else 1.0
+        rows += [(ln + 1, "%.4f", pw(W, ri, ro, ro) / k)]
+        if ri > 0:
+            rows += [(ln + 1, "%.4f", pw(W, ri, ro, ri) / k)]
+        if ln != 97:
+            rows += [(ln, "%.4f", pr(W, ri, ro))]
+        else:
+            rows += [(ln, "%.4f", pr(W, ri, ro) / 8.0)]
+        if ln in (79, 83, 87, 92, 97, 101):
+            rows += [(ln + 2, "%.3f", 100 * (A["ratio"] - 1)), (ln + 2, "%.5f", A["ratio"])]
+    rows += [(95, "%.2f", p4["area"] * 1e6), (95, "%.1f", p4["per"]), (95, "%.3f", p4["need"]),
+             (95, "%.4f", 30000.0 / (8 * p4["area"]) / 1e6), (91, "%.4f", 150.0 * RPM), (100, "%.4f", 300.0 * RPM),
+             (96, "%.4f", 120.0 * RPM), (105, "%.6f", f0["uw"]["M"]), (105, "%.6f", f0["up"]["M"]),
+             (106, "%.6f", f0["uw"]["M"])]
+    bad = check_chapter(lines, rows)
+    P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    P("end of output")

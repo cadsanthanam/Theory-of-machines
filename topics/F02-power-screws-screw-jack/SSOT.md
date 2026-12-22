@@ -1,29 +1,584 @@
 # F02 — Power screws and screw jack
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 1.0; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `9c3debe`; no chapter SSOT exists for this family, the chapter plan `chapters/CH05-friction-drives/MASTER_PLAN.md` (draft 1.0, non-normative) is the companion | Upstream drafts read: `topics/F01-friction-inclined-plane/SSOT.md` revision 0.2 (draft, commit `26b248a`, not approved) and `topics/M01-links-joints/SSOT.md` | Reviewer: pending
 
-Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
+Sole topic SSOT for F02. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (FN, FS, FL, FR, FP, FE, FM, FA) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. F01's draft is cited by its section numbers; nothing in it is approved, so every use of it here is a candidate edge (2.7). Every number in this file is `[Derived]`: it was computed by `chapters/CH05-friction-drives/reference/ch05_reference.py` (output cited as **ch:L*n***, line *n* of `ch05_reference_output.txt`) or by the topic-local script `reference/f02_reference.py` (output cited as **f02:L*n***, line *n* of `reference/f02_reference_output.txt`). Neither shares code with the application, and the topic-local script shares no code with the chapter script or with F01's script. No lecture notes or textbook were opened; every teaching statement and formula is `[Memory]` (recalled, checked numerically, **needs faculty review**, FF-3). Sentences in quotation marks are draft `[New]` learner wording. Where this file and the chapter plan differ, this file is the topic authority and the difference is listed in 5.5.
 
-## 1. Scope and source intake
-Catalogue source/priority N/R2 is provisional. Proposed prerequisites: M01,F01; exact API edges require review. Driving task: Determine whether load back-drives ideal screw. Proposed interaction: Lead, thread friction, torque raise/lower, collar, efficiency, self-locking. Derive 2–4 observable objectives, application, prerequisite refresher, misconception and transfer. Stable IDs F02-A001… and F02-P001…. Source intake BLOCKED: inspect exact original notes and figures/answers, record independent answer disposition and rights; no originals in public Git. Syllabus pending.
+## 1. Learning scope and sources
 
-## 2. Scientific model
-Proposed ownership: Own square-thread statics and optional collar term. Candidate core: tanλ=L/(πdm),φ=atanμ; raise T=Wdm/2 tan(φ+λ), lowering resisting T=Wdm/2 tan(φ−λ). Critical boundaries: Overhauling, thread type, collar assumptions; no strength certification. Derive in named SI frames with sign conventions. Complete per-mode input/output tables, default/step/ranges, valid domains and cross-field constraints, branches, invalid/singular/event recovery, bounded method, sampling and tolerances. Exact vs approximate explicitly distinguished. No duplicate upstream solver or renderer science.
+### 1.1 Identity, prerequisites and dependencies
 
-## 3. Six-section learning design
-Introduction: authentic application and driving task above.
-Concepts: definitions, annotated figures, signed derivation, misconceptions including Overhauling, thread type, collar assumptions; no strength certification.
-Experiment: Lead, thread friction, torque raise/lower, collar, efficiency, self-locking; prediction, exact preset and action, observed relation, explanation and transfer.
-Solve: worked example and independently verified unseen practice per distinct method, complete signed stepwise solutions.
-Assessment: Determine whether load back-drives ideal screw; unseen questions for every objective, exact answer rules and feedback.
-Summary: conditions, formulas, limitations and next topic.
-Complete actual content and objective→activity→assessment→fixture mapping during T1; not a finished lesson. Reference versioned draft/content.md after authoring.
+| Item | Content |
+|---|---|
+| Topic | F02 Power screws and screw jack; family Friction and drives (master A3). Chapter number and name wait on FD-1; no display number is used here |
+| Prerequisites | M01 and F01 (as in the starter). **M01** is a learning prerequisite: the screw pair turns and advances together, and lead is the advance per turn (M01 lesson, "Screw lead"). **F01** is a learning and a candidate model prerequisite: one turn of the thread, unwrapped, is F01's ramp with a horizontal push, and F02 takes the push, its domain and the holding state from F01 (2.4, 2.7). Neither edge is approved; no API is frozen |
+| Required prior skills (not edges) | Torque = force × radius; work = torque × angle turned; tangent and arctangent in degrees; the friction angle tan φ = μ and the three friction states (F01 C2 to C5) |
+| Model ownership | F02 owns model `f02-square-screw` (section 2.7). It consumes F01's block-on-plane relations (candidate) and M01's lead relation (candidate); see 2.7 and findings 5.5-F8, 5.5-F9. No topic proposes to consume F02 |
+| Duration | Not estimated. The chapter plan (section 6, "Difficulty and time") gives none and no measured figure exists; master U2 forbids inventing one (finding 5.5-F18) |
+| Difficulty | intermediate (P001, P004, P005 introductory to intermediate; P002, P003, P007 intermediate), pending faculty (FF-4) |
+| Status in the syllabus | Catalogue N/R2 (`TOPICS.md`), provisional; the syllabus is not approved |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (F02-C1 to F02-C7); Experiment activities F02-A001 to F02-A003; worked and practice problems F02-P001 to F02-P007; assessment items F02-P101 to F02-P106; figures F02-FIG1 to F02-FIG6; fixtures F02-F0 to F02-F35 |
 
-## 4. GUI and evidence
-Propose 2d-only; justify any additional 3D benefit. Use established shell, stage and display-only controls, exact model query, accessible diagram/plot/table and mobile ordering. Define valid controls, graph units/scale, invalid recovery, cursor/pause, evidence and export. Graphical construction when required must be learner-built with geometric scoring. No new shared implementation or dependencies now.
+### 1.2 Objectives
 
-## 5. Verification
-Candidate hand-check (not executed or approved): W1000,dm=.04,μ=.1,tanλ=.05: raise3.015075, lower .995025 N·m. Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
+| ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
+|---|---|---|---|---|---|---|
+| LO1 | Find the lead of a thread from its pitch and number of starts, the mean diameter of a square thread from its outside diameter and pitch, and the lead angle; and describe one turn of the thread as a ramp | C1, C2 | A001 | P001 (worked); P004 (practice) | P101, P102 | F0, F1, F3, F5, F8, F12, F13, F16, F17, F27, F31 |
+| LO2 | Calculate the torque to raise and to lower a load on a square thread, say whether lowering means turning the screw down or holding it back, add the collar's friction, and find the force on the handle | C3, C4, C6 | A002 | P001, P002 (worked); P004, P005, P007 (practice) | P103, P104 | F0, F1 to F6, F9, F10, F12, F13, F15, F18, F19, F24, F25, F26, F29 |
+| LO3 | Decide whether a screw holds its load, runs back, or is on the edge, for the thread alone and for the whole jack with its collar; calculate the efficiency; and use the lead angle of best efficiency to explain why a screw that holds its load is less than 50 % efficient | C5, C6, C7 | A003 | P001, P002, P003 (worked); P005, P006, P007 (practice) | P105, P106 | F1 to F7, F11, F13 to F15, F20, F21, F22, F23, F24, F28, F29 |
 
-## 6. Readiness
-Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. No manifest, production code or test execution in this bootstrap.
+Excluded content, and why (all pending FF-1, FF-9): V, trapezoidal and Acme threads (the μ / cos(half-angle) form is approximate and outside the plan's core, FE2, FF-9); the friction radius of the collar (F03 explains it; here it is a given input, FD-6, O-05); the stresses in the screw, buckling, wear, heating and strength of any kind (FE3, "no strength certification"); differential and compound screws; how fast an overhauling load runs down (inertia is not modelled, 2.6); the thread's hand (left or right), which changes the turning sense in words but no number. They are excluded because the chapter plan places them out of scope or in other topics; none is designed here.
+
+### 1.3 Application, question, misconceptions, scaffolds, transfer
+
+| Item | Content |
+|---|---|
+| Application | "You stop turning the handle of a car jack. Why does the car not come back down, and what does that safety cost in effort?" (plan 6.2 heading 3). A screw jack under a load; the same reasoning covers a bench vice and a press screw `[New]` |
+| Driving question | "When you let go of the handle, does the load stay up or run back down?" The catalogue's task "Determine whether load back-drives ideal screw" is reworded because a screw with no friction always runs back (plan O-06); the catalogue is not edited |
+| Teaching values | One Overview sentence (plan R1, FL4): "Every coefficient of friction in this topic is a round number chosen for teaching, not data for a real pair of materials. Nothing here says whether a real jack is strong or safe." (FF-5, FE3) |
+| Weak-learner scaffolds | One jack met throughout (8000 N load; 30 mm thread of 6 mm pitch; μ 0.15); one turn of the thread unwrapped into a ramp before any formula; the F01 crate named as "the same ramp you met before"; the collar added only after the thread is understood, as a separate line ("plus the collar"); lowering always said in words ("turn it down" or "hold it back"), never by a minus sign alone; one sentence after each action; hint ladders of two rungs; plain word first, engineering term second (Chapter 1 X10 as working decision FD-2) |
+| Transfer goal | The same ramp-and-friction-angle reasoning for a vice, a press, a lifting table and a lead screw (P007); F03 later explains the collar's friction radius that F02 takes as given |
+
+Likely misconceptions (plan 6.2 heading 4) `[Memory]`, each corrected where named:
+
+| Tag | Wrong idea | Corrected in |
+|---|---|---|
+| M-a | Pitch and lead are the same thing | C1, A001, P004, P101, P102, P105 feedback |
+| M-b | Lowering a load needs no torque | C4, A002, P001, P103 feedback |
+| M-c | A screw can be both highly efficient and hold its load | C7, A003 (More), P003, P006, P106 |
+| M-d | Collar friction is small enough to leave out | C6, A002 (More), P002, P104 feedback |
+| M-e | A coarser thread is always harder to turn and so always safer | C5, A003, P002 (c), P005 |
+
+### 1.4 Source map and rights
+
+| Source ID | Original file hash | Locator | Rights | Review | Answer disposition |
+|---|---|---|---|---|---|
+| none | none | none | n/a | **BLOCKED** | No source opened. Every numerical answer in this file is new and `[Derived]`: classification **replaced** (no source answer exists to retain or correct) |
+
+Source intake (T0) is BLOCKED: the private lecture notes are not in the repository and no textbook was available (plan 0.4, 12). Nothing restricted is in public Git (AGENTS.md rule 5). If the notes contain different problems, notation or answers, rows are added to 5.4 and the numbers are re-run through `reference/f02_reference.py` (FF-4). The starter's hand-check (W 1000 N, d_m 0.04 m, μ 0.1, tan λ 0.05: raise 3.015075 N·m, lower 0.995025 N·m) is kept as fixture F02-F0, recomputed and correct (ch:L75; f02:L193 to L204).
+
+## 2. Complete scientific model
+
+### 2.1 Model specification
+
+| Item | Specification |
+|---|---|
+| Identity | Model `f02-square-screw`, version 0.1.0 (draft), owner F02. Candidate dependencies: F01 `f01-block-on-plane` (horizontal efforts and the holding state on a ramp; 2.7) and M01's lead relation (2.7); neither is frozen. Kind `swept` (master S2): `solve` computes the geometry, the states, the torques, the efficiencies and the handle force; `query(ψ)` gives the load's travel and the work done when the handle has been turned through ψ in the chosen sense |
+| Geometry | Convention `F-xy-ccw-v1` (FS1). Side view: x to the right, y up, the screw axis vertical, **load up positive**. The unwrapped turn is drawn in F01's plane axes (FS3) with slope α = λ: one turn of the thread at the mean diameter is a ramp rising L over a base of π d_m. Turning senses are named, not signed by a hand rule: the **raising sense** is the sense that lifts the load. The thread's hand is not modelled (1.2). The handle angle ψ is measured in the sense of the chosen operation, from where the operation starts. Figure F02-FIG1 |
+| Assumptions | `Idealised` (FE2): a square thread of depth p/2 `[Memory]`, so d_m = d_o − p/2; all the thread contact at the mean diameter; one coefficient μ for the thread, the same at rest and while turning; the load does not turn (it sits on a cup, and the screw turns under it); the collar's friction torque is μ_c W R_c with the friction radius R_c **given** (FD-6; F03 explains it); slow turning, so no inertia and no speed effect; the load W acts along the axis; the nut is fixed. Every number is a property of that model with teaching values of μ, not a measurement or a design (FE3) |
+| Inputs | Table 2.2 |
+| Equations | Derivation 2.4; final expressions 2.5. No approximate variant is used, so no short form is shown as exact |
+| Outputs | Table 2.5, with per-quantity validity |
+| Method | Closed form only (FM2). `solve` evaluates the run outputs once in a fixed order (2.6); `query(ψ)` evaluates travel and work. No iteration, search or time stepping runs in the application; work per run and per query is constant and bounded. The best lead angle is a closed form (45° − φ/2), not a search |
+| Boundary | 2.6: invalid inputs with their own sentences; the holding edge of the thread and of the whole jack; the singular raise (λ + φ ≥ 90°); a smooth thread (μ = 0) |
+| Sampling | 2.8: query coordinate ψ in radians, one turn [0, 2π], endpoints included; let-go runs have no handle motion |
+| Verification | Independent references `ch05_reference.py` and `reference/f02_reference.py` (routes A closed forms, B force balance on a thread element in the screw's own frame by Gaussian elimination, C axial balance with a work balance over one turn, golden-section search and bisection; largest disagreements in 5.2). Fixtures 5.1; tolerance 5.1 header |
+
+### 2.2 Inputs of the model
+
+All values SI inside the model (master S1). The model rejects missing, non-finite, unknown and out-of-domain values (master S2). Bounds marked `[New]` are proposals of this file, chosen to contain every case of the lesson with room to spare; they are test bounds, not physical limits.
+
+| Key | Symbol | Meaning | SI unit (display) | Allowed range, inclusive | Default (the Experiment preset) |
+|---|---|---|---|---|---|
+| `loadN` | W | axial load on the screw | N (N, kN) | 1 ≤ W ≤ 1 000 000 `[New]` | 8000 |
+| `outsideDiameterM` | d_o | outside (nominal) diameter of the square thread | m (mm) | 0.005 ≤ d_o ≤ 0.2 `[New]` | 0.030 |
+| `pitchM` | p | pitch: distance between neighbouring thread crests | m (mm) | 0.0005 ≤ p ≤ 0.05 `[New]`, and p < d_o | 0.006 |
+| `starts` | n | number of starts (separate threads wound side by side) | — | whole number 1 to 4 `[New]` | 1 |
+| `muThread` | μ | coefficient of friction at the thread | — | 0 ≤ μ ≤ 1.0 `[New]` | 0.15 |
+| `collar` | — | `none` (the thread alone) or `given` (add the collar's friction) | — | the two values | `none` |
+| `collarMu` | μ_c | coefficient of friction at the collar | — | 0 ≤ μ_c ≤ 1.0 `[New]`; present when `collar` is `given` only | 0.12 |
+| `collarFrictionRadiusM` | R_c | friction radius of the collar (given; F03 explains it) | m (mm) | 0.001 ≤ R_c ≤ 0.2 `[New]`; present when `collar` is `given` only | 0.020 |
+| `handleLengthM` | ℓ | distance from the screw axis to where the hand pushes | m (mm) | 0.05 ≤ ℓ ≤ 2.0 `[New]` | 0.400 |
+| `operation` | — | `raise`, `lower` or `let-go` (no torque applied) | — | the three values | `let-go` (the Experiment entry) |
+
+**Cross-field constraints:** p < d_o, so the core diameter d_o − p is positive (`f02.pitch-too-large`); the lead angle λ = atan(n p / (π (d_o − p/2))) is at most 60° (`f02.lead-angle-too-steep`), which keeps every call inside F01's slope domain (F01 2.2; finding 5.5-F8); `collarMu` and `collarFrictionRadiusM` present exactly when `collar` is `given`; `starts` an integer. Solver configuration: the empty record `{}` for version 0.1.0; any other value is `unsupported`. Constants of model version 0.1.0, recorded in the export assumptions, not inputs: the angle tolerance 1 × 10⁻¹² rad for the thread's holding edge and the singular raise; the torque band 1 × 10⁻¹² W (d_m/2 + R_c) for the jack's holding edge; one turn as the query interval. The model uses no g: the load is a force.
+
+### 2.3 Inputs of the Experiment presets
+
+The Experiment uses only these committed cases of 2.2 (all with W = 8000 N, d_o = 30 mm, p = 6 mm, μ = 0.15, ℓ = 400 mm; with the collar, μ_c = 0.12 and R_c = 20 mm):
+
+| Activity | Varied by the learner | Fixed |
+|---|---|---|
+| A001 | n = 1, 2 or 3 | `collar` `none`, `operation` `let-go` |
+| A002 | `operation` `raise` or `lower` (the handle's direction); in More, `collar` `none` or `given` | n = 1 |
+| A003 | n = 1, 2 or 3, then `operation` `let-go`; in More, `collar` `none` or `given` | — |
+
+### 2.4 Derivation `[Memory]` (signed, SI)
+
+**Lead (M01).** A thread with n starts and pitch p advances its lead L = n p in one turn; turning through ψ moves the load L ψ/(2π) (M01 lesson, "Screw lead"; consumed, not owned, 2.7).
+
+**Mean diameter and lead angle (F02).** A square thread has a depth of half its pitch `[Memory]`, so its mean diameter is d_m = d_o − p/2 and its core diameter d_c = d_o − p. Cut one turn of the thread at the mean diameter and lay it flat: it is a ramp that rises L over a base of π d_m (figure F02-FIG2). Its slope is the lead angle,
+
+  tan λ = L / (π d_m).  (1)
+
+**The thread is F01's ramp (consumed from F01, not re-derived).** The load W presses the nut's thread on the screw's thread as F01's block presses its ramp: W along the axis is the block's weight, and the screw's turning pushes the nut's thread along the base direction, which on the unwrapped ramp is a horizontal push of size F_t at the mean radius. F01 2.4 gives, for a horizontal push toward the ramp (F01 θ = −α) on slope α with friction angle φ = atan μ (F01 run with μs = μk = μ):
+- the push that starts the block up: F_hu = W tan(α + φ), `singular` when α + φ ≥ 90° (F01 2.6, `f01.push-into-surface`);
+- the signed push at the point of slipping down: F_hd = W tan(α − φ);
+- with no push, the block is `held` when α < φ, `impending-down` when α = φ, `sliding-down` when α > φ (F01 2.4, "Friction angle and the steepest slope").
+
+F02 calls these with α = λ and multiplies by the mean radius d_m/2. Nothing about the balance is derived again here; the derivation and its checks are F01's (F01 2.4, 5.2). The reference script checks the result by its own routes (5.2), which is verification, not a second owner.
+
+**Thread torques (F02).** Raising, the screw must push the load up the ramp:
+
+  M_r = (d_m/2) F_hu = (W d_m/2) tan(λ + φ).  (2)
+
+Lowering, the screw turns the other way. F02 signs the lowering torque **in the lowering sense**:
+
+  M_l = −(d_m/2) F_hd = (W d_m/2) tan(φ − λ).  (3)
+
+M_l > 0: the handle must be turned the lowering way with M_l; friction holds the load (M-b). M_l < 0: the load drives the screw down by itself, and a torque of size |M_l| must be applied against the lowering to hold it back. M_l = 0: no torque is needed either way.
+
+**Holding: the thread alone (F02 names, F01 state).** Let go of the handle (no torque). The thread is F01's block on slope λ with no push:
+
+| F01 state with no push | F02 thread state | Plain words (FL2) |
+|---|---|---|
+| `held` (λ < φ) | `self-locking` | "holds its load" |
+| `impending-down` (λ = φ) | `edge` | "on the edge of holding" |
+| `sliding-down` (λ > φ) | `overhauling` | "the load runs down by itself" |
+
+The boundary is λ = φ, where M_l = 0 (3). A smooth thread (μ = 0) always overhauls.
+
+**The collar (F02, a separate addition).** In a screw jack the screw's head turns under the load cup, which does not turn. Friction at that ring (the collar) resists the turning in either sense with the torque
+
+  M_c = μ_c W R_c,  (4)
+
+R_c being the collar's friction radius, **given** here (FD-6); F03 shows how it follows from the ring's sizes. The collar torque adds to both: M_r,total = M_r + M_c, M_l,total = M_l + M_c (lowering sense). The collar only ever adds friction, so the whole jack may hold its load when the thread alone would overhaul.
+
+**Holding: the whole jack (F02).** Let go with the collar present. The jack `holds` when M_l + M_c > 0, is on the `edge` when M_l + M_c = 0, and `runs-back` when M_l + M_c < 0. Without a collar the jack's state is the thread's state (`self-locking` → `holds`, `edge` → `edge`, `overhauling` → `runs-back`). This assumes that the collar and the thread both slip when the screw unwinds (the cup does not turn), and one coefficient for starting and for turning (5.5-F6).
+
+**Handle.** A push F at the end of a handle of length ℓ gives F ℓ, so F_r = M_r,total/ℓ and F_l = M_l,total/ℓ (signed in the lowering sense), with M_c omitted when there is no collar.
+
+**Work over a turn and efficiency (F02).** In one turn the load rises L; the work put in is 2π M_r and the work done on the load is W L. The **thread efficiency** is their ratio:
+
+  η = W L / (2π M_r) = tan λ / tan(λ + φ),  (5)
+
+using L = π d_m tan λ. With the collar the **overall efficiency** is η_o = W L/(2π M_r,total) = η M_r/M_r,total. η = 1 when μ = 0.
+
+**Lead angle of best efficiency.** dη/dλ = 0 gives λ* = 45° − φ/2 and η* = (1 − sin φ)/(1 + sin φ) `[Memory]`. For μ = 0 every lead angle gives η = 1 and λ* is not defined.
+
+**Why a screw that holds its load is under 50 % efficient.** At the edge (λ = φ), η = tan φ / tan 2φ = (1 − μ²)/2. η rises with λ up to λ*, and λ* ≥ φ while φ ≤ 30°: so for μ ≤ tan 30° the most efficient thread that holds is the one on the edge, at (1 − μ²)/2, under one half. For φ > 30° the best a holding thread can do is η* < 1/3. With a collar, a jack on its own holding edge has M_c = −M_l, so η_o = tan λ / (tan(λ + φ) + tan(λ − φ)) ≤ 1/2, because tan is convex on (0°, 90°) `[Derived]`; a jack that holds with more collar friction is less efficient still. Both statements hold for every μ > 0 (sweep, f02:L273, L274; 5.5-F4).
+
+**Raising domain.** (2) needs λ + φ < 90°. At or beyond that, F01's horizontal push is `singular`: no torque, however large, raises the load (2.6).
+
+### 2.5 Equations and outputs
+
+Rounding of learner-facing numbers follows FM4 (forces to 0.1 N below 1000 N and to 1 N from 1000 N; torques to 0.01 N·m below 100 N·m and to 0.1 N·m from 100 N·m; efficiencies in percent to 0.1; angles to 0.1° in sentences and 0.01° in tables; sizes in mm to 0.1, two decimals in tables where a comparison needs it).
+
+| Output | Definition | Unit (display) | Validity |
+|---|---|---|---|
+| `meanDiameterM` d_m, `coreDiameterM` d_c | d_o − p/2; d_o − p | m (mm) | valid |
+| `leadM` L | n p (M01) | m (mm) | valid |
+| `unwrappedBaseM`, `unwrappedSlopeLengthM` | π d_m; √(L² + (π d_m)²) | m (mm) | valid |
+| `leadAngleRad` λ, `frictionAngleRad` φ | (1); atan μ | rad (degrees) | valid |
+| `threadState` | `self-locking`, `edge` or `overhauling` (from F01's no-push state, 2.4) | — | valid |
+| `threadForceRaiseN` | W tan(λ + φ) = F01 F_hu at α = λ | N | `singular` when λ + φ ≥ 90° |
+| `threadTorqueRaiseNm` M_r | (2) | N·m | as `threadForceRaiseN` |
+| `threadTorqueLowerNm` M_l | (3), signed in the lowering sense | N·m (sentences: "turn it down" or "hold it back" with the size) | valid |
+| `threadEfficiency` η | (5) | fraction (percent) | as `threadForceRaiseN` |
+| `collarTorqueNm` M_c | (4) | N·m | present when `collar` is `given`; omitted otherwise |
+| `totalTorqueRaiseNm`, `totalTorqueLowerNm` | M_r + M_c; M_l + M_c | N·m | present with the collar; raise as `threadForceRaiseN` |
+| `overallEfficiency` η_o | W L/(2π M_r,total) | fraction (percent) | present with the collar; as `threadForceRaiseN` |
+| `jackState` | `holds`, `edge` or `runs-back` (2.4) | — | valid |
+| `handleForceRaiseN`, `handleForceLowerN` | M_r,total/ℓ; M_l,total/ℓ, signed in the lowering sense (thread torques when there is no collar) | N | raise as `threadForceRaiseN` |
+| `appliedTorqueNm` | the torque the run's operation needs, in its own sense: raise M_r,total; lower M_l,total; let-go 0 | N·m | raise as `threadForceRaiseN` |
+| `bestLeadAngleRad` λ*, `bestEfficiency` η* | 45° − φ/2; (1 − sin φ)/(1 + sin φ) | rad (degrees); fraction (percent) | `unsupported` when μ = 0 (`f02.no-best-angle`) |
+| `efficiencyAtHoldingEdge` | (1 − μ²)/2 | fraction (percent) | valid |
+| query `loadTravelM` s(ψ) | +L ψ/(2π) raising, −L ψ/(2π) lowering | m (mm), load up positive | 0 ≤ ψ ≤ 2π; operations `raise` and `lower` |
+| query `workInJ`, `workOnLoadJ`, `frictionWorkJ`, `collarWorkJ` | M_applied ψ; W s(ψ); work in − work on the load; M_c ψ | J | as above; the friction work is never negative (5.2) |
+
+Exact and idealised (FE1, FE2): equations (1) to (5), the holding states, the best lead angle and the 50 % statements are **exact for the model**; the model itself is **idealised** (2.1 Assumptions). d_m = d_o − p/2 is a definition for a square thread of depth p/2, exact by that definition. No F02 output is approximate. Signed values appear only in More and in Solved problems; learner sentences give sizes with the sense in words (FS4, FS5).
+
+### 2.6 Invalid, boundary and event states (exact sentences, draft `[New]`)
+
+**Order of evaluation in `solve`.** (i) Validate 2.2. (ii) Geometry: d_m, d_c, L, λ, φ. (iii) The thread's raising and lowering forces and its no-push state, from F01 (2.4); a `singular` raise from F01 makes `threadForceRaiseN`, `threadTorqueRaiseNm`, `threadEfficiency` and every raise total `singular` with `f02.cannot-raise`. (iv) Collar torque and totals; the jack's state with the band 1 × 10⁻¹² W (d_m/2 + R_c). (v) Efficiencies, best lead angle, handle forces. (vi) The applied torque for the operation; a `raise` run whose raise is singular takes the status `singular`. The thread's edge uses F01's classification band (F01 2.6); a whole-number Experiment case is never near it (2 starts: λ 8.05° against φ 8.53°, f02:L28).
+
+**State sentences** (the state badge reads Holds its load, On the edge or Runs down, in words and shape, not colour alone; FA2, U6):
+
+| State | Condition | Run status | Learner sentence |
+|---|---|---|---|
+| Let go, holds, thread self-locking | `let-go`, thread `self-locking` | `valid` | "It holds. The thread's slope ({λ}°) is gentler than the friction angle ({φ}°), so friction stops the load running down." With the collar, add: "The collar adds more friction." |
+| Let go, edge (thread) | `let-go`, thread `edge`, no collar | `valid` | "On the edge. The thread's slope equals the friction angle: the load is about to run down." |
+| Let go, runs down (thread) | `let-go`, thread `overhauling`, no collar | `valid` | "The load runs down by itself. The thread's slope ({λ}°) is steeper than the friction angle ({φ}°)." |
+| Let go, collar holds an overhauling thread | `let-go`, thread `overhauling` or `edge`, jack `holds` | `valid` | "The thread alone would let the load run down, but the collar's friction holds it. Lowering needs {M_l,total} N·m." |
+| Let go, jack on the edge | `let-go`, jack `edge`, collar present | `valid` | "On the edge. The collar's friction only just holds the load." |
+| Let go, jack runs back | `let-go`, jack `runs-back`, collar present | `valid` | "The load runs down by itself, even with the collar's friction." |
+| Raising | `raise`, valid | `valid` | "Raising needs {M} N·m at the screw: {F} N on the end of the {ℓ} mm handle." (thread only, A002: "Raising needs {M_r} N·m at the thread.") |
+| Lowering, turn it down | `lower`, M_l,total > band | `valid` | "Lowering still needs {M} N·m, because friction holds the load. Turn the handle the lowering way." |
+| Lowering, no torque | `lower`, |M_l,total| ≤ band | `valid` | "Lowering needs no torque: the load is on the edge of running down." |
+| Lowering, hold it back | `lower`, M_l,total < −band | `valid` | "The load drives the screw down. Hold the handle back with {|M|} N·m ({|F|} N) to lower it slowly." |
+| Cannot raise | λ + φ ≥ 90° (`raise`, or any raise output) | `singular`, `f02.cannot-raise` | "This thread cannot raise the load, however hard you turn: its slope and its friction angle add up to a right angle or more." (FM3; from F01 `f01.push-into-surface`) |
+| No best lead angle | μ = 0 | output `unsupported`, `f02.no-best-angle` | "With no friction, every lead angle is 100 % efficient." |
+
+The let-go states say only whether the load stays or runs down. How fast an overhauling load runs down needs the inertia of the load and the screw, which the model leaves out: the stage shows the load with a downward arrow and the sentence, and does not animate a descent (2.8, 5.5-F11).
+
+**Invalid inputs:**
+
+| State | Condition | Status and code | Learner sentence |
+|---|---|---|---|
+| Load not positive | W ≤ 0 | `invalid-input`, `f02.load-not-positive` | "The load must be more than zero." |
+| Negative coefficient | μ < 0 or μ_c < 0 | `invalid-input`, `f02.mu-negative` | "A coefficient of friction cannot be negative." |
+| Pitch too large | p ≥ d_o | `invalid-input`, `f02.pitch-too-large` | "The pitch must be smaller than the outside diameter." |
+| Thread too steep | λ > 60° | `invalid-input`, `f02.lead-angle-too-steep` | "This thread is steeper than 60°. Choose a smaller pitch or fewer starts." |
+| Outside the range | any other value outside 2.2 | `invalid-input`, `f02.out-of-range`, with the field | "Choose a {quantity} from {low} to {high} {unit}." |
+| Not a number, missing or unknown key | non-finite, absent or extra key; `starts` not a whole number; collar keys present with `collar` `none` or absent with `given` | `invalid-input`, `f02.not-valid` | "Enter a number for {quantity}." (`starts`: "Choose 1, 2, 3 or 4 starts."; an imported file: "This file has a value the lab cannot use: {field}.") |
+| Query outside one turn | ψ < 0 or ψ > 2π | query `unsupported`, `f02.angle-out-of-range` | Not reachable by a learner; export and tests only: "The handle angle must be from 0° to 360°." |
+| Query of a let-go run | any ψ | query `unsupported`, `f02.no-handle-motion` | Not reachable by a learner: "Nothing is turning." |
+| Handle at its limit (display) | A002 handle at the end of one turn | not a model state | "One turn done. Press Reset this to start again." |
+
+There are **no branches** (each state is unique), **no iteration** and **no events** (the end of a turn is the end of the query interval, not an event). With an invalid input the previous run is labelled "Previous result" and grading and export of the current case are disabled (master U4, S3).
+
+### 2.7 What F02 owns, and what it consumes (candidate, not frozen)
+
+F02 owns exactly these equations (master P2: one owner per shared equation; plan FM1 "square-thread statics and optional collar term"):
+
+1. The square-thread geometry beyond the lead: d_m = d_o − p/2, d_c = d_o − p, the unwrapped turn and the lead angle (1).
+2. The thread torques (2) and (3) with the lowering-sense sign, as the F01 horizontal efforts times the mean radius.
+3. The thread's holding states named `self-locking`, `edge`, `overhauling`, as F01's no-push states on slope λ.
+4. The collar torque (4) with a given friction radius, the totals, and the whole jack's states `holds`, `edge`, `runs-back`.
+5. The handle force; the work over a turn; the thread and overall efficiencies; the best lead angle and best efficiency; the efficiency at the holding edge; and the two "under 50 %" statements.
+
+F02 consumes (each a candidate edge that needs approval at the start of F02's cycle, master Q3):
+
+| From | What | F02 uses it for | Gap found (5.5) |
+|---|---|---|---|
+| F01 (draft revision 0.2) | The friction angle (F01 2.7 item 2); the horizontal efforts W tan(α ± φ) with their `singular` status (item 4); the no-push state on a ramp (item 3) | Equations (2), (3); the thread states; `f02.cannot-raise` | F01 2.7 lists F02 for items 2 and 4 only; F02 also needs item 3. F01's input is a mass (≤ 1000 kg) with g, not a load in newtons, and its slope domain stops at 60° (5.5-F8) |
+| M01 | Lead = starts × pitch and travel s = L ψ/(2π) (M01 lesson "Screw lead") | Output `leadM`; the query's travel | M01's model fixes L = 0.012 m/rev and its SSOT text does not state the multi-start rule (5.5-F9) |
+
+Until the owner decides the two gaps, F02's model would compute L = n p and s = L ψ/(2π) itself and call F01 per unit load (F01's forces are proportional to the weight, F01 F32); both are working decisions recorded in section 7 (WD-1, WD-2), to be replaced by the owners' functions. No topic proposes to consume F02. F02 does **not** own: the screw pair and its lead (M01); the block on a plane, the friction law and the friction angle (F01); the collar's friction radius and the uniform-pressure and uniform-wear assumptions (F03); thread strength, wear or heat (none; FE3).
+
+Candidate public API (logical names under master S2; nothing frozen): `validate(rawSI)`, `solve(snapshot)`, `query(run, ψSI)`. Snapshot: topicId `F02`, modelId `f02-square-screw`, modelVersion `0.1.0`, schemaVersion 1, conventionId `F-xy-ccw-v1`, solverConfig `{}`.
+
+### 2.8 Sampling, cursor and query policy
+
+| Item | Policy |
+|---|---|
+| Query coordinate | Handle angle ψ in radians, turned in the sense of the run's operation since the operation began. Interval [0, 2π] (one turn), endpoints included. Every displayed or exported value at an angle is an exact closed-form query |
+| Raise and lower runs | s(ψ) = ±L ψ/(2π); work in, work on the load, friction work and collar work at ψ (f02:L284 to L296). The preset single start, raising: one turn lifts 6 mm, takes 151.4 J, gives the load 48 J (f02:L288) |
+| Let-go runs | No handle motion: every query is `unsupported` (`f02.no-handle-motion`). The stage is still; an overhauling load is shown with its arrow and sentence only (2.6) |
+| Display | The handle and the load are drawn at ψ and s(ψ) from the query at each displayed instant; nothing is interpolated by the renderer. Play turns the handle through one turn at a display rate of one turn in 4 s `[New]`; the rate is not a model quantity (no speed is modelled), and More says "Not to time" |
+| Cursor | The cursor is not a parameter (master S3). It follows playback and a scrubber in More (0° to 360°, exact entry, steps of 1°). A new committed case resets the cursor to 0. No tie or branch rule is needed (unique solution) |
+| Export grid | 100 equal intervals from 0 to 2π, both ends included (step 0.0628 rad, 3.6°; f02:L82), plus the cursor row; let-go runs export no motion table |
+| Convergence | Not applicable: no numerical method runs in the model. The reference script's summed walk over one turn agrees with the closed-form friction work to 6.6 × 10⁻¹⁵ (5.2) |
+
+## 3. Teaching content and experiment design
+
+### 3.1 Overview (route `intro`)
+
+- **Application and question.** The car jack and the driving question (1.3). Figure F02-FIG1 (original, procedural): a screw jack under a beam in side view, the screw with one turn of its thread highlighted, the load cup, the collar ring and the handle; labels "load 8 kN", "handle".
+- **Prerequisite refresher.** Two sentences and two links: "In Links, joints and constrained motion you met the screw pair: it turns and advances together, by its lead in each turn. In Friction and inclined plane you met a crate on a ramp and the friction angle. Here the ramp is wrapped round a screw."
+- **Outcomes.** The three objectives of 1.2 in learner words. **Effort.** Not shown until a measured figure exists (1.1).
+- **Teaching values.** The sentences of 1.3.
+- **Primary action.** Start experiment; secondary link: Concepts.
+
+### 3.2 Concepts (route `concepts`), in dependency order
+
+Each block: key statement (draft `[New]` wording of `[Memory]` content), figure, misconception corrected, prediction prompt. Every figure is a still of the Experiment or a drawing in the same style (original, procedural, no textbook figure). Numbers in the figures are the preset's (f02 lines given).
+
+| ID | Block | Key statement | Figure | Misconception | Prediction prompt (optional, unmarked) |
+|---|---|---|---|---|---|
+| F02-C1 | Pitch, starts and lead | "The pitch is the distance from one thread crest to the next. A screw can have more than one thread wound side by side: these are its starts. In one turn the screw moves by its lead, which is the pitch times the number of starts. With one start the lead equals the pitch; with two starts it is twice the pitch." | F02-FIG3: side view of a 6 mm pitch thread with one, two and three starts, one start's thread drawn heavier; the lead marked as 6, 12 and 18 mm (f02:L71 to L73) | M-a | "A screw has two starts and a pitch of 6 mm. How far does it move in one turn?" |
+| F02-C2 | One turn is a ramp | "Cut one turn of the thread along the middle of its depth and lay it flat. It becomes a ramp: it rises by the lead over a run of π times the mean diameter. Its slope is the lead angle, tan λ = L / (π d_m). For a square thread the mean diameter is the outside diameter minus half the pitch: 30 − 3 = 27 mm, so the run is 84.8 mm and the slope is 4.0°." (ch:L36, L37, L39; f02:L7, L8) | F02-FIG2: the highlighted turn unrolling into a ramp 6 mm high on an 84.8 mm base | M-a | "Give the same screw three starts. Is the ramp steeper, gentler or the same?" |
+| F02-C3 | Raising: the crate pushed up the ramp | "The load is the crate and the thread is its ramp. Turning the screw pushes the load along the ramp's base, like a horizontal push on the crate in Friction and inclined plane. That push must be W tan(λ + φ), so the torque at the screw is M = (W d_m/2) tan(λ + φ): 24.10 N·m for the jack." (ch:L40; f02:L10) | F02-FIG4: the unwrapped ramp with W, the push at the mean radius, N and friction, in F01's arrow styles (FA2) | — | "Which takes more torque: raising the load on a steep thread or on a gentle one?" |
+| F02-C4 | Lowering: turn it down or hold it back | "Lowering, friction acts the other way along the ramp. The torque is M = (W d_m/2) tan(φ − λ). If the thread is gentler than the friction angle this is positive: you must turn the screw down, 8.47 N·m for the jack. If the thread is steeper it is negative: the load drives the screw down, and you must hold it back." (ch:L41, L55; f02:L13, L53) | F02-FIG4 with the push reversed | M-b | "With a gentle thread, will the load come down by itself when you start lowering?" |
+| F02-C5 | Does it hold its load? | "Let go of the handle. The load stays if the thread's slope is gentler than the friction angle: the thread holds its load (it is self-locking). If the slope is steeper, the load runs down by itself (the thread is overhauling). When the two angles are equal, the load is on the edge. For μ = 0.15 the friction angle is 8.5°: one or two starts hold, three starts run back." (ch:L39, L46, L53; f02:L83) | F02-FIG5: the three unwrapped ramps (4.0°, 8.1°, 12.0°) beside the friction-angle line at 8.5° | M-e | "Three starts move the load three times as far per turn. Will the jack still hold its load?" |
+| F02-C6 | The collar, added on | "In a jack the load sits on a cup that does not turn, and the screw's head turns under it. That ring rubs too. Its friction torque is μ_c W R_c, where R_c is the ring's friction radius; the topic on pivot and collar bearings shows where R_c comes from. The collar adds 19.20 N·m to the jack both when raising and when lowering, so it can make a jack hold its load even when the thread alone would run back." (ch:L43, L57; f02:L23, L63) | F02-FIG1 detail: the collar ring with its friction torque arrow, drawn apart from the thread | M-d | "Does the collar make lowering easier or harder?" |
+| F02-C7 | Efficiency, and the price of holding | "Efficiency is the work done on the load divided by the work you put in: η = W L/(2π M) = tan λ / tan(λ + φ). It is greatest, 74.2 % for μ = 0.15, at a lead angle of 45° − φ/2 = 40.7°. But a thread that holds its load must be no steeper than the friction angle, and there its efficiency is at most (1 − μ²)/2 = 48.9 %. A screw that holds its load is always less than half efficient." (ch:L42, L59, L60; f02:L11, L66, L67) | F02-FIG6: efficiency against lead angle for μ = 0.15 (f02:L276 to L282), the holding region shaded up to 8.5°, the best point marked; the jack's 4.0° marked at 31.7 % | M-c | "Can you make a jack that holds its load and is 60 % efficient?" |
+
+### 3.3 Experiment (route `experiment`)
+
+One mode with an optional, unmarked guess (Chapter 1 SSOT X5, adopted as working decision FD-2). Controls: at most five of Play (where something moves), Reset this, the activity's action or handle, a starts choice, More, Next (X1, V2); the activity choice is one selector (A001 Unwrap the thread, A002 Raise and lower, A003 Will it run back?) and is outside the five-control count, as in F01. Entry (FA4): the single-start jack at rest with its load on, thread only, the load's weight arrow drawn without a number, nothing moving, one instruction sentence; justified value on entry: none. No Plant visit (FN2, FD-3). Policy `2d-only` (4).
+
+| # | Activity | Instruction | Handle and action (controls) | Observation (from the model) | More |
+|---|---|---|---|---|---|
+| 1 (F02-A001) | Unwrap the thread | "Press Unwrap and watch one turn of the thread." | Unwrap (action), starts choice 1, 2 or 3, Reset this, More, Next. Unwrap shows the highlighted turn laid flat beside the screw, drawn to the screw's scale | After the first Unwrap: "One turn of the thread is a ramp that rises 6 mm over a run of 84.8 mm: a slope of 4.0°." After Unwrap with a second number of starts: "With {n} starts the thread climbs {L} mm in one turn: {n} times the pitch. The slope is {λ}°." (2 starts: 12 mm, 8.1°; 3 starts: 18 mm, 12.0°; f02:L71 to L73) | tan λ = L/(π d_m); d_m = d_o − p/2; pitch against lead; the slope length 85.0 mm (f02:L7) |
+| 2 (F02-A002) | Raise and lower | "Turn the handle to raise the load, then turn it the other way to lower it." | The handle (drag round, or arrow keys, one step = 10°): the first drag direction commits `raise` or `lower`; Play turns one full turn in that sense; Reset this; More; Next | After a raise commit: "Raising needs 24.10 N·m at the thread." After a lower commit: "Lowering still needs 8.47 N·m, because friction holds the load." After both: "Lowering takes less torque than raising, but it still takes torque." (ch:L40, L41; f02:L10, L13) | The unwrapped ramp with its force arrows for the run's sense; one turn's work: raising 151.4 J in, 48 J to the load; lowering 53.2 J in, 48 J given by the load, 101.2 J to friction (f02:L78, L81); the handle force (60.2 N raising, 21.2 N lowering, f02:L14); "Add the collar's friction": raising 43.30 N·m (108.2 N), lowering 27.67 N·m (69.2 N), overall efficiency 17.6 % (ch:L43, L44; f02:L23 to L25) |
+| 3 (F02-A003) | Will it run back? | "Choose one, two or three starts and let go of the handle." | Starts choice 1, 2 or 3; Let go (action); Reset this; More; Next. No Play | The let-go sentence of 2.6 for the case. After three starts: "With three starts the slope (12.0°) is steeper than the friction angle (8.5°). The thread no longer holds the load by itself." (ch:L53; f02:L48, L83) | Efficiency against lead angle (F02-FIG6) with the three cases and the holding edge marked; thread efficiencies 31.7 %, 47.5 %, 56.7 % (f02:L11, L31, L51); "Add the collar's friction": all three hold; with three starts "The thread alone would let the load run down, but the collar's friction holds it. Lowering needs 12.69 N·m." (ch:L57; f02:L63, L84) |
+
+Task contract:
+
+| ID | Objective | Starting state | Meaningful action and completion (X6) | Feedback | Transfer |
+|---|---|---|---|---|---|
+| F02-A001 | LO1 | Paused; single-start jack, thread only, not unwrapped (the entry) | Explored after Unwrap with two different numbers of starts; no score (X7); replay free | The observation sentences with model values | P004, P101, P102 |
+| F02-A002 | LO2 | Paused; single start, handle at 0°, thread only | Explored after one raise and one lower commit | The raising and lowering sentences | P001, P002, P103, P104 |
+| F02-A003 | LO3 | Paused; single start chosen, handle held | Explored after Let go with one holding and one overhauling thread | The let-go sentence; the observation sentence | P005, P007, P105, P106 |
+
+Force arrows (FA1 to FA3): one force scale for the unwrapped ramp in all three activities, printed as a bar marked "2 kN", fixed so that 8 kN is 40 % of the drawn base `[New]`; it never rescales. On the ramp: weight W solid along the axis; the push at the mean radius solid with a grip mark; normal N dashed; friction dotted with the badge. The handle force is given as a number only, in More, so that one activity has one force scale (FA1; 5.5-F12). Torques are numbers with a curved arrow showing the sense in words (FS5). Colours are U3 tokens, never the only cue. The guess, where offered, is a choice before the action ("holds", "runs down", "on the edge"; in A002 "more", "less" or "the same" torque to lower), never marked (X5).
+
+### 3.4 Solved problems (route `solve`)
+
+Distinct numerical methods taught, each with at least one worked and one unseen practice case (master L2):
+
+| Method | Worked | Practice |
+|---|---|---|
+| M1 Thread geometry: mean diameter, lead from pitch and starts, lead angle | P001 | P004 |
+| M2 Thread torque to raise and to lower, with the lowering sense in words | P001 | P004, P005, P007 |
+| M3 Collar torque, totals, handle force and overall efficiency | P002 | P004, P007 |
+| M4 Holding: thread state, and the whole jack with its collar | P001, P002 (c) | P005, P007 |
+| M5 Efficiency and the lead angle of best efficiency; the most efficient thread that holds | P003 | P006 |
+
+Mapping to the chapter plan's case names: P001 = plan F02-W1, P002 = F02-W2, P004 = F02-P1, P005 = F02-P2. P003, P006 and P007 are new in this file; P001 adds the work over one turn, P002 adds part (c), the three-start jack with its collar (from the plan's preset table). All are `[New]` cases: source disposition **replaced**, no source. Each worked case shows given and unknown, the unwrapped ramp of the case, the principle, substitutions with units, the result with its sense in words and its meaning, revealed step by step. Each practice case has an empty first answer, Check, a two-rung hint, retry and the full solution on request (master U8); a revealed solution does not count as mastery. P001 opens A002 and P002 (c) opens A003 with the collar; the others have no lab link (one preset jack, FD-2; 5.5-F12). Answers are checked with the rule of 3.6.
+
+**F02-P001 (worked; M1, M2, M4).** A screw jack carries 8000 N. Its square thread has an outside diameter of 30 mm and a pitch of 6 mm, single start; μ = 0.15. Leave out the collar. (a) Find the mean diameter, the lead and the lead angle. (b) Does the thread hold its load? (c) Find the torque to raise the load and the torque to lower it. (d) How efficient is the thread, and where does the rest of the work go in one turn?
+1. Square thread: depth p/2 = 3 mm, so d_m = 30 − 3 = **27 mm**. Single start: L = p = **6 mm**.
+2. One turn unwrapped: a ramp 6 mm high on a base of π × 27 = 84.82 mm. tan λ = 6/84.82 = 0.07074, **λ = 4.05°**.
+3. Friction angle φ = atan 0.15 = 8.53°. 4.05° is gentler than 8.53°: **it holds its load** (self-locking).
+4. Raising is the ramp push W tan(λ + φ) at the mean radius: M_r = 8000 × 0.0135 × tan 12.58° = 108 × 0.2231 = **24.10 N·m**.
+5. Lowering: M_l = 108 × tan(8.53° − 4.05°) = 108 × tan 4.48° = **8.47 N·m, turned the lowering way**: friction still holds the load.
+6. Efficiency η = tan λ / tan(λ + φ) = 0.07074/0.2231 = **31.7 %**. Check by work: one turn takes 2π × 24.10 = 151.4 J and lifts 8000 N by 6 mm, 48 J; 48/151.4 = 31.7 %. The other 103.4 J goes to friction at the thread.
+Interpretation: the jack holds its load because its thread is flatter than the friction angle, and it pays for that with two-thirds of the work lost. (ch:L36 to L42; f02:L6 to L14.)
+
+**F02-P002 (worked; M3, M4).** The jack of P001 also has a collar: μ_c = 0.12 on a friction radius of 20 mm. The handle is 400 mm long. (a) Find the collar torque, the total torques to raise and to lower, and the forces on the handle. (b) Find the overall efficiency. (c) The same jack is made with three starts. Does the thread hold its load? Does the jack?
+1. Collar: M_c = μ_c W R_c = 0.12 × 8000 × 0.020 = **19.20 N·m**, against the turning both ways.
+2. Raise: 24.10 + 19.20 = **43.30 N·m**; on the handle 43.30/0.4 = **108.2 N**. Lower: 8.47 + 19.20 = **27.67 N·m**, turned the lowering way; **69.2 N** on the handle.
+3. Overall efficiency: 48 J out of 2π × 43.30 = 272.0 J in: **17.6 %**. The collar takes more of the work than the thread's own efficiency suggests (M-d).
+4. Three starts: L = 18 mm, tan λ = 18/84.82, **λ = 11.98°**, steeper than 8.53°: **the thread overhauls**. Thread alone, lowering: 108 × tan(8.53° − 11.98°) = −6.51 N·m: it must be held back with 6.51 N·m.
+5. With the collar: −6.51 + 19.20 = **+12.69 N·m**, turned the lowering way: **the jack as a whole holds its load**, and lowering needs 12.69 N·m (31.7 N on the handle). Raising needs 40.40 + 19.20 = 59.60 N·m (149.0 N); overall efficiency 38.5 %.
+Interpretation: the collar's friction holds a load that the thread alone would let run down. Whether such a jack is safe is not a question this model answers (FE3). (ch:L43, L44, L53 to L58; f02:L15 to L25, L46 to L65.)
+
+**F02-P003 (worked, new; M5).** A square thread runs with μ = 0.15. (a) At what lead angle is the thread most efficient, and how efficient is it there? Does such a thread hold its load? (b) What is the most efficient thread with this μ that still holds its load? (c) On the jack of P001 (mean diameter 27 mm), what lead would put the thread on the edge of holding?
+1. φ = 8.53°. Best lead angle λ* = 45° − φ/2 = 45° − 4.27° = **40.7°**; η* = (1 − sin φ)/(1 + sin φ) = (1 − 0.1483)/(1 + 0.1483) = **74.2 %**. 40.7° is much steeper than 8.53°: **it does not hold its load**.
+2. A thread that holds must be no steeper than φ. Efficiency rises with the lead angle up to 40.7°, so the best holding thread is on the edge, λ = φ: η = tan φ / tan 2φ = (1 − μ²)/2 = (1 − 0.0225)/2 = **48.9 %**, under one half.
+3. On the edge tan λ = μ, so L = π d_m μ = π × 27 × 0.15 = **12.7 mm**. Two starts of 6 mm (12 mm, 8.05°) is just inside the edge: 47.5 % (P001's jack with two starts).
+(ch:L46, L49, L59, L60; f02:L28, L31, L66, L67, L85.)
+
+**F02-P004 (practice; M1 to M4).** A screw jack lifts 25 kN. Its square thread has an outside diameter of 50 mm, a pitch of 8 mm and two starts; μ = 0.12. The collar has μ_c = 0.10 on a friction radius of 30 mm, and the handle is 600 mm long. Find the lead angle, say whether the thread holds its load, and find the thread torques to raise and to lower, the thread efficiency, the total torques, the forces on the handle and the overall efficiency.
+Hints: (1) "Lead = pitch × starts; mean diameter = outside diameter − pitch/2." (2) "M = (W d_m/2) tan(φ ± λ); then add the collar's μ_c W R_c to both."
+Solution: d_m = 46 mm, L = 16 mm, λ = 6.32°; φ = 6.84°: **holds, barely**. Raise **134.4 N·m**, lower **5.27 N·m** (turn it down); thread efficiency **47.4 %**. Collar 75.00 N·m: raise **209.4 N·m** (**349.1 N**), lower **80.27 N·m** (**133.8 N**); overall **30.4 %** (ch:L62 to L68; f02:L92 to L103).
+
+**F02-P005 (practice; M2, M4).** A lead screw carries 5 kN. Its square thread has a mean diameter of 40 mm and a lead of 20 mm; μ = 0.10; no collar. Does it hold its load? Find the torque to raise the load, the torque needed while lowering (and which way), and the efficiency.
+Hints: (1) "Compare the lead angle with the friction angle." (2) "A negative lowering torque means you must hold the load back."
+Solution: λ = atan(20/(π × 40)) = **9.04°**; φ = 5.71°: **it does not hold its load** (overhauling). Raise **26.33 N·m**; lowering: (5000 × 0.02) tan(5.71° − 9.04°) = −5.82 N·m, so **hold it back with 5.82 N·m**; efficiency **60.4 %** (ch:L70 to L73; f02:L104 to L112).
+
+**F02-P006 (practice, new; M5).** With μ = 0.10, at what lead angle is a square thread most efficient, and how efficient? What is the most efficient thread that still holds its load?
+Hints: (1) "Best lead angle = 45° − φ/2." (2) "The best thread that holds is on the edge, λ = φ: η = (1 − μ²)/2."
+Solution: φ = 5.71°; best at **42.1°**, **81.9 %**; it does not hold. On the edge: (1 − 0.01)/2 = **49.5 %** (f02:L121 to L123).
+
+**F02-P007 (practice, new; M2 to M4).** A small press screw carries 4000 N. Its square thread has an outside diameter of 24 mm, a pitch of 5 mm and three starts; μ = 0.12. Its collar has μ_c = 0.15 on a friction radius of 12 mm; the handle is 250 mm long. Does the thread alone hold the load? Does the press with its collar? Find the torque and the handle force to lower the load, and to raise it.
+Hints: (1) "First the thread alone: compare λ and φ, and find (W d_m/2) tan(φ − λ)." (2) "Add the collar's μ_c W R_c to the lowering torque: if the sum is positive, the press holds."
+Solution: d_m = 21.5 mm, L = 15 mm, λ = **12.52°**; φ = 6.84°: the thread **overhauls**; alone it must be held back with **4.28 N·m**. Collar 7.20 N·m: lowering total −4.28 + 7.20 = **+2.92 N·m**, turned down: **the press holds its load**; **11.7 N** on the handle. Raise 15.11 + 7.20 = **22.31 N·m** (**89.2 N**); overall efficiency 42.8 % (f02:L124 to L135).
+
+### 3.5 Assessment (route `assessment`)
+
+Two unseen items per objective, not shown in Solved problems; one at a time with a question navigator; Check, a two-rung hint on request, free retry, feedback for the common slip; no initial disclosure; after a correct answer the short solution line appears (master L1, U8). The items are fixed (no seeded generator in this revision; rotation of parameter sets is left to faculty, FF-15). No item depends on the current Experiment case. Answers are computed by `reference/f02_reference.py`; item wording is draft `[New]`.
+
+| ID | LO | Learner wording (given and ask) | Accepted answer (rule 3.6) | Hints | Feedback on the common slip |
+|---|---|---|---|---|---|
+| F02-P101 | LO1 | "A square thread has three starts, an outside diameter of 40 mm and a pitch of 4 mm. Find its lead, its mean diameter and its lead angle." | 12 mm; 38 mm; 5.74° (f02:L147, L148) | (1) "Lead = pitch × number of starts." (2) "Mean diameter = outside diameter − pitch/2; then tan λ = lead / (π × mean diameter)." | If 4 mm or 1.92°: "That is the pitch. With three starts the screw moves three pitches in one turn." If 5.45°: "Use the mean diameter, 38 mm, not the outside diameter." If 6.06°: "That uses the core diameter, 36 mm. The thread is unwrapped at the mean diameter." (f02:L149) |
+| F02-P102 | LO1 | "A jack screw raises its load 50 mm in 10 turns of the handle. Its square thread has a pitch of 2.5 mm and a mean diameter of 30 mm. How many starts does it have, and what is its lead angle?" | 2 starts; 3.04° (f02:L150, L151) | (1) "Distance per turn = lead." (2) "Starts = lead / pitch." | If 1 start or 1.52°: "The screw moves 5 mm per turn, which is two pitches: the lead is 5 mm." (f02:L152) |
+| F02-P103 | LO2 | "A screw jack lifts 12 kN with a single-start square thread of 39 mm outside diameter and 6 mm pitch; μ = 0.13. Leave out the collar. Find the torque to raise the load and the torque to lower it, and say whether lowering means turning the screw down or holding it back." | 39.81 N·m; 16.51 N·m; turn it down (f02:L154 to L162) | (1) "Mean diameter 36 mm; find λ and φ." (2) "Raise (W d_m/2) tan(φ + λ); lower (W d_m/2) tan(φ − λ)." | If 43.13 N·m: "Use the mean diameter, 36 mm, not 39 mm." (f02:L163) If 0: "Friction still holds the load: lowering needs torque." If "hold it back": "λ = 3.04° is gentler than φ = 7.41°, so the load does not run down; you must turn it down." If −39.81 N·m: "Lowering is not raising backwards: friction changes direction, so use tan(φ − λ)." |
+| F02-P104 | LO2 | "A jack lifts 20 kN. Its single-start square thread has an outside diameter of 44 mm and a pitch of 8 mm; μ = 0.11. The collar has μ_c = 0.14 on a friction radius of 25 mm. The handle is 500 mm long. Find the force on the end of the handle to raise the load and to lower it." | 279.9 N; 176.8 N, turned the lowering way (f02:L164 to L175) | (1) "Thread torques first; the collar adds μ_c W R_c = 70 N·m to both." (2) "Handle force = total torque / handle length." | If 139.9 N or 36.8 N: "The collar's friction is missing: it adds 70 N·m both ways." If −103.2 N or 103.2 N for lowering: "The collar resists turning both ways, so add it when lowering too." (f02:L176) |
+| F02-P105 | LO3 | "A lead screw carries 6 kN. Its square thread has an outside diameter of 35.5 mm, a pitch of 7 mm and two starts; μ = 0.12; no collar. Will the load stay up if you let go? What torque is needed while lowering, and which way? How efficient is the thread?" | No, it runs down (λ 7.93° > φ 6.84°); hold it back with 1.82 N·m; 52.8 % (f02:L177 to L185) | (1) "Lead = 14 mm, mean diameter 32 mm: compare λ with φ." (2) "A negative lowering torque is a holding-back torque." | If "it holds": "With two starts the lead is 14 mm, not 7 mm: the slope is 7.9°, steeper than 6.8°." (f02:L186) If 116 %: "Efficiency is tan λ / tan(λ + φ), never more than 100 %." If "turn it down": "The lowering torque is negative: the load drives the screw." |
+| F02-P106 | LO3 | "A designer wants a square-thread screw, μ = 0.08 (a teaching value), that holds its load and is 55 % efficient (the thread alone). Is it possible? Give the most efficient thread that holds its load, and the best efficiency possible with this μ and its lead angle." | No; at most 49.7 % (on the edge); the best is 85.2 % at 42.7°, which does not hold (f02:L187 to L189) | (1) "A thread that holds is no steeper than the friction angle." (2) "On the edge, η = (1 − μ²)/2." | If "yes, 85.2 %": "That thread is at 42.7°, far steeper than the friction angle of 4.6°: it lets the load run down." (f02:L190) If 50 %: "(1 − μ²)/2 is just under one half: 49.7 %." |
+
+### 3.6 Answer rule and tolerances (Solved problems and Assessment)
+
+A numerical answer is accepted when |answer − expected| ≤ atol + rtol·|expected| (master S4 form), with the answer entered in the unit printed beside the field. Proposed values `[New]`, pending FF-15:
+
+| Quantity | atol | rtol | Accepts | Rejects (examples) |
+|---|---|---|---|---|
+| torque | 0.005 N·m | 0.01 | three-figure rounding of λ and φ; 0.90 N·m for 0.902 | outside diameter for d_m (P103: 8 % off); collar left out (P104) |
+| force | 0.05 N | 0.01 | 279.9 N, 280 N | 139.9 N (P104) |
+| angle | 0.05° | 0.002 | 5.74° and 5.7° (P101), 3.04° (P102) | 5.45°, 6.06° (P101: 0.3° off), 1.52° (P102) |
+| length (mm) | 0.05 mm | 0.002 | 38 mm, 12 mm | 4 mm for the lead (P101) |
+| efficiency (percent) | 0.05 | 0.005 | 52.8 %, 49.7 % | 50 % (P106), 116 % (P105) |
+| starts | exact whole number | — | 2 | 1 (P102) |
+
+A state is chosen from "It holds", "On the edge", "It runs down", and the lowering sense from "Turn it down", "Hold it back"; each is marked separately from the size. Yes and no answers (P105, P106) are marked exactly. The printed answer value is always accepted. These learner tolerances are separate from the model tolerance of 5.1. A slip that falls inside the tolerance is not used for feedback (5.5-F17).
+
+### 3.7 Recap (route `summary`)
+
+- **Take-away** (plan 6.2 heading 9, draft): "A thread is a ramp. It holds its load when the ramp is flatter than the friction angle, and it pays for that with efficiency below one half."
+- **Formula and condition sheet.**
+
+| Quantity | Formula | Condition |
+|---|---|---|
+| Lead | L = n p | n starts, pitch p |
+| Mean diameter | d_m = d_o − p/2 | square thread, depth p/2 |
+| Lead angle | tan λ = L / (π d_m) | one turn unwrapped at d_m |
+| Raise | M = (W d_m/2) tan(λ + φ) | λ + φ below 90° |
+| Lower | M = (W d_m/2) tan(φ − λ): positive, turn it down; negative, hold it back | — |
+| Holds its load | λ < φ (thread); M_lower + M_collar > 0 (whole jack) | on the edge when equal |
+| Collar | M_c = μ_c W R_c, added to raising and to lowering | R_c given (pivot and collar bearings) |
+| Handle | F = M / ℓ | — |
+| Efficiency | η = W L / (2π M) = tan λ / tan(λ + φ) | thread alone; with the collar use the total torque |
+| Best | λ = 45° − φ/2, η = (1 − sin φ)/(1 + sin φ) | μ above 0 |
+| Holding costs efficiency | η ≤ (1 − μ²)/2 < 50 % for a thread that holds (μ ≤ 0.577); under 50 % for a jack that holds | — |
+
+- **Limitations** (FE2, FE3): a square thread with all its contact at the mean diameter; one μ, the same at rest and turning; the collar's friction radius given; no speed, inertia or heat; nothing about strength, wear or whether a real jack is safe. The coefficients are teaching values.
+- **Misconceptions corrected:** M-a to M-e, one line each.
+- **Next topic:** Pivot and collar bearings (F03), linked by title with its true status (not labelled available): "It shows where the collar's friction radius comes from."
+- **Printable sheet:** the formula table and the take-away.
+
+## 4. Topic-specific GUI and interaction contract
+
+The common shell and tokens apply (U1 to U7); only differences and content-specific details follow.
+
+| Item | Specification |
+|---|---|
+| Layout and priority | Experiment, workspace pattern simulation-first (U2): the stage is the jack in side view with one highlighted turn, and beside it the unwrapped ramp (A001 after Unwrap; A002 and A003 always); instruction above, the state sentence and observation below in a fixed place; controls directly under the stage. Desktop: stage left, a compact metrics strip (state badge; in More: λ, φ, torques) right; no parameter panel. Mobile: stage (jack above ramp), instruction, sentence, observation, controls, More. Advanced (More): numbers, equations, the collar choice, the work over a turn, efficiency against lead angle, scrubber, Undo |
+| Parameter schema | No numeric input in the Experiment. A001 and A003: a choice of 1, 2 or 3 starts; A002: the handle by drag or arrow keys (10° per key step); each commit is one case; hidden effective values (W, d_o, p, μ, μ_c, R_c, ℓ, operation) are listed in More and exported |
+| Diagram | Side view: the nut and body as ground, the screw in the input token with its pitch drawn true and the chosen starts' threads, the load cup and the collar ring, the handle at ψ from `query(ψ)`, the load drawn at s(ψ). The unwrapped ramp drawn true (4.0°, 8.1°, 12.0°) with F01's arrow styles (FA2) from the run's outputs only; the renderer computes nothing (master U7, A3). Text alternative from the model, for example: "Screw jack, one start. One turn of the thread is a ramp of 4.0°, gentler than the friction angle of 8.5°. Let go: it holds its load." |
+| Visualization policy (U7) | `2d-only`: the lesson is the unwrapped ramp, which is flat; the side view shows the thread and the starts; a turning 3D screw would repeat the motion M01 shows and add no force (plan 6.2 heading 10). No 3D dependency or asset |
+| Plot | Efficiency against lead angle for the run's μ, in More (A003): x lead angle 0° to 60° in degrees, y efficiency 0 to 100 %, the holding region shaded to φ with a label, the best point and the run's point marked; computed from model queries of `threadEfficiency` at 0.5° steps by the model, not by the renderer; table alternative with the same points |
+| Playback | Model angle and screen time are distinct (U4). Play turns the handle one turn in the run's sense at one turn in 4 s, "Not to time"; it stops at 360° with the sentence of 2.6. Section change, hidden tab or unmount pauses (U4). Reduced motion: no transitions; Play steps in 30° steps on each press |
+| Construction | Not applicable: no graphical construction method is taught in F02 (L3) |
+| Compare, feedback, saved observation | A003's table in More compares the three starts (λ, state, thread efficiency) with the changed input named (U5). The learner may save an observation with the run and cursor to the notebook (E1); it is stored apart from computed values |
+| Invalid and recovery | The sentences of 2.6; Reset this restores the activity's starting state; an invalid draft cannot occur in the Experiment (no free entry); it can occur in an imported file, which is rejected with its sentence |
+
+### 4.1 Evidence and export contract (master E1, E2)
+
+**JSON run backup** (one record per saved run): `topicId` "F02"; `modelId`; `modelVersion`; `schemaVersion`; `contentVersion`; `conventionId` "F-xy-ccw-v1"; `parametersSI` (every key of 2.2 present for the run's collar choice, including hidden effective values); `solverConfig` `{}`; `assumptions` (the list of 2.1 row Assumptions, "collar friction radius given", "angle tolerance 1e-12 rad", "jack torque band 1e-12 W (d_m/2 + R_c)", "query interval one turn"); `upstream` (F01 and M01 model identities and versions used, once approved); `runId` (SHA-256 of the canonical snapshot, master S2); `status` and `diagnostics`; `outputs` (every quantity of 2.5 as a Numeric with its status and, where not valid, its reason; omitted quantities absent, not zero); `sampling` (coordinate "psi", unit "rad", start 0, end 2π, intervals 100, endpoints included, step; absent for let-go runs); `cursor` (ψ and the query outputs at it); `observation` (learner text, if any, separate from outputs); `appRelease`, `appCommit`, `savedAtUTC`.
+
+**CSV**, two tables, each with the JSON record as its metadata companion. (1) The runs of an activity, one row per committed run in commit order: `row,run_id,load_N,outside_diameter_m,pitch_m,starts,mu_thread,collar,collar_mu,collar_friction_radius_m,handle_length_m,operation,mean_diameter_m,lead_m,lead_angle_rad,friction_angle_rad,thread_state,jack_state,thread_torque_raise_N_m,thread_torque_lower_N_m,collar_torque_N_m,total_torque_raise_N_m,total_torque_lower_N_m,thread_efficiency,overall_efficiency,handle_force_raise_N,handle_force_lower_N,status,reason`. (2) One turn of a raise or lower run at the export grid plus the cursor row marked in `row`: `row,psi_rad,load_travel_m,work_in_J,work_on_load_J,friction_work_J,collar_work_J,status,reason`. Full numeric precision (shortest round-trip form); UTF-8; RFC 4180 quoting; text cells beginning with =, +, - or @ are prefixed with an apostrophe (spreadsheet-injection protection); numeric cells are never prefixed. A quantity that is not valid has an empty cell and its status and reason in the row's `status` and `reason`. Values come from the model, never from the page.
+
+**Print record:** objective, inputs (W, d_o, p, n, μ, collar, ℓ), the jack and its unwrapped ramp at the cursor, the learner's observation, results (λ, φ, states, torques, efficiencies, handle forces), assumptions, conclusion (the observation sentence of the activity).
+
+**Import:** re-validate and re-solve under the current model; reject unsupported versions, out-of-domain values and imported results or scores (E1). No grade is exported (X7).
+
+## 5. Verification cases and source approval
+
+### 5.1 Fixtures
+
+Expected values come from the independent scripts named in the header, never from the application (master S4). Full-precision values are in f02 output; the chapter output prints two or three decimals and is cited where it holds the number (finding 5.5-F2). **Model tolerance** (master S4 form): |actual − expected| ≤ atol + rtol·|expected| with rtol = 1 × 10⁻⁹ and atol = 1 × 10⁻⁹ W d_m/2 for torques (N·m), 1 × 10⁻⁹ W for forces (N), 1 × 10⁻¹² m for lengths, 1 × 10⁻¹² rad for angles, 1 × 10⁻¹² for efficiencies, 1 × 10⁻⁹ W L for works (J); states, statuses, codes must match exactly. Inputs are SI. Efficiencies are fractions in the model (percent only on screen). Unless stated: thread only (`collar` `none`), `operation` `let-go`, ℓ = 0.4.
+
+| ID | Inputs (SI) and query | Expected outputs or status | Source lines | Purpose |
+|---|---|---|---|---|
+| F02-F0 | Starter hand-check: W = 1000, d_o = 0.04 + 0.001π, p = 0.002π, n = 1, μ = 0.1 (so d_m = 0.04 and tan λ = 0.05) | d_m = 0.04; tan λ = 0.05 (λ = 2.86240522611175°); `self-locking`; M_r = 3.01507537688442; M_l = 0.995024875621891; η = 0.331666666666667 | ch:L75; f02:L193 to L204 | Starter check kept; executed 22 December 2026, correct |
+| F02-F1 | Preset: W = 8000, d_o = 0.03, p = 0.006, n = 1, μ = 0.15, ℓ = 0.4 | d_m = 0.027, d_c = 0.024, L = 0.006, base 0.0848230016469244, slope length 0.0850349434549947; λ = 0.0706179077427033 rad (4.04610807170111°); φ = 0.148889947609497 rad (8.53076560994813°); thread `self-locking`, jack `holds`; thread force raise 1784.82178945989; M_r = 24.0950941577086; M_l = 8.4706859621058; η = 0.31705363832193; handle 60.2377353942714 and 21.1767149052645 | ch:L36 to L42; f02:L6 to L14 | Ordinary nominal case |
+| F02-F2 | F1 with `collar` `given`, μ_c = 0.12, R_c = 0.02 | M_c = 19.2; totals 43.2950941577086 and 27.6706859621058; η_o = 0.176450413540694; jack `holds`; handle 108.237735394271 and 69.1767149052645 | ch:L43, L44; f02:L15 to L25 | Collar addition |
+| F02-F3 | F1 with n = 2 | L = 0.012; λ = 8.05225896214139°; `self-locking`; M_r = 32.1613597884062; M_l = 0.901984752256038; η = 0.475069295494459 | ch:L45 to L49; f02:L26 to L34 | Two starts, close to the edge |
+| F02-F4 | F3 with the collar of F2 | totals 51.3613597884062 and 20.101984752256; η_o = 0.297477999020401; handle 128.403399471015 and 50.2549618806401 | ch:L50, L51; f02:L35 to L45 | Collar, two starts |
+| F02-F5 | F1 with n = 3; operations `let-go`, `raise`, `lower` | L = 0.018; λ = 11.9808135676862°; thread `overhauling`, jack `runs-back` (no collar); M_r = 40.4044245843082; M_l = −6.51105838004414 (hold it back); η = 0.567222823763061; handle 101.011061460771 and −16.2776459501104 | ch:L52 to L56; f02:L46 to L54 | Overhauling thread; signed lowering |
+| F02-F6 | F5 with the collar of F2 | M_c = 19.2; totals 59.6044245843082 and 12.6889416199559; thread `overhauling`, jack `holds`; η_o = 0.384506887954532; handle 149.01106146077 and 31.7223540498896 | ch:L57, L58; f02:L55 to L65 | Collar holds an overhauling thread |
+| F02-F7 | μ = 0.15 (any geometry) | λ* = 40.7346171950259°; η* = 0.74164377375765; efficiency at the holding edge 0.48875 | ch:L59, L60; f02:L66, L67 | Best efficiency; edge efficiency |
+| F02-F8 | A001: F1 with n = 1, 2, 3 | L = 0.006, 0.012, 0.018; base 0.0848230016469244; λ = 4.04610807170111°, 8.05225896214139°, 11.9808135676862° | f02:L70 to L73 | Activity A001 |
+| F02-F9 | A002 raise: F1, `raise`; queries ψ = 0, π/2, π, 2π | appliedTorque 24.0950941577086; s = 0, 0.0015, 0.003, 0.006; work in 0, 37.8484853967058, 75.6969707934116, 151.393941586823; on the load 0, 12, 24, 48; friction 0, 25.8484853967058, 51.6969707934116, 103.393941586823 | f02:L75 to L78, L284 to L288 | Activity A002; work balance |
+| F02-F10 | A002 lower: F1, `lower`; queries ψ = 0, π, 2π | appliedTorque 8.4706859621058; s = 0, −0.003, −0.006; work in 0, 26.6114447894178, 53.2228895788356; on the load 0, −24, −48; friction 0, 50.6114447894178, 101.222889578836 | f02:L79 to L81, L289 to L292 | Activity A002, lowering |
+| F02-F11 | A003: F1 with n = 1, 2, 3, `let-go`, thread only and with the collar of F2 | thread: `self-locking`, `self-locking`, `overhauling`; jack with collar: `holds`, `holds`, `holds` | f02:L83, L84 | Activity A003 |
+| F02-F12 | P004: W = 25000, d_o = 0.05, p = 0.008, n = 2, μ = 0.12, collar μ_c = 0.1, R_c = 0.03, ℓ = 0.6 | d_m = 0.046; L = 0.016; λ = 6.31785594442357°; φ = 6.84277341263094°; `self-locking`; M_r = 134.448253759265; M_l = 5.26803180926812; η = 0.473505422768432; M_c = 75; totals 209.448253759265 and 80.2680318092681; η_o = 0.303950861819692; handle 349.080422932108 and 133.780053015447 | ch:L62 to L68; f02:L92 to L103 | Practice case |
+| F02-F13 | P005: W = 5000, d_o = 0.05, p = 0.02, n = 1, μ = 0.1; and d_o = 0.045, p = 0.01, n = 2 | both: d_m = 0.04, L = 0.02; λ = 9.04306107903769°; φ = 5.71059313749964°; `overhauling`; M_r = 26.3346228492819; M_l = −5.82282123102374; η = 0.604356265144823; the two inputs give identical outputs | ch:L69 to L73; f02:L104 to L120 | Practice case; outputs depend on d_m and L only |
+| F02-F14 | P006: μ = 0.1 | λ* = 42.1447034312502°; η* = 0.819002487577582; edge efficiency 0.495 | f02:L121 to L123 | Practice case |
+| F02-F15 | P007: W = 4000, d_o = 0.024, p = 0.005, n = 3, μ = 0.12, collar μ_c = 0.15, R_c = 0.012, ℓ = 0.25; and thread only | d_m = 0.0215; L = 0.015; λ = 12.520860099529°; thread `overhauling`; M_r = 15.112019820697; M_l = −4.2753616196087; η = 0.631900745156203; M_c = 7.2; totals 22.312019820697 and 2.9246383803913; jack `holds`; η_o = 0.427988889497832; handle 89.2480792827879 and 11.6985535215652; thread only: jack `runs-back`, handle 60.4480792827879 and −17.1014464784348 | f02:L124 to L144 | Practice case |
+| F02-F16 | P101: d_o = 0.04, p = 0.004, n = 3 (with W = 1000, μ = 0.1) | L = 0.012; d_m = 0.038; λ = 5.74002868662565° | f02:L147 to L149 | Assessment answer |
+| F02-F17 | P102: d_o = 0.03125, p = 0.0025, n = 2 (W = 1000, μ = 0.1) | L = 0.005; d_m = 0.03; λ = 3.03678865343532° | f02:L150 to L153 | Assessment answer |
+| F02-F18 | P103: W = 12000, d_o = 0.039, p = 0.006, n = 1, μ = 0.13 | d_m = 0.036; λ = 3.03678865343532°; φ = 7.40691212849523°; `self-locking`; M_r = 39.8137398878822; M_l = 16.5070000358263; η = 0.287819128142348 | f02:L154 to L163 | Assessment answer |
+| F02-F19 | P104: W = 20000, d_o = 0.044, p = 0.008, n = 1, μ = 0.11, collar μ_c = 0.14, R_c = 0.025, ℓ = 0.5 | λ = 3.64264688772257°; M_r = 69.9546706865167; M_l = 18.4063130542031; M_c = 70; totals 139.954670686517 and 88.4063130542031; handle 279.909341373033 and 176.812626108406; η_o = 0.181950275541297 | f02:L164 to L176 | Assessment answer |
+| F02-F20 | P105: W = 6000, d_o = 0.0355, p = 0.007, n = 2, μ = 0.12 | d_m = 0.032; L = 0.014; λ = 7.92805467208211°; `overhauling`; M_r = 25.3120110458615; M_l = −1.8186237096526; η = 0.528168828446567 | f02:L177 to L186 | Assessment answer |
+| F02-F21 | P106: μ = 0.08 | φ = 4.57392125990086°; λ* = 42.7130393700496°; η* = 0.852288816588999; edge efficiency 0.4968 | f02:L187 to L190 | Assessment answer |
+| F02-F22 | Thread edge: F1 with μ = tan λ = 0.0707355302630646 | φ = λ; thread `edge`, jack `edge`; M_l = 0 (within 1e−9 W d_m/2); M_r = 15.3557070510976; η = 0.497498242379202; `lower` sentence "no torque" | f02:L205 to L213 | Holding boundary |
+| F02-F23 | F1 with μ = tan λ − 1e−6 and tan λ + 1e−6 | first: `overhauling`, M_l = −0.000107462318254516; second: `self-locking`, M_l = 0.000107462303127117 | f02:L214 to L230 | Both sides of the edge |
+| F02-F24 | Smooth thread: F1 with μ = 0 | φ = 0; `overhauling`; M_r = 7.63943726841098; M_l = −7.63943726841098; η = 1; λ* and η* `unsupported` (`f02.no-best-angle`) | f02:L231 to L240 | Zero friction |
+| F02-F25 | W = 1000, d_o = 0.007, p = 0.005, n = 4, μ = 1.0; operations `let-go` and `raise` | λ = 54.7451009133436°, φ = 45°: raise outputs `singular` `f02.cannot-raise`; M_l = −0.386422646177486 valid; `raise` run `singular` | f02:L241 to L248 | Singular raise |
+| F02-F26 | As F25 with μ = 0.6 | φ = 30.9637565320735°; λ + φ = 85.7°: valid; M_r = 29.9860409294708; η = 0.106152688490113; M_l = −0.991493251268867 | f02:L249 to L256 | Near the singular boundary |
+| F02-F27 | d_o = 0.005, p = 0.0045, n = 4 (W = 1000, μ = 0.1) | λ would be 64.3605986887113° > 60°: `invalid-input`, `f02.lead-angle-too-steep` | f02:L257, L258 | Lead-angle domain |
+| F02-F28 | F5 with collar μ_c = 0.12, R_c = 0.00678235247921265 | M_c = 6.51105838004414 = −M_l; jack `edge`; total lower 0; η_o = 0.488502096901504 (< 0.5) | f02:L259 to L271 | Jack holding boundary; 50 % property with the collar |
+| F02-F29 | Properties over F1 to F28 and the sweep of f02:L274 | M_r > M_l in every valid case; friction work ≥ 0 at every query; thread efficiency of every holding thread < 0.5 and of every jack on its holding edge < 0.5 (sweep: 0.494742189790299 and 0.499949998213355); η(λ) for μ = 0.15 at 2°, 4°, 8°, 20°, 40°, 50°, 70° as printed, rising to λ* and falling after | f02:L272 to L282 | Property tests |
+| F02-F30 | F1 `raise`: query ψ = −0.001, 2π, 2π + 0.001; F1 `let-go`: query ψ = 0 | −0.001 and 2π + 0.001 `unsupported` `f02.angle-out-of-range`; 2π valid (s = 0.006); let-go `unsupported` `f02.no-handle-motion` | f02:L288, L297; rule (2.8) | Query domain |
+| F02-F31 | F1 with p = 0.03 (= d_o) | `invalid-input`, `f02.pitch-too-large` | by rule (2.2) | Cross-field constraint |
+| F02-F32 | F1 with, one at a time: W = 0; W = −1; μ = −0.1; collar `given` with μ_c = −0.1 | W: `f02.load-not-positive`; μ, μ_c: `f02.mu-negative` | by rule (2.6) | Single-field signs |
+| F02-F33 | F1 with, one at a time: W = 1 000 001; d_o = 0.21; p = 0.0004; n = 5; μ = 1.01; ℓ = 0.04; collar `given` with R_c = 0.0005 | `invalid-input`, `f02.out-of-range` with the field | by rule (2.2) | Single-field domains |
+| F02-F34 | F1 with W = NaN; without `pitchM`; with an extra key `mu`; n = 1.5; `collar` `none` with `collarMu` present; `collar` `given` without `collarFrictionRadiusM` | `invalid-input`, `f02.not-valid` | by rule (master S2) | Non-finite, missing, unknown keys; mode schema |
+| F02-F35 | Agreement with F01's draft model (when it is approved): F01 with α = λ of F1, μs = μk = 0.15, a horizontal push (θ = −α), per unit weight | F01 F_hu/W = tan(λ + φ) = M_r/(W d_m/2) with M_r of F1 (24.0950941577086/108); F01 F_hd/W = −M_l/(W d_m/2); F01 no-push state `held` ↔ `self-locking` | f02:L10, L13; F01 2.4 | Consumption contract (5.5-F8); not executable until F01 offers a per-unit or force input |
+
+Coverage of the template's categories: ordinary source-style cases F12 to F21 (new numbers, no source); independently derived nominal F0, F1 to F7; limit and zero F22 (edge), F24 (μ = 0); invalid cross-field F27, F31, F34; invalid single-field F32, F33, F34; singular F25; branch: none exist (2.6); event: none (2.6); infeasible: none in F02 (contact is not lost on a thread under axial load); unsupported F24, F30; boundaries on both sides F22, F23, F25 with F26, F28; symmetry and property F13 (d_m and L only), F29; work and energy F9, F10 and 5.2; grid convergence: not applicable (no numerical method in the model), replaced by the route agreement of 5.2; exact and approximate agreement: not applicable (no short form in F02).
+
+### 5.2 Reference execution, properties and browser scenarios
+
+**Executed** (22 December 2026, Windows 11, Python 3.11.9, `py -3.11 -B`): the chapter script (ch output, as committed by the plan; not re-run here) and `reference/f02_reference.py`, exit 0, output byte-identical on a second run. Every thread state was found by route A (angles) and route B (friction needed against the limit, in the screw's own frame) with the same result. Largest disagreement between routes, per quantity (f02:L299 to L316): thread torque to raise, closed form against force balance 1.4 × 10⁻¹⁵ and against the work over one turn 1.3 × 10⁻¹⁵; thread torque to lower 1.5 × 10⁻¹⁶ (relative to W d_m/2); normal force, force balance against axial balance, 0; thread efficiency, closed form against the work ratio, 1.3 × 10⁻¹⁵; friction work over a turn, closed form against a summed walk round the helix, 6.6 × 10⁻¹⁵; collar torque 1.9 × 10⁻¹⁶; overall efficiency 1.4 × 10⁻¹⁶; best efficiency, closed form against golden-section search, 2.7 × 10⁻¹⁶; efficiency at the holding edge, two closed forms, 1.1 × 10⁻¹⁶; lead angle of the holding edge, φ against bisection on the lowering torque, 2.8 × 10⁻¹⁷ rad; outputs for two inputs with the same d_m and L, 0. The lead angle of best efficiency found by search differs from 45° − φ/2 by 1.8 × 10⁻⁸ rad, limited by the flatness of the maximum: it is not used as a fixture value. Section 8 of f02 output confirms that 52 of 52 cited chapter values print the same digits as this script (f02:L318 to L371). Single-method quantities, as the plan notes (plan 12): the collar torque (its work check is the same formula) and the handle force (a torque divided by a length).
+
+**Property tests** (to be written in T2, not executed): M_r > M_l for every valid case; the thread's state equals F01's no-push state at α = λ; the edge is exactly λ = φ and there M_l = 0; the jack's state equals the thread's without a collar; adding a collar never changes `holds` to `runs-back`; friction work ≥ 0 at every query; η = W L/(2π M_r) equals tan λ / tan(λ + φ); η ≤ η* for every λ, with equality at λ*; a holding thread and a jack on its holding edge have η < 1/2; scaling W scales every torque and force and leaves every angle, state and efficiency unchanged; outputs depend on (d_o, p, n) only through d_m and L.
+
+**Sentence tests:** every number in a state or observation sentence equals the model value formatted by FM4 and 2.5; every lowering torque in a sentence carries "turn it down" or "hold it back"; no sentence calls a jack safe or unsafe (FE3); the collar is never mentioned when `collar` is `none`.
+
+**Browser scenarios** (shared tests referenced, not reprinted, master Q1): entry state (paused, X1 counts, weight arrow without a number); A001 with two numbers of starts and its observation; A002 raise, lower and Play to 360°; A003 let go with 1, 2 and 3 starts, and with the collar in More; keyboard-only route; mobile route at 320 and 390 px; reduced motion; save, reload and export reparse (JSON and both CSV tables); a Solved problem with hint, retry and reveal; an Assessment item answered wrong (slip feedback) and right.
+
+### 5.3 Objective → activity → assessment → fixture traceability
+
+| Objective | Content | Activity | Solved | Assessment | Fixtures |
+|---|---|---|---|---|---|
+| LO1 | C1, C2 | A001 | P001; P004 | P101, P102 | F0, F1, F3, F5, F8, F12, F13, F16, F17, F27, F31 |
+| LO2 | C3, C4, C6 | A002 | P001, P002; P004, P005, P007 | P103, P104 | F0 to F6, F9, F10, F12, F13, F15, F18, F19, F24 to F26, F29 |
+| LO3 | C5, C6, C7 | A003 | P001, P002, P003; P005, P006, P007 | P105, P106 | F1 to F7, F11, F13 to F15, F20 to F24, F28, F29 |
+
+### 5.4 Source answer discrepancies and rights
+
+None recorded: no source was opened (1.4). If the notes give a different answer, notation or method for any problem of 3.4 or 3.5, a row is added here with the source ID, the discrepancy and the disposition (retained, corrected, replaced or blocked) before any release.
+
+### 5.5 Findings
+
+Findings against the chapter plan (`chapters/CH05-friction-drives/MASTER_PLAN.md`, draft 1.0), its reference script, and the upstream drafts F01 and M01. None of them is edited here; each is for its owner's next draft or for faculty.
+
+| ID | Finding | Reference | Disposition in this file |
+|---|---|---|---|
+| 5.5-F1 | The plan names cases W1, W2, P1, P2; master L4 reserves `<topicId>-Pnnn` for problems, so "F02-P1" and "F02-P001" could be read as one ID | plan 6.2 heading 8; master L4 | F02-P001 to F02-P007 and F02-P101 to F02-P106, with a mapping (3.4) |
+| 5.5-F2 | The chapter output prints two or three decimals, too few for a 1e−9 relative fixture tolerance | plan appendix B | `reference/f02_reference.py` prints full precision and checks 52 cited chapter values at their printed digits (f02:L318 to L371) |
+| 5.5-F3 | Master L2 asks for one worked and one practice case per distinct method. The plan's best-lead-angle method (heading 5, "greatest ... at λ = 45° − φ/2") has no case; the collar holding an overhauling thread is in the preset table only, with no worked or practice case; mean diameter from outside diameter is practised (P1) but not worked | plan 6.2 headings 5, 6, 8 | Added worked P003 and practice P006 (best efficiency), P002 (c) worked and P007 practice (collar holds an overhauling thread); P001 works the mean diameter |
+| 5.5-F4 | "At the edge of holding (λ = φ) it is (1 − μ²)/2, always under 50 %": the edge efficiency is the most a holding thread can reach only while φ ≤ 30° (μ ≤ 0.577); beyond that the best holding thread is at λ* = 45° − φ/2 < φ and below one third. The conclusion "under 50 %" holds for every μ > 0. The plan states it "without the collar" (FF-13); with a collar, a jack that holds is also under 50 % (convexity of tan; sweep f02:L274) | plan 6.2 heading 5; FF-13 | Both statements derived and tested (2.4; F28, F29); for FF-13 |
+| 5.5-F5 | The preset table gives the three-start overall efficiency as 38.4 %; the value is 0.3845069, which FM4 rounds to 38.5 % (ch:L57 prints 38.45 %) | plan 6.2 heading 6, table row 3 | This file uses 38.5 % (P002) |
+| 5.5-F6 | "The screw holds its load when φ is at least λ" puts the edge (λ = φ, lowering torque zero, load about to run down) inside "holds"; FR3 names an on-the-point state separately. The collar statement ("this jack as a whole still stays put") assumes the collar slips together with the thread when the screw unwinds (the cup does not turn) and one μ at rest and turning; neither is stated | plan 6.2 headings 5, 6; FR3 | Three named thread states and three jack states with their boundary (2.4, 2.6); both assumptions stated (2.1); fixtures F22, F23, F28 |
+| 5.5-F7 | The raising formula needs λ + φ < 90° and the plan gives no domain for the inputs, no lead-angle limit and no state for a thread that cannot raise | plan 6.2 heading 5; FM3 | `singular` `f02.cannot-raise` from F01's singular push (2.6); domains in 2.2; fixtures F25, F26, F27 |
+| 5.5-F8 | **Against F01 (draft 0.2), for its owner:** F01 2.7 lists F02 as a consumer of items 2 (friction angle) and 4 (efforts), but F02 also needs item 3 (the no-push state on a ramp) for its holding states. F01's model takes a mass (0.1 to 1000 kg) and g, not a load in newtons: F02's preset is 8000 N (815.5 kg at g 9.81) and P004 is 25 kN, beyond F01's mass range. F01's slope domain ends at 60°, which bounds F02's lead angle. F01 has separate μs and μk; F02 has one μ | F01 2.2, 2.7; plan FM1, 7.4 | F02 limits λ to 60° (2.2), passes μs = μk = μ, and proposes WD-2 (section 7): F01 offers its efforts and no-push state per unit weight, or with a load in newtons. Fixture F35 records the contract |
+| 5.5-F9 | **Against M01, for its owner:** M01's helical pair fixes the lead at L = 0.012 m/rev ("illustrative constant lead"), so its model cannot give the travel for another lead; the multi-start rule (lead = starts × pitch) is in M01's lesson text but not in M01's SSOT. F02's LO1 therefore partly repeats M01's lesson | M01 SSOT, model paragraph; M01 `lesson.ts` "Screw lead"; plan FM1 | WD-1 (section 7): F02 computes L = n p and s = L ψ/(2π) until M01 offers the relation with the lead as an input; LO1 keeps lead as a recap and adds the mean diameter and lead angle, which are F02's own |
+| 5.5-F10 | The mean diameter d_m = d_o − p/2 is used for the preset (27 mm) and P1 (46 mm) but not stated as a rule; P2 gives the mean diameter and the lead with no pitch or starts, so its model input is not determined (any pitch and starts with p n = 20 mm and d_o − p/2 = 40 mm give the same answers) | plan 6.2 headings 5, 6, 8 | Rule stated (2.4, `[Memory]`); P005's fixture uses two such inputs and checks that they agree (F13) |
+| 5.5-F11 | A003 "let go of the handle" shows an overhauling load "no longer holds": how the load then runs down needs inertia, which no part of the plan models; an animated descent would be a motion the model does not produce | plan 6.2 heading 7 | The let-go states say only stay or run down; no descent animation; let-go runs have no query (2.6, 2.8) |
+| 5.5-F12 | A002's More shows "the force arrows on the ramp for both directions" and the plan's table gives the handle force: two force scales in one activity would break FA1 (ramp forces of kilonewtons, handle forces of tens of newtons). Only one preset jack exists, so P004 to P007 cannot open in the Experiment | plan 6.2 heading 7; FA1; FA4 | Handle force as a number only (3.3); P001 and P002 (c) have lab links, the others none (3.4) |
+| 5.5-F13 | The A001 observation "a ramp 6 mm high and 84.8 mm long" calls the base "long"; along the slope the ramp is 85.0 mm (ch:L37) | plan 6.2 heading 7 | Reworded: "rises 6 mm over a run of 84.8 mm" (3.3) |
+| 5.5-F14 | The starter writes the torque T; the plan writes M (FL1, O-02) | starter section 2; plan FL1 | M used; for FF-2 |
+| 5.5-F15 | No model domain, no Experiment steps and no marking tolerance (FF-15 open) are given | plan 6.2 headings 5, 7, 9; FF-15 | Proposed in 2.2, 2.3, 3.3 and 3.6 as `[New]` |
+| 5.5-F16 | The catalogue task "Determine whether load back-drives ideal screw": a frictionless screw always back-drives; the plan rewords it (O-06) | `TOPICS.md` row F02; plan O-06 | Driving question as in 1.3; catalogue not edited |
+
+Topic-level findings (not about the plan):
+
+| ID | Finding | Disposition |
+|---|---|---|
+| 5.5-F17 | In P103 the slip "tan φ + tan λ for tan(φ + λ)" gives 39.54 N·m against 39.81 N·m, inside the 1 % torque tolerance (f02:L163) | Not used as slip feedback (3.5, 3.6); faculty may tighten the tolerance (FF-15) |
+| 5.5-F18 | Master L1 asks the Introduction for an estimated effort; none exists | No duration shown (1.1, 3.1); for the owner |
+| 5.5-F19 | One μ for starting and turning: a thread that just holds when still (static μ) may run back once moving if the sliding μ is lower; the model cannot show this | Stated as a limitation (2.1, 3.7); for faculty (FF-1) |
+| 5.5-F20 | The playback rate (one turn in 4 s) and the force scale (8 kN at 40 % of the drawn base) are unmeasured proposals | Kept as `[New]` |
+
+## 6. Implementation and readiness
+
+Later T2 files, only after scope approval and the master Q3/Q4 queue (F02 follows F01): `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, importing F01's and M01's functions once they exist, 2.7), `Lab.tsx`, original assets F02-FIG1 to F02-FIG6 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests. Shared parts likely needed (chapter plan section 5, none built, none approved): force arrows, the friction-state badge, the free-body view (for the unwrapped ramp). None changes a master contract as far as this file can tell; each needs its own review. No dependency is added. Nothing in this revision is implemented: no `topic.ts`, no `draft/content.md`, no `draft/fixtures.json`, no test. AGENTS.md item 4 (one topic vertical slice at a time) is unaffected: this is document work under `docs/PARALLEL_AUTHORING.md`.
+
+| Gate | Status | Evidence / blocker |
+|---|---|---|
+| Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. The numbers were computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation. The upstream F01 draft is unreviewed too |
+| Source/rights and faculty content review | BLOCKED | No source opened (1.4); FF-1 to FF-5, FF-9, FF-12, FF-13, FF-15; every `[Memory]` statement (FF-3) |
+| Upstream edges | BLOCKED | F01 and M01 edges not approved; the consumption gaps 5.5-F8 and 5.5-F9 are open with their owners |
+| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference scripts ran (5.2), which is not a test of the application |
+| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
+| Performance/security/export | BLOCKED | Not executed: nothing built |
+| Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions FD-1 to FD-13 |
+
+Record of this revision: baseline `9c3debe` (branch `integration/wave1-2026-12-22`), branch `claude/content-f02`, cut from `claude/content-f01-64102f` at `26b248a` (the F01 draft; no F01 file is changed on this branch), master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for topic F02.
+
+## 7. Working decisions awaiting the owner
+
+The chapter plan's owner decisions FD-1 to FD-13 are undecided. On the owner's direction of 22 December 2026 this file proceeds on the plan's recommendation for each one it relies on, to be ratified afterwards. Each line says where the decision is used, so that reversing it is a local edit.
+
+| Decision | Recommendation relied on | Where used here | To reverse |
+|---|---|---|---|
+| FD-1 Chapter number and name | Directory `chapters/CH05-friction-drives/` as proposed | Header and 5.5 cite the plan by that path; no chapter number is shown to learners | Change the path in the header, 1.4, 5.5 and the reference script's chapter path |
+| FD-2 Structure | Chapter 1 and 2 structure: one mode, optional unmarked guess, X1 entry budget, five controls, anatomy V1 to V8, wording rule X10 | 3.3 (whole), 4 Layout, 1.3 scaffolds; one preset jack (3.4 lab links) | Rewrite 3.3 for Guided and Explore modes (master L1, L2 default), add an Explore panel to 4, and give P004 to P007 lab links |
+| FD-3 Plant visit | None for now | 3.3, 4 policy row, 6 | Add a station section to 3 and 4 and a second surface policy |
+| FD-4 Frames, signs, symbols and words | FS1, FS3 to FS5, FL1 symbols (W, M, F, μ, φ, λ, η; M for torque), FL2 plain words ("holds its load", "the load runs down by itself"), FR1 to FR5, FA1 to FA4, FM4 rounding | 2.1, 2.4, 2.5, 2.6, every answer of 3.4 and 3.5 | Change the symbols and words in 2 to 3; re-sign M_l if the lowering sign is changed, and re-run the script |
+| FD-6 Collar radius | The collar's friction radius is a given input, with one sentence pointing to F03; no edge from F03 to F02 (O-05) | 2.1, 2.2 (`collarFrictionRadiusM`), 2.4 (4), C6, 3.7 | If F03 comes first: replace the input by F03's friction radius from the collar's sizes, add an F03 edge, and add the uniform-pressure and uniform-wear names (FP2) to every collar torque |
+| FD-9 Base branch and sessions | Topic branch cut from the branch the plan sits on; this branch is cut from the F01 branch (`claude/content-f01-64102f` at `26b248a`), which is cut from `integration/wave1-2026-12-22` | Header record, 6 | Rebase this branch's commits on the accepted base |
+| FD-10 Chapter SSOT first | **Not followed**: the plan recommends writing the chapter SSOT (FW-1) before the topic SSOTs; the owner's direction of 22 December 2026 asked for the topic specifications in parallel now | Rules are cited by the plan's IDs as proposals | When FW-1 is written, replace each plan rule ID by its chapter SSOT clause and check that no rule changed |
+| FD-13 Records outside the topic | Status entries about this family say "topic F02" | Section 6 record and the hand-over note | Not a decision this file can take; `docs/` is not edited here |
+
+FD-5, FD-7, FD-8, FD-11 and FD-12 are not used by F02 (F02 uses no g).
+
+Working decisions of this file where the plan has no recommendation (each needs the owner, and the upstream owner where named):
+
+| ID | Decision taken here | Where used | To reverse |
+|---|---|---|---|
+| WD-1 | Until M01 offers the screw relation with the lead as an input, F02's model computes L = n p and s = L ψ/(2π) itself, labelled as M01's relation (5.5-F9) | 2.4 "Lead", 2.5 `leadM`, the query | Replace by M01's function; nothing else changes |
+| WD-2 | F02 consumes F01's horizontal efforts and no-push state per unit weight (F01's forces are proportional to the weight, F01 fixture F32), with μs = μk = μ; F01 would need an entry with a load in newtons or per unit weight (5.5-F8) | 2.4, 2.6 (iii), 2.7, F35 | If F01 keeps mass input only, F02 either converts W to a mass with F01's g (within F01's 1000 kg cap, which excludes P004) or the owner moves the equations' ownership |
+| WD-3 | Lead angle limited to 60° to stay inside F01's slope domain | 2.2, F27 | Widen with F01's domain |
+
+Other proposals of this file that await faculty or the owner: model domain bounds (2.2), the angle tolerance and the jack's torque band (2.6), the operation input and the let-go state without motion (2.6, 2.8), marking tolerances (3.6, FF-15), the assessment items and wording (3.5), the new cases P003, P006, P007 and the parts added to P001 and P002, the playback rate and the force scale (5.5-F20).
+
+## Change log
+
+**Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 1.0 section 6.2, with F01's draft revision 0.2 as the upstream pattern and source of the ramp relations, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope ("square-thread statics and optional collar term", prerequisites M01 and F01, 2d-only, overhauling, thread type and collar assumptions, no strength certification), its core equations (now consumed from F01 for the ramp part) and its hand-check as fixture F02-F0, executed and correct. New: three objectives with mapping; signed derivation that takes the ramp from F01; named thread and jack holding states with their boundary; input, output and state tables with ranges and sentences; ownership and consumption statement with the two upstream gaps; sampling policy; six-section design; three activities with task contracts; seven worked and practice cases (three new) with stepwise solutions; six assessment items with answer rules, tolerances, hints and feedback; export contract; 36 fixtures; findings; working decisions. Added `reference/f02_reference.py` and its output. No owner decision was taken; FD-1 to FD-13 remain open.

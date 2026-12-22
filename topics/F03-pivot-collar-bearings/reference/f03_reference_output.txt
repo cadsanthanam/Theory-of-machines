@@ -1,0 +1,305 @@
+F03 Pivot and collar bearings: topic-local reference numbers. Ideal pressure assumptions, not measurements.
+SI unless a unit is printed; mm, MPa, degrees and rev/min printed as stated. Full precision is %.15g.
+Both assumptions are always shown: uniform pressure (new faces) and uniform wear (run-in faces).
+====================================================================================================
+1. PRESET COLLAR (chapter plan 6.3 heading 6): W 12 kN, radii 30 and 60 mm, mu 0.05, 240 rev/min
+  [preset collar] ring flat (flat): W=12000 N, mu=0.05, ri=30 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 46.6666666666667 mm; torque 28 N.m; power lost 703.716754404114 W
+          pressure 1.41471060526129 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 45 mm; torque 27 N.m; power lost 678.584013175395 W
+          pressure 2.12206590789194 MPa at the inner edge, 1.06103295394597 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.7037037037037 % more)
+  [preset, solid pivot 0 to 60 mm] solid flat (flat): W=12000 N, mu=0.05, ri=0 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      uniform pressure: friction radius 40 mm; effective radius 40 mm; torque 24 N.m; power lost 603.18578948924 W
+          pressure 1.06103295394597 MPa everywhere
+      uniform wear: friction radius 30 mm; effective radius 30 mm; torque 18 N.m; power lost 452.38934211693 W
+          pressure without limit (unbounded) at the inner edge, 0.530516476972985 MPa at the outer edge; p x r = 31830.9886183791 N/m
+      uniform pressure / uniform wear torque = 1.33333333333333 (33.3333333333333 % more)
+  [preset, narrow ring 55 to 60 mm] ring flat (flat): W=12000 N, mu=0.05, ri=55 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      uniform pressure: friction radius 57.536231884058 mm; effective radius 57.536231884058 mm; torque 34.5217391304348 N.m; power lost 867.625936330538 W
+          pressure 6.64298892905302 MPa everywhere
+      uniform wear: friction radius 57.5 mm; effective radius 57.5 mm; torque 34.5 N.m; power lost 867.079572390783 W
+          pressure 6.94494297128271 MPa at the inner edge, 6.36619772367582 MPa at the outer edge; p x r = 381971.863420549 N/m
+      uniform pressure / uniform wear torque = 1.00063011972275 (0.063011972274718 % more)
+====================================================================================================
+2. EXPERIMENT (SSOT 3.3)
+  A001 See the pressure: preset collar -> section 1; inner to outer pressure ratio under uniform wear = ro/ri = 2
+  A002 Where does the torque come from? preset collar, a ring 1 mm wide at radius r
+    [A002] ring at 30 mm, 1 mm wide: uniform pressure carries 266.666666666667 N, torque 0.4 N.m; uniform wear carries 400 N, torque 0.6 N.m
+    [A002] ring at 40 mm, 1 mm wide: uniform pressure carries 355.555555555555 N, torque 0.711111111111111 N.m; uniform wear carries 400 N, torque 0.8 N.m
+    [A002] ring at 46.6666666666667 mm, 1 mm wide: uniform pressure carries 414.814814814815 N, torque 0.967901234567903 N.m; uniform wear carries 400 N, torque 0.933333333333334 N.m
+    [A002] ring at 50 mm, 1 mm wide: uniform pressure carries 444.444444444444 N, torque 1.11111111111111 N.m; uniform wear carries 400 N, torque 1 N.m
+    [A002] ring at 60 mm, 1 mm wide: uniform pressure carries 533.333333333333 N, torque 1.6 N.m; uniform wear carries 400 N, torque 1.2 N.m
+  A003 Change the hole: preset, outer radius 60 mm, inner radius 0 to 55 mm in 5 mm steps
+    ri  0.0 mm: friction radius 40 / 30 mm; torque 24 / 18 N.m; up/uw 1.33333333333333 (33.3333333333333 % more); wear inner pressure unbounded
+    ri  5.0 mm: friction radius 40.2564102564103 / 32.5 mm; torque 24.1538461538462 / 19.5 N.m; up/uw 1.23865877712032 (23.8658777120315 % more); wear inner pressure 6.94494297128271 MPa
+    ri 10.0 mm: friction radius 40.952380952381 / 35 mm; torque 24.5714285714286 / 21 N.m; up/uw 1.17006802721088 (17.0068027210885 % more); wear inner pressure 3.81971863420549 MPa
+    ri 15.0 mm: friction radius 42 / 37.5 mm; torque 25.2 / 22.5 N.m; up/uw 1.12 (12 % more); wear inner pressure 2.82942121052258 MPa
+    ri 20.0 mm: friction radius 43.3333333333333 / 40 mm; torque 26 / 24 N.m; up/uw 1.08333333333333 (8.33333333333333 % more); wear inner pressure 2.38732414637843 MPa
+    ri 25.0 mm: friction radius 44.9019607843137 / 42.5 mm; torque 26.9411764705882 / 25.5 N.m; up/uw 1.05651672433679 (5.65167243367939 % more); wear inner pressure 2.18269636240314 MPa
+    ri 30.0 mm: friction radius 46.6666666666667 / 45 mm; torque 28 / 27 N.m; up/uw 1.03703703703704 (3.7037037037037 % more); wear inner pressure 2.12206590789194 MPa
+    ri 35.0 mm: friction radius 48.5964912280702 / 47.5 mm; torque 29.1578947368421 / 28.5 N.m; up/uw 1.02308402585411 (2.3084025854109 % more); wear inner pressure 2.18269636240314 MPa
+    ri 40.0 mm: friction radius 50.6666666666667 / 50 mm; torque 30.4 / 30 N.m; up/uw 1.01333333333333 (1.33333333333332 % more); wear inner pressure 2.38732414637843 MPa
+    ri 45.0 mm: friction radius 52.8571428571429 / 52.5 mm; torque 31.7142857142857 / 31.5 N.m; up/uw 1.00680272108844 (0.680272108843538 % more); wear inner pressure 2.82942121052258 MPa
+    ri 50.0 mm: friction radius 55.1515151515151 / 55 mm; torque 33.0909090909091 / 33 N.m; up/uw 1.00275482093664 (0.275482093663904 % more); wear inner pressure 3.81971863420549 MPa
+    ri 55.0 mm: friction radius 57.536231884058 / 57.5 mm; torque 34.5217391304348 / 34.5 N.m; up/uw 1.00063011972275 (0.063011972274718 % more); wear inner pressure 6.94494297128271 MPa
+    the ratio falls at every step: yes
+  A003 More, the same ring as a cone (half-angle 60 deg and 30 deg)
+  [preset collar as a cone 60 deg] ring conical (cone, half-angle 60 deg): W=12000 N, mu=0.05, ri=30 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      total normal force W/sin(beta) = 13856.406460551 N; face width along the cone 34.6410161513775 mm
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 53.8860251243651 mm; torque 32.331615074619 N.m; power lost 812.58211517693 W
+          pressure 1.41471060526129 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 51.9615242270663 mm; torque 31.1769145362398 N.m; power lost 783.561325349182 W
+          pressure 2.12206590789194 MPa at the inner edge, 1.06103295394597 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.7037037037037 % more)
+  [preset collar as a cone 30 deg] ring conical (cone, half-angle 30 deg): W=12000 N, mu=0.05, ri=30 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      total normal force W/sin(beta) = 24000 N; face width along the cone 60 mm
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 93.3333333333334 mm; torque 56 N.m; power lost 1407.43350880823 W
+          pressure 1.41471060526129 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 90 mm; torque 54 N.m; power lost 1357.16802635079 W
+          pressure 2.12206590789194 MPa at the inner edge, 1.06103295394597 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.7037037037037 % more)
+====================================================================================================
+3. SOLVED PROBLEMS (SSOT 3.4)
+  F03-P001 (worked; plan F03-W1): the preset collar -> section 1; part (c) sizing at 1.0 MPa
+  [P001 sizing] ring flat (flat): W=12000 N, mu=0.05, ri=30 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 46.6666666666667 mm; torque 28 N.m; power lost 703.716754404114 W
+          pressure 1.41471060526129 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 45 mm; torque 27 N.m; power lost 678.584013175395 W
+          pressure 2.12206590789194 MPa at the inner edge, 1.06103295394597 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.7037037037037 % more)
+      sizing at 1 MPa (uniform pressure): area of one collar 8482.30016469244 mm2; one collar may carry 8482.30016469244 N; collars needed 1.41471060526129 -> 2; pressure with 2: 0.707355302630646 MPa
+  F03-P002 (worked; plan F03-W2): solid flat pivot under a 100 mm shaft
+  [P002] solid flat (flat): W=20000 N, mu=0.06, ri=0 mm, ro=50 mm, 150 rev/min (15.707963267949 rad/s)
+      uniform pressure: friction radius 33.3333333333333 mm; effective radius 33.3333333333333 mm; torque 40 N.m; power lost 628.318530717959 W
+          pressure 2.54647908947033 MPa everywhere
+      uniform wear: friction radius 25 mm; effective radius 25 mm; torque 30 N.m; power lost 471.238898038469 W
+          pressure without limit (unbounded) at the inner edge, 1.27323954473516 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.33333333333333 (33.3333333333333 % more)
+  F03-P003 (worked, new): truncated conical pivot, radii 25 and 50 mm, half-angle 60 deg
+  [P003] ring conical (cone, half-angle 60 deg): W=15000 N, mu=0.08, ri=25 mm, ro=50 mm, 200 rev/min (20.943951023932 rad/s)
+      total normal force W/sin(beta) = 17320.5080756888 N; face width along the cone 28.8675134594813 mm
+      uniform pressure: friction radius 38.8888888888889 mm; effective radius 44.9050209369709 mm; torque 53.8860251243651 N.m; power lost 1128.58627107907 W
+          pressure 2.54647908947033 MPa everywhere
+      uniform wear: friction radius 37.5 mm; effective radius 43.3012701892219 mm; torque 51.9615242270663 N.m; power lost 1088.27961854053 W
+          pressure 3.81971863420549 MPa at the inner edge, 1.90985931710274 MPa at the outer edge; p x r = 95492.9658551372 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.70370370370368 % more)
+  [P003 as a flat collar] ring flat (flat): W=15000 N, mu=0.08, ri=25 mm, ro=50 mm, 200 rev/min (20.943951023932 rad/s)
+      uniform pressure: friction radius 38.8888888888889 mm; effective radius 38.8888888888889 mm; torque 46.6666666666667 N.m; power lost 977.384381116824 W
+          pressure 2.54647908947033 MPa everywhere
+      uniform wear: friction radius 37.5 mm; effective radius 37.5 mm; torque 45 N.m; power lost 942.477796076938 W
+          pressure 3.81971863420549 MPa at the inner edge, 1.90985931710274 MPa at the outer edge; p x r = 95492.9658551372 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.70370370370368 % more)
+  F03-P004 (practice; plan F03-P1): multi-collar thrust bearing, pressure not above 0.4 MPa
+  [P004] ring flat (flat): W=30000 N, mu=0.04, ri=40 mm, ro=70 mm, 120 rev/min (12.5663706143592 rad/s)
+      uniform pressure: friction radius 56.3636363636364 mm; effective radius 56.3636363636364 mm; torque 67.6363636363636 N.m; power lost 849.943612462111 W
+          pressure 2.89372623803446 MPa everywhere
+      uniform wear: friction radius 55 mm; effective radius 55 mm; torque 66 N.m; power lost 829.380460547706 W
+          pressure 3.97887357729738 MPa at the inner edge, 2.27364204416993 MPa at the outer edge; p x r = 159154.943091895 N/m
+      uniform pressure / uniform wear torque = 1.02479338842975 (2.47933884297518 % more)
+      sizing at 0.4 MPa (uniform pressure): area of one collar 10367.2557568463 mm2; one collar may carry 4146.90230273853 N; collars needed 7.23431559508615 -> 8; pressure with 8: 0.361715779754307 MPa
+  [P004 with 8 collars] ring flat (flat): W=30000 N, mu=0.04, ri=40 mm, ro=70 mm, 120 rev/min (12.5663706143592 rad/s), 8 collars
+      uniform pressure: friction radius 56.3636363636364 mm; effective radius 56.3636363636364 mm; torque 67.6363636363636 N.m; power lost 849.943612462111 W
+          pressure 0.361715779754307 MPa everywhere (per collar)
+      uniform wear: friction radius 55 mm; effective radius 55 mm; torque 66 N.m; power lost 829.380460547706 W
+          pressure 0.497359197162173 MPa at the inner edge, 0.284205255521242 MPa at the outer edge; p x r = 19894.3678864869 N/m
+      uniform pressure / uniform wear torque = 1.02479338842975 (2.47933884297518 % more)
+  F03-P005 (practice; plan F03-P2)
+  [P005] ring flat (flat): W=9000 N, mu=0.05, ri=45 mm, ro=75 mm, 300 rev/min (31.4159265358979 rad/s)
+      uniform pressure: friction radius 61.25 mm; effective radius 61.25 mm; torque 27.5625 N.m; power lost 865.901475145687 W
+          pressure 0.795774715459477 MPa everywhere
+      uniform wear: friction radius 60 mm; effective radius 60 mm; torque 27 N.m; power lost 848.230016469244 W
+          pressure 1.06103295394597 MPa at the inner edge, 0.636619772367581 MPa at the outer edge; p x r = 47746.4829275686 N/m
+      uniform pressure / uniform wear torque = 1.02083333333333 (2.08333333333333 % more)
+  F03-P006 (practice, new): solid conical pivot, half-angle 45 deg
+  [P006] solid conical (cone, half-angle 45 deg): W=8000 N, mu=0.1, ri=0 mm, ro=40 mm, 120 rev/min (12.5663706143592 rad/s)
+      total normal force W/sin(beta) = 11313.7084989848 N; face width along the cone 56.5685424949238 mm
+      uniform pressure: friction radius 26.6666666666667 mm; effective radius 37.7123616632825 mm; torque 30.169889330626 N.m; power lost 379.126010722847 W
+          pressure 1.59154943091895 MPa everywhere
+      uniform wear: friction radius 20 mm; effective radius 28.2842712474619 mm; torque 22.6274169979695 N.m; power lost 284.344508042135 W
+          pressure without limit (unbounded) at the inner edge, 0.795774715459477 MPa at the outer edge; p x r = 31830.9886183791 N/m
+      uniform pressure / uniform wear torque = 1.33333333333333 (33.3333333333333 % more)
+  F03-P007 (practice, new): the collar of the F02 screw jack as a ring 15 to 25 mm (not turning: power 0)
+  [P007] ring flat (flat): W=8000 N, mu=0.12, ri=15 mm, ro=25 mm, 0 rev/min (0 rad/s)
+      uniform pressure: friction radius 20.4166666666667 mm; effective radius 20.4166666666667 mm; torque 19.6 N.m; power lost 0 W
+          pressure 6.36619772367581 MPa everywhere
+      uniform wear: friction radius 20 mm; effective radius 20 mm; torque 19.2 N.m; power lost 0 W
+          pressure 8.48826363156775 MPa at the inner edge, 5.09295817894065 MPa at the outer edge; p x r = 127323.954473516 N/m
+      uniform pressure / uniform wear torque = 1.02083333333333 (2.08333333333335 % more)
+====================================================================================================
+4. ASSESSMENT ITEMS (SSOT 3.5) and the values of the common slips
+  F03-P101: collar 40 to 80 mm, 16 kN: pressures
+  [P101] ring flat (flat): W=16000 N, mu=0.05, ri=40 mm, ro=80 mm, 0 rev/min (0 rad/s)
+      uniform pressure: friction radius 62.2222222222222 mm; effective radius 62.2222222222222 mm; torque 49.7777777777778 N.m; power lost 0 W
+          pressure 1.06103295394597 MPa everywhere
+      uniform wear: friction radius 60 mm; effective radius 60 mm; torque 48 N.m; power lost 0 W
+          pressure 1.59154943091895 MPa at the inner edge, 0.795774715459477 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.70370370370372 % more)
+    slips: diameters used for radii in the area -> 0.265258238486492 MPa; uniform wear inner and outer swapped
+  F03-P102: solid pivot 50 mm, 10 kN, uniform wear: pressure at the centre and at 10 mm; load inside 10 mm
+    p x r = 31830.9886183791 N/m; centre: unbounded; at 10 mm 3.18309886183791 MPa; at 50 mm 0.636619772367581 MPa; load inside 10 mm 2000 N (0.2 of W)
+    slip: uniform pressure instead -> 1.27323954473516 MPa everywhere, load inside 10 mm 400 N
+  F03-P103: collar 35 to 65 mm, 18 kN, mu 0.06, 360 rev/min, uniform wear
+  [P103] ring flat (flat): W=18000 N, mu=0.06, ri=35 mm, ro=65 mm, 360 rev/min (37.6991118430775 rad/s)
+      uniform pressure: friction radius 51.5 mm; effective radius 51.5 mm; torque 55.62 N.m; power lost 2096.82460071197 W
+          pressure 1.90985931710274 MPa everywhere
+      uniform wear: friction radius 50 mm; effective radius 50 mm; torque 54 N.m; power lost 2035.75203952619 W
+          pressure 2.72837045300392 MPa at the inner edge, 1.4691225516175 MPa at the outer edge; p x r = 95492.9658551372 N/m
+      uniform pressure / uniform wear torque = 1.03 (3 % more)
+    slips: rev/min used as rad/s -> power 19440 W; diameter used for radius -> torque 108 N.m
+  F03-P104: truncated cone, radii 30 and 60 mm, half-angle 75 deg, 10 kN, mu 0.07, 180 rev/min, uniform pressure
+  [P104] ring conical (cone, half-angle 75 deg): W=10000 N, mu=0.07, ri=30 mm, ro=60 mm, 180 rev/min (18.8495559215388 rad/s)
+      total normal force W/sin(beta) = 10352.7618041008 N; face width along the cone 31.0582854123025 mm
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 48.3128884191372 mm; torque 33.819021893396 N.m; power lost 637.473544391312 W
+          pressure 1.17892550438441 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 46.5874281184537 mm; torque 32.6111996829176 N.m; power lost 614.706632091623 W
+          pressure 1.76838825657662 MPa at the inner edge, 0.884194128288308 MPa at the outer edge; p x r = 53051.6476972985 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.7037037037037 % more)
+    slips: sin(beta) left out -> torque 32.6666666666667 N.m; multiplied by sin(beta) -> 31.5535769921096 N.m; cos(beta) used -> 126.214307968438 N.m
+  F03-P105: three rings of outer radius 60 mm (inner 0, 30, 50 mm), W 12 kN, mu 0.05
+    ri 0 mm: uniform pressure 24 N.m, uniform wear 18 N.m, 33.3333333333333 % more
+    ri 30 mm: uniform pressure 28 N.m, uniform wear 27 N.m, 3.7037037037037 % more
+    ri 50 mm: uniform pressure 33.0909090909091 N.m, uniform wear 33 N.m, 0.275482093663904 % more
+  F03-P106: worn collar 20 to 100 mm, 5 kN, mu 0.1
+  [P106] ring flat (flat): W=5000 N, mu=0.1, ri=20 mm, ro=100 mm, 0 rev/min (0 rad/s)
+      uniform pressure: friction radius 68.8888888888889 mm; effective radius 68.8888888888889 mm; torque 34.4444444444444 N.m; power lost 0 W
+          pressure 0.165786399054058 MPa everywhere
+      uniform wear: friction radius 60 mm; effective radius 60 mm; torque 30 N.m; power lost 0 W
+          pressure 0.497359197162173 MPa at the inner edge, 0.0994718394324346 MPa at the outer edge; p x r = 9947.18394324346 N/m
+      uniform pressure / uniform wear torque = 1.14814814814815 (14.8148148148148 % more)
+====================================================================================================
+5. BOUNDARY AND PROPERTY CASES (SSOT 2.6, 5.1)
+  F03-F0 starter hand-check: ri 0.02 m, ro 0.04 m, W 1000 N, mu 0.1
+  [F0] ring flat (flat): W=1000 N, mu=0.1, ri=20 mm, ro=40 mm, 0 rev/min (0 rad/s)
+      uniform pressure: friction radius 31.1111111111111 mm; effective radius 31.1111111111111 mm; torque 3.11111111111111 N.m; power lost 0 W
+          pressure 0.265258238486492 MPa everywhere
+      uniform wear: friction radius 30 mm; effective radius 30 mm; torque 3 N.m; power lost 0 W
+          pressure 0.397887357729738 MPa at the inner edge, 0.198943678864869 MPa at the outer edge; p x r = 7957.74715459477 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.70370370370372 % more)
+    uniform wear 3.000000 N.m (starter 3), uniform pressure 3.111111 N.m (starter 3.111111)
+  Very narrow ring: ri = ro - 1e-6 (ro 60 mm)
+  [very narrow] ring flat (flat): W=12000 N, mu=0.05, ri=59.999 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      uniform pressure: friction radius 59.9995000013889 mm; effective radius 59.9995000013889 mm; torque 35.9997000008333 N.m; power lost 904.771144432436 W
+          pressure 31831.253878786 MPa everywhere
+      uniform wear: friction radius 59.9995 mm; effective radius 59.9995 mm; torque 35.9997 N.m; power lost 904.771144411492 W
+          pressure 31831.5191436663 MPa at the inner edge, 31830.9886183472 MPa at the outer edge; p x r = 1909859317.10083 N/m
+      uniform pressure / uniform wear torque = 1.00000000002315 (2.31485941526444e-09 % more)
+    both friction radii tend to ro = 60 mm; the ratio tends to 1
+  Smooth faces: mu = 0, preset collar
+    torque 0 and 0 N.m; power 0 and 0 W; friction radii 46.6666666666667 and 45 mm (still defined)
+  Shaft still: omega = 0, preset collar: torque as in section 1 (the torque to start it turning), power 0
+  Cone at 90 deg equals the flat face; cone at the smallest allowed half-angle, 10 deg
+  [preset collar as a cone 10 deg] ring conical (cone, half-angle 10 deg): W=12000 N, mu=0.05, ri=30 mm, ro=60 mm, 240 rev/min (25.1327412287183 rad/s)
+      total normal force W/sin(beta) = 69105.2457977236 N; face width along the cone 172.763114494309 mm
+      uniform pressure: friction radius 46.6666666666667 mm; effective radius 268.742622546703 mm; torque 161.245573528022 N.m; power lost 4052.54327375605 W
+          pressure 1.41471060526129 MPa everywhere
+      uniform wear: friction radius 45 mm; effective radius 259.144671741464 mm; torque 155.486803044878 N.m; power lost 3907.80958540762 W
+          pressure 2.12206590789194 MPa at the inner edge, 1.06103295394597 MPa at the outer edge; p x r = 63661.9772367581 N/m
+      uniform pressure / uniform wear torque = 1.03703703703704 (3.70370370370372 % more)
+  Solid face under uniform wear: pressure near the centre (query) and the load it carries
+    r = 0.001 m: pressure 31.8309886183791 MPa; load per mm of radius 200 N (the same at every radius)
+    r = 1e-06 m: pressure 31830.9886183791 MPa; load per mm of radius 200 N (the same at every radius)
+    r = 1e-09 m: pressure 31830988.6183791 MPa; load per mm of radius 200 N (the same at every radius)
+  Property: uniform pressure never gives less torque than uniform wear; for a solid face the ratio is 4/3
+    sweep ri/ro from 0 to 0.999: smallest ratio 1.00000008341673 (> 1); solid ratio 1.33333333333333; 4/3 = 1.33333333333333
+    closed form of the ratio: 4 (1 + k + k^2) / (3 (1 + k)^2) with k = ri/ro; at k = 0.5: 1.03703703703704
+  Property: torque and power scale with W; radii and the ratio do not (preset collar at 2 W)
+    2 W: torques 56 and 54 N.m; ratio 1.03703703703704
+  F02's collar: friction radius 20 mm is the uniform-wear radius of a 15 to 25 mm ring -> section 3 P007
+====================================================================================================
+6. QUERIES OF THE PRESSURE STRIP (SSOT 2.8): preset collar, 100 intervals from ri to ro
+    r=0.03 m: uniform pressure 1414710.60526129 Pa, load per metre 266666.666666667 N/m, torque per metre 400 N; uniform wear 2122065.90789194 Pa, load per metre 400000 N/m, torque per metre 600 N
+    r=0.0303 m: uniform pressure 1414710.60526129 Pa, load per metre 269333.333333333 N/m, torque per metre 408.04 N; uniform wear 2101055.35434845 Pa, load per metre 400000 N/m, torque per metre 606 N
+    r=0.045 m: uniform pressure 1414710.60526129 Pa, load per metre 400000 N/m, torque per metre 900 N; uniform wear 1414710.60526129 Pa, load per metre 400000 N/m, torque per metre 900 N
+    r=0.06 m: uniform pressure 1414710.60526129 Pa, load per metre 533333.333333333 N/m, torque per metre 1600 N; uniform wear 1061032.95394597 Pa, load per metre 400000 N/m, torque per metre 1200 N
+    grid step (ro - ri)/100 = 0.0003 m; query outside [ri, ro] -> unsupported
+  solid pivot 0 to 60 mm: query at r = 0 -> uniform pressure 1061032.95394597 Pa; uniform wear: singular (unbounded)
+====================================================================================================
+7. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the larger value)
+    2.15e-13  friction torque: closed form (A) / 3D facet sum (B)  [worst at: preset, solid pivot 0 to 60 mm uniform wear]
+    1.71e-12  uniform-pressure radius: factored form / difference-of-cubes form  [worst at: very narrow]
+    1.46e-14  axial load recovered from the pressure: given (A) / facet sum (B)  [worst at: preset, narrow ring 55 to 60 mm uniform pressure]
+    9.04e-13  total normal force: W/sin(beta) (A) / facet sum (B)  [worst at: preset collar as a cone 60 deg uniform wear]
+    1.19e-13  power lost: M omega (A) / sum of mu dN v (C)  [worst at: P104 uniform pressure]
+    1.19e-13  friction torque: closed form (A) / power over omega (C)  [worst at: P104 uniform pressure]
+    5.82e-16  uniform wear: spread of p x v over the facets (should be 0)  [worst at: preset, solid pivot 0 to 60 mm]
+    0.00e+00  cone at 90 deg / flat face, torque  [worst at: preset]
+====================================================================================================
+8. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH05-friction-drives/reference/ch05_reference_output.txt)
+    chapter output line  78 prints 25.1327    yes
+    chapter output line  79 prints 46.6667    yes
+    chapter output line  79 prints 28.0000    yes
+    chapter output line  79 prints 703.72     yes
+    chapter output line  80 prints 45.0000    yes
+    chapter output line  80 prints 27.0000    yes
+    chapter output line  80 prints 678.58     yes
+    chapter output line  80 prints 1.0610     yes
+    chapter output line  80 prints 2.1221     yes
+    chapter output line  79 prints 1.4147     yes
+    chapter output line  81 prints 3.704      yes
+    chapter output line  81 prints 1.03704    yes
+    chapter output line  83 prints 40.0000    yes
+    chapter output line  83 prints 24.0000    yes
+    chapter output line  83 prints 603.19     yes
+    chapter output line  84 prints 30.0000    yes
+    chapter output line  84 prints 18.0000    yes
+    chapter output line  84 prints 452.39     yes
+    chapter output line  84 prints 0.5305     yes
+    chapter output line  83 prints 1.0610     yes
+    chapter output line  85 prints 33.333     yes
+    chapter output line  85 prints 1.33333    yes
+    chapter output line  87 prints 57.5362    yes
+    chapter output line  87 prints 34.5217    yes
+    chapter output line  87 prints 867.63     yes
+    chapter output line  88 prints 57.5000    yes
+    chapter output line  88 prints 34.5000    yes
+    chapter output line  88 prints 867.08     yes
+    chapter output line  88 prints 6.3662     yes
+    chapter output line  88 prints 6.9449     yes
+    chapter output line  87 prints 6.6430     yes
+    chapter output line  89 prints 0.063      yes
+    chapter output line  89 prints 1.00063    yes
+    chapter output line  92 prints 33.3333    yes
+    chapter output line  92 prints 40.0000    yes
+    chapter output line  92 prints 628.32     yes
+    chapter output line  93 prints 25.0000    yes
+    chapter output line  93 prints 30.0000    yes
+    chapter output line  93 prints 471.24     yes
+    chapter output line  93 prints 1.2732     yes
+    chapter output line  92 prints 2.5465     yes
+    chapter output line  94 prints 33.333     yes
+    chapter output line  94 prints 1.33333    yes
+    chapter output line  97 prints 56.3636    yes
+    chapter output line  97 prints 67.6364    yes
+    chapter output line  97 prints 849.94     yes
+    chapter output line  98 prints 55.0000    yes
+    chapter output line  98 prints 66.0000    yes
+    chapter output line  98 prints 829.38     yes
+    chapter output line  98 prints 0.2842     yes
+    chapter output line  98 prints 0.4974     yes
+    chapter output line  97 prints 0.3617     yes
+    chapter output line  99 prints 2.479      yes
+    chapter output line  99 prints 1.02479    yes
+    chapter output line 101 prints 61.2500    yes
+    chapter output line 101 prints 27.5625    yes
+    chapter output line 101 prints 865.90     yes
+    chapter output line 102 prints 60.0000    yes
+    chapter output line 102 prints 27.0000    yes
+    chapter output line 102 prints 848.23     yes
+    chapter output line 102 prints 0.6366     yes
+    chapter output line 102 prints 1.0610     yes
+    chapter output line 101 prints 0.7958     yes
+    chapter output line 103 prints 2.083      yes
+    chapter output line 103 prints 1.02083    yes
+    chapter output line  95 prints 10367.26   yes
+    chapter output line  95 prints 4146.9     yes
+    chapter output line  95 prints 7.234      yes
+    chapter output line  95 prints 0.3617     yes
+    chapter output line  91 prints 15.7080    yes
+    chapter output line 100 prints 31.4159    yes
+    chapter output line  96 prints 12.5664    yes
+    chapter output line 105 prints 3.000000   yes
+    chapter output line 105 prints 3.111111   yes
+    chapter output line 106 prints 3.000000   yes
+    75 of 75 cited values print the same digits in the chapter output
+end of output
