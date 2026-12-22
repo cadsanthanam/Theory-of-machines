@@ -68,7 +68,7 @@ const M={M01:'M01-links-joints',M02:'M02-mobility-mechanisms',M03:'M03-four-bar'
 // so its value is set at integration (17 on the integrated suite, 22 December 2026).
 const topicPlant={M01:[13,1],M02:[12,5],M03:[17,5],M04:[12,4],M05:[17,0],M06:[14,7],M07:[15,5],M08:[16,5]};
 const topicFiles=id=>Object.fromEntries([[plant(M[id],'plant.spec.ts'),topicPlant[id][0]],...(topicPlant[id][1]?[[plant(M[id],'plant-drag.spec.ts'),topicPlant[id][1]]]:[])]);
-const sharedPlant={'tests/scaffold/e2e/plant-frames.spec.ts':1,'tests/scaffold/e2e/plant-gz.spec.ts':3,'tests/scaffold/e2e/plant-look-around.spec.ts':24,'tests/scaffold/e2e/plant-parts.spec.ts':10};
+const sharedPlant={'tests/scaffold/e2e/plant-frames.spec.ts':1,'tests/scaffold/e2e/plant-gz.spec.ts':3,'tests/scaffold/e2e/plant-look-around.spec.ts':24,'tests/scaffold/e2e/plant-parts.spec.ts':10,'tests/scaffold/e2e/plant-engine-exhibit.spec.ts':2};
 export const ALLOWED_SKIPS=[
   // WebGL scenes are only exercised on Chromium (software renderer in CI).
   {reason:'WebGL runs on Chromium only',projects:NON_CHROMIUM,modes:MODES,files:{...sharedPlant,...Object.assign({},...Object.keys(M).map(topicFiles))}},
