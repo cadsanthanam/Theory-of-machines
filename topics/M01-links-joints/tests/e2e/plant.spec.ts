@@ -75,14 +75,17 @@ test('M01 Plant station: the piston in its cylinder only slides, and the readout
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await jointButton(page,'Piston in its cylinder').click();
- await expect(page.getByTestId('plant-question')).toHaveText('Piston in its cylinder: it joins the piston and the frame. How can they move relative to each other?');
+ await expect(page.getByTestId('plant-question')).toHaveText('Piston in its cylinder: it joins the piston and the frame. How can they move relative to each other in the assembled engine?');
  await expect(outcome(page)).toHaveText('');
  await setSlider(page,HANDLE,120);
  await expect(page.getByTestId('plant-readout')).toHaveText(/^Turned 0° · Slid [1-9]\d*\.\d mm$/);
  await guess(page).getByRole('button',{name:'Only slide'}).click();
  await seeAllRound(page);
- await expect(outcome(page)).toContainText('The piston in its cylinder only slid: the piston travelled 80 mm along the cylinder, and did not turn at all.');
- await expect(outcome(page)).toContainText('prismatic pair: 1 freedom (axial travel) and 5 restraints.');
+ await expect(outcome(page)).toContainText('The piston in its cylinder only slid: the piston travelled 80 mm along the cylinder, and did not turn.');
+ await expect(outcome(page)).toContainText('The round bore alone would also let the piston turn. The piston pin and the connecting rod prevent that');
+ await expect(outcome(page)).toContainText('prismatic (sliding) pair: 1 freedom (axial travel) and 5 restraints.');
+ await page.getByRole('button',{name:'Show the joint type'}).click();
+ await expect(page.getByTestId('rule-condition')).toContainText('cylindrical pair with 2 freedoms');
  await expect(outcome(page)).toContainText('You guessed only slide: that matches.');
 });
 

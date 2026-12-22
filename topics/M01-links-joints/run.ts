@@ -13,6 +13,9 @@ export type JointDomain={
 const modelId='relative-joint-pose';
 const conventionId='right-handed-relative-xyz-v1';
 const schemaVersion=1;
+// Model 0.2.0 added the fixed joint. The six pairs give the same results as in 0.1.0, so a record made with 0.1.0 is still solved and keeps its own
+// version and run identity. The fixed joint did not exist in 0.1.0, so a 0.1.0 record that names it is refused.
+export const modelVersions:readonly string[]=['0.1.0',metadata.modelApiVersion];
 const exact=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>
   v!==null&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype&&
   Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -27,11 +30,13 @@ function checkedParameters(raw:unknown):JointParameters{
 export function validateJointSnapshot(raw:unknown):Snapshot<JointParameters>{
   const v=immutableJson(raw);
   if(!exact(v,['topicId','modelId','modelVersion','schemaVersion','conventionId','parametersSI','solverConfig'])||
-    v.topicId!==metadata.id||v.modelId!==modelId||v.modelVersion!==metadata.modelApiVersion||
+    v.topicId!==metadata.id||v.modelId!==modelId||typeof v.modelVersion!=='string'||!modelVersions.includes(v.modelVersion)||
     v.schemaVersion!==schemaVersion||v.conventionId!==conventionId||!exact(v.solverConfig,[]))
     throw Error('Unsupported joint snapshot or configuration.');
-  return immutableJson({topicId:metadata.id,modelId,modelVersion:metadata.modelApiVersion,
-    schemaVersion,conventionId,parametersSI:checkedParameters(v.parametersSI),solverConfig:{}});
+  const parametersSI=checkedParameters(v.parametersSI);
+  if(parametersSI.joint==='F'&&v.modelVersion!==metadata.modelApiVersion)throw Error('The fixed joint is not part of this model version.');
+  return immutableJson({topicId:metadata.id,modelId,modelVersion:v.modelVersion,
+    schemaVersion,conventionId,parametersSI,solverConfig:{}});
 }
 export function jointSnapshot(settings:JointCase):Snapshot<JointParameters>{
   const s=immutableJson(settings);
@@ -62,9 +67,9 @@ export const jointModel:Extract<Model<JointParameters,JointDomain,Pose>,{kind:'s
 };
 export type JointRun=Run<JointParameters,JointDomain>;
 export type JointQuery=Extract<Outcome<Pose>,{status:'valid'|'event-limited'}>;
-export function evidenceFromJointQuery(run:JointRun,cursorSI:number,query:JointQuery){
-  return immutableJson({schemaVersion,topicId:metadata.id,modelVersion:metadata.modelApiVersion,
-    contentVersion:metadata.contentVersion,run,cursorSI,query,assumptionsId:'ideal-rigid-bilateral-joints-v1'});
+export function evidenceFromJointQuery(run:JointRun,cursorSI:number,query:JointQuery,contentVersion:string=metadata.contentVersion){
+  return immutableJson({schemaVersion,topicId:metadata.id,modelVersion:run.input.modelVersion,
+    contentVersion,run,cursorSI,query,assumptionsId:'ideal-rigid-bilateral-joints-v1'});
 }
 export async function captureJointEvidence(settings:JointCase){
   // Capture the clicked state synchronously before hashing; later edits cannot alter this capture.

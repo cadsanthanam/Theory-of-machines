@@ -2,7 +2,7 @@
 // No React, no three.js and no clock, so the poster rung and the unit tests load none of the 3D code. The motion of each joint comes from the M04 slider-crank model
 // (the same engine as station 4: crank 40 mm, rod 140 mm, in line); what each kind of joint allows, and its freedoms and restraints, come from the M01 joint model
 // (model.ts: pose of a revolute or a prismatic pair). Kinematics only (chapter SSOT PV14). DRAFT: the choice of this engine for station 1, the three joints and the
-// wording are proposals (OI-09, OI-10, OI-11), not faculty-approved. Not built: a rigidly bolted joint (the M01 model has no zero-freedom pair), the cam and spring
+// wording are proposals (OI-09, OI-10, OI-11), not faculty-approved. Not shown here: a bolted joint (it is in the 2D Experiment), the cam and spring
 // follower, the windscreen wiper.
 // The M04 model is the only thing this station takes from M04, and this file is the only one in M01 that reads it: the exhibit's drawing code is shared
 // (src/shared/plant/engine/) and is given its poses from here.
@@ -28,12 +28,16 @@ export interface JointInfo {
   readonly parts: readonly [string, string];
   /** The kind of pair in the M01 joint model. */
   readonly pair: Joint;
+  /** The kind of pair the two surfaces would make by themselves, where the rest of the engine takes a freedom away. */
+  readonly alone?: Joint;
 }
 export const JOINTS: readonly JointInfo[] = [
   { id: 'crankpin', name: 'Crank pin', parts: ['crank', 'connecting rod'], pair: 'R' },
   { id: 'pistonpin', name: 'Piston pin', parts: ['connecting rod', 'piston'], pair: 'R' },
-  { id: 'cylinder', name: 'Piston in its cylinder', parts: ['piston', 'frame'], pair: 'P' },
+  { id: 'cylinder', name: 'Piston in its cylinder', parts: ['piston', 'frame'], pair: 'P', alone: 'C' },
 ];
+/** A round piston in a round bore is a cylindrical pair by itself; the piston pin and the rod take the turning away (lesson.ts, "Lower pairs", says the same). */
+export const CONDITION = 'The round bore alone would also let the piston turn. The piston pin and the connecting rod prevent that, so in the assembled engine the piston and cylinder behave as a sliding pair.';
 export const START_JOINT: JointId = 'crankpin';
 export const infoOf = (id: JointId): JointInfo => JOINTS.find(j => j.id === id)!;
 
@@ -137,7 +141,7 @@ export const toggleRule = (s: StationSnapshot): Partial<StationSnapshot> => ({ r
 // ---- sentences, all from the models ----
 export function question(id: JointId): string {
   const j = infoOf(id);
-  return `${j.name}: it joins the ${j.parts[0]} and the ${j.parts[1]}. How can they move relative to each other?`;
+  return `${j.name}: it joins the ${j.parts[0]} and the ${j.parts[1]}. How can they move relative to each other${j.alone ? ' in the assembled engine' : ''}?`;
 }
 export const foundText = (rec: JointRecord): string => `Positions seen: ${positionsSeen(rec)} of ${BINS}`;
 /** Live readout: how far the parts of the chosen joint have turned and slid relative to each other since the crank stood at 0 degrees. */
@@ -151,16 +155,23 @@ export function headline(id: JointId): string {
   const j = infoOf(id), r = rangeOf(id);
   return allowedOf(id) === 'turn'
     ? `The ${j.name.toLowerCase()} only turned: the ${j.parts[0]} and the ${j.parts[1]} turned through ${Math.round(r.turn)}° relative to each other, and nothing slid.`
-    : `The ${j.name.toLowerCase()} only slid: the ${j.parts[0]} travelled ${Math.round(r.slide)} mm along the cylinder, and did not turn at all.`;
+    : `The ${j.name.toLowerCase()} only slid: the ${j.parts[0]} travelled ${Math.round(r.slide)} mm along the cylinder, and did not turn.`;
+}
+/** The condition under which the joint is the pair the station names, with the freedoms the surfaces alone would leave. Empty where the joint needs no condition. */
+export function conditionOf(id: JointId): string {
+  const alone = infoOf(id).alone;
+  return alone ? `${CONDITION} By themselves the round piston and bore are a ${joints[alone].name.toLowerCase()} pair with ${jointPose(home(alone)).f} freedoms.` : '';
 }
 export function modelLine(id: JointId): string {
   const p = pairOf(id);
+  if (infoOf(id).alone) return `In the assembled engine it behaves as a ${p.name.toLowerCase()} (sliding) pair: ${p.freedoms} freedom (${p.motion}) and ${p.restraints} restraints. ${conditionOf(id)}`;
   return `The joint model calls this a ${p.name.toLowerCase()} pair: ${p.freedoms} freedom (${p.motion}) and ${p.restraints} restraints.`;
 }
 /** Whether the guess matched, in plain words. Empty when no guess was made. Neutral in tone: a miss is information, not a failure. */
 export function guessLine(id: JointId, rec: JointRecord): string {
   if (rec.guess === null) return '';
   const allowed = allowedOf(id);
+  if (infoOf(id).alone && rec.guess === 'both') return `You guessed ${guessLabel(rec.guess).toLowerCase()}: the bore alone would allow that, but here the pin and the rod leave only sliding.`;
   return rec.guess === allowed ? `You guessed ${guessLabel(rec.guess).toLowerCase()}: that matches.` : `You guessed ${guessLabel(rec.guess).toLowerCase()}; it allows only ${allowed === 'turn' ? 'turning' : 'sliding'}. Show the joint type explains why.`;
 }
 /** The outcome line after the test. Empty before the test is done. */
@@ -172,12 +183,12 @@ export function outcome(s: StationSnapshot): string {
 /** The arithmetic behind the joint type, for the equation on request. */
 export function equation(id: JointId): string {
   const p = pairOf(id);
-  return `restraints = 6 − freedoms = 6 − ${p.freedoms} = ${p.restraints}: a ${p.name.toLowerCase()} pair leaves only ${p.motion}`;
+  return `restraints = 6 − freedoms = 6 − ${p.freedoms} = ${p.restraints}: a ${p.name.toLowerCase()} pair leaves only ${p.motion}${infoOf(id).alone ? ' (in the assembled engine)' : ''}`;
 }
 /** What did you learn: shown when all three joints are tested. Draft wording of the chapter's M01 take-away `[New]`, limited to what this station shows. */
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
   const parts = JOINTS.map(j => (allowedOf(j.id) === 'turn' ? `${j.name.toLowerCase()}: only turns (${Math.round(rangeOf(j.id).turn)}°)` : `${j.name.toLowerCase()}: only slides (${Math.round(rangeOf(j.id).slide)} mm)`)).join('; ');
-  return `You found: ${parts}. Each of these three joints allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.`;
+  return `You found: ${parts}. In this engine each of these three joints allows exactly one motion. ${CONDITION} A joint is defined by the motion it allows, so look at the whole machine and not only at the two surfaces.`;
 }
 export const progressText = (s: StationSnapshot): string => `Joints tested: ${testedCount(s)} of ${JOINTS.length}`;
