@@ -1,11 +1,19 @@
-// M06 lab (preview). Only the Experiment is built; other sections say so rather than invent content.
-import { Link } from 'react-router-dom';
+// M06 lab (preview, draft). All six sections are authored: the Experiment (TryDoubleSlider), the reading sections and the
+// solved problems (Reading.tsx, lesson.ts, content.ts), and the Assessment on the shared page. Nothing is faculty-approved.
 import type { SectionId } from '../../src/shared/catalogue';
+import { AssessmentPage } from '../../src/shared/learning/Learning';
+import { Concepts, Overview, Recap, Solve } from './Reading';
 import { TryDoubleSlider } from './TryDoubleSlider';
+import { ASSESSMENT_NOTE, SOLVE_TITLE, items } from './content';
 import './lesson.css';
 
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="double-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TryDoubleSlider /> : <section className="panel double-draft"><h2>Draft: not written yet</h2><p>This section of Double-slider inversions has not been written. The experiment is ready to try.</p><Link className="primary-link" to="/lab/M06/experiment">Open the experiment</Link></section>}
+    {section === 'experiment' ? <TryDoubleSlider />
+      : section === 'intro' ? <Overview />
+      : section === 'concepts' ? <Concepts />
+      : section === 'solve' ? <Solve />
+      : section === 'assessment' ? <AssessmentPage title={SOLVE_TITLE} items={items} note={ASSESSMENT_NOTE} />
+      : <Recap />}
   </div>;
 }

@@ -36,7 +36,7 @@ test('the Next link of every station leads to a page that exists',async({page})=
   M01:{name:'Next: Solved problems',url:/#\/lab\/M01\/solve$/},
   M02:{name:'Next: Solved problems',url:/#\/lab\/M02\/solve$/},M03:{name:'Next: Solved problems',url:/#\/lab\/M03\/solve$/},
   M04:{name:'Next: Solved problems',url:/#\/lab\/M04\/solve$/},M05:{name:'Next: Solved problems',url:/#\/lab\/M05\/solve$/},
-  M06:{name:'Next: Station 7',url:/#\/lab\/M07\/experiment\?sub=plant$/},M07:{name:'Next: Station 8',url:/#\/lab\/M08\/experiment\?sub=plant$/},
+  M06:{name:'Next: Solved problems',url:/#\/lab\/M06\/solve$/},M07:{name:'Next: Station 8',url:/#\/lab\/M08\/experiment\?sub=plant$/},
   M08:{name:'Back to all stations',url:/#\/plant$/},
  };
  for(const [id,exit] of Object.entries(exits)){
