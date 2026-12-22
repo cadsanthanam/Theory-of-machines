@@ -4,6 +4,8 @@ import { render,screen,cleanup,fireEvent,waitFor } from '@testing-library/react'
 import type { ComponentType } from 'react';
 import { App } from '../../src/app/App';
 import { RouteBoundary } from '../../src/app/RouteBoundary';
+import { topicRegistry } from '../../src/topic-registry';
+import { REVIEW_AUTHORIZED } from '../../scripts/generate-catalogue.mjs';
 const build={commit:'a'.repeat(40),buildId:'b'.repeat(64),lockSha256:'c'.repeat(64),catalogueSha256:'d'.repeat(64),mode:'production'} as const;
 beforeEach(()=>{
   localStorage.clear();
@@ -16,7 +18,11 @@ it('shows honest scaffold state and zero eligible topics',()=>{
   render(<App build={build}/>);
   expect(screen.getByRole('heading',{name:'Theory of Machines Virtual Laboratory'})).toBeTruthy();
   expect(screen.getByTestId('catalogue-count').textContent).toBe('52');
-  expect(screen.getByTestId('registry-count').textContent).toBe(process.env.TOMM_BUILD_MODE==='preview'?'15':'0');
+  // Production has no eligible topic; preview has exactly the owner-authorized draft reviews, derived from the generated registry.
+  const preview=process.env.TOMM_BUILD_MODE==='preview';
+  expect(topicRegistry.map(x=>x.metadata.id).every(id=>REVIEW_AUTHORIZED.includes(id))).toBe(true);
+  expect(topicRegistry.length>0).toBe(preview);
+  expect(screen.getByTestId('registry-count').textContent).toBe(String(preview?topicRegistry.length:0));
 });
 it('provides explicit recovery for unknown route',()=>{
   window.location.hash='#/unknown';
@@ -92,4 +98,11 @@ it('keeps the shell and navigation usable while a lesson has failed to load',asy
     fireEvent.click(screen.getByRole('link',{name:'Help'}));
     expect(await screen.findByRole('heading',{level:1,name:'Help'})).toBeTruthy();
   }finally{vi.doUnmock('../../src/topic-registry');vi.resetModules();}
+});
+it('shows every open station on the plant map in preview and recovers in production',()=>{
+  window.location.hash='#/plant';
+  const preview=process.env.TOMM_BUILD_MODE==='preview';
+  render(<App build={{...build,mode:preview?'preview':'production'}}/>);
+  if(preview)expect(screen.getByRole('list',{name:'Plant stations'}).querySelectorAll('a')).toHaveLength(topicRegistry.filter(x=>x.metadata.plantVisit&&/^M0[1-8]$/.test(x.metadata.id)).length);
+  else expect(screen.getByRole('heading',{name:'Page not found'})).toBeTruthy();
 });

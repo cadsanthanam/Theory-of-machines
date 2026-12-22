@@ -48,7 +48,6 @@ function PlantMap(){
     <Link className="touch-link" to="/chapter/K">Kinematics chapter map</Link>
     <ol className="plant-map" aria-label="Strobe bench">{benches.map(t=><li className="plant-open" key={t.id}><span className="plant-number">2.{t.id.slice(-1)}</span><span className="plant-title">{t.title}</span><Link className="primary-link" to={plantPath(t.id)}>Try the bench</Link></li>)}</ol></>}
     </div>
-    <p className="muted">One station is open so far. Others open as each is approved.</p>
     <div className="actions"><Link to="/topics">Skip the visit: browse course topics</Link></div></>;
 }
 function CataloguePage({build}:{build:BuildInfo}){
