@@ -48,7 +48,7 @@ const Plant: PlantVisitComponent = () => {
     <dl className="fixture-numbers" data-testid="plant-numbers"><div><dt>Links, counting the frame</dt><dd>{c.n}</dd></div><div><dt>Joints</dt><dd>{c.j1}</dd></div><div><dt>Hands needed (mobility)</dt><dd data-testid="plant-mobility">{c.mobility}</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="fixture-status-list" data-testid="plant-status-list">
-      <li>The counts and the bar poses are the M02 model&rsquo;s, checked against an independent reference in the project&rsquo;s tests.</li>
+      <li>The counts and the bar poses come from the same model as the Experiment, checked against an independent reference in the project&rsquo;s tests.</li>
       <li>The fixture bay as a setting has no source yet. The question and sentences are draft wording, faculty review pending.</li>
       <li>The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid bars and frictionless pins. No loads, friction or collisions are modelled or implied.</li>

@@ -54,7 +54,7 @@ export const fourBarPositionRun = defineStructuredSweptRun<FourBarRunInput, Four
   upstream: [],
   conventionId: CASE_IDENTITY.conventionId,
   parameters: {
-    lengthsSI: { label: 'link lengths L1 to L4 in cyclic order', unitSI: 'm' },
+    lengthsSI: { label: 'the four link lengths in cyclic order', unitSI: 'm' },
     groundIndex: { label: 'number of the fixed link', unitSI: '1' },
     inputIndex: { label: 'number of the input link', unitSI: '1' },
     branch: { label: 'assembly, +1 or -1', unitSI: '1' },

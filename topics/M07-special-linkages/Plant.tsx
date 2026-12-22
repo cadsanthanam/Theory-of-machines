@@ -54,11 +54,11 @@ const Plant: PlantVisitComponent = () => {
     <dl className="clamp-numbers" data-testid="plant-numbers"><div><dt>Handle angle from the stop</dt><dd>{Math.round(H)}°</dd></div><div><dt>Jaw distance along its arc from its lowest point</dt><dd data-testid="plant-rise">{riseMm(H).toFixed(1)} mm</dd></div><div><dt>Jaw movement per degree of handle</dt><dd data-testid="plant-per-degree">{perDegree(H).toFixed(2)} mm</dd></div><div><dt>Angle at the handle pin B</dt><dd data-testid="plant-angle-b">{angleAtB(H).toFixed(1)}°</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="clamp-status-list" data-testid="plant-status-list">
-      <li>The jaw positions are the M07 model&rsquo;s: a four-bar (handle crank, link, clamp arm) closed by geometry. Unit tests check every pose against an independent 50-digit calculation, and the arm&rsquo;s turn per handle turn against a numerical derivative.</li>
-      <li>The clamp&rsquo;s dimensions, the three 10° windows, the stop 5° past the toggle position and the setting are proposals (chapter SSOT OI-04, OI-06, OI-08). The question and sentences are draft wording, faculty review pending.</li>
+      <li>The jaw positions come from the same model as the Experiment: a four-bar (handle crank, link, clamp arm) closed by geometry. Unit tests check every pose against an independent 50-digit calculation, and the arm&rsquo;s turn per handle turn against a numerical derivative.</li>
+      <li>The clamp&rsquo;s dimensions, the three 10° windows, the stop 5° past the toggle position and the setting are proposals that teachers have not yet agreed. The question and sentences are draft wording, faculty review pending.</li>
       <li>The clamp is a teaching model drawn six times life size, not a real product. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts, no friction, no flexing. The station shows how far the jaw moves, never how hard it presses: do not read a force from it.</li>
-      <li>The Watt straight line and the steering geometry are not built here (no approved source, OI-04).</li>
+      <li>The Watt straight line and the steering geometry are not built here: they still need an approved source.</li>
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
