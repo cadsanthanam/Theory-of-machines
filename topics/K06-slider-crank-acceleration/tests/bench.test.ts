@@ -8,7 +8,7 @@ import ref from './reference.json';
 // significant figures below 1000 m/s² and as whole numbers above; the zero of K06-F4 and the piston speed there for the Why? line.
 // Piston speed by hand from the slider-crank closed form: |v| = r ω |sin θ + r sin θ cos θ / sqrt(l² - r² sin² θ)|, r 0.04 m, l 0.14 m, ω 100 rad/s.
 const pistonSpeed = (t: number) => 0.04 * 100 * Math.abs(Math.sin(t) + (0.04 * Math.sin(t) * Math.cos(t)) / Math.sqrt(0.14 ** 2 - (0.04 * Math.sin(t)) ** 2));
-const accText = (a: number) => (Math.abs(a) >= 1000 ? String(Math.round(Math.abs(a))) : String(Number(Math.abs(a).toPrecision(3)))) + ' m/s²';
+const accText = (a: number) => (Math.abs(a) >= 1000 ? String(Math.round(Math.abs(a))) : Math.abs(a).toPrecision(3)) + ' m/s²';
 it.each([[0, 'K06-F9'], [3, 'K06-F11']] as const)('case %i: the outcome gives the stop accelerations of reference fixture %s', (choice, id) => {
   const f = ref.stops.find((x) => x.id === id)!;
   expect(bench(choice).outcome).toBe('The slider reverses at ' + accText(f.extended) + ' at the extended stop and ' + accText(f.folded) + ' at the folded stop.');

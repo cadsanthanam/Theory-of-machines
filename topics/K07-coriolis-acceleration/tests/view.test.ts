@@ -51,7 +51,7 @@ describe('K07 sentences (KV7, KF3)', () => {
   });
   it('the right choice of each case follows the two signs: across the arm, counter-clockwise side for outward + counter-clockwise or inward + clockwise', () => {
     expect(ARM_CASES.map(rightChoice)).toEqual([2, 3, 3, 2]);
-    expect(CHOICES[2]).toBe('Across the arm, on its counter-clockwise side');
+    expect(CHOICES[2]).toBe('Across the arm, on its anticlockwise side');
   });
   it('the state sentences show at the stops of the lever and of the block and nowhere else', () => {
     expect(stateSentence(at3(90))).toBe(NO_SLIDE); expect(stateSentence(at3(270))).toBe(NO_SLIDE); expect(stateSentence(at3(210))).toBe(NO_TURN); expect(stateSentence(at3(330))).toBe(NO_TURN);

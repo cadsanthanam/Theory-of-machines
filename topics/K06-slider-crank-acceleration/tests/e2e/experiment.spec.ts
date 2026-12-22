@@ -18,15 +18,19 @@ test('K06 entry state: at the extended stop, paused, the piston arrow, the speed
   await expect(arrow(page, 'aB')).toHaveAttribute('data-shape', 'arrow');
   expect(+(await arrow(page, 'aB').getAttribute('data-px'))!).toBeGreaterThan(50);
   await expect(page.getByTestId('k06-bar')).toContainText('Piston speed 0.00 m/s');
-  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, and it is changing speed fastest here.');
+  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, and its acceleration is at its greatest here.');
   await expect(page.locator('.vel-controls').getByRole('button')).toHaveCount(3);
 });
 
 test('K06 turning the crank: the observation, the speed bar and the numbers of More come from the model', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.getByTestId('vel-slider').fill('90');
-  await expect(page.getByTestId('vel-observation')).toHaveText('The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°.');
+  await expect(page.getByTestId('vel-observation')).toHaveText('The acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. It is zero where the piston is fastest, at 75° and 285°.');
+  await page.getByTestId('vel-slider').fill('180');
+  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, but its acceleration is not zero. It is a little greater just before and just after this stop.');
+  await page.getByTestId('vel-slider').fill('90');
   await page.getByText('More', { exact: true }).click();
+  await expect(page.getByText('Exact formula: a = −r ω²')).toBeVisible();
   await expect(page.getByTestId('vel-a')).toHaveText('+119 m/s²'); // fixture K06-F5, away from the crank shaft
   await expect(page.getByTestId('vel-short')).toHaveText('+114 m/s²');
   await expect(page.getByTestId('vel-diff')).toHaveText('4.97 m/s²');

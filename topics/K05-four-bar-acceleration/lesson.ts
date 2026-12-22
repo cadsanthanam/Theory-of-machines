@@ -3,7 +3,7 @@ export const lesson: Lesson = {
   id: 'K05',
   question: 'What makes the rocker come back?',
   intro:
-    'The end of the rocker pauses before it reverses. Its direction of travel changes there. Compare the velocity just before and just after the pause.',
+    'The end of the rocker is at rest for an instant only, and then it moves back. Its direction of travel changes there. Compare the velocity just before and just after that instant.',
   task: 'Step over a stop. Look at the change of the velocity arrow while its length passes through zero.',
   prior: [
     ['M03', 'A four-bar joins a crank and rocker by a rigid coupler.'],
@@ -17,27 +17,27 @@ export const lesson: Lesson = {
     ],
     [
       'Turn at steady speed',
-      'Even an arrow of constant length changes when it turns. The acceleration points from the moving pin toward the pivot.',
+      'Even an arrow of constant length changes when it turns. The acceleration points from the moving pin toward the pivot. We call it the part toward the pivot (books also call it the normal or centripetal part).',
       'aₙ = ω²r',
     ],
     [
       'Change speed along a path',
-      'A changing angular speed gives a component perpendicular to the link. Its sense follows the angular acceleration.',
+      'A link that speeds up or slows down gives its end a part along the path, at right angles to the link (books also call it the tangential part). Its sense follows the angular acceleration, α. This is the rate at which the angular speed changes.',
       'aₜ = αr',
     ],
     [
       'Add both parts',
-      'The two parts are at right angles. Add their vectors. At a rocker stop the inward part vanishes while the tangential part can remain.',
+      'The two parts are at right angles. Add their vectors. At a rocker stop the part toward the pivot vanishes, while the part along the path can remain.',
       'a = aₙ + aₜ',
     ],
     [
       'Build the diagram',
-      'Start at the acceleration pole with the known crank acceleration. Add the coupler normal. Intersect the two remaining tangential directions after drawing the rocker normal from the pole.',
+      'Start at one point, the pole, with the known crank acceleration. Add the coupler’s part toward A. Go back to the pole and draw the rocker’s part toward its pivot. The two parts across the links have known directions only, so draw a line for each. B is where they cross.',
       'aB = aA + aB/A',
     ],
     [
       'Read angular acceleration',
-      'Use the tangential component of each link’s relative acceleration. Divide by the corresponding link length. Check its sense against positive rotation.',
+      'Take the part across each link from the diagram. Divide it by the length of that link. Anticlockwise is positive.',
       'α₃ = aₜ,B/A / AB   ·   α₄ = aₜ,B / O₄B',
     ],
     [
@@ -46,14 +46,14 @@ export const lesson: Lesson = {
       'a scales with ω²',
     ],
   ],
-  trap: 'A stationary tip can have tangential acceleration. A steadily moving crank pin still has inward acceleration.',
+  trap: 'A tip that is at rest for an instant can still accelerate along its path. A crank pin moving at a steady speed still accelerates toward its pivot.',
   transfer: [
     'At the rocker stop, which part must be zero?',
     'The part toward its pivot is zero because its angular speed vanishes. The other part reverses the motion.',
   ],
   recap: 'Acceleration describes how velocity changes, including changes of direction.',
-  quiz: 'At this reversal which pair fits the rocker end?',
-  options: ['Inward only', 'Neither component', 'Tangential only', 'Both components'],
+  quiz: 'At this reversal which parts of the acceleration does the rocker end have?',
+  options: ['Toward the pivot only', 'Neither part', 'Along the path only', 'Both parts'],
   key: 2,
-  reason: 'Its angular velocity is zero, so only the tangential component remains.',
+  reason: 'Its angular velocity is zero, so only the part along the path remains.',
 };

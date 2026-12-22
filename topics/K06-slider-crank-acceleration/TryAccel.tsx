@@ -15,7 +15,7 @@ import { shortFormulaAccel } from './model';
 import { Name, Rig, out } from './Rig';
 import {
   BAR_MAX, COLLECT_LABEL, DEG, EXTENDED_DEG, FOLDED_DEG, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, L_MM, OBSERVATION_1, OMEGA, PLAY_DEG_PER_S, POLE, R_MM, RODS, ROW, SCALE_BAR_AT, SPEED_NOTE,
-  STAGE, START_DEG, STOP_SENTENCE, at, badge, formatAccel, formatSpeed, observation2, observation3, poseAt, rodsScale, stageScale, stateSentence, stopOf, toStage
+  STAGE, START_DEG, STOP_SENTENCES, at, badge, formatAccel, formatSpeed, observation2, observation3, poseAt, rodsScale, stageScale, stateSentence, stopOf, toStage
 } from './view';
 
 type Step = 1 | 2 | 3;
@@ -40,7 +40,7 @@ export function TryAccel() {
   const goStop = (d: number) => { crank.setPlaying(false); col.clear(); crank.move(d); };
 
   const sentence = step === 1 ? (touched ? OBSERVATION_1 : '') : step === 2 ? (col.collected && p >= 1 && stop ? observation2(stop) : '') : (touched ? observation3(rod) : '');
-  const state = valid ? (Math.abs(vel.vB?.[0] ?? 1) < 0.005 && step !== 3 ? STOP_SENTENCE : stateSentence(a)) : stateSentence(a);
+  const state = valid ? (Math.abs(vel.vB?.[0] ?? 1) < 0.005 && step !== 3 && stop ? STOP_SENTENCES[stop] : stateSentence(a)) : stateSentence(a);
   const speed = vel.status === 'valid' ? lengthOf(vel.vB!) : null, short = shortFormulaAccel(R_MM, l, deg * DEG, OMEGA);
   const signed = (x: number | undefined, unit: string) => (x === undefined ? 'no value' : (x >= 0 ? '+' : '−') + formatAccel(x) + ' ' + unit);
   const barY = 100, barX = -90, barW = 160, barFill = speed === null ? 0 : (Math.min(speed, BAR_MAX) / BAR_MAX) * barW;
@@ -103,13 +103,13 @@ export function TryAccel() {
         <div><dt>Acceleration of the crank pin (toward the crank shaft)</dt><dd data-testid="vel-aA">{valid ? formatAccel(lengthOf(aA)) + ' m/s²' : 'no value'}</dd></div>
         <div><dt>Rod's part along the rod, toward the crank pin</dt><dd data-testid="vel-aBAn">{valid ? formatAccel(lengthOf(aBAn)) + ' m/s²' : 'no value'}</dd></div>
         <div><dt>Acceleration of the piston (negative toward the crank shaft)</dt><dd data-testid="vel-a">{valid && aB ? signed(aB[0], 'm/s²') : 'no value'}</dd></div>
-        <div><dt>Turning acceleration of the rod (counter-clockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
+        <div><dt>Angular acceleration of the rod (anticlockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
         <div><dt>Short formula, approximate</dt><dd data-testid="vel-short">{valid ? signed(short, 'm/s²') : 'no value'}</dd></div>
         <div><dt>Difference from the exact value</dt><dd data-testid="vel-diff">{valid && aB ? formatAccel(short - aB[0]) + ' m/s²' : 'no value'}</dd></div>
       </dl>
       <p data-testid="vel-equation">a<sub>B</sub> = a<sub>A</sub> + a<sub>BA</sub>. a<sub>A</sub> = ω² × OA, toward O. a<sub>BA</sub> has a part ω<sub>3</sub>² × AB along the rod, toward A, and a part α<sub>3</sub> × AB at right angles to it.</p>
-      <p data-testid="vel-formula">Short formula (approximate): a = −r ω² (cos θ + cos 2θ / n), where n = rod ÷ crank. At the stops the exact values are r ω² (1 + r/l) and r ω² (1 − r/l).</p>
-      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {l} mm, in line. Crank speed {OMEGA} rad/s counter-clockwise (about 955 rev/min), steady. Angle measured from the extended stop.</p>
+      <p data-testid="vel-formula">Exact formula: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² − sin² θ)<sup>3/2</sup>], where n = rod ÷ crank. Short formula (approximate): a = −r ω² (cos θ + cos 2θ / n). At the stops the exact values are r ω² (1 + r/l) and r ω² (1 − r/l).</p>
+      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {l} mm, in line. Crank speed {OMEGA} rad/s anticlockwise (about 955 rev/min), steady. Angle measured from the extended stop.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

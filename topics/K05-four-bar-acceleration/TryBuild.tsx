@@ -13,7 +13,7 @@ import { BUILD_DEG, OMEGA, PRESET, POLE, SCALE_BAR_AT, STAGE, at, badge, poseAt,
 
 const make = (): BuildSpec => {
   const t = target(), pose = poseAt(BUILD_DEG)!, scale = fixedScale(t.largest, shorterSide), AsRig = toStage(pose.A), aA = at(BUILD_DEG).aA!, exact = solved(t);
-  const signed = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1), turn = (x: number) => (x >= 0 ? 'counter-clockwise' : 'clockwise');
+  const signed = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1), turn = (x: number) => (x >= 0 ? 'anticlockwise' : 'clockwise');
   return {
     stage: STAGE, pole: POLE, scale, scaleBarAt: SCALE_BAR_AT, unit: 'm/s²', arrowKind: 'an', links: LINKS, steps: STEPS, startPoints: { o: t.o }, exact,
     hintStep: (c) => hintStep(c, t), compare: (c) => compare(c, t), hintFor: (s, l) => hintFor(s, l),
@@ -41,7 +41,7 @@ const make = (): BuildSpec => {
       ] : null;
     },
     equations: <>α<sub>3</sub> = a<sub>BA</sub><sup>t</sup> / AB and α<sub>4</sub> = a<sub>B</sub><sup>t</sup> / O<sub>4</sub>B. The parts toward a pivot are ω<sub>3</sub>² × AB and ω<sub>4</sub>² × O<sub>4</sub>B.</>,
-    facts: <>Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {OMEGA} rad/s counter-clockwise, steady, crank at {BUILD_DEG}°. Open assembly, rocker above the frame line.</>,
+    facts: <>Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {OMEGA} rad/s anticlockwise, steady, crank at {BUILD_DEG}°. Open assembly, rocker above the frame line.</>,
     stepLabel: 'Activity 3 of 3', badge: badge(false, OMEGA), note: speedNote(OMEGA), diagramTitle: 'Acceleration diagram',
     ariaStage: (items) => `Four-bar linkage with the crank at ${BUILD_DEG} degrees, and the acceleration diagram you are building at the right. ${items}`,
     doneCaption: DONE_CAPTION, refusal: REFUSAL, farSentence: 'Point b is off the page, so this diagram is far from the model.', letterPx: 80

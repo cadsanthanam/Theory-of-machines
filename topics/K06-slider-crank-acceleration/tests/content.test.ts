@@ -8,10 +8,29 @@ import ref from './reference.json';
 const num = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id === id)!; if (f.kind !== 'number') throw new Error('not a number'); return f.expected; };
 const ans = (p: Problem, id: string) => (p.fields.find((x) => x.id === id) as unknown as { answer: number }).answer;
 const byId = (list: readonly Problem[], id: string) => list.find((p) => p.id === id)!;
+/** Words of a sentence for the reading limit (KF3). Numbers, symbols and operators of a printed equation are not counted: the limit is about prose. */
+const prose = (s: string) => s.trim().split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w) || /^(a|A|I)$/.test(w)).length;
+/** Independent reference: the piston position x = r cos θ + √(l² − r² sin² θ), differentiated by central differences in time. No production model. */
+function motion(rMm: number, lMm: number, deg: number, w: number, al = 0) {
+  const h = 1e-5, r = rMm / 1000, l = lMm / 1000, th = (t: number) => (deg * Math.PI) / 180 + w * t + (al * t * t) / 2;
+  const x = (t: number) => r * Math.cos(th(t)) + Math.sqrt(l * l - (r * Math.sin(th(t))) ** 2), rod = (t: number) => -Math.asin((r * Math.sin(th(t))) / l), d2 = (g: (t: number) => number) => (g(h) - 2 * g(0) + g(-h)) / (h * h);
+  return { a: d2(x), alpha3: d2(rod) };
+}
 // Literal right-hand sides are the values printed in the topic SSOT (3.3, 3.4; fixtures K06-F15 to K06-F18). Full-precision checks use reference.json
 // (from the chapter reference script), never the production model.
 describe('K06 solved problems against the SSOT values', () => {
-  it('has the four problems of the SSOT', () => { expect(solved.map((p) => p.id)).toEqual(['K06-W1', 'K06-W2', 'K06-P1', 'K06-P2']); });
+  it('has the five problems of the SSOT, each practice opposite the worked example of its kind (W1 and P1 steady, W3 and P2 speeding up)', () => {
+    expect(solved.map((p) => p.id)).toEqual(['K06-W1', 'K06-W3', 'K06-W2', 'K06-P1', 'K06-P2']);
+    for (const [a, b, text] of [['K06-W1', 'K06-P1', 'steady'], ['K06-W3', 'K06-P2', 'speeding up']] as const) for (const id of [a, b]) expect(byId(solved, id).given!.at(-1), id).toContain(text);
+  });
+  it('every problem at one crank angle says where the angle starts and which way the crank turns, and names no other problem', () => {
+    for (const p of [...solved, byId(items, 'K06-T1'), byId(items, 'K06-T2')]) { const g = p.given!.join('. '); expect(g, p.id).toMatch(/Crank angle \d+°, measured anticlockwise from the extended stop/); expect(g, p.id).toMatch(/Crank turning anticlockwise at/); }
+    for (const p of [...solved, ...items]) expect(JSON.stringify([p.prompt, p.given, p.hint, p.slip, p.explanation, p.methods]), p.id).not.toMatch(/K0\d|preset|counter-clockwise/);
+  });
+  it('W3 (speeding up) equals an independent solution: 40.5 m/s² toward the shaft, α3 +166', () => {
+    const p = byId(solved, 'K06-W3'), r = motion(60, 210, 50, 30, 150); expect(num(p, 'aB')).toBeCloseTo(-r.a, 3); expect(ans(p, 'dir')).toBe(0); expect(num(p, 'alpha3')).toBeCloseTo(r.alpha3, 2);
+    pr(num(p, 'aB'), '40.5'); pr(num(p, 'alpha3'), '166');
+  });
   // Each value meets its topic SSOT 3.3 print to the last printed digit: half a unit of that digit.
   const pr = (a: number, text: string) => { const d = (text.split('.')[1] ?? '').length; expect(Math.abs(a - Number(text)), text).toBeLessThanOrEqual(0.5 * 10 ** -d + 1e-12); };
   it('W1 and W2 to their last printed digit: 285 m/s² toward the shaft, |α3| 1975; 22.2, |α3| 215', () => {
@@ -26,7 +45,7 @@ describe('K06 solved problems against the SSOT values', () => {
   });
   it('the answers printed in the SSOT table 3.3 are marked right; a piston acceleration 10 percent high or the wrong direction is marked wrong', () => {
     // field order: piston acceleration, direction (0 toward the crank shaft, 1 away), rod angular acceleration
-    const printed: Record<string, string[]> = { 'K06-W1': ['285', '0', '1975'], 'K06-W2': ['22.2', '0', '215'], 'K06-P1': ['50.0', '1', '349'], 'K06-P2': ['42.4', '1', '375'] };
+    const printed: Record<string, string[]> = { 'K06-W1': ['285', '0', '1975'], 'K06-W2': ['22.2', '0', '215'], 'K06-W3': ['40.5', '0', '166'], 'K06-P1': ['50.0', '1', '349'], 'K06-P2': ['42.4', '1', '375'] };
     for (const p of solved) {
       const v = printed[p.id]!;
       expect(p.fields.map((f) => f.id), p.id).toEqual(['aB', 'dir', 'alpha3']);
@@ -44,8 +63,8 @@ describe('K06 solved problems against the SSOT values', () => {
     }
   });
   it('worked examples: two methods, one or two sentences a step, 22 words or fewer each; W2 starts with the rev/min change', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(22); } }
-    expect(byId(solved, 'K06-W2').methods![1]!.steps[0]).toBe('Change the speed first: ω2 = 300 × 2π / 60 = 31.42 rad/s.');
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(prose(x), x).toBeLessThanOrEqual(22); } }
+    expect(byId(solved, 'K06-W2').methods![1]!.steps[0]).toBe('Change the speed first: ω2 = 300 × 2π / 60 = 31.42 rad/s. Keep 31.416 for the next steps.');
     expect(byId(solved, 'K06-W1').methods![1]!.steps.at(-1)).toContain('283 m/s²'); // the short formula of the SSOT table, labelled approximate
   });
 });
@@ -63,8 +82,9 @@ describe('K06 assessment items against the SSOT answers', () => {
     const a = byId(items, 'K06-T5'); expect(num(a, 'theta')).toBeCloseTo(70.7, 1); expect(markAll(['70'], a.fields).allRight).toBe(true); expect(markAll(['289.3'], a.fields).allRight).toBe(true); expect(markAll(['291'], a.fields).allRight).toBe(true); expect(markAll(['280'], a.fields).allRight).toBe(false); // the second zero of the turn (SSOT 3.4) is accepted
     expect(markAll(['90'], a.fields).allRight).toBe(false); expect(ans(byId(items, 'K06-T6'), 'where')).toBe(1);
   });
-  it('T7 yes, 0.41 percent; T8 no, 3.64 percent', () => {
-    const a = byId(items, 'K06-T7'), b = byId(items, 'K06-T8'); expect(ans(a, 'yes')).toBe(0); expect(num(a, 'share')).toBeCloseTo(0.41, 2); expect(ans(b, 'yes')).toBe(1); expect(num(b, 'share')).toBeCloseTo(3.64, 2);
+  it('T7 yes, 0.57 percent; T8 no, 2.67 percent (closed form 1/√(n² − 1) − 1/n at 90°), with rod ratios the Experiment does not print', () => {
+    const gap = (n: number) => 100 * (1 / Math.sqrt(n * n - 1) - 1 / n); expect(num(byId(items, 'K06-T7'), 'share')).toBeCloseTo(gap(4.5), 3); expect(num(byId(items, 'K06-T8'), 'share')).toBeCloseTo(gap(2.75), 3);
+    const a = byId(items, 'K06-T7'), b = byId(items, 'K06-T8'); expect(ans(a, 'yes')).toBe(0); expect(num(a, 'share')).toBeCloseTo(0.57, 2); expect(ans(b, 'yes')).toBe(1); expect(num(b, 'share')).toBeCloseTo(2.67, 2);
   });
   it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
 });
