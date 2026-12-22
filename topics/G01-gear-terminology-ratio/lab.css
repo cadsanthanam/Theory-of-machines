@@ -1,0 +1,6 @@
+/* G01 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g01-key{display:flex;flex-wrap:wrap;gap:4px 18px;min-height:24px;margin:6px 0 0;font-size:14px}.g01-key span{display:inline-flex;align-items:center;gap:6px}
+.g01-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g01-previous{margin:6px 0;font-weight:600;color:var(--error)}
+.g01-guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:8px 0}
+.gear-lesson .gear-small svg{max-width:460px}
