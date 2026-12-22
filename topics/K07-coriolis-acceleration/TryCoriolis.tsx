@@ -8,6 +8,7 @@ import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
 import { formatAccel, shapeOf } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { useCrank } from '../../src/shared/kinematics/useCrank';
+import '../../src/shared/kinematics/choice.css';
 import { Rig } from './Rig';
 import { ARM_CASES, armAccel } from './model';
 import {
@@ -90,7 +91,7 @@ export function TryCoriolis() {
       </> : null}
     </svg>
     {step === 1 ? <fieldset className="k07-choices" data-testid="k07-choices"><legend>{caseLabel(c)}. Which way does the Coriolis part point?</legend>
-      {CHOICES.map((text, i) => <label key={text}><input type="radio" name="k07-way" checked={choice === i} onChange={() => { setChoice(i); setVerdict('none'); }} disabled={verdict === 'right'} data-testid={`k07-choice-${i}`} /> {text}</label>)}
+      {CHOICES.map((text, i) => <label key={text} className="kin-choice"><input type="radio" name="k07-way" checked={choice === i} onChange={() => { setChoice(i); setVerdict('none'); }} disabled={verdict === 'right'} data-testid={`k07-choice-${i}`} /><span className="kin-choice-dot" aria-hidden="true" />{text}</label>)}
     </fieldset> : null}
     <p className="vel-note" data-testid="vel-note">{SPEED_NOTE}</p>
     {step === 3 ? <div className="vel-handle"><label><span className="vel-cue" aria-hidden={touched}>{touched ? '' : 'Drag the crank pin, or use the slider'}</span>

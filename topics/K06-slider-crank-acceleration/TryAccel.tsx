@@ -9,6 +9,7 @@ import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
 import { lengthOf, lerp2 } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { useCollect, useCrank } from '../../src/shared/kinematics/useCrank';
+import '../../src/shared/kinematics/choice.css';
 import { velocitiesAt } from '../K02-slider-crank-velocity/model';
 import { shortFormulaAccel } from './model';
 import { Name, Rig, out } from './Rig';
@@ -77,8 +78,8 @@ export function TryAccel() {
     <p className="vel-note" data-testid="vel-note">{SPEED_NOTE}</p>
     {step === 3 ? <p className="vel-note" data-testid="k06-legend">{LEGEND_3}</p> : null}
     {step === 3 ? <fieldset className="vel-rods" data-testid="vel-rods"><legend>Rod length</legend>
-      {RODS.map((r) => <label key={r} className="vel-rod-opt"><input type="radio" name="k06-rod" value={r} checked={rod === r} data-testid={`vel-rod-${r}`}
-        onChange={() => { crank.setPlaying(false); setRod(r); }} />{r} mm</label>)}
+      {RODS.map((r) => <label key={r} className="vel-rod-opt kin-choice"><input type="radio" name="k06-rod" value={r} checked={rod === r} data-testid={`vel-rod-${r}`}
+        onChange={() => { crank.setPlaying(false); setRod(r); }} /><span className="kin-choice-dot" aria-hidden="true" />{r} mm</label>)}
     </fieldset> : null}
     {step !== 2 ? <div className="vel-handle"><label><span className="vel-cue" aria-hidden={touched}>{touched ? '' : 'Drag the crank pin, or use the slider'}</span>
       <input type="range" min={0} max={360} step={1} value={Math.round(deg)} aria-label="Crank angle" aria-valuetext={Math.round(deg) + ' degrees'} data-testid="vel-slider"
