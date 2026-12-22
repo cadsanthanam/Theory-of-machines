@@ -58,11 +58,11 @@ export const badge = (playing: boolean): string => (playing ? `Slow motion: 1/${
 export const INSTRUCTION_1 = 'Point the Coriolis arrow on the block, then press Check. Four cases.';
 export const INSTRUCTION_2 = 'Press Next reason.';
 export const INSTRUCTION_3 = 'Turn the crank and watch the Coriolis arrow at the block.';
-export const CHOICES = ['Along the arm, outward', 'Along the arm, inward', 'Across the arm, on its counter-clockwise side', 'Across the arm, on its clockwise side'] as const;
+export const CHOICES = ['Along the arm, outward', 'Along the arm, inward', 'Across the arm, on its anticlockwise side', 'Across the arm, on its clockwise side'] as const;
 /** The index of the right choice for a case: the Coriolis part is always across the arm; the side follows the two signs. */
 export const rightChoice = (c: ArmCase): number => (armAccel(c).side === 'counter-clockwise' ? 2 : 3);
-export const caseLabel = (c: ArmCase): string => `Arm turning ${c.omega > 0 ? 'counter-clockwise' : 'clockwise'}, block sliding ${c.s > 0 ? 'outward' : 'inward'}`;
-export const caseSentence = (c: ArmCase): string => `The arm turns ${c.omega > 0 ? 'counter-clockwise' : 'clockwise'} at ${Math.abs(c.omega)} rad/s and the block slides ${c.s > 0 ? 'outward' : 'inward'} at ${formatSpeed(c.s)} m/s.`;
+export const caseLabel = (c: ArmCase): string => `Arm turning ${c.omega > 0 ? 'anticlockwise' : 'clockwise'}, block sliding ${c.s > 0 ? 'outward' : 'inward'}`;
+export const caseSentence = (c: ArmCase): string => `The arm turns ${c.omega > 0 ? 'anticlockwise' : 'clockwise'} at ${Math.abs(c.omega)} rad/s and the block slides ${c.s > 0 ? 'outward' : 'inward'} at ${formatSpeed(c.s)} m/s.`;
 export const WRONG_1 = 'Not yet. Turn the slide arrow a quarter turn the way the arm is turning.';
 export const RIGHT_1 = 'Right. It points across the arm.';
 /** Observation of activity 1 (K07-A001), shown after the fourth case. From the model. */

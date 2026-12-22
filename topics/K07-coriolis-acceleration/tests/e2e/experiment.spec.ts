@@ -14,7 +14,7 @@ test('K07 entry state: the arm, the slide arrow, four directions to choose from,
   await expect(page.getByTestId('vel-step')).toHaveText('Activity 1 of 3');
   await expect(page.getByTestId('vel-instruction')).toHaveText('Point the Coriolis arrow on the block, then press Check. Four cases.');
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady speed');
-  await expect(arrow(page, 'vs')).toHaveCount(1); await expect(arrow(page, 'aC')).toHaveCount(0);
+  await expect(arrow(page, 's')).toHaveCount(1); await expect(arrow(page, 'aC')).toHaveCount(0);
   await expect(page.getByTestId('k07-choices').locator('input[type=radio]')).toHaveCount(4);
   await expect(page.getByTestId('k07-check')).toBeDisabled();
   await expect(page.getByTestId('vel-observation')).toHaveText('');
@@ -76,7 +76,7 @@ test('K07 activity 3: the Coriolis arrow is a zero ring where the block stops sl
   await expect(page.getByTestId('vel-state')).toHaveText('The lever is not turning at this instant, so there is no Coriolis part.');
 });
 
-test('K07 activity 3: Show all five parts adds the pin acceleration and the parts; More has the SSOT numbers at 30 degrees; reversing the motor leaves the Coriolis part unchanged', async ({ page }) => {
+test('K07 activity 3: Show four parts and their sum adds the pin acceleration and the parts; More has the SSOT numbers at 30 degrees; reversing the motor leaves the Coriolis part unchanged', async ({ page }) => {
   if (mode !== 'preview') return;
   await toShaper(page);
   await expect(arrow(page, 'aB')).toHaveCount(0);

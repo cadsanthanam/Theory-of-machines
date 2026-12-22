@@ -4,20 +4,20 @@ export const lesson: Lesson = {
   question: 'Does sliding along a swinging lever add anything?',
   intro:
     'Follow a block sliding in a rotating slot. Compare it with a block fixed to the arm and with a block sliding while the arm stands still.',
-  task: 'Trace the block first. Then look across the slot for the extra component of acceleration.',
+  task: 'Trace the block first. Then look across the slot for the extra part of the acceleration.',
   prior: [
     ['K03', 'Resolve the pin velocity along and across the slot.'],
-    ['K05', 'Add the inward and tangential acceleration components.'],
+    ['K05', 'Add the part toward the pivot and the part along the path.'],
   ],
   concepts: [
     [
       'Two movements at once',
-      'The block rides around with the arm and slides along it. Write e along the slot and t a quarter turn anticlockwise from e.',
+      'The block rides around with the arm and slides along it. Let e point along the slot, away from the pivot, and t a quarter turn anticlockwise from e. The sliding speed is s. The point of the arm that lies under the block at this instant is called the coincident point, or here the lever point. It moves only with the arm: ρω across the slot. The block has that motion and its own sliding.',
       'v = s e + ρω t',
     ],
     [
       'Find the extra part',
-      'Turn the sliding arrow a quarter turn in the arm’s sense. That is the direction of the Coriolis component. Use relative sliding speed.',
+      'Turn the sliding arrow a quarter turn in the arm’s sense. That is the direction of the Coriolis part. Use the sliding speed s along the slot, not the whole speed of the block.',
       'a꜀ = 2ωs t',
     ],
     [
@@ -27,24 +27,24 @@ export const lesson: Lesson = {
     ],
     [
       'Make it disappear',
-      'Lock the block or stop the arm. Either removes the extra component. Reversing just one motion switches its side. Reversing both keeps its side.',
+      'Lock the block or stop the arm. Either removes the Coriolis part. Reversing just one motion switches its side. Reversing both keeps its side.',
       'ωs = 0 gives a꜀ = 0',
     ],
     [
-      'Account for the moving origin',
-      'Start with the pivot acceleration. Add inward, tangential, relative sliding and Coriolis parts. For a fixed pivot the first term vanishes.',
-      'a = aO − ρω² e + ρα t + (ds/dt) e + 2ωs t',
+      'Add the four parts',
+      'The block’s acceleration is the sum of four parts. The lever point gives two: toward the pivot, and along its path. The sliding acceleration ds/dt lies along the slot. The Coriolis part lies across it. This is for a pivot that does not move.',
+      'a = −ρω² e + ρα t + (ds/dt) e + 2ωs t',
     ],
     [
       'Close the slotted-lever diagram',
-      'Use the known crank-pin acceleration. Subtract the inward and Coriolis arrows. Resolve the remainder along and across the lever to find sliding and angular acceleration.',
+      'The crank pin’s acceleration is known. Take away the lever point’s part toward the pivot and the Coriolis part. Split what is left along and across the lever. Along it is the sliding acceleration. A minus sign there means toward the lever pivot. Across it is ρα.',
       'α = (aB · t − 2ωs)/ρ for a fixed pivot',
     ],
   ],
-  trap: 'A curved path alone cannot identify the Coriolis part. Check both the turning rate and the relative sliding speed.',
+  trap: 'A curved path alone cannot identify the Coriolis part. Check both the angular speed of the link and the sliding speed along it.',
   transfer: [
     'What if the block moves inward at the same speed?',
-    'With the same rotation, the Coriolis component reverses and keeps its size. The inward normal still points to the pivot.',
+    'With the same rotation, the Coriolis part reverses and keeps its size. The part toward the pivot still points to the pivot.',
   ],
   recap:
     'Relative sliding along a turning link adds acceleration across the slot. Remove either motion and that part disappears.',
