@@ -12,7 +12,7 @@ import { MeshRig, Stage, StringRig, stringBox } from './Rig';
 import { TryBuild } from './TryBuild';
 import {
   CHANGES, MODULES, NO_GUESS, PRESSURE_ANGLES, RANGE, SPREAD_ASKS, START, TURN_RATE, WHERE,
-  boxOf, clampTurn, contactOf, cutShort, drawAngles, fig, handOver, layout, meshOf, pushFigures, pushSentence, read, readAngle, rollAt, sliderDegrees, spreadAnswers, spreadRange, spreadRows, stringFigures, stringSentence, stringView, textsOf, toothTurn,
+  boxOf, clampTurn, contactOf, cutShort, drawAngles, fig, handOver, layout, lengthReason, meshOf, pushFigures, pushSentence, read, readAngle, rollAt, sliderDegrees, spreadAnswers, spreadRange, spreadRows, stringFigures, stringSentence, stringView, textsOf, toothTurn,
 } from './view';
 import type { Settings, SpreadGuess, Texts, Where, Zoom } from './view';
 import './lab.css';
@@ -25,6 +25,11 @@ const INSTRUCTION: Record<Step, string> = {
   3: 'Guess first. Then turn the driver and follow the contact point.',
   4: 'Guess first. Then move the shafts apart and compare the two columns.',
 };
+/** What the words of the guesses mean, said before they are used and without the answer. */
+const WORDS = {
+  3: 'The driver is the coloured gear on the left. It turns anticlockwise. The line of push is the line along which one tooth pushes the other. The line of centres joins the two shafts.',
+  4: 'The pressure angle is the angle between the line of action and the upright line through P. The length of contact is the length of the thick part of the line of action.',
+} as const;
 type Rest = Pick<Settings, 'moduleMm' | 'phiDeg'>;
 const restOf = ({ moduleMm, phiDeg }: Settings): Rest => ({ moduleMm, phiDeg });
 
@@ -77,10 +82,10 @@ export function TryInvolute() {
   const reset = () => { setTexts(textsOf(START)); setRest(restOf(START)); setGood(START); roll.set(0); turn.set(0); setPlaying(false); setTooth(false); setZoom('close'); setShow({ base: true, tip: false }); setWhere(null); setMoved(false); setGuess(NO_GUESS); };
 
   const v = stringView(g1.baseMm, roll.rad), q = contactOf(good, clampTurn(turn.rad, mesh)), contact: Vec = [1000 * q.contactPoint_m[0], 1000 * q.contactPoint_m[1]];
-  const spread = spreadRange(good.moduleMm), note = cutShort(mesh), swept = sliderDegrees(from, to), rolled = sliderDegrees(0, rollEnd);
+  const spread = spreadRange(good.moduleMm), note = cutShort(mesh), reason = step === 4 ? lengthReason(standard, mesh) : '', swept = sliderDegrees(from, to), rolled = sliderDegrees(0, rollEnd);
   const runButton = <Button tone="primary" disabled={!usable} onClick={run} data-testid="g02-run">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Run'}</Button>;
   const resetButton = <Button onClick={reset} data-testid="g02-reset"><RotateCcw size={16} aria-hidden="true" />Reset</Button>;
-  const previous = usable ? null : <p className="g02-previous" role="status" data-testid="g02-previous">{entry.message ? entry.message + ' ' : ''}The picture and the numbers still show the previous pair: {good.z1} and {good.z2} teeth, shafts {fig(good.extraMm, 2)} mm apart from the standard position.</p>;
+  const previous = usable ? null : <p className="g02-previous" role="status" data-testid="g02-previous">{entry.message ? entry.message + ' ' : ''}The picture and the numbers still show the previous pair: {good.z1} and {good.z2} teeth, shafts moved apart by {fig(good.extraMm, 2)} mm.</p>;
   return <section className="try-velocity" data-testid="g02-experiment" aria-label="The involute and the law of gearing" data-step={step}>
     <nav className="g02-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
     <p className="vel-instruction" data-testid="g02-instruction">{INSTRUCTION[step]}</p>
@@ -102,6 +107,7 @@ export function TryInvolute() {
     {step === 2 ? <TryBuild /> : null}
 
     {step > 2 ? <>
+      <p className="gear-note" data-testid="g02-words">{WORDS[step === 3 ? 3 : 4]}</p>
       {step === 3 ? <Choice name="g02-where" legend="My guess: when the driver has turned 6° further, where will the line of push cross the line of centres?" options={WHERE} value={where} onPick={setWhere} />
         : <div className="g02-guess">{SPREAD_ASKS.map(({ key, asks }) => <Choice key={key} name={'g02-' + key} legend={`My guess: ${asks.charAt(0).toLowerCase() + asks.slice(1)}`} options={CHANGES} value={guess[key]} onPick={(x) => setGuess({ ...guess, [key]: x })} />)}</div>}
       <Stage box={box} testId="g02-stage" data={{ 'data-turn': q.driverAngle_rad.toFixed(5), 'data-contact': contact.map((x) => x.toFixed(3)).join(' ') }}
@@ -112,6 +118,7 @@ export function TryInvolute() {
       {previous}
       {note ? <p className="gear-note" data-testid="g02-cut">{note}</p> : null}
       <p className="vel-observation" role="status" data-testid="g02-says">{step === 3 ? (moved ? pushSentence(mesh, q, where) : pushSentence(mesh, { ...q, driverAngle_rad: 0 }, null)) : good.extraMm > 0 ? spreadAnswers(standard, mesh, guess).join(' ') : 'The shafts are at the standard distance.'}</p>
+      {reason ? <p className="gear-note" data-testid="g02-length">{reason}</p> : null}
       {step === 4 ? <p className="g02-hand" role="status" data-testid="g02-hand">{handOver(good)}</p> : null}
       {step === 4 && good.extraMm > 0 ? <p className="gear-note" data-testid="g02-gap">A gap has opened between the other sides of the teeth. It is called backlash. This page does not measure it.</p> : null}
       <div className="vel-controls">

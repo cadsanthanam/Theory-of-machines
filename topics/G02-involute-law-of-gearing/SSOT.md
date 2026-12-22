@@ -59,7 +59,7 @@ This is a **one-flank model**: it follows the pushing flank of one tooth of each
 9. **Turn.** s = rb1 θ1, so contact lasts for θ1 from s_start / rb1 to s_end / rb1, and θ2 = −θ1 z1 / z2. Roll angles: t1 = (PN1 + s) / rb1, t2 = (PN2 − s) / rb2.
 10. **Hand-over.** The next pair arrives one base pitch pb = π m cos φ later. The pairs hand over without a gap when s_end − s_start ≥ pb.
 
-**A limit of a common rule.** "Moving the shafts apart shortens the contact" holds when the tip circles limit both ends. If a tip reaches past N1 or N2, contact is cut at that point. Cut at one end, the length does not change with a′; cut at both ends, it grows. Example: 12 and 12 teeth at 14.5°. The learner text says "in a normal pair", and the Experiment shows a note when an end is cut.
+**A limit of a common rule.** "Moving the shafts apart shortens the contact" holds when the tip circles limit both ends. If a tip reaches past N1 or N2, contact is cut at that point. Cut at one end, the length does not change with a′; cut at both ends, it grows. Example: 12 and 12 teeth at 14.5°. The rule holds whenever no tip reaches past N1 or N2 at the standard distance, and the learner text states that condition each time. The Experiment shows a note when an end is cut, and a second note that gives the reason whenever the length does not fall. The second note is needed because the first one disappears once the shafts are far enough apart (12 and 12 teeth at 14.5°, 2 mm apart: 12.02 mm becomes 12.80 mm).
 
 ### 2.4 Inputs, ranges and API
 
@@ -110,13 +110,14 @@ The plan's first task is split in two, so that watching and constructing are sep
 | G02-A003 Follow the push | Guesses where the line of push will cross after 6°; turns the driver | Contact point, common normal and tangent; crossing distance; ω2/ω1; the guess repeated, not marked. The figures stay hidden until the driver has been turned |
 | G02-A004 Spread the shafts | Makes three guesses; moves the shafts | Each change beside its guess; a table, standard beside now; whether the teeth hand over; one sentence that a gap has opened, without a number |
 
-The construction is the master L3 activity of this chapter. A point is accepted within 1 mm. That is a working value (FG-13).
+The construction is the master L3 activity of this chapter. A point is accepted within 0.2 mm, and a length that equals the chord S to T to two decimals is refused at any radius. The lengths are calculated and typed, so one decimal place is enough. The earlier limit of 1 mm accepted the chord at 15°, 30° and 45°. Both are working values (FG-13).
 
 | State | Learner sentence |
 |---|---|
 | Roll angle 0 | "The string is fully wound. The curve starts here, on the base circle, and the string has no length yet." |
 | Tooth count not whole or outside the control | "A gear has a whole number of teeth."; "Use from 12 to 60 teeth." The previous pair stays and is labelled previous |
 | Shafts closer than standard | "Use 0 or more. Closer than the standard distance, the teeth would jam. This page does not model that." |
+| Length of contact not shorter after the shafts were moved | The reason: contact used the whole line N1 N2 at the standard distance, or it uses one tooth from base circle to tip |
 | Contact equal to one base pitch | "One pair lets go at the instant the next arrives." |
 | Contact shorter than one base pitch | The model's sentence that the teeth no longer hand over |
 | A tip reaches past N1 or N2 | A note that the page stops contact there |
@@ -179,7 +180,9 @@ Expected values come from `chapters/CH03-gears/reference/ch03_reference.py` (unw
 
 The starter's hand-check (rb 40 mm, t 1 rad gives r = 40√2 mm) was recomputed and is fixture G02-F0. Codes without a chapter fixture have their own tests in `tests/model.test.ts`. Numbers of sections 3.2 to 3.4 are checked against `tests/content-reference.json`, written by `reference/make_content_reference.py`.
 
-**Checks still missing:** independent review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
+An independent development review on 22 December 2026 recomputed the model, the answers and the readouts from geometry and repaired the teaching faults it found. It is not a source review or a faculty review.
+
+**Checks still missing:** faculty review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
 
 ## 6. Readiness and open questions
 
@@ -194,4 +197,4 @@ The starter's hand-check (rb 40 mm, t 1 rad gives r = 40√2 mm) was recomputed 
 
 Open for faculty: FG-1 (symbols; ω2/ω1 in full), FG-2 (20° full depth, list of modules), FG-9 and FG-10 (all numbers and sentences), FG-13 (is the construction examined, and to what tolerance), FG-14 (rounding in answers), FG-15 (the wrong ideas), FG-16 (a tooth shape that is not an involute). Open for the owner: OG-2 (no station in this pass), OG-9 (student test), and admission of G02 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; line of action in general form with the limits N1 and N2; spread centres; hand-over test; learner construction; the limit of the "shorter contact" rule; preview build of six sections.
+**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; line of action in general form with the limits N1 and N2; spread centres; hand-over test; learner construction; the limit of the "shorter contact" rule; preview build of six sections. Review repairs, same day: the condition of that rule stated everywhere and its exceptions explained; construction tolerance 0.2 mm; words explained before use; labels placed without overlap. The model did not change.

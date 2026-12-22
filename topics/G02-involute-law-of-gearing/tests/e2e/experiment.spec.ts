@@ -92,7 +92,9 @@ test('G02 More: another pair, and a note where a tip reaches past the end of the
   await page.getByText('More', { exact: true }).click();
   await box(page, 'g02-z1').fill('12'); await page.getByTestId('g02-phi').selectOption('14.5');
   await expect(page.getByTestId('g02-cut')).toContainText('the driven gear reach past N1');
-  await box(page, 'g02-z1').fill('12.5'); await expect(page.getByTestId('g02-previous')).toContainText('12 and 45 teeth');
+  await activity(page, 4); await box(page, 'g02-z2').fill('12'); await box(page, 'g02-extra').fill('2'); // the length rises, and the page says why
+  await expect(page.getByTestId('g02-says')).toContainText('The length of contact rises.'); await expect(page.getByTestId('g02-cut')).toHaveCount(0); await expect(page.getByTestId('g02-length')).toContainText('past both N1 and N2');
+  await box(page, 'g02-z2').fill('45'); await activity(page, 3); await box(page, 'g02-z1').fill('12.5'); await expect(page.getByTestId('g02-previous')).toContainText('12 and 45 teeth');
 });
 
 test('G02 every activity works by keyboard, has 44 px targets and does not overflow at 320 px', async ({ page }) => {
