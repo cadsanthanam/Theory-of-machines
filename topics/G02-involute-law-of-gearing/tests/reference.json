@@ -1,0 +1,643 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G02, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G02-F0",
+   "topic": "G02",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check: rb = 40 mm, roll angle 1 rad",
+   "inputs": {
+    "baseRadius_m": 0.04,
+    "rollAngle_rad": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "x_m": 0.05527093162704145,
+     "y_m": 0.01204674715759027,
+     "radius_m": 0.0565685424949238,
+     "pressureAngleAtPoint_rad": 0.7853981633974483,
+     "polarAngle_rad": 0.2146018366025516,
+     "stringLength_m": 0.04,
+     "arcLengthFromBase_m": 0.02
+    }
+   },
+   "methods": [
+    "A: parametric form",
+    "B: unwrapped-string construction",
+    "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-F1",
+   "topic": "G02",
+   "kind": "nominal",
+   "purpose": "Chapter pinion base circle, roll angle 0.5 rad",
+   "inputs": {
+    "baseRadius_m": 0.033828934348292705,
+    "rollAngle_rad": 0.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "x_m": 0.03779691040656417,
+     "y_m": 0.0013746136346384835,
+     "radius_m": 0.03782189840458002,
+     "pressureAngleAtPoint_rad": 0.4636476090008061,
+     "polarAngle_rad": 0.036352390999193906,
+     "stringLength_m": 0.016914467174146353,
+     "arcLengthFromBase_m": 0.004228616793536588
+    }
+   },
+   "methods": [
+    "A: parametric form",
+    "B: unwrapped-string construction",
+    "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-F2",
+   "topic": "G02",
+   "kind": "nominal",
+   "purpose": "Chapter pinion, the point on the pitch circle (roll angle tan 20 deg)",
+   "inputs": {
+    "baseRadius_m": 0.033828934348292705,
+    "rollAngle_rad": 0.36397023426620234
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "x_m": 0.0359960015421668,
+     "y_m": 0.0005365379542268774,
+     "radius_m": 0.036000000000000004,
+     "pressureAngleAtPoint_rad": 0.3490658503988659,
+     "polarAngle_rad": 0.014904383867336446,
+     "stringLength_m": 0.012312725159724074,
+     "arcLengthFromBase_m": 0.0022407327304200674
+    }
+   },
+   "methods": [
+    "A: parametric form",
+    "B: unwrapped-string construction",
+    "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-F3",
+   "topic": "G02",
+   "kind": "limit",
+   "purpose": "Roll angle zero: the point is on the base circle and the curve starts there",
+   "inputs": {
+    "baseRadius_m": 0.033828934348292705,
+    "rollAngle_rad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "cusp-on-base-circle",
+    "diagnostics": [],
+    "outputs": {
+     "x_m": 0.033828934348292705,
+     "y_m": 0.0,
+     "radius_m": 0.033828934348292705,
+     "pressureAngleAtPoint_rad": 0.0,
+     "polarAngle_rad": 0.0,
+     "stringLength_m": 0.0
+    }
+   },
+   "methods": [
+    "A: parametric form",
+    "B: unwrapped-string construction",
+    "C: polar form r = rb / cos(alpha), angle = inv(alpha)"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-F6",
+   "topic": "G02",
+   "kind": "nominal",
+   "purpose": "Chapter pinion: the involute point at a given radius (the tip circle)",
+   "inputs": {
+    "baseRadius_m": 0.033828934348292705,
+    "radius_m": 0.04
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "rollAngle_rad": 0.6309647046846363,
+     "x_m": 0.039907317232765444,
+     "y_m": 0.0027214024478974673,
+     "pressureAngleAtPoint_rad": 0.5628770474219755,
+     "stringLength_m": 0.021344863570866457
+    }
+   },
+   "methods": [
+    "A: roll angle = sqrt((r/rb)^2 - 1)",
+    "B: bisection on the radius of the string construction"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-I1",
+   "topic": "G02",
+   "kind": "invalid",
+   "purpose": "A radius inside the base circle has no involute point",
+   "inputs": {
+    "baseRadius_m": 0.033828934348292705,
+    "radius_m": 0.03
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "below-base-circle"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G02-I2",
+   "topic": "G02",
+   "kind": "invalid",
+   "purpose": "Negative base radius",
+   "inputs": {
+    "baseRadius_m": -0.033828934348292705,
+    "radius_m": 0.04
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "base-radius-not-positive"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G02-F4",
+   "topic": "G02",
+   "kind": "nominal",
+   "purpose": "Law of gearing on the chapter pair at the standard centre distance",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.126
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "engaged",
+    "diagnostics": [],
+    "outputs": {
+     "centres": "standard",
+     "operatingPressureAngle_rad": 0.3490658503988661,
+     "pitchPointX_m": 0.036,
+     "omega2OverOmega1": -0.4,
+     "operatingPitchRadius1_m": 0.036,
+     "operatingPitchRadius2_m": 0.09,
+     "lineOfActionDirection": [
+      0.34202014332566893,
+      0.9396926207859083
+     ],
+     "interferencePoint1Distance_m": 0.012312725159724083,
+     "interferencePoint2Distance_m": 0.0307818128993102,
+     "drivenTipCrossing_m": -0.010248907364513345,
+     "driverTipCrossing_m": 0.009032138411142395,
+     "basePitch_m": 0.011808525736374198,
+     "contactStart_m": -0.010248907364513345,
+     "contactEnd_m": 0.009032138411142395,
+     "contactStartLimitedBy": "driven-tip-circle",
+     "contactEndLimitedBy": "driver-tip-circle",
+     "engagedLength_m": 0.019281045775655738,
+     "validTurnInterval_rad": [
+      -0.3029627613744384,
+      0.2669944704184344
+     ]
+    }
+   },
+   "methods": [
+    "A: cos(phi') = (rb1 + rb2) / a', pitch point divides a' as z1 : z2, P N = rb tan(phi'), tip crossings from sqrt(ra^2 - rb^2)",
+    "B: Newton solution of two involute flanks in contact at five positions; the common normal is intersected with the line of centres and the wheel angle is differentiated numerically; the contact is then followed from the driven gear's tip circle to the driver's; the interference points are found as feet of perpendiculars"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-F5",
+   "topic": "G02",
+   "kind": "property",
+   "purpose": "The same gears with the centres spread by 1.5 mm",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.1275
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "engaged",
+    "diagnostics": [],
+    "outputs": {
+     "centres": "spread",
+     "operatingPressureAngle_rad": 0.38007338390763834,
+     "pitchPointX_m": 0.03642857142857143,
+     "omega2OverOmega1": -0.4,
+     "operatingPitchRadius1_m": 0.03642857142857143,
+     "operatingPitchRadius2_m": 0.09107142857142858,
+     "lineOfActionDirection": [
+      0.37098861745402556,
+      0.9286374134825447
+     ],
+     "interferencePoint1Distance_m": 0.013514585350110934,
+     "interferencePoint2Distance_m": 0.033786463375277326,
+     "drivenTipCrossing_m": -0.00724425688854622,
+     "driverTipCrossing_m": 0.007830278220755544,
+     "basePitch_m": 0.011808525736374198,
+     "contactStart_m": -0.00724425688854622,
+     "contactEnd_m": 0.007830278220755544,
+     "contactStartLimitedBy": "driven-tip-circle",
+     "contactEndLimitedBy": "driver-tip-circle",
+     "engagedLength_m": 0.015074535109301764,
+     "validTurnInterval_rad": [
+      -0.2141438099693444,
+      0.23146688985639674
+     ]
+    }
+   },
+   "methods": [
+    "A: cos(phi') = (rb1 + rb2) / a', pitch point divides a' as z1 : z2, P N = rb tan(phi'), tip crossings from sqrt(ra^2 - rb^2)",
+    "B: Newton solution of two involute flanks in contact at five positions; the common normal is intersected with the line of centres and the wheel angle is differentiated numerically; the contact is then followed from the driven gear's tip circle to the driver's; the interference points are found as feet of perpendiculars"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-L1",
+   "topic": "G02",
+   "kind": "limit",
+   "purpose": "Centres spread until one pair lets go exactly as the next arrives",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.1287473811547128
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "engagement-at-limit",
+    "diagnostics": [
+     "engagement-at-limit"
+    ],
+    "outputs": {
+     "centres": "spread",
+     "operatingPressureAngle_rad": 0.4036328463111504,
+     "pitchPointX_m": 0.03678496604420366,
+     "omega2OverOmega1": -0.4,
+     "operatingPitchRadius1_m": 0.03678496604420366,
+     "operatingPitchRadius2_m": 0.09196241511050914,
+     "lineOfActionDirection": [
+      0.39276183829751476,
+      0.9196402222484382
+     ],
+     "interferencePoint1Distance_m": 0.014447730885233089,
+     "interferencePoint2Distance_m": 0.03611932721308272,
+     "drivenTipCrossing_m": -0.004911393050740828,
+     "driverTipCrossing_m": 0.006897132685633389,
+     "basePitch_m": 0.011808525736374198,
+     "contactStart_m": -0.004911393050740828,
+     "contactEnd_m": 0.006897132685633389,
+     "contactStartLimitedBy": "driven-tip-circle",
+     "contactEndLimitedBy": "driver-tip-circle",
+     "engagedLength_m": 0.011808525736374217,
+     "validTurnInterval_rad": [
+      -0.14518320323586245,
+      0.20388264716300403
+     ]
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings with the spread found by bisection",
+    "B: traced contact of the two flanks: the pinion turns one tooth pitch between first and last contact"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-L2",
+   "topic": "G02",
+   "kind": "limit",
+   "purpose": "Centres spread so far that each pair lets go before the next arrives",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.129
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "teeth-no-longer-engage",
+    "diagnostics": [
+     "teeth-no-longer-engage"
+    ],
+    "outputs": {
+     "centres": "spread",
+     "operatingPressureAngle_rad": 0.40819377627391157,
+     "pitchPointX_m": 0.03685714285714286,
+     "omega2OverOmega1": -0.4,
+     "operatingPitchRadius1_m": 0.03685714285714286,
+     "operatingPitchRadius2_m": 0.09214285714285714,
+     "lineOfActionDirection": [
+      0.39695215327512384,
+      0.9178393040234454
+     ],
+     "interferencePoint1Distance_m": 0.014630522220711708,
+     "interferencePoint2Distance_m": 0.036576305551779265,
+     "drivenTipCrossing_m": -0.0044544147120442815,
+     "driverTipCrossing_m": 0.00671434135015477,
+     "basePitch_m": 0.011808525736374198,
+     "contactStart_m": -0.0044544147120442815,
+     "contactEnd_m": 0.00671434135015477,
+     "contactStartLimitedBy": "driven-tip-circle",
+     "contactEndLimitedBy": "driver-tip-circle",
+     "engagedLength_m": 0.011168756062199052,
+     "validTurnInterval_rad": [
+      -0.13167469794297817,
+      0.1984792450458503
+     ]
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings",
+    "B: traced contact of the two flanks"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-L3",
+   "topic": "G02",
+   "kind": "limit",
+   "purpose": "Centres spread so far that the flanks never touch on the line of action",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.1345
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "no-involute-contact"
+    ],
+    "outputs": {
+     "centres": "spread",
+     "operatingPressureAngle_rad": 0.49428772074228433,
+     "pitchPointX_m": 0.03842857142857143,
+     "omega2OverOmega1": -0.4,
+     "operatingPitchRadius1_m": 0.03842857142857143,
+     "operatingPitchRadius2_m": 0.09607142857142859,
+     "lineOfActionDirection": [
+      0.4744047473628072,
+      0.8803068417771335
+     ],
+     "interferencePoint1Distance_m": 0.01823069672008502,
+     "interferencePoint2Distance_m": 0.045576741800212546,
+     "drivenTipCrossing_m": 0.004546021536389,
+     "driverTipCrossing_m": 0.0031141668507814572,
+     "basePitch_m": 0.011808525736374198
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings",
+    "B: the two tip circles intersected with the line of action as vectors"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G02-Q1",
+   "topic": "G02",
+   "kind": "query",
+   "purpose": "Query: chapter pair at standard centres, 6 degrees after pitch-point contact",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.126,
+    "query": {
+     "turnFromPitchPoint_rad": 0.10471975511965978
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": 0.0035425577209122596,
+     "contactPoint_m": [
+      0.037211626099445866,
+      0.0033289153490493957
+     ],
+     "commonNormalDirection": [
+      0.34202014332566893,
+      0.9396926207859083
+     ],
+     "driverAngle_rad": 0.10471975511965978,
+     "drivenAngle_rad": -0.04188790204786391,
+     "rollAngle1_rad": 0.46868998938586237,
+     "rollAngle2_rad": 0.32208233221833865
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action; wheel angle -(z1/z2) turn",
+    "B: Newton solution of the two flanks at that pinion angle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-Q2",
+   "topic": "G02",
+   "kind": "query",
+   "purpose": "Query: centres spread by 1.5 mm, 4 degrees before pitch-point contact",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.1275,
+    "query": {
+     "turnFromPitchPoint_rad": -0.06981317007977318
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": -0.0023617051472748394,
+     "contactPoint_m": [
+      0.035552405701149876,
+      -0.002193167759373719
+     ],
+     "commonNormalDirection": [
+      0.37098861745402556,
+      0.9286374134825447
+     ],
+     "driverAngle_rad": -0.06981317007977318,
+     "drivenAngle_rad": 0.027925268031909273,
+     "rollAngle1_rad": 0.32968464474846704,
+     "rollAngle2_rad": 0.42742308286014946
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action; wheel angle -(z1/z2) turn",
+    "B: Newton solution of the two flanks at that pinion angle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G02-Q3",
+   "topic": "G02",
+   "kind": "query",
+   "purpose": "Query beyond last contact: this pair of flanks is no longer touching",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.126,
+    "query": {
+     "turnFromPitchPoint_rad": 0.4363323129985824
+    }
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "pair-not-in-contact"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: turn compared with the closed-form interval",
+    "B: turn compared with the traced last contact"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G02-I3",
+   "topic": "G02",
+   "kind": "invalid",
+   "purpose": "Centres closer than the sum of the base radii: no line of action",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.11800000000000001
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "centres-inside-base-circles"
+    ],
+    "outputs": {
+     "sumOfBaseRadii_m": 0.11840127021902445
+    }
+   },
+   "methods": [
+    "cos(phi') = (rb1 + rb2)/a' would exceed 1"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G02-I4",
+   "topic": "G02",
+   "kind": "invalid",
+   "purpose": "Centres closer than standard: outside what a one-flank model can judge",
+   "inputs": {
+    "z1": 18,
+    "z2": 45,
+    "module_m": 0.004,
+    "cutterPressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "centreDistance_m": 0.125
+   },
+   "expected": {
+    "status": "unsupported",
+    "classification": null,
+    "diagnostics": [
+     "centres-closer-than-standard"
+    ],
+    "outputs": {
+     "standardCentreDistance_m": 0.126
+    }
+   },
+   "methods": [
+    "scope rule of plan section 3.2"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  }
+ ]
+}
