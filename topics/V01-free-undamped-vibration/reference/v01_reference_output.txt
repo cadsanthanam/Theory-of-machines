@@ -1,0 +1,249 @@
+V01 Free undamped vibration: topic-local reference numbers. Ideal linear model, not measurements.
+SI unless a unit is printed. Full precision is %.15g. g = 9.80665 m/s2.
+====================================================================================================
+1. PRESET RIG (chapter plan 6.1 heading 5): m=2.5 kg, k=1000 N/m
+[V01-F1 preset, release 20 mm at rest] m=2.5 k=1000 x0=0.02 v0=0 (SI)
+    wn=20 rad/s  fn=3.18309886183791 Hz  Tn=0.314159265358979 s   (C: timed period 0.31415926535898 s)
+    v0/wn=0 m  X=0.02 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.4 m/s  amax=wn^2 X=8 m/s2  E=k X^2/2=0.2 J  (start: 0.2 J)
+    if hung vertically: d_st = m g / k = 0.024516625 m
+    t=0.0392699081698724 s: x=0.014142135623731 m (B 0.0141421356237309)  v=-0.282842712474619 m/s (B -0.282842712474618)  spring E=0.1 J  motion E=0.1 J
+    t=0.0785398163397448 s: x=1.22464679914735e-18 m (B -1.11022302462516e-18)  v=-0.4 m/s (B -0.399999999999998)  spring E=7.49879891330929e-34 J  motion E=0.2 J
+    t=0.15707963267949 s: x=-0.02 m (B -0.0199999999999997)  v=-4.89858719658941e-17 m/s (B 4.4408920985006e-17)  spring E=0.2 J  motion E=2.99951956532372e-33 J
+    t=0.314159265358979 s: x=0.02 m (B 0.0199999999999995)  v=9.79717439317883e-17 m/s (B -8.88178419700108e-17)  spring E=0.2 J  motion E=1.19980782612949e-32 J
+    t=1.5707963267949 s: x=0.02 m (B 0.0199999999999929)  v=4.89858719658941e-16 m/s (B 1.86517468136977e-15)  spring E=0.2 J  motion E=2.99951956532372e-31 J
+    rev/min with one swing per turn: 190.985931710274
+    equal shares of energy at x = X/sqrt(2) = 0.0141421356237309 m
+    release 0.01 m at rest: timed period (C) 0.31415926535898 s; formula 0.314159265358979 s
+    release 0.03 m at rest: timed period (C) 0.314159265358979 s; formula 0.314159265358979 s
+-- hanging the preset rig: route C with gravity, released at rest from the unstretched length
+    d_st = m g/k = 0.024516625 m; RK4 rest position (mean of turning points) 0.024516625 m
+    sqrt(g/d_st) = 20 rad/s; RK4 timed period with gravity 0.314159265358979 s (2 pi/wn = 0.314159265358979 s)
+-- second start (Experiment activity 1, More): x0=12 mm, v0=+0.32 m/s
+[V01-F2 second start] m=2.5 k=1000 x0=0.012 v0=0.32 (SI)
+    wn=20 rad/s  fn=3.18309886183791 Hz  Tn=0.314159265358979 s   (C: timed period 0.314159265358979 s)
+    v0/wn=0.016 m  X=0.02 m  psi=0.927295218001612 rad = 53.130102354156 deg  first +X at t=0.0463647609000806 s (S: 0.046364761606558 s)
+    vmax=wn X=0.4 m/s  amax=wn^2 X=8 m/s2  E=k X^2/2=0.2 J  (start: 0.2 J)
+    if hung vertically: d_st = m g / k = 0.024516625 m
+    t=0.05 s: x=0.019947163427344 m (B 0.019947163427344)  v=-0.0290562984760904 m/s (B -0.0290562984760904)  spring E=0.198944664398585 J  motion E=0.00105533560141457 J
+    t=0.1 s: x=0.0095549967906452 m (B 0.00955499679064516)  v=-0.351398370133249 m/s (B -0.351398370133248)  spring E=0.04564898183462 J  motion E=0.15435101816538 J
+-- what-ifs (release 20 mm at rest)
+[V01-F3 four times the mass] m=10 k=1000 x0=0.02 v0=0 (SI)
+    wn=10 rad/s  fn=1.59154943091895 Hz  Tn=0.628318530717959 s   (C: timed period 0.628318530717959 s)
+    v0/wn=0 m  X=0.02 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.2 m/s  amax=wn^2 X=2 m/s2  E=k X^2/2=0.2 J  (start: 0.2 J)
+    if hung vertically: d_st = m g / k = 0.0980665 m
+[V01-F4 four times the stiffness] m=2.5 k=4000 x0=0.02 v0=0 (SI)
+    wn=40 rad/s  fn=6.36619772367581 Hz  Tn=0.15707963267949 s   (C: timed period 0.15707963267949 s)
+    v0/wn=0 m  X=0.02 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.8 m/s  amax=wn^2 X=32 m/s2  E=k X^2/2=0.8 J  (start: 0.8 J)
+    if hung vertically: d_st = m g / k = 0.00612915625 m
+[V01-F5 twice the mass] m=5 k=1000 x0=0.02 v0=0 (SI)
+    wn=14.142135623731 rad/s  fn=2.25079079039277 Hz  Tn=0.444288293815837 s   (C: timed period 0.444288293815837 s)
+    v0/wn=0 m  X=0.02 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.282842712474619 m/s  amax=wn^2 X=4 m/s2  E=k X^2/2=0.2 J  (start: 0.2 J)
+    if hung vertically: d_st = m g / k = 0.04903325 m
+[V01-F6 half the mass] m=1.25 k=1000 x0=0.02 v0=0 (SI)
+    wn=28.2842712474619 rad/s  fn=4.50158158078553 Hz  Tn=0.222144146907918 s   (C: timed period 0.222144146907918 s)
+    v0/wn=0 m  X=0.02 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.565685424949238 m/s  amax=wn^2 X=16 m/s2  E=k X^2/2=0.2 J  (start: 0.2 J)
+    if hung vertically: d_st = m g / k = 0.0122583125 m
+====================================================================================================
+2. WORKED AND PRACTICE CASES
+[V01-P001 (plan V01-W1)] m=5 k=4500 x0=0.008 v0=-0.45 (SI)
+    wn=30 rad/s  fn=4.77464829275686 Hz  Tn=0.20943951023932 s   (C: timed period 0.20943951023932 s)
+    v0/wn=-0.015 m  X=0.017 m  psi=-1.08083900054117 rad = -61.927513064147 deg  first +X at t=0.173411543554614 s (S: 0.173411540322786 s)
+    vmax=wn X=0.51 m/s  amax=wn^2 X=15.3 m/s2  E=k X^2/2=0.65025 J  (start: 0.65025 J)
+    if hung vertically: d_st = m g / k = 0.0108962777777778 m
+    t=0.05 s: x=-0.0143965271857192 m (B -0.0143965271857191)  v=-0.271230537535439 m/s (B -0.271230537535437)  spring E=0.466334988770592 J  motion E=0.183915011229408 J
+    speed passing x=0.008 m (moving right): energy route 0.45 m/s; route B at t=0.137383576869909 s: 0.449999999999993 m/s
+    the start itself is at x=+8 mm with speed 0.45 m/s: the energy route must give 0.45 m/s there
+-- V01-P002 (plan V01-W2): machine of 120 kg settles 6.0 mm on its springs
+    wn=sqrt(g/d_st)=40.4282285868014 rad/s fn=6.43435242003851 Hz Tn=0.155415795517463 s  k=m g/d_st=196133 N/m  (C: period 0.155415795517463 s)
+    with g=9.81 instead: wn=40.4351332383115 rad/s
+-- V01-P003 (new worked, torsional): disc J=0.06 kg.m2 on a solid steel shaft d=12 mm, L=0.6 m,
+   G=80 GPa, other end held; twisted 3 deg and released at rest
+    Jp=2.03575203952619e-09 m4 (Q: 2.03575203952619e-09)  kt=G Jp/L=271.433605270158 N.m/rad
+[V01-P003] J=0.06 kt=271.433605270158 theta0=0.0523598775598299 omega0=0 (SI)
+    wn=67.2598945967752 rad/s  fn=10.7047446969166 Hz  Tn=0.0934165202732988 s   (C: timed period 0.0934165202732987 s)
+    omega0/wn=0 rad  X=0.0523598775598299 rad  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=3.52171984577421 rad/s  amax=wn^2 X=236.870505626145 rad/s2  E=kt X^2/2=0.372075320163598 J  (start: 0.372075320163598 J)
+    t=0.005 s: theta=0.0494267968988954 rad (B 0.0494267968988954)  omega=-1.16215391169217 rad/s (B -1.16215391169217)  spring E=0.331557268729756 J  motion E=0.0405180514338423 J
+    t=0.01 s: theta=0.0409561638649465 rad (B 0.0409561638649465)  omega=-2.19410541183291 rad/s (B -2.19410541183291)  spring E=0.227652363416564 J  motion E=0.144422956747034 J
+    angle after 0.005 s = 2.83194685715701 deg; after 0.010 s = 2.34661533450764 deg
+    greatest angular speed wn theta0 = 3.52171984577421 rad/s; energy kt th0^2/2 = 0.372075320163598 J
+-- V01-P004 (new worked, scaling): a rig swings once every 0.40 s
+    (a) pull doubled: Tn unchanged = 0.4 s
+    (b) mass 1.5 times: Tn = 0.40 sqrt(1.5) = 0.489897948556636 s  (C: 0.489897948556636 s)
+    (c) stiffness factor that restores 0.40 s with the heavier mass: 1.5
+    (c) check, mass and stiffness both 1.5 times (C): 0.4 s
+    slips: period 1.5 times = 0.6 s; period / sqrt(1.5) = 0.32659863237109 s
+[V01-P005 (plan V01-P1)] m=0.8 k=500 x0=-0.007 v0=0.6 (SI)
+    wn=25 rad/s  fn=3.97887357729738 Hz  Tn=0.251327412287183 s   (C: timed period 0.251327412287183 s)
+    v0/wn=0.024 m  X=0.025 m  psi=1.85459043600322 rad = 106.260204708312 deg  first +X at t=0.074183617440129 s (S: 0.0741836243096619 s)
+    vmax=wn X=0.625 m/s  amax=wn^2 X=15.625 m/s2  E=k X^2/2=0.15625 J  (start: 0.15625 J)
+    if hung vertically: d_st = m g / k = 0.01569064 m
+    t=0.1 s: x=0.0199713367673235 m (B 0.0199713367673229)  v=-0.375953544109968 m/s (B -0.375953544109956)  spring E=0.0997135730684618 J  motion E=0.0565364269315382 J
+    speed passing x=0.015 m (moving right): energy route 0.5 m/s; route B at t=0.0370918087200643 s: 0.500000000000004 m/s
+-- V01-P006 (plan V01-P2): disc J=0.25 kg.m2 on a steel shaft d=20 mm, L=0.5 m, G=80 GPa, twisted 2 deg
+    Jp=1.5707963267949e-08 m4 (Q: 1.5707963267949e-08)  kt=2513.27412287183 N.m/rad
+[V01-P006] J=0.25 kt=2513.27412287183 theta0=0.0349065850398866 omega0=0 (SI)
+    wn=100.26513098524 rad/s  fn=15.9576912160573 Hz  Tn=0.062665706865775 s   (C: timed period 0.062665706865775 s)
+    omega0/wn=0 rad  X=0.0349065850398866 rad  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=3.49991332127165 rad/s  amax=wn^2 X=350.919267594288 rad/s2  E=kt X^2/2=1.53117415705184 J  (start: 1.53117415705184 J)
+    t=0.01 s: theta=0.0187821655881395 rad (B 0.0187821655881386)  omega=-2.95007880892918 rad/s (B -2.95007880892904)  spring E=0.44330353469022 J  motion E=1.08787062236162 J
+    angle after 0.01 s = 1.07613881831624 deg; greatest angular speed 3.49991332127165 rad/s
+-- V01-P007 (plan V01-P3): a motor settles 2.5 mm on its mounts
+    wn=62.6311424133394 rad/s fn=9.96805590657542 Hz Tn=0.100320464629452 s rev/min=598.083354394525  (C, any mass, here 40 kg: period 0.100320464629452 s)
+-- V01-P008 (new practice, scaling): a rig vibrates at 5.0 Hz; spring 4 times as stiff, mass 2 times
+    new fn = 5 sqrt(4/2) = 7.07106781186548 Hz (C: 7.07106781186546 Hz); new Tn = 0.14142135623731 s
+    mass factor (from the original) that brings 5.0 Hz back with the new spring: 4
+    check (C), mass 4 times and spring 4 times: 5 Hz
+    slips: 5 x 4/2 = 10 Hz; 5 x sqrt(2/4) = 3.53553390593274 Hz
+====================================================================================================
+3. ASSESSMENT ITEMS (unseen; not shown in Solved problems)
+-- V01-P101 (LO1): disc J=0.032 kg.m2 on a shaft of torsional stiffness kt=800 N.m/rad
+    wn=158.113883008419 rad/s fn=25.1646060522435 Hz Tn=0.0397383530631844 s (C: 0.0397383530631844 s)
+    slips: wn given as Hz = 158.113883008419; sqrt(J/kt) = 0.00632455532033676; fn = wn x 2 pi = 993.45882657961
+-- V01-P102 (LO1): a pump of 60 kg settles 4.0 mm when lowered onto its mounts
+    wn=49.5142656211319 rad/s fn=7.88044012716823 Hz Tn=0.126896465662171 s k=147099.75 N/m (C: period 0.126896465662171 s)
+    with g=9.81: wn=49.5227220576575 rad/s fn=7.88178601084223 Hz
+    slips: d_st left in mm: sqrt(9.80665/4)=1.56577856033348 rad/s; fn=0.249201397664386 Hz
+[V01-P103 (LO2)] m=3 k=2700 x0=0.005 v0=0.36 (SI)
+    wn=30 rad/s  fn=4.77464829275686 Hz  Tn=0.20943951023932 s   (C: timed period 0.20943951023932 s)
+    v0/wn=0.012 m  X=0.013 m  psi=1.17600520709514 rad = 67.3801350519596 deg  first +X at t=0.0392001735698378 s (S: 0.0392001794908867 s)
+    vmax=wn X=0.39 m/s  amax=wn^2 X=11.7 m/s2  E=k X^2/2=0.22815 J  (start: 0.22815 J)
+    if hung vertically: d_st = m g / k = 0.0108962777777778 m
+    t=0.08 s: x=0.00441858958890758 m (B 0.00441858958890775)  v=-0.366781214677521 m/s (B -0.366781214677534)  spring E=0.0263573108395234 J  motion E=0.201792689160477 J
+    slips: X = x0 + v0/wn = 0.017 m; v0/wn ignored, X = 0.005 m; v0 not divided by wn, X = 0.360034720547894 m
+    slip: x(0.08) with v0 term dropped = -0.00368696857770623 m; with wn t read in degrees = 0.00549812199524469 m
+[V01-P104 (LO2)] m=0.5 k=800 x0=0 v0=-0.6 (SI)
+    wn=40 rad/s  fn=6.36619772367581 Hz  Tn=0.15707963267949 s   (C: timed period 0.15707963267949 s)
+    v0/wn=-0.015 m  X=0.015 m  psi=-1.5707963267949 rad = -90 deg  first +X at t=0.117809724509617 s (S: 0.117809720255156 s)
+    vmax=wn X=0.6 m/s  amax=wn^2 X=24 m/s2  E=k X^2/2=0.09 J  (start: 0.09 J)
+    if hung vertically: d_st = m g / k = 0.00612915625 m
+    t=0.03 s: x=-0.0139805862895084 m (B -0.0139805862895086)  v=-0.217414652686004 m/s (B -0.217414652686008)  spring E=0.078182717199356 J  motion E=0.011817282800644 J
+    t=0.0392699081698724 s: x=-0.015 m (B -0.0149999999999999)  v=-3.67394039744206e-17 m/s (B -0)  spring E=0.09 J  motion E=3.37445951098918e-34 J
+    first leftmost point at Tn/4=0.0392699081698724 s (S: 0.0392699101828238 s, x=-0.0150000000000003 m)
+    slip: sign lost, x(0.03)=0.0139805862895084 m
+-- V01-P105 (LO3): period 0.30 s; mass 2.25 times, spring unchanged
+    new Tn = 0.45 s (C: 0.45 s); slips: 0.30 x 2.25 = 0.675 s; 0.30 / 1.5 = 0.2 s
+-- V01-P106 (LO3): rig m=1.5 kg, k=2400 N/m; which changes leave the period unchanged?
+    as built: Tn = 0.15707963267949 s
+    a pull twice as far            Tn = 0.15707963267949 s (C: 0.15707963267949 s)
+    b mass doubled                 Tn = 0.222144146907918 s (C: 0.222144146907918 s)
+    c mass and stiffness doubled   Tn = 0.15707963267949 s (C: 0.15707963267949 s)
+    d hung vertically              Tn (C, with gravity) = 0.15707963267949 s, rests 0.00612915625 m lower
+    e stiffness doubled            Tn = 0.111072073453959 s (C: 0.111072073453959 s)
+[V01-P107 (LO4)] m=1.2 k=750 x0=0.024 v0=0 (SI)
+    wn=25 rad/s  fn=3.97887357729738 Hz  Tn=0.251327412287183 s   (C: timed period 0.251327412287183 s)
+    v0/wn=0 m  X=0.024 m  psi=0 rad = 0 deg  first +X at t=0 s (S: 0 s)
+    vmax=wn X=0.6 m/s  amax=wn^2 X=15 m/s2  E=k X^2/2=0.216 J  (start: 0.216 J)
+    if hung vertically: d_st = m g / k = 0.01569064 m
+    speed passing x=0.012 m (moving left): energy route 0.519615242270663 m/s; route B at t=0.0418879020478638 s: 0.519615242270659 m/s
+    slip: half the greatest speed = 0.3 m/s
+-- V01-P108 (LO4): m=2 kg, k=1800 N/m, swinging with amplitude 30 mm
+    total E = 0.81 J; each share 0.405 J; x = X/sqrt 2 = 0.0212132034355964 m (S: 0.0212132034355964 m at t=0.0261799387799149 s)
+    slip: X/2 = 0.015 m (spring share there 0.2025 J)
+====================================================================================================
+4. BOUNDARY AND INVALID CASES
+-- V01-F12 zero amplitude: m=2.5, k=1000, x0=0, v0=0
+[V01-F12] m=2.5 k=1000 x0=0 v0=0 (SI)
+    wn=20 rad/s  fn=3.18309886183791 Hz  Tn=0.314159265358979 s   (C: no motion to time)
+    X=0: the mass stays at rest; psi and the first peak are not defined
+    vmax=wn X=0 m/s  amax=wn^2 X=0 m/s2  E=k X^2/2=0 J  (start: 0 J)
+    if hung vertically: d_st = m g / k = 0.024516625 m
+    t=0.1 s: x=0 m (B 0)  v=-0 m/s (B -0)  spring E=0 J  motion E=0 J
+-- V01-F13 cross-field limit: m=2.5, k=1000, x0=0, v0=25 m/s
+    v0/wn = 1.25 m, amplitude 1.25 m > 1 m limit -> invalid-input
+    largest v0 from rest position inside the limit: 20 m/s
+-- V01-F10 negative stiffness k=-1000, m=2.5, x0=20 mm (outside the model; for the message only)
+    doubling time acosh(2)/20 = 0.0658478948462408 s; x(0.1 s) = 0.0752439138216726 m (C: 0.0752439138216722 m)
+====================================================================================================
+5. SAMPLING AND PLOT SCALES
+    trace drawn through 200 samples per period: largest chord error 1 - cos(pi/200) = 0.000123367518339412 of X (scan: 0.000123352298794788)
+    time axis: five preset periods = 1.5707963267949 s
+    preset                     Tn=0.314159265358979 s  periods on the axis 5  intervals 1000  step 0.0015707963267949 s
+    four times the mass        Tn=0.628318530717959 s  periods on the axis 2.5  intervals 600  step 0.00261799387799149 s
+    four times the stiffness   Tn=0.15707963267949 s  periods on the axis 10  intervals 2000  step 0.000785398163397448 s
+    activity 1 displacement half-height: 30 mm / 0.8 = 37.5 mm
+    activity 2 and 3 displacement half-height: 20 mm / 0.8 = 25 mm
+    activity 3 energy bar full scale: 0.2 J / 0.8 = 0.25 J
+    slow-motion factor 4 (chapter plan VP7, a proposal): one preset swing lasts 1.25663706143592 s on screen
+====================================================================================================
+6. STARTER HAND-CHECK (V01-F0): m=2, k=200, x0=0.01, v0=0; stated wn=10, E=0.01 J, x(pi/20)=0
+    wn=10 rad/s  E=0.01 J  x(pi/20)=6.123e-19 m (A), -1.110e-18 m (B)
+    -> CORRECT
+====================================================================================================
+7. AGREEMENT WITH THE CHAPTER OUTPUT (chapters/CH06-dynamics/reference/ch06_vibrations_reference_output.txt)
+    chapter output line   6 contains 'wn=20.000000'               yes
+    chapter output line   6 contains 'fn=3.183099'                yes
+    chapter output line   6 contains 'Tn=0.314159'                yes
+    chapter output line   7 contains '24.5166 mm lower'           yes
+    chapter output line   8 contains 'total energy 0.200000 J'    yes
+    chapter output line   8 contains 'greatest speed 0.400000'    yes
+    chapter output line  11 contains ' +14.14214'                 yes
+    chapter output line  11 contains ' -0.28284'                  yes
+    chapter output line  22 contains 'amplitude X=20.00000 mm'    yes
+    chapter output line  22 contains 'psi=53.13010 deg'           yes
+    chapter output line  22 contains 'first peak at t=0.046365'   yes
+    chapter output line  24 contains 'x=+19.94716 mm'             yes
+    chapter output line  25 contains 'x=+9.55500 mm'              yes
+    chapter output line  25 contains 'v=-0.35140 m/s'             yes
+    chapter output line  28 contains 'wn=10.00000'                yes
+    chapter output line  28 contains 'Tn=0.62832'                 yes
+    chapter output line  29 contains 'wn=40.00000'                yes
+    chapter output line  29 contains 'Tn=0.15708'                 yes
+    chapter output line  29 contains 'E=0.80000'                  yes
+    chapter output line  30 contains 'Tn=0.44429'                 yes
+    chapter output line  31 contains 'Tn=0.22214'                 yes
+    chapter output line  34 contains 'psi=-61.9275 deg'           yes
+    chapter output line  35 contains 'x(0.05 s)=-14.39653 mm'     yes
+    chapter output line  35 contains 'v(0.05 s)=-0.27123 m/s'     yes
+    chapter output line  35 contains 'E=0.650250 J'               yes
+    chapter output line  37 contains 'wn=sqrt(g/d_st)=40.42823'   yes
+    chapter output line  37 contains 'k=m g/d_st=196133.00'       yes
+    chapter output line  39 contains 'psi=106.2602 deg'           yes
+    chapter output line  40 contains 'x(0.10 s)=+19.97134 mm'     yes
+    chapter output line  40 contains 'v(0.10 s)=-0.37595 m/s'     yes
+    chapter output line  40 contains 'E=0.156250 J'               yes
+    chapter output line  42 contains 'kt=G Jp/L=2513.2741'        yes
+    chapter output line  42 contains 'wn=100.26513'               yes
+    chapter output line  43 contains 'angle after 0.01 s +1.07614 deg' yes
+    chapter output line  44 contains 'wn=62.63114'                yes
+    chapter output line  44 contains '(598.083 rev/min)'          yes
+    chapter output line  47 contains 'doubles in 0.06585 s'       yes
+    chapter output line  48 contains '75.24391 mm (closed)'       yes
+    chapter output line 314 contains 'wn=10.000000000000'         yes
+    chapter output line 314 contains 'E=0.010000000000'           yes
+    40 of 40 cited values agree with the chapter output at its printed digits
+====================================================================================================
+8. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the natural scale named)
+  natural period: 2 pi/wn (A) / timed crossings of RK4 (C)                                     7.95e-16  (V01-P103 (LO2))
+  amplitude: hypot (A) / largest x on route B by search (S)                                    1.92e-13  (V01-P001 (plan V01-W1))
+  time of first positive peak: psi/wn (A) / search on route B (S)                              2.83e-08  (V01-P103 (LO2))
+  amplitude: hypot (A) / energy of route B state (B)                                           1.47e-14  (V01-F2 second start)
+  displacement: closed form (A) / transition matrix (B)                                        3.53e-13  (V01-F1 preset, release 20 mm at rest)
+  velocity: closed form (A) / transition matrix (B)                                            3.87e-14  (V01-P006)
+  static deflection: m g / k (A) / mean of turning points of RK4 with gravity (C)              3.25e-15  (V01-P102)
+  speed at a position: energy (A) / search on route B (S)                                      1.34e-14  (V01-P001 (plan V01-W1))
+  polar second moment: pi d^4/32 (A) / Simpson quadrature (Q)                                  0.00e+00  (V01-P006)
+  scaled period: ratio rule (A) / timed RK4 of a rig with that period (C)                      1.77e-15  (V01-P008)
+  time of first leftmost point: Tn/4 (A) / search on route B (S)                               1.28e-08  (V01-P104)
+  equal-energy position: X/sqrt 2 (A) / search on route B (S)                                  2.20e-15  (V01-P108)
+  negative stiffness: cosh closed form (A) / RK4 (C)                                           5.72e-15  (t=0.1 s)
+====================================================================================================
+9. QUERY AT THE END OF THE TIME DOMAIN (V01-F14): preset rig, t = 60 s
+    x(60 s) = 0.0199219164503761 m (B 0.0199219164504743 m, differs by 4.91e-12 of X)  v(60 s) = 0.0353114425886905 m/s (B 0.0353114425888977 m/s, differs by 5.18e-13 of wn X)
+====================================================================================================
+10. INTERMEDIATE VALUES OF THE WORKED STEPS (section 3.4 of the SSOT)
+    V01-P001 t=0.05 s    wn t=1.5 rad  cos=0.0707372016677029  sin=0.997494986604054
+    V01-P005 t=0.10 s    wn t=2.5 rad  cos=-0.801143615546934  sin=0.598472144103956
+    V01-P003 t=0.005 s   wn t=0.336299472983876 rad  cos=0.943982285719003  sin=0.329996127626865
+    V01-P003 t=0.010 s   wn t=0.672598945967752 rad  cos=0.782205111502548  sin=0.623020997671256
+    V01-P006 t=0.01 s    wn t=1.0026513098524 rad  cos=0.53806940915812  sin=0.842900534421608
+    V01-P103 t=0.08 s    wn t=2.4 rad  cos=-0.737393715541245  sin=0.675463180551151
+    V01-P104 t=0.03 s    wn t=1.2 rad  cos=0.362357754476674  sin=0.932039085967226
+    V01-P001 velocity terms at 0.05 s: -x0 wn sin=-0.239398796784973 m/s  v0 cos=-0.0318317407504663 m/s
+    V01-P005 velocity terms at 0.10 s: -x0 wn sin=0.104732625218192 m/s  v0 cos=-0.48068616932816 m/s
+    V01-P001 energy at the start: spring 0.144 J, motion 0.50625 J
