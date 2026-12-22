@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import ref from './reference.json';
 import * as model from '../model';
-import type { CanMeshInput, PairInput, SelectPairInput } from '../model';
+import type { CanMeshInput, PairData, PairInput, SelectPairInput } from '../model';
 
 type Case = { id: string; inputs: Record<string, unknown>; expected: { status: string; classification: null; diagnostics: string[]; outputs: Record<string, number | boolean> } };
 const cases = ref.cases as unknown as Case[];
@@ -99,15 +99,18 @@ describe('meshing and choosing a pair', () => {
   });
 });
 
+/** The full data of a pair that must be valid. */
+const solved = (input: PairInput): PairData => { const r = model.solvePair(input); if (r.status !== 'valid') throw new Error(r.status); return r.data; };
+
 describe('properties of a pair', () => {
   it('the pitch point has one velocity on both gears', () => {
     for (const mesh of ['external', 'internal'] as const) for (const [z1, z2] of [[18, 45], [24, 84], [17, 19]] as const) {
-      const d = model.solvePair({ ...PAIR, z1, z2, mesh }).data!, sign = mesh === 'external' ? -1 : 1;
+      const d = solved({ ...PAIR, z1, z2, mesh }), sign = mesh === 'external' ? -1 : 1;
       expect(sign * d.omega2_rad_s * d.pitchRadius2_m).toBeCloseTo(PAIR.omega1_rad_s * d.pitchRadius1_m, 12);
     }
   });
   it('the module changes every length and no speed ratio', () => {
-    const a = model.solvePair(PAIR).data!, b = model.solvePair({ ...PAIR, module_m: 0.008 }).data!;
+    const a = solved(PAIR), b = solved({ ...PAIR, module_m: 0.008 });
     expect([b.omega2OverOmega1, b.omega2_rad_s, b.gearRatio]).toEqual([a.omega2OverOmega1, a.omega2_rad_s, a.gearRatio]);
     for (const k of ['pitchRadius1_m', 'baseRadius2_m', 'tipRadius1_m', 'rootRadius2_m', 'centreDistance_m', 'basePitch_m', 'pitchLineSpeed_m_s'] as const) expect(b[k] / a[k]).toBeCloseTo(2, 12);
   });
