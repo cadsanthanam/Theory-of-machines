@@ -130,7 +130,7 @@ export const items: readonly Problem[] = [
   item('M04-P107', 'LO2', `A slider-crank has a ${CASES.T3.r} mm crank and a ${CASES.T3.l} mm rod. The line of stroke passes through the crank pivot O. Find how far the piston pin is from O at each dead centre. Find the stroke. Then answer the last part.`,
     [farField(t3.far), nearField(t3.near), strokeField(t3.stroke),
       choice('longer', `The crank is changed for one ${CASES.T3.longer} mm longer. The rod is not changed. What happens to the stroke?`, T3_GAINS.map((g) => (g === 0 ? 'It stays the same.' : `It grows by ${g} mm.`)), t3answer)],
-    'At a dead centre the crank and the rod are in one line. The crank counts at both ends of the travel, so think about both ends when the crank changes.',
+    'Check each dead centre with the crank and the rod in one line. For the last part, find the stroke again with the longer crank and compare the two strokes.',
     `The dead centres are ${f(t3.far, 0)} mm and ${f(t3.near, 0)} mm from O. The stroke is ${f(t3.stroke, 0)} mm, and a crank ${CASES.T3.longer} mm longer adds ${f(t3gain, 0)} mm to it.`),
   item('M04-P108', 'LO2', `The piston pin of a slider-crank is ${f(t4.far, 0)} mm from the crank pivot at one end of its travel and ${f(t4.near, 0)} mm at the other. The line of stroke passes through the crank pivot. Find the stroke, the crank length and the rod length.`,
     [strokeField(t4.stroke), num('crank', 'Crank length OA', 'mm', t4.stroke / 2, 0, TOL), num('rod', 'Rod length AB', 'mm', t4.mid, 0, TOL)],
