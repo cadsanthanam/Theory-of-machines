@@ -91,9 +91,20 @@ describe('Solved problems', () => {
     for (const s of steps) expect(box.getByText(s)).toBeTruthy();
     expect((box.getByTestId('fb-step') as HTMLButtonElement).disabled).toBe(true);
     expect(box.getByTestId('fb-step').textContent).toBe('All steps shown');
-    fireEvent.click(box.getByTestId('fb-answers'));
+    const show = box.getByTestId('fb-answers');
+    expect(show.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(show);
     const answers = box.getByTestId('fb-answer-list').textContent!;
     for (const f of w.fields) expect(answers).toContain(printAnswer(f));
+    // A disclosure, not a one-way press: it says it is open, names what it opens, and closes again.
+    expect(show.getAttribute('aria-expanded')).toBe('true');
+    expect(show.getAttribute('aria-controls')).toBe(box.getByTestId('fb-answer-list').id);
+    expect(show.hasAttribute('aria-pressed')).toBe(false);
+    expect(show.textContent).toBe('Hide the answers');
+    fireEvent.click(show);
+    expect(box.queryByTestId('fb-answer-list')).toBeNull();
+    expect(show.getAttribute('aria-expanded')).toBe('false');
+    expect(show.textContent).toBe('Show the answers');
   });
 
   it('practice: an empty check asks for answers, a wrong answer gets the reason, the right answers are confirmed, and the solution opens after a try', () => {
@@ -126,8 +137,16 @@ describe('Solved problems', () => {
     for (const p of practice) {
       const box = card(p.id);
       expect(box.queryByTestId('fb-hint')).toBeNull();
-      fireEvent.click(box.getByTestId('fb-hint-button'));
+      const button = box.getByTestId('fb-hint-button');
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+      fireEvent.click(button);
       expect(box.getByTestId('fb-hint').textContent).toBe(p.hint);
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+      expect(button.getAttribute('aria-controls')).toBe(box.getByTestId('fb-hint').id);
+      expect(button.hasAttribute('aria-pressed')).toBe(false);
+      fireEvent.click(button);
+      expect(box.queryByTestId('fb-hint')).toBeNull();
+      expect(button.getAttribute('aria-expanded')).toBe('false');
     }
   });
 
@@ -167,9 +186,15 @@ describe('Assessment', () => {
     fireEvent.click(box().getByTestId('fb-check'));
     expect(box().getByTestId('fb-result').textContent).toContain('Not yet.');
     expect(count()).toBe('0 of 8 questions right');
+    // The wrong choice is marked on its group: named by its question, described by the mark, and flagged invalid. Each radio fills its row.
+    const group = box().getByRole('radiogroup', { name: 'Can the four links close into a loop?' });
+    expect(group.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(group.getAttribute('aria-describedby')!)!.textContent).toBe('check this one');
+    for (const radio of within(group).getAllByRole('radio')) { expect(radio.hasAttribute('aria-invalid')).toBe(false); expect(radio.closest('label')!.className).toBe('fb-option'); }
     fireEvent.click(box().getByRole('radio', { name: 'No' }));
     fireEvent.click(box().getByTestId('fb-check'));
     expect(box().getByTestId('fb-result').textContent).toBe(`Right. ${q.explanation}`);
+    expect(box().getByRole('radiogroup').hasAttribute('aria-invalid')).toBe(false);
     expect(count()).toBe('1 of 8 questions right');
     expect(screen.getByTestId('fb-outcome-2').textContent).toBe('1 of 2 right');
     expect(screen.getByTestId('fb-outcome-1').textContent).toBe('0 of 2 right');
@@ -188,7 +213,7 @@ describe('Assessment', () => {
     open('assessment');
     questions.forEach((q, i) => {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Question ${i + 1}(, right)?$`) }));
-      const box = card(q.id), boxes = box.queryAllByRole('textbox'), groups = box.queryAllByRole('group');
+      const box = card(q.id), boxes = box.queryAllByRole('textbox'), groups = box.queryAllByRole('radiogroup');
       let n = 0, g = 0;
       for (const f of q.fields) {
         if (f.kind === 'number') type(boxes[n++]!, f.expected.toFixed(f.decimals));

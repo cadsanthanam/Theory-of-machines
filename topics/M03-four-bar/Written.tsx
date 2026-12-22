@@ -29,12 +29,14 @@ export const isRight = (id: string): boolean => !!draftOf(id).result?.allRight;
 const MARK: Record<Mark, string> = { right: 'right', wrong: 'check this one', empty: 'needs an answer', 'not-a-number': 'enter a number' };
 
 function FieldInput({ field, id, value, mark, onChange }: { field: Field; id: string; value: string; mark: Mark | null; onChange: (v: string) => void }) {
-  const note = mark ? <span className="fb-mark" id={id + '-m'} data-testid="fb-mark">{MARK[mark]}</span> : null;
-  if (field.kind === 'choice') return <fieldset className="fb-field fb-choice" data-mark={mark ?? undefined}><legend>{field.label}</legend>
-    {field.options.map((o, i) => <label key={i} className="fb-option"><input type="radio" name={id} value={i} checked={value === String(i)} onChange={() => onChange(String(i))} />{o}</label>)}
+  const note = mark ? <span className="fb-mark" id={id + '-m'} data-testid="fb-mark">{MARK[mark]}</span> : null, wrong = mark !== null && mark !== 'right';
+  // The choices are one radio group: the group, not each radio, carries the mark (a radio cannot be "invalid" on its own; the answer is).
+  // Each radio is stretched over its whole row, so the row is the target (at least 44 by 44 px) and the dot beside the words shows the choice.
+  if (field.kind === 'choice') return <fieldset className="fb-field fb-choice" role="radiogroup" aria-labelledby={id + '-l'} aria-describedby={mark ? id + '-m' : undefined} aria-invalid={wrong || undefined} data-mark={mark ?? undefined}><legend id={id + '-l'}>{field.label}</legend>
+    {field.options.map((o, i) => <label key={i} className="fb-option"><input type="radio" name={id} value={i} checked={value === String(i)} onChange={() => onChange(String(i))} /><span className="fb-dot" aria-hidden="true" /><span>{o}</span></label>)}
     {note}</fieldset>;
   return <label className="fb-field" data-mark={mark ?? undefined}><span>{field.label}</span>
-    <span className="fb-number"><input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} value={value} aria-invalid={(mark !== null && mark !== 'right') || undefined} aria-describedby={mark ? id + '-m' : undefined} onChange={e => onChange(e.target.value)} /><span className="fb-unit">{field.unit}</span></span>
+    <span className="fb-number"><input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} value={value} aria-invalid={wrong || undefined} aria-describedby={mark ? id + '-m' : undefined} onChange={e => onChange(e.target.value)} /><span className="fb-unit">{field.unit}</span></span>
     {note}</label>;
 }
 
@@ -49,9 +51,9 @@ function Worked({ task }: { task: Task }) {
     {shown > 0 && <Steps steps={steps.slice(0, shown)} />}
     <div className="fb-actions">
       <Button onClick={() => setShown(shown + 1)} disabled={shown >= steps.length} data-testid="fb-step">{shown === 0 ? 'Show the first step' : shown < steps.length ? 'Show the next step' : 'All steps shown'}</Button>
-      <Button tone="primary" onClick={() => setAnswers(true)} aria-pressed={answers} data-testid="fb-answers">Show the answers</Button>
+      <Button tone="primary" onClick={() => setAnswers(!answers)} aria-expanded={answers} aria-controls={task.id + '-answers'} data-testid="fb-answers">{answers ? 'Hide the answers' : 'Show the answers'}</Button>
     </div>
-    {answers && <dl className="fb-answers" data-testid="fb-answer-list">{task.fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{printAnswer(field)}</dd></div>)}</dl>}
+    {answers && <dl className="fb-answers" id={task.id + '-answers'} data-testid="fb-answer-list">{task.fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{printAnswer(field)}</dd></div>)}</dl>}
   </>;
 }
 
@@ -68,9 +70,9 @@ function Answerable({ task, onResult }: { task: Task; onResult?: () => void }) {
     <div className="fb-fields">{task.fields.map((field, i) => <FieldInput key={field.id} field={field} id={`${task.id}-${field.id}`} value={values[i]!} mark={result ? result.marks[i]! : null} onChange={v => set(i, v)} />)}</div>
     <div className="fb-actions">
       <Button tone="primary" onClick={check} data-testid="fb-check">Check my answer</Button>
-      <Button onClick={() => setHint(true)} aria-pressed={hint} data-testid="fb-hint-button">Hint</Button>
+      <Button onClick={() => setHint(!hint)} aria-expanded={hint} aria-controls={task.id + '-hint'} data-testid="fb-hint-button">{hint ? 'Hide the hint' : 'Hint'}</Button>
     </div>
-    {hint && <p className="fb-hint" data-testid="fb-hint">{task.hint}</p>}
+    {hint && <p className="fb-hint" id={task.id + '-hint'} data-testid="fb-hint">{task.hint}</p>}
     <p className="fb-result" role="status" data-testid="fb-result">{message}</p>
     {task.kind === 'practice' && result && !result.anyEmpty && task.steps && <details className="fb-solution" data-testid="fb-solution"><summary>Show the solution</summary><Steps steps={task.steps} /></details>}
   </>;
