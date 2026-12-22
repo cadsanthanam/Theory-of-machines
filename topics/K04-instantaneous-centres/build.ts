@@ -1,4 +1,4 @@
-// K04 Experiment activity 2 "Construct the rod's still point" (task K04-A002): the targets (crank at 60 and at 90 degrees), the steps, the checks,
+// K04 Experiment activity 2 "Construct the rod's instantaneous centre" (task K04-A002): the targets (crank at 60 and at 90 degrees), the steps, the checks,
 // the hints and the sentences. Pure: no React, no drawing. The model gives the exact centre (model.ts); the learner's construction is compared with it (KC4).
 // The diagram is the rig itself: points are in mm from the crank shaft, so a line drawn through A or B lies over the drawing.
 import { apply, cross, directionFor, dist, firstWrongStep, nextHint, sub, withinPoint } from '../../src/shared/construction/construction';
@@ -27,11 +27,11 @@ export function kit(deg: number): Kit {
   return { deg, links, target: { A: h.A, B: h.B, I13, omega3: c.omega3!, vA: (ENGINE.r / 1000) * ENGINE.omega, vAVec: vm.vA, vBVec: vm.vB, largest: I13 ? Math.hypot(I13[0], I13[1]) : 300 },
     steps: [
       { tool: 'line', link: 'vA', line: { id: 'l1' }, caption: "Draw a line through A at right angles to the pin's velocity.",
-        hints: { plain: 'A point on a turning link moves at right angles to the line joining it to its still point. So the still point is on this line.', tool: "Start at A. Choose the pin's velocity and at right angles to it.", shown: "The faint line is the line through A." } },
+        hints: { plain: 'A point on a turning link moves at right angles to the line joining it to its instantaneous centre. So that centre is on this line.', tool: "Start at A. Choose the pin's velocity and at right angles to it.", shown: "The faint line is the line through A." } },
       { tool: 'line', link: 'vB', line: { id: 'l2' }, caption: "Draw a line through B at right angles to the piston's velocity.",
         hints: { plain: 'The same holds for B. The piston moves along the stroke line, so this line is at right angles to the stroke.', tool: "Start at B. Choose the piston's velocity and at right angles to it.", shown: 'The faint line is the line through B.' } },
-      { tool: 'cross', link: null, cross: { lines: ['l1', 'l2'], name: 'i' }, caption: "Mark where the two lines cross. That point is the rod's still point.",
-        hints: { plain: "The still point is on both lines, so it is where they cross.", tool: 'Press Mark the crossing.', shown: 'The faint point is the still point.' } }
+      { tool: 'cross', link: null, cross: { lines: ['l1', 'l2'], name: 'i' }, caption: "Mark where the two lines cross. That point is the rod's instantaneous centre.",
+        hints: { plain: "The instantaneous centre is on both lines, so it is where they cross.", tool: 'Press Mark the crossing.', shown: 'The faint point is the instantaneous centre.' } }
     ] };
 }
 export const START_POINTS = (k: Kit): Readonly<Record<string, Vec>> => ({ A: k.target.A, B: k.target.B });
@@ -70,12 +70,12 @@ export function compare(c: Construction, k: Kit): Comparison | null {
     verdict: pass ? 'They match.' : 'They do not match. Ask for a hint, or press Undo and try again.' };
 }
 /** The rod's turning speed and the piston's speed read from the learner's point: omega3 = v_A / AI, and the sense of the turn from the side of A on which the point lies. */
-export function readings(c: Construction, k: Kit): { omega3: number; sense: 'counter-clockwise' | 'clockwise' } | null {
+export function readings(c: Construction, k: Kit): { omega3: number; sense: 'anticlockwise' | 'clockwise' } | null {
   const i = c.points['i'];
   if (!i) return null;
   const vA: Vec = [-k.target.A[1], k.target.A[0]], r = sub(k.target.A, i), omega3 = k.target.vA / (dist(i, k.target.A) / 1000);
   // v_A = omega3 k x (A - I): the sign of the cross product of (A - I) and v_A gives the turn
-  return { omega3, sense: cross(r, vA) >= 0 ? 'counter-clockwise' : 'clockwise' };
+  return { omega3, sense: cross(r, vA) >= 0 ? 'anticlockwise' : 'clockwise' };
 }
 
 export function hintFor(k: Kit, step: number, level: HintLevel): { text: string; link: string | null; faint: boolean } | null {

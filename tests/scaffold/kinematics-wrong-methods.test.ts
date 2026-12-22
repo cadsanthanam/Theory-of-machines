@@ -64,9 +64,10 @@ for (const [id, r, l, deg, w, rpm] of [['K02-P1', 50, 200, 120, 40, 0], ['K02-P2
   add('K02-T7', 'rel', 'the crank speed only', w); add('K02-T7', 'rel', 'the sizes subtracted', w - Math.abs(s.w3)); add('K02-T7', 'rub', 'the crank speed only', w * 0.012); add('K02-T7', 'rub', 'the diameter used', (w - s.w3) * 0.024);
   add('K02-T8', 'rel', 'the crank speed used', 150 * RPM); add('K02-T8', 'rel', 'the crank and rod difference used', 150 * RPM - q.w3); add('K02-T8', 'rub', 'the diameter used', Math.abs(q.w3) * 0.018);
 }
-for (const [id, d, r, L, deg, w, ram] of [['K03-P1', 300, 120, 300, 240, 4, true], ['K03-P2', 160, 60, 220, 300, 60 * RPM, true], ['K03-T3', 220, 80, 200, 50, 40 * RPM, false], ['K03-T4', 180, 90, 160, 250, 3, false]] as const) {
+for (const [id, d, r, L, deg, w, ram] of [['K03-P1', 260, 110, 280, 230, 4, true], ['K03-P2', 160, 60, 220, 315, 60 * RPM, true], ['K03-T3', 220, 80, 200, 50, 40 * RPM, false], ['K03-T4', 180, 90, 160, 250, 3, false]] as const) {
   const s = shaper(d, r, L, deg, w);
   add(id, 'pin', 'millimetres left as metres', s.pin * 1000); add(id, 'along', 'the whole pin speed', s.pin); add(id, 'across', 'the whole pin speed', s.pin);
+  add(id, 'along', 'the two parts exchanged', Math.abs(s.across)); add(id, 'across', 'the two parts exchanged', s.along);
   add(id, 'wl', 'the whole pin speed turns the lever', s.whole); add(id, 'wl', 'divided by the distance to P', s.wrongRadius); add(id, 'wl', 'sign reversed', -s.wl);
   if (ram) { add(id, 'ram', 'the pin speed given', s.pin); add(id, 'ram', 'the speed of the rod pin P given', s.top); }
 }

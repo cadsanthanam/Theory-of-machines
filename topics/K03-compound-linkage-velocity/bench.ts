@@ -129,7 +129,7 @@ export function bench(choice = 0): Spec {
         quantities: [
           quantity('distance from the lever pivot to the block', norm(v.B!), 'm'),
           quantity('ram velocity, negative on the forward stroke', v.vR!, 'm/s'),
-          quantity('lever speed, counter-clockwise positive', v.omegaL!, 'rad/s'),
+          quantity('lever speed, anticlockwise positive', v.omegaL!, 'rad/s'),
         ],
         read:
           'Block radius ' +

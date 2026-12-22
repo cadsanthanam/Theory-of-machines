@@ -7,9 +7,9 @@ import { ARM_CASES, accelerationsAt, armAccel, coriolisZeros, peakCoriolis } fro
 import type { Accelerations, ArmCase } from './model';
 
 export const DEG = Math.PI / 180;
-/** The declared speed of the shaper, 30 rev/min (KD-7: draft), the arm's 2 rad/s, and the slow motion of Play, 1/5 (KV5). */
-export const OMEGA = PRESET_OMEGA, SLOW = 5;
-export const PLAY_DEG_PER_S = (OMEGA / SLOW) / DEG;
+/** The declared speed of the shaper, 30 rev/min (KD-7: draft), shown by Play in real time (KV5: crank and slotted lever, one turn in 2 s). Only the shaper of activity 3 plays. */
+export const OMEGA = PRESET_OMEGA;
+export const PLAY_DEG_PER_S = OMEGA / DEG;
 export const START_3 = 30;
 
 /** One stage for all three activities, in its own units (1 unit = 1 mm of the rig, y down on the screen). The shaper has its lever pivot O at the origin and the crank centre above it; the plain arm is drawn on the same stage. */
@@ -53,14 +53,14 @@ export const scaleArmV = (): Scale => fixedScale(Math.abs(ARM_CASES[0]!.s), shor
 export const scale3 = (): Scale => fixedScale(cycleStats().longest, shorterSide);
 
 export const SPEED_NOTE = `Shown for a crank speed of 30 rev/min (${OMEGA.toFixed(2)} rad/s) and an arm speed of 2 rad/s`;
-export const badge = (playing: boolean): string => (playing ? `Slow motion: 1/${SLOW} of real speed` : 'Stopped view at a steady speed');
+export const badge = (playing: boolean): string => (playing ? `Real speed: one turn in ${Math.round((2 * Math.PI) / OMEGA)} s` : 'Stopped view at a steady speed');
 
 export const INSTRUCTION_1 = 'Point the Coriolis arrow on the block, then press Check. Four cases.';
 export const INSTRUCTION_2 = 'Press Next reason.';
 export const INSTRUCTION_3 = 'Turn the crank and watch the Coriolis arrow at the block.';
 export const CHOICES = ['Along the arm, outward', 'Along the arm, inward', 'Across the arm, on its anticlockwise side', 'Across the arm, on its clockwise side'] as const;
 /** The index of the right choice for a case: the Coriolis part is always across the arm; the side follows the two signs. */
-export const rightChoice = (c: ArmCase): number => (armAccel(c).side === 'counter-clockwise' ? 2 : 3);
+export const rightChoice = (c: ArmCase): number => (armAccel(c).side === 'anticlockwise' ? 2 : 3);
 export const caseLabel = (c: ArmCase): string => `Arm turning ${c.omega > 0 ? 'anticlockwise' : 'clockwise'}, block sliding ${c.s > 0 ? 'outward' : 'inward'}`;
 export const caseSentence = (c: ArmCase): string => `The arm turns ${c.omega > 0 ? 'anticlockwise' : 'clockwise'} at ${Math.abs(c.omega)} rad/s and the block slides ${c.s > 0 ? 'outward' : 'inward'} at ${formatSpeed(c.s)} m/s.`;
 export const WRONG_1 = 'Not yet. Turn the slide arrow a quarter turn the way the arm is turning.';

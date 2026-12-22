@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ARM_CASES, armAccel } from '../model';
-import { CHOICES, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, NO_SLIDE, NO_TURN, OMEGA, REVERSED, SCALE_BAR_AT, SCALE_BAR_V_AT, STAGE, WRONG_1, RIGHT_1, ARM, at3, badge, blockAt, caseLabel, caseSentence, cycleStats, observation1, observation3, peakSentence, reasonSentence, rightChoice, scale3, scaleArmA, scaleArmV, shorterSide, stateSentence, toStage, armDir } from '../view';
+import { PLAY_DEG_PER_S, CHOICES, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, NO_SLIDE, NO_TURN, OMEGA, REVERSED, SCALE_BAR_AT, SCALE_BAR_V_AT, STAGE, WRONG_1, RIGHT_1, ARM, at3, badge, blockAt, caseLabel, caseSentence, cycleStats, observation1, observation3, peakSentence, reasonSentence, rightChoice, scale3, scaleArmA, scaleArmV, shorterSide, stateSentence, toStage, armDir } from '../view';
 
 const inside = (p: readonly [number, number], margin = 0) => p[0] >= STAGE.x + margin && p[0] <= STAGE.x + STAGE.w - margin && p[1] >= STAGE.y + margin && p[1] <= STAGE.y + STAGE.h - margin;
 const words = (s: string) => s.trim().split(/\s+/).length;
@@ -49,7 +49,7 @@ describe('K07 sentences (KV7, KF3)', () => {
     expect(peakSentence()).toBe('Greatest on the cutting side 0.391 m/s², on the return side 0.862 m/s².');
     expect(caseSentence(ARM_CASES[3]!)).toBe('The arm turns clockwise at 2 rad/s and the block slides inward at 0.50 m/s.');
   });
-  it('the right choice of each case follows the two signs: across the arm, counter-clockwise side for outward + counter-clockwise or inward + clockwise', () => {
+  it('the right choice of each case follows the two signs: across the arm, anticlockwise side for outward + anticlockwise or inward + clockwise', () => {
     expect(ARM_CASES.map(rightChoice)).toEqual([2, 3, 3, 2]);
     expect(CHOICES[2]).toBe('Across the arm, on its anticlockwise side');
   });
@@ -57,5 +57,5 @@ describe('K07 sentences (KV7, KF3)', () => {
     expect(stateSentence(at3(90))).toBe(NO_SLIDE); expect(stateSentence(at3(270))).toBe(NO_SLIDE); expect(stateSentence(at3(210))).toBe(NO_TURN); expect(stateSentence(at3(330))).toBe(NO_TURN);
     for (const d of [0, 30, 150, 300]) expect(stateSentence(at3(d))).toBe('');
   });
-  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady speed'); expect(badge(true)).toBe('Slow motion: 1/5 of real speed'); expect(OMEGA).toBeCloseTo(Math.PI, 12); });
+  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady speed'); expect(badge(true)).toBe('Real speed: one turn in 2 s'); expect(OMEGA).toBeCloseTo(Math.PI, 12); expect(360 / PLAY_DEG_PER_S).toBeCloseTo(2, 12); });
 });

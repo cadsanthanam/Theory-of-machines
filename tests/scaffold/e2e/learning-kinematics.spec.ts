@@ -6,9 +6,9 @@ const mode = (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode
 // Each topic: its practice problem P1 (answers printed in the topic SSOT), one assessment item, the counts, and the narrowest width.
 interface Topic { id: string; p1: { texts: string[]; radios?: string[] }; item: { id: string; texts?: string[]; radios?: string[] }; count: number }
 const TOPICS: Topic[] = [
-  { id: 'K03', p1: { texts: ['0.48', '0.35', '0.33', '-1.60', '0.46'], radios: ['Toward the lever pivot', 'Returning (to the right)'] }, item: { id: 'K03-T6', texts: ['0.215', '0.503', '2.33'] }, count: 6 },
+  { id: 'K03', p1: { texts: ['0.44', '0.39', '0.21', '-1.09', '0.29'], radios: ['Toward the lever pivot', 'Returning (to the right)'] }, item: { id: 'K03-T6', texts: ['0.215', '0.503', '2.33'] }, count: 6 },
   { id: 'K02', p1: { texts: ['2.00', '1.51', '5.12'], radios: ['Toward the crank shaft'] }, item: { id: 'K02-T8', texts: ['2.65', '0.0238'] }, count: 8 },
-  { id: 'K07', p1: { texts: ['1.12', '0.522', '-2.53', '1.83', '-12.3', '3.72'], radios: ['Rightward'] }, item: { id: 'K07-T3', texts: ['4.8'], radios: ['Across the arm, on its anticlockwise side'] }, count: 6 },
+  { id: 'K07', p1: { texts: ['0.849', '0.226', '-2.40', '1.05', '-12.7', '3.44'], radios: ['Rightward'] }, item: { id: 'K07-T3', texts: ['4.8'], radios: ['Across the arm, on its anticlockwise side'] }, count: 6 },
   { id: 'K06', p1: { texts: ['50.0', '349'], radios: ['Away from the crank shaft'] }, item: { id: 'K06-T6', radios: ['At the horizontal tangents of the signed velocity curve.'] }, count: 8 },
   { id: 'K05', p1: { texts: ['3.35', '0.10', '4.75', '4.75', '13.6', '47.5'] }, item: { id: 'K05-T8', radios: ['Every acceleration, and α3 and α4, becomes 9 times as large.'] }, count: 8 },
   { id: 'K04', p1: { texts: ['20.97', '0.98'], radios: ['Outside the pivots, on the side of O2 away from O4', 'The same way as the crank'] }, item: { id: 'K04-T8', texts: ['4.56'] }, count: 8 }

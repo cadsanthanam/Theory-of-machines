@@ -215,16 +215,26 @@ SOLVED AND PRACTICE CASES (new numbers written for this plan)
     ram x=461.489 mm  ram v=-0.2977 m/s  ram a=-0.4974 m/s2  rod w=-0.1565 rad/s
     crank pin acc=1.5791 m/s2 = lever point normal 0.3210 (toward O) + tangential +0.4443 + slide acc -1.0009 (along slot) + Coriolis +0.4196 (across slot); lever alpha=+1.4320 rad/s2
     closure residual of the five-part sum: 0.00e+00 m/s2
-[K03-P1] slotted lever d=300 r=120 L=300 rod=420 mm, theta=240 deg, w=+4 rad/s
-    OB=205.052 mm  crank pin speed=0.4800 m/s  slide along slot=-0.3511 m/s  across slot=-0.3273 m/s  lever w=-1.5960 rad/s
-    ram x=332.012 mm  ram v=+0.4622 m/s  ram a=+3.7208 m/s2  rod w=-0.3337 rad/s
-    crank pin acc=1.9200 m/s2 = lever point normal 0.5223 (toward O) + tangential -2.5254 + slide acc +1.8314 (along slot) + Coriolis +1.1208 (across slot); lever alpha=-12.3158 rad/s2
-    closure residual of the five-part sum: 4.00e-16 m/s2
-[K03-P2] slotted lever d=160 r=60 L=220 rod=320 mm, theta=300 deg, w=+6.28319 rad/s
+[K03-P1] slotted lever d=260 r=110 L=280 rod=400 mm, theta=230 deg, w=+4 rad/s
+    OB=189.426 mm  crank pin speed=0.4400 m/s  slide along slot=-0.3882 m/s  across slot=-0.2071 m/s  lever w=-1.0935 rad/s
+    ram x=294.973 mm  ram v=+0.2898 m/s  ram a=+3.4371 m/s2  rod w=-0.2861 rad/s
+    crank pin acc=1.7600 m/s2 = lever point normal 0.2265 (toward O) + tangential -2.4017 + slide acc +1.0550 (along slot) + Coriolis +0.8490 (across slot); lever alpha=-12.6791 rad/s2
+    closure residual of the five-part sum: 4.97e-16 m/s2
+[K03-P2] slotted lever d=160 r=60 L=220 rod=320 mm, theta=315 deg, w=+6.28319 rad/s
+    OB=124.994 mm  crank pin speed=0.3770 m/s  slide along slot=+0.3412 m/s  across slot=-0.1603 m/s  lever w=-1.2822 rad/s
+    ram x=394.407 mm  ram v=+0.2614 m/s  ram a=-5.0900 m/s2  rod w=+0.2995 rad/s
+    crank pin acc=2.3687 m/s2 = lever point normal 0.2055 (toward O) + tangential +3.0190 + slide acc +1.2125 (along slot) + Coriolis -0.8750 (across slot); lever alpha=+24.1535 rad/s2
+    closure residual of the five-part sum: 3.14e-16 m/s2
+[K03-F14 (the K03-P2 machine at another angle)] slotted lever d=160 r=60 L=220 rod=320 mm, theta=300 deg, w=+6.28319 rad/s
     OB=112.126 mm  crank pin speed=0.3770 m/s  slide along slot=+0.2690 m/s  across slot=-0.2641 m/s  lever w=-2.3558 rad/s
     ram x=378.762 mm  ram v=+0.4959 m/s  ram a=-5.9684 m/s2  rod w=+0.4335 rad/s
     crank pin acc=2.3687 m/s2 = lever point normal 0.6223 (toward O) + tangential +2.9573 + slide acc +2.2820 (along slot) + Coriolis -1.2673 (across slot); lever alpha=+26.3751 rad/s2
     closure residual of the five-part sum: 4.97e-16 m/s2
+[K03-F19 (station machine, motor reversed)] slotted lever d=200 r=100 L=180 rod=270 mm, theta=30 deg, w=-3.14159 rad/s
+    OB=264.575 mm  crank pin speed=0.3142 m/s  slide along slot=-0.2057 m/s  across slot=-0.2375 m/s  lever w=-0.8976 rad/s
+    ram x=328.737 mm  ram v=+0.1507 m/s  ram a=-0.2386 m/s2  rod w=+0.1960 rad/s
+    crank pin acc=0.9870 m/s2 = lever point normal 0.2132 (toward O) + tangential +0.2769 + slide acc -0.5329 (along slot) + Coriolis +0.3692 (across slot); lever alpha=+1.0466 rad/s2
+    closure residual of the five-part sum: 1.24e-16 m/s2
 -- K04
 [K04-W1 (engine, 30 deg, 100 rad/s)] I24 is 25.00 mm from O on the line at right angles to the stroke: piston speed 2.5000 m/s; I13=(173.21, 100.00) mm, A to I13 160.00 mm, rod speed 25.0000 rad/s
 [K04-W2 (four-bar rig, 300 deg, 10 rad/s)] I24 is 16.63 mm from O2 and 63.37 mm from O4 on the frame line: w4 = 10 x 16.63/63.37 = 2.6243 rad/s (loop method 2.6243)
@@ -270,11 +280,11 @@ SOLVED AND PRACTICE CASES (new numbers written for this plan)
     ram x=461.489 mm  ram v=-0.2977 m/s  ram a=-0.4974 m/s2  rod w=-0.1565 rad/s
     crank pin acc=1.5791 m/s2 = lever point normal 0.3210 (toward O) + tangential +0.4443 + slide acc -1.0009 (along slot) + Coriolis +0.4196 (across slot); lever alpha=+1.4320 rad/s2
     closure residual of the five-part sum: 0.00e+00 m/s2
-[K07-P1] slotted lever d=300 r=120 L=300 rod=420 mm, theta=240 deg, w=+4 rad/s
-    OB=205.052 mm  crank pin speed=0.4800 m/s  slide along slot=-0.3511 m/s  across slot=-0.3273 m/s  lever w=-1.5960 rad/s
-    ram x=332.012 mm  ram v=+0.4622 m/s  ram a=+3.7208 m/s2  rod w=-0.3337 rad/s
-    crank pin acc=1.9200 m/s2 = lever point normal 0.5223 (toward O) + tangential -2.5254 + slide acc +1.8314 (along slot) + Coriolis +1.1208 (across slot); lever alpha=-12.3158 rad/s2
-    closure residual of the five-part sum: 4.00e-16 m/s2
+[K07-P1] slotted lever d=260 r=110 L=280 rod=400 mm, theta=230 deg, w=+4 rad/s
+    OB=189.426 mm  crank pin speed=0.4400 m/s  slide along slot=-0.3882 m/s  across slot=-0.2071 m/s  lever w=-1.0935 rad/s
+    ram x=294.973 mm  ram v=+0.2898 m/s  ram a=+3.4371 m/s2  rod w=-0.2861 rad/s
+    crank pin acc=1.7600 m/s2 = lever point normal 0.2265 (toward O) + tangential -2.4017 + slide acc +1.0550 (along slot) + Coriolis +0.8490 (across slot); lever alpha=-12.6791 rad/s2
+    closure residual of the five-part sum: 4.97e-16 m/s2
     K07-P2 turning arm: w = -3 rad/s (clockwise), block moving inward at 0.4 m/s, 0.25 m out: Coriolis magnitude 2.40 m/s2, arm-point normal part 2.25 m/s2
 ====================================================================================================
 Largest relative disagreement between the two methods: velocity-level 3.52e-09, acceleration-level 6.93e-07

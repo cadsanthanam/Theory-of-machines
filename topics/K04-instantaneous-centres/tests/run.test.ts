@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { canonicalJson, snapshotIdentity } from '../../../src/shared/scientific-run';
 import type { Run, Snapshot } from '../../../src/shared/scientific-run';
 import ref from './reference.json';
-import { engineCentres, fourBarCentres, meet, wheelAt } from '../model';
-import { engineCentresRun, fourBarCentresRun, wheelRun } from '../run';
+import { CLAMP, CLAMP_IN_LINE, CLAMP_OPEN, clampCentres, engineCentres, fourBarCentres, meet, wheelAt } from '../model';
+import { clampCentresRun, engineCentresRun, fourBarCentresRun, wheelRun } from '../run';
 import { metadata } from '../topic';
 
 type Lengths = [number, number, number, number];
@@ -35,6 +35,23 @@ describe('K04 run outputs equal the direct model call exactly', () => {
         expect(fourBarCentresRun.model.query(b, theta).data).toEqual(fourBarCentres([30, 60, 70, 80], theta, w));
       }
     }
+  });
+});
+
+describe('K04 clamp run (F8 to F12)', () => {
+  it('equals the direct model call at the reference cases and over the swing', async () => {
+    const run = await clampCentresRun.run({});
+    for (const h of [...ref.clamps.map((c) => c.handleDeg * DEG), ...Array.from({ length: 101 }, (_, i) => CLAMP_IN_LINE + (i / 100) * (CLAMP_OPEN - CLAMP_IN_LINE))].filter((h) => h <= CLAMP_OPEN))
+      expect(clampCentresRun.model.query(run, h)).toEqual({ status: 'valid', data: clampCentres(h), diagnostics: [] });
+    expect(run.result).toMatchObject({ status: 'valid', data: { periodic: false, intervals: [{ minSI: CLAMP_IN_LINE, maxSI: CLAMP_OPEN }] } });
+  });
+  it('records the sizes of its one clamp and the M07 version, takes no input, and refuses an angle outside its range', async () => {
+    const run = await clampCentresRun.run({}), config = run.input.solverConfig;
+    expect(run.runId).toBe(createHash('sha256').update(canonicalJson(run.input), 'utf8').digest('hex'));
+    expect(config).toMatchObject({ handlePivotX: CLAMP.A[0], handlePivotY: CLAMP.A[1], handleCrank: CLAMP.a, link: CLAMP.b, armPinX: CLAMP.c[0], armPinY: CLAMP.c[1], jaw: CLAMP.jaw, modelM07: '0.1.0' });
+    expect(clampCentresRun.model.solve({ ...run.input, solverConfig: { ...config, link: 0.09 } }).status).toBe('unsupported');
+    expect(clampCentresRun.model.validate({ jaw: 0.1 }).ok).toBe(false);
+    for (const h of [0, 4.9 * DEG, 106 * DEG, NaN]) { const q = clampCentresRun.model.query(run, h); expect(q.status).toBe('invalid-input'); expect(q).not.toHaveProperty('data'); }
   });
 });
 

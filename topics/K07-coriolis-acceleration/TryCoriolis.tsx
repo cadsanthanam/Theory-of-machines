@@ -23,7 +23,7 @@ const DEG = Math.PI / 180;
 /** The arm drawn on the stage: a bar from the pivot, the block on it, and a curved arrow around the pivot for the sense it turns. */
 function ArmDrawing({ omega, rho, u }: { omega: number; rho: number; u: number }) {
   const P = ARM.pivot, { e } = armDir(), end: Vec = [P[0] + e[0] * ARM.lengthMm, P[1] - e[1] * ARM.lengthMm], B = blockAt(rho), a = ARM.angleDeg;
-  // curved arrow: a circle arc of radius 60 beside the pivot on the side opposite the arm; counter-clockwise runs 150 to 250 degrees, clockwise the other way
+  // curved arrow: a circle arc of radius 60 beside the pivot on the side opposite the arm; anticlockwise runs 150 to 250 degrees, clockwise the other way
   const r = 62, from = omega > 0 ? 150 : 250, to = omega > 0 ? 250 : 150, pts: string[] = [];
   for (let i = 0; i <= 24; i++) { const th = (from + ((to - from) * i) / 24) * DEG; pts.push(`${(P[0] + r * Math.cos(th)).toFixed(1)},${(P[1] - r * Math.sin(th)).toFixed(1)}`); }
   const tip = (to * DEG), tan: Vec = omega > 0 ? [-Math.sin(tip), -Math.cos(tip)] : [Math.sin(tip), Math.cos(tip)], hx = P[0] + r * Math.cos(tip), hy = P[1] - r * Math.sin(tip);

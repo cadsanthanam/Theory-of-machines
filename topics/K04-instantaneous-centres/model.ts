@@ -1,8 +1,10 @@
-// K04 instantaneous-centre layer (topic SSOT 2.1, 2.3, 2.4): closed form, intersection of two lines. Positions come from M03 (four-bar) and M04
-// (slider-crank); nothing is stepped or searched. Frames as the owner models (KV6): the four-bar has O2 at the origin and O4 at (g, 0); the
+// K04 instantaneous-centre layer (topic SSOT 2.1, 2.3, 2.4): closed form, intersection of two lines. Positions come from M03 (four-bar), M04
+// (slider-crank) and M07 (toggle clamp); nothing is stepped or searched. Frames as the owner models (KV6): the four-bar has O2 at the origin and O4 at (g, 0); the
 // slider-crank has the crank shaft at the origin and the stroke along x. Lengths in mm, speeds in m/s, angular speeds in rad/s.
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
+import { toggleAt } from '../M07-special-linkages/model';
+import type { ToggleDims } from '../M07-special-linkages/model';
 
 export type Vec = readonly [number, number];
 export type CentreStatus = 'singular' | 'valid' | 'at-infinity' | 'infeasible' | 'invalid-input';
@@ -23,7 +25,7 @@ export function meet(p: Vec, d: Vec, q: Vec, e: Vec): Vec | null {
 /** Number of centres of a mechanism of n links: n (n - 1) / 2. */
 export const centreCount = (n: number): number => { if (!Number.isInteger(n) || n < 2) throw new RangeError('a mechanism has at least two links'); return (n * (n - 1)) / 2; };
 
-/* ---------- wheel (activity 1): rolling without slip; the contact point is the still point ---------- */
+/* ---------- wheel (activity 1): rolling without slip; the contact point is the instantaneous centre ---------- */
 export interface WheelPoint { readonly distance: number; readonly speed: number }
 export interface Wheel { readonly omega: number; readonly centre: number; readonly side: WheelPoint; readonly top: WheelPoint; readonly contact: WheelPoint }
 /** Wheel of radius R (m) whose centre moves at vc (m/s): turning speed vc / R; each point's speed is that times its distance from the contact point. */
@@ -72,7 +74,7 @@ export function engineCentres(rMm: number, lMm: number, theta: number, omega: nu
 
 /** The two velocities the centres give for the engine (m/s), for crank speed omega (rad/s). The pin turns about the crank shaft: v_A = omega k x OA. The piston moves
  * with the point of the crank at I24: v_B = omega k x (0, I24y), along the stroke. Null where the centres are not found.
- * Signs (KV6): x along the stroke away from the crank shaft, y up, omega counter-clockwise positive. So vB[0] is negative while the piston moves toward the crank shaft
+ * Signs (KV6): x along the stroke away from the crank shaft, y up, omega anticlockwise positive. So vB[0] is negative while the piston moves toward the crank shaft
  * (crank angle 0 to 180 degrees for a positive omega) and vB[1] is 0. Pass the signed omega: engineCentres uses only its size, so the sense of the turn enters here. */
 export function engineVelocities(c: EngineCentres, omega: number): { readonly vA: Vec; readonly vB: Vec } | null {
   if ((c.status !== 'valid' && c.status !== 'at-infinity') || !c.A || c.I24y === undefined) return null;
@@ -106,4 +108,36 @@ export function fourBarCentres(lengthsMm: readonly [number, number, number, numb
   if (Math.abs(d[1]) <= 1e-9 * Math.hypot(d[0], d[1])) return { status: 'at-infinity', ...base, ratio: 1, sameSense: true, omega4: Math.abs(omega2) };
   const t = -A[1] / d[1], x = A[0] + t * d[0], d12 = Math.abs(x), d14 = Math.abs(x - g), between = x > 0 && x < g;
   return { status: 'valid', ...base, I24: x, d12, d14, ratio: d12 / d14, sameSense: !between, omega4: Math.abs(omega2) * (d12 / d14) };
+}
+
+/* ---------- toggle clamp (Concepts C7) ---------- */
+/** The one clamp of this topic, in metres: arm pivot O4 at the origin, handle pivot O2 at A. The same sizes as the clamp of the M07 station, held here because a topic
+ * may import only another topic's model (master A3); tests compare the ratio with M07's own. No other sizes are offered: for some of them M07 can return the mirror assembly. */
+export const CLAMP: ToggleDims = { A: [0.083, 0.02], a: 0.032, b: 0.081, c: [0.03, -0.02], jaw: 0.105 };
+/** Handle angle (rad, counted from the stop) at which the three pins are in one line, and at which the clamp is fully open. */
+export const CLAMP_IN_LINE = (5 * Math.PI) / 180, CLAMP_OPEN = (105 * Math.PI) / 180;
+export interface ClampCentres {
+  readonly status: CentreStatus;
+  /** Positions in mm from the arm pivot (y up): pin B joins the handle and the link, pin C joins the link and the arm, J is the jaw. */
+  readonly B?: Vec; readonly C?: Vec; readonly J?: Vec;
+  /** Centre I24 of the handle (link 2) and the arm (link 4), mm: the line of the link BC meets the line through the two pivots. d12 is its distance from the handle pivot O2, d14 from the arm pivot O4. */
+  readonly I24?: Vec; readonly d12?: number; readonly d14?: number;
+  /** Arm speed over handle speed, a size. `sameSense` is left out where the ratio is zero, because an arm at rest has no sense of turning. */
+  readonly ratio?: number; readonly sameSense?: boolean;
+  /** Travel of the jaw along its path for one degree of the handle at this instant, mm (a size). */
+  readonly jawPerDegree?: number;
+  readonly message?: string;
+}
+export function clampCentres(handle: number): ClampCentres {
+  if (!(handle >= CLAMP_IN_LINE - 1e-12 && handle <= CLAMP_OPEN + 1e-12)) return { status: 'invalid-input', message: 'The handle angle must be from 5 to 105 degrees.' };
+  const q = toggleAt(CLAMP, handle - CLAMP_IN_LINE);
+  if (q.status === 'invalid-input') return { status: 'invalid-input', message: 'The clamp is outside the range of its model.' };
+  if (q.status !== 'valid' || !q.B || !q.C || !q.J) return { status: 'infeasible' };
+  const mm = (p: Vec): Vec => [p[0] * 1000, p[1] * 1000], A = mm(CLAMP.A), B = mm(q.B), C = mm(q.C), J = mm(q.J), link = sub(C, B);
+  if (Math.abs(cross(link, C)) <= SINGULAR_RELATIVE * Math.hypot(...link) * Math.hypot(...C)) return { status: 'singular', message: 'The links are aligned. This position does not determine a unique turning speed.' };
+  const I24 = meet(B, link, [0, 0], A), travel = (ratio: number) => (ratio * CLAMP.jaw * 1000 * Math.PI) / 180;
+  if (!I24) return { status: 'at-infinity', B, C, J, ratio: 1, sameSense: true, jawPerDegree: travel(1) };
+  const d12 = Math.hypot(...sub(I24, A)), d14 = Math.hypot(...I24), ratio = d12 / d14, span = Math.hypot(...A);
+  const between = d12 < span && d14 < span;
+  return { status: 'valid', B, C, J, I24, d12, d14, ratio, ...(d12 > 1e-9 * span ? { sameSense: !between } : {}), jawPerDegree: travel(ratio) };
 }

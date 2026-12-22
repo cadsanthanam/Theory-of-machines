@@ -37,7 +37,7 @@ test('K04 activity 1: Measure shows the still contact point and the two speeds f
   await t(page, 'vel-reset').click(); await expect(page.locator('[data-arrow]')).toHaveCount(1); await expect(t(page, 'vel-observation')).toHaveText('');
 });
 
-test('K04 activity 2 at 60 degrees: the right choices find the still point of the rod; Compare says the numbers from the model', async ({ page }) => {
+test('K04 activity 2 at 60 degrees: the right choices find the instantaneous centre of the rod; Compare says the numbers from the model', async ({ page }) => {
   if (mode !== 'preview') return;
   await t(page, 'vel-next').first().click();
   await expect(t(page, 'vel-step')).toHaveText('Activity 2 of 3');
@@ -59,7 +59,7 @@ test('K04 activity 2: a line drawn parallel to the pin velocity is drawn as chos
   await t(page, 'build-compare').click();
   await expect(t(page, 'build-result')).toContainText('They do not match.');
   await t(page, 'build-hint-button').click();
-  await expect(t(page, 'build-hint')).toHaveText('A point on a turning link moves at right angles to the line joining it to its still point. So the still point is on this line.');
+  await expect(t(page, 'build-hint')).toHaveText('A point on a turning link moves at right angles to the line joining it to its instantaneous centre. So that centre is on this line.');
   await t(page, 'build-hint-button').click(); await t(page, 'build-hint-button').click();
   await expect(t(page, 'build-faint')).toHaveCount(1); await expect(t(page, 'build-hint-button')).toBeDisabled();
 });
@@ -99,4 +99,22 @@ test('K04 nothing on any stage is clipped at 320 px, and there is no horizontal 
   await t(page, 'k04-measure-button').click(); await noScroll(); expect(await clipped(page, 'vel-stage')).toEqual([]);
   await t(page, 'vel-next').first().click(); await allSteps(page); await noScroll(); expect(await clipped(page, 'build-stage')).toEqual([]);
   await t(page, 'vel-next').last().click(); await t(page, 'k04-extend').click(); await noScroll(); expect(await clipped(page, 'vel-stage')).toEqual([]);
+});
+
+test('K04 Concepts: the block on the speed ratio holds the clamp in two poses, and nothing is cut off or scrolls sideways at 320 px', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/Theory-of-machines/#/lab/K04/concepts');
+  const block = page.locator('[data-concept="K04-C7"]');
+  await expect(block.getByTestId('k04-clamp')).toHaveCount(1); await expect(page.getByTestId('k04-clamp')).toHaveCount(1);
+  await expect(block.getByTestId('k04-clamp')).toBeHidden();
+  await block.locator('summary').click();
+  for (const id of ['k04-clamp-55', 'k04-clamp-5']) {
+    const figure = block.getByTestId(id); await expect(figure).toBeVisible();
+    const outside = await figure.locator('svg').evaluate((svg: SVGSVGElement) => { const r = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((x) => { const b = x.getBoundingClientRect(); return b.left < r.left || b.right > r.right || b.top < r.top || b.bottom > r.bottom; }).map((x) => x.textContent); });
+    expect(outside).toEqual([]);
+  }
+  await expect(block.getByTestId('k04-clamp-5')).toContainText('The jaw does not move at this instant');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.goto('/Theory-of-machines/#/lab/K04/summary'); await expect(page.getByTestId('kin-summary')).toBeVisible(); await expect(page.getByTestId('k04-clamp')).toHaveCount(0);
 });

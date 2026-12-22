@@ -52,7 +52,7 @@ export function bench(choice = 0): Spec {
         ? fourBarCentresRun.source({ crankM: 30 / 1000, couplerM: 60 / 1000, rockerM: 70 / 1000, frameM: 80 / 1000, omega2RadS: 10 })
         : wheelRun.source({ radiusM: 0.1, centreSpeedMS: 1 }),
     results: numbers,
-    title: engine ? 'Locate the rod centre' : link ? 'Compare the turns' : 'Find the still point',
+    title: engine ? 'Locate the rod centre' : link ? 'Compare the turns' : 'Find the instantaneous centre',
     question: engine ? 'Where do the normals to the rod pin velocities meet?' : link ? 'Where does the coupler line meet the frame line?' : 'About which point is the rolling wheel turning at this instant?',
     guess: engine ? ['Above the slider','Below the slider','At the slider'] : link ? ['Between the pivots','Outside the pivots','At infinity'] : ['The hub', 'The contact point', 'No point'],
     instruction:
@@ -97,7 +97,7 @@ export function bench(choice = 0): Spec {
       : link
         ? 'The lines cross between the pivots, so the turns are opposite with speed ratio ' +
           Math.abs(fb.ratio!).toFixed(2) + '.'
-        : 'For this instant the wheel turns about its contact point, with no pin holding it there.',
+        : 'For this instant the whole wheel turns about the point that touches the track, and no pin holds it there.',
     why: engine
       ? ['The two lines pass through the pins at right angles to their velocities.']
       : link

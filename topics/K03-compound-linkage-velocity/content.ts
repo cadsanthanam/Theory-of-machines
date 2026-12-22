@@ -2,7 +2,7 @@ import { diagram,relative } from '../../src/shared/learning/drawing';
 import { times } from '../../src/shared/plant/bench/spec';
 // K03 written sections: Solved problems (K03-W1, W2, P1, P2) and Assessment items (K03-T1 to T6) of the topic SSOT, sections 3.3 and 3.4.
 // Every number the learner is marked against is computed here from the K03 model (model.ts). The steps of "By the equations" are worked from the printed
-// figures of the step before, so a learner who copies them gets every printed result. tests/content.test.ts compares the marked values with those printed in the SSOT (reference script, fixtures K03-F11 to K03-F14 and the item answers). Crank angles are measured in the
+// figures of the step before, so a learner who copies them gets every printed result. tests/content.test.ts compares the marked values with those printed in the SSOT (reference script, fixtures K03-F11 to K03-F13, K03-F20 and the item answers). Crank angles are measured in the
 // frame of M05 and anticlockwise is positive (KV6). Wording is draft [New] and has had no faculty review.
 import { PRESET, peakRamSpeeds, velocitiesAt } from './model';
 import type { Shaper } from './model';
@@ -108,9 +108,9 @@ const W1 = worked('K03-W1', 'A shaper is driven by a crank and a slotted lever. 
   ['Station shaper: pivot distance 200 mm, crank 100 mm, rod pin P 180 mm from the lever pivot, rod 270 mm', layout(180), `Crank angle 120°, ${DATUM}`, 'Crank speed 30 rev/min, anticlockwise'], PRESET, 120, 30 * RPM, 30);
 const W2 = worked('K03-W2', 'The same method on a different shaper. Find the same quantities.',
   ['Pivot distance 240 mm, crank 90 mm, rod pin P 300 mm from the lever pivot, rod 400 mm', layout(300), `Crank angle 45°, ${DATUM}`, 'Crank speed 40 rev/min, anticlockwise'], shaper(240, 90, 300, 400), 45, 40 * RPM, 40);
-const P1 = practice('K03-P1', 'Find the speeds along and across the slot, the lever\'s turning speed and the ram\'s speed.', ['Pivot distance 300 mm, crank 120 mm, rod pin P 300 mm from the lever pivot, rod 420 mm', layout(300), `Crank angle 240°, ${DATUM}`, 'Crank speed 4 rad/s, anticlockwise'], shaper(300, 120, 300, 420), 240, 4,
+const P1 = practice('K03-P1', 'Find the speeds along and across the slot, the lever\'s turning speed and the ram\'s speed.', ['Pivot distance 260 mm, crank 110 mm, rod pin P 280 mm from the lever pivot, rod 400 mm', layout(280), `Crank angle 230°, ${DATUM}`, 'Crank speed 4 rad/s, anticlockwise'], shaper(260, 110, 280, 400), 230, 4,
   'Start with the pin\'s speed r × ω. Split it along and across the slot.');
-const P2 = practice('K03-P2', 'Find the speeds along and across the slot, the lever\'s turning speed and the ram\'s speed.', ['Pivot distance 160 mm, crank 60 mm, rod pin P 220 mm from the lever pivot, rod 320 mm', layout(220), `Crank angle 300°, ${DATUM}`, 'Crank speed 60 rev/min, anticlockwise'], shaper(160, 60, 220, 320), 300, 60 * RPM,
+const P2 = practice('K03-P2', 'Find the speeds along and across the slot, the lever\'s turning speed and the ram\'s speed.', ['Pivot distance 160 mm, crank 60 mm, rod pin P 220 mm from the lever pivot, rod 320 mm', layout(220), `Crank angle 315°, ${DATUM}`, 'Crank speed 60 rev/min, anticlockwise'], shaper(160, 60, 220, 320), 315, 60 * RPM,
   'Change 60 rev/min to rad/s first (× 2π / 60). Only the part across the slot turns the lever.');
 export const solved: readonly Problem[] = [W1, W2, P1, P2];
 

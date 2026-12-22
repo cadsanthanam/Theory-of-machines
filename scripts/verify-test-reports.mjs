@@ -24,9 +24,9 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 // - MIN_BROWSER_TESTS_PER_PROJECT: 361 is the count "playwright test --list" enumerated per project in each mode
 //   on development 339fb2b. It is a listing, not an execution: no browser has run these tests on that machine.
 //   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
-// Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 2,340 tests in each mode and
+// Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 2367 tests in each mode and
 // "playwright test --list" enumerated 398 tests per project on the integrated suite.
-export const MIN_UNIT_TESTS=2340;
+export const MIN_UNIT_TESTS=2367;
 export const MIN_BROWSER_TESTS_PER_PROJECT=398;
 
 // Mandatory browser suites: every test whose title starts with the prefix must have run and passed, with

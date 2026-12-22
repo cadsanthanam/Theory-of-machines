@@ -112,11 +112,11 @@ test('K07 dragging the crank pin turns the crank about its own shaft, 44 px targ
   expect(box.width).toBeGreaterThanOrEqual(43);
 });
 
-test('K07 Play runs the shaper in slow motion 1/5 with its own badge and Pause stops it', async ({ page }) => {
+test('K07 Play runs the shaper in real time with its own badge and Pause stops it', async ({ page }) => {
   if (mode !== 'preview') return;
   await toShaper(page);
   await page.getByTestId('vel-play').click();
-  await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/5 of real speed');
+  await expect(page.getByTestId('vel-badge')).toHaveText('Real speed: one turn in 2 s');
   await expect.poll(async () => +(await page.getByTestId('vel-slider').inputValue())).not.toBe(30);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady speed');

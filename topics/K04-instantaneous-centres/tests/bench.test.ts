@@ -6,7 +6,7 @@ import { project } from '../../../src/shared/plant/bench/Plate';
 // Fixture K04-F1 (topic SSOT 5.1), closed form: R 0.100 m, centre 1.00 m/s, so 10 rad/s; the top is 0.2 m from the contact.
 it('case 0 wheel: the outcome names the contact point and the Why? gives the K04-F1 speeds, top 2.00 m/s and hub 1.00 m/s', () => {
   const s = bench(0), w = 1.0 / 0.1;
-  expect(s.outcome).toBe('For this instant the wheel turns about its contact point, with no pin holding it there.');
+  expect(s.outcome).toBe('For this instant the whole wheel turns about the point that touches the track, and no pin holds it there.');
   expect(s.why[0]).toBe('The top moves at ' + (w * 0.2).toFixed(2) + ' m/s while the hub moves at ' + (w * 0.1).toFixed(2) + ' m/s.');
   expect(s.why[0]).toContain('2.00 m/s');
   expect(s.why[0]).toContain('1.00 m/s');

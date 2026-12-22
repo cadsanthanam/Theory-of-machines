@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { ClampFigure } from './ClampFigure';
 import { Carry } from '../../src/shared/plant/bench/Carry';
 import { CaseLab } from '../../src/shared/learning/Board';
 import { Plate } from '../../src/shared/plant/bench/Plate';
@@ -16,6 +20,19 @@ const station = bench(),
   still = 0;
 const TITLE = 'instantaneous centres';
 
+/** Puts the clamp pictures inside the Concepts block on the speed ratio. The shared page takes text only for a block, so the pictures are placed into the
+ * block it has drawn, which it marks with the block's ID. */
+function WithClamp({ children }: { children: ReactNode }) {
+  const [page, setPage] = useState<HTMLElement | null>(null);
+  const block = page?.querySelector('[data-concept="K04-C7"]');
+  return (
+    <div ref={setPage}>
+      {children}
+      {block ? createPortal(<ClampFigure />, block) : null}
+    </div>
+  );
+}
+
 export default function Lab({ section }: { section: SectionId }) {
   return (
     <div className="vel-lesson" data-testid="lesson-content">
@@ -29,9 +46,9 @@ export default function Lab({ section }: { section: SectionId }) {
       ) : section === 'assessment' ? (
         <AssessmentPage title={TITLE} items={items} note={ASSESSMENT_NOTE} />
       ) : (
+        <WithClamp key={section}>
         <Reading
           station={station}
-          key={section}
           section={section}
           lesson={lesson}
           meta={metadata}
@@ -41,6 +58,7 @@ export default function Lab({ section }: { section: SectionId }) {
             </div>
           }
         />
+        </WithClamp>
       )}
     </div>
   );

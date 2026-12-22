@@ -21,7 +21,7 @@ export const shaperVelocityRun = defineSweptRun({
     crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
     leverM: { label: 'distance from the lever pivot to the rod pin', unitSI: 'm', inMillimetres: true },
     rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
-    omegaRadS: { label: 'crank speed, counter-clockwise', unitSI: 'rad/s' },
+    omegaRadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
   },
   // Topic SSOT 2.1, Method: closed form; the greatest speeds from a grid, then golden section.
   solver: {
@@ -31,7 +31,6 @@ export const shaperVelocityRun = defineSweptRun({
     peakTolerance: { label: 'width of the interval at which refinement stops', unitSI: 'rad', value: 1e-14 },
   },
   coordinate: crankAngle,
-  // A reversed crank is refused as the model refuses it today (K03-F19 is open).
   refuse: (p: ShaperVelocityInput) => velocitiesAt(shaper(p), 0, p.omegaRadS).message ?? null,
   solve: () => wholeRange(crankAngle, true),
   at: (p, theta) => outcomeOf(velocitiesAt(shaper(p), theta, p.omegaRadS)),
