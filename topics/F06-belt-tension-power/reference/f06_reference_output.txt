@@ -92,8 +92,8 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
 ==== 4. ASSESSMENT ITEMS (SSOT 3.5) and the values of their common slips
   P101: mu 0.3, wrap 160 deg, 0.2 kg/m, 10 m/s; two tension pairs
   [P101 (a)] T1 600 N, T2 300 N, Tc 20 N: gripping ratio 2.07142857142857, total ratio 2, limit 2.3111795940139: holding; power 3000 W
-  [P101 (b)] T1 700 N, T2 250 N, Tc 20 N: gripping ratio 2.95652173913043, total ratio 2.8, limit 2.3111795940139: slipping; power 4500 W
-    slip: totals compared, (a) 2, (b) 2.8
+  [P101 (b)] T1 650 N, T2 290 N, Tc 20 N: gripping ratio 2.33333333333333, total ratio 2.24137931034483, limit 2.3111795940139: slipping; power 3600 W
+    slip: totals compared, (a) 2, (b) 2.24137931034483, both below the limit
   P102: open drive, wraps 158 and 202 deg, mu 0.25 on both
     limits: small pulley 1.9925297340115, large pulley 2.41425625869109; the small pulley governs
     slip: wrap in degrees, e^(0.25 x 158) = 1.42768381181292e+17
@@ -103,7 +103,7 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
     belt's mass ignored: slack side 476.272584521762 N, power 7855.91123217358 W, 9.89010989010992 % too high
   [P104] to carry 12000 W at 12 m/s: rim pull 1000 N; least slack side 771.805348954533 N, tight side 1771.80534895453 N, initial tension 1271.80534895453 N; limit 1500 N: over; one belt carries 10113.1238605578 W; belts needed 1.18657698308246 -> 2
     one belt at the limit: 10113.1238605578 W
-    slip: centrifugal tension left out, least tight side 1728.60534895453 N
+    slips: centrifugal tension left out, one belt 10413.0188020571 W, belts 1.15240356596969 -> 2; rounded down 1
   [P105 (a)] initial tension 450 N, load 3000 W: tight 600 N, slack 300 N; gripping ratio 2.11111111111111 against the limit 2.3111795940139: holding; wrap needed 2.4907146727674 rad = 142.70743872088 deg of 160 deg (march 2.49071467276096 rad)
   [P105 (b)] initial tension 450 N at 10 m/s: slips when the power reaches 3326.27943516812 W (2x2 3326.27943516812, march 3326.27943516764); tight 616.313971758406 N, slack 283.686028241594 N
     slip: centrifugal tension left out, slip power 3563.87082339441 W
@@ -130,6 +130,12 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
   [at rest] v 0: Tc 0; power 0; a load needs an infinite pull (unsupported)
   [no-power speed] preset at v = 50.709255283711 m/s: power 3.34315396881695e-12 W, Tc 900 N
   [too slack: preset, T0 40 N, load 100 W] initial tension 40 N, load 100 W: tight 45.3051647697298 N, slack 34.6948352302702 N; gripping ratio 3.9427513790273 against the limit 2.38042988988863: slipping
+  [too slack: slip power] initial tension 40 N at 9.42477796076938 m/s: slips when the power reaches 68.5894965736342 W (2x2 68.5894965736342, march 68.589496573623); tight 43.6387858079595 N, slack 36.3612141920405 N
+  [no grip: preset, T0 30 N, load 0 W] initial tension 30 N, load 0 W: slack side 30 N not above Tc 31.0892538634315 N: no grip
+  [initial tension, the other reading (FF-11)] T0 as the mean of the gripping tensions, T0 = (T1 + T2)/2 - Tc:
+    preset at its limit: T0 616.966681178522 N (against 648.055935041954 N)
+    T0 500 N read that way: slips at 3848.69546962807 W (against 3609.38932863146 W)
+    T0 400 N read that way: slips at 3078.95637570245 W (against 2839.65023470584 W)
   [pair at the limit] T1 900 N, T2 396.111870083908 N, Tc 31.0892538634315 N: gripping ratio 2.38042988988863, total ratio 2.27208540811805, limit 2.38042988988863: on-the-point-of-slipping; power 4749.03374152649 W
   [several turns, F07's rope] mu 0.25, 3 turns (6 pi), massless: ratio 111.317778489856 (elements 111.317778460716, Runge-Kutta 111.317778489848)
   properties over a grid (mu 0.05 to 0.6, wrap 30 to 340 deg, m 0 to 1 kg/m, v 1 to 40 m/s, limit 500 to 3000 N):
@@ -159,7 +165,7 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
   no-power speed: sqrt(Tmax/m) (A) / bisection on B's power                      4.63e-13  (preset speed)
   tension at psi: closed form (A) / Runge-Kutta (C)                              2.78e-15  (A001 60)
   wrap the load needs: ln(ratio)/mu_e (A) / element march (B)                    1.49e-11  (P006 (a))
-  slip power for an initial tension: A / 2x2 solve (B)                           2.57e-16  (P005 (c) crossed, T0 400)
+  slip power for an initial tension: A / 2x2 solve (B)                           8.29e-16  (too slack: slip power)
   slip power for an initial tension: A / Runge-Kutta + bisection (C)             4.19e-13  (P005 (c) crossed, T0 400)
   least tensions for a power: A / 2x2 solve (B)                                  1.45e-16  (P108 belts)
   starter tight side: A / elements (B)                                           4.87e-13  (starter)

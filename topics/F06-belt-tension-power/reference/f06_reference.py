@@ -302,7 +302,7 @@ def load_case(tag, mu, theta, m, v, T0, Pd, groove=None, Tmax=None):
     pull = Pd / v
     T1, T2 = T0 + pull / 2, T0 - pull / 2
     if T2 <= Tc:
-        P("  [%s] initial tension %s N, load %s W: slack side %s N not above Tc %s N: no grip, slipping"
+        P("  [%s] initial tension %s N, load %s W: slack side %s N not above Tc %s N: no grip"
           % (tag, F(T0), F(Pd), F(T2), F(Tc)))
         return None
     ratio = (T1 - Tc) / (T2 - Tc)
@@ -422,8 +422,8 @@ if __name__ == "__main__":
     head("4. ASSESSMENT ITEMS (SSOT 3.5) and the values of their common slips")
     P("  P101: mu 0.3, wrap 160 deg, 0.2 kg/m, 10 m/s; two tension pairs")
     pair_case("P101 (a)", 0.30, 160 * DEG, 0.2, 10.0, 600.0, 300.0)
-    pair_case("P101 (b)", 0.30, 160 * DEG, 0.2, 10.0, 700.0, 250.0)
-    P("    slip: totals compared, (a) %s, (b) %s" % (F(600 / 300), F(700 / 250)))
+    pair_case("P101 (b)", 0.30, 160 * DEG, 0.2, 10.0, 650.0, 290.0)
+    P("    slip: totals compared, (a) %s, (b) %s, both below the limit" % (F(600 / 300), F(650 / 290)))
     P("  P102: open drive, wraps 158 and 202 deg, mu 0.25 on both")
     P("    limits: small pulley %s, large pulley %s; the small pulley governs" % (
         F(a_ratio(0.25, 158 * DEG)), F(a_ratio(0.25, 202 * DEG))))
@@ -431,7 +431,9 @@ if __name__ == "__main__":
     q3 = limit_case("P103", 0.25, 170 * DEG, 0.40, 15.0, 1000.0)
     least_case("P104", 0.30, 165 * DEG, 0.30, 12.0, 12000.0, Tmax=1500.0)
     P("    one belt at the limit: %s W" % F(a_power_at(0.3, 165 * DEG, 0.3, 12.0, 1500.0)))
-    P("    slip: centrifugal tension left out, least tight side %s N" % F(a_least(0.3, 165 * DEG, 0.0, 12.0, 12000.0)[1]))
+    p0 = a_power_at(0.3, 165 * DEG, 0.0, 12.0, 1500.0)
+    P("    slips: centrifugal tension left out, one belt %s W, belts %s -> %d; rounded down %d"
+      % (F(p0), F(12000.0 / p0), math.ceil(12000.0 / p0), int(12000.0 / a_power_at(0.3, 165 * DEG, 0.3, 12.0, 1500.0))))
     load_case("P105 (a)", 0.30, 160 * DEG, 0.30, 10.0, 450.0, 3000.0)
     q5 = slip_case("P105 (b)", 0.30, 160 * DEG, 0.30, 10.0, 450.0)
     P("    slip: centrifugal tension left out, slip power %s W" % F(a_slip_power(0.3, 160 * DEG, 0.0, 10.0, 450.0)[0]))
@@ -469,6 +471,14 @@ if __name__ == "__main__":
     P("  [no-power speed] preset at v = %s m/s: power %s W, Tc %s N" % (F(v0), F(a_power_at(0.3, TH, 0.35, v0, 900.0)),
                                                                      F(0.35 * v0 * v0)))
     load_case("too slack: preset, T0 40 N, load 100 W", 0.30, TH, 0.35, V, 40.0, 100.0)
+    slip_case("too slack: slip power", 0.30, TH, 0.35, V, 40.0)
+    load_case("no grip: preset, T0 30 N, load 0 W", 0.30, TH, 0.35, V, 30.0, 0.0)
+    P("  [initial tension, the other reading (FF-11)] T0 as the mean of the gripping tensions, T0 = (T1 + T2)/2 - Tc:")
+    P("    preset at its limit: T0 %s N (against %s N)" % (F(pre["T0"] - pre["Tc"]), F(pre["T0"])))
+    for T0 in (500.0, 400.0):
+        R = a_ratio(0.3, TH)
+        pull = 2 * T0 * (R - 1) / (R + 1)
+        P("    T0 %s N read that way: slips at %s W (against %s W)" % (F(T0), F(pull * V), F(a_slip_power(0.3, TH, 0.35, V, T0)[0])))
     pair_case("pair at the limit", 0.30, TH, 0.35, V, 900.0, pre["T2"])
     P("  [several turns, F07's rope] mu 0.25, 3 turns (6 pi), massless: ratio %s (elements %s, Runge-Kutta %s)"
       % (F(a_ratio(0.25, 6 * PI)), F(b_ratio(0.25, 6 * PI)), F(c_march(0.25, 6 * PI, 0, 0, 1.0, 4000))))
