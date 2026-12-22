@@ -1,0 +1,1459 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G04, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G04-T-14.5-1-1_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 22.225570885433758,
+     "minimumPinionTeeth": 23,
+     "smallestWholePair": [
+      23,
+      23
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-3_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 24.576265215322184,
+     "minimumPinionTeeth": 25,
+     "smallestWholePair": [
+      26,
+      39
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-2_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 26.01292288924188,
+     "minimumPinionTeeth": 27,
+     "smallestWholePair": [
+      27,
+      54
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-5_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 26.97993990275636,
+     "minimumPinionTeeth": 27,
+     "smallestWholePair": [
+      28,
+      70
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-3_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 3.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 27.674743637892757,
+     "minimumPinionTeeth": 28,
+     "smallestWholePair": [
+      28,
+      84
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-4_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 4.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 28.606003243122483,
+     "minimumPinionTeeth": 29,
+     "smallestWholePair": [
+      29,
+      116
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-5_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 5.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 29.201312531540175,
+     "minimumPinionTeeth": 30,
+     "smallestWholePair": [
+      30,
+      150
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-14.5-1-10_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 10.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 30.483425707913305,
+     "minimumPinionTeeth": 31,
+     "smallestWholePair": [
+      31,
+      310
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-R-14.5-1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth against a rack; also the fewest teeth a rack-shaped cutter can cut without undercut",
+   "inputs": {
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient": 1.0,
+    "gearRatio": "rack"
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 31.90294031652275,
+     "minimumPinionTeeth": 32
+    }
+   },
+   "methods": [
+    "A: closed form 2k / sin^2 phi",
+    "B: direct search with the rack tip line against the interference point",
+    "C: the pair formula at a ratio of ten million"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-1_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 12.32311872599969,
+     "minimumPinionTeeth": 13,
+     "smallestWholePair": [
+      13,
+      13
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-3_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 13.458149419178552,
+     "minimumPinionTeeth": 14,
+     "smallestWholePair": [
+      14,
+      21
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-2_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 14.160759149691241,
+     "minimumPinionTeeth": 15,
+     "smallestWholePair": [
+      15,
+      30
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-5_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 14.637079920277673,
+     "minimumPinionTeeth": 15,
+     "smallestWholePair": [
+      16,
+      40
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-3_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 3.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 14.980875913809866,
+     "minimumPinionTeeth": 15,
+     "smallestWholePair": [
+      15,
+      45
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-4_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 4.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 15.443585784183599,
+     "minimumPinionTeeth": 16,
+     "smallestWholePair": [
+      16,
+      64
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-5_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 5.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 15.740458244419282,
+     "minimumPinionTeeth": 16,
+     "smallestWholePair": [
+      16,
+      80
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-1-10_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 10.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 16.382502192025484,
+     "minimumPinionTeeth": 17,
+     "smallestWholePair": [
+      17,
+      170
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-R-20-1",
+   "topic": "G04",
+   "kind": "starter-check",
+   "purpose": "Minimum pinion teeth against a rack; also the fewest teeth a rack-shaped cutter can cut without undercut (also the G04 starter hand-check)",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": "rack"
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 17.09726434082606,
+     "minimumPinionTeeth": 18
+    }
+   },
+   "methods": [
+    "A: closed form 2k / sin^2 phi",
+    "B: direct search with the rack tip line against the interference point",
+    "C: the pair formula at a ratio of ten million"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-1_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 8.358356877638029,
+     "minimumPinionTeeth": 9,
+     "smallestWholePair": [
+      9,
+      9
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-3_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 1.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 9.019145433674993,
+     "minimumPinionTeeth": 10,
+     "smallestWholePair": [
+      10,
+      15
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-2_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 9.433087483228148,
+     "minimumPinionTeeth": 10,
+     "smallestWholePair": [
+      10,
+      20
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-5_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 2.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 9.715699555486498,
+     "minimumPinionTeeth": 10,
+     "smallestWholePair": [
+      10,
+      25
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-3_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 3.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 9.920628725668461,
+     "minimumPinionTeeth": 10,
+     "smallestWholePair": [
+      10,
+      30
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-4_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 4.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 10.197635442229917,
+     "minimumPinionTeeth": 11,
+     "smallestWholePair": [
+      11,
+      44
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-5_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 5.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 10.376054111296947,
+     "minimumPinionTeeth": 11,
+     "smallestWholePair": [
+      11,
+      55
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-25-1-10_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 10.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 10.763669847627773,
+     "minimumPinionTeeth": 11,
+     "smallestWholePair": [
+      11,
+      110
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-R-25-1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth against a rack; also the fewest teeth a rack-shaped cutter can cut without undercut",
+   "inputs": {
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient": 1.0,
+    "gearRatio": "rack"
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 11.19781986422678,
+     "minimumPinionTeeth": 12
+    }
+   },
+   "methods": [
+    "A: closed form 2k / sin^2 phi",
+    "B: direct search with the rack tip line against the interference point",
+    "C: the pair formula at a ratio of ten million"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-1_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 9.858494980799753,
+     "minimumPinionTeeth": 10,
+     "smallestWholePair": [
+      10,
+      10
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-3_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 1.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 10.766519535342843,
+     "minimumPinionTeeth": 11,
+     "smallestWholePair": [
+      12,
+      18
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-2_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 2.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 11.328607319752994,
+     "minimumPinionTeeth": 12,
+     "smallestWholePair": [
+      12,
+      24
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-5_2",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 2.5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 11.709663936222139,
+     "minimumPinionTeeth": 12,
+     "smallestWholePair": [
+      12,
+      30
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-3_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 3.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 11.984700731047893,
+     "minimumPinionTeeth": 12,
+     "smallestWholePair": [
+      12,
+      36
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-4_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 4.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 12.35486862734688,
+     "minimumPinionTeeth": 13,
+     "smallestWholePair": [
+      13,
+      52
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-5_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 5.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 12.592366595535426,
+     "minimumPinionTeeth": 13,
+     "smallestWholePair": [
+      13,
+      65
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-T-20-0.8-10_1",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth to avoid interference in mesh, equal addenda",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": 10.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 13.10600175362039,
+     "minimumPinionTeeth": 14,
+     "smallestWholePair": [
+      14,
+      140
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form 2k / (sqrt(G^2 + (1 + 2G) sin^2 phi) - G)",
+    "B: direct search over pinion tooth counts with the interference point found as the foot of a perpendicular"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-R-20-0.8",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Minimum pinion teeth against a rack; also the fewest teeth a rack-shaped cutter can cut without undercut",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 0.8,
+    "gearRatio": "rack"
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "thresholdTeeth": 13.677811472660851,
+     "minimumPinionTeeth": 14
+    }
+   },
+   "methods": [
+    "A: closed form 2k / sin^2 phi",
+    "B: direct search with the rack tip line against the interference point",
+    "C: the pair formula at a ratio of ten million"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-L1",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "Interference just reached: the wheel tip passes through the interference point",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 14,
+    "z2": 35,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 0.9564749305361747
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "limit",
+    "diagnostics": [
+     "interference-at-limit"
+    ],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": 0.0,
+     "pinionTipExcess_m": -0.010611547799221126,
+     "largestWheelTipRadius_m": 0.0738258997221447,
+     "largestPinionTipRadius_m": 0.042611547799221126,
+     "largestWheelAddendum_m": 0.003825899722144699,
+     "largestPinionAddendum_m": 0.014611547799221126,
+     "largestContactRatio": 2.838455434167281
+    }
+   },
+   "methods": [
+    "A: largest tip radius = sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: bisection on the foot-of-perpendicular geometry"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L2",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "Full-depth pair with interference (the pair of G03-L3)",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 12,
+    "z2": 30,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "interference",
+    "diagnostics": [
+     "wheel-tip-interference"
+    ],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": 0.000720657381018841,
+     "pinionTipExcess_m": -0.008524183827903816,
+     "largestWheelTipRadius_m": 0.06327934261898116,
+     "largestPinionTipRadius_m": 0.03652418382790382,
+     "largestWheelAddendum_m": 0.0032793426189811625,
+     "largestPinionAddendum_m": 0.012524183827903816,
+     "largestContactRatio": 2.4329618007148124
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L3",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "Full-depth pair with interference",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 14,
+    "z2": 35,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "interference",
+    "diagnostics": [
+     "wheel-tip-interference"
+    ],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": 0.00017410027785530469,
+     "pinionTipExcess_m": -0.010611547799221126,
+     "largestWheelTipRadius_m": 0.0738258997221447,
+     "largestPinionTipRadius_m": 0.042611547799221126,
+     "largestWheelAddendum_m": 0.003825899722144699,
+     "largestPinionAddendum_m": 0.014611547799221126,
+     "largestContactRatio": 2.838455434167281
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L4",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "The smallest whole-number pair of ratio 5:2 that avoids interference in mesh",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 16,
+    "z2": 40,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "clear",
+    "diagnostics": [],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": -0.0003724568253082178,
+     "pinionTipExcess_m": -0.012698911770538425,
+     "largestWheelTipRadius_m": 0.08437245682530822,
+     "largestPinionTipRadius_m": 0.04869891177053843,
+     "largestWheelAddendum_m": 0.004372456825308221,
+     "largestPinionAddendum_m": 0.01669891177053843,
+     "largestContactRatio": 3.2439490676197504
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L5",
+   "topic": "G04",
+   "kind": "nominal",
+   "purpose": "Chapter pair: no interference",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "clear",
+    "diagnostics": [],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": -0.0009190139284717402,
+     "pinionTipExcess_m": -0.014786275741855724,
+     "largestWheelTipRadius_m": 0.09491901392847174,
+     "largestPinionTipRadius_m": 0.05478627574185573,
+     "largestWheelAddendum_m": 0.004919013928471744,
+     "largestPinionAddendum_m": 0.018786275741855728,
+     "largestContactRatio": 3.649442701072219
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L6",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "The larger gear listed first (the pair of G03-L4): its tip is still the wheel's tip",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 60,
+    "z2": 12,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "interference",
+    "diagnostics": [
+     "wheel-tip-interference"
+    ],
+    "outputs": {
+     "pinionIsGear": 2,
+     "wheelTipExcess_m": 0.0009505335070522231,
+     "pinionTipExcess_m": -0.02616892110205538,
+     "largestWheelTipRadius_m": 0.12304946649294778,
+     "largestPinionTipRadius_m": 0.05416892110205538,
+     "largestWheelAddendum_m": 0.0030494664929477805,
+     "largestPinionAddendum_m": 0.03016892110205538,
+     "largestContactRatio": 4.17079165836825
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L7",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "Two equal small gears (the pair of G03-L5): both tips interfere",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 12,
+    "z2": 12,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "interference",
+    "diagnostics": [
+     "wheel-tip-interference",
+     "pinion-tip-interference"
+    ],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": 0.00010488212706024486,
+     "pinionTipExcess_m": 0.00010488212706024486,
+     "largestWheelTipRadius_m": 0.027895117872939756,
+     "largestPinionTipRadius_m": 0.027895117872939756,
+     "largestWheelAddendum_m": 0.0038951178729397552,
+     "largestPinionAddendum_m": 0.0038951178729397552,
+     "largestContactRatio": 1.39026388612275
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-L8",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "Unequal addenda: only the pinion's tip interferes",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 13,
+    "z2": 14,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.2,
+    "addendumCoefficient2": 0.8
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "interference",
+    "diagnostics": [
+     "pinion-tip-interference"
+    ],
+    "outputs": {
+     "pinionIsGear": 1,
+     "wheelTipExcess_m": -0.0009464869563560498,
+     "pinionTipExcess_m": 0.00017272092224409133,
+     "largestWheelTipRadius_m": 0.03214648695635605,
+     "largestPinionTipRadius_m": 0.03062727907775591,
+     "largestWheelAddendum_m": 0.004146486956356051,
+     "largestPinionAddendum_m": 0.004627279077755907,
+     "largestContactRatio": 1.5640468718880938
+    }
+   },
+   "methods": [
+    "A: tip radius against sqrt(rb^2 + a^2 sin^2 phi)",
+    "B: tip radius against the distance from the gear's centre to the foot of the perpendicular on the line of action (sizes compared, not only signs)",
+    "C: G03's tip crossing against rb tan(phi) gives the same verdict"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G04-I1",
+   "topic": "G04",
+   "kind": "limit",
+   "purpose": "A ratio and a pinion that together need a fractional wheel",
+   "inputs": {
+    "pinionTeeth": 15,
+    "gearRatio": 2.5,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "wheel-teeth-not-whole"
+    ],
+    "outputs": {
+     "wheelTeethRequired": 37.5,
+     "nextWholePair": [
+      16,
+      40
+     ]
+    }
+   },
+   "methods": [
+    "rule: G z1 must be a whole number; the next whole pair is found by search"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G04-I2",
+   "topic": "G04",
+   "kind": "invalid",
+   "purpose": "Pressure angle outside the model domain",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.7853981633974483,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "pressure-angle-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G04-I3",
+   "topic": "G04",
+   "kind": "invalid",
+   "purpose": "A gear ratio below one given to the minimum-teeth formula",
+   "inputs": {
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient": 1.0,
+    "gearRatio": 0.4
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "gear-ratio-below-one"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  }
+ ]
+}
