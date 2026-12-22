@@ -1,0 +1,295 @@
+F08 Chain drives: topic-local reference numbers. Rigid links whose pin centres lie on the pitch circle.
+SI unless a unit is printed; mm, rev/min and percent printed as stated. Full precision is %.15g.
+Driver counter-clockwise unless stated; speeds of the chain are sizes. psi from -pi/z to +pi/z.
+
+1. STARTER HAND-CHECK (starter section 5): pitch 0.0127 m, 20 teeth; 20 driving 40
+    pitch radius 0.0405920779565229 m (closure walk 0.0405920779565228); to six decimals 0.040592; to nine 0.040592078; the starter prints 0.040593
+    sixth-decimal check: 0.0405925 - R = 4.22043477145417e-07 m (positive, so the value rounds down to 0.040592)
+    speed ratio w2/w1 = +20/40 = 0.5 (starter 0.5); both sprockets turn the same way
+
+2. PRESET (chapter plan 6.8 heading 6): pitch 15.875 mm, 17 teeth driving 38, driver 300 rev/min [New]
+  [preset driver] pitch 15.875 mm, 17 teeth, driver 300 rev/min
+    pitch radius 0.04319739226703 m (closure walk 0.04319739226703; law of cosines 0.04319739226703); pitch diameter 86.3947845340599 mm
+    chain speed greatest 1.35708610200338, least 1.3339791322242, mean 1.349375 m/s
+    ripple 1.70269003160982 % of the greatest; rise and fall 0.735517692046111 mm; 85 ripples per second; one tooth every 0.0117647058823529 s
+    driven: 38 teeth, pitch diameter 192.239353668876 mm; speed ratio w2/w1 = +0.447368421052632 (walked 0.44736842105258); driven 134.210526315789 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 2.23529411764706; ratio of pitch diameters d2/d1 2.22512683729292; driven speed from the diameters (wrong) 134.823774974095 rev/min
+    mean / greatest = 0.994317897742822 = (z/pi) sin(pi/z) 0.994317897742822
+  query over one tooth (driver angle phi from a handover; one tooth is 0.369599135716446 rad = 21.1764705882353 deg):
+    phi = 0.00 tooth: psi -0.184799567858223 rad, displacement 0 mm (walked 0), speed 1.3339791322242 m/s, carrying pin 42.4618745749839 mm above the centre
+    phi = 0.25 tooth: psi -0.0923997839291116 rad, displacement 3.95174748242842 mm (walked 3.95174748242841), speed 1.35129701193977 m/s, carrying pin 43.0131198071046 mm above the centre
+    phi = 0.50 tooth: psi 0 rad, displacement 7.9375 mm (walked 7.93749999999996), speed 1.35708610200338 m/s, carrying pin 43.19739226703 mm above the centre
+    phi = 0.75 tooth: psi 0.0923997839291116 rad, displacement 11.9232525175716 mm (walked 11.9232525175716), speed 1.35129701193977 m/s, carrying pin 43.0131198071046 mm above the centre
+    phi = 1.00 tooth: psi -0.184799567858223 rad, displacement 15.875 mm (walked 15.875), speed 1.3339791322242 m/s, carrying pin 42.4618745749839 mm above the centre
+    phi = 2.50 teeth: displacement 39.6875 mm = 2.5 pitches 39.6875 mm
+
+3. EXPERIMENT A002 (SSOT 3.3): pitch 15.875 mm, driver 300 rev/min, 9, 17 or 25 teeth
+  [A002 9 teeth] pitch 15.875 mm, 9 teeth, driver 300 rev/min
+    pitch radius 0.0232076974262945 m (closure walk 0.0232076974262945; law of cosines 0.0232076974262945); pitch diameter 46.415394852589 mm
+    chain speed greatest 0.729091317411816, least 0.68512173085096, mean 0.714375 m/s
+    ripple 6.03073792140916 % of the greatest; rise and fall 1.39959540937344 mm; 45 ripples per second; one tooth every 0.0222222222222222 s
+  [A002 17 teeth] pitch 15.875 mm, 17 teeth, driver 300 rev/min
+    pitch radius 0.04319739226703 m (closure walk 0.04319739226703; law of cosines 0.04319739226703); pitch diameter 86.3947845340599 mm
+    chain speed greatest 1.35708610200338, least 1.3339791322242, mean 1.349375 m/s
+    ripple 1.70269003160982 % of the greatest; rise and fall 0.735517692046111 mm; 85 ripples per second; one tooth every 0.0117647058823529 s
+  [A002 25 teeth] pitch 15.875 mm, 25 teeth, driver 300 rev/min
+    pitch radius 0.0633311674347533 m (closure walk 0.0633311674347534; law of cosines 0.0633311674347533); pitch diameter 126.662334869507 mm
+    chain speed greatest 1.98960730356286, least 1.97391865570737, mean 1.984375 m/s
+    ripple 0.788529868552212 % of the greatest; rise and fall 0.499385171325842 mm; 125 ripples per second; one tooth every 0.008 s
+  ripple against the number of teeth, 1 - cos(pi/z), percent:
+    z =   7: 9.90311320975809 %  (pi^2 / (2 z^2) = 10.0710248990708 %)
+    z =   9: 6.03073792140916 %  (pi^2 / (2 z^2) = 6.09234839573417 %)
+    z =  11: 4.05070263855026 %  (pi^2 / (2 z^2) = 4.07834892606998 %)
+    z =  13: 2.9058182573948 %  (pi^2 / (2 z^2) = 2.92000130209744 %)
+    z =  15: 2.18523992661943 %  (pi^2 / (2 z^2) = 2.1932454224643 %)
+    z =  17: 1.70269003160982 %  (pi^2 / (2 z^2) = 1.7075440140293 %)
+    z =  19: 1.36386965972777 %  (pi^2 / (2 z^2) = 1.36698121898745 %)
+    z =  21: 1.11691737748715 %  (pi^2 / (2 z^2) = 1.11900276656342 %)
+    z =  22: 1.01785581190673 %  (pi^2 / (2 z^2) = 1.0195872315175 %)
+    z =  23: 0.931405396366924 %  (pi^2 / (2 z^2) = 0.932854858326026 %)
+    z =  25: 0.788529868552212 %  (pi^2 / (2 z^2) = 0.789568352087149 %)
+    z =  30: 0.547810463172671 %  (pi^2 / (2 z^2) = 0.548311355616075 %)
+    z =  40: 0.308266626687204 %  (pi^2 / (2 z^2) = 0.308425137534042 %)
+    z =  60: 0.137046524542617 %  (pi^2 / (2 z^2) = 0.137077838904019 %)
+    z = 100: 0.04934396342684 %  (pi^2 / (2 z^2) = 0.0493480220054468 %)
+    z = 150: 0.02193165251545 %  (pi^2 / (2 z^2) = 0.021932454224643 %)
+    falls as z rises: yes
+    z =   17: R / (z p / 2 pi) = 1.00571457304558
+    z =   60: R / (z p / 2 pi) = 1.00045707231898
+    z =  150: R / (z p / 2 pi) = 1.00007311192229
+    z = 1000: R / (z p / 2 pi) = 1.00000164493596
+
+4. PRESET LENGTH (plan 6.8 heading 6) and A003 centre distances [New]
+  [preset 500] pitch 15.875 mm, 17 and 38 teeth, centres wanted 500 mm
+    short formula 90.846794455018 pitches (as a short belt 90.846794455018); belt on the pitch circles 90.9155442151827 pitches (comparison)
+    next even whole number 92 links; chain 1.4605 m; centres for 92 links 509.204456649912 mm (bisection 509.204456649912); belt on the pitch circles 508.655659682012 mm
+  [A003 400] pitch 15.875 mm, 17 and 38 teeth, centres wanted 400 mm
+    short formula 78.3370363758591 pitches (as a short belt 78.3370363758591); belt on the pitch circles 78.4056484607924 pitches (comparison)
+    next even whole number 80 links; chain 1.27 m; centres for 80 links 413.313122604278 mm (bisection 413.313122604278); belt on the pitch circles 412.763888668048 mm
+  [A003 600] pitch 15.875 mm, 17 and 38 teeth, centres wanted 600 mm
+    short formula 103.386108240074 pitches (as a short belt 103.386108240074); belt on the pitch circles 103.45502118139 pitches (comparison)
+    next even whole number 104 links; chain 1.651 m; centres for 104 links 604.891737733928 mm (bisection 604.891737733928); belt on the pitch circles 604.342572918341 mm
+  [preset 92 links] pitch 15.875 mm, 17 and 38 teeth, 92 links: state valid -; centres 509.204456649912 mm; the pitch circles touch at 139.317069101468 mm, which needs 46.3246390661618 pitches
+    92 x 15.875 mm = 1460.5 mm exactly; format %.3f of 1.4605 m gives 1.461
+
+5. SOLVED PROBLEMS (SSOT 3.4)
+-- F08-P001 (worked, plan W1): the preset, as section 2
+    diameters 86.3947845340599 and 192.239353668876 mm; driven 134.210526315789 rev/min; speeds 1.35708610200338, 1.3339791322242, 1.349375 m/s; ripple 1.70269003160982 %; rise 0.735517692046111 mm
+-- F08-P002 (worked, plan W2): the preset length, as section 4
+-- F08-P003 (practice, plan P1): pitch 19.05 mm, 21 driving 57, 480 rev/min, centres about 760 mm
+  [P003 driver] pitch 19.05 mm, 21 teeth, driver 480 rev/min
+    pitch radius 0.063908045981675 m (closure walk 0.063908045981675; law of cosines 0.063908045981675); pitch diameter 127.81609196335 mm
+    chain speed greatest 3.21236876418094, least 3.17648925922484, mean 3.2004 m/s
+    ripple 1.11691737748715 % of the greatest; rise and fall 0.713800071181805 mm; 168 ripples per second; one tooth every 0.00595238095238095 s
+    driven: 57 teeth, pitch diameter 345.811844172599 mm; speed ratio w2/w1 = +0.368421052631579 (walked 0.368421052631539); driven 176.842105263158 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 2.71428571428571; ratio of pitch diameters d2/d1 2.7055423058292; driven speed from the diameters (wrong) 177.413599841267 rev/min
+  [P003 760] pitch 19.05 mm, 21 and 57 teeth, centres wanted 760 mm
+    short formula 119.612887575242 pitches (as a short belt 119.612887575242); belt on the pitch circles 119.665735932892 pitches (comparison)
+    next even whole number 120 links; chain 2.286 m; centres for 120 links 763.725478675259 mm (bisection 763.725478675259); belt on the pitch circles 763.216980947954 mm
+-- F08-P004 (practice, plan P2): pitch 12.7 mm, 600 rev/min, 11 driving 33 against 25 driving 75
+  [P004 small driver] pitch 12.7 mm, 11 teeth, driver 600 rev/min
+    pitch radius 0.0225391061338148 m (closure walk 0.0225391061338148; law of cosines 0.0225391061338148); pitch diameter 45.0782122676296 mm
+    chain speed greatest 1.41617380496947, least 1.35880881528511, mean 1.397 m/s
+    ripple 4.05070263855026 % of the greatest; rise and fall 0.912992166868081 mm; 110 ripples per second; one tooth every 0.00909090909090909 s
+    driven: 33 teeth, pitch diameter 133.6053927614 mm; speed ratio w2/w1 = +0.333333333333333 (walked 0.333333333333284); driven 200 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 3; ratio of pitch diameters d2/d1 2.96385739452541; driven speed from the diameters (wrong) 202.438889640328 rev/min
+  [P004 large driver] pitch 12.7 mm, 25 teeth, driver 600 rev/min
+    pitch radius 0.0506649339478027 m (closure walk 0.0506649339478027; law of cosines 0.0506649339478026); pitch diameter 101.329867895605 mm
+    chain speed greatest 3.18337168570058, least 3.1582698491318, mean 3.175 m/s
+    ripple 0.788529868552212 % of the greatest; rise and fall 0.399508137060674 mm; 250 ripples per second; one tooth every 0.004 s
+    driven: 75 teeth, pitch diameter 303.278847468938 mm; speed ratio w2/w1 = +0.333333333333333 (walked 0.333333333333451); driven 200 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 3; ratio of pitch diameters d2/d1 2.99298571849901; driven speed from the diameters (wrong) 200.468714665602 rev/min
+-- F08-P005 (worked, new): least teeth for a ripple below 2 %; pitch 12.7 mm, 200 rev/min; ratio 2.5
+  [P005] ripple below 2 %: z > pi / acos(1 - r) = 15.6817087689755, so 16 teeth (search on the walked ripple: 16); ripple at 15: 2.18523992661943 %, at 16: 1.92147195967696 %
+  [P005 driver] pitch 12.7 mm, 16 teeth, driver 200 rev/min
+    pitch radius 0.0325490261863171 m (closure walk 0.0325490261863171; law of cosines 0.0325490261863171); pitch diameter 65.0980523726343 mm
+    chain speed greatest 0.681705210322905, least 0.668606435858893, mean 0.677333333333333 m/s
+    ripple 1.92147195967696 % of the greatest; rise and fall 0.625420411317994 mm; 53.3333333333333 ripples per second; one tooth every 0.01875 s
+    driven: 40 teeth, pitch diameter 161.867784508416 mm; speed ratio w2/w1 = +0.4 (walked 0.399999999999959); driven 80 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 2.5; ratio of pitch diameters d2/d1 2.48652269321135; driven speed from the diameters (wrong) 80.4336113826894 rev/min
+-- F08-P006 (practice, new): least teeth for a ripple below 0.5 %; same size, different pitch
+  [P006] ripple below 0.5 %: z > pi / acos(1 - r) = 31.4028272825127, so 32 teeth (search on the walked ripple: 32); ripple at 31: 0.513067660810484 %, at 32: 0.481527332780307 %
+  [P006 32 teeth, 25.4 mm] pitch 25.4 mm, 32 teeth, driver 100 rev/min
+    pitch radius 0.129569174914705 m (closure walk 0.129569174914705; law of cosines 0.129569174914705); pitch diameter 259.13834982941 mm
+    chain speed greatest 1.35684522681242, least 1.3503116461818, mean 1.35466666666667 m/s
+    ripple 0.481527332780307 % of the greatest; rise and fall 0.623910992072229 mm; 53.3333333333333 ripples per second; one tooth every 0.01875 s
+  [P006 16 teeth, 50.8 mm] pitch 50.8 mm, 16 teeth, driver 100 rev/min
+    pitch radius 0.130196104745269 m (closure walk 0.130196104745268; law of cosines 0.130196104745268); pitch diameter 260.392209490537 mm
+    chain speed greatest 1.36341042064581, least 1.33721287171779, mean 1.35466666666667 m/s
+    ripple 1.92147195967696 % of the greatest; rise and fall 2.50168164527197 mm; 26.6666666666667 ripples per second; one tooth every 0.0375 s
+    diameters 259.13834982941 and 260.392209490537 mm differ by 0.483857237631136 %; ripples 0.481527332780307 and 1.92147195967696 %, ratio 3.99036945334443
+
+6. ASSESSMENT (SSOT 3.5)
+-- F08-P101: pitch 12.7 mm, 19 driving 47, driver 720 rev/min counter-clockwise
+  [P101 driver] pitch 12.7 mm, 19 teeth, driver 720 rev/min
+    pitch radius 0.0385796397631865 m (closure walk 0.0385796397631865; law of cosines 0.0385796397631865); pitch diameter 77.1592795263731 mm
+    chain speed greatest 2.90883630859602, least 2.86916357273193, mean 2.8956 m/s
+    ripple 1.36386965972777 % of the greatest; rise and fall 0.526176001562371 mm; 228 ripples per second; one tooth every 0.0043859649122807 s
+    driven: 47 teeth, pitch diameter 190.140727920129 mm; speed ratio w2/w1 = +0.404255319148936 (walked 0.404255319148999); driven 291.063829787234 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 2.47368421052632; ratio of pitch diameters d2/d1 2.46426261477907; driven speed from the diameters (wrong) 292.176651823512 rev/min
+-- F08-P102: 15-tooth driver at 900 rev/min, pitch 15.875 mm, driven about 300 rev/min
+    driven teeth 15 x 900 / 300 = 45; its pitch diameter 227.577444040983 mm; driver's 76.3545327228131 mm; diameter ratio 2.98053613748314 (not 3)
+    slip: teeth from the diameter ratio taken as 3 gives the diameter 3 x 76.3545327228131 = 229.063598168439 mm
+-- F08-P103: pitch 19.05 mm, 13 teeth, 400 rev/min
+  [P103] pitch 19.05 mm, 13 teeth, driver 400 rev/min
+    pitch radius 0.0398009884908951 m (closure walk 0.0398009884908951; law of cosines 0.0398009884908951); pitch diameter 79.6019769817902 mm
+    chain speed greatest 1.66717990731477, least 1.6187346891844, mean 1.651 m/s
+    ripple 2.9058182573948 % of the greatest; rise and fall 1.15654439019203 mm; 86.6666666666666 ripples per second; one tooth every 0.0115384615384615 s
+    slip: pi d n as the mean gives 1.66717990731477 m/s (the greatest)
+-- F08-P104: explanation (choice); no number
+-- F08-P105: least teeth for a ripple below 1.5 %
+  [P105] ripple below 1.5 %: z > pi / acos(1 - r) = 18.1152727846255, so 19 teeth (search on the walked ripple: 19); ripple at 18: 1.5192246987792 %, at 19: 1.36386965972777 %
+-- F08-P106: pitch 12.7 mm, 15 and 45 teeth, centres about 450 mm
+  [P106 450] pitch 12.7 mm, 15 and 45 teeth, centres wanted 450 mm
+    short formula 101.509531248412 pitches (as a short belt 101.509531248412); belt on the pitch circles 101.580745809386 pitches (comparison)
+    next even whole number 102 links; chain 1.2954 m; centres for 102 links 453.142812081932 mm (bisection 453.142812081932); belt on the pitch circles 452.686500363033 mm
+    slip: rounding 101.509531248412 down gives 101 links
+-- F08-P107: pitch 25.4 mm, 11 teeth, 150 rev/min
+  [P107] pitch 25.4 mm, 11 teeth, driver 150 rev/min
+    pitch radius 0.0450782122676296 m (closure walk 0.0450782122676296; law of cosines 0.0450782122676296); pitch diameter 90.1564245352593 mm
+    chain speed greatest 0.708086902484733, least 0.679404407642555, mean 0.6985 m/s
+    ripple 4.05070263855026 % of the greatest; rise and fall 1.82598433373616 mm; 27.5 ripples per second; one tooth every 0.0363636363636364 s
+    slip: turns per second 2.5 instead of ripples per second
+-- F08-P108: pitch 15.875 mm, 19 and 57 teeth, 110 links; could 64 links be used?
+  [P108 110] pitch 15.875 mm, 19 and 57 teeth, 110 links: state valid -; centres 563.318156284981 mm; the pitch circles touch at 192.312818109233 mm, which needs 65.2477330544698 pitches
+  [P108 64] pitch 15.875 mm, 19 and 57 teeth, 64 links: state infeasible f08.chain-too-short; centres none mm; the pitch circles touch at 192.312818109233 mm, which needs 65.2477330544698 pitches
+  [P108 66] pitch 15.875 mm, 19 and 57 teeth, 66 links: state valid -; centres 199.101045082988 mm; the pitch circles touch at 192.312818109233 mm, which needs 65.2477330544698 pitches
+
+7. BOUNDARY, STATE AND PROPERTY CASES
+    z = 7 (lowest in the model): state valid; ripple 9.90311320975809 %
+    z = 6: state unsupported f08.too-few-teeth; z = 3: unsupported f08.too-few-teeth; z = 0: invalid-input f08.out-of-range; z = 16.5: invalid-input f08.teeth-not-whole; z = 151: invalid-input f08.out-of-range
+    z = 150: pitch diameter 758.030833514896 mm at 15.875 mm; ripple 0.02193165251545 %
+  [driver at rest] pitch 15.875 mm, 17 teeth, driver 0 rev/min
+    pitch radius 0.04319739226703 m (closure walk 0.04319739226703; law of cosines 0.04319739226703); pitch diameter 86.3947845340599 mm
+    driver at rest: every chain speed 0; ripple share 1.70269003160982 %, rise and fall 0.735517692046111 mm (geometry only)
+    driver clockwise 300 rev/min: speeds 1.35708610200338, 1.3339791322242, 1.349375 m/s (sizes as counter-clockwise); driven -134.210526315789 rev/min, clockwise
+  [step-up 38 driving 17 driver] pitch 15.875 mm, 38 teeth, driver 300 rev/min
+    pitch radius 0.0961196768344381 m (closure walk 0.0961196768344382; law of cosines 0.0961196768344379); pitch diameter 192.239353668876 mm
+    chain speed greatest 3.01968870608496, least 3.00937493819164, mean 3.01625 m/s
+    ripple 0.341550699333015 % of the greatest; rise and fall 0.328297428424658 mm; 190 ripples per second; one tooth every 0.00526315789473684 s
+    driven: 17 teeth, pitch diameter 86.3947845340599 mm; speed ratio w2/w1 = +2.23529411764706 (walked 2.23529411764732); driven 670.588235294118 rev/min, counter-clockwise like the driver
+    ratio of teeth z2/z1 0.447368421052632; ratio of pitch diameters d2/d1 0.449412583246983; driven speed from the diameters (wrong) 667.538051187876 rev/min
+    equal sprockets 17 and 17: ratio 1; driven 300 rev/min; short formula at 500 mm 79.992125984252 pitches (= 17 + 2C/p = 79.992125984252)
+    sprockets overlap: centres 139.317069101468 mm (pitch circles touching): infeasible f08.sprockets-overlap; centres 140 mm: valid 
+  [odd links 91] pitch 15.875 mm, 17 and 38 teeth, 91 links: state valid f08.odd-links; centres 501.222937795568 mm; the pitch circles touch at 139.317069101468 mm, which needs 46.3246390661618 pitches
+  [too short 46] pitch 15.875 mm, 17 and 38 teeth, 46 links: state infeasible f08.chain-too-short; centres none mm; the pitch circles touch at 139.317069101468 mm, which needs 46.3246390661618 pitches
+    92.5 links: invalid-input f08.links-not-whole
+  [just above the touching length] pitch 15.875 mm, 17 and 38 teeth, 48 links: state valid -; centres 153.551877429532 mm; the pitch circles touch at 139.317069101468 mm, which needs 46.3246390661618 pitches
+    exactly even K: K(C) = 92 at C = 509.204456649912 mm gives 92 links (no change)
+    time average of w R cos psi over one tooth (4000-point midpoint sum, w = 1 rad/s) 0.0429519402822049; z p / (2 pi) 0.0429519402669253
+    doubling the driver speed doubles every chain speed: 2; the ripple share stays 1.70269003160982 %
+    doubling the pitch at 17 teeth doubles R: 2
+
+8. ANSWER RULE (SSOT 3.6): |answer - expected| <= atol + rtol |expected|
+    P101 driven speed 291.1                  answer 291.1        expected 291.063829787234   shaft -> accept (intended accept)
+    P101 driven speed from diameters         answer 292.176651823512 expected 291.063829787234   shaft -> reject (intended reject)
+    P101 driver diameter 77.2 mm             answer 77.2         expected 77.1592795263731   length -> accept (intended accept)
+    P102 teeth 45                            answer 45           expected 45                 count -> accept (intended accept)
+    P102 teeth 44                            answer 44           expected 45                 count -> reject (intended reject)
+    P102 diameter 227.6 mm                   answer 227.6        expected 227.577444040983   length -> accept (intended accept)
+    P102 diameter as 3 x the driver's        answer 229.063598168439 expected 227.577444040983   length -> reject (intended reject)
+    P103 greatest 1.667                      answer 1.667        expected 1.66717990731477   speed -> accept (intended accept)
+    P103 least 1.619                         answer 1.619        expected 1.6187346891844    speed -> accept (intended accept)
+    P103 mean 1.651                          answer 1.651        expected 1.651              speed -> accept (intended accept)
+    P103 greatest given as the mean          answer 1.66717990731477 expected 1.651              speed -> reject (intended reject)
+    P103 least given as the greatest         answer 1.6187346891844 expected 1.66717990731477   speed -> reject (intended reject)
+    P105 teeth 19                            answer 19           expected 19                 count -> accept (intended accept)
+    P105 teeth 18                            answer 18           expected 19                 count -> reject (intended reject)
+    P106 links 102                           answer 102          expected 102                count -> accept (intended accept)
+    P106 links rounded down                  answer 101          expected 102                count -> reject (intended reject)
+    P107 rise 1.83 mm                        answer 1.83         expected 1.82598433373616   length -> accept (intended accept)
+    P107 ripples per second 27.5             answer 27.5         expected 27.5               rate -> accept (intended accept)
+    P107 turns per second                    answer 2.5          expected 27.5               rate -> reject (intended reject)
+    P108 centres 563.3 mm                    answer 563.3        expected 563.318156284981   length -> accept (intended accept)
+    F08 preset ripple 1.70 %                 answer 1.7          expected 1.70269003160982   ripple -> accept (intended accept)
+    F08 preset ratio of teeth vs of diameters answer 2.22512683729292 expected 2.23529411764706   ratio -> reject (intended reject)
+    22 of 22 behave as intended
+
+9. LARGEST RELATIVE DISAGREEMENT BETWEEN ROUTES, PER QUANTITY
+     1.71e-15  ( 17)  pitch radius (closure walk of z chords vs p / (2 sin(pi/z)))
+     1.88e-15  ( 16)  pitch radius (law of cosines vs p / (2 sin(pi/z)))
+     1.01e-11  ( 13)  greatest chain speed (walked pin, central differences vs |w| R)
+     5.84e-11  ( 13)  least chain speed (walked pin, central differences vs |w| R cos(pi/z))
+     5.97e-14  ( 13)  mean chain speed (walked distance over time vs z p n)
+     5.99e-14  ( 13)  walked distance over 3 teeth vs 3 p
+     5.04e-08  ( 29)  ripple share (walked (vmax - vmin)/vmax vs 1 - cos(pi/z))
+     1.37e-14  ( 13)  rise and fall of the strand (walked heights vs R (1 - cos(pi/z)))
+     1.64e-16  ( 13)  ripples per second (pins that carried the strand per second, walked, vs z n)
+     3.54e-13  (  8)  speed ratio w2/w1 (chain taken per turn, both walked, vs z1/z2)
+     1.65e-16  (  8)  mean chain speed on the driven side z2 p n2 vs z1 p n1
+     5.03e-15  (  5)  strand displacement at a driver angle (summed walk vs closed form)
+     1.81e-16  (  5)  chain length in pitches (short formula vs short belt formula with R = z p / 2 pi)
+     1.72e-16  (  5)  belt on the pitch circles (tangent points vs closed form), comparison only
+     2.79e-16  ( 10)  centre distance for whole links (bisection on K(C) vs quadratic)
+     0.00e+00  (  3)  least teeth for a ripple below a figure (search on the walk vs pi / acos(1 - r))
+     3.56e-10  (  1)  time average of |w| R cos psi over one tooth (midpoint sum vs z p n)
+    185 comparisons in 17 quantities; largest of all 5.04e-08
+
+10. CHAPTER VALUES: each cited chapter output line prints the same digits as this script
+    chapter output line 233 prints 86.395       yes
+    chapter output line 233 prints 192.239      yes
+    chapter output line 234 prints 134.211      yes
+    chapter output line 234 prints 2.22513      yes
+    chapter output line 234 prints 2.23529      yes
+    chapter output line 235 prints 1.35709      yes
+    chapter output line 235 prints 1.33398      yes
+    chapter output line 235 prints 1.34937      yes
+    chapter output line 235 prints 1.703        yes
+    chapter output line 235 prints 0.736        yes
+    chapter output line 236 prints 90.8468      yes
+    chapter output line 236 prints 90.9155      yes
+    chapter output line 236 prints 92           yes
+    chapter output line 237 prints 509.204      yes
+    chapter output line 237 prints 508.656      yes
+    chapter output line 237 prints 1.4605       yes
+    chapter output line 239 prints z=7: 9.903   yes
+    chapter output line 239 prints z=9: 6.031   yes
+    chapter output line 239 prints z=11: 4.051  yes
+    chapter output line 239 prints z=13: 2.906  yes
+    chapter output line 239 prints z=15: 2.185  yes
+    chapter output line 239 prints z=17: 1.703  yes
+    chapter output line 239 prints z=19: 1.364  yes
+    chapter output line 239 prints z=21: 1.117  yes
+    chapter output line 239 prints z=23: 0.931  yes
+    chapter output line 239 prints z=25: 0.789  yes
+    chapter output line 239 prints z=30: 0.548  yes
+    chapter output line 239 prints z=40: 0.308  yes
+    chapter output line 240 prints 1.1169       yes
+    chapter output line 241 prints 1.0179       yes
+    chapter output line 242 prints 0.9314       yes
+    chapter output line 245 prints 127.816      yes
+    chapter output line 245 prints 345.812      yes
+    chapter output line 246 prints 176.842      yes
+    chapter output line 246 prints 2.70554      yes
+    chapter output line 246 prints 2.71429      yes
+    chapter output line 247 prints 3.21237      yes
+    chapter output line 247 prints 3.17649      yes
+    chapter output line 247 prints 3.20040      yes
+    chapter output line 247 prints 1.117        yes
+    chapter output line 247 prints 0.714        yes
+    chapter output line 248 prints 119.6129     yes
+    chapter output line 248 prints 119.6657     yes
+    chapter output line 248 prints 120          yes
+    chapter output line 249 prints 763.725      yes
+    chapter output line 249 prints 763.217      yes
+    chapter output line 249 prints 2.2860       yes
+    chapter output line 251 prints 45.078       yes
+    chapter output line 251 prints 133.605      yes
+    chapter output line 252 prints 200.000      yes
+    chapter output line 253 prints 1.41617      yes
+    chapter output line 253 prints 1.35881      yes
+    chapter output line 253 prints 1.39700      yes
+    chapter output line 253 prints 4.051        yes
+    chapter output line 253 prints 0.913        yes
+    chapter output line 255 prints 101.330      yes
+    chapter output line 255 prints 303.279      yes
+    chapter output line 256 prints 200.000      yes
+    chapter output line 257 prints 3.18337      yes
+    chapter output line 257 prints 3.15827      yes
+    chapter output line 257 prints 3.17500      yes
+    chapter output line 257 prints 0.789        yes
+    chapter output line 257 prints 0.400        yes
+    chapter output line 259 prints 0.040592078  yes
+    chapter output line 259 prints 0.040592     yes
+    chapter output line 259 prints 0.500000     yes
+    66 of 66 cited chapter values print the same digits
