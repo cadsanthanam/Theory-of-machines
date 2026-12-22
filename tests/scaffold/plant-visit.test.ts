@@ -25,7 +25,8 @@ describe('plant visit stations',()=>{
     expect(stationExit('M02')).toEqual({label:'Next: Solved problems',path:'/lab/M02/solve'});
     expect(stationExit('M03')).toEqual({label:'Next: Solved problems',path:'/lab/M03/solve'});
     expect(stationExit('M04')).toEqual({label:'Next: Solved problems',path:'/lab/M04/solve'});
-    for(const [id,n] of [['M05',6],['M06',7],['M07',8]] as const){
+    expect(stationExit('M05')).toEqual({label:'Next: Solved problems',path:'/lab/M05/solve'});
+    for(const [id,n] of [['M06',7],['M07',8]] as const){
       // In preview the next station is open; in production no station is offered, so the exit falls back to the map.
       expect(stationExit(id)).toEqual(preview?{label:`Next: Station ${n}`,path:`/lab/M0${n}/experiment?sub=plant`}:{label:'Back to all stations',path:plantMapPath});
     }
