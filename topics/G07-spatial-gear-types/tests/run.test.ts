@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
 import ref from './reference.json';
-import { metadata as owner } from '../../G01-gear-terminology-ratio/topic';
 import { solveBevel, solveHelical, solveWorm } from '../model';
 import { bevelRun, helicalRun, wormRun } from '../run';
 import { metadata } from '../topic';
@@ -24,7 +23,7 @@ describe('G07 runs', () => {
   it('the identity is the SHA-256 of the canonical snapshot and records the G01 model version', async () => {
     const a = await helicalRun.run(HELICAL), again = await helicalRun.run(Object.fromEntries(Object.entries(HELICAL).reverse()) as typeof HELICAL);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex')); expect(again.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: 'G07', modelId: 'spatial-pairs-helical', modelVersion: metadata.modelApiVersion, conventionId: 'G-xy-ccw-v1', solverConfig: { modelG01: owner.modelApiVersion } });
+    expect(a.input).toMatchObject({ topicId: 'G07', modelId: 'spatial-pairs-helical', modelVersion: metadata.modelApiVersion, conventionId: 'G-xy-ccw-v1', solverConfig: { modelG01: '0.1.0' } });
   });
   it('the identity changes with every input and with the kind of pair', async () => {
     const ids = [(await helicalRun.run(HELICAL)).runId, (await bevelRun.run(BEVEL)).runId, (await wormRun.run(WORM)).runId];
