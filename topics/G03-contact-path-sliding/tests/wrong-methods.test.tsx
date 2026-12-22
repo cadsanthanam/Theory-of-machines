@@ -51,6 +51,6 @@ describe('the pictures and the words agree with the case they stand beside', () 
   it('each new term is explained in the idea sentence, above the formulas and the check that use it', () => {
     const gist = (id: string) => lesson.concepts.find((c) => c.id === id)!.gist; expect(gist('path')).toMatch(/path of approach.*path of recess/); expect(gist('arc')).toContain('arc of contact is'); expect(gist('ratio')).toContain('contact ratio tells'); expect(gist('slide')).toContain('sliding speed is');
   });
-  it('the first quick check is not answered by the captions above it', () => { const html = renderToStaticMarkup(<>{figures.ends}</>); for (const o of lesson.concepts[0]!.check!.options) expect(html).not.toContain(o.replace(/\.$/, '')); });
+  it('the first quick check is not answered by the captions above it', () => { const html = renderToStaticMarkup(<>{figures.ends}</>).toLowerCase(); for (const o of lesson.concepts[0]!.check!.options) expect(html).not.toContain(o.replace(/\.$/, '').toLowerCase()); });
   it('rules about moving the shafts and about tips carry their condition', () => { const text = JSON.stringify(lesson); expect(text).not.toMatch(/normal pair|line of push/i); expect(text).toMatch(/If no tip reaches past N1 or N2 at the standard distance, moving the shafts apart shortens/); });
 });
