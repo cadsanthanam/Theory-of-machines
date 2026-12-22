@@ -457,6 +457,8 @@ def tdof_report(tag, desc, m1, m2, k11, k12, k22, timed=True, units="kg, N/m"):
     B = tdof_jacobi(*sysm)
     P("[%s] %s" % (tag, desc))
     P("    M=diag(%g, %g)  K=[[%g, %g], [%g, %g]]  (%s)" % (m1, m2, k11, k12, k12, k22, units))
+    P("    frequency equation: %.10g L^2 - %.10g L + %.10g = 0, with L = w^2"
+      % (m1 * m2, m1 * k22 + m2 * k11, k11 * k22 - k12 * k12))
     for i in range(2):
         L, ratio = A[i]
         w = math.sqrt(max(L, 0.0))
@@ -619,6 +621,8 @@ if __name__ == "__main__":
             dl = TAU * z / math.sqrt(1 - z * z)
             P("    c=%5.1f: z=%.4f under-damped  wd=%.6f rad/s  Td=%.6f s  log decrement=%.6f  peak ratio=%.6f"
               "  (next peak = %.6f of the last)" % (c, z, wd, TAU / wd, dl, math.exp(dl), math.exp(-dl)))
+            P("        damping ratio back from the decrement: delta/sqrt(4 pi^2 + delta^2)=%.6f; short form delta/2pi=%.6f"
+              % (dl / math.sqrt(TAU * TAU + dl * dl), dl / TAU))
             cr = crossings(m, c, k, x0, v0, 5.2 * TAU / wd, of="v")
             # the downward crossings of v after t=0 are the positive peaks at t = n Td
             peaks = [(0.0, x0)] + [p for p in cr if p[0] > 0.5 * TAU / wd]

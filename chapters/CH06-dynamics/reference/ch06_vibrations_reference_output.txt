@@ -50,11 +50,13 @@ V01 FREE UNDAMPED VIBRATION
 V02 FREE DAMPED VIBRATION
 -- V02 preset rig: m=2.5 kg, k=1000 N/m, critical damping cc=2 sqrt(k m)=100.000000 N.s/m; release 20 mm at rest
     c= 10.0: z=0.1000 under-damped  wd=19.899749 rad/s  Td=0.315742 s  log decrement=0.631484  peak ratio=1.880399  (next peak = 0.531802 of the last)
+        damping ratio back from the decrement: delta/sqrt(4 pi^2 + delta^2)=0.100000; short form delta/2pi=0.100504
         peaks at t = n Td (mm): 20.0000, 10.6360, 5.6563, 3.0080, 1.5997, 0.8507
         time run: period 0.315741942 s (differs by 1.6e-11); decrement over 3 cycles 0.631483883 (differs by 4.6e-13)
         last time the mass is 1 mm or more from rest: 1.448393 s (time run 1.448393 s, differs by 4.8e-11)
         x(0.05)=+11.3794  x(0.10)=-5.1614  x(0.20)=-9.9665  x(0.30)=+10.1021  x(0.50)=-6.7370  x(1.00)=+1.5823 mm
     c= 16.0: z=0.1600 under-damped  wd=19.742340 rad/s  Td=0.318259 s  log decrement=1.018430  peak ratio=2.768844  (next peak = 0.361161 of the last)
+        damping ratio back from the decrement: delta/sqrt(4 pi^2 + delta^2)=0.160000; short form delta/2pi=0.162088
         peaks at t = n Td (mm): 20.0000, 7.2232, 2.6088, 0.9422, 0.3403, 0.1229
         time run: period 0.318259397 s (differs by 9.9e-12); decrement over 3 cycles 1.018430069 (differs by 5.2e-13)
         last time the mass is 1 mm or more from rest: 0.841898 s (time run 0.841898 s, differs by 8.9e-11)
@@ -229,6 +231,7 @@ V05 TWO-DEGREE-OF-FREEDOM VIBRATION
 -- V05 preset A: wall - k - m - kc - m - k - wall, m=2 kg each, k=800 N/m each, coupling kc=500 N/m
 [V05 preset A] two equal masses between two walls
     M=diag(2, 2)  K=[[1300, -500], [-500, 1300]]  (kg, N/m)
+    frequency equation: 4 L^2 - 5200 L + 1440000 = 0, with L = w^2
     mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+1.000000  [timed period 0.314159265 s, differs by 8.1e-13]
     mode 2: w^2=900.000000  w=30.000000 rad/s  f=4.774648 Hz  period=0.209440 s  X2/X1=-1.000000  [timed period 0.209439510 s, differs by 4.3e-12]
     orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 2)
@@ -243,6 +246,7 @@ V05 TWO-DEGREE-OF-FREEDOM VIBRATION
 -- V05 what-if: weak coupling spring kc=41 N/m
 [V05 weak coupling] the same with kc=41 N/m
     M=diag(2, 2)  K=[[841, -41], [-41, 841]]  (kg, N/m)
+    frequency equation: 4 L^2 - 3364 L + 705600 = 0, with L = w^2
     mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+1.000000  [timed period 0.314159265 s, differs by 8.1e-13]
     mode 2: w^2=441.000000  w=21.000000 rad/s  f=3.342254 Hz  period=0.299199 s  X2/X1=-1.000000  [timed period 0.299199300 s, differs by 5.1e-12]
     orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 2)
@@ -253,6 +257,7 @@ V05 TWO-DEGREE-OF-FREEDOM VIBRATION
 -- V05 solved and practice cases
 [V05-W1] chain wall-k1-m1-k2-m2, m1=3 m2=1.5 kg, k1=2400 k2=1200 N/m
     M=diag(3, 1.5)  K=[[3600, -1200], [-1200, 1200]]  (kg, N/m)
+    frequency equation: 4.5 L^2 - 9000 L + 2880000 = 0, with L = w^2
     mode 1: w^2=400.000000  w=20.000000 rad/s  f=3.183099 Hz  period=0.314159 s  X2/X1=+2.000000  [timed period 0.314159265 s, differs by 8.1e-13]
     mode 2: w^2=1600.000000  w=40.000000 rad/s  f=6.366198 Hz  period=0.157080 s  X2/X1=-1.000000  [timed period 0.157079633 s, differs by 1.1e-11]
     orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 0.000e+00 (should be 0 on the scale m1 = 3)
@@ -264,6 +269,7 @@ V05 TWO-DEGREE-OF-FREEDOM VIBRATION
     t=0.25 s: x1=-2.78896 mm  x2=+4.49093 mm
 [V05-P1] chain wall-k1-m1-k2-m2, m1=5 m2=2 kg, k1=4000 k2=1500 N/m
     M=diag(5, 2)  K=[[5500, -1500], [-1500, 1500]]  (kg, N/m)
+    frequency equation: 10 L^2 - 18500 L + 6000000 = 0, with L = w^2
     mode 1: w^2=419.406290  w=20.479411 rad/s  f=3.259400 Hz  period=0.306805 s  X2/X1=+2.268646  [timed period 0.306804976 s, differs by 6.7e-13]
     mode 2: w^2=1430.593710  w=37.823190 rad/s  f=6.019748 Hz  period=0.166120 s  X2/X1=-1.101979  [timed period 0.166119920 s, differs by 2.0e-12]
     orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 8.882e-16 (should be 0 on the scale m1 = 5)
@@ -274,6 +280,7 @@ V05 TWO-DEGREE-OF-FREEDOM VIBRATION
       t=0.10 s: x1=+1.01589 mm  x2=-5.71193 mm
 [V05-P2] two rotors on a shaft, J1=0.4 J2=0.6 kg.m2, kt=2160 N.m/rad, free at both ends
     M=diag(0.4, 0.6)  K=[[2160, -2160], [-2160, 2160]]  (kg.m2, N.m/rad)
+    frequency equation: 0.24 L^2 - 2160 L + 0 = 0, with L = w^2
     mode 1: w^2=0.000000  w=0.000000 rad/s  f=0.000000 Hz  period=inf s  X2/X1=+1.000000
     mode 2: w^2=9000.000000  w=94.868330 rad/s  f=15.098764 Hz  period=0.066231 s  X2/X1=-0.666667  [timed period 0.066230589 s, differs by 9.3e-10]
     orthogonality m1 + m2 (X2/X1)_1 (X2/X1)_2 = 5.551e-17 (should be 0 on the scale m1 = 0.4)
