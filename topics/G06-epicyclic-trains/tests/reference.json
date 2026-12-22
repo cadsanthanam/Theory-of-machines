@@ -1,0 +1,1229 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G06, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G06-F1",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Ring held, sun driven",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 10.471975511965976,
+     "omegaPlanet_rad_s": -24.434609527920614,
+     "tableX_rad_s": 26.17993877991494,
+     "tableY_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F2",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Sun held, arm driven",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 10.471975511965976
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 0.0,
+     "omegaRing_rad_s": 14.660765716752367,
+     "omegaArm_rad_s": 10.471975511965976,
+     "omegaPlanet_rad_s": 24.434609527920614,
+     "tableX_rad_s": -10.471975511965976,
+     "tableY_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F3",
+   "topic": "G06",
+   "kind": "property",
+   "purpose": "Arm held: an ordinary train with the planet as an idler",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "arm-at-rest",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": -14.660765716752367,
+     "omegaArm_rad_s": 0.0,
+     "omegaPlanet_rad_s": -48.86921905584123,
+     "tableX_rad_s": 36.65191429188092,
+     "tableY_rad_s": 0.0
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F4",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Two inputs: sun and ring both driven",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": -7.330382858376184
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "differential",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": -7.330382858376184,
+     "omegaArm_rad_s": 5.235987755982988,
+     "omegaPlanet_rad_s": -36.65191429188092,
+     "tableX_rad_s": 31.41592653589793,
+     "tableY_rad_s": 5.235987755982988
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F5",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Locked train: sun and ring coupled together, arm driven",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "lock",
+      "member": "sun",
+      "with": "ring"
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 12.566370614359172
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "locked",
+    "diagnostics": [
+     "locked-train"
+    ],
+    "outputs": {
+     "omegaSun_rad_s": 12.566370614359172,
+     "omegaRing_rad_s": 12.566370614359172,
+     "omegaArm_rad_s": 12.566370614359172,
+     "omegaPlanet_rad_s": 12.566370614359172,
+     "tableX_rad_s": 0.0,
+     "tableY_rad_s": 12.566370614359172
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F6",
+   "topic": "G06",
+   "kind": "zero",
+   "purpose": "Sun and ring driven so that the arm stands still",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": -14.660765716752367
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "arm-at-rest",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": -14.660765716752367,
+     "omegaArm_rad_s": 0.0,
+     "omegaPlanet_rad_s": -48.86921905584123,
+     "tableX_rad_s": 36.65191429188092,
+     "tableY_rad_s": 0.0
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F7",
+   "topic": "G06",
+   "kind": "zero",
+   "purpose": "Everything at rest: ring held and sun held",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "at-rest",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 0.0,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 0.0,
+     "omegaPlanet_rad_s": 0.0,
+     "tableX_rad_s": 0.0,
+     "tableY_rad_s": 0.0
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F9",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Practice train (sun 30, planet 21, ring 72): sun held, ring driven",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 30,
+    "zPlanet": 21,
+    "zRing": 72,
+    "module_m": 0.003,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 26.70353755551324
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 0.0,
+     "omegaRing_rad_s": 26.70353755551324,
+     "omegaArm_rad_s": 18.84955592153876,
+     "omegaPlanet_rad_s": 45.777492952308414,
+     "tableX_rad_s": -18.84955592153876,
+     "tableY_rad_s": 18.84955592153876
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F10",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Practice train: ring held, arm driven (speed increaser)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 30,
+    "zPlanet": 21,
+    "zRing": 72,
+    "module_m": 0.003,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 15.707963267948966
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": 53.40707511102648,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 15.707963267948966,
+     "omegaPlanet_rad_s": -38.14791079359034,
+     "tableX_rad_s": 37.69911184307752,
+     "tableY_rad_s": 15.707963267948966
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F11",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Practice train: sun and arm driven in opposite senses",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 30,
+    "zPlanet": 21,
+    "zRing": 72,
+    "module_m": 0.003,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": -25.132741228718345
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 6.283185307179586
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "differential",
+    "diagnostics": [],
+    "outputs": {
+     "omegaSun_rad_s": -25.132741228718345,
+     "omegaRing_rad_s": 19.373154697137057,
+     "omegaArm_rad_s": 6.283185307179586,
+     "omegaPlanet_rad_s": 51.16308035846234,
+     "tableX_rad_s": -31.41592653589793,
+     "tableY_rad_s": 6.283185307179586
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F0",
+   "topic": "G06",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check of the G06 starter specification",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 20,
+    "zPlanet": 20,
+    "zRing": 60,
+    "module_m": 0.002,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 41.8879020478639
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaArm_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: tabular method",
+    "B: relative-velocity equation"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-F8",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Compound planet: sun A 40 held, planets B 30 and C 25 on one pin, sun D 45, arm +270 rev/min",
+   "inputs": {
+    "layout": "two-sun-compound-planet",
+    "zA": 40,
+    "zB": 30,
+    "zC": 25,
+    "zD": 45,
+    "module_m": 0.002,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "A",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 28.274333882308138
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "omegaA_rad_s": 0.0,
+     "omegaD_rad_s": 7.330382858376184,
+     "omegaArm_rad_s": 28.274333882308138,
+     "omegaPlanets_rad_s": 65.97344572538566,
+     "tableX_rad_s": -28.274333882308138,
+     "tableY_rad_s": 28.274333882308138,
+     "armHeldTrainValue": 0.7407407407407407
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet cluster as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-L1",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "One condition only: the train has two freedoms",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ]
+   },
+   "expected": {
+    "status": "underdetermined",
+    "classification": null,
+    "diagnostics": [
+     "needs-two-conditions"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-L2",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Two locks and no speed: nothing fixes how fast the locked train turns",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "lock",
+      "member": "sun",
+      "with": "ring"
+     },
+     {
+      "kind": "lock",
+      "member": "ring",
+      "with": "arm"
+     }
+    ]
+   },
+   "expected": {
+    "status": "underdetermined",
+    "classification": null,
+    "diagnostics": [
+     "needs-two-conditions"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-L3",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Three conditions that contradict one another: ring held, sun 350 and arm 90 rev/min (the arm must be 100)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 9.42477796076938
+     }
+    ]
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "conditions-conflict"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-L4",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Tooth counts that cannot share one centre",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 62,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ]
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "ring-teeth-mismatch"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "coaxial rule zr = zs + 2 zp for one module"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G06-L5",
+   "topic": "G06",
+   "kind": "invalid",
+   "purpose": "Non-integer planet tooth count",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18.5,
+    "zRing": 61,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ]
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "teeth-not-integer"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G06-L6",
+   "topic": "G06",
+   "kind": "property",
+   "purpose": "A condition given twice, then a second one: sun 350 twice and ring held (solvable; arm 100)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [
+     "redundant-condition"
+    ],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 10.471975511965976,
+     "omegaPlanet_rad_s": -24.434609527920614,
+     "tableX_rad_s": 26.17993877991494,
+     "tableY_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-L7",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "One member given two different speeds: sun 350 and sun 0",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "conditions-conflict"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-L8",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Two-sun train whose suns are equal (zA zC = zB zD): A 40 held, B 30, C 30, D 40, arm +270 rev/min",
+   "inputs": {
+    "layout": "two-sun-compound-planet",
+    "zA": 40,
+    "zB": 30,
+    "zC": 30,
+    "zD": 40,
+    "module_m": 0.002,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "A",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 28.274333882308138
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [
+     "unit-train-value"
+    ],
+    "outputs": {
+     "omegaA_rad_s": 0.0,
+     "omegaD_rad_s": 0.0,
+     "omegaArm_rad_s": 28.274333882308138,
+     "omegaPlanets_rad_s": 65.97344572538566,
+     "tableX_rad_s": -28.274333882308138,
+     "tableY_rad_s": 28.274333882308138,
+     "armHeldTrainValue": 1.0
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet cluster as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-L9",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "The same train with A and D both given 100 rev/min: the arm is left free",
+   "inputs": {
+    "layout": "two-sun-compound-planet",
+    "zA": 40,
+    "zB": 30,
+    "zC": 30,
+    "zD": 40,
+    "module_m": 0.002,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "A",
+      "omega_rad_s": 10.471975511965976
+     },
+     {
+      "kind": "speed",
+      "member": "D",
+      "omega_rad_s": 10.471975511965976
+     }
+    ]
+   },
+   "expected": {
+    "status": "underdetermined",
+    "classification": null,
+    "diagnostics": [
+     "needs-two-conditions",
+     "unit-train-value"
+    ],
+    "outputs": {
+     "armHeldTrainValue": 1.0
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet cluster as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-P1",
+   "topic": "G06",
+   "kind": "property",
+   "purpose": "Which numbers of equally spaced planets can be assembled",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "planetCounts": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "assemblyByPlanetCount": {
+      "2": {
+       "equallySpaced": true,
+       "neighboursClear": true
+      },
+      "3": {
+       "equallySpaced": true,
+       "neighboursClear": true
+      },
+      "4": {
+       "equallySpaced": true,
+       "neighboursClear": true
+      },
+      "5": {
+       "equallySpaced": false,
+       "neighboursClear": true
+      },
+      "6": {
+       "equallySpaced": true,
+       "neighboursClear": true
+      }
+     },
+     "mostPlanetsThatClear": 6
+    }
+   },
+   "methods": [
+    "A: (zs + zr) divisible by the number of planets; (zs + zp) sin(pi/N) > zp + 2 ka",
+    "restated check for the spacing rule: sun movement in whole teeth",
+    "B for the clearance rule: distance between two neighbouring planet centres from coordinates"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G06-P2",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Five planets asked for in the chapter train (ring held, sun 350 rev/min): speeds are unaffected",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ],
+    "planetCount": 5
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [
+     "planets-not-equally-spaced"
+    ],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 10.471975511965976,
+     "omegaPlanet_rad_s": -24.434609527920614,
+     "tableX_rad_s": 26.17993877991494,
+     "tableY_rad_s": 10.471975511965976,
+     "assembly": {
+      "equallySpaced": false,
+      "neighboursClear": true
+     }
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-P3",
+   "topic": "G06",
+   "kind": "limit",
+   "purpose": "Six planets that pass the spacing rule but overlap one another (sun 24, planet 21, ring 66)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 21,
+    "zRing": 66,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ],
+    "planetCount": 6
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [
+     "planets-overlap"
+    ],
+    "outputs": {
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 9.773843811168245,
+     "omegaPlanet_rad_s": -20.94395102393195,
+     "tableX_rad_s": 26.878070480712676,
+     "tableY_rad_s": 9.773843811168245,
+     "assembly": {
+      "equallySpaced": true,
+      "neighboursClear": false
+     }
+    }
+   },
+   "methods": [
+    "A: tabular method in exact rational arithmetic, rank of all the conditions",
+    "B: the planet as one rigid body: velocities at its two mesh points, solved with the conditions as a linear system in the four speeds",
+    "C: relative-velocity equation in closed form"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-X1",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Torques: ring held, +30 N m on the sun at +350 rev/min (draft; third activity)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "ring",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ],
+    "torque": {
+     "member": "sun",
+     "torque_N_m": 30.0
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "torqueSun_N_m": 30.0,
+     "torqueRing_N_m": 75.00000000000003,
+     "torqueArm_N_m": -105.00000000000003,
+     "heldMember": "ring",
+     "holdingTorque_N_m": 75.00000000000003,
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": 0.0,
+     "omegaArm_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: the torques sum to zero and the powers sum to zero",
+    "B: tooth forces from a free-body balance of the planet"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-X2",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Torques: sun held, +40 N m on the arm at +100 rev/min (draft; third activity)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 10.471975511965976
+     }
+    ],
+    "torque": {
+     "member": "arm",
+     "torque_N_m": 40.0
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "planetary",
+    "diagnostics": [],
+    "outputs": {
+     "torqueSun_N_m": -11.428571428571427,
+     "torqueRing_N_m": -28.571428571428573,
+     "torqueArm_N_m": 40.0,
+     "heldMember": "sun",
+     "holdingTorque_N_m": -11.428571428571427,
+     "omegaSun_rad_s": 0.0,
+     "omegaRing_rad_s": 14.660765716752367,
+     "omegaArm_rad_s": 10.471975511965976
+    }
+   },
+   "methods": [
+    "A: the torques sum to zero and the powers sum to zero",
+    "B: tooth forces from a free-body balance of the planet"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G06-X3",
+   "topic": "G06",
+   "kind": "nominal",
+   "purpose": "Torques: arm held, +30 N m on the sun at +350 rev/min (draft; third activity)",
+   "inputs": {
+    "layout": "sun-planet-ring",
+    "zSun": 24,
+    "zPlanet": 18,
+    "zRing": 60,
+    "module_m": 0.0025,
+    "constraints": [
+     {
+      "kind": "speed",
+      "member": "arm",
+      "omega_rad_s": 0.0
+     },
+     {
+      "kind": "speed",
+      "member": "sun",
+      "omega_rad_s": 36.65191429188092
+     }
+    ],
+    "torque": {
+     "member": "sun",
+     "torque_N_m": 30.0
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "arm-at-rest",
+    "diagnostics": [],
+    "outputs": {
+     "torqueSun_N_m": 30.0,
+     "torqueRing_N_m": 75.00000000000001,
+     "torqueArm_N_m": -105.00000000000001,
+     "heldMember": "arm",
+     "holdingTorque_N_m": -105.00000000000001,
+     "omegaSun_rad_s": 36.65191429188092,
+     "omegaRing_rad_s": -14.660765716752367,
+     "omegaArm_rad_s": 0.0
+    }
+   },
+   "methods": [
+    "A: the torques sum to zero and the powers sum to zero",
+    "B: tooth forces from a free-body balance of the planet"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  }
+ ]
+}
