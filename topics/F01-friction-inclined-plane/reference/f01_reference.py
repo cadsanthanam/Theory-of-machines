@@ -104,15 +104,17 @@ def a_state(m, al, mus, muk, Fa, th, g=G):
 
 def a_up(W, al, mus, th):
     """Effort along direction theta that puts the block on the point of moving up the slope.
-    Status: singular when cos(theta - phi) <= 0 (pushed too steeply into the surface);
-    infeasible when cos(alpha + theta) <= 0 (the pull is vertical or steeper: it lifts the block)."""
+    Status: singular when theta <= phi - 90 deg (pushed too steeply into the surface);
+    infeasible when theta >= 90 deg - alpha (the pull is vertical or steeper: it lifts the block)."""
     ph = math.atan(mus)
-    c = math.cos(th - ph)
-    if c <= 1e-12:
+    if th <= ph - math.pi / 2 + 1e-12:
         return None, None, "singular"
+    c = math.cos(th - ph)
+    if c <= 0.0:
+        return None, None, "infeasible"      # only theta = 90 deg with phi = 0: no part along the slope
     Fu = W * math.sin(al + ph) / c
     Nu = W * math.cos(al) - Fu * math.sin(th)
-    if math.cos(al + th) <= 1e-12:
+    if th >= math.pi / 2 - al - 1e-12:
         return Fu, Nu, "infeasible"
     note("normal at a limit: W cos(alpha) - F sin(theta) (A) / W cos(phi) cos(alpha + theta) / cos(theta -/+ phi) (A')",
          Nu, W * math.cos(ph) * math.cos(al + th) / c, W, "start up")
@@ -121,14 +123,14 @@ def a_up(W, al, mus, th):
 
 def a_down(W, al, mus, th):
     """Signed effort along direction theta at which the block is on the point of slipping down.
-    Status: unsupported when cos(theta + phi) <= 0; infeasible when cos(alpha + theta) <= 0."""
+    Status: unsupported when theta >= 90 deg - phi; infeasible when theta >= 90 deg - alpha."""
     ph = math.atan(mus)
-    c = math.cos(th + ph)
-    if c <= 1e-12:
+    if th >= math.pi / 2 - ph - 1e-12:
         return None, None, "unsupported"
+    c = math.cos(th + ph)
     Fd = W * math.sin(al - ph) / c
     Nd = W * math.cos(al) - Fd * math.sin(th)
-    if math.cos(al + th) <= 1e-12:
+    if th >= math.pi / 2 - al - 1e-12:
         return Fd, Nd, "infeasible"
     note("normal at a limit: W cos(alpha) - F sin(theta) (A) / W cos(phi) cos(alpha + theta) / cos(theta -/+ phi) (A')",
          Nd, W * math.cos(ph) * math.cos(al + th) / c, W, "limit down")
@@ -139,12 +141,12 @@ def a_least(W, al, mus):
     ph = math.atan(mus)
     Fm = W * math.sin(al + ph)
     Nm = W * math.cos(al + ph) * math.cos(ph)
-    return Fm, ph, Nm, ("valid" if math.cos(al + ph) > 1e-12 else "infeasible")
+    return Fm, ph, Nm, ("valid" if al + ph < math.pi / 2 - 1e-12 else "infeasible")
 
 
 def a_horizontal(W, al, mus):
     ph = math.atan(mus)
-    up = W * math.tan(al + ph) if (al + ph) < math.pi / 2 - 1e-12 else None
+    up = W * math.tan(al + ph) if al + ph < math.pi / 2 - 1e-12 else None
     dn = W * math.tan(al - ph)
     return up, dn
 
@@ -681,7 +683,8 @@ if __name__ == "__main__":
     r = a_state(40.0, ph, mus, muk, 0.0, 0.0)
     P("    at the friction angle: tilt %s deg" % F(math.atan2(abs(r["Ff"]), r["N"]) / DEG))
     P("  Sliding time and speed beyond 60 s are not reached: smallest A001/A002 acceleration magnitude")
-    amin = min(abs(a_state(40.0, 20 * DEG, mus, muk, 10.0 * i, 0.0)["a"]) for i in (0, 1, 2, 25, 26, 27, 28, 29, 30))
+    amin = min([abs(a_state(40.0, 20 * DEG, mus, muk, 10.0 * i, 0.0)["a"]) for i in (0, 1, 2, 25, 26, 27, 28, 29, 30)]
+               + [abs(a_state(40.0, 0.5 * i * DEG, mus, muk, 0.0, 0.0)["a"]) for i in range(34, 61)])
     P("    %s m/s2 -> 2 m in %s s" % (F(amin), F(math.sqrt(4.0 / amin))))
 
     # -----------------------------------------------------------------------------------------

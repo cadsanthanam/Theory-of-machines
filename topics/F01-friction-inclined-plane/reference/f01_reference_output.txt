@@ -286,7 +286,7 @@ Signs: up the slope positive; theta from the up-slope direction, positive away f
     greatest tilt over the held slopes of A001: 16.5 deg (phi_s 16.6992442339936 deg)
     at the friction angle: tilt 16.6992442339936 deg
   Sliding time and speed beyond 60 s are not reached: smallest A001/A002 acceleration magnitude
-    0.55062145354737 m/s2 -> 2 m in 2.69527716196989 s
+    0.522829009330703 m/s2 -> 2 m in 2.76598714506626 s
 ====================================================================================================
 6. QUERIES OF THE SLIDE AND THE SAMPLE GRID (SSOT 2.8)
   [preset 20 deg, released] a=-1.05062145354737 m/s2, run length 2 m: event end-of-run at t=1.95122280543728 s, speed there -2.04999654004329 m/s
