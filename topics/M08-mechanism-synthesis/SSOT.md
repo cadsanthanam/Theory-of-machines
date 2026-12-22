@@ -62,6 +62,8 @@ Propose 2d-only; justify any additional 3D benefit. Use established shell, stage
 ## 5. Verification
 Candidate hand-check (not executed or approved): Points (0,0),(2,0),(0,2) m circumcenter (1,1), radius sqrt2 m. Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
 
+Run contract (master S2), 22 December 2026, draft: `run.ts` wraps the model and solves nothing. Tests: `tests/run.test.ts`. Status mapping: two runs (the pivot, and a trial of one peg); an accepted blade gives `valid`, and any other gives `invalid-input`. A blade that only slides is `valid` with the pivot left out and the diagnostic `no-pivot`.
+
 ## 6. Readiness
 Status stays draft; `topic.ts` keeps `status:"draft"` and the topic is not eligible for production. What exists is a preview-only draft: `topic.ts`, `model.ts`, the Experiment and the Plant station (2B) and the five written sections (2C), with topic-local tests (`tests/README.md`).
 Every gate without evidence stays BLOCKED:

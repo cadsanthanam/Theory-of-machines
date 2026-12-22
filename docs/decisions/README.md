@@ -14,6 +14,7 @@ Prepared on 22 December 2026 against commit `2f8ea5d`. File and line references 
 
 - [Working decisions](WORKING-DECISIONS.md): one row for each of the 90 cards. They were taken by the coordinating agent under the owner's standing delegation of 22 December 2026, so that draft work can go on. Each one is provisional until the owner or faculty ratify it on the card. The file ends with the work packages.
 - [Proposed amendments](PROPOSED-AMENDMENTS.md): exact wording for clauses of the master and chapter specifications. Nothing in it is in force.
+- [Open questions of 22 December 2026](OPEN-QUESTIONS-2026-12-22.md): the questions that the draft topics leave open, in one table for the owner and one for each chapter. It includes the gears chapter, which has no pack yet.
 
 A working decision is not an answer to a card. The decision lines stay empty until a person fills them in.
 

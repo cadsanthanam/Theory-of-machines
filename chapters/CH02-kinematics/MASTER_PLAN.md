@@ -548,7 +548,7 @@ In this model both top speeds fall exactly at mid-stroke (90° and 270°).
 |---|---|---|
 | K03-W1 | Station shaper, crank at 120°, 30 rev/min | Along the slot 0.11 m/s toward O; across 0.30 m/s; ω_L 1.01 rad/s; ram 0.18 m/s; ω_rod 0.12 rad/s |
 | K03-W2 | d 240, r 90, L 300, rod 400 mm; 45°; 40 rev/min | Pin 0.38; along +0.21; across 0.32 m/s; ω_L 1.02 rad/s; ram 0.30 m/s |
-| K03-P1 | d 300, r 120, L 300, rod 420 mm; 240°; 4 rad/s | Pin 0.48; along -0.35; across -0.33 m/s; ω_L -1.60 rad/s; ram 0.46 m/s |
+| K03-P1 | d 260, r 110, L 280, rod 400 mm; 230°; 4 rad/s (new numbers, 22 December 2026) | Pin 0.44; along -0.39; across -0.21 m/s; ω_L -1.09 rad/s; ram 0.29 m/s |
 | K03-P2 | d 160, r 60, L 220, rod 320 mm; 300°; 60 rev/min | Pin 0.38; along +0.27; across -0.26 m/s; ω_L -2.36 rad/s; ram 0.50 m/s |
 
 All four sets lie inside the M05 model's stated domain (r/d between 0.01 and 0.8, rod between 1.1 and 3 times L, L at most 300 mm) `[Repo]`.
@@ -914,7 +914,7 @@ Over one turn the Coriolis part is zero at 90°, 210°, 270° and 330°. Its ext
 |---|---|---|
 | K07-W1 | Station shaper at 30°, 30 rev/min | Coriolis 0.369 m/s²; lever point 0.213 toward O and 0.277 along its path; slide acceleration 0.533 toward O; α_L +1.05 rad/s²; ram 0.239 m/s² |
 | K07-W2 | K03-W2 machine and position | Coriolis 0.420 m/s²; α_L +1.43 rad/s²; ram 0.497 m/s² |
-| K07-P1 | K03-P1 machine and position | Coriolis 1.12 m/s²; α_L -12.3 rad/s²; ram 3.72 m/s² |
+| K07-P1 | K03-P1 machine and position | Coriolis 0.849 m/s²; α_L -12.7 rad/s²; ram 3.44 m/s² |
 | K07-P2 | Arm turning clockwise at 3 rad/s; block 0.25 m out moving inward at 0.4 m/s | Coriolis 2.40 m/s²; part toward the pivot 2.25 m/s²; direction by the rule of LO2 |
 
 **10. Assessment blueprint.** LO1: sort six described situations into "Coriolis part present" and "absent". LO2: size and direction for an unseen arm case. LO3: complete a part-built diagram for the slotted lever.
@@ -948,7 +948,7 @@ No effort estimates in time are given; none can be supported. Size: S one file g
 | ID | Needed from Chapter 1 | Why | State |
 |---|---|---|---|
 | X-1 | The shared drag parts `TurnGrab` and `SlideGrab` (`src/shared/plant/TurnGrab.tsx`, `PlaneGrab.tsx`; phase 2, `86cbdc5`) | The one action of each station | Done `[Repo]`; the rigs reuse them. No Chapter 1 scene is touched |
-| X-2 | One turning convention for M05 in both tabs (audit A-13, P2-5) | K03 and K07 teach direction, and consume the M05 model | Open |
+| X-2 | One turning convention for M05 in both tabs (audit A-13, P2-5) | K03 and K07 teach direction, and consume the M05 model | Done as a draft on 20 December 2026 (`723e02d`): both M05 tabs turn counter-clockwise; faculty review open |
 | X-3 | Compressed delivery and cache rule (P1-1, P1-2) | No longer needed by this chapter: the rigs load no binary file | Falls away |
 | X-4 | Reference devices (OI-12) | Frame rate and legibility of the marks on a phone | Open; cannot be measured in a container |
 | X-5 | Station 5 on the PV15 loop (P2-5) | No longer needed: no K station uses the shaper scene | Falls away |

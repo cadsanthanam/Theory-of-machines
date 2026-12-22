@@ -26,6 +26,8 @@ Propose 2d-only; justify any additional 3D benefit. Use established shell, stage
 ## 5. Verification
 Candidate hand-check (not executed or approved): r=.05,l=.15 m, positive branch θ=0,π gives .20,.10 m; stroke .10 m. Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
 
+Run contract (master S2), 22 December 2026, draft: `run.ts` wraps the model and solves nothing. Tests: `tests/run.test.ts`. Status mapping: a crank that turns fully gives `valid`; a crank that may not gives `event-limited` with the diagnostic `intervals-not-reported`, because the model does not give the angles at which it stops; `infeasible` and `invalid-input` keep their names. A `tangent` pose gives `event-limited`.
+
 ## 6. Readiness
 Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. State on 22 December 2026: the files named above now exist as owner-allowed preview-only drafts (2A, 2B, 2C) with executed unit tests listed in `tests/README.md`. That is development evidence only. It lifts no gate: the manifest stays `status:"draft"`, the topic is not eligible for the production build, and no source review, faculty approval, browser, device or accessibility qualification is claimed.
 

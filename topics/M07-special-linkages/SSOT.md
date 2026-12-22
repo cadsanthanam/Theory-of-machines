@@ -42,6 +42,8 @@ Compare 2d-only and optional 2d-primary based on actual spatial objective benefi
 ## 5. Verification
 Candidate hand-check (not executed or approved): Steering pivots 1.5 m apart, wheelbase 2.5 m, inner 45° gives outer atan(1 ÷ 1.6) ≈ 32.005°, printed 32.0° (working decision C1-07; before 22 December 2026 this line had a 1.5 m track and a 3 m wheelbase, 33.690°). Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution.
 
+Run contract (master S2), 22 December 2026, draft: `run.ts` wraps the model and solves nothing. Tests: `tests/run.test.ts`. Status mapping: the toggle clamp only; accepted sizes give `valid` with the diagnostic `intervals-not-reported`, and other sizes give `invalid-input`. For a pose, the model's `cannot-assemble` gives `infeasible`.
+
 ## 6. Readiness
 Status stays draft; `topic.ts` keeps `status:"draft"` and the topic is not eligible for production. What exists is a preview-only draft: `topic.ts`, `model.ts`, `station.ts`, the Experiment and the Plant station (2B) and the five written sections (2C), with topic-local tests (`tests/README.md`).
 Every gate without evidence stays BLOCKED:

@@ -33,13 +33,13 @@ Normative language: **SHALL** denotes a proposed mandatory requirement upon appr
 
 | ID | Supplied source | Inspected evidence | Role |
 |---|---|---|---|
-| SRC-01 | tom notes mlm vs 10.10.docx | 74 rendered pages reported in attached extract; native DOCX contains 1,921 body paragraphs, 16 tables and 198 inline shapes | Curriculum seed, diagrams, worked examples and questions; permission and numerical review required |
+| SRC-01 | Private source 1 (lecture notes) | 74 rendered pages reported in attached extract; native DOCX contains 1,921 body paragraphs, 16 tables and 198 inline shapes | Curriculum seed, diagrams, worked examples and questions; permission and numerical review required |
 | SRC-02 | Four-bar chain and inversions · Theory of Machines Lab POC.html | 122 source lines; six learning tabs, four presets, canvas, classification, practice and build task | Learning journey reference, visual design input, candidate regression cases |
 | SRC-03 | engine_dynamics_lab_v3.html | 3,770 source lines; slider-crank force lab, harmonic and multi-cylinder torque, four-stroke idealized cycle, CSV and XLSX | Analysis workspace reference and candidate scientific fixtures |
 
 SHA-256 recorded from mounted original bytes:
 
-- SRC-01 `ad3fe97fd102166b67148be17352c7974a603cc629395a76dcc2dd4251a094f5`
+- SRC-01: hash kept in the owner's private record
 - SRC-02 `2c10c10f1e8f8837380fc8327730e315dffbfb065bc947b39a5a77fd2807baa9`
 - SRC-03 `c606238a8a0e55e20d25348a1daa21fad03985450357c44b9dac7f67a109c5e2`
 
