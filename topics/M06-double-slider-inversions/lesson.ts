@@ -5,7 +5,8 @@ import { f } from '../../src/shared/learning/authoring';
 import { cases, oldham, trammel, trammelFor, yoke } from './content';
 import type { Machine } from './TryDoubleSlider';
 
-export interface FigureSpec { readonly m: Machine; readonly v: readonly [number, number]; readonly deg: number }
+/** show: what a figure of a problem draws. 'machine' is the machine as given, without the path and sizes the problem asks for. 'path' is for a design problem: only the wanted path, because the machine is the answer. Left out, the figure draws everything (Overview and Concepts). */
+export interface FigureSpec { readonly m: Machine; readonly v: readonly [number, number]; readonly deg: number; readonly show?: 'machine' | 'path' }
 const ct = cases['figure-trammel'], cy = cases['figure-yoke'], co = cases['figure-oldham'];
 const T = trammel(ct.toV, ct.toH, ct.deg), Y = yoke(cy.r, cy.deg), O = oldham(co.e, co.deg);
 const c13 = cases['M06-P013'], design = trammelFor(c13.width, c13.height, c13.deg);
@@ -16,11 +17,16 @@ export const figures: Record<string, FigureSpec> = {
   trammel: { m: 'trammel', v: [ct.toV, ct.toH], deg: ct.deg },
   yoke: { m: 'yoke', v: [cy.r, 0], deg: cy.deg },
   oldham: { m: 'oldham', v: [co.e, 0], deg: co.deg },
-  'M06-P011': { m: 'trammel', v: [cases['M06-P011'].toV, cases['M06-P011'].toH], deg: cases['M06-P011'].deg },
-  'M06-P013': { m: 'trammel', v: [design.toV, design.toH], deg: c13.deg },
-  'M06-P015': { m: 'yoke', v: [cases['M06-P015'].r, 0], deg: cases['M06-P015'].deg },
-  'M06-P017': { m: 'oldham', v: [cases['M06-P017'].e, 0], deg: cases['M06-P017'].deg },
+  'M06-P011': { m: 'trammel', v: [cases['M06-P011'].toV, cases['M06-P011'].toH], deg: cases['M06-P011'].deg, show: 'machine' },
+  'M06-P013': { m: 'trammel', v: [design.toV, design.toH], deg: c13.deg, show: 'path' },
+  'M06-P015': { m: 'yoke', v: [cases['M06-P015'].r, 0], deg: cases['M06-P015'].deg, show: 'machine' },
+  'M06-P017': { m: 'oldham', v: [cases['M06-P017'].e, 0], deg: cases['M06-P017'].deg, show: 'machine' },
 };
+/** The caption under the figure of a worked example, after "Worked example n". */
+export const figureNotes = {
+  machine: 'as given, drawn to scale. The answers are left off the drawing.',
+  path: 'as given: the wanted path, drawn to scale. The trammel is left off, because finding it is the task.',
+} as const;
 
 export const overview = {
   heading: 'Two sliding joints, three useful machines',
@@ -40,12 +46,18 @@ export const overview = {
 
 export const shared = {
   heading: 'What the three machines share',
-  text: 'Each machine has four parts joined in a ring. Two of the joints are sliding joints. The others are turning joints: pins and bearings. With one part held still, one handle moves all the rest.',
+  text: 'Each machine has four parts joined in a ring. Two of the joints are sliding joints. The other two are turning joints: pins and bearings. With one part held still, one handle moves all the rest.',
   rows: [
     ['Elliptical trammel', 'Slider A on the horizontal guide. Slider B on the vertical guide.', 'A dot on the bar traces an ellipse.'],
-    ['Scotch yoke', 'The crank pin along the slot of the yoke. The yoke along its guide.', 'Turning becomes straight travel, to and fro.'],
+    ['Scotch yoke', 'The sliding piece along the slot of the yoke. The yoke along its guide.', 'Turning becomes straight travel, to and fro.'],
     ['Oldham coupling', 'The middle disc on the input hub. The middle disc on the output hub.', 'Turning passes between two parallel shafts that are set apart.'],
   ],
+  parts: [
+    ['Elliptical trammel', 'the frame with its two guides, slider A, slider B and the bar.'],
+    ['Scotch yoke', 'the frame, the crank, the sliding piece on the crank pin and the yoke.'],
+    ['Oldham coupling', 'the frame, the input hub, the middle disc and the output hub.'],
+  ],
+  yokePiece: 'In the Scotch yoke the fourth part is small. It is the piece that turns on the crank pin and slides in the slot. The drawings show it as the pin itself.',
   separate: 'The three machines are treated separately here. Which one you get by fixing a different link of the same chain is not shown here yet.',
 } as const;
 
@@ -80,8 +92,8 @@ export const concepts: readonly Concept[] = [
   { id: 'yoke', title: 'Scotch yoke',
     gist: 'The yoke copies only the sideways part of the motion of the pin, so its stroke is twice the crank length.',
     body: [
-      'A crank of length r turns about a fixed bearing O. Its pin Q fits in a straight slot cut across the yoke. The yoke itself can only slide along its guide.',
-      'The pin is free to move up and down the slot, so that part of its motion is not passed on. Only the sideways part moves the yoke.',
+      'A crank of length r turns about a fixed bearing O. The sliding piece on its pin Q fits in a straight slot cut across the yoke. The yoke itself can only slide along its guide.',
+      'The pin, with its sliding piece, is free to move up and down the slot, so that part of its motion is not passed on. Only the sideways part moves the yoke.',
       'Measure the crank angle q anticlockwise from the line of travel. X is the position of the yoke from the middle of its travel. h is the position of the pin along the slot.',
     ],
     equation: 'X = r cos q        h = r sin q        stroke = 2r',
@@ -134,5 +146,7 @@ export const recap = {
     ['Stroke', 'The travel of a sliding part between its two ends.'],
     ['Offset', 'The distance between two parallel shaft axes.'],
   ],
+  // Every other section of the next topic is still a draft notice, so the link goes to the one section that exists.
+  next: { to: '/lab/M07/experiment', label: 'Next topic: Special linkages (experiment)' },
   transfer: [`A marking tool must draw an oval ${cr.width} mm wide and ${cr.height} mm tall. Which of the three machines would you use, and what would you set?`, `The elliptical trammel. Put the dot ${f(oval.toV, 0)} mm from the slider on the vertical guide and ${f(oval.toH, 0)} mm from the slider on the horizontal guide: half the width and half the height.`],
 } as const;

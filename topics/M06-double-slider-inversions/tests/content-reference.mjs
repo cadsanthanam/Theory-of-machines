@@ -3,14 +3,21 @@
 //   node topics/M06-double-slider-inversions/tests/content-reference.mjs           prints the reference as JSON
 //   node topics/M06-double-slider-inversions/tests/content-reference.mjs --check   compares it with content-reference.json
 //   node topics/M06-double-slider-inversions/tests/content-reference.mjs --write   rewrites content-reference.json
-// Routes, each different from the closed forms in model.ts:
-//   angles     cosine and sine from the tangent of the half angle, not from Math.cos and Math.sin;
-//   trammel    slider A is put on the horizontal guide so that the far end of the bar lands on the vertical guide, the dot is
-//              stepped along the bar from A; width and height are measured on a sweep of the whole turn, not taken as 2a and 2b;
-//   yoke       the crank vector is turned by a 2 by 2 rotation; the stroke is measured on a sweep, not taken as 2r;
-//   Oldham     the disc centre is the crossing of the two slot lines, solved as a 2 by 2 linear system (Cramer's rule); the circle
-//              is measured as the widest gap between swept centres and the number of trips is counted as a winding number.
+// Routes, each different from the closed forms in model.ts (which are a cos q, b sin q, r cos q, r sin q, e cos q, e sin q):
+//   trammel    the bar is a rigid rod with one end on each guide. Its ends are found by a numerical search (bisection): the
+//              horizontal leg is moved until the rod, whose other leg follows from Pythagoras, makes the stated angle as measured
+//              by atan2. No sine or cosine of the angle is used. The dot is then the point that divides the rod in the stated
+//              ratio (section formula). Width and height are measured on a sweep of the whole turn, not taken as 2a and 2b;
+//   yoke       the pin is found on the crank circle by the same search, then projected on the line of travel (yoke position)
+//              and on the slot direction (pin position in the slot); the stroke is measured on a sweep, not taken as 2r;
+//   Oldham     the disc centre is the crossing of the two slot lines, solved as a 2 by 2 linear system (Cramer's rule), with the
+//              slot directions from the tangent of the half angle; the circle is measured as the widest gap between swept
+//              centres and the number of trips is counted as a winding number.
+// Each trammel and yoke pose is also cross-checked inside this script against a second route (half-angle tangent and a rotation).
 // A wanted size (a design problem) is found by bisection on the swept size, not by halving.
+// What this cannot show: every correct route gives the same numbers, so the script guards against slips (a swapped distance, sine
+// for cosine, a wrong sign or quadrant, a wrong factor of two), not against a convention that both sides share. The conventions
+// (which end of the bar is a, where 0 degrees is) are restated here by hand from the lesson text.
 // Lengths in millimetres, angles in degrees. Every number here was newly authored for this lesson (chapter SSOT OI-14).
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -23,21 +30,37 @@ const gap = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const sweep = (step, at) => { const out = []; for (let k = 0; k * step < 360; k++) out.push(at(k * step)); return out; };
 const spread = (values) => Math.max(...values) - Math.min(...values);
 function bisect(low, high, wanted, measure) {
-  for (let i = 0; i < 200; i++) { const mid = (low + high) / 2; if (measure(mid) < wanted) low = mid; else high = mid; }
+  for (let i = 0; i < 60; i++) { const mid = (low + high) / 2; if (measure(mid) < wanted) low = mid; else high = mid; }
   return (low + high) / 2;
+}
+/**
+ * The two legs [across, up] of a right-angled triangle whose hypotenuse has the given length and stands at the given angle
+ * (degrees, anticlockwise from "across"). Found by search: one leg is moved, the other follows from Pythagoras, until atan2
+ * reads the angle. The leg that is searched is the shorter one, so the square root stays well conditioned. Signs by quadrant.
+ */
+function legs(length, deg) {
+  const d = ((deg % 360) + 360) % 360, acute = d <= 90 ? d : d <= 180 ? 180 - d : d <= 270 ? d - 180 : 360 - d;
+  const other = (leg) => Math.sqrt(length * length - leg * leg), read = (across, up) => (Math.atan2(up, across) * 180) / Math.PI;
+  let across, up;
+  if (acute === 0) [across, up] = [length, 0];
+  else if (acute === 90) [across, up] = [0, length];
+  else if (acute >= 45) { across = length - bisect(0, length, acute, (cut) => read(length - cut, other(length - cut))); up = other(across); }
+  else { up = bisect(0, length, acute, (leg) => read(other(leg), leg)); across = other(up); }
+  return [d > 90 && d < 270 ? -across : across, d > 180 ? -up : up];
 }
 
 /** toV: dot to the pin of slider B (vertical guide). toH: dot to the pin of slider A (horizontal guide). */
 function trammelPose(toV, toH, deg) {
-  const [c, s] = turn(deg), bar = toV + toH, along = [-c, s];        // unit vector from A toward B
-  const A = [bar * c, 0];                                            // then B = A + bar * along has x = 0
-  const B = [A[0] + bar * along[0], A[1] + bar * along[1]], P = [A[0] + toH * along[0], A[1] + toH * along[1]];
-  near(B[0], 0, 'slider B is on the vertical guide'); near(gap(A, B), bar, 'bar length');
-  near(gap(A, P), toH, 'dot to slider A'); near(gap(B, P), toV, 'dot to slider B');
+  const bar = toV + toH, [across, up] = legs(bar, deg);
+  const A = [across, 0], B = [0, up];                                // one end of the rod on each guide
+  const P = bar > 0 ? [(toV * A[0] + toH * B[0]) / bar, (toV * A[1] + toH * B[1]) / bar] : [0, 0];   // AP : PB = toH : toV
+  near(gap(A, B), bar, 'bar length'); near(gap(A, P), toH, 'dot to slider A'); near(gap(B, P), toV, 'dot to slider B');
+  const [c, s] = turn(deg);                                          // second route, as a cross-check
+  near(P[0], bar * c - toH * c, 'dot across, second route'); near(P[1], toH * s, 'dot up, second route');
   return { A, B, P };
 }
 function trammelPath(toV, toH) {
-  const points = sweep(0.5, (d) => trammelPose(toV, toH, d).P);
+  const points = sweep(1, (d) => trammelPose(toV, toH, d).P);
   const width = spread(points.map((p) => p[0])), height = spread(points.map((p) => p[1]));
   if (width > TOL && height > TOL) for (const p of points) near((2 * p[0] / width) ** 2 + (2 * p[1] / height) ** 2, 1, 'the swept points lie on the ellipse');
   const shape = height <= TOL ? 'line-h' : width <= TOL ? 'line-v' : Math.abs(width - height) <= TOL ? 'circle' : width > height ? 'ellipse-wide' : 'ellipse-tall';
@@ -54,14 +77,21 @@ function trammel(input) {
 }
 /** The two paths of one bar: dot at the middle, then dot on the pin of slider A. */
 function trammelPair(input) {
-  const mid = trammelPath(input.bar / 2, input.bar / 2), end = trammelPath(input.bar, 0);
-  return { shapeMid: mid.shape, widthMid: mid.width, shapeEnd: end.shape, lengthEnd: end.width };
+  const mid = trammelPath(input.bar / 2, input.bar / 2), end = trammelPath(input.bar, 0), pose = trammelPose(input.bar / 2, input.bar / 2, 30);
+  return { shapeMid: mid.shape, widthMid: mid.width, shapeEnd: end.shape, lengthEnd: end.width, fromB: gap(pose.B, pose.P), fromA: gap(pose.A, pose.P) };
 }
 
-function yokePose(r, deg) { const [c, s] = turn(deg), Q = [c * r - s * 0, s * r + c * 0]; return { X: Q[0], h: Q[1], Q }; }
-const yokeStroke = (r) => spread(sweep(0.5, (d) => yokePose(r, d).X));
+const TRAVEL = [1, 0], SLOT = [0, 1];                                // the yoke moves across; its slot stands upright
+const dot = (p, q) => p[0] * q[0] + p[1] * q[1];
+function yokePose(r, deg) {
+  const Q = legs(r, deg), X = dot(Q, TRAVEL), h = dot(Q, SLOT);       // the pin on the crank circle, then its two projections
+  const [c, s] = turn(deg);                                          // second route, as a cross-check: the crank turned by a rotation
+  near(X, c * r - s * 0, 'yoke position, second route'); near(h, s * r + c * 0, 'pin in the slot, second route');
+  return { X, h, Q };
+}
+const yokeStroke = (r) => spread(sweep(1, (d) => yokePose(r, d).X));
 function yoke(input) {
-  const r = input.r ?? bisect(5, 120, input.stroke, yokeStroke), pose = yokePose(r, input.deg ?? 0), xs = sweep(0.5, (d) => yokePose(r, d).X);
+  const r = input.r ?? bisect(5, 120, input.stroke, yokeStroke), pose = yokePose(r, input.deg ?? 0), xs = sweep(1, (d) => yokePose(r, d).X);
   const up = yokePose(r, 90).X, middle = (Math.max(...xs) + Math.min(...xs)) / 2;
   const mid = Math.abs(up - middle) <= TOL ? 'middle' : Math.abs(up - Math.max(...xs)) <= TOL ? 'right' : 'left';
   near(gap(pose.Q, [0, 0]), r, 'the pin stays on the crank circle');
@@ -99,19 +129,19 @@ const CASES = {
   'figure-trammel': { machine: 'trammel', toV: 55, toH: 35, deg: 40 },
   'figure-yoke': { machine: 'yoke', r: 28, deg: 55 },
   'figure-oldham': { machine: 'oldham', e: 24, deg: 35 },
-  'recap-transfer': { machine: 'trammel', width: 200, height: 120 },
+  'recap-transfer': { machine: 'trammel', width: 150, height: 40 },
   'M06-P011': { machine: 'trammel', toV: 58, toH: 32, deg: 25 },
   'M06-P012': { machine: 'trammel', toV: 57, toH: 28, deg: 70 },
   'M06-P013': { machine: 'trammel', width: 130, height: 70, deg: 50 },
   'M06-P014': { machine: 'trammel', width: 84, height: 84, deg: 135 },
   'M06-P015': { machine: 'yoke', r: 36, deg: 40 },
-  'M06-P016': { machine: 'yoke', r: 44, deg: 115 },
+  'M06-P016': { machine: 'yoke', r: 32, deg: 115 },
   'M06-P017': { machine: 'oldham', e: 18, deg: 25 },
-  'M06-P018': { machine: 'oldham', e: 34, deg: 60 },
-  'M06-P019': { machine: 'trammel', toV: 48, toH: 22, deg: 65 },
-  'M06-P020': { machine: 'trammel', toV: 67, toH: 37 },
+  'M06-P018': { machine: 'oldham', e: 34, deg: 65 },
+  'M06-P019': { machine: 'trammel', toV: 48, toH: 22, deg: 35 },
+  'M06-P020': { machine: 'trammel', toV: 61, toH: 33 },
   'M06-P021': { machine: 'trammel-pair', bar: 76 },
-  'M06-P022': { machine: 'trammel', width: 140, height: 96 },
+  'M06-P022': { machine: 'trammel', width: 104, height: 80 },
   'M06-P023': { machine: 'yoke', r: 27, deg: 20 },
   'M06-P024': { machine: 'yoke', stroke: 76, deg: 130 },
   'M06-P025': { machine: 'oldham', e: 26, deg: 40 },

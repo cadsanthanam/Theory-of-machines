@@ -7,14 +7,14 @@ import { ArrowRight, CircleCheck, Clock } from 'lucide-react';
 import { ProblemCard } from '../../src/shared/learning/Learning';
 import { Stage } from './TryDoubleSlider';
 import { SOLVE_TITLE, solved } from './content';
-import { concepts, figures, limits, overview, recap, shared, symbols } from './lesson';
+import { concepts, figureNotes, figures, limits, overview, recap, shared, symbols } from './lesson';
 import type { FigureSpec } from './lesson';
 import { metadata } from './topic';
 import './reading.css';
 
 const BASE = '/lab/M06/';
-function Figure({ spec, caption, bare = false }: { spec: FigureSpec; caption: string; bare?: boolean }) {
-  return <figure className="ds-figure"><Stage m={spec.m} v={spec.v} deg={spec.deg} bare={bare} names /><figcaption>{caption}</figcaption></figure>;
+function Figure({ spec, caption }: { spec: FigureSpec; caption: string }) {
+  return <figure className="ds-figure"><Stage m={spec.m} v={spec.v} deg={spec.deg} show={spec.show ?? 'all'} names /><figcaption>{caption}</figcaption></figure>;
 }
 function Table({ head, rows, label }: { head: readonly string[]; rows: readonly (readonly string[])[]; label: string }) {
   return <div className="ds-scroll" role="region" aria-label={label} tabIndex={0}><table className="ds-table">
@@ -56,6 +56,8 @@ export function Concepts() {
     <section className="panel">
       <h2>{shared.heading}</h2>
       <p>{shared.text}</p>
+      <ul>{shared.parts.map(([machine, parts]) => <li key={machine}><strong>{machine}:</strong> {parts}</li>)}</ul>
+      <p>{shared.yokePiece}</p>
       <Table label="The two sliding joints of each machine" head={['Machine', 'Its two sliding joints', 'What it does']} rows={shared.rows} />
       <p className="ds-note">{shared.separate}</p>
     </section>
@@ -90,7 +92,7 @@ export function Solve() {
     <h2>Worked examples and practice</h2>
     <p className="lrn-lead">Study each worked example of {SOLVE_TITLE}. Then try its practice problem without looking. Nothing is saved.</p>
     <div className="lrn-pairs">{worked.map((w, i) => <div key={w.id} className="ds-pair">
-      <Figure spec={figures[w.id]!} bare caption={`Worked example ${i + 1} as given, drawn to scale. The answers are left off the drawing.`} />
+      <Figure spec={figures[w.id]!} caption={`Worked example ${i + 1} ${figureNotes[figures[w.id]!.show ?? 'machine']}`} />
       <div className="lrn-pair"><ProblemCard p={w} number={i + 1} />{practice[i] ? <ProblemCard p={practice[i]!} number={i + 1} /> : null}</div>
     </div>)}</div>
   </div>;
@@ -121,6 +123,6 @@ export function Recap() {
       <h3>Words used</h3>
       <dl className="ds-glossary">{recap.glossary.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl>
     </section>
-    <div className="actions"><Link className="primary-link" to="/lab/M07/intro">Next topic: Special linkages<ArrowRight size={16} aria-hidden="true" /></Link><Link to={BASE + 'experiment'}>Back to the experiment</Link></div>
+    <div className="actions"><Link className="primary-link" to={recap.next.to}>{recap.next.label}<ArrowRight size={16} aria-hidden="true" /></Link><Link to={BASE + 'experiment'}>Back to the experiment</Link></div>
   </div>;
 }

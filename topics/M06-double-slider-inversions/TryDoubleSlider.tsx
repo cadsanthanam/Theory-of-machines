@@ -2,7 +2,8 @@
 // One screen: one instruction, the stage, one handle, one observation after an action, a few controls.
 // Every position comes from model.ts; this file draws and times, it solves nothing. No inversion mapping between the
 // three machines is claimed (chapter SSOT OI-03); the optional 3D exploded Oldham view is not built.
-// Stage is also the figure of the written sections (Reading.tsx), with the answers left off (bare) and the points lettered (names).
+// Stage is also the figure of the written sections (Reading.tsx): show 'machine' leaves the answers off, show 'path' draws only a
+// wanted path, and names letters the points. The Experiment uses the defaults, which draw everything and no letters.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
@@ -41,8 +42,14 @@ const VIEWS: Record<Machine, { x: number; y: number; w: number; h: number }> = {
   trammel: { x: -108, y: -108, w: 216, h: 216 }, yoke: { x: -76, y: -64, w: 152, h: 132 }, oldham: { x: -78, y: -66, w: 186, h: 132 }
 };
 
-/** bare: leave out the traced path and the sizes that a problem asks for (figures of the written sections). names: letter the points. The Experiment uses neither. */
-export function Stage({ m, v, deg, bare = false, names = false }: { m: Machine; v: Size; deg: number; bare?: boolean; names?: boolean }) {
+/**
+ * show: 'all' (the Experiment) draws the machine with its path and sizes. 'machine' leaves out the traced path and the sizes that a
+ * problem asks for. 'path' is for a problem that gives a wanted trammel path and asks for the trammel: it draws the guides and the
+ * path only, and the text alternative names only the path. names: letter the points.
+ */
+export type Show = 'all' | 'machine' | 'path';
+export function Stage({ m, v, deg, show = 'all', names = false }: { m: Machine; v: Size; deg: number; show?: Show; names?: boolean }) {
+  const bare = show === 'machine', pathOnly = show === 'path' && m === 'trammel';
   const svg = useRef<SVGSVGElement>(null), [scale, setScale] = useState(1), view = VIEWS[m];
   useEffect(() => {
     const node = svg.current;
@@ -59,6 +66,16 @@ export function Stage({ m, v, deg, bare = false, names = false }: { m: Machine; 
   const svgProps = { ref: svg, className: 'ds-stage', viewBox: `${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`, role: 'img' as const };
   if (m === 'trammel') {
     const [a, b] = v, p = trammelAt({ a: a / MM, b: b / MM }, q), A: Pt = [p.A![0] * MM, 0], B: Pt = [0, p.B![1] * MM], P: Pt = [p.P![0] * MM, p.P![1] * MM], sq = 8;
+    const wanted = a === b ? `a circle ${2 * a} mm across` : `an ellipse ${2 * a} mm wide and ${2 * b} mm tall`;
+    if (pathOnly) return <svg {...svgProps} aria-label={`The wanted path of the dot: ${wanted}, centred on the crossing of a horizontal guide and a vertical guide. The trammel is not drawn.`}>
+      {frame}
+      {line([-100, 0], [100, 0], 'var(--ground)', 3)}{line([0, -100], [0, 100], 'var(--ground)', 3)}
+      <ellipse cx={0} cy={0} rx={a} ry={b} fill="none" stroke="var(--success)" strokeWidth={2} strokeDasharray="5 4" />
+      <text x={-100} y={-fs * 0.5} fontSize={fs} fill="var(--text)">Guides</text>
+      {/* two short lines in the lower left corner, clear of the upright guide */}
+      <text x={-100} y={100 - fs * 1.3} fontSize={fs} fill="var(--text)">{a === b ? `Path: ${2 * a} mm across` : `Path: ${2 * a} mm wide,`}</text>
+      {a !== b && <text x={-100} y={100} fontSize={fs} fill="var(--text)">{2 * b} mm tall</text>}
+    </svg>;
     return <svg {...svgProps} aria-label={`Elliptical trammel: bar ${a + b} mm between a slider on a horizontal guide and a slider on a vertical guide; the dot is ${b} mm from one end and ${a} mm from the other.`}>
       {frame}
       {line([-100, 0], [100, 0], 'var(--ground)', 3)}{line([0, -100], [0, 100], 'var(--ground)', 3)}
