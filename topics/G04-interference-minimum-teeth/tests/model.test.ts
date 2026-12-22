@@ -61,6 +61,7 @@ describe('input rules that have no chapter fixture', () => {
   it('never gives fewer teeth than a gear can have', () => { const d = model.minimumPinionTeeth({ pressureAngle_rad: 30 * DEG, addendumCoefficient: 0.1, gearRatio: 1 }).data!; expect(d.thresholdTeeth).toBeLessThan(3); expect(d.minimumPinionTeeth).toBe(3); });
 });
 
+const least = (g: number | 'rack', deg: number, k: number) => { const r = model.minimumPinionTeeth({ gearRatio: g, pressureAngle_rad: deg * DEG, addendumCoefficient: k }); if (r.status !== 'valid') throw new Error(r.status); return r.data; };
 const data = (i: PairCheckInput): PairCheckData => { const r = model.checkPair(i); if (r.status !== 'valid') throw new Error(r.status); return r.data; };
 const grid = [[18, 45], [45, 18], [12, 12], [12, 30], [60, 12], [13, 14], [40, 80], [17, 150]].flatMap(([z1, z2]) => [14.5, 20, 25].flatMap((deg) => [[1, 1], [0.8, 0.8], [1.2, 0.8], [0.5, 1.2]].map(([k1, k2]): PairCheckInput => ({ module_m: 0.003, z1: z1!, z2: z2!, pressureAngle_rad: deg * DEG, addendumCoefficient1: k1!, addendumCoefficient2: k2! }))));
 /** Where the line of action through P touches both base circles, by projecting the shafts on it. */
@@ -93,8 +94,7 @@ describe('any pair', () => {
 });
 
 describe('the fewest teeth', () => {
-  const least = (g: number | 'rack', deg: number, k: number) => model.minimumPinionTeeth({ gearRatio: g, pressureAngle_rad: deg * DEG, addendumCoefficient: k }).data!;
-  it('is the first pinion that a check of the whole pair accepts', () => {
+    it('is the first pinion that a check of the whole pair accepts', () => {
     for (const g of [1, 2, 3, 7]) for (const deg of [14.5, 20, 25]) for (const k of [0.8, 1, 1.2]) { const n = least(g, deg, k).minimumPinionTeeth, c = (z: number) => model.checkPair({ module_m: 0.002, z1: z, z2: g * z, pressureAngle_rad: deg * DEG, addendumCoefficient1: k, addendumCoefficient2: k }); expect(c(n).data!.classification).toBe('clear'); expect(codes(c(n - 1))).toContain('wheel-tip-interference'); }
   });
   it('rises with the ratio up to the rack, which is the worst case', () => {
@@ -107,11 +107,11 @@ describe('the fewest teeth', () => {
 });
 
 describe('a pinion with a rack', () => {
-  const check = (z: number, k = 1, deg = 20) => { const r = model.checkRack({ module_m: 0.004, pinionTeeth: z, pressureAngle_rad: deg * DEG, addendumCoefficient: k }); return { ...r.data!, codes: codes(r) }; };
+  const check = (z: number, k = 1, deg = 20) => { const r = model.checkRack({ module_m: 0.004, pinionTeeth: z, pressureAngle_rad: deg * DEG, addendumCoefficient: k }); if (r.status !== 'valid') throw new Error(r.status); return { ...r.data, codes: codes(r) }; };
   it('17 teeth interfere a little and 18 do not, at 20° and full depth', () => { expect(check(17)).toMatchObject({ classification: 'interference', codes: ['rack-tip-interference'] }); expect(1000 * check(17).rackTipExcess_m).toBeCloseTo(4 - 34 * Math.sin(20 * DEG) ** 2, 10); expect(check(18)).toMatchObject({ classification: 'clear', codes: [] }); });
   it('the largest addendum is the limit, with its own note', () => { const k = check(15).largestRackAddendum_m / 0.004; expect(check(15, k)).toMatchObject({ classification: 'limit', codes: ['interference-at-limit'] }); });
   it('agrees with the formula and with a very large wheel', () => {
-    for (const deg of [14.5, 20, 25]) for (const k of [0.8, 1]) { const n = model.minimumPinionTeeth({ gearRatio: 'rack', pressureAngle_rad: deg * DEG, addendumCoefficient: k }).data!.minimumPinionTeeth; expect(check(n, k, deg).classification).toBe('clear'); expect(check(n - 1, k, deg).classification).toBe('interference'); }
+    for (const deg of [14.5, 20, 25]) for (const k of [0.8, 1]) { const n = least('rack', deg, k).minimumPinionTeeth; expect(check(n, k, deg).classification).toBe('clear'); expect(check(n - 1, k, deg).classification).toBe('interference'); }
     const wheel = (z2: number) => data({ ...PAIR, z1: 15, z2 }).largestWheelAddendum_m - check(15).largestRackAddendum_m; expect(wheel(500)).toBeGreaterThan(0); expect(wheel(500)).toBeLessThan(wheel(250) * 0.52);
   });
 });
