@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { Reading } from '../Reading';
@@ -18,6 +20,13 @@ it('"Think first" comes before the ideas and the common mistakes that answer it,
   expect(at(think.prompt.slice(0, 40))).toBeLessThan(at('A faster motor shortens both times by the same factor.'));
   const answer = html.slice(at('data-testid="shaper-think"'), at('data-concept="1"'));
   expect(answer).toContain('<details><summary>Show the answer</summary>'); expect(answer).not.toContain('<details open');
+});
+
+it('the drawn radio button falls back to the system control in high-contrast mode', () => {
+  const css = readFileSync(fileURLToPath(new URL('../lesson.css', import.meta.url)), 'utf8');
+  // The ring is a background image, which forced colours remove; without this rule the radio and its checked state could not be seen.
+  expect(css).toMatch(/\.shaper-lesson \.lrn-option input\[type=radio\]\{appearance:none;[^}]*background:radial-gradient/);
+  expect(css).toMatch(/@media\(forced-colors:active\)\{\.shaper-lesson \.lrn-option input\[type=radio\]\{appearance:auto;background:none\}\}/);
 });
 
 it('the turn-back figure labels the crank pin B at both positions, as the text beside it says', () => {
