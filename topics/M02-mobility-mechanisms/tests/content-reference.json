@@ -1,0 +1,117 @@
+{
+  "note": "Written by reference.mjs. Do not edit by hand.",
+  "problems": {
+    "M02-P001": {
+      "links": "4",
+      "joints": "4"
+    },
+    "M02-P002": {
+      "links": "4",
+      "places": "3",
+      "joints": "4"
+    },
+    "M02-P003": {
+      "links": "3",
+      "joints": "2",
+      "contacts": "1",
+      "mobility": "1",
+      "means": "One input holds every part in place."
+    },
+    "M02-P004": {
+      "links": "2",
+      "joints": "2",
+      "contacts": "0",
+      "mobility": "-1",
+      "slides": "Yes. The second guide repeats the first, so it takes nothing more away."
+    },
+    "M02-P005": {
+      "links": "5",
+      "joints": "4"
+    },
+    "M02-P006": {
+      "links": "5",
+      "places": "2",
+      "joints": "4"
+    },
+    "M02-P007": {
+      "links": "3",
+      "joints": "2",
+      "contacts": "1",
+      "mobility": "1",
+      "means": "One input holds every part in place."
+    },
+    "M02-P008": {
+      "links": "3",
+      "joints": "3",
+      "contacts": "0",
+      "mobility": "0",
+      "means": "No input is needed. Nothing can move, so the assembly is rigid."
+    },
+    "M02-P009": {
+      "links": "3",
+      "joints": "2"
+    },
+    "M02-P010": {
+      "links": "4",
+      "places": "2",
+      "joints": "3"
+    },
+    "M02-P011": {
+      "links": "6",
+      "places": "6",
+      "joints": "7"
+    },
+    "M02-P012": {
+      "links": "2",
+      "loose": "Leave it out. It has no joint, so it is not part of the mechanism."
+    },
+    "M02-P013": {
+      "links": "2",
+      "joints": "0",
+      "contacts": "1",
+      "mobility": "2",
+      "means": "Two separate inputs are needed to hold every part in place."
+    },
+    "M02-P014": {
+      "links": "3",
+      "joints": "2",
+      "contacts": "1",
+      "mobility": "1",
+      "means": "One input holds every part in place."
+    },
+    "M02-P015": {
+      "links": "4",
+      "joints": "3",
+      "contacts": "0",
+      "mobility": "3",
+      "means": "Three separate inputs are needed to hold every part in place."
+    },
+    "M02-P016": {
+      "links": "3",
+      "joints": "3",
+      "contacts": "0",
+      "mobility": "0",
+      "trust": "The count assumes ordinary shapes. Bars in one straight line are a special shape, so the real geometry must be checked as well."
+    }
+  },
+  "quoted": {
+    "fourBar": {
+      "links": 4,
+      "joints": 4,
+      "contacts": 0,
+      "mobility": 1
+    },
+    "arm": {
+      "links": 4,
+      "joints": 3,
+      "contacts": 0,
+      "mobility": 3
+    },
+    "engine": {
+      "links": 4,
+      "joints": 4,
+      "contacts": 0,
+      "mobility": 1
+    }
+  }
+}
