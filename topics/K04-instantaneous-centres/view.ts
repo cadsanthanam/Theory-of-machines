@@ -3,10 +3,10 @@
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
 import { formatSpeed } from '../../src/shared/kinematics/arrows';
-import { STAGE as FOUR_STAGE, PRESET as FOUR, DEG } from '../K01-relative-velocity-four-bar/view';
 import { engineCentres, fourBarCentres, wheelAt } from './model';
 import type { FourBarCentres, Vec } from './model';
-export { DEG, FOUR, FOUR_STAGE, formatSpeed };
+export { formatSpeed };
+export const DEG = Math.PI / 180;
 
 /** Wheel (activity 1) `[New]`: radius 100 mm, centre moving at 1.00 m/s, so 10 rad/s, rolling without slip. */
 export const WHEEL_R = 0.1, WHEEL_V = 1;
@@ -23,8 +23,11 @@ export const BUILD_DEGS = [60, 90] as const;
 export const STAGE_E = { x: -100, y: -325, w: 500, h: 445 } as const;
 export const SCALE_BAR_E: Vec = [-90, 92];
 
-/** Four-bar (activity 3): preset 30/60/70/80 mm at 10 rad/s, started at 300 degrees (K04-W2). */
+/** Four-bar (activity 3): preset 30/60/70/80 mm (crank, coupler, rocker, frame; topic SSOT 2.2) at 10 rad/s, started at 300 degrees (K04-W2). */
+export const FOUR = [30, 60, 70, 80] as const;
 export const FOUR_OMEGA = 10, START_3 = 300;
+/** The four-bar's stage in mm (y down): the crank shaft O2 at the origin, the frame line along x. */
+export const FOUR_STAGE = { x: -90, y: -168, w: 430, h: 258 } as const;
 
 export const INSTRUCTION_1 = 'Roll the wheel. Then press Measure from the contact point.';
 export const INSTRUCTION_3 = "Press Extend the rod's line to the frame line.";

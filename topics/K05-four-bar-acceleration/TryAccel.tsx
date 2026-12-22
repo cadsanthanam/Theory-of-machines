@@ -9,7 +9,7 @@ import { Arrow, ScaleBar } from '../../src/shared/kinematics/ArrowKit';
 import { lengthOf } from '../../src/shared/kinematics/arrows';
 import { useCrank } from '../../src/shared/kinematics/useCrank';
 import { velocitiesAt } from '../K01-relative-velocity-four-bar/model';
-import { Rig } from '../K01-relative-velocity-four-bar/Rig';
+import { Rig } from './Rig';
 import { TryBuild } from './TryBuild';
 import {
   INSTRUCTION_1, INSTRUCTION_2, LEGEND_2, NORMAL_LABEL, NO_PART_SENTENCE, OMEGA, OMEGA_TWICE, PRESET, SCALE_BAR_AT, START_1, START_2, STAGE, SUM_LABEL, TWICE_LABEL,

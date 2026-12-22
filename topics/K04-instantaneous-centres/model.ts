@@ -1,12 +1,14 @@
 // K04 instantaneous-centre layer (topic SSOT 2.1, 2.3, 2.4): closed form, intersection of two lines. Positions come from M03 (four-bar) and M04
 // (slider-crank); nothing is stepped or searched. Frames as the owner models (KV6): the four-bar has O2 at the origin and O4 at (g, 0); the
 // slider-crank has the crank shaft at the origin and the stroke along x. Lengths in mm, speeds in m/s, angular speeds in rad/s.
-import { SINGULAR_RELATIVE } from '../K01-relative-velocity-four-bar/model';
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
 
 export type Vec = readonly [number, number];
 export type CentreStatus = 'singular' | 'valid' | 'at-infinity' | 'infeasible' | 'invalid-input';
+/** Below this relative size of the cross product the coupler and the rocker are taken as one line (KV9): the same threshold as the four-bar velocity layer, held here
+ * because K04 consumes K01 in tests only (topic SSOT 2.1). */
+export const SINGULAR_RELATIVE = 1e-6;
 
 const sub = (p: Vec, q: Vec): Vec => [p[0] - q[0], p[1] - q[1]];
 const cross = (p: Vec, q: Vec): number => p[0] * q[1] - p[1] * q[0];
@@ -47,7 +49,8 @@ export interface EngineCentres {
   readonly I13?: Vec; readonly distA?: number;
   /** Rod turning speed from the centre, rad/s (magnitude); 0 when the centre is at infinity. */
   readonly omega3?: number;
-  /** Centre I24 above the crank shaft (mm) and the piston speed it gives, m/s (positive away from the crank shaft is x; this is the size with the sign of x velocity). */
+  /** Centre I24 on the line through the crank shaft at right angles to the stroke: its height in mm, signed (positive above the stroke line). The piston speed it gives, m/s:
+   * a size, never negative (|omega| times the distance of I24 from the crank shaft). The signed piston velocity is engineVelocities(...).vB[0]. */
   readonly I24y?: number; readonly pistonSpeed?: number;
   readonly message?: string;
 }
@@ -65,6 +68,15 @@ export function engineCentres(rMm: number, lMm: number, theta: number, omega: nu
   if (!I) return { status: 'at-infinity', ...base, omega3: 0 };
   const distA = Math.hypot(I[0] - A[0], I[1] - A[1]);
   return { status: 'valid', ...base, I13: I, distA, omega3: vA / (distA / 1000) };
+}
+
+/** The two velocities the centres give for the engine (m/s), for crank speed omega (rad/s). The pin turns about the crank shaft: v_A = omega k x OA. The piston moves
+ * with the point of the crank at I24: v_B = omega k x (0, I24y), along the stroke. Null where the centres are not found.
+ * Signs (KV6): x along the stroke away from the crank shaft, y up, omega counter-clockwise positive. So vB[0] is negative while the piston moves toward the crank shaft
+ * (crank angle 0 to 180 degrees for a positive omega) and vB[1] is 0. Pass the signed omega: engineCentres uses only its size, so the sense of the turn enters here. */
+export function engineVelocities(c: EngineCentres, omega: number): { readonly vA: Vec; readonly vB: Vec } | null {
+  if ((c.status !== 'valid' && c.status !== 'at-infinity') || !c.A || c.I24y === undefined) return null;
+  return { vA: [(-omega * c.A[1]) / 1000, (omega * c.A[0]) / 1000], vB: [(-omega * c.I24y) / 1000, 0] };
 }
 
 /* ---------- four-bar (activity 3) ---------- */

@@ -18,6 +18,8 @@ export const shorterSide = Math.min(STAGE.w, STAGE.h);
 export const CRANK_CENTRE: Vec = [0, -PRESET.dMm];
 export const SCALE_BAR_AT: Vec = [200, 20];
 export const SCALE_BAR_V_AT: Vec = [200, -10];
+/** The two ends of the shaper's ram rail along x, in stage units. */
+export const RAIL_MM = [170, 360] as const;
 export const toStage = (p: Vec): Vec => [p[0] * 1000, -p[1] * 1000];
 
 /** The plain arm: pivot and angle on the stage (the arm points up and to the right), 350 mm long. The block sits `rho` metres out. */

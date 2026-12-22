@@ -7,7 +7,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { halo } from '../../src/shared/kinematics/ArrowKit';
 import { useCrank } from '../../src/shared/kinematics/useCrank';
 import { clipLine } from '../../src/shared/construction/construction';
-import { Rig } from '../K01-relative-velocity-four-bar/Rig';
+import { Rig } from './Rig';
 import { centreCount } from './model';
 import { EXTEND_LABEL, FOUR, FOUR_OMEGA, FOUR_STAGE, INSTRUCTION_3, START_3, at3, badge, fourPose, observation3, onFourStage, speedNote, state3, toStage } from './view';
 

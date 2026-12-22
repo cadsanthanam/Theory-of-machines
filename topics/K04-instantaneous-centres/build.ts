@@ -4,8 +4,8 @@
 import { apply, cross, directionFor, dist, firstWrongStep, nextHint, sub, withinPoint } from '../../src/shared/construction/construction';
 import type { Action, Construction, Expect, HintLevel, History, LinkRef, Vec } from '../../src/shared/construction/construction';
 import type { StepSpec } from '../../src/shared/construction/BuildActivity';
-import { velocitiesAt } from '../K02-slider-crank-velocity/model';
-import { DEG, engineAt, engineHandles, ENGINE } from './view';
+import { engineVelocities } from './model';
+import { engineAt, engineHandles, ENGINE } from './view';
 
 export interface Kit {
   readonly deg: number;
@@ -18,13 +18,13 @@ export interface Kit {
 export function kit(deg: number): Kit {
   const h = engineHandles(deg), c = engineAt(deg);
   if (!h || (c.status !== 'valid' && c.status !== 'at-infinity')) throw new Error('K04 build needs a valid pose');
-  const vm = velocitiesAt(ENGINE.r, ENGINE.l, deg * DEG, ENGINE.omega);
-  if (vm.status !== 'valid') throw new Error('K04 build needs the K02 velocities');
+  const vm = engineVelocities(c, ENGINE.omega);
+  if (!vm) throw new Error('K04 build needs the velocities of the pin and the piston');
   const vA: Vec = [-h.A[1], h.A[0]], links: LinkRef[] = [
     { id: 'vA', name: "the pin's velocity", dir: vA }, { id: 'vB', name: "the piston's velocity", dir: [1, 0] }
   ];
   const I13 = c.I13 ? ([c.I13[0], c.I13[1]] as Vec) : null;
-  return { deg, links, target: { A: h.A, B: h.B, I13, omega3: c.omega3!, vA: (ENGINE.r / 1000) * ENGINE.omega, vAVec: vm.vA!, vBVec: vm.vB!, largest: I13 ? Math.hypot(I13[0], I13[1]) : 300 },
+  return { deg, links, target: { A: h.A, B: h.B, I13, omega3: c.omega3!, vA: (ENGINE.r / 1000) * ENGINE.omega, vAVec: vm.vA, vBVec: vm.vB, largest: I13 ? Math.hypot(I13[0], I13[1]) : 300 },
     steps: [
       { tool: 'line', link: 'vA', line: { id: 'l1' }, caption: "Draw a line through A at right angles to the pin's velocity.",
         hints: { plain: 'A point on a turning link moves at right angles to the line joining it to its still point. So the still point is on this line.', tool: "Start at A. Choose the pin's velocity and at right angles to it.", shown: "The faint line is the line through A." } },

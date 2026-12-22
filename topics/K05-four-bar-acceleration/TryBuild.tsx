@@ -6,8 +6,8 @@ import { BuildActivity } from '../../src/shared/construction/BuildActivity';
 import type { BuildSpec } from '../../src/shared/construction/BuildActivity';
 import { Arrow } from '../../src/shared/kinematics/ArrowKit';
 import { fixedScale } from '../../src/shared/kinematics/arrows';
-import { Rig } from '../K01-relative-velocity-four-bar/Rig';
-import type { LinkId } from '../K01-relative-velocity-four-bar/Rig';
+import { Rig } from './Rig';
+import type { LinkId } from './Rig';
 import { DONE_CAPTION, LINKS, REFUSAL, STEPS, compare, describeItems, hintFor, hintStep, readings, solved, target } from './build';
 import { BUILD_DEG, OMEGA, PRESET, POLE, SCALE_BAR_AT, STAGE, at, badge, poseAt, shorterSide, speedNote, toStage } from './view';
 
