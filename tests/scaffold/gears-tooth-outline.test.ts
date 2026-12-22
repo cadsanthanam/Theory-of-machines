@@ -121,3 +121,29 @@ describe('drivenDrawAngleRad puts the teeth of gear 2 in the spaces of gear 1', 
     expect(drivenDrawAngleRad((2 * Math.PI) / 24, 24, 84, 'internal') - drivenDrawAngleRad(0, 24, 84, 'internal')).toBeCloseTo((2 * Math.PI) / 84, 12);
   });
 });
+
+// Circles of a standard 20 degree full-depth gear, written here from their definitions: r = mz/2, base r cos 20, tip 1 and root 1.25 modules away.
+const standard = (z: number, ring = false, m = 1, phi = Math.PI / 9) => ({ teeth: z, baseRadiusMm: ((m * z) / 2) * Math.cos(phi), pitchRadiusMm: (m * z) / 2, tipRadiusMm: (m * z) / 2 + (ring ? -m : m), rootRadiusMm: (m * z) / 2 + (ring ? 1.25 : -1.25) * m, ring });
+describe('the drawing over many tooth counts', () => {
+  it.each([[3, false], [5, false], [8, false], [12, false], [17, false], [41, false], [42, false], [120, false], [13, true], [30, true], [34, true], [120, true]] as const)('%i teeth, ring %s: tooth half a pitch thick, no side crosses another, anticlockwise', (z, ring) => {
+    const o = gearOutline(standard(z, ring));
+    expect(thicknessAt(gearOutline({ ...standard(z, ring), pointsPerFlank: 300 }), z / 2)).toBeCloseTo(Math.PI / 2, 4);
+    const side = (p: Vec, q: Vec, r: Vec) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]), n = o.length, few = (3 * n) / z; // three teeth: the rest are copies
+    let crossings = 0, area = 0;
+    for (let i = 0; i < few; i++) for (let j = i + 2; j < few; j++) { const a = o[i]!, b = o[(i + 1) % n]!, c = o[j]!, d = o[(j + 1) % n]!; if (side(a, b, c) * side(a, b, d) < -1e-18 && side(c, d, a) * side(c, d, b) < -1e-18) crossings++; }
+    o.forEach((p, i) => { const q = o[(i + 1) % n]!; area += p[0] * q[1] - p[1] * q[0]; });
+    expect(crossings).toBe(0);
+    expect(area).toBeGreaterThan(0);
+  });
+  it.each([[18, 45, 'external'], [30, 50, 'external'], [24, 84, 'internal'], [18, 90, 'internal']] as const)('%i and %i teeth, %s: the gears touch on a line of action, also after many turns', (z1, z2, mesh) => {
+    const ring = mesh === 'internal', one = gearOutline({ ...standard(z1), pointsPerFlank: 60 }), two = gearOutline({ ...standard(z2, ring), pointsPerFlank: 60 }), cx = ((ring ? -z2 : z2) + z1) / 2, P = z1 / 2;
+    for (let k = 0; k < 6; k++) {
+      const t = (2 * Math.PI * k) / (6 * z1) + 2 * Math.PI * 41 * k, g1 = place(one, t, 0), g2 = place(two, drivenDrawAngleRad(t, z1, z2, mesh), cx);
+      let gap = Infinity, at: Vec = [0, 0];
+      for (const q of g1) if (Math.hypot(q[0] - P, q[1]) < 3) { const d = toSide(q, g2); if (d < gap) { gap = d; at = q; } }
+      expect(gap).toBeLessThan(0.001);
+      // Both lines of action pass through P at 20 degrees to the common tangent, which is the y axis here.
+      expect(Math.min(...[1, -1].map((s) => Math.abs((at[0] - P) * Math.cos(Math.PI / 9) + s * at[1] * Math.sin(Math.PI / 9))))).toBeLessThan(0.03);
+    }
+  });
+});
