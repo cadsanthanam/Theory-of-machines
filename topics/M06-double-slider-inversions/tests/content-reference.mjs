@@ -136,7 +136,7 @@ const CASES = {
   'M06-P011': { machine: 'trammel', toV: 58, toH: 32, deg: 25 },
   'M06-P012': { machine: 'trammel', toV: 57, toH: 28, deg: 70 },
   'M06-P013': { machine: 'trammel', width: 130, height: 70, deg: 50 },
-  'M06-P014': { machine: 'trammel', width: 84, height: 84, deg: 135 },
+  'M06-P014': { machine: 'trammel', width: 84, height: 84, deg: 125 },
   'M06-P015': { machine: 'yoke', r: 36, deg: 40 },
   'M06-P016': { machine: 'yoke', r: 32, deg: 115 },
   'M06-P017': { machine: 'oldham', e: 18, deg: 25 },

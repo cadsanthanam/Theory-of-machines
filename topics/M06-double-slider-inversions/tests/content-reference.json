@@ -131,11 +131,11 @@
         "machine": "trammel",
         "width": 84,
         "height": 84,
-        "deg": 135
+        "deg": 125
       },
       "expected": {
-        "x": -29.69848481,
-        "y": 29.69848481,
+        "x": -24.090210327,
+        "y": 34.40438586,
         "width": 84,
         "height": 84,
         "shape": "circle",

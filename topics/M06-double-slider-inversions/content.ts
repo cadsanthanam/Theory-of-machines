@@ -25,7 +25,7 @@ export const cases = {
   'M06-P011': { machine: 'trammel', toV: 58, toH: 32, deg: 25 },
   'M06-P012': { machine: 'trammel', toV: 57, toH: 28, deg: 70 },
   'M06-P013': { machine: 'trammel', width: 130, height: 70, deg: 50 },
-  'M06-P014': { machine: 'trammel', width: 84, height: 84, deg: 135 },
+  'M06-P014': { machine: 'trammel', width: 84, height: 84, deg: 125 },
   'M06-P015': { machine: 'yoke', r: 36, deg: 40 },
   'M06-P016': { machine: 'yoke', r: 32, deg: 115 },
   'M06-P017': { machine: 'oldham', e: 18, deg: 25 },
@@ -77,21 +77,23 @@ export function oldham(e: number, deg = 0) {
     zero: still.s === 0 && still.t === 0 && gap(still.C!, [0, 0]) === 0 && oldhamOrbit({ e: 0 }).diameter === 0 ? 'fixed' : 'circles' };
 }
 
-// A choice field whose right option is found from a value the model gave, never typed in as an index.
+// A choice field whose right option is found from a value the model gave, never typed in as an index. Every other option must have a reply that names its slip.
 const keys = new Map<ChoiceField, readonly string[]>();
-function pick(id: string, label: string, options: readonly (readonly [string, string])[], right: string): ChoiceField {
+function pick(id: string, label: string, options: readonly (readonly [string, string])[], right: string, slips: Readonly<Record<string, string>>): ChoiceField {
   const answer = options.findIndex(([key]) => key === right);
   if (answer < 0) return fail(`no option "${right}" for ${label}`);
-  const field = choice(id, label, options.map(([, text]) => text), answer);
+  const field: ChoiceField = { ...choice(id, label, options.map(([, text]) => text), answer),
+    slips: options.map(([key]) => key === right ? '' : slips[key] ?? fail(`no reply for the option "${key}" of ${label}`)) };
   keys.set(field, options.map(([key]) => key));
   return field;
 }
 /** The key of the option a choice field marks right (for the tests). */
 export const rightKey = (field: ChoiceField): string => keys.get(field)?.[field.answer] ?? fail('unknown choice field');
 
-/** A position, printed to 0.1 mm and marked by the shared rule (2 percent, or half a unit of the last digit shown). */
-const mm = (id: string, label: string, value: number) => num(id, label, 'mm', value, 1);
-/** A size that is an exact whole number of millimetres (2a, 2r, e): no 2 percent allowance, so 116 is not accepted for 118. */
+/** A position, printed to 0.1 mm and marked to 0.5 percent or half a unit of the last digit shown, whichever is larger
+ * (working decision C1-34 of 22 December 2026, provisional until faculty ratify). */
+const mm = (id: string, label: string, value: number) => num(id, label, 'mm', value, 1, { tol: 0.005 });
+/** A size that is an exact whole number of millimetres (2a, 2r, e): no allowance beyond half a millimetre, so 116 is not accepted for 118. */
 const whole = (id: string, label: string, value: number) => Math.abs(value - Math.round(value)) < 1e-9 ? num(id, label, 'mm', value, 0, { tol: 0 }) : fail(`${label} is not a whole number: ${value}`);
 /** The wording of the option that a computed key selects, for use inside a sentence. */
 const say = (options: readonly (readonly [string, string])[], key: string): string => { const text = options.find(([k]) => k === key)?.[1] ?? fail(`no wording for "${key}"`); return text.charAt(0).toLowerCase() + text.slice(1); };
@@ -103,7 +105,10 @@ const TO_B = 'Distance from the dot to slider B (vertical guide)', TO_A = 'Dista
 const YOKE_X = 'Yoke position from the middle of its travel (right is positive)', PIN_H = 'Pin position along the slot from its middle (up is positive)', STROKE = 'Stroke: travel between the two ends';
 const SLIDE_IN = 'Disc centre from the input shaft, along the input slot', SLIDE_OUT = 'Disc centre from the output shaft, along the output slot', CIRCLE = 'Width of the circle the disc centre moves on';
 const TRIPS = [['1', 'Once'], ['2', 'Twice'], ['4', 'Four times']] as const;
+const TRIP_SLIPS = { '1': 'That is how often the shafts turn. Compare where the disc centre is now with where it is half a turn later.', '4': 'The centre passes each shaft axis more than once in a turn. Count full trips round the circle, not visits to a shaft.' };
+const SLOT = 'The slot is at right angles to the line of travel';
 const SLIDERS = 'Slider A runs on the horizontal guide and slider B on the vertical guide';
+const BETWEEN = `${SLIDERS}. The dot sits between them`; // on an extension of the bar the same path would need another bar
 const FIRST_QUARTER = 'slider A is right of the crossing and slider B is above it';
 const START = 'the start position, where the input slot points straight at the output shaft';
 const CRANK_ANGLE = 'measured anticlockwise from the line of travel (0° points right)';
@@ -135,7 +140,7 @@ const P1: Problem = { id: 'M06-P012', kind: 'practice',
 const c13 = cases['M06-P013'], w2 = trammelFor(c13.width, c13.height, c13.deg);
 const W2: Problem = { id: 'M06-P013', kind: 'worked', slip: '', explanation: '',
   prompt: 'A trammel must draw an ellipse of the size listed. Find where the dot must sit on the bar and how long the bar is. Then find where the dot is at the angle given.',
-  given: [SLIDERS, `Wanted path: ${nameOf(w2.shape)} ${c13.width} mm wide and ${c13.height} mm tall`, `Check position: the bar at ${c13.deg}° to the horizontal guide; ${FIRST_QUARTER}`],
+  given: [BETWEEN, `Wanted path: ${nameOf(w2.shape)} ${c13.width} mm wide and ${c13.height} mm tall`, `Check position: the bar at ${c13.deg}° to the horizontal guide; ${FIRST_QUARTER}`],
   fields: [whole('toV', TO_B, w2.toV), whole('toH', TO_A, w2.toH), whole('bar', BAR, w2.bar), mm('x', X_LABEL, w2.x), mm('y', Y_LABEL, w2.y)],
   methods: [{ name: STEPS, steps: [
     `Half the width is the distance from the dot to slider B: ${c13.width} ÷ 2 = ${f(w2.toV, 0)} mm.`,
@@ -146,20 +151,20 @@ const W2: Problem = { id: 'M06-P013', kind: 'worked', slip: '', explanation: '',
 
 const c14 = cases['M06-P014'], p2 = trammelFor(c14.width, c14.height, c14.deg);
 const P2: Problem = { id: 'M06-P014', kind: 'practice',
-  prompt: 'A trammel must draw a circle of the size listed. Find where the dot must sit on the bar and how long the bar is. Then find where the dot is at the handle angle given.',
-  given: [SLIDERS, `Wanted path: ${nameOf(p2.shape)} ${c14.width} mm across`, `Check position: handle angle ${c14.deg}°, measured as in the experiment. Slider A is left of the crossing and slider B is above it`],
+  prompt: 'A trammel must draw a circle of the size listed. Find where the dot must sit on the bar and how long the bar is. Then find where the dot is in the check position.',
+  given: [BETWEEN, `Wanted path: ${nameOf(p2.shape)} ${c14.width} mm across`, `Check position: the bar at ${180 - c14.deg}° to the horizontal guide. Slider A is left of the crossing and slider B is above it`],
   fields: [whole('toV', TO_B, p2.toV), whole('toH', TO_A, p2.toH), whole('bar', BAR, p2.bar), mm('x', X_LABEL, p2.x), mm('y', Y_LABEL, p2.y)],
   hint: 'For a circle the dot is the same distance from both sliders.',
   slip: 'A circle needs the dot at the middle of the bar. Left of the crossing counts as negative.',
-  explanation: `The dot sits ${Math.abs(p2.toV - p2.toH) < 1e-9 ? 'at the middle' : fail('practice 2 is not a circle')} of a bar ${f(p2.bar, 0)} mm long, ${f(p2.toV, 0)} mm from each slider. At ${c14.deg}° it is ${side(p2.x, 'right of the crossing', 'left of the crossing')} and ${f(p2.y, 1)} mm up.` };
+  explanation: `The dot sits ${Math.abs(p2.toV - p2.toH) < 1e-9 ? 'at the middle' : fail('practice 2 is not a circle')} of a bar ${f(p2.bar, 0)} mm long, ${f(p2.toV, 0)} mm from each slider. In the check position it is ${side(p2.x, 'right of the crossing', 'left of the crossing')} and ${f(p2.y, 1)} mm up.` };
 
 const c15 = cases['M06-P015'], w3 = yoke(c15.r, c15.deg);
 const W3: Problem = { id: 'M06-P015', kind: 'worked', slip: '', explanation: '',
   prompt: 'A Scotch yoke is set as listed. Find where the yoke is, where the pin is in the slot, and the stroke.',
-  given: [`The crank is ${c15.r} mm long, from its bearing to the pin`, `Crank angle ${c15.deg}°, ${CRANK_ANGLE}`],
+  given: [`The crank is ${c15.r} mm long, from its bearing to the pin`, SLOT, `Crank angle ${c15.deg}°, ${CRANK_ANGLE}`],
   fields: [mm('X', YOKE_X, w3.X), mm('h', PIN_H, w3.h), whole('stroke', STROKE, w3.stroke)],
   methods: [{ name: STEPS, steps: [
-    'The slot is upright. The pin is free to move up and down in it, so the yoke takes only the sideways part.',
+    'The slot is at right angles to the travel. The pin is free to move along it, so the yoke takes only the sideways part.',
     `Yoke: X = r cos q = ${c15.r} × cos ${c15.deg}° = ${f(w3.X, 1)} mm right of the middle.`,
     `Pin: h = r sin q = ${c15.r} × sin ${c15.deg}° = ${f(w3.h, 1)} mm above the middle of the slot.`,
     `The yoke runs from ${c15.r} mm right to ${c15.r} mm left of the middle. The stroke is 2r = ${f(w3.stroke, 0)} mm.`] }] };
@@ -167,7 +172,7 @@ const W3: Problem = { id: 'M06-P015', kind: 'worked', slip: '', explanation: '',
 const c16 = cases['M06-P016'], p3 = yoke(c16.r, c16.deg);
 const P3: Problem = { id: 'M06-P016', kind: 'practice',
   prompt: 'Find where the yoke is, where the pin is in the slot, and the stroke.',
-  given: [`The crank is ${c16.r} mm long, from its bearing to the pin`, `Crank angle ${c16.deg}°, ${CRANK_ANGLE}`],
+  given: [`The crank is ${c16.r} mm long, from its bearing to the pin`, SLOT, `Crank angle ${c16.deg}°, ${CRANK_ANGLE}`],
   fields: [mm('X', YOKE_X, p3.X), mm('h', PIN_H, p3.h), whole('stroke', STROKE, p3.stroke)],
   hint: `The cosine of ${c16.deg}° is ${p3.X < 0 ? 'negative' : 'positive'}: the pin is ${p3.X < 0 ? 'left' : 'right'} of the bearing.`,
   slip: 'Use the cosine for the yoke and the sine for the pin in the slot. The stroke is twice the crank length.',
@@ -177,7 +182,7 @@ const c17 = cases['M06-P017'], w4 = oldham(c17.e, c17.deg);
 const W4: Problem = { id: 'M06-P017', kind: 'worked', slip: '', explanation: '',
   prompt: `An Oldham coupling joins two parallel shafts set apart as listed. Find ${OLDHAM_ASK}, and describe the path of the centre.`,
   given: [`The two shaft axes are ${c17.e} mm apart`, `Both shafts have turned ${c17.deg}° from ${START}`],
-  fields: [mm('s', SLIDE_IN, w4.s), mm('t', SLIDE_OUT, w4.t), whole('circle', CIRCLE, w4.circle), pick('turns', 'Trips of the disc centre round its circle in one turn of the shafts', TRIPS, w4.turns)],
+  fields: [mm('s', SLIDE_IN, w4.s), mm('t', SLIDE_OUT, w4.t), whole('circle', CIRCLE, w4.circle), pick('turns', 'Trips of the disc centre round its circle in one turn of the shafts', TRIPS, w4.turns, TRIP_SLIPS)],
   methods: [{ name: STEPS, steps: [
     'The disc centre lies on both slot lines. The two slots are a quarter turn apart.',
     `Along the input slot, from the input shaft: s = e cos q = ${c17.e} × cos ${c17.deg}° = ${f(w4.s, 1)} mm.`,
@@ -191,7 +196,7 @@ const c18 = cases['M06-P018'], p4 = oldham(c18.e, c18.deg);
 const P4: Problem = { id: 'M06-P018', kind: 'practice',
   prompt: `Find ${OLDHAM_ASK}, and describe the path of the centre.`,
   given: [`The two shaft axes are ${c18.e} mm apart`, `Both shafts have turned ${c18.deg}° from ${START}`],
-  fields: [mm('s', SLIDE_IN, p4.s), mm('t', SLIDE_OUT, p4.t), whole('circle', CIRCLE, p4.circle), pick('turns', 'Trips of the disc centre round its circle in one turn of the shafts', TRIPS, p4.turns)],
+  fields: [mm('s', SLIDE_IN, p4.s), mm('t', SLIDE_OUT, p4.t), whole('circle', CIRCLE, p4.circle), pick('turns', 'Trips of the disc centre round its circle in one turn of the shafts', TRIPS, p4.turns, TRIP_SLIPS)],
   hint: 'Use the cosine for the input slot and the sine for the output slot.',
   slip: 'Measure each distance from its shaft axis, not from where the disc started. Neither can be longer than the offset.',
   explanation: `The disc centre is ${f(p4.s, 1)} mm along the input slot and ${f(p4.t, 1)} mm along the output slot. It moves on a circle ${f(p4.circle, 0)} mm across, ${say(TRIPS, p4.turns)} round in each turn of the shafts.` };
@@ -211,35 +216,39 @@ const c26 = cases['M06-P026'], q8 = oldham(c26.e, c26.deg);
 const PATHS = [['line-h', 'A straight line along the horizontal guide'], ['ellipse-wide', 'An ellipse'], ['line-v', 'A straight line along the vertical guide'], ['circle', 'A circle']] as const;
 const SHAPES = [['ellipse-wide', 'An ellipse, wider than it is tall'], ['ellipse-tall', 'An ellipse, taller than it is wide'], ['circle', 'A circle'], ['line-h', 'A straight line']] as const;
 const MID = [['right', 'At the right end of its travel'], ['left', 'At the left end of its travel'], ['middle', 'At the middle of its travel']] as const;
-const HALF = [['opposite', 'On the opposite side of its circle'], ['input', 'On the input shaft axis'], ['same', 'Back at the same point']] as const;
-const ZERO = [['circles', `It still moves on a circle ${c26.e} mm across`], ['fixed', 'It stays on the shaft axis and nothing slides'], ['stuck', 'It cannot be found']] as const;
+const HALF = [['opposite', 'On the opposite side of its circle'], ['quarter', 'A quarter of the way round its circle'], ['same', 'Back at the same point']] as const;
+const ZERO = [['circles', `It still moves on a circle ${c26.e} mm across`], ['fixed', 'It stays on the shaft axis and nothing slides'], ['slides', 'It stays on the shaft axis, but the disc still slides to and fro']] as const;
 
 export const items: readonly Problem[] = [
   item('M06-P019', 'LO1', `A trammel has a bar ${f(q1.bar, 0)} mm long between its two slider pins. The dot is ${c19.toH} mm from slider A, on the horizontal guide, and ${c19.toV} mm from slider B, on the vertical guide. The bar makes ${c19.deg}° with the horizontal guide; ${FIRST_QUARTER}. Where is the dot?`,
     [mm('x', X_LABEL, q1.x), mm('y', Y_LABEL, q1.y)],
     'Check which distance goes with across and which with up. Check which of sine and cosine goes with each.',
     `The dot is ${c19.toV} × cos ${c19.deg}° = ${f(q1.x, 1)} mm across and ${c19.toH} × sin ${c19.deg}° = ${f(q1.y, 1)} mm up.`),
-  item('M06-P020', 'LO1', `The bar of a trammel is ${f(q2.bar, 0)} mm long between its two slider pins. The dot is ${c20.toH} mm from slider A, the slider on the horizontal guide. How wide and how tall is the path of the dot, and what shape is it?`,
+  item('M06-P020', 'LO1', `The bar of a trammel is ${f(q2.bar, 0)} mm long between its two slider pins. The dot sits between the pins, ${c20.toH} mm from slider A, the slider on the horizontal guide. How wide and how tall is the path of the dot, and what shape is it?`,
     [whole('width', 'Width of the path', q2.width), whole('height', 'Height of the path', q2.height),
-      pick('shape', 'Shape of the path', SHAPES, q2.shape)],
+      pick('shape', 'Shape of the path', SHAPES, q2.shape, {
+        'ellipse-tall': 'That swaps the two distances. Check which slider sets the width.', circle: 'A circle needs two equal distances. Compare the two distances here.', 'line-h': 'A straight line needs the dot on the pin of a slider. Check where the dot is.' })],
     'Check which of the two distances sets the width. Check which one the question gives.',
     `The dot is ${f(q2.toV, 0)} mm from slider B. The path is ${f(q2.width, 0)} mm wide and ${f(q2.height, 0)} mm tall: ${say(SHAPES, q2.shape)}.`),
   item('M06-P021', 'LO1', `The bar of a trammel is ${c21.bar} mm long between its two slider pins. First the dot is put at the middle of the bar. Then it is moved to sit exactly on the pin of slider A, the slider on the horizontal guide. Give the path each time.`,
-    [pick('shapeMid', 'Path with the dot at the middle', PATHS, q3mid.shape), whole('widthMid', 'Width of the first path', q3mid.width),
-      pick('shapeEnd', 'Path with the dot on the pin of slider A', PATHS, q3end.shape), whole('lengthEnd', 'Length of the second path', q3end.width)],
+    [pick('shapeMid', 'Path with the dot at the middle', PATHS, q3mid.shape, {
+        'line-h': 'The dot is not on slider A here, so the horizontal guide does not hold it.', 'line-v': 'The dot is not on slider B here, so the vertical guide does not hold it.', 'ellipse-wide': 'An ellipse needs two different distances. Compare the two distances here.' }), whole('widthMid', 'Width of the first path', q3mid.width),
+      pick('shapeEnd', 'Path with the dot on the pin of slider A', PATHS, q3end.shape, {
+        'line-v': 'That is the guide of slider B. Check which slider carries the dot.', 'ellipse-wide': 'An ellipse needs the dot away from both sliders. Check how far it is from slider A.', circle: 'The dot is no longer at the middle of the bar. Compare the two distances again.' }), whole('lengthEnd', 'Width of the second path', q3end.width)],
     'Compare the two distances when the dot is at the middle. Then think where the dot can go when it sits on a slider.',
     `At the middle the dot is ${f(q3mid.toV, 0)} mm from slider B and ${f(q3mid.toH, 0)} mm from slider A. Its path is ${say(PATHS, q3mid.shape)}, ${f(q3mid.width, 0)} mm across. On the pin of slider A it moves with that slider. Its path is ${say(PATHS, q3end.shape)}, ${f(q3end.width, 0)} mm long.`),
-  item('M06-P022', 'LO1', `A trammel must draw ${nameOf(q4.shape)} ${c22.width} mm wide and ${c22.height} mm tall. How far must the dot be from each slider, and how long is the bar between the two slider pins?`,
+  item('M06-P022', 'LO1', `A trammel must draw ${nameOf(q4.shape)} ${c22.width} mm wide and ${c22.height} mm tall, with the dot between the two sliders. How far must the dot be from each slider, and how long is the bar between the two slider pins?`,
     [whole('toV', TO_B, q4.toV), whole('toH', TO_A, q4.toH), whole('bar', BAR, q4.bar)],
     'Check which slider goes with the width and which with the height. Check whether you need the whole size or half of it.',
     `The dot is ${f(q4.toV, 0)} mm from slider B and ${f(q4.toH, 0)} mm from slider A, on a bar ${f(q4.bar, 0)} mm long.`),
-  item('M06-P023', 'LO2', `A Scotch yoke has a crank ${c23.r} mm long. The crank is at ${c23.deg}°, ${CRANK_ANGLE}. Find the yoke position, the pin position along the slot, and the stroke.`,
+  item('M06-P023', 'LO2', `A Scotch yoke has a crank ${c23.r} mm long. ${SLOT}. The crank is at ${c23.deg}°, ${CRANK_ANGLE}. Find the yoke position, the pin position along the slot, and the stroke.`,
     [mm('X', YOKE_X, q5.X), mm('h', PIN_H, q5.h), whole('stroke', STROKE, q5.stroke)],
     'Check which of sine and cosine gives the sideways part. Check how the stroke compares with the crank length.',
     `The yoke is ${side(q5.X, 'right of the middle', 'left of the middle')} and the pin is ${f(q5.h, 1)} mm up the slot. The stroke is ${f(q5.stroke, 0)} mm.`),
-  item('M06-P024', 'LO2', `A Scotch yoke must travel ${c24.stroke} mm between its two ends. How long must the crank be? With that crank at ${c24.deg}°, ${CRANK_ANGLE}, where is the yoke? And where is the yoke when the crank points straight up, at 90°?`,
+  item('M06-P024', 'LO2', `A Scotch yoke must travel ${c24.stroke} mm between its two ends. ${SLOT}. How long must the crank be? With that crank at ${c24.deg}°, ${CRANK_ANGLE}, where is the yoke? And where is the yoke when the crank points straight up, at 90°?`,
     [whole('crank', 'Crank length, from the bearing to the pin', q6.crank), mm('X', `Yoke position at ${c24.deg}°, from the middle of its travel (right is positive)`, q6.X),
-      pick('mid', 'Yoke position with the crank straight up', MID, q6.mid)],
+      pick('mid', 'Yoke position with the crank straight up', MID, q6.mid, {
+        right: 'The yoke is there when the crank points right. Check the sideways position of the pin.', left: 'The yoke is there when the crank points left. Check the sideways position of the pin.' })],
     'Check how the stroke compares with the crank length. Check the sign: which side of the bearing is the pin on?',
     `The crank is ${f(q6.crank, 0)} mm long. At ${c24.deg}° the yoke is ${side(q6.X, 'right of the middle', 'left of the middle')}. With the crank straight up the yoke is ${say(MID, q6.mid)}.`),
   item('M06-P025', 'LO2', `An Oldham coupling joins two parallel shafts ${c25.e} mm apart. Both shafts have turned ${c25.deg}° from ${START}. How far is the disc centre from each shaft along its slot, and how wide is the circle it moves on?`,
@@ -248,14 +257,16 @@ export const items: readonly Problem[] = [
     `The disc centre is ${f(q7.s, 1)} mm along the input slot and ${f(q7.t, 1)} mm along the output slot. Its circle is ${f(q7.circle, 0)} mm across.`),
   item('M06-P026', 'LO2', `The two shafts of an Oldham coupling are ${c26.e} mm apart. How wide is the circle the disc centre moves on? Where is the disc centre after the shafts turn half a turn? What happens to it if the offset is set to zero?`,
     [whole('circle', CIRCLE, q8.circle),
-      pick('half', 'Disc centre after half a turn of the shafts', HALF, q8.half),
-      pick('zero', 'Disc centre with no offset', ZERO, q8.zero)],
+      pick('half', 'Disc centre after half a turn of the shafts', HALF, q8.half, {
+        opposite: 'That would need one trip of the centre for each turn of the shafts. Count its trips again.', quarter: 'That would need the centre to go round slower than the shafts. Count its trips again.' }),
+      pick('zero', 'Disc centre with no offset', ZERO, q8.zero, {
+        circles: 'That is the circle at the old offset. The circle is as wide as the offset, so check the offset now.', slides: 'The disc slides only because the shafts are set apart. Check how far apart they are now.' })],
     'Compare the circle with the offset. Think how often the disc centre goes round in one turn of the shafts.',
     `The circle is ${f(q8.circle, 0)} mm across. After half a turn of the shafts the centre is ${say(HALF, q8.half)}. With no offset: ${say(ZERO, q8.zero)}.`),
 ];
 
 export const SOLVE_TITLE = 'the three double-slider machines';
-export const ASSESSMENT_NOTE = 'Give lengths in millimetres. Right and up are positive; left and down are negative.';
+export const ASSESSMENT_NOTE = 'Give lengths in millimetres. Right and up are positive; left and down are negative. Give positions to one decimal place. Give whole sizes exactly.';
 /** Which objective each worked and practice problem serves; the assessment items carry their own. */
 export const learningMap = [
   { objective: 'LO1', worked: ['M06-P011', 'M06-P013'], practice: ['M06-P012', 'M06-P014'], questions: ['M06-P019', 'M06-P020', 'M06-P021', 'M06-P022'] },

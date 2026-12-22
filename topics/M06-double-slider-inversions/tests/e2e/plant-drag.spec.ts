@@ -39,7 +39,7 @@ const knob=async(page:Page,deg:number,side:GripSide=1)=>{
  const box=(await canvas(page).boundingBox())!,p=project(gripAt(deg,side),box.width/box.height);
  return {x:box.x+p.x*box.width,y:box.y+p.y*box.height};
 };
-/** Take hold of a knob where it is now and carry it round by `turn` degrees (positive is counter-clockwise), in steps of about 10 degrees. */
+/** Take hold of a knob where it is now and carry it round by `turn` degrees (positive is anticlockwise), in steps of about 10 degrees. */
 const dragBy=async(page:Page,turn:number,side:GripSide=1)=>{
  await page.evaluate(()=>scrollTo(0,0)); // a click further down may have left the upper knob under the page's fixed header
  await settle(page);

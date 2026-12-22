@@ -8,9 +8,10 @@ import reference from './content-reference.json';
 import { ASSESSMENT_NOTE, cases, items, learningMap, oldham, rightKey, solved, trammel, trammelFor, yoke, yokeFor } from '../content';
 import { concepts, figureNotes, figures, limits, overview, recap, shared, symbols } from '../lesson';
 import { metadata } from '../topic';
-import { Stage, settings } from '../TryDoubleSlider';
+import { Stage, YOKE, settings } from '../TryDoubleSlider';
+import { PARTS } from '../driveView';
 import { feedback, markAll, printAnswer, tolerance } from '../../../src/shared/learning/grade';
-import type { NumberField } from '../../../src/shared/learning/grade';
+import type { ChoiceField, NumberField } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
 
@@ -28,6 +29,7 @@ const lessonTexts: string[] = [overview.heading, ...overview.paragraphs, overvie
   ...concepts.flatMap((c) => [c.title, c.gist, ...c.body, c.equation, ...c.after, c.caption, c.slip, ...c.ask]),
   ...recap.ideas, ...recap.table.flat(), ...recap.recall.flatMap((r) => [r.prompt, r.answer]), ...recap.glossary.flat(), ...recap.transfer, recap.next.label];
 
+const replies = all.flatMap((p) => p.fields.flatMap((x) => (x.kind === 'choice' ? x.slips!.filter(Boolean) : [])));
 /** Every number written in a text, in reading order, without its sign (a side is said in words: "left of the middle"). */
 const nums = (s: string): string[] => s.match(/\d+(?:\.\d+)?/g) ?? [];
 const numbers = (p: Problem) => p.fields.filter((x): x is NumberField => x.kind === 'number');
@@ -84,7 +86,8 @@ describe('M06 solved problems and assessment against the independent reference',
       const wrong = p.fields.map((x) => (x.kind === 'number' ? (x.expected * 1.5 + (x.expected < 0 ? -7 : 7)).toFixed(x.decimals) : String((x.answer + 1) % x.options.length)));
       const result = markAll(wrong, p.fields);
       expect(result.marks.every((m) => m === 'wrong'), p.id).toBe(true);
-      if (p.kind !== 'worked') expect(feedback(p.fields, wrong, result, p.slip), p.id).toContain(p.slip);
+      const first = p.fields[0]!; // a choice answers with the reply of the option chosen; a number with the slip of the problem
+      if (p.kind !== 'worked') expect(feedback(p.fields, wrong, result, p.slip), p.id).toContain(first.kind === 'choice' ? first.slips![Number(wrong[0])]! : p.slip);
     }
   });
   it('two answers of the same problem are never close enough to be swapped and still marked right', () => {
@@ -124,10 +127,83 @@ describe('M06 solved problems and assessment against the independent reference',
     }
     expect(tried).toBeGreaterThanOrEqual(30);
   });
+  it('the value of each named slip is refused in the field where it is made, not only in the set', () => {
+    // Worked out here from the givens alone. A slip that happens to give the right number is not a slip, so the cases must keep them apart.
+    let tried = 0;
+    for (const p of all) {
+      const c = ref[p.id]!.input as Record<string, number>, e = ref[p.id]!.expected as Record<string, number>, deg = c.deg ?? 0, q = (deg * Math.PI) / 180;
+      const cos = Math.cos(q), sin = Math.sin(q), a = e.toV!, b = e.toH!, r = e.crank!, o = c.e!, left = cos < 0 ? -1 : 1;
+      const slips: Record<string, [string, number][]> = {
+        x: [['the other distance', b * cos], ['sine for cosine', a * sin * left], ['the wrong side', -a * cos], ['the whole bar', (a + b) * cos], ['the calculator in radians', a * Math.cos(deg)]],
+        y: [['the other distance', a * sin], ['cosine for sine', Math.abs(b * cos)], ['the wrong side', -b * sin], ['the whole bar', (a + b) * sin], ['the calculator in radians', b * Math.sin(deg)]],
+        X: [['sine for cosine', r * sin * left], ['the wrong side', -r * cos], ['the stroke for the crank', 2 * r * cos], ['travel from the end', r * (1 - cos)], ['the calculator in radians', r * Math.cos(deg)]],
+        h: [['cosine for sine', Math.abs(r * cos)], ['the wrong side', -r * sin], ['the stroke for the crank', 2 * r * sin], ['the calculator in radians', r * Math.sin(deg)]],
+        s: [['sine for cosine', o * sin], ['travel since the start', o * (1 - cos)], ['half the offset', (o / 2) * cos], ['the offset itself', o], ['the calculator in radians', o * Math.cos(deg)]],
+        t: [['cosine for sine', o * cos], ['half the offset', (o / 2) * sin], ['the offset itself', o], ['the calculator in radians', o * Math.sin(deg)]],
+        width: [['half the width', a], ['the height', 2 * b], ['the bar', a + b]], height: [['half the height', b], ['the width', 2 * a], ['the bar', a + b]],
+        toV: [['the whole width', 2 * a], ['the other distance', b]], toH: [['the whole height', 2 * b], ['the other distance', a]], bar: [['the width and height added', 2 * (a + b)], ['the width', 2 * a]],
+        stroke: [['the crank', r], ['four cranks', 4 * r]], crank: [['the stroke', 2 * r], ['twice the stroke', 4 * r]], circle: [['twice the offset', 2 * o], ['half the offset', o / 2]],
+        widthMid: [['half the bar', c.bar! / 2], ['twice the bar', 2 * c.bar!]], lengthEnd: [['the bar', c.bar!], ['half the bar', c.bar! / 2]],
+      };
+      const circle = p.id === 'M06-P014'; // both distances are half the circle, so exchanging them, or giving the width as the bar, changes nothing
+      p.fields.forEach((x, i) => {
+        if (x.kind !== 'number') return;
+        expect(slips[x.id], `${p.id}.${x.id} has named slips`).toBeDefined();
+        for (const [what, value] of slips[x.id]!) {
+          if (circle && (what === 'the other distance' || (x.id === 'bar' && what === 'the width'))) { expect(value).toBeCloseTo(x.expected, 6); continue; }
+          tried++; expect(markAll(answer(p, { [x.id]: value }), p.fields).marks[i], `${p.id}.${x.id}: ${what}, ${value}`).toBe('wrong');
+        }
+      });
+    }
+    expect(tried).toBeGreaterThanOrEqual(150);
+  });
+  it('a position is accepted within 0.5 percent or half the last digit, and not beyond', () => {
+    let positions = 0;
+    for (const p of all) for (const x of numbers(p)) {
+      if (x.decimals === 0) continue;
+      positions++;
+      const allowed = Math.max(0.005 * Math.abs(x.expected), 0.05), mark = (v: number) => markAll(p.fields.map((g) => (g === x ? v.toFixed(6) : '0')), p.fields).marks[p.fields.indexOf(x)];
+      for (const way of [-1, 1]) { expect(mark(x.expected + way * allowed * 0.98), `${p.id}.${x.id}`).toBe('right'); expect(mark(x.expected + way * allowed * 1.02), `${p.id}.${x.id}`).toBe('wrong'); }
+    }
+    expect(positions).toBe(23);
+    expect(ASSESSMENT_NOTE).toContain('Give positions to one decimal place. Give whole sizes exactly.');
+  });
+  it('every wrong option has a reply of its own, and choosing it shows that reply', () => {
+    let wrong = 0;
+    for (const p of all) p.fields.forEach((x, i) => {
+      if (x.kind !== 'choice') return;
+      expect(x.slips, `${p.id}.${x.id}`).toHaveLength(x.options.length); expect(new Set(x.slips).size).toBe(x.options.length);
+      x.options.forEach((_, k) => {
+        if (k === x.answer) { expect(x.slips![k]).toBe(''); return; }
+        wrong++; const given = answer(p); given[i] = String(k);
+        expect(x.slips![k]!.length).toBeGreaterThan(20); expect(x.slips![k]).not.toContain(lower(x.options[x.answer]!));
+        expect(feedback(p.fields, given, markAll(given, p.fields), p.slip)).toBe(`${x.label} · ${x.slips![k]}`);
+      });
+    });
+    expect(wrong).toBe(19);
+  });
+  it('the options about half a turn cannot both be right, wherever the coupling starts', () => {
+    const half = byId('M06-P026').fields.find((x) => x.id === 'half') as ChoiceField;
+    for (const o of half.options) expect(o, 'a place on a shaft can be the starting place too').not.toMatch(/shaft/);
+  });
+  it('printed sums give the printed result', () => {
+    const value = (t: string): number => {
+      const m = /^(-?[\d.]+)(?: ([×÷+]) (?:(cos|sin) )?([\d.]+)(°?))?$/.exec(t.trim()); if (!m) throw new Error('cannot read ' + t);
+      if (!m[2]) return +m[1]!;
+      const n = m[3] ? Math[m[3] as 'cos' | 'sin']((+m[4]! * Math.PI) / 180) : +m[4]!;
+      return m[2] === '×' ? +m[1]! * n : m[2] === '÷' ? +m[1]! / n : +m[1]! + n;
+    };
+    let sums = 0;
+    for (const s of all.flatMap(texts)) for (const m of s.matchAll(/([\d.]+ [×÷+] (?:(?:cos|sin) )?[\d.]+°?) = (-?\d+(?:\.(\d+))?)/g)) { sums++; expect(value(m[1]!).toFixed(m[3]?.length ?? 0), s).toBe(m[2]); }
+    expect(sums).toBe(13); // P011 2, P013 5, P015 2, P017 2, P019 2
+    const steps = (id: string) => byId(id).methods![0]!.steps.join(' ');
+    expect(steps('M06-P011')).toContain(`2a = ${2 * 58} mm`); expect(steps('M06-P011')).toContain(`2b = ${2 * 32} mm`);
+    expect(steps('M06-P015')).toContain(`2r = ${2 * 36} mm`); expect(steps('M06-P017')).toContain(`= ${18 ** 2}, which is 18²`);
+  });
   it('a size that is an exact whole number is marked exactly: one millimetre off is wrong', () => {
     let exact = 0;
     for (const p of all) for (const x of numbers(p)) {
-      if (x.decimals !== 0) { expect(x.tol, `${p.id}.${x.id} keeps the shared 2 percent rule`).toBeUndefined(); continue; }
+      if (x.decimals !== 0) { expect(x.tol, `${p.id}.${x.id} position`).toBe(0.005); continue; }
       exact++;
       expect(x.tol, `${p.id}.${x.id}`).toBe(0); expect(tolerance(x)).toBe(0.5);
       expect(Math.abs(x.expected - Math.round(x.expected)), `${p.id}.${x.id} is a whole number`).toBeLessThan(1e-9);
@@ -144,9 +220,9 @@ describe('M06 solved problems and assessment against the independent reference',
     { const { n0, n1 } = of('M06-P012'); told['M06-P012']!.explanation = [n1('x'), n1('y'), n0('width'), n0('height')]; }
     { const { c, n0, n1 } = of('M06-P013'); told['M06-P013'] = { given: [[], [c('width'), c('height')], [c('deg')]],
       steps: [[c('width'), '2', n0('toV')], [c('height'), '2', n0('toH')], [n0('toV'), n0('toH'), n0('bar')], [c('deg'), n0('toV'), c('deg'), n1('x')], [n0('toH'), c('deg'), n1('y')]] }; }
-    { const { c, n0, n1 } = of('M06-P014'); told['M06-P014'] = { given: [[], [c('width')], [c('deg')]], explanation: [n0('bar'), n0('toV'), c('deg'), n1('x'), n1('y')] }; }
-    { const { c, n0, n1 } = of('M06-P015'); told['M06-P015'] = { given: [[c('r')], [c('deg'), '0']], steps: [[], [c('r'), c('deg'), n1('X')], [c('r'), c('deg'), n1('h')], [c('r'), c('r'), '2', n0('stroke')]] }; }
-    { const { c, n0, n1 } = of('M06-P016'); told['M06-P016'] = { given: [[c('r')], [c('deg'), '0']], hint: [c('deg')], explanation: [n1('X'), n1('h'), n0('stroke')] }; }
+    { const { c, n0, n1 } = of('M06-P014'); told['M06-P014'] = { given: [[], [c('width')], [String(180 - Number(c('deg')))]], explanation: [n0('bar'), n0('toV'), n1('x'), n1('y')] }; }
+    { const { c, n0, n1 } = of('M06-P015'); told['M06-P015'] = { given: [[c('r')], [], [c('deg'), '0']], steps: [[], [c('r'), c('deg'), n1('X')], [c('r'), c('deg'), n1('h')], [c('r'), c('r'), '2', n0('stroke')]] }; }
+    { const { c, n0, n1 } = of('M06-P016'); told['M06-P016'] = { given: [[c('r')], [], [c('deg'), '0']], hint: [c('deg')], explanation: [n1('X'), n1('h'), n0('stroke')] }; }
     { const { c, n0, n1 } = of('M06-P017'); told['M06-P017'] = { given: [[c('e')], [c('deg')]], steps: [[], [c('e'), c('deg'), n1('s')], [c('e'), c('deg'), n1('t')], [], [n0('squares'), c('e')], [n0('circle')], []] }; }
     { const { c, n0, n1 } = of('M06-P018'); told['M06-P018'] = { given: [[c('e')], [c('deg')]], explanation: [n1('s'), n1('t'), n0('circle')] }; }
     { const { c, n0, n1 } = of('M06-P019'); told['M06-P019'] = { prompt: [n0('bar'), c('toH'), c('toV'), c('deg')], explanation: [c('toV'), c('deg'), n1('x'), c('toH'), c('deg'), n1('y')] }; }
@@ -206,8 +282,10 @@ describe('M06 solved problems and assessment against the independent reference',
     for (const p of all) {
       const c = ref[p.id]!.input, said = [p.prompt, ...(p.given ?? [])].join(' ');
       if (c.machine === 'yoke' && 'deg' in c) expect(said, p.id).toContain('measured anticlockwise from the line of travel (0° points right)');
+      if (c.machine === 'yoke') expect(said, p.id).toContain('The slot is at right angles to the line of travel');
       if (c.machine === 'oldham') { expect(said, p.id).not.toMatch(/\bslid\b|has moved/); if (p.fields.some((x) => x.id === 's')) { expect(said, p.id).toMatch(/[Hh]ow far (is )?the disc centre (is )?from each shaft along its slot/); expect(said, p.id).toContain('from the start position, where the input slot points straight at the output shaft'); } }
       if (c.machine === 'trammel' && 'deg' in c) expect(said, p.id).toMatch(/slider A is (right|left) of the crossing and slider B is (above|below) it/i);
+      expect(said, p.id).not.toContain('as in the experiment');
     }
   });
   it('the first feedback on a missed question points at the mistake and does not hand over the method', () => {
@@ -236,7 +314,7 @@ describe('M06 reading text', () => {
     const t = ref['figure-trammel']!.expected as Record<string, number>, y = ref['figure-yoke']!.expected as Record<string, number>, o = ref['figure-oldham']!.expected as Record<string, number | string>, r = ref['recap-transfer']!.expected as Record<string, number>;
     const [ct, cy, co] = concepts;
     expect(ct!.caption).toBe(`Here a = 55 mm, b = 35 mm and q = 40°. The dot is ${t.x!.toFixed(1)} mm across and ${t.y!.toFixed(1)} mm up. Its dashed path is ${t.width!.toFixed(0)} mm wide and ${t.height!.toFixed(0)} mm tall.`);
-    expect(cy!.caption).toBe(`Here r = 28 mm and q = 55°. The yoke is ${y.X!.toFixed(1)} mm right of the middle and the pin is ${y.h!.toFixed(1)} mm up the slot. The stroke is ${y.stroke!.toFixed(0)} mm.`);
+    expect(cy!.caption).toBe(`Here r = 28 mm and q = 55°. The yoke is ${y.X!.toFixed(1)} mm right of the middle and the pin is ${y.h!.toFixed(1)} mm up the slot. The small block on the pin is the sliding piece. The stroke is ${y.stroke!.toFixed(0)} mm.`);
     expect(cy!.after[0]).toContain(`moves the yoke ${y.step0to30!.toFixed(1)} mm`); expect(cy!.after[0]).toContain(`moves it ${y.step60to90!.toFixed(1)} mm`);
     expect(co!.caption).toBe(`Here e = 24 mm and q = 35°. The disc centre is ${(o.s as number).toFixed(1)} mm from A along the input slot and ${(o.t as number).toFixed(1)} mm from B along the output slot. The dashed circle is ${(o.circle as number).toFixed(0)} mm across.`);
     expect(o.turns).toBe('2'); expect(o.half).toBe('same'); expect(o.zero).toBe('fixed'); expect(y.mid).toBe('middle');
@@ -324,8 +402,35 @@ describe('M06 reading text', () => {
     expect(shared.parts.map((r) => r[0])).toEqual(shared.rows.map((r) => r[0]));
     for (const r of shared.parts) expect(r[1].replace(/\.$/, '').split(/, | and /), r[0]).toHaveLength(4);
     for (const r of shared.rows) { expect(r).toHaveLength(3); expect(sentences(r[1]), r[0]).toHaveLength(2); }
-    expect(shared.parts[1]![1]).toContain('the sliding piece on the crank pin'); expect(shared.rows[1]![1]).toContain('The sliding piece along the slot'); expect(shared.yokePiece).toContain('fourth part');
+    expect(shared.parts[1]![1]).toContain('the sliding piece on the crank pin'); expect(shared.rows[1]![1]).toContain('The sliding piece along the slot'); expect(shared.yokePiece).toContain('fourth part'); expect(shared.yokePiece).toContain('a small block on the pin');
     expect(concepts[1]!.body[0]).toContain('The sliding piece on its pin Q');
+  });
+  it('the Scotch yoke shows the sliding piece as a block on the pin, inside its slot, in every pose', () => {
+    const box = (svg: string, id: string) => { const tag = new RegExp(`<rect data-testid="${id}"[^>]*>`).exec(svg)![0], at = (k: string) => +new RegExp(` ${k}="([^"]*)"`).exec(tag)![1]!; return { l: at('x'), t: at('y'), r: at('x') + at('width'), b: at('y') + at('height') }; };
+    for (const r of [15, 25, 35, 38]) for (let deg = 0; deg <= 360; deg += 15) for (const show of ['all', 'machine'] as const) {
+      const svg = renderToStaticMarkup(createElement(Stage, { m: 'yoke', v: [r, 0], deg, show })), piece = box(svg, 'yoke-piece'), slot = box(svg, 'yoke-slot'), body = box(svg, 'yoke-body');
+      const q = (deg * Math.PI) / 180;
+      expect((piece.l + piece.r) / 2).toBeCloseTo(r * Math.cos(q), 6); expect((piece.t + piece.b) / 2).toBeCloseTo(-r * Math.sin(q), 6);
+      expect(piece.l).toBeGreaterThan(slot.l); expect(piece.r).toBeLessThan(slot.r); expect(piece.t, `${r} mm at ${deg}`).toBeGreaterThanOrEqual(slot.t); expect(piece.b).toBeLessThanOrEqual(slot.b);
+      expect(slot.t).toBeGreaterThan(body.t); expect(slot.l).toBeGreaterThan(body.l);
+      expect(svg).toContain('a small sliding piece on its pin fits a slot');
+    }
+    expect(YOKE.pieceW).toBeGreaterThan(2 * 3); // wider than the drawn pin, so it can be seen round it
+  });
+  it('the Experiment, the station and the lesson use the same part names', () => {
+    const list = (i: number) => shared.parts[i]![1].replace(/\.$/, '').split(/, | and /);
+    expect(PARTS.map((p) => p.name.replace(' (fixed)', '').toLowerCase()).sort()).toEqual(list(2).map((x) => x.replace(/^the /, '')).sort());
+    expect(list(1)).toContain('the sliding piece on the crank pin');
+    // Both places that name the parts of a coupling say that the disc slides on a tongue and cannot turn on it.
+    expect(concepts[2]!.body[1]).toContain('can slide along each tongue but cannot turn on it'); expect(PARTS.find((p) => p.id === 'disc')!.role).toContain('can slide along the tongue of each hub but cannot turn on it');
+  });
+  it('says that the dot is between the sliders wherever the bar is asked for or the second distance has to be worked out', () => {
+    for (const p of all) if (ref[p.id]!.input.machine === 'trammel' && (p.fields.some((x) => x.id === 'bar') || p.id === 'M06-P020')) expect([p.prompt, ...(p.given ?? [])].join(' '), p.id).toMatch(/dot (sits )?between (them|the pins|the two sliders)/);
+  });
+  it('says what q means past 90 degrees, and when the ellipse equation and the right angle hold', () => {
+    expect(concepts[0]!.body.join(' ')).toContain('Up to 90° it is the angle between the bar and the horizontal guide.');
+    expect(concepts[0]!.after.join(' ')).toContain('The bar then makes 180° − q with the horizontal guide.'); expect(concepts[0]!.after.join(' ')).toContain('When neither a nor b is zero');
+    expect(concepts[2]!.after[0]).toContain('whenever C is not on a shaft axis');
   });
   it('the Recap leads to a section that the next topic serves by name', () => {
     const [, id, section] = /^\/lab\/(M\d\d)\/(\w+)$/.exec(recap.next.to) ?? [];
@@ -343,12 +448,13 @@ describe('M06 reading text', () => {
   });
   it('the style rules that lean on the shared page still have something to hold on to', () => {
     const css = readFileSync(new URL('../reading.css', import.meta.url), 'utf8'), page = readFileSync('src/shared/learning/Learning.tsx', 'utf8');
-    expect(css).toContain('.double-lesson [data-testid="lrn-parts"]{display:none}'); expect(page).toContain('data-testid="lrn-parts"');
+    expect(css).not.toContain('lrn-parts'); // the shared page leaves the drawings line out by itself when no question has a drawing
+    expect(items.some((p) => p.diagram)).toBe(false);
     expect(css).toMatch(/\.double-lesson \.lrn-option input\[type=radio\]\{[^}]*width:44px;height:44px/); expect(page).toContain('className="lrn-option"><input type="radio"');
     expect(readFileSync(new URL('../Lab.tsx', import.meta.url), 'utf8')).toContain('className="double-lesson"');
   });
   it('learner text carries no internal identifier, no empty line and no claim about which link is fixed', () => {
-    const everything = [...lessonTexts, ASSESSMENT_NOTE, ...all.flatMap(texts)];
+    const everything = [...lessonTexts, ASSESSMENT_NOTE, ...all.flatMap(texts), ...replies];
     for (const s of everything) {
       expect(s.trim().length, 'empty text').toBeGreaterThan(0);
       expect(s, s).not.toMatch(/M0\d|LO\d|OI-\d|SSOT|P0\d\d|\[New\]|\[Source\]|undefined|NaN/);
@@ -357,7 +463,7 @@ describe('M06 reading text', () => {
     expect(lessonTexts.filter((s) => /fixing a different link/.test(s))).toEqual([shared.separate]);
   });
   it('sentences stay short enough to read: 30 words at most', () => {
-    const long = [...lessonTexts, ...all.flatMap((p) => [p.prompt, p.slip, p.explanation, p.hint ?? ''])].flatMap((s) => sentences(s)).filter((x) => words(x) > 30);
+    const long = [...lessonTexts, ...all.flatMap((p) => [p.prompt, p.slip, p.explanation, p.hint ?? '']), ...replies].flatMap((s) => sentences(s)).filter((x) => words(x) > 30);
     expect(long).toEqual([]);
   });
   it('covers each objective in the Recap and names every symbol the equations use', () => {
