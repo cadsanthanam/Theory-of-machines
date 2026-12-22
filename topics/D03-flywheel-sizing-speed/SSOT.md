@@ -1,29 +1,485 @@
 # D03 — Flywheel sizing and speed
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 0.1; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `8a9f556`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN.md` (draft 0.1, D01 to D06, non-normative) is the companion; the D02 specification (`topics/D02-turning-moment-energy/SSOT.md`, revision 0.2 draft, commit `f9bfdb7`) is the upstream draft | Reviewer: pending
 
-Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
+Sole topic SSOT for D03. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (DR1 to DR12) and decisions (DD-1 to DD-12, FD-1 to FD-14) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_reference_output.txt`) or by the topic-local script `reference/d03_reference.py` (output cited as **d03:L*n***, line *n* of `reference/d03_reference_output.txt`). The two scripts share no code; the second recomputes every chapter value it uses and checks that it prints the same digits: 85 of 85 (d03:L332). Tags: `[Memory]` a teaching statement recalled by the author, needing faculty review; `[New]` wording or a value proposed here; `[Derived]` computed; `[Repo]` taken from a repository file. Plan sections are cited as "plan 6.3" and so on; D02's specification as "D02 2.5" and so on.
 
-## 1. Scope and source intake
-Catalogue source/priority N+P/R1 is provisional. Proposed prerequisites: D02; exact API edges require review. Driving task: Select inertia for allowable speed fluctuation. Proposed interaction: Inertia, speed extrema, exact/linearized models, stall eligibility. Derive 2–4 observable objectives, application, prerequisite refresher, misconception and transfer. Stable IDs D03-A001… and D03-P001…. Source intake BLOCKED: inspect exact original notes and figures/answers, record independent answer disposition and rights; no originals in public Git. Syllabus pending.
+## 1. Learning scope and sources
 
-## 2. Scientific model
-Proposed ownership: Own inertia/speed, consume energy. Candidate core: E=.5Iω²; ω=sqrt(ωref²+2ΔE/I); exact fluctuation=.5I(ωmax²−ωmin²). Critical boundaries: Stall/negative radicand; midpoint versus time mean, approximation. Derive in named SI frames with sign conventions. Complete per-mode input/output tables, default/step/ranges, valid domains and cross-field constraints, branches, invalid/singular/event recovery, bounded method, sampling and tolerances. Exact vs approximate explicitly distinguished. No duplicate upstream solver or renderer science.
+### 1.1 Identity, prerequisites and dependencies
 
-## 3. Six-section learning design
-Introduction: authentic application and driving task above.
-Concepts: definitions, annotated figures, signed derivation, misconceptions including Stall/negative radicand; midpoint versus time mean, approximation.
-Experiment: Inertia, speed extrema, exact/linearized models, stall eligibility; prediction, exact preset and action, observed relation, explanation and transfer.
-Solve: worked example and independently verified unseen practice per distinct method, complete signed stepwise solutions.
-Assessment: Select inertia for allowable speed fluctuation; unseen questions for every objective, exact answer rules and feedback.
-Summary: conditions, formulas, limitations and next topic.
-Complete actual content and objective→activity→assessment→fixture mapping during T1; not a finished lesson. Reference versioned draft/content.md after authoring.
+| Item | Content |
+|---|---|
+| Topic | D03 Flywheel sizing and speed; family Dynamics and vibrations, engine-dynamics part (master A3). Chapter number and name wait on DD-1; no display number is used here |
+| Prerequisites | D02 (turning moment and energy), as in the starter and plan 6.3 heading 4. It is a **model** prerequisite: D03 consumes D02's fluctuation of energy, the angles of its highest and lowest stored energy and its stored energy at any angle (2.3), and re-derives none of them. No other edge is proposed. D01 enters only through D02's `'engine'` curve, and through the reference check F7, which is not a model edge |
+| Required prior skills (not edges) | Kinetic energy of a turning body, ½ I ω²; the moment of inertia as a given number; rev/min to rad/s; a square root of a difference. The Overview carries a three-line refresher (300 rev/min = 31.415927 rad/s, d03:L383) |
+| Model ownership | D03 owns model `d03-flywheel-speed`: equation sets E11 to E14 of plan 4.2 (flywheel energy and the exact midpoint identity; inertia from the fluctuation of energy; the speed curve, its linearised form and the stall; the rim-type flywheel, optional). Candidate consumers named in the plans: D04, D05, D06 (2.7) |
+| Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
+| Difficulty | intermediate |
+| Status in the syllabus | Catalogue N+P/R1 (`TOPICS.md` line 44: "Inertia, speed extrema, exact/linearized models, stall eligibility"; "Select inertia for allowable speed fluctuation"), provisional; the syllabus is not approved |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D03-C1 to D03-C7); Experiment activities D03-A001 to D03-A003; worked and practice problems D03-P001 to D03-P012; assessment items D03-P101 to D03-P108; figures D03-FIG1 to D03-FIG5; fixtures D03-F0 to D03-F20, with D03-F2a, D03-F2b and D03-F4b |
 
-## 4. GUI and evidence
-Propose 2d-only; justify any additional 3D benefit. Use established shell, stage and display-only controls, exact model query, accessible diagram/plot/table and mobile ordering. Define valid controls, graph units/scale, invalid recovery, cursor/pause, evidence and export. Graphical construction when required must be learner-built with geometric scoring. No new shared implementation or dependencies now.
+### 1.2 Objectives
 
-## 5. Verification
-Candidate hand-check (not executed or approved): I2,ωmin9,max11: ΔE40 J; midpoint mean10, fluctuation coefficient .2. Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
+The four objectives are the plan's D03-O1 to D03-O4 (plan 6.3 heading 3), worded for the learner.
 
-## 6. Readiness
-Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. No manifest, production code or test execution in this bootstrap.
+| ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
+|---|---|---|---|---|---|---|
+| O1 | Find the flywheel inertia that keeps the speed within a stated total fluctuation, from the fluctuation of energy and the mean speed; and the reverse | C1, C2, C3 | D03-A001 | P001 (worked), P002 (practice) | P101, P102 | F0, F1, F8, F14, F15 |
+| O2 | Find the highest and lowest speeds and say where in the cycle each occurs | C4 | D03-A002 | P003 (worked), P004 (practice) | P103, P104 | F2a, F2b, F9, F16, F17 |
+| O3 | Tell the exact speed curve from the linearised one, and the midpoint speed from the time-average speed, and say when the difference matters | C5 | D03-A002 | P005, P007 (worked), P006, P008 (practice) | P105, P106 | F2a, F2b, F3, F7, F10, F11, F18 |
+| O4 | Recognise a flywheel too light to carry the cycle, and find where the machine stops | C6 | D03-A003 | P009 (worked), P010 (practice) | P107, P108 | F4, F4b, F5, F12, F19, F20 |
+
+Optional, behind FD-8: the rim-type flywheel (C7, P011 worked, P012 practice, F6, F13). It is not in the catalogue row (plan H-08) and carries no objective or assessment item.
+
+Excluded content, and why: the torque curve, its work, crossings and fluctuation of energy (D02 owns them; D03 consumes them); the forces of the engine (D01); a governor, which changes the mean speed when the load changes (D11; one contrasting sentence in the Recap, plan 9); the flywheel's own stress design beyond the one hoop-stress line of the optional rim (a later machine-design course, FD-8); friction and windage; a shaft that twists (rigid shaft, DR11); the speed change altering the torque curve (the idealisation whose size F7 measures); clockwise rotation (DD-5).
+
+### 1.3 Application, question, misconceptions, scaffolds, transfer
+
+**Application `[New]`.** The engine of the previous topic drives a machine that needs a steady speed: a generator whose voltage wanders if the speed does. The torque swings inside each turn, so the shaft speeds up and slows down. A flywheel on the shaft cannot remove the swing of energy, but it can make the speed change small. The engineer must choose how heavy it is.
+
+**Driving question `[New]`.** "The machine must stay within 2 % of 300 rev/min. How heavy must the flywheel be, and what happens if it is lighter?"
+
+**One idea (plan 6.3 heading 1, `[Repo]`).** "A flywheel does not add power. It lends energy when the engine is weak and takes it back when the engine is strong. A heavier flywheel lends the same energy for a smaller change of speed."
+
+**Misconceptions addressed `[Memory]`.** (a) "A bigger flywheel reduces the fluctuation of energy." The fluctuation of energy belongs to the torque curve and the load: 424.511 J whatever the flywheel; halving the inertia doubles the coefficient of fluctuation of speed to 0.04, doubling it halves it to 0.01 (d03:L19, L34, L35; ch:L240, L241). (b) "2 % means 2 % above and below." Read that way the flywheel is half as heavy, 10.753 kg·m² instead of 21.506 kg·m² (d03:L28, L33; ch:L237, L239). (c) "The mean speed is the average over time." This file's mean is the midpoint of the highest and lowest speeds, which makes the sizing formula exact; the time average differs from it by −0.0019 % with the sized flywheel and −0.7723 % with one twenty times lighter (d03:L66, L83; ch:L262, L273). (d) "The machine is fastest where the torque is greatest." It is fastest where the stored energy is highest, at 81.116°, not at 45° (d03:L57; D02 1.3 (a)). (e) "Any flywheel works if it is spinning." From 60 rev/min at the fastest point, a flywheel of 17.205 kg·m² holds 339.609 J, less than the 424.511 J the cycle takes out, and the machine stops at 162.247° (d03:L104 to L106).
+
+**Scaffolds `[New]`.** Speeds shown in rev/min and rad/s side by side; the sizing formula written once with each symbol under it; the energy curve of the previous topic drawn directly above the speed curve on the same angle axis; the phrase "in total" in every problem statement (plan 3); hints one at a time (master L2).
+
+**Transfer `[New]`.** D05 sizes a flywheel for a four-stroke cycle of 720° with the same formula; D04 shows why several cylinders need a lighter one; D06 sizes the flywheel of a press, where the energy is taken out in one short pulse.
+
+### 1.4 Source map and rights
+
+**BLOCKED.** No lecture notes, textbook or faculty problem set was opened (plan X-3, FD-1). Every teaching statement tagged `[Memory]` needs faculty review; every number is newly authored and computed by the two scripts named in the header. Nothing is copied from a textbook. No figure exists yet; D03-FIG1 to D03-FIG5 are to be drawn in code from the model (4), with no third-party asset. When sources are supplied, each solved-problem type of 3.4 is matched to the notes problem by problem (FD-1), and any disagreement goes to 5.4.
+
+## 2. Complete scientific model
+
+### 2.1 Model specification
+
+| Item | Specification |
+|---|---|
+| Identity | Model `d03-flywheel-speed`, version 0.1.0 (draft), owner D03. Convention `D-xy-ccw-v1` (plan section 3). Consumes D02 (2.3). **Exact for this model**: the speeds are the energy balance in closed form at every angle, and the midpoint identity is exact. The **linearised** speed curve is a separate output labelled approximate (DR3) and is never shown as exact. The cycle time is a quadrature (2.4.10), the only numerical value |
+| Quantities | Crank angle θ (rad) over D02's cycle angle Θ. Flywheel inertia I > 0 (kg·m²), all the turning inertia on the shaft, taken as constant (2.4.11). Shaft speed ω(θ) > 0 (rad/s), counter-clockwise. Stored energy E(θ) of D02 (J). Highest and lowest speeds ω_max, ω_min; midpoint speed ω_mid = (ω_max + ω_min)/2; coefficient of fluctuation of speed C_s = (ω_max − ω_min)/ω_mid (FD-9, plan 3: the total spread) |
+| How the speed is stated | One of: the midpoint speed ω_mid (the usual design statement); or the speed ω_ref at a named angle θ_ref (a machine whose state is known at one moment) (plan 6.3 heading 8) |
+| Assumptions | Rigid parts; one direction of turning (DD-5); constant inertia (the moving mass of the engine is left in the torque curve, the usual idealisation, measured by F7); the torque curve of D02 does not change with the small change of speed inside the cycle; no friction other than what D02's load contains; the cycle balances (D02 2.4.4) |
+| Convention `D-xy-ccw-v1` | As D02 2.1. Speeds positive counter-clockwise; a speed that would fall to zero or below is not a running speed (2.6) |
+| Mapping to the master frame (S1) | The identity map, as D02 |
+| Method | Closed form at every angle (2.4.6): ω(θ) = √(ω_ref² + 2 [E(θ) − E(θ_ref)] / I). Extremes from D02's highest and lowest stored energy. Stall angle: the first root of ω² = 0 after θ_ref, by a scan of 36000 cells and bisection. Cycle time by Simpson's rule of dθ/ω on a grid with D02's breakpoints as nodes (2.4.10, 5.5-F2). No time stepping in the model |
+| Outputs | 2.5 |
+| Status | Run status `valid`, `event-limited` (stall, with the valid interval of angle), `infeasible` (no running speed; upstream imbalance), `invalid-input` (master S2, S3). Per quantity: cycle time and time-mean speed have no value in an `event-limited` run; the speed curve is `unsupported` for D02's `'areas'` kind (5.5-F5) |
+| Verification | Independent reference `reference/d03_reference.py` (two routes per quantity, 5.2) and the chapter script (ch); model tests at rtol 1e-9 on speeds and inertia, 1e-8 on cycle time and time-mean speed, 1e-6 rad on the stall angle (plan 6.3 heading 8; master S4) |
+
+### 2.2 Inputs of the model
+
+| Key | Symbol | Meaning | SI unit | Allowed `[New]` unless stated | Default |
+|---|---|---|---|---|---|
+| `energy` | — | The energy problem, consumed through D02's API: D02's parameters (curve and load) | as D02 2.2 | As D02 2.2; D02's run must be `valid` with a valid fluctuation | D02's preset |
+| `inertiaKgM2` | I | Flywheel inertia | kg·m² | 1e-4 ≤ I ≤ 10⁵ | 20 |
+| `speed` | ω_mid, or θ_ref and ω_ref | `{ kind: 'midpoint'; speedRadS }` or `{ kind: 'at-angle'; angleRad; speedRadS }` (plan) | rad/s, rad | 0.1 ≤ ω ≤ 2000 rad/s; 0 ≤ θ_ref < Θ | `{ kind: 'midpoint'; speedRadS: 31.415927 }` (300 rev/min) |
+| Sizing helper | ΔE, ω_mid, C_s | `inertiaFor(fluctuationOfEnergyJ, speedMidRadS, coefficient)`, a pure function (plan 6.3 heading 8) | J, rad/s, — | ΔE ≥ 0; ω_mid as above; 0 < C_s < 2 | — |
+| Rim (optional, FD-8) | R, ρ, shape | Mean rim radius, density, width-to-thickness ratio | m, kg/m³, — | 0.05 ≤ R ≤ 5 m; 1000 ≤ ρ ≤ 20000; ratio 0.2 to 5 | 0.45 m, 7200 kg/m³, 2 |
+
+Cross-field constraints: with `'midpoint'` the run needs C_s = ΔE/(I ω_mid²) < 2 (2.4.4); with `'at-angle'` the cycle is completed only if I > 2 [E(θ_ref) − E_min] / ω_ref² (2.4.8); with D02's `'areas'` kind only the midpoint statement and the sizing are offered (5.5-F5).
+
+**Experiment controls** (plan 6.3 heading 6, `[Repo]`):
+
+| Control | Unit shown | Range | Step | Preset | Mode |
+|---|---|---|---|---|---|
+| Crank angle (cursor) | degree | 0 to 360 | 1 | 0 | Guided |
+| Flywheel inertia | kg·m² | 0.1 to 40 | 0.1 below 1, then 1 | 20 | Guided |
+| Mean (midpoint) speed | rev/min | 60 to 600 | 10 | 300 | Guided |
+| Allowed fluctuation of speed, in total | % | 0.5 to 10 | 0.5 | 2 | Guided (A001) |
+| How the speed is stated | choice | midpoint; speed at a named angle | — | midpoint | Explore (A003 sets it in its preset, 5.5-F17) |
+| Torque curve | choice | any curve of the previous topic | — | its preset | Explore |
+
+Guided and Explore follow the plan (WD-1, kept open).
+
+### 2.3 What is consumed, and from whom
+
+| From | What | API today | Gap and handling |
+|---|---|---|---|
+| D02 (E8) | The fluctuation of energy ΔE; the angles and values of the highest and lowest stored energy (`energyMax`, `energyMin`); the cycle angle Θ; the run's status and diagnostics | None: D02 is a draft; its candidate `d02Run(params)` returns `D02Run` (D02 2.5) | An upstream `infeasible` (`D02.cycle-does-not-balance`) is passed on (2.6) |
+| D02 (E8, query) | The stored energy E(θ) at any angle (`D02Query.storedEnergyJ`) | D02's candidate `d02Query(run, θ)` (D02 2.7) | D03 builds its speed curve and cycle-time grid from these queries |
+| D02 (breakpoints) | The angles at which E(θ) changes its form: corners of a straight-line curve and the crossings | **Not declared** by D02Run (D02 5.5-F15) | **Candidate edge, proposed here without editing D02:** D02Run exposes `breakpointsRad[]` (corners and crossings in angle order). D03 then chooses its own Simpson grid with those angles as nodes. Until it exists, D03 places nodes at D02's crossings (which D02Run does give) and samples a straight-line curve at 3600 cells per cycle, with the error not yet measured (5.5-F2, 5.5-F6) |
+| D02 (E7) | The work per cycle W, for the second form of E12, I = C_E W/(ω_mid² C_s) | D02Run `workPerCycleJ` | Used by the sizing helper only when the problem gives C_E |
+
+Nothing else is consumed. D03 needs no torque, no kinematics and no engine forces of its own.
+
+### 2.4 Derivation `[Memory]` (signed, SI)
+
+**2.4.1 Energy of the flywheel.** A body of inertia I turning at ω holds kinetic energy ½ I ω². Between two angles the change of this energy equals the stored energy taken in by the shaft: ½ I ω(θ)² − ½ I ω(θ_ref)² = E(θ) − E(θ_ref) (D02 2.4.3).
+
+**2.4.2 The speed curve, exact.** Hence ω(θ) = √(ω_ref² + 2 [E(θ) − E(θ_ref)] / I) at every angle (plan E13). The speed is highest where E is highest and lowest where E is lowest, so the angles of ω_max and ω_min are D02's angles of `energyMax` and `energyMin` (D02 2.4.6): at the preset 81.116° and 8.884° (d03:L17, L18, L57, L58).
+
+**2.4.3 The midpoint identity, exact.** ½ I (ω_max² − ω_min²) = ΔE. Since ω_max² − ω_min² = (ω_max − ω_min)(ω_max + ω_min) = 2 ω_mid (ω_max − ω_min), it follows that ΔE = I ω_mid² C_s exactly, for any size of C_s, when ω_mid is the midpoint (plan E11, plan 3). So ω_max − ω_min = ΔE / (I ω_mid), ω_max = ω_mid (1 + C_s/2), ω_min = ω_mid (1 − C_s/2). With the time-average speed in place of the midpoint the same formula is only approximate.
+
+**2.4.4 Sizing.** I = ΔE / (ω_mid² C_s) (plan E12); equivalently, with the coefficient of fluctuation of energy C_E = ΔE/W of D02, I = C_E W / (ω_mid² C_s). A running speed needs ω_min > 0, that is C_s < 2: the lightest flywheel that can run at a stated midpoint speed is I = ΔE / (2 ω_mid²), 0.215060 kg·m² at 300 rev/min (d03:L45; ch:L250).
+
+**2.4.5 Total spread.** C_s is the total spread over the midpoint (FD-9, plan 3). "Within 2 % in total" is C_s = 0.02; "within 2 % above and below" is C_s = 0.04 and halves the inertia (d03:L33).
+
+**2.4.6 The linearised speed curve, approximate.** For a small change of speed, ½ I (ω² − ω_ref²) ≈ I ω_ref (ω − ω_ref), so ω(θ) ≈ ω_ref + [E(θ) − E(θ_ref)] / (I ω_ref). With the midpoint statement this file writes it as ω_min + [E(θ) − E_min] / (I ω_mid), which meets the exact curve at both extremes by construction and differs from it between them: by at most 0.0050 % of ω_mid with the sized flywheel (C_s = 0.02) and 2.0000 % with one twenty times lighter (C_s = 0.4) (d03:L59, L76; ch:L255, L266). With a speed stated at an angle the linearised extremes themselves are wrong: +4.1595 % at the top for F3 (d03:L93; ch:L278).
+
+**2.4.7 Highest, lowest and midpoint from a speed at an angle.** ω_max and ω_min follow from 2.4.2 at D02's two extreme angles; ω_mid and C_s are then computed from them, not stated: F3 gives a midpoint of 36.464 rad/s and C_s = 0.296909 although the stated speed was 31.416 rad/s at 0° (d03:L91, L94, L95).
+
+**2.4.8 Stall eligibility.** With the speed stated at θ_ref, the bracket ω_ref² + 2 [E(θ) − E(θ_ref)] / I must stay positive over the whole cycle ahead. Because a balanced E repeats (D02 2.4.4), its lowest value ahead is E_min, so the cycle is completed only if I > I_min = 2 [E(θ_ref) − E_min] / ω_ref². At the fastest point E(θ_ref) − E_min = ΔE, so I_min = 2ΔE/ω_ref² (d03:L103; ch:L281). If I ≤ I_min the speed reaches zero at the first angle where the bracket vanishes: the **stall angle** (the starter's "negative radicand"). The model returns the speeds from θ_ref to the stall angle and the status `event-limited` (2.6). With I = 0.8 I_min, stated at the fastest point, the stall angle is 162.247° whatever the stated speed, because the flywheel then holds 0.8 ΔE in every case (d03:L106, L113). With the midpoint statement the eligibility is 2.4.4's C_s < 2.
+
+**2.4.9 Steady torque.** If ΔE = 0 (D02's `D02.no-fluctuation`), ω is constant, C_s = 0, and any flywheel is enough (2.6).
+
+**2.4.10 Cycle time and time-average speed.** dt = dθ / ω, so the time for one cycle is t_c = ∫₀^Θ dθ / ω(θ), and the time-average speed is Θ / t_c. Because the shaft spends longer at low speed, the time average lies below the midpoint: 31.415332 against 31.415927 rad/s with the sized flywheel, 31.173300 against 31.415927 rad/s with one twenty times lighter (d03:L64, L81). This integral is the only numerical value of the model; its grid needs D02's breakpoints as nodes (2.3).
+
+**2.4.11 The idealisation `[Memory]`.** The usual method draws the torque curve at the mean speed and puts all the inertia in the flywheel. In a real engine the piston's kinetic energy ½ m_R v² also changes with angle. With the engine rig at 100 rad/s and a flywheel of 0.05 kg·m², keeping the piston's mass in the energy equation gives C_s = 0.055693 instead of 0.056305: the usual method overstates C_s by 1.1002 % (d03:L143, L147, L148; ch:L293, L294). The lesson states this once (DR10, DR11). The model does not compute it.
+
+**2.4.12 Rim-type flywheel (optional, FD-8).** If all the inertia is in a thin rim of mean radius R: I = m R², m = ρ A 2π R, rim speed v = R ω, hoop stress σ = ρ v² (plan E14). The section shape is an input (5.5-F10).
+
+### 2.5 Equations and outputs
+
+| Output | Key | Equation | Unit | Sign |
+|---|---|---|---|---|
+| Fluctuation of energy (consumed) | `fluctuationOfEnergyJ` | From D02 | J | ≥ 0 |
+| Midpoint speed | `speedMidRadS` | Stated, or (ω_max + ω_min)/2 | rad/s | > 0 |
+| Highest speed and its angle | `speedMaxRadS` (Numeric), `speedMaxAngleRad` `[New]` | 2.4.2 at D02's `energyMax` | rad/s, rad | > 0 |
+| Lowest speed and its angle | `speedMinRadS` (Numeric), `speedMinAngleRad` `[New]` | 2.4.2 at D02's `energyMin` | rad/s, rad | > 0 |
+| Coefficient of fluctuation of speed | `coefficientOfFluctuationOfSpeed` (Numeric) | C_s = (ω_max − ω_min)/ω_mid | — | ≥ 0 |
+| Flywheel energy at the midpoint | `flywheelEnergyAtMidJ` `[New]` | ½ I ω_mid² | J | > 0 |
+| Cycle time | `cycleTimeS` (Numeric) | ∫ dθ/ω | s | > 0 |
+| Time-average speed | `timeMeanSpeedRadS` (Numeric) | Θ / t_c | rad/s | > 0 |
+| Stall angle | `stallAngleRad?` | First root of 2.4.8's bracket | rad | after θ_ref |
+| Valid interval | `validIntervalRad` | [θ_ref, stall] or the whole cycle | rad | — |
+| Smallest inertia | `smallestInertiaKgM2` (renamed, 5.5-F4) | Midpoint: ΔE/(2ω_mid²); at an angle: 2[E(θ_ref) − E_min]/ω_ref² | kg·m² | > 0 |
+| Query at θ | `D03Query { speedRadS; speedLinearisedRadS; flywheelEnergyJ }` | 2.4.2, 2.4.6, ½ I ω² | rad/s, rad/s, J | each a Numeric |
+| Sizing helper | `inertiaFor(ΔE, ω_mid, C_s)` | 2.4.4 | kg·m² | > 0 |
+| Rim (optional) | `rim { massKg, sectionM2, thicknessM, widthM, rimSpeedMS, hoopStressPa }` | 2.4.12 at ω_max | kg, m², m, m, m/s, Pa | > 0 |
+| Diagnostics | `diagnostics[]` | `D03.stall`, `D03.no-running-speed` (plan), `D03.no-fluctuation` and the input codes of 2.6 | — | — |
+
+### 2.6 Invalid, singular and event states (exact sentences, draft `[New]` unless from the plan)
+
+| State | Condition | Status and code | Learner sentence |
+|---|---|---|---|
+| Steady torque | ΔE = 0 (D02's note `D02.no-fluctuation`) | `valid`; C_s = 0; one speed; note `D03.no-fluctuation` | "The speed does not change." (plan) |
+| Very heavy flywheel | C_s small | `valid` | Nothing special (plan) |
+| Cannot hold the stated mean speed | Midpoint stated and C_s = ΔE/(I ω_mid²) ≥ 2 (F5: 4.838846 kg·m² at 60 rev/min, the formula's lowest speed −0.6981 rad/s, d03:L118 to L123; ch:L285) | `infeasible`, `D03.no-running-speed`, with the smallest inertia ΔE/(2ω_mid²) | "Not defined: no flywheel this light can run at this mean speed with this torque curve." (plan) |
+| The machine stalls | Speed stated at an angle and I ≤ 2[E(θ_ref) − E_min]/ω_ref² (F4: stall at 162.247° after 0.4228 s, d03:L106, L107; ch:L283) | `event-limited`, `D03.stall`; speeds valid from θ_ref to the stall angle; cycle time and time-mean speed have no value; the smallest inertia that completes the cycle is given | "The flywheel's energy runs out at 162°. The machine stops." (plan; the angle read from the model) |
+| Exactly at the limit | I equal to the smallest inertia (to 1e-12 relative) | As the two rows above: `infeasible` for the midpoint statement, `event-limited` for a speed at an angle (WD-3) | As above |
+| Upstream imbalance | D02's run has fluctuation `infeasible` (`D02.cycle-does-not-balance`) | `infeasible`; the upstream diagnostic passed on | "The engine and the load do not balance over a cycle, so the speed never settles." (plan) |
+| Ledger of areas upstream | D02's `'areas'` kind | Sizing and the midpoint band `valid`; speed curve, at-angle statement and cycle time `unsupported` (5.5-F5) | "A table of areas gives the swing of energy, not the energy at each angle. The speed curve needs the torque curve itself." |
+| Inertia not positive | I ≤ 0 or outside 2.2 | `invalid-input`, `D03.inertia-out-of-range` | "The flywheel's inertia must be a positive number." |
+| Speed not positive | ω ≤ 0 or outside 2.2 | `invalid-input`, `D03.speed-out-of-range` | "The speed must be a positive number of revolutions per minute." |
+| Allowed fluctuation out of range | C_s ≤ 0 or C_s ≥ 2 in the sizing helper | `invalid-input`, `D03.fluctuation-out-of-range` | "Give the allowed change of speed as a share of the mean speed, more than 0 and less than 200 %." |
+| Angle outside the cycle | θ_ref < 0 or ≥ Θ | `invalid-input`, `D03.angle-out-of-range` | "Give an angle inside the cycle." |
+| Not finite | Any input | `invalid-input`, `D03.not-finite` | "This value is not a number the model can use." |
+
+The last valid result stays on screen, marked as the previous one (master U5, 4).
+
+### 2.7 What D03 owns, and who may consume it (candidate, not frozen)
+
+D03 owns exactly the equation sets E11 to E14 of plan 4.2 and nothing else. The API names are candidates; no API is frozen here.
+
+| Set | Content | Candidate consumers (plans) | Today |
+|---|---|---|---|
+| E11 | Flywheel energy ½ I ω²; ΔE = ½ I (ω_max² − ω_min²) = I ω_mid² C_s, exact with the midpoint; C_s = (ω_max − ω_min)/ω_mid | D04, D05, D06 | No consumer exists |
+| E12 | Inertia from the fluctuation of energy, I = ΔE/(ω_mid² C_s), or from C_E, I = C_E W/(ω_mid² C_s); the pure helper `inertiaFor` | D04, D05 (its objective O4, D05 2.3), D06 | — |
+| E13 | Speed curve, exact and linearised; highest and lowest speeds and their angles; stall angle and eligibility; cycle time and time-average speed | D06 (`flywheel: D03Run`, plan 6.6 heading 8; its `D06.stall` reuses 2.4.8 on the flywheel angle) | — |
+| E14 | Rim-type flywheel: mass, section, rim speed, hoop stress. **Optional** (FD-8) | D06 (optional) | — |
+
+**What D06 takes from D03.** D06 owns the load schedule of an intermittent machine (plan 6.6); it passes its energy problem through D02 and takes from D03 the speeds, the coefficient, the inertia for a stated coefficient (E12) and the stall angle with the smallest inertia that gets through (E13). D06's cycle is the flywheel shaft's angle over one operation (3240° for the press of ch:L391), so D03 must accept any cycle angle D02 accepts, and D02's harmonic kind stops at 8π (5.5-F12).
+
+**What D05 takes from D03.** D05's specification (branch `claude/content-d05`, its 2.4.9 and 5.5-F10) cites a flywheel of 0.882376 kg·m² for 4 % in total at 1500 rev/min. **D03 offers that result** through `inertiaFor(ΔE, ω_mid, C_s)` with the midpoint convention of 2.4.3: from D05's fluctuation of energy, recomputed here independently from D05's triangles as 870.870536 J, it gives 0.882376 kg·m² and a band of 1470 to 1530 rev/min (d03:L157 to L159; ch:L307, L315). D03 does not own D05's ΔE; it comes through D02.
+
+**Not owned by D03:** the torque curve, the work, the crossings, the stored energy and its fluctuation (D02); the engine forces (D01); the 720° schedule (D05); the sum of cylinders (D04); the press's load (D06); a governor (D11). Candidate API sketch (plan 6.3 heading 8, not frozen): `d03Run(params)` returning `D03Run` (2.5) as an Outcome; `d03Query(run, θ)` returning `D03Query`; `inertiaFor(...)`; `Model<D03Params, D03Run, D03Query>`, kind `'swept'`, coordinate the crank angle in radians.
+
+### 2.8 Sampling, integration and refinement policy (master S4)
+
+**Which values may be fixtures.** Speeds, extremes, coefficients, inertias and the stall angle: closed forms and roots refined to 1e-12 rad (the stall by bisection). The cycle time and time-average speed: Simpson's rule on 20000 cells, which agrees with time stepping to 3.8e-14 and 9.0e-13 relative (d03:L51, L68) on the harmonic preset; for a straight-line curve the grid rule waits on 5.5-F2 and 5.5-F6, so no straight-line cycle time is a fixture yet. Time-stepped values are checks, never fixtures (plan 6.3 heading 8: "used only in tests").
+
+**Independent check (tests only).** Fourth-order Runge-Kutta of I dω/dt = T − T_L at a step of 1e-4 s follows the exact curve to 1.037e-12 rad/s with the sized flywheel and 4.091e-11 rad/s with the light one (d03:L63, L80; ch:L257, L268); the stall angle agrees to 5.3e-15 relative (d03:L362; ch:L280).
+
+**Plot and export sampling.** The speed curve and the linearised curve are sampled at 1° over the cycle (361 samples over 360°), plus the extreme angles, D02's crossings and, in a stall, the stall angle, every value an exact query. The cursor shows an exact query. Play turns the drawn flywheel at a display rate, with the badge "Slowed" (playback speed is not the physical speed, master U4); section change, a hidden tab or unmounting pauses (master U3).
+
+## 3. Teaching content and experiment design
+
+### 3.1 Overview (route `intro`)
+
+Application and driving question of 1.3; the three-line refresher (½ I ω²; rev/min × 2π/60 = rad/s; the fluctuation of energy from the previous topic); the one idea; the four objectives in plain words; the preset, paused, with the speed curve hidden until the first prediction.
+
+### 3.2 Concepts (route `concepts`), in dependency order
+
+| Block | Idea `[Memory]` | Figure | Numbers |
+|---|---|---|---|
+| C1 | A flywheel stores energy as ½ I ω². It takes in the energy the shaft stores and gives it back; it adds no power | FIG1 the energy curve of D02 above a speed curve | 10612.777 J held at 300 rev/min by the sized flywheel (d03:L31) |
+| C2 | The swing of energy fixes the change of ½ I ω²: ΔE = ½ I (ω_max² − ω_min²). With the midpoint speed this is exactly I ω_mid² C_s | FIG2 the speed band, with ω_max, ω_min and ω_mid marked | F0: 40 J, 10 rad/s, 0.2 (d03:L9 to L11) |
+| C3 | Sizing: I = ΔE / (ω_mid² C_s). "In total" and "above and below" differ by a factor of two | FIG2 | 21.506 against 10.753 kg·m² (d03:L28, L33) |
+| C4 | The shaft is fastest where the stored energy is highest and slowest where it is lowest, not where the torque is greatest | FIG1 with markers carried down from the energy curve | 81.116° and 8.884° (d03:L57, L58) |
+| C5 | The exact speed curve and the linearised one; the midpoint speed and the time-average speed. Both differences grow with C_s | FIG3 exact and linearised curves, with the difference magnified | 0.0050 % and 2.0000 % (d03:L59, L76); −0.0019 % and −0.7723 % (d03:L66, L83) |
+| C6 | When the flywheel is too light: at a stated mean speed there is no running solution; from a stated speed at an angle the machine stops where its energy runs out | FIG4 the speed curve ending at the stall angle | F5 (d03:L120, L121); F4: 162.247° (d03:L106) |
+| C7 (optional) | A rim-type flywheel: the mass for an inertia at a radius, and the hoop stress that limits the rim speed | FIG5 a rim with its section | F6 (d03:L130 to L135) |
+
+### 3.3 Experiment (route `experiment`)
+
+Plot-first (plan 6.3 heading 6, master U2): the stored-energy curve of the previous topic above; the speed against crank angle below, on the same angle axis, with a band from the lowest to the highest speed; a flywheel drawn turning (display only, master U4). Four readouts: fluctuation of energy, coefficient of fluctuation of speed, highest speed, lowest speed. Initial state: paused, I = 20 kg·m² at 300 rev/min: coefficient 0.021506, speed 296.7741 to 303.2259 rev/min (d03:L40; ch:L246; plan 6.3 heading 6). Three activities (DR7), each with an unmarked prediction first (master L1; no grade on a prediction).
+
+| ID | Activity | Mode | Instruction | Prediction (unmarked) | Handle and action | Observation sentence | More |
+|---|---|---|---|---|---|---|---|
+| D03-A001 | Size it | Guided | "Keep the speed within 2 % in total. Try flywheels of 2, 5, 10, 20 and 40 kg·m²." | "If the flywheel is made twice as heavy, what happens to the fluctuation of energy? To the change of speed?" (plan) | The inertia steps, then the allowed-fluctuation control | "The fluctuation of energy stays 424.511 J. The change of speed falls: coefficients 0.215060, 0.086024, 0.043012, 0.021506 and 0.010753. For 2 % in total you need 21.506 kg·m², which keeps the speed between 297.000 and 303.000 rev/min." (d03:L19, L37 to L41, L28 to L30) | "Above and below" reading: 10.753 kg·m² (d03:L33); the fluctuation is 4.000 % of the flywheel's 10612.777 J (d03:L31, L32) |
+| D03-A002 | Watch the speed | Guided | "Move the cursor round the turn and watch the speed. Then show the straight-line estimate." | "Where in the turn is the shaft fastest: where the torque is greatest, or where the stored energy is highest?" | The cursor; a switch for the linearised curve | "The shaft is fastest at 81.116°, where the stored energy is highest, and slowest at 8.884°. With this flywheel the estimate is never more than 0.0050 % of the mean speed away; with one twenty times lighter it is up to 2.0000 % away." (d03:L57 to L59, L76) | The time-average speed against the midpoint: −0.0019 % and −0.7723 % (d03:L66, L83) |
+| D03-A003 | Too light | Guided (preset: the speed stated at the fastest point, 60 rev/min) | "Now the speed is known at one moment: 60 rev/min at the fastest point. Make the flywheel lighter step by step." | "How light can the flywheel be before the machine cannot finish a turn?" (plan) | The inertia control | "The turn needs at least 21.506 kg·m² from this speed. With 17.205 kg·m² the flywheel holds 339.609 J, but the turn takes 424.511 J out before giving any back, and the machine stops at 162.247°." (d03:L103 to L106) | The proposed preset F4b (5.5-F3): 90 rev/min and 8 kg·m², needing 9.558 kg·m², stalls at 165.485° (d03:L110 to L112) |
+
+Task contract (each activity): starts from its own valid paused preset; one handle changes one thing; the observation sentence appears after the first action and reads its numbers from the model (no number is typed into the text); Reset this restores the activity's start; the learner may save a written observation with the run (E1). Explore exposes every control of 2.2's control table.
+
+### 3.4 Solved problems (route `solve`)
+
+One worked and one practice case per objective and per method (master L1; O3 has two methods). Practice cases use new numbers. Hints on request in practice, one at a time (master L2). Every speed in rad/s inside a formula.
+
+| ID | Kind | Objective | Case | Fixture |
+|---|---|---|---|---|
+| D03-P001 | worked | O1 | Inertia for an allowed fluctuation | F1 |
+| D03-P002 | practice | O1 | The same, a straight-line curve | F8 |
+| D03-P003 | worked | O2 | Speeds from a given flywheel | F2b |
+| D03-P004 | practice | O2 | Speeds from a given flywheel, varying load | F9 |
+| D03-P005 | worked | O3 | Speed stated at an angle: exact and linearised | F3 |
+| D03-P006 | practice | O3 | The same, a new curve | F10 |
+| D03-P007 | worked | O3 | Midpoint against time-average speed | F2b |
+| D03-P008 | practice | O3 | The same, a medium flywheel | F11 |
+| D03-P009 | worked | O4 | Stall | F4 |
+| D03-P010 | practice | O4 | Stall, varying load | F12 |
+| D03-P011 | worked, optional | — | Rim-type flywheel (FD-8) | F6 |
+| D03-P012 | practice, optional | — | Rim-type flywheel, steel | F13 |
+
+**D03-P001 (worked, O1).** The previous topic's preset has a fluctuation of energy of 424.511 J. The machine runs at a mean of 300 rev/min and the speed must stay within 2 % in total. Find the flywheel inertia and the speed range.
+1. ω_mid = 300 × 2π/60 = 31.415927 rad/s; ω_mid² = 986.960440 (d03:L383, L384).
+2. I = ΔE / (ω_mid² C_s) = 424.511 / (986.960440 × 0.02) = 21.506 kg·m² (d03:L28).
+3. The total spread is ω_mid C_s = 0.628319 rad/s (d03:L385), half above and half below the midpoint: 31.101767 to 31.730086 rad/s, that is 297.000 to 303.000 rev/min (d03:L29, L30).
+Check: ½ I (ω_max² − ω_min²) gives back 424.511 J (d03:L26).
+
+**D03-P002 (practice, O1).** The straight-line curve of the previous topic (its fluctuation 1085.058 J, d03:L169) at 240 rev/min, within 3 % in total. Answer: I = 57.260 kg·m²; 236.400 to 243.600 rev/min (d03:L174, L175). Hints: (1) turn rev/min into rad/s; (2) C_s = 0.03; (3) the band is ±1.5 % about the midpoint.
+
+**D03-P003 (worked, O2).** The same preset curve, now with a flywheel of 1.075299 kg·m² at a midpoint of 300 rev/min. Find the highest and lowest speeds and where they occur.
+1. C_s = ΔE / (I ω_mid²) = 0.4 (d03:L73).
+2. ω_max − ω_min = ΔE / (I ω_mid) = 12.566371 rad/s (d03:L386).
+3. ω_max = 31.415927 + 6.283185 = 37.699112 rad/s; ω_min = 25.132741 rad/s (d03:L74, L75).
+4. The highest speed is where the stored energy is highest, 81.116°; the lowest where it is lowest, 8.884° (d03:L74, L75).
+
+**D03-P004 (practice, O2).** The previous topic's varying-load case (fluctuation 496.951 J, highest energy at 53.729°, lowest at 126.271°, d03:L168) with I = 6 kg·m² at a midpoint of 400 rev/min. Answer: C_s = 0.047205; highest 42.876554 rad/s (409.441 rev/min) at 53.729°; lowest 40.899250 rad/s (390.559 rev/min) at 126.271° (d03:L179 to L181). Hints: (1) the angles come from the energy curve; (2) C_s first; (3) half of the spread each side of the midpoint.
+
+**D03-P005 (worked, O3).** The flywheel of P003 runs at 31.415927 rad/s at 0°, where the stored energy is 0. Find the highest speed exactly and by the linearised form.
+1. The highest stored energy is +412.256 J at 81.116° (d03:L17).
+2. Exactly: ω_max² = ω_ref² + 2 × 412.256 / 1.075299 = 986.960440 + 766.773701 (d03:L384, L387), so ω_max = 41.877609 rad/s (d03:L91).
+3. Linearised: ω_max ≈ ω_ref + 412.256 / (1.075299 × 31.415927) = 43.619509 rad/s (d03:L92).
+4. The linearised form is 4.1595 % too high at the top (d03:L93): the speed changes too much for the straight-line estimate.
+Check: time stepping follows the exact curve to 1.3e-12 of the speed (d03:L88).
+
+**D03-P006 (practice, O3).** The previous topic's curve T = 600 + 250 sin θ − 100 cos 2θ N·m against its mean (highest energy +517.172 J at 161.414°, lowest −17.172 J at 18.586°, d03:L171), 200 rev/min at 0°, I = 3 kg·m². Answer: exact 27.989828 and 20.668842 rad/s; linearised 29.175000 and 20.670649 rad/s; the linearised top is 4.2343 % high (d03:L185 to L187). Hints: (1) E(0) = 0; (2) square, add 2E/I, take the root; (3) for the estimate add E/(I ω_ref).
+
+**D03-P007 (worked, O3).** For P003's flywheel, find the time for one turn and the time-average speed, and compare it with the midpoint.
+1. Time for a small turn dθ is dθ/ω; add them up over the turn: t_c = ∫ dθ/ω = 0.201557 s (d03:L78; ch:L272).
+2. Time-average speed = 2π / t_c = 31.173300 rad/s (d03:L81).
+3. It is 0.7723 % below the midpoint 31.415927 rad/s (d03:L83): the shaft spends longer at the slow part of the turn.
+4. With the sized flywheel of P001 the difference is only −0.0019 % (d03:L66).
+
+**D03-P008 (practice, O3).** The preset with a flywheel of 2 kg·m² at a midpoint of 300 rev/min. Answer: C_s = 0.215060; band 28.037775 to 34.794078 rad/s; time for one turn 0.200441 s; time-average speed 31.346771 rad/s, 0.2201 % below the midpoint (d03:L191 to L195). Hints: (1) find the band first; (2) the time comes from the integral of dθ/ω (given by the tool); (3) divide 2π by it.
+
+**D03-P009 (worked, O4).** The preset machine is running at 60 rev/min at its fastest point, 81.116°, with a flywheel of 17.205 kg·m². Will it complete the turn?
+1. ω_ref = 6.283185 rad/s; ω_ref² = 39.478418 (d03:L102, L388).
+2. From the fastest point the energy falls by the whole fluctuation, 424.511 J, before it rises again.
+3. The flywheel holds ½ I ω_ref² = 339.609 J (d03:L105), less than 424.511 J: it cannot.
+4. The speed reaches zero where E has fallen by 339.609 J: at 162.247° (d03:L106; time stepping agrees, d03:L100, L107).
+5. The smallest flywheel that completes the turn from this speed is 2 × 424.511 / 39.478418 = 21.506 kg·m² (d03:L103).
+
+**D03-P010 (practice, O4).** The varying-load case of P004 at 100 rev/min at its fastest point (53.729°), I = 6 kg·m². Answer: it stalls at 97.463°; it would need 9.063 kg·m² (d03:L199 to L201). Hints: (1) the flywheel holds 328.987 J (d03:L200); (2) the energy falls by 496.951 J before it rises; (3) find where it has fallen by 328.987 J.
+
+**D03-P011 (worked, optional, FD-8).** Put the 21.506 kg·m² of P001 in a cast-iron rim (7200 kg/m³) of mean radius 0.45 m, its width twice its thickness. Find the mass, the section, the rim speed and the hoop stress.
+1. m = I / R² = 106.202 kg (d03:L130).
+2. A = m / (ρ 2π R) = 5216.86 mm²: 51.07 mm × 102.15 mm (d03:L131, L132).
+3. v = R ω_max = 14.2785 m/s; σ = ρ v² = 1.4679 MPa (d03:L133, L134).
+4. A limit of 6 MPa would allow 28.868 m/s (d03:L135).
+
+**D03-P012 (practice, optional, FD-8).** 10 kg·m² in a steel rim (7850 kg/m³) of mean radius 0.3 m at 500 rev/min, width twice the thickness. Answer: 111.111 kg; 7509.08 mm² (61.27 mm × 122.55 mm); 15.708 m/s; 1.9369 MPa (d03:L204 to L208).
+
+### 3.5 Assessment (route `assessment`)
+
+Eight items, two per objective (plan 6.3 heading 7 kinds: numeric with unit 4, a choice on doubling the inertia 1, "in total" against "above and below" 1, mark the fastest point 1, "will this machine complete the cycle?" 1). Numbers are new; wording `[New]`.
+
+| ID | Objective | Kind | Wording | Answer | Slip feedback |
+|---|---|---|---|---|---|
+| D03-P101 | O1 | numeric | "A fluctuation of energy of 496.951 J; a flywheel of 8 kg·m²; a midpoint speed of 450 rev/min. Find the coefficient of fluctuation of speed." | 0.027973 (d03:L211) | 0.000307 (d03:L212): "The speed must be in rad/s, not rev/min." |
+| D03-P102 | O1 | in total or above and below | "A fluctuation of energy of 1085.058 J. The speed must stay within 1.5 % above and below 360 rev/min. Find the inertia." | 25.449 kg·m² (d03:L215) | 50.898 kg·m² (d03:L216): "1.5 % above and below is 3 % in total." |
+| D03-P103 | O2 | numeric | "A fluctuation of 534.344 J, a flywheel of 4 kg·m², a midpoint of 250 rev/min. Find the highest and lowest speeds." | 28.731244 and 23.628633 rad/s (274.363 and 225.637 rev/min) (d03:L220, L221) | Swapped angles: "The fastest point is where the stored energy is highest." |
+| D03-P104 | O2 | mark the point | The energy curve of the previous topic's T = 800 + 300 sin 2θ + 200 cos θ N·m. "Mark where the shaft is fastest." | 90° (d03:L224) | 38.95°, the largest torque (d03:L226): "There the energy is still rising. Follow it to its highest point." |
+| D03-P105 | O3 | numeric | "The varying-load curve (highest energy +218.475 J), 30 rad/s at 0°, I = 2 kg·m². Find the highest speed exactly, and say how far the straight-line estimate is out." | 33.443615 rad/s; the estimate is 33.641256 rad/s, 0.5910 % high (d03:L229 to L231) | The estimate given as exact: "Square the speed, add 2E/I, then take the root." |
+| D03-P106 | O3 | choice | "The flywheel is made twice as heavy. What happens to the fluctuation of energy, and to the coefficient of fluctuation of speed?" | The energy stays the same; the coefficient halves (d03:L19, L34, L35) | "The fluctuation of energy halves": "It belongs to the engine and the load, not to the flywheel." |
+| D03-P107 | O4 | complete the cycle | "The straight-line curve (fluctuation 1085.058 J) runs at 120 rev/min at its fastest point with a flywheel of 10 kg·m². Will it complete the turn? Why?" | No: it holds 789.568 J but needs 1085.058 J; it stops at 300.265° (d03:L237, L238); 13.742 kg·m² would be needed (d03:L236) | "Yes, it is turning": "Compare the energy it holds with the energy the turn takes out." |
+| D03-P108 | O4 | numeric | "The preset curve at a midpoint of 150 rev/min. What is the lightest flywheel that can run at all?" | 0.860239 kg·m² (d03:L241) | 1.720479 kg·m² (d03:L242): "That gives C_s = 1. The limit is C_s = 2, where the lowest speed reaches zero." |
+
+### 3.6 Answer rule and tolerances (Solved problems and Assessment)
+
+A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.005 kg·m² for inertias, 0.005 rad/s or 0.05 rev/min for speeds, 0.05° for angles, 0.0005 for the coefficient, 0.5 J for energies `[New]`. A speed may be given in rad/s or rev/min; the item says which is wanted. Every slip of 3.5 lies far outside 0.5 % of its expected answer.
+
+### 3.7 Recap (route `summary`)
+
+Take-away (draft `[New]`): "The flywheel takes in and gives back the swing of energy of the previous topic. The heavier it is, the smaller the change of speed for the same swing. With the midpoint speed, I = ΔE / (ω² C_s) is exact."
+
+| Formula | Meaning |
+|---|---|
+| ½ I ω² | Energy of the flywheel |
+| ΔE = ½ I (ω_max² − ω_min²) = I ω_mid² C_s | Exact, with ω_mid the midpoint |
+| C_s = (ω_max − ω_min)/ω_mid | Coefficient of fluctuation of speed (total spread) |
+| I = ΔE / (ω_mid² C_s) | Sizing |
+| ω(θ) = √(ω_ref² + 2 [E(θ) − E(θ_ref)] / I) | Speed at any angle, exact |
+| ω ≈ ω_ref + [E(θ) − E(θ_ref)] / (I ω_ref) | Linearised, approximate |
+| I > 2 [E(θ_ref) − E_min] / ω_ref² | Completes the cycle |
+
+Common mistakes: a heavier flywheel lowers the fluctuation of energy; "2 %" read as 2 % each way; fastest at the largest torque. Limits of the model: rigid shaft, constant inertia, the torque curve unchanged by the speed change (F7 measures the size: 1.1 %), no friction. A flywheel evens the speed within a cycle; a governor changes the mean speed when the load changes (D11, plan 9). Two recall questions `[New]`: "Why does a flywheel not add power?" "What does a machine need in order to finish a turn from a known speed?" Next: D05, the four-stroke cycle, sized with the same formula.
+
+## 4. Topic-specific GUI and interaction contract
+
+The common shell and tokens apply (master U1 to U7); only differences and content-specific details follow.
+
+| Item | Specification |
+|---|---|
+| Layout and priority | Workspace pattern plot-first (U2): stage = D02's energy plot above the speed plot, one angle axis, with the turning flywheel drawn beside them; instruction above, observation below in a fixed place; essential controls under the plots. Desktop: plots left, readouts and flywheel right. Mobile: plots, readouts, instruction, observation, controls, flywheel, More. Guided shows only the activity's handle; Explore adds the controls of 2.2 (WD-1) |
+| Visualization policy (U7) | `2d-only`: every quantity is a function of one angle; the flywheel drawing is a display of the angle only. No 3D dependency or asset. No Plant visit (DD-6) |
+| Plot 1 (stored energy) | D02's energy plot (D02 4), with the extreme markers carried down to Plot 2 |
+| Plot 2 (speed) | Speed in rev/min against crank angle in degrees (DR5), with the band from ω_min to ω_max shaded and labelled, the midpoint as a dashed line, the time-average speed as a dotted line in More. The linearised curve, when switched on, dashed and labelled "approximate" with a magnified difference inset. In a stall the curve ends at the stall angle with a marker "stops here" and no band. The axis is fixed per activity from the model's extremes over the activity's range, then printed (T1 computes it) |
+| Flywheel drawing | A disc with a mark, turned to the cursor's angle; playback slowed with the badge "Slowed" (master U4); its size does not scale with I (a printed I instead), so no false visual claim is made (DR12) |
+| Accessible alternative | The table of θ, E, ω exact, ω linearised (rad/s and rev/min) in More; the readouts announced on change; all values reachable by keyboard |
+| Playback | 2.8 |
+| Compare | A001 compares immutable runs of two inertias with the changed input named (U5) |
+| Invalid and recovery | The sentences of 2.6; gaps at invalid quantities (U5); the last valid result stays, marked as the previous one; Reset this restores the activity's start |
+
+The energy plot is D02's reusable part and waits on the shared plot contract (D02 5.5-F12).
+
+### 4.1 Evidence and export contract (master E1, E2)
+
+**JSON run backup** (one record per saved run): `topicId` "D03"; `modelId` `d03-flywheel-speed`; `modelVersion`; `schemaVersion`; `contentVersion`; `conventionId` `D-xy-ccw-v1`; `parametersSI` (I, the speed statement, and D02's parameters); `solverConfig` `{ stallScanCells: 36000, rootTolRad: 1e-12, cycleTimeCells: 20000, plotStepDeg: 1 }`; `assumptions` (2.1 row Assumptions); `consumed` (D02's modelId, modelVersion and runId); `runId` (SHA-256 of the canonical snapshot of all of the above, as K02, D01 and D02 propose); the results of 2.5 with each Numeric's status and reason; the learner's prediction and observation text, marked as learner text.
+
+**CSV numerical export** (one row per sample of 2.8, plus the extreme, crossing, stall and cursor rows marked in a `row` column): headers `row,theta_deg,theta_rad,E_J,omega_rad_per_s,omega_rev_per_min,omega_linearised_rad_per_s,flywheel_energy_J,status,reason`. Full numeric precision (shortest round-trip form); UTF-8; RFC 4180 quoting; text cells beginning with =, +, − or @ are prefixed with an apostrophe (spreadsheet-injection protection); a metadata block of `# key,value` lines first repeats `runId`, `modelVersion`, `conventionId`, I, the speed statement, ΔE, ω_max, ω_min, ω_mid, C_s and the cycle time with their statuses. A quantity with no value is an empty cell with its status and reason, never 0.
+
+**Print record:** objective, inputs, the two plots at the cursor, the readouts, the learner's observation, results, assumptions, conclusion.
+
+**Import:** re-validate and re-solve under the current models (D03 and the consumed D02); reject unsupported versions, out-of-domain values and imported results or scores (E1).
+
+## 5. Verification cases and source approval
+
+### 5.1 Fixtures
+
+Every fixture is independent of the eventual model: its numbers come from the two scripts. Speeds in rad/s with rev/min for reading.
+
+| ID | Inputs | Expected | Source lines | Purpose |
+|---|---|---|---|---|
+| D03-F0 | I = 2 kg·m², speeds 9 and 11 rad/s | ΔE 40 J; ω_mid 10 rad/s; C_s 0.2 | d03:L8 to L11; ch:L233 | The starter's hand-check (kept) |
+| D03-F1 | D02 preset (ΔE 424.511068 J), midpoint 300 rev/min, 2 % in total | I 21.505982 kg·m²; 31.101767 to 31.730086 rad/s (297.000 to 303.000 rev/min); ½ I ω_mid² 10612.777 J; above-and-below reading 10.752991; 0.5 I and 2 I give C_s 0.04 and 0.01; what-if table; limit 0.215060 kg·m² | d03:L19 to L45; ch:L237 to L250 | Sizing; A001; P001; P106 |
+| D03-F2a | The sized flywheel, midpoint stated | ω_max 31.730086 at 81.116°, ω_min 31.101767 at 8.884°; linearised within 1.5708e-3 rad/s (0.0050 %); t_c 0.200003786 s; time mean 31.415332 rad/s (−0.0019 %) | d03:L50 to L66; ch:L252 to L262 | Speed curve; A002 |
+| D03-F2b | I = 1.075299 kg·m², midpoint stated | C_s 0.4; 25.132741 to 37.699112 rad/s; linearised within 0.62832 rad/s (2.0000 %); t_c 0.201556631 s; time mean 31.173300 rad/s (−0.7723 %) | d03:L67 to L83; ch:L263 to L273 | P003, P007 |
+| D03-F3 | I = 1.075299 kg·m², 31.415927 rad/s at 0° | Exact 41.877609 / 31.051019 rad/s; linearised 43.619509 / 31.053138 (+4.1595 %, +0.0068 %); C_s 0.296909 about the midpoint 36.464314 | d03:L88 to L95; ch:L277, L278 | P005 |
+| D03-F4 | 60 rev/min at 81.116°, I = 17.204786 kg·m² (0.8 of the limit) | Limit 21.505982 kg·m²; holds 339.6089 J; `event-limited`, `D03.stall` at 162.2474° (time stepping: after 0.4228 s) | d03:L100 to L107; ch:L280 to L283 | Stall; A003; P009 |
+| D03-F4b | 90 rev/min at 81.116°, I = 8 kg·m² (proposed replacement preset, 5.5-F3) | Limit 9.558214 kg·m²; holds 355.306 J; stall at 165.485°; at 0.8 of the limit 162.247° at any speed | d03:L108 to L113 | Breaks the plan's coincidence |
+| D03-F5 | Midpoint 60 rev/min, I = 4.838846 kg·m² | 2 I ω² 382.0600 J < 424.511 J; formula's C_s 2.222, ω_min −0.6981 rad/s; `infeasible`, `D03.no-running-speed` | d03:L118 to L123; ch:L285 | Cannot hold speed |
+| D03-F6 | Rim, 21.506 kg·m², R 0.45 m, 7200 kg/m³, width twice the thickness (optional) | m 106.202 kg; A 5216.9 mm² (51.07 × 102.15 mm); v 14.2785 m/s; σ 1.4679 MPa; 6 MPa allows 28.868 m/s | d03:L128 to L135; ch:L287 to L290 | P011 |
+| D03-F7 | Engine rig of D02-F5, I = 0.05 kg·m², 100 rad/s | Usual: ΔE 28.1527 J, 97.1847 to 102.8153 rad/s, C_s 0.056305; with the moving mass 97.2154 to 102.7846, C_s 0.055693; +1.1002 %; largest m x′² 0.001385 kg·m² | d03:L140 to L149; ch:L293 to L295 | Size of the idealisation (reference-only) |
+| D03-F7b | D05's preset (ΔE 870.870536 J), 4 % in total at 1500 rev/min | I 0.882376 kg·m²; 1470 to 1530 rev/min | d03:L154 to L159; ch:L307, L315 | The result D05 cites |
+| D03-F8 | D02-F3 curve (ΔE 1085.058 J), 240 rev/min, 3 % | I 57.260109 kg·m²; 236.400 to 243.600 rev/min | d03:L174, L175 | P002 |
+| D03-F9 | D02-F2 curve (ΔE 496.951 J), I 6, midpoint 400 rev/min | C_s 0.047205; 42.876554 at 53.729°, 40.899250 at 126.271° | d03:L178 to L181 | P004 |
+| D03-F10 | D02-F13 curve, 200 rev/min at 0°, I 3 | Exact 27.989828 / 20.668842; linearised 29.175000 / 20.670649; +4.2343 % | d03:L184 to L187 | P006 |
+| D03-F11 | D02 preset, I 2, midpoint 300 rev/min | C_s 0.215060; 28.037775 to 34.794078; t_c 0.200441228 s; time mean 31.346771 (−0.2201 %) | d03:L190 to L195 | P008 |
+| D03-F12 | D02-F2 curve, 100 rev/min at 53.729°, I 6 | Limit 9.063294 kg·m²; holds 328.987 J; stall at 97.4628° | d03:L198 to L201 | P010 |
+| D03-F13 | Rim, 10 kg·m², R 0.3 m, 7850 kg/m³, 500 rev/min (optional) | 111.111 kg; 7509.08 mm² (61.27 × 122.55 mm); 15.708 m/s; 1.9369 MPa | d03:L204 to L208 | P012 |
+| D03-F14 | ΔE 496.951 J, I 8, 450 rev/min | C_s 0.027973; rev/min slip 0.000307 | d03:L211, L212 | P101 |
+| D03-F15 | ΔE 1085.058 J, ±1.5 % about 360 rev/min | 25.448937 kg·m²; slip 50.897874 | d03:L215, L216 | P102 |
+| D03-F16 | ΔE 534.344 J, I 4, 250 rev/min | C_s 0.194905; 28.731244 at 161.414°, 23.628633 at 18.586° | d03:L219 to L221 | P103 |
+| D03-F17 | D02-F12 curve | Fastest at 90°, slowest at 199.471°; largest net torque at 38.95° | d03:L224 to L226 | P104 |
+| D03-F18 | D02-F2 curve, 30 rad/s at 0°, I 2 | Exact top 33.443615; linearised 33.641256 (+0.5910 %); bottom 24.930396 | d03:L229 to L232 | P105 |
+| D03-F19 | D02-F3 curve, 120 rev/min at 166.875°, I 10 | Limit 13.742426; holds 789.568 J; stall at 300.265° | d03:L235 to L238 | P107 |
+| D03-F20 | D02 preset, midpoint 150 rev/min | Lightest 0.860239 kg·m²; slip 1.720479 | d03:L241, L242 | P108 |
+
+Model tests compare at rtol 1e-9 for speeds and inertias, 1e-8 for cycle time and time-mean speed, 1e-6 rad for stall angles (plan 6.3 heading 8).
+
+### 5.2 Reference execution, properties and browser scenarios
+
+**Executed (22 December 2026, Python 3.11, `py -3.11 -B`):** `reference/d03_reference.py --write` then `--check`: "output file identical", exit 0; two `--write` runs give byte-identical files. Every quantity by two routes written separately in the script: the midpoint identity against bisection of the band on the definition of the midpoint; the energy balance against fourth-order Runge-Kutta time stepping (whole curve, end speed, cycle time, stall angle); the no-running limit in closed form against bisection on C_s = 2; Simpson's rule of dθ/ω against time stepping; the engine with its moving mass by the energy equation against Runge-Kutta in angle; the hoop stress against a half-rim force balance by quadrature; D02's fluctuation (recomputed here) by crossings against a direct search. No route pair differs beyond its tolerance (d03:L378); the largest disagreement for each quantity is listed (d03:L342 to L376); the largest, 2.1e-9 for the smallest inertia found by scanning for a stall, is within its stated 1e-7 (d03:L357). 85 of 85 chapter values cited print the same digits (d03:L332); three notes are not discrepancies (d03:L334 to L337; 5.4).
+
+**Not executed:** any application model, unit, content, browser, accessibility or export test (none exists); `npm ci`, `npm test` and builds (not run, by instruction); a cycle time on a straight-line curve (5.5-F6). No independent review of the script (FD-14).
+
+**Property tests (for T2):** ΔE = ½ I (ω_max² − ω_min²) = I ω_mid² C_s; ω_max and ω_min at D02's extreme angles; C_s × I constant at a fixed ω_mid; C_s × ω_mid² constant at a fixed I; the linearised curve meets the exact one at both extremes for the midpoint statement; time mean ≤ midpoint; with a speed at an angle, the curve is unchanged by a whole cycle; stall angle at 0.8 I_min from the fastest point independent of ω_ref; the speed at the end of a full cycle equals the start.
+
+**Browser scenarios (for T2):** the initial paused preset of 3.3; A001 to A003 with their observations; a flywheel below the limit shows the 2.6 sentence and ends the curve at the stall; switching the linearised curve; export JSON and CSV and re-import; hidden tab pauses Play; mobile order; reduced motion; keyboard reach of every readout.
+
+### 5.3 Objective → activity → assessment → fixture traceability
+
+| Objective | Concepts | Activity | Solved | Assessment | Fixtures |
+|---|---|---|---|---|---|
+| O1 | C1, C2, C3 | A001 | P001, P002 | P101, P102 | F0, F1, F8, F14, F15 |
+| O2 | C4 | A002 | P003, P004 | P103, P104 | F2a, F2b, F9, F16, F17 |
+| O3 | C5 | A002 | P005 to P008 | P105, P106 | F1, F2a, F2b, F3, F7, F10, F11, F18 |
+| O4 | C6 | A003 | P009, P010 | P107, P108 | F4, F4b, F5, F12, F19, F20 |
+| Optional | C7 | — | P011, P012 | — | F6, F13 |
+
+### 5.4 Source answer discrepancies and rights
+
+No source answers exist (1.4). Repository values: every chapter value cited agrees to its printed digits (d03:L332). Three notes (d03:L335 to L337): (a) the chapter prints the angle of the largest exact-minus-linearised difference as 224.9° (ch:L255); the preset repeats every half turn, so it occurs at 44.89° too (d03:L60), and this file names both; (b) the smallest inertia of the stall case (ch:L281) equals the sized inertia of F1 by a coincidence of the chosen speeds (plan 6.3 heading 5; 5.5-F3); (c) the chapter's "+1.100 % of the coefficient" (ch:L294) is the usual coefficient's excess over the with-mass one, relative to the with-mass one (d03:L148). Rights: all numbers newly authored; no figure or text from outside the repository.
+
+### 5.5 Findings
+
+Recorded, not fixed: each needs the owner or the plan's author.
+
+| ID | Finding | Affects |
+|---|---|---|
+| 5.5-F1 | The D01 to D06 plan gives D03 Guided and Explore controls (plan 6.3 heading 6); the D07 to D12 part uses one mode (D01 5.5-F1). No chapter SSOT chooses one rule for the family | WD-1 (open); 2.2, 3.3, 4 |
+| 5.5-F2 | D02 finding F15 taken up: plan 6.3 heading 8 has D03 integrate the cycle time "by Simpson's rule on D02's grid", but D02Run declares no grid (D02 2.7). Proposed **candidate edge**, D02 not edited: D02Run exposes `breakpointsRad[]` (corners and crossings), and D03 builds its own grid with them as nodes. Neither D02 nor D03 is changed until the owner accepts it | 2.1, 2.3, 2.4.10, 2.8 |
+| 5.5-F3 | The plan notes that the sized inertia of group A and the smallest inertia of group C are the same number, 21.505982 kg·m² (d03:L28, L103), and asks that one preset change at T1. This file proposes F4b for group C: 90 rev/min and 8 kg·m² (limit 9.558214, stall at 165.485°, d03:L110 to L112). It also finds that at 0.8 of the limit the stall angle is 162.247° whatever the speed (d03:L113), so the plan's "0.8 of the limit" teaches the ratio, not the speed | WD-4; 3.3 A003 |
+| 5.5-F4 | The plan's `smallestInertiaToCompleteCycleKgM2` is one plain number for two different limits: ΔE/(2ω_mid²) for a midpoint statement and 2[E(θ_ref) − E_min]/ω_ref² for a speed at an angle. Renamed `smallestInertiaKgM2` here, defined per statement | 2.5 |
+| 5.5-F5 | D02's `'areas'` kind gives only the swing of energy, not E(θ); the speed curve, the at-angle statement and the cycle time cannot be found from it. The plan does not say | 2.2, 2.6 |
+| 5.5-F6 | For a straight-line curve E(θ) is piecewise quadratic and 1/ω has a kink at each corner; Simpson's rule loses order across a corner unless the corners are nodes (as D02 2.8 shows for E). No straight-line cycle time has been computed; a fixture is needed at T1 | 2.8, 5.2 |
+| 5.5-F7 | The plan's limiting states say "coefficient 2 or more" for no running speed; at exactly the limit the lowest speed is zero. This file treats equality as `infeasible` (midpoint) and `event-limited` (at an angle) | WD-3; 2.6 |
+| 5.5-F8 | FD-9 (coefficient as total spread; midpoint mean speed) is open; the whole sizing rests on it. Plan 3 also suggests naming the "coefficient of steadiness" (1/C_s) once | 2.4.3, 2.4.5, 3.7 |
+| 5.5-F9 | The plan's D03Run lists `cycleTimeS` and `timeMeanSpeedRadS` as Numeric; in a stall they have no value, which the plan does not say | 2.5, 2.6 |
+| 5.5-F10 | The plan's rim fixture (51.07 mm × 102.15 mm) assumes a width twice the thickness without saying so; the shape is an input here. FD-8 also asks what share of the inertia the rim holds | 2.2, 2.4.12, P011 |
+| 5.5-F11 | Plan 6.3 heading 6 makes "how the speed is stated" an Explore control, but group C (A003) needs the at-angle statement in Guided mode. Here A003's preset sets it | 2.2, 3.3 |
+| 5.5-F12 | D06's press cycle on the flywheel shaft is 3240° (ch:L391). D02's harmonic kind allows a cycle angle up to 8π only (D02 2.2). If D06 or D03 needs a harmonic curve over a longer cycle, D02's limit must change. D02 not edited | 2.7 |
+| 5.5-F13 | D05's draft (branch `claude/content-d05`) says D03's specification "was not read" and consumes the plan's `inertiaFor`. D03 offers that helper with the same formula and midpoint convention, and reproduces D05's 0.882376 kg·m² (d03:L158); D05's 2.3 can drop the caveat once both are reviewed | 2.7 |
+| 5.5-F14 | The plan's D03 initial state rounds the band to 296.77 to 303.23 rev/min; the model gives 296.7741 to 303.2259 (d03:L40). Not a discrepancy; the learner text reads the model | 3.3 |
+| 5.5-F15 | The plan lists 9 fixtures; the objectives, solved problems and assessment need 15 more cases (F4b, F7b, F8 to F20). Their numbers are new and unreviewed | 5.1; FD-14 |
+
+## 6. Implementation and readiness
+
+Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, consuming D02 through its declared API only), `Lab.tsx`, original figures D03-FIG1 to D03-FIG5 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests.
+
+| Gate | Status | Evidence / blocker |
+|---|---|---|
+| Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. Numbers computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation or the scripts (FD-14) |
+| Source/rights and faculty content review | BLOCKED | No source opened (1.4, X-3, FD-1); FD-5, FD-8, FD-9, FD-13; every `[Memory]` statement |
+| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
+| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
+| Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
+| Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on the D02 draft and on 5.5-F2 |
+
+Record of this revision: baseline `8a9f556`, branch `claude/content-d03` cut from the D02 draft head `f9bfdb7`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D03.
+
+## 7. Working decisions awaiting the owner
+
+The chapter plan's owner decisions DD-1 to DD-12 are undecided. On the owner's direction of 22 December 2026 this file proceeds on the plan's recommendation for each one it relies on, to be ratified afterwards. Each line says where the decision is used, so that reversing it is a local edit.
+
+| Decision | Recommendation relied on | Where used here | To reverse |
+|---|---|---|---|
+| DD-1 Chapter placement | Keep `chapters/CH06-dynamics/`; decide the split later | Header, 1.1 | Change the path in the header and 1.1 |
+| DD-2 Queue and teaching order | Follow the master queue (D03 after D02); teaching order D01, D02, D03, D05, D04, D06 | 1.3 Transfer, 3.7 Next | Change the next-topic link |
+| DD-3 Speed-free exports; rest | Not used by D03 | — | — |
+| DD-4 Limits | Keep every engine case inside the M04 limits | F7 | — |
+| DD-5 Clockwise | Refuse | 1.2, 2.1 | Add a mirrored convention |
+| DD-6 Plant visit | None now | 4, 6 | Add a station section |
+| DD-7 Failure value | A failed quantity inside a run, never zero; `infeasible` for no running speed, `event-limited` for a stall, as the plan proposes | 2.1, 2.5, 2.6, F4, F5 | Rename the statuses in 2.6 and the fixtures |
+| DD-8 Build waits for the K run contract | Yes for T2; T1 need not wait | 6 | — |
+| DD-9 Private prototype | Ignore until supplied | — | Review under master L4 |
+| DD-10 Force arrow kind | Not used by D03 | — | — |
+| DD-11 Chapter SSOT | After faculty have seen the plan's sections 3 and 4 | Header | Move shared rules to a chapter SSOT |
+| DD-12 Five-student test | Applies | 1.1 Duration | Remove the measured-duration line |
+| WD-1 Modes `[New]`, **open** | Guided and Explore (master default; plan 6.3) rather than the D07 to D12 part's one mode (5.5-F1). Kept open: to be settled for the whole family | 2.2 Controls, 3.3, 4 | Rewrite 3.3 for one mode with an optional unmarked guess |
+| WD-2 Cycle-time grid `[New]` | Simpson's rule on 20000 cells with D02's crossings as nodes, and D02's corners once the candidate edge of 5.5-F2 exists | 2.1, 2.3, 2.8 | Use D02's own grid if D02 declares one |
+| WD-3 At the limit `[New]` | Equality counts as failing: `infeasible` (midpoint), `event-limited` (at an angle) | 2.6 | Treat equality as a running case with a zero lowest speed |
+| WD-4 Group C preset `[New]` | Replace the plan's 60 rev/min and 0.8 of the limit by F4b (90 rev/min, 8 kg·m²) | 3.3 A003, 5.1 | Keep the plan's preset and change group A instead |
+| WD-5 Rim optional `[New]` | P011, P012 and E14 offered as optional, without objective or assessment, until FD-8 | 1.2, 2.4.12, 3.4 | Remove them, or add an objective and two items |
+| WD-6 Ledger upstream `[New]` | Sizing only; speed curve `unsupported` for D02's `'areas'` kind | 2.2, 2.6 | — |
+
+Faculty items the file relies on with the plan's proposal: FD-5 (0.5 %), FD-8 (rim optional, WD-5), FD-9 (total spread; midpoint mean speed), FD-13 (symbols I, ω, C_s, E, ΔE), FD-14 (independent review). Proposals of this file that are not plan decisions and await faculty or the owner: the new codes, limits and sentences (2.2, 2.6); the extra outputs (2.5); the playback and plot rules (2.8, 4); the CSV columns (4.1); fixtures F4b, F7b and F8 to F20 (5.1); the assessment items and wording (3.5); the atol values (3.6).
+
+## Change log
+
+**Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 0.1 section 6.3, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (own inertia and speed, consume energy; prerequisite D02; E = ½ I ω², ω = √(ω_ref² + 2ΔE/I), exact fluctuation ½ I (ω_max² − ω_min²); "stall/negative radicand; midpoint versus time mean, approximation", now 2.4.8, 2.4.10 and 2.6) and its hand-check as fixture D03-F0. Added: `reference/d03_reference.py` and its output.
