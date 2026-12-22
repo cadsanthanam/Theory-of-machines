@@ -680,7 +680,7 @@ f0 = case("Starter: U = 0.1 kg m at z = 0.5 m, angle 0; planes 0 and 1 m; radius
 out("starter stated: -0.05 kg m in each plane; recomputed C_L, C_M x (kg m)", f"{full(f0['lx'])}, {full(f0['mx'])}")
 out("imaginary parts", f"{f0['ly']:.1e}, {f0['my']:.1e}")
 
-head("3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D08-F10 to D08-F21)")
+head("3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D08-F10 to D08-F19)")
 # F10 coincident correction planes
 out("F10 planes L = M = 400 mm: determinant (z_M - z_L)", f"{0.4 - 0.4} -> singular (no pair exists)")
 out("F10 comp route returns", "no solution" if comp_corrections(PRESET, 0.4, 0.4, 0.4) is None else "a value")
@@ -701,22 +701,22 @@ FULL = [(0.4, 0.150, 60.0, 0.200), (0.6, 0.100, 240.0, 0.200)]
 r14 = case("F14 already balanced: equal m r opposite in one plane", FULL, 0.0, 0.6, 0.1, 0.1, (0.0, 0.6), 1500.0)
 # F15 three equal arrows in three planes: balanced at rest only (P2-like) handled in P008
 # F16 bearings coincide
-out("F16 bearings A = B = 300 mm", "gap 0 -> bearing loads singular; corrections still found")
+out("F15 bearings A = B = 300 mm", "gap 0 -> bearing loads singular; corrections still found")
 # F17 order independence
 worst = 0.0
 for perm in itertools.permutations(PRESET):
     pr = case("perm", list(perm), P_ZL, P_ZM, P_RC, P_RC, quiet=True)
     worst = max(worst, math.hypot(pr["lx"] - p["lx"], pr["ly"] - p["ly"]) + math.hypot(pr["mx"] - p["mx"], pr["my"] - p["my"]))
 note("D08 order of the masses", "comp, comp", worst, 0.0, scale_sc(PRESET, P_ZL, P_ZM))
-out("F17 six orders of the preset: largest change of C_L + C_M (kg m)", f"{worst:.1e}")
+out("F16 six orders of the preset: largest change of C_L + C_M (kg m)", f"{worst:.1e}")
 # F18 at rest
-out("F18 preset at omega = 0: bearing loads N", ", ".join(full(abs(v)) for v in lever_bearings(PRESET, 0.0, 0.8, 0.0)))
+out("F17 preset at omega = 0: bearing loads N", ", ".join(full(abs(v)) for v in lever_bearings(PRESET, 0.0, 0.8, 0.0)))
 # F19 corrections independent of speed; F20 upper domain
 BIG = PRESET + [(100.0, 2.0, 359.9, 3.0)]
-r20 = case("F20 upper domain: preset plus 100 kg at 2 m, 359.9 deg, z 3 m", BIG, -3.0, 3.0, 2.0, 2.0, quiet=True)
-out("F20 masses L, M kg (full)", f"{full(r20['mL'])}, {full(r20['mM'])}")
+r20 = case("F18 upper domain: preset plus 100 kg at 2 m, 359.9 deg, z 3 m", BIG, -3.0, 3.0, 2.0, 2.0, quiet=True)
+out("F18 masses L, M kg (full)", f"{full(r20['mL'])}, {full(r20['mM'])}")
 # F21 a mass outside the planes contributes with a negative share
-out("F21 lever shares of a mass at z = -100 mm, planes 0 and 500 mm: L, M", f"{full((0.5 - (-0.1)) / 0.5)}, {full((-0.1 - 0.0) / 0.5)}")
+out("F19 lever shares of a mass at z = -100 mm, planes 0 and 500 mm: L, M", f"{full((0.5 - (-0.1)) / 0.5)}, {full((-0.1 - 0.0) / 0.5)}")
 
 head("4. SOLVED PROBLEMS (fixtures D08-F24 to D08-F31)")
 P001 = [(2.0, 0.120, 0.0, 0.150), (1.5, 0.100, 90.0, 0.300), (1.8, 0.080, 200.0, 0.450), (1.0, 0.140, 300.0, 0.600)]
@@ -901,3 +901,52 @@ for ln, txt, val in CH:
     same += ok
     out(f"chapter line {ln}: cited {txt}", f"recomputed {got}" + ("" if ok else "   <-- DIFFERS"))
 out("cited chapter values printing the same digits", f"{same} of {len(CH)}")
+
+
+head("10. QUERY OF THE PRESET RUN AT ROTOR ANGLES (fixture D08-F41)")
+print("  Forces of the shaft on its bearings, total force and the couple vector of the rotating pulls")
+print("  about the axis point in plane L (N m; the couple vector is the couple phasor turned a quarter")
+print("  turn ahead, plan rule YQ5), at 900 rev/min. Route lever (phasors turned by phi) against")
+print("  route samples (3D forces at the rotor angle, cross products about bearing A and about L).")
+
+
+def at_angle(ms, zA, zB, zref, w, ph):
+    gap = zB - zA
+    fx = fy = mx = my = cx = cy = 0.0
+    for m, r, t, z in ms:
+        a = t * RAD + ph
+        f = (m * r * w * w * math.cos(a), m * r * w * w * math.sin(a), 0.0)
+        c = cross((r * math.cos(a), r * math.sin(a), z - zA), f)
+        d = cross((r * math.cos(a), r * math.sin(a), z - zref), f)
+        fx += f[0]
+        fy += f[1]
+        mx += c[0]
+        my += c[1]
+        cx += d[0]
+        cy += d[1]
+    rb = complex(-my / gap, mx / gap)
+    ra = complex(-fx, -fy) - rb
+    return -ra, -rb, complex(fx, fy), complex(cx, cy)
+
+
+fa0, fb0 = lever_bearings(PRESET, 0.0, 0.8, W900)
+u0 = complex(p["ux"], p["uy"]) * W900 ** 2
+c0 = 1j * complex(p["cx"], p["cy"]) * W900 ** 2
+for deg in (0.0, 90.0, 360.0):
+    ph = 0.0 if deg == 360.0 else deg * RAD      # the seam rule: 2 pi is reduced to 0
+    turn = cmath.rect(1.0, ph)
+    la, lb, lf, lc = fa0 * turn, fb0 * turn, u0 * turn, c0 * turn
+    sa, sb, sfv, scv = at_angle(PRESET, 0.0, 0.8, P_ZL, W900, deg * RAD)
+    note("D08 query bearing forces", "lever, samples", abs(la - sa) + abs(lb - sb), 0.0, W900 ** 2 * p["S"])
+    note("D08 query couple vector", "lever, samples", abs(lc - scv), 0.0, W900 ** 2 * scale_sz(PRESET, P_ZL))
+    note("D08 query total force", "lever, samples", abs(lf - sfv), 0.0, W900 ** 2 * p["S"])
+    out(f"phi = {s6(deg)} deg: bearing A Fx, Fy N (full)", f"{full(la.real)}, {full(la.imag)}")
+    out(f"phi = {s6(deg)} deg: bearing B Fx, Fy N (full)", f"{full(lb.real)}, {full(lb.imag)}")
+    out(f"phi = {s6(deg)} deg: total force Fx, Fy N (full)", f"{full(lf.real)}, {full(lf.imag)}")
+    out(f"phi = {s6(deg)} deg: couple vector about L, Mx, My N m (full)", f"{full(lc.real)}, {full(lc.imag)}")
+    if deg == 360.0:
+        out("seam: direct evaluation at 2 pi differs from phi = 0 by, N", f"{abs(sa - fa0) + abs(sb - fb0):.1e}")
+out("size of the couple vector N m (full); omega^2 |U_z|", f"{full(abs(c0))}; {full(W900 ** 2 * p['Uz'])}")
+out("angle of the couple vector minus angle of U_z (deg)", s6(wrap_deg(math.degrees(cmath.phase(c0)) - p["Uzang"])))
+worst = max(v for k, (r, v) in DIFF.items() if k.startswith("D08 query"))
+out("largest disagreement of the query, lever against samples", f"{worst:.1e}")

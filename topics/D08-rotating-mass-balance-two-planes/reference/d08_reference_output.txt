@@ -163,7 +163,7 @@ Starter: U = 0.1 kg m at z = 0.5 m, angle 0; planes 0 and 1 m; radius 1 m (C rea
   imaginary parts                                              -0.0e+00, 0.0e+00
 
 ------------------------------------------------------------------------------
-3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D08-F10 to D08-F21)
+3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D08-F10 to D08-F19)
 ------------------------------------------------------------------------------
   F10 planes L = M = 400 mm: determinant (z_M - z_L)           0.0 -> singular (no pair exists)
   F10 comp route returns                                       no solution
@@ -232,11 +232,11 @@ F14 already balanced: equal m r opposite in one plane
   largest bearing load after both corrections N (samples)      1.3e-12
   shaking couple omega^2 |U_z| N m (full; 6 s.f.)              9.570949220603099e-14; 9.57095e-14
 
-  F16 bearings A = B = 300 mm                                  gap 0 -> bearing loads singular; corrections still found
-  F17 six orders of the preset: largest change of C_L + C_M (kg m) 0.0e+00
-  F18 preset at omega = 0: bearing loads N                     0.0, 0.0
-  F20 masses L, M kg (full)                                    0.006791611773453794, 100.00269501828213
-  F21 lever shares of a mass at z = -100 mm, planes 0 and 500 mm: L, M 1.2, -0.2
+  F15 bearings A = B = 300 mm                                  gap 0 -> bearing loads singular; corrections still found
+  F16 six orders of the preset: largest change of C_L + C_M (kg m) 0.0e+00
+  F17 preset at omega = 0: bearing loads N                     0.0, 0.0
+  F18 masses L, M kg (full)                                    0.006791611773453794, 100.00269501828213
+  F19 lever shares of a mass at z = -100 mm, planes 0 and 500 mm: L, M 1.2, -0.2
 
 ------------------------------------------------------------------------------
 4. SOLVED PROBLEMS (fixtures D08-F24 to D08-F31)
@@ -780,10 +780,10 @@ P108 the same pair, planes 250 and 350 mm, radius 100 mm
   bearing loads after correction               lever, samples     13 cases; worst 6.1e-16 (P105)
   bearing loads at a new speed                 lever, ratio        1 cases; worst 0.0e+00 (property)
   correction in L                              comp, lever        29 cases; worst 1.4e-16 (F13)
-  correction in M                              comp, lever        29 cases; worst 2.8e-16 (F20)
+  correction in M                              comp, lever        29 cases; worst 2.8e-16 (F18)
   corrections, any reference plane             refL, refz          1 cases; worst 1.4e-16 (property)
   corrections, reference plane                 refL, refM         29 cases; worst 2.8e-16 (F13)
-  couple phasor                                comp, cplx         29 cases; worst 9.5e-17 (F20)
+  couple phasor                                comp, cplx         29 cases; worst 9.5e-17 (F18)
   couple phasor moved to another plane         comp, shift rule    1 cases; worst 2.9e-17 (property)
   force phasor                                 comp, cplx         29 cases; worst 5.0e-17 (P007)
   order of the masses                          comp, comp          1 cases; worst 0.0e+00 (property)
@@ -862,3 +862,27 @@ P108 the same pair, planes 250 and 350 mm, radius 100 mm
   chapter line 475: cited -0.05                                recomputed -0.05
   chapter line 475: cited -0.05                                recomputed -0.05
   cited chapter values printing the same digits                67 of 67
+
+------------------------------------------------------------------------------
+10. QUERY OF THE PRESET RUN AT ROTOR ANGLES (fixture D08-F41)
+------------------------------------------------------------------------------
+  Forces of the shaft on its bearings, total force and the couple vector of the rotating pulls
+  about the axis point in plane L (N m; the couple vector is the couple phasor turned a quarter
+  turn ahead, plan rule YQ5), at 900 rev/min. Route lever (phasors turned by phi) against
+  route samples (3D forces at the rotor angle, cross products about bearing A and about L).
+  phi = 0 deg: bearing A Fx, Fy N (full)                       441.81734283946315, 211.14706988283407
+  phi = 0 deg: bearing B Fx, Fy N (full)                       -273.4238844580865, -289.6702291092745
+  phi = 0 deg: total force Fx, Fy N (full)                     168.39345838137658, -78.52315922644073
+  phi = 0 deg: couple vector about L, Mx, My N m (full)        223.8838673647757, -235.5784534046069
+  phi = 90 deg: bearing A Fx, Fy N (full)                      -211.14706988283405, 441.81734283946315
+  phi = 90 deg: bearing B Fx, Fy N (full)                      289.6702291092745, -273.4238844580865
+  phi = 90 deg: total force Fx, Fy N (full)                    78.52315922644074, 168.39345838137658
+  phi = 90 deg: couple vector about L, Mx, My N m (full)       235.5784534046069, 223.88386736477568
+  phi = 360 deg: bearing A Fx, Fy N (full)                     441.81734283946315, 211.14706988283407
+  phi = 360 deg: bearing B Fx, Fy N (full)                     -273.4238844580865, -289.6702291092745
+  phi = 360 deg: total force Fx, Fy N (full)                   168.39345838137658, -78.52315922644073
+  phi = 360 deg: couple vector about L, Mx, My N m (full)      223.8838673647757, -235.5784534046069
+  seam: direct evaluation at 2 pi differs from phi = 0 by, N   3.0e-13
+  size of the couple vector N m (full); omega^2 |U_z|          324.9941442160382; 324.9941442160382
+  angle of the couple vector minus angle of U_z (deg)          90
+  largest disagreement of the query, lever against samples     2.5e-16
