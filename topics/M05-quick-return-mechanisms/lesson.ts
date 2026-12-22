@@ -4,7 +4,7 @@
 // tests/content.test.ts checks the sentences below against the independent reference.
 // Term (draft proposal, faculty item F-2 of the Chapter 1 audit is open): the learner reads "time ratio", defined as
 // cutting time divided by return time, as in the Experiment. "Quick-return ratio" is named once in Concepts and once in the Recap glossary.
-import { example, n } from './content';
+import { example, n, speedSum } from './content';
 
 const e = example, s = e.shaper;
 const alpha = n(e.alpha, 1), cut = n(e.cut, 1), back = n(e.back, 1), turn = n(e.turn, 2), cutTime = n(e.cutTime, 2), backTime = n(e.backTime, 2), ratio = n(e.ratio, 2), stroke = n(e.stroke, 1);
@@ -34,7 +34,8 @@ export const concepts: readonly Concept[] = [
     body: [
       'The crank CB turns about the fixed pivot C. Its pin B carries a block that slides in the slot of the lever.',
       'The slotted lever swings about the fixed pivot O. It cannot turn all the way round.',
-      'The pin P is fixed on the lever. The rod PR joins the lever to the ram, and the ram slides along a straight rail.',
+      'The pin P is fixed on the lever. It stands beside the slot, so the block can slide past it.',
+      'The rod PR joins the pin P to the ram, and the ram slides along a straight rail.',
       'The distance OP stays the same. The distance OB does not, because the block slides along the slot as the crank turns.',
     ],
     formula: 'd = OC   ·   r = CB   ·   L = OP',
@@ -59,7 +60,7 @@ export const concepts: readonly Concept[] = [
       'The long arc is on the side away from O. The crank turns through 180° + 2α along it while the tool cuts.',
       'The short arc is on the side nearest to O. The crank turns through 180° − 2α along it while the tool returns.',
       'The two angles always add up to one full turn, 360°.',
-      'In this topic the crank turns counter-clockwise and the tool cuts while the ram moves left. If the crank turned the other way, the slow stroke would be the one to the right.',
+      'In this topic the crank turns anticlockwise and the tool cuts while the ram moves left. If the crank turned the other way, the slow stroke would be the one to the right.',
     ],
     formula: 'cutting angle = 180° + 2α   ·   return angle = 180° − 2α',
     example: `With α = ${alpha}° the crank turns ${cut}° during the cut and ${back}° during the return.`,
@@ -81,14 +82,15 @@ export const concepts: readonly Concept[] = [
     gist: 'The ram travels the same distance each way, so the shorter time means a higher average speed.',
     body: [
       'The stroke S is the distance between the two ends of the ram\'s travel.',
-      'The rail is at right angles to the line OC. So the two end positions of the lever are mirror images, with the pin P at the same height in both.',
-      'Between them P moves 2 × L × sin α sideways, and the ram moves just as far. So the stroke is S = 2 × L × r / d.',
+      'The two end positions of the lever are mirror images about the line OC. So the pin P is equally far along OC in both.',
+      'Between them P moves 2 × L × sin α sideways, at right angles to OC.',
+      'The rail is at right angles to the line OC too, so the ram moves just as far. The stroke is S = 2 × L × r / d.',
       'This needs a rod long enough to keep the ram moving one way between its two ends. Then the height of the rail and the length of the rod do not change the stroke.',
       'Average speed is the stroke divided by the time. The return is not shorter. It is faster.',
       'The ram does not move at one speed. It stops for an instant at each end and is fastest near the middle.',
     ],
     formula: 'S = 2 L r / d   ·   average speed = S / time',
-    example: `With L = ${s.L} mm the stroke is 2 × ${s.L} × ${s.r} / ${s.d} = ${stroke} mm. The average speed is ${n(e.cutSpeed, 0)} mm/s on the cut and ${n(e.backSpeed, 0)} mm/s on the return.`,
+    example: `With L = ${s.L} mm the stroke is 2 × ${s.L} × ${s.r} / ${s.d} = ${stroke} mm. The average speed is ${speedSum(e, 'cut')} mm/s on the cut and ${speedSum(e, 'back')} mm/s on the return.`,
   },
   {
     title: 'Choose the crank for a time ratio',
@@ -96,7 +98,7 @@ export const concepts: readonly Concept[] = [
     body: [
       'Call the time ratio you want Q. Turning the formula around gives α = 90° × (Q − 1) / (Q + 1).',
       'Then the crank radius is r = d × sin α.',
-      'A longer crank gives a bigger α. That means a bigger time ratio and a longer stroke.',
+      'With the other lengths unchanged, a longer crank gives a bigger α. That means a bigger time ratio and a longer stroke.',
       'The crank must stay shorter than the distance d between the fixed pivots. Otherwise the lever would not swing back and forth.',
     ],
     formula: 'α = 90° × (Q − 1) / (Q + 1)   ·   r = d sin α',

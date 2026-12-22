@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const TAU = 2 * Math.PI;
 const DEG = 180 / Math.PI;
 
-/** Ram position and its derivative with respect to the crank angle. Lengths in mm, theta in rad, counter-clockwise from +x at C. */
+/** Ram position and its derivative with respect to the crank angle. Lengths in mm, theta in rad, anticlockwise from +x at C. */
 function ram(c, theta) {
   const bx = c.r * Math.cos(theta), by = c.d + c.r * Math.sin(theta); // crank pin B; O is the origin, C is d above it
   const dbx = -c.r * Math.sin(theta), dby = c.r * Math.cos(theta);
@@ -105,10 +105,10 @@ export function buildReference() {
   const experiment = { d: 200, r: 100, L: 180, rod: 270, rpm: 30 };
   const P011 = forward(experiment);
   const P012 = forward({ d: 250, r: 90, L: 220, rod: 330, rpm: 40 });
-  const P018 = forward({ d: 220, r: 154, L: 160, rod: 280, rpm: 60 });
+  const P018 = forward({ d: 220, r: 154, L: 160, rod: 280, rpm: 75 });
   // Design cases: the time ratio Q is given and the crank radius is wanted.
   const P013 = design({ d: 240, L: 200, rod: 300, rpm: 45, Q: 1.5 });
-  const P014 = design({ d: 180, L: 150, rod: 300, rpm: 20, Q: 3 });
+  const P014 = design({ d: 190, L: 150, rod: 300, rpm: 20, Q: 2.2 });
   const P020 = design({ d: 230, L: 250, rod: 400, rpm: 48, Q: 2.6 });
   // P016: the cutting angle is given, so only arithmetic on a steady turn is needed.
   const p016 = { rpm: 50, cutAngleDeg: 225 };

@@ -20,7 +20,7 @@
 .try-shaper .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-shaper .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:6% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -30,7 +30,7 @@
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:6% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-shaper .plant-panel-bar,.try-shaper .plant-reopen{display:none}
 .shaper-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:shaper/inline-size}
@@ -80,5 +80,11 @@
 @media(forced-colors:active){.shaper-lesson .lrn-option input[type=radio]{appearance:auto;background:none}}
 .shaper-lesson .lrn-option{gap:2px;cursor:pointer}
 .shaper-table:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-/* This topic has no drawing tasks, so the shared line that counts checked drawings (always 0/0 here) is not shown. */
-.shaper-lesson [data-testid=lrn-parts]{display:none}
+.shaper-rule{max-width:900px;margin:0 auto 12px;font-size:14px;line-height:21px;color:var(--muted)}
+/* ---- Plant visit: the teaching loop (chapter SSOT PV15): question, optional guess, equation on request, learned line ---- */
+.try-shaper .shaper-question{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.try-shaper .shaper-guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.try-shaper .shaper-guess button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
+.try-shaper .shaper-progress{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:600}
+.try-shaper .shaper-equation{margin:0 0 8px}.try-shaper .shaper-equation>summary{padding:11px 0;cursor:pointer;font-size:14px;line-height:22px;font-weight:600}.try-shaper .shaper-equation p{margin:0 0 6px;font-size:15px;line-height:22px}
+.try-shaper .shaper-learned{margin:6px 0 8px;padding:10px 14px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:15px;line-height:22px}
+.try-shaper .shaper-learned small{display:block;margin-top:2px;color:var(--muted);font-size:12px}

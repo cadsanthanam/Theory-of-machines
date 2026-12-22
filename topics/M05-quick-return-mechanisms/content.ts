@@ -4,7 +4,7 @@
 // tests/content.test.ts compares each one with tests/content-reference.json, which tests/content-reference.mjs computes without the model.
 // The numbers are newly authored for this topic (audit plan D.7, rights item OI-14); the first worked example is the shaper of the Experiment.
 // A printed line can be retraced: a learner who works from the numbers shown reaches the result shown (tests/content.test.ts).
-// Convention as in the Experiment (topic SSOT 2A, 2C): the crank turns counter-clockwise and the tool cuts while the ram moves left.
+// Convention as in the Experiment (topic SSOT 2A, 2C): the crank turns anticlockwise and the tool cuts while the ram moves left.
 import { cslRun, crankRadiusForRatio } from './model';
 import type { Problem } from '../../src/shared/learning/types';
 import { RPM, choice, item, num } from '../../src/shared/learning/authoring';
@@ -44,32 +44,43 @@ export const alphaText = (a: Answers): string => {
   }
   return n(a.alpha, 3);
 };
-const ANGLE = { abs: 0.5 }; // an angle is accepted within half a degree
+// Marking rule (working decision C1-34, provisional until faculty ratify): angles within 0.5 degrees, lengths within 0.5 percent, times and the ratio within the shared 2 percent.
+// Half of the last printed digit is accepted everywhere (src/shared/learning/grade.ts).
+/** An average speed as a sum that can be retraced: the times carry one more digit than the answers, or 180 / 0.67 would give 269 and not 270. */
+export const speedSum = (a: Answers, stroke: 'cut' | 'back'): string =>
+  `${n(a.stroke, 1)} / ${n(stroke === 'cut' ? a.cutTime : a.backTime, 3)} = ${n(stroke === 'cut' ? a.cutSpeed : a.backSpeed, 0)}`;
+const ANGLE = { abs: 0.5 }, LENGTH = { tol: 0.005 };
+/** The marking rule as the learner reads it, on the Solved problems and Assessment pages. */
+export const answerRule = 'How close must a number be? An angle is right within half a degree, a length within 0.5 percent, and a time or a time ratio within 2 percent. A value rounded to the digits shown in the answer is always right.';
 const RATIO = 'Time ratio (cutting ÷ return)';
 const timing = (a: Answers): Problem['fields'] => [
   num('cut', 'Cutting angle of the crank', 'degrees', a.cut, 1, ANGLE), num('back', 'Return angle of the crank', 'degrees', a.back, 1, ANGLE),
   num('cutTime', 'Cutting time', 's', a.cutTime, 2), num('backTime', 'Return time', 's', a.backTime, 2),
-  num('ratio', RATIO, '', a.ratio, 2), num('stroke', 'Stroke of the ram', 'mm', a.stroke, 1),
+  num('ratio', RATIO, '', a.ratio, 2), num('stroke', 'Stroke of the ram', 'mm', a.stroke, 1, LENGTH),
 ];
 const chosen = (a: Answers): Problem['fields'] => [
-  num('alpha', 'Angle α', 'degrees', a.alpha, 1, ANGLE), num('radius', 'Crank radius', 'mm', a.shaper.r, 1),
-  num('stroke', 'Stroke of the ram', 'mm', a.stroke, 1), num('cutTime', 'Cutting time', 's', a.cutTime, 2), num('backTime', 'Return time', 's', a.backTime, 2),
+  num('alpha', 'Angle α', 'degrees', a.alpha, 1, ANGLE), num('radius', 'Crank radius', 'mm', a.shaper.r, 1, LENGTH),
+  num('stroke', 'Stroke of the ram', 'mm', a.stroke, 1, LENGTH), num('cutTime', 'Cutting time', 's', a.cutTime, 2), num('backTime', 'Return time', 's', a.backTime, 2),
+];
+/** What every full shaper needs besides its lengths: where the pivots and the rail are, which way the crank turns and which stroke is the cut. */
+const layout = (s: Omit<Shaper, 'r'>): string[] => [
+  `Rod length: ${s.rod} mm`, `Rail of the ram: level, ${s.L} mm above O`, `Crank speed: ${s.rpm} rev/min, steady, anticlockwise`, 'The tool cuts while the ram moves left',
 ];
 const givenShaper = (s: Shaper): string[] => [
-  `Distance between the fixed pivots O and C: ${s.d} mm`, `Crank radius: ${n(s.r, 1)} mm`, `Lever length from O to the rod pin P: ${s.L} mm`,
-  `Rod length: ${s.rod} mm`, `Crank speed: ${s.rpm} rev/min, steady, counter-clockwise`,
+  `Distance between the fixed pivots O and C: ${s.d} mm, with C straight above O`, `Crank radius: ${n(s.r, 1)} mm`, `Lever length from O to the rod pin P: ${s.L} mm`, ...layout(s),
 ];
 const givenDesign = (s: Omit<Shaper, 'r'>, Q: number): string[] => [
-  `Time ratio wanted: ${Q}`, `Distance between the fixed pivots O and C: ${s.d} mm`, `Lever length from O to the rod pin P: ${s.L} mm`,
-  `Rod length: ${s.rod} mm`, `Crank speed: ${s.rpm} rev/min, steady, counter-clockwise`,
+  `Time ratio wanted: ${Q}`, `Distance between the fixed pivots O and C: ${s.d} mm, with C straight above O`, `Lever length from O to the rod pin P: ${s.L} mm`, ...layout(s),
 ];
 
 // The shaper of the Experiment (chapter SSOT pilot preset) and the newly authored cases.
 export const EXPERIMENT: Shaper = { d: 200, r: 100, L: 180, rod: 270, rpm: 30 };
 const CASE_P012: Shaper = { d: 250, r: 90, L: 220, rod: 330, rpm: 40 };
-const CASE_P018: Shaper = { d: 220, r: 154, L: 160, rod: 280, rpm: 60 };
+// Not 60 rev/min: there 60 / N and N / 60 are both 1, so the turn time worked out upside down would be marked right.
+const CASE_P018: Shaper = { d: 220, r: 154, L: 160, rod: 280, rpm: 75 };
 const FIXED_P013 = { d: 240, L: 200, rod: 300, rpm: 45 }, Q_P013 = 1.5;
-const FIXED_P014 = { d: 180, L: 150, rod: 300, rpm: 20 }, Q_P014 = 3;
+// Not a time ratio of 3: there α = 45°, where sin α = cos α, so the wrong one of the two would be marked right.
+const FIXED_P014 = { d: 190, L: 150, rod: 300, rpm: 20 }, Q_P014 = 2.2;
 // P020 is marked, so its α is large enough for "α in radians in place of sin α" to miss the tolerance (tests/content.test.ts).
 const FIXED_P020 = { d: 230, L: 250, rod: 400, rpm: 48 }, Q_P020 = 2.6;
 
@@ -91,7 +102,7 @@ function workedTiming(id: string, prompt: string, s: Shaper): Problem {
         `The cutting time is ${turn} × ${cut} / 360 = ${n(a.cutTime, 2)} s. The return time is ${turn} × ${back} / 360 = ${n(a.backTime, 2)} s.`,
         `The time ratio is ${cut} / ${back} = ${n(a.ratio, 2)}. Cutting takes ${n(a.ratio, 2)} times as long as the return.`,
         `The stroke is 2 × L × r / d = 2 × ${s.L} × ${s.r} / ${s.d} = ${n(a.stroke, 1)} mm, the same in both directions.`,
-        `Average speed is stroke over time: ${n(a.cutSpeed, 0)} mm/s on the cut and ${n(a.backSpeed, 0)} mm/s on the return.`,
+        `Average speed is stroke over time, with one more digit kept in the times. It is ${speedSum(a, 'cut')} mm/s on the cut and ${speedSum(a, 'back')} mm/s on the return.`,
       ] },
       { name: 'By drawing', steps: [
         `Choose a scale, for example 1 mm on paper for every ${DRAWING_SCALE} mm on the machine. Angles are the same at any scale.`,
@@ -140,7 +151,7 @@ const P012: Problem = {
 const P013 = workedDesign('M05-P013', 'A shaper must spend 1.5 times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.', FIXED_P013, Q_P013);
 const a014 = design(FIXED_P014, Q_P014);
 const P014: Problem = {
-  id: 'M05-P014', kind: 'practice', prompt: 'A shaper must spend 3 times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.',
+  id: 'M05-P014', kind: 'practice', prompt: `A shaper must spend ${Q_P014} times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.`,
   given: givenDesign(FIXED_P014, Q_P014), fields: chosen(a014),
   hint: 'Use α = 90° × (Q − 1) / (Q + 1) first. Then r = d × sin α.',
   slip: 'Find α from the time ratio first, then use r = d × sin α. The stroke is 2 × L × sin α.',
@@ -162,6 +173,12 @@ const restOfDrive = { d: EXPERIMENT.d, L: EXPERIMENT.L, rod: EXPERIMENT.rod }; /
 // P015: the two times are given. The model run with that time ratio and that time for one turn supplies the angles and the distances.
 const P015_CUT_S = 0.7, P015_BACK_S = 0.5, P015_TURN_S = P015_CUT_S + P015_BACK_S;
 const a015 = design({ ...restOfDrive, rpm: 60 / P015_TURN_S }, P015_CUT_S / P015_BACK_S);
+const P015_SLIPS = [
+  'You gave each stroke half of the turn. The two times are not equal, and the crank is steady, so the two angles cannot be equal either.',
+  'You multiplied half of the turn by the time ratio. Compare your two angles with each other: they must be in the same ratio as the two times.',
+  'You gave each stroke the angle of the other one. The stroke that takes longer has the larger angle.',
+  '',
+];
 const share = (time: number) => (360 * time) / P015_TURN_S; // a steady crank: angle in proportion to time
 // Four ways to share out the turn, each giving a pair of angles (cut, return). Every option is the same kind of answer.
 const P015_PAIRS: readonly (readonly [number, number])[] = [
@@ -181,6 +198,12 @@ if (!close(slow.cutTime, P017_CUT_S) || !close(slow.backTime, P017_BACK_S)) thro
 // The four answers a learner may reach: nothing changes; both right; the ratio scaled as well; the time scaled the wrong way.
 const FASTER: readonly Claim[] = [[slow.cutTime, slow.ratio], [slow.cutTime / speedUp, slow.ratio], [slow.cutTime / speedUp, slow.ratio * speedUp], [slow.cutTime * speedUp, slow.ratio]]
   .map(([cutTime, ratio]) => ({ text: `The cut takes ${n(cutTime!, 2)} s and the time ratio is ${n(ratio!, 2)}.`, ok: close(cutTime!, fast.cutTime) && close(ratio!, fast.ratio) }));
+const P017_SLIPS = [
+  'You left the cutting time as it was. The crank now needs less time for each turn, and the cut keeps its share of the turn.',
+  '',
+  'You changed the time ratio along with the speed. Both times change by the same factor, so their ratio does not change.',
+  'You changed the time the wrong way. A faster crank takes less time for each turn, not more.',
+];
 const a018 = solve(CASE_P018);
 // P019: two shapers with the same r / d and the same lever length.
 const CASE_A: Shaper = { d: 180, r: 60, L: 150, rod: 300, rpm: 40 }, CASE_B: Shaper = { ...CASE_A, d: 270, r: 90 };
@@ -191,12 +214,18 @@ const COMPARE: readonly Claim[] = [
   { text: 'The time ratios are the same and the strokes are the same.', ok: close(sb.ratio, sa.ratio) && close(sb.stroke, sa.stroke) },
   { text: 'The time ratios are the same. B has the longer stroke.', ok: close(sb.ratio, sa.ratio) && up(sb.stroke, sa.stroke) },
 ];
+const P019_SLIPS = [
+  'You judged both answers by the length of the crank alone. The pivots of B are further apart too.',
+  'You judged the time ratio by the length of the crank alone. The pivots of B are further apart too.',
+  '',
+  'You judged the stroke by the length of the crank alone. The stroke depends on how far the lever swings, and on the length of the lever.',
+];
 const a020 = design(FIXED_P020, Q_P020);
 const options = (claims: readonly Claim[]) => claims.map((c) => c.text);
 
 export const items: readonly Problem[] = [
   item('M05-P015', 'LO1', `On one shaper the cut takes ${P015_CUT_S} s and the return takes ${P015_BACK_S} s. The crank turns at a steady speed. Through what angle does the crank turn during each stroke?`,
-    [choice('share', 'The two crank angles', options(WHY), keyOf('M05-P015', WHY))],
+    [{ ...choice('share', 'The two crank angles', options(WHY), keyOf('M05-P015', WHY)), slips: P015_SLIPS }],
     'The crank speed is steady. Check that your two angles compare in the same way as the two times, and that together they make one full turn.',
     `One turn takes ${P015_CUT_S} + ${P015_BACK_S} = ${n(P015_TURN_S, 2)} s. The cut is ${P015_CUT_S} / ${n(P015_TURN_S, 2)} of the turn, so its angle is ${n(a015.cut, 0)}°. The return has the rest, ${n(a015.back, 0)}°.`),
   item('M05-P016', 'LO1', 'The crank of a shaper turns through 225° while the tool cuts. Find the return angle, the two times and the time ratio.',
@@ -205,7 +234,7 @@ export const items: readonly Problem[] = [
     `The return angle is 360° − ${P016_CUT}° = ${n(a016.back, 1)}°. One turn takes ${n(a016.turn, 2)} s, so the cut takes ${n(a016.cutTime, 2)} s and the return ${n(a016.backTime, 2)} s.`,
     { given: [`Cutting angle of the crank: ${P016_CUT}°`, `Crank speed: ${P016_RPM} rev/min, steady`] }),
   item('M05-P017', 'LO1', `At ${P017_SLOW_RPM} rev/min the cut of a shaper takes ${P017_CUT_S} s and the return takes ${P017_BACK_S} s. The crank speed is raised to ${P017_FAST_RPM} rev/min and no length is changed. What are the new cutting time and the new time ratio?`,
-    [choice('faster', 'New cutting time and time ratio', options(FASTER), keyOf('M05-P017', FASTER))],
+    [{ ...choice('faster', 'New cutting time and time ratio', options(FASTER), keyOf('M05-P017', FASTER)), slips: P017_SLIPS }],
     'A change of speed changes no length. Ask which of your two answers depends on the lengths only, and which depends on the speed.',
     `The time ratio is ${P017_CUT_S} / ${P017_BACK_S} = ${n(fast.ratio, 2)} at any speed. One turn now takes ${n(fast.turn, 2)} s, not ${n(slow.turn, 2)} s, so the cut takes ${P017_CUT_S} × ${n(fast.turn, 2)} / ${n(slow.turn, 2)} = ${n(fast.cutTime, 2)} s.`),
   item('M05-P018', 'LO2', 'Find the cutting and return angles of the crank, the two times, the time ratio and the stroke of this shaper.',
@@ -214,9 +243,10 @@ export const items: readonly Problem[] = [
     `sin α = ${n(a018.k, 2)}, so α = ${alphaText(a018)}°. The crank turns ${n(a018.cut, 1)}° on the cut and ${n(a018.back, 1)}° on the return, so the time ratio is ${n(a018.ratio, 2)}.`,
     { given: givenShaper(CASE_P018) }),
   item('M05-P019', 'LO2', `Shaper A has its fixed pivots ${CASE_A.d} mm apart and a crank radius of ${CASE_A.r} mm. Shaper B has its fixed pivots ${CASE_B.d} mm apart and a crank radius of ${CASE_B.r} mm. Both levers are ${CASE_A.L} mm long from O to the rod pin. How do the two shapers compare?`,
-    [choice('compare', 'The comparison', options(COMPARE), keyOf('M05-P019', COMPARE))],
+    [{ ...choice('compare', 'The comparison', options(COMPARE), keyOf('M05-P019', COMPARE)), slips: P019_SLIPS }],
     'A longer crank does not by itself mean a wider swing of the lever. Compare each crank with the distance between its own fixed pivots.',
-    `For A, r / d = ${CASE_A.r} / ${CASE_A.d} = ${n(sa.k, 3)}. For B, r / d = ${CASE_B.r} / ${CASE_B.d} = ${n(sb.k, 3)}. So α, the time ratio (${n(sa.ratio, 2)}) and the stroke (${n(sa.stroke, 0)} mm) are the same for both.`),
+    `For A, r / d = ${CASE_A.r} / ${CASE_A.d} = ${n(sa.k, 3)}. For B, r / d = ${CASE_B.r} / ${CASE_B.d} = ${n(sb.k, 3)}. So α, the time ratio (${n(sa.ratio, 2)}) and the stroke (${n(sa.stroke, 0)} mm) are the same for both.`,
+    { given: [`Both rods: ${CASE_A.rod} mm long`, `Both cranks: ${CASE_A.rpm} rev/min, steady`, `In both, C is straight above O and the rail of the ram is level, ${CASE_A.L} mm above O`] }),
   item('M05-P020', 'LO2', `A shaper must spend ${Q_P020} times as long cutting as returning. Choose the crank radius. Then find the stroke and the two times.`,
     chosen(a020),
     'Check that your angle gives back the wanted time ratio and that your calculator works in degrees. The crank must be shorter than the distance between the fixed pivots.',

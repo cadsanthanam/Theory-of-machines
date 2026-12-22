@@ -29,6 +29,16 @@ it('the drawn radio button falls back to the system control in high-contrast mod
   expect(css).toMatch(/@media\(forced-colors:active\)\{\.shaper-lesson \.lrn-option input\[type=radio\]\{appearance:auto;background:none\}\}/);
 });
 
+it('the page says once where the pin P stands, so the block can pass it', () => {
+  expect(page('concepts').split('It stands beside the slot, so the block can slide past it.')).toHaveLength(2);
+});
+
+it('the station panel and its reopen group use the theme variables that exist at run time', () => {
+  const css = readFileSync(fileURLToPath(new URL('../lesson.css', import.meta.url)), 'utf8');
+  expect(css).not.toContain('var(--color-'); // the Tailwind names are not emitted in the built page
+  expect(css.split('background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text)')).toHaveLength(3);
+});
+
 it('the turn-back figure labels the crank pin B at both positions, as the text beside it says', () => {
   const html = page('concepts'), figure = html.slice(html.indexOf('data-testid="shaper-ends-figure"'));
   expect(figure.split('data-pin="B"')).toHaveLength(3);

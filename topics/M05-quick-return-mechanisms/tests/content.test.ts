@@ -3,10 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import stored from './content-reference.json';
-import { EXPERIMENT, example, items, learningMap, solved } from '../content';
+import { EXPERIMENT, answerRule, example, items, learningMap, solved } from '../content';
 import { concepts, mistakes, overview, recap, symbols, think } from '../lesson';
 import { metadata } from '../topic';
-import { markAll, markField } from '../../../src/shared/learning/grade';
+import { feedback, markAll, markField } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
 
@@ -121,10 +121,60 @@ describe('M05 solved problems and questions against the independent reference', 
     expect(marked.map((p) => p.id)).toEqual(['M05-P014', 'M05-P020']); // M05-P013 is a worked example: its answers are shown, not marked
     for (const p of marked) {
       const g = given(p.id), radians = (ref(p.id, 'alphaDeg') * Math.PI) / 180, sine = ref(p.id, 'crankRadiusMm') / g.d!;
-      // The slip misses by at least three times the 2 percent tolerance, so it cannot pass by rounding.
+      // The slip misses by more than ten times the 0.5 percent tolerance, so it cannot pass by rounding.
       expect((radians - sine) / sine, p.id).toBeGreaterThan(0.06);
       expect(markField((g.d! * radians).toFixed(1), field(p, 'radius')), `${p.id} radius`).toBe('wrong');
       expect(markField((2 * g.L! * radians).toFixed(1), field(p, 'stroke')), `${p.id} stroke`).toBe('wrong');
+    }
+  });
+  it('every named slip is refused in the first number it reaches', () => {
+    // Each wrong value is worked out here from the printed givens; a tolerance wide enough to take one fails this test.
+    const D = Math.PI / 180, deg = (x: number) => Math.asin(x) / D;
+    const refuse = (id: string, slip: string, wrong: Record<string, number>) => { for (const [key, v] of Object.entries(wrong)) expect(markField(v.toFixed(3), field(byId(id), key)), `${id} ${key}: ${slip}`).toBe('wrong'); };
+    for (const id of ['M05-P012', 'M05-P018']) {
+      const g = given(id), k = g.r! / g.d!, a = deg(k), T = 60 / g.rpm!, cut = 180 + 2 * a, tan = Math.atan(k) / D;
+      refuse(id, 'α used once, not twice', { cut: 180 + a, back: 180 - a, ratio: (180 + a) / (180 - a) });
+      refuse(id, 'tan α in place of sin α', { cut: 180 + 2 * tan, back: 180 - 2 * tan, ratio: (180 + 2 * tan) / (180 - 2 * tan) });
+      refuse(id, 'strokes exchanged', { cut: 360 - cut, back: cut, cutTime: T * (1 - cut / 360), backTime: (T * cut) / 360, ratio: (360 - cut) / cut });
+      refuse(id, 'half a turn for each stroke', { cut: 180, back: 180, cutTime: T / 2, backTime: T / 2, ratio: 1 });
+      refuse(id, 'turn time upside down, N / 60', { cutTime: ((g.rpm! / 60) * cut) / 360, backTime: (g.rpm! / 60) * (1 - cut / 360) });
+      refuse(id, 'rev/min used as rad/s', { cutTime: (cut * D) / g.rpm!, backTime: ((360 - cut) * D) / g.rpm! });
+      refuse(id, 'factor 2 left out of the stroke', { stroke: g.L! * k });
+      refuse(id, 'twice the crank radius as the stroke', { stroke: 2 * g.r! });
+      refuse(id, 'the arc of the pin P in place of the straight distance', { stroke: 2 * g.L! * a * D });
+      refuse(id, 'tan α in the stroke', { stroke: 2 * g.L! * Math.tan(a * D) });
+    }
+    for (const id of ['M05-P014', 'M05-P020']) {
+      const g = given(id), Q = g.Q!, T = 60 / g.rpm!, a = (90 * (Q - 1)) / (Q + 1);
+      refuse(id, '180° in place of 90° in the formula for α', { alpha: 2 * a, radius: g.d! * Math.abs(Math.sin(2 * a * D)) });
+      refuse(id, 'formula for α upside down', { alpha: (90 * (Q + 1)) / (Q - 1) });
+      refuse(id, 'tan α in place of sin α', { radius: g.d! * Math.tan(a * D), stroke: 2 * g.L! * Math.tan(a * D) });
+      refuse(id, 'cos α in place of sin α', { radius: g.d! * Math.cos(a * D), stroke: 2 * g.L! * Math.cos(a * D) });
+      refuse(id, 'factor 2 left out of the stroke', { stroke: g.L! * Math.sin(a * D) });
+      refuse(id, 'the arc in place of the straight distance', { stroke: 2 * g.L! * a * D });
+      refuse(id, 'time ratio taken as cut over whole turn', { cutTime: T / Q, backTime: T - T / Q });
+      refuse(id, 'strokes exchanged', { cutTime: T / (Q + 1), backTime: (T * Q) / (Q + 1) });
+      refuse(id, 'turn time upside down, N / 60', { cutTime: ((g.rpm! / 60) * Q) / (Q + 1), backTime: g.rpm! / 60 / (Q + 1) });
+    }
+    refuse('M05-P016', 'strokes exchanged', { back: 225, cutTime: 0.45, backTime: 0.75, ratio: 135 / 225 });
+    refuse('M05-P016', 'half a turn as the whole', { cutTime: (1.2 * 225) / 180, backTime: (1.2 * 135) / 180 });
+    refuse('M05-P016', 'turn time upside down, N / 60', { cutTime: ((50 / 60) * 225) / 360, backTime: ((50 / 60) * 135) / 360 });
+  });
+  it('every wrong option of a choice question has its own reply, which names the slip and gives no number or formula', () => {
+    for (const p of items) for (const f of p.fields) if (f.kind === 'choice') {
+      expect(f.slips, p.id).toHaveLength(f.options.length);
+      f.slips!.forEach((slip, i) => {
+        if (i === f.answer) { expect(slip, p.id).toBe(''); return; }
+        expect(slip, p.id).toMatch(/^You /); expect(slip, p.id).not.toMatch(/[=×÷√²°+−/]|\d/);
+        expect(feedback(p.fields, [String(i)], markAll([String(i)], p.fields), p.slip)).toContain(slip);
+      });
+      expect(new Set(f.slips).size, p.id).toBe(f.options.length);
+    }
+  });
+  it('a shaper given in full says where C and the rail are, which way the crank turns and which stroke is the cut', () => {
+    for (const p of all.filter((x) => (x.given ?? []).some((g) => g.startsWith('Lever length')))) {
+      const g = p.given!.join(' | ');
+      for (const part of ['with C straight above O', `Rail of the ram: level, ${given(p.id).L} mm above O`, 'steady, anticlockwise', 'The tool cuts while the ram moves left']) expect(g, p.id).toContain(part);
     }
   });
   it('the printed answers are marked right, and the usual slips are marked wrong', () => {
@@ -136,10 +186,13 @@ describe('M05 solved problems and questions against the independent reference', 
     expect(markField(String(2 * given('M05-P012').L!), field(p, 'stroke'))).toBe('wrong'); // twice the lever length, not 2 L r / d
     for (const q of all) for (const f of q.fields) if (f.kind === 'choice') for (let i = 0; i < f.options.length; i++) expect(markField(String(i), f), q.id).toBe(i === f.answer ? 'right' : 'wrong');
   });
-  it('an angle is accepted within half a degree; other numbers within 2 percent or the last printed digit', () => {
+  it('an angle is accepted within half a degree; a length within 0.5 percent, a time or a ratio within 2 percent', () => {
     const angle = field(byId('M05-P012'), 'cut'), v = num(byId('M05-P012'), 'cut');
     expect(markField((v + 0.4).toFixed(2), angle)).toBe('right'); expect(markField((v - 0.6).toFixed(2), angle)).toBe('wrong');
-    for (const p of all) for (const f of p.fields) if (f.kind === 'number') { expect(f.unit === 'degrees' ? f.abs : f.tol, `${p.id} ${f.id}`).toBe(f.unit === 'degrees' ? 0.5 : undefined); expect(f.unit).not.toBe('°'); }
+    for (const p of all) for (const f of p.fields) if (f.kind === 'number') { expect(f.unit === 'degrees' ? f.abs : f.tol, `${p.id} ${f.id}`).toBe(f.unit === 'degrees' ? 0.5 : f.unit === 'mm' ? 0.005 : undefined); expect(f.unit).not.toBe('°'); }
+    const stroke = field(byId('M05-P012'), 'stroke'), S = ref('M05-P012', 'strokeMm');
+    expect(markField((S * 1.004).toFixed(2), stroke)).toBe('right'); expect(markField((S * 1.007).toFixed(2), stroke)).toBe('wrong');
+    expect(answerRule).toContain('within half a degree, a length within 0.5 percent, and a time or a time ratio within 2 percent');
   });
   it('worked examples show two methods, a step at a time, in short sentences', () => {
     const worked = solved.filter((p) => p.kind === 'worked');
@@ -178,7 +231,7 @@ describe('M05 reading sections', () => {
     expect(example2[1]).toBe(`In the Experiment d = 200 mm and r = 100 mm. So sin α = 0.5 and α = ${alpha}°.`);
     expect(example2[2]).toBe(`With α = ${alpha}° the crank turns ${cut}° during the cut and ${back}° during the return.`);
     expect(example2[3]).toBe(`At 30 rev/min one turn takes ${turn} s. The cut takes ${turn} × ${cut} / 360 = ${text(ref(id, 'cutTimeS'), 2)} s and the return ${text(ref(id, 'returnTimeS'), 2)} s. The time ratio is ${text(ref(id, 'ratio'), 2)}.`);
-    expect(example2[4]).toBe(`With L = 180 mm the stroke is 2 × 180 × 100 / 200 = ${text(ref(id, 'strokeMm'), 1)} mm. The average speed is ${text(ref(id, 'meanCutMmPerS'), 0)} mm/s on the cut and ${text(ref(id, 'meanReturnMmPerS'), 0)} mm/s on the return.`);
+    expect(example2[4]).toBe(`With L = 180 mm the stroke is 2 × 180 × 100 / 200 = ${text(ref(id, 'strokeMm'), 1)} mm. The average speed is 180 / ${text(ref(id, 'cutTimeS'), 3)} = ${text(ref(id, 'meanCutMmPerS'), 0)} mm/s on the cut and 180 / ${text(ref(id, 'returnTimeS'), 3)} = ${text(ref(id, 'meanReturnMmPerS'), 0)} mm/s on the return.`);
     expect(example2[5]).toBe(`For a time ratio of 2: α = 90° × 1 / 3 = ${alpha}°, so r = 200 × 0.5 = 100 mm.`);
     expect(recap.table.map((row) => row[2])).toEqual([`${alpha}°`, `${cut}°`, `${back}°`, `${turn} s`, `${text(ref(id, 'cutTimeS'), 2)} s`, `${text(ref(id, 'returnTimeS'), 2)} s`, text(ref(id, 'ratio'), 2), `${text(ref(id, 'strokeMm'), 1)} mm`, '100 mm']);
     expect(overview.guess).toContain(`once every ${turn} seconds`);
@@ -208,7 +261,7 @@ describe('M05 reading sections', () => {
     for (const h of heights) { near(h.strokeMm, ref('M05-P011', 'strokeMm'), 1e-7, `stroke with the rail at ${h.railMm} mm`); near(h.cutAngleDeg, ref('M05-P011', 'cutAngleDeg'), 1e-7, `cutting angle with the rail at ${h.railMm} mm`); }
     const body = concepts[4]!.body.join(' ');
     // The claim and its condition are read together: a rod long enough to keep the ram moving one way between its two ends.
-    expect(body).toContain('The rail is at right angles to the line OC.');
+    expect(body).toContain('The rail is at right angles to the line OC too, so the ram moves just as far.');
     expect(body).toContain('This needs a rod long enough to keep the ram moving one way between its two ends. Then the height of the rail and the length of the rod do not change the stroke.');
     const highRail = (stored as unknown as { checks: { experimentWithHighRail: { railMm: number; rodMm: number; reversals: number; travelMm: number }[] } }).checks.experimentWithHighRail;
     expect(highRail.map((x) => [x.railMm, x.rodMm, x.reversals])).toEqual([[260, 150, 2], [260, 110, 4]]);
@@ -217,7 +270,8 @@ describe('M05 reading sections', () => {
     for (const s of [...reading, ...problems]) expect(/this layout only|level with the pin P/.test(s), s).toBe(false);
   });
   it('states the turning convention of the Experiment', () => {
-    expect(concepts[2]!.body.join(' ')).toContain('the crank turns counter-clockwise and the tool cuts while the ram moves left');
-    expect(solved[0]!.given!.join(' ')).toContain('counter-clockwise');
+    expect(concepts[2]!.body.join(' ')).toContain('the crank turns anticlockwise and the tool cuts while the ram moves left');
+    expect(solved[0]!.given!.join(' ')).toContain('anticlockwise');
+    for (const s of [...reading, ...problems]) expect(s).not.toMatch(/counter-?clockwise/i);
   });
 });
