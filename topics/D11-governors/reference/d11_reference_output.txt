@@ -251,3 +251,13 @@ g = 9.80665 m/s^2 unless a case states 9.81; 1 rev/min = pi/30 rad/s = 0.1047197
   friction band symmetric in w^2                                           4.37e-16
   isochronous speed, two forms                                             0
   sleeve response radius, closed inverse against bisection                 5.95e-16
+====================================================================================================
+17. FURTHER VALUES CITED BY THE SSOT (appended so earlier line numbers stay; route A, spot-checked by B and V)
+  A003 preload exactly 1284 N (not S1*): 450.107498367766, 450.115942048846, 450.121973152642 rev/min at 100, 120, 140 mm; range 0.0144747848759721 rev/min: stable
+  design 80 rev/min at 0.090 m, 100 at 0.120 m (P006 linkage): forces -1.32731909981687, 39.7302352087149 N: infeasible (the spring would have to pull at 0.090 m)
+  Porter/Watt ratio sqrt((m + ms)/m): P005 2.91547594742265; P102 3.05505046330389; P103 3.16227766016838
+  preload S1* with 10 N friction: rises at 451.843097810856 (100 mm), 451.362328285303 (140 mm); falls at 448.466887885873 (100 mm), 448.950758072889 (140 mm) rev/min
+  Porter preset, F = 140 N, engine stopped (0 rad/s) from r 0.175 m: held-by-friction, r 0.175 m
+  Porter preset, no friction, 190 rev/min from r 0.175 m: at-lower-stop, r 0.15 m
+  Porter preset, no friction, 240 rev/min from r 0.175 m: at-upper-stop, r 0.2 m
+  A003 isochronous speed 450.158158078553 rev/min; P106 isochronous speed 523.036514819293 rev/min

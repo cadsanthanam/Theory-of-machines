@@ -691,6 +691,30 @@ def main():
     for name in sorted(WORST):
         P(f"  {name:<72} {WORST[name]:.3g}")
 
+    # ------------------------------------------------------------------ 17
+    bar("17. FURTHER VALUES CITED BY THE SSOT (appended so earlier line numbers stay; route A, spot-checked by B and V)")
+    out = [math.sqrt(hart_row(2.0, 5.0, 0.12, 0.08, 0.12, 20000.0, 0.1, 1284.0, r)) / RPM for r in (0.1, 0.12, 0.14)]
+    P(f"  A003 preload exactly 1284 N (not S1*): {', '.join(f(x) for x in out)} rev/min at 100, 120, 140 mm;"
+      f" range {f(out[2] - out[0])} rev/min: stable")
+    S1, S2, k = hart_design(1.8, 4.0, 0.1, 0.06, (0.090, 80.0), (0.120, 100.0))
+    P(f"  design 80 rev/min at 0.090 m, 100 at 0.120 m (P006 linkage): forces {f(S1)}, {f(S2)} N:"
+      f" infeasible (the spring would have to pull at 0.090 m)")
+    P(f"  Porter/Watt ratio sqrt((m + ms)/m): P005 {f(math.sqrt(34 / 4))}; P102 {f(math.sqrt(28 / 3))}; P103 {f(math.sqrt(20 / 2))}")
+    for F in (10.0,):
+        up = [math.sqrt(hart_row(2.0, 5.0, 0.12, 0.08, 0.12, 20000.0, 0.1, Siso, r, F)) / RPM for r in (0.1, 0.14)]
+        dn = [math.sqrt(hart_row(2.0, 5.0, 0.12, 0.08, 0.12, 20000.0, 0.1, Siso, r, -F)) / RPM for r in (0.1, 0.14)]
+        P(f"  preload S1* with {f(F)} N friction: rises at {f(up[0])} (100 mm), {f(up[1])} (140 mm);"
+          f" falls at {f(dn[0])} (100 mm), {f(dn[1])} (140 mm) rev/min")
+    pk = porter_pack(1.5, 12.0, 0.25, 140.0)
+    rn, st = respond(*pk, 0.150, 0.200, 0.175, 0.0)
+    P(f"  Porter preset, F = 140 N, engine stopped (0 rad/s) from r 0.175 m: {st}, r {f(rn)} m")
+    pk = porter_pack(1.5, 12.0, 0.25, 0.0)
+    for n in (190.0, 240.0):
+        rn, st = respond(*pk, 0.150, 0.200, 0.175, n * RPM)
+        P(f"  Porter preset, no friction, {n:.0f} rev/min from r 0.175 m: {st}, r {f(rn)} m")
+    P(f"  A003 isochronous speed {f(math.sqrt(20000.0 * 0.08 ** 2 / (2 * 0.12 ** 2 * 2.0)) / RPM)} rev/min;"
+      f" P106 isochronous speed {f(math.sqrt(15000.0 * 0.08 ** 2 / (2 * 0.1 ** 2 * 1.6)) / RPM)} rev/min")
+
 
 if __name__ == "__main__":
     main()
