@@ -1,0 +1,631 @@
+D02 Turning moment and energy: independent reference (DRAFT, newly authored numbers)
+Python 3.11, standard library only. Convention D-xy-ccw-v1. Energy in J, angles in rad (deg shown).
+'check' lines compare two routes; rel is |A - B| / natural scale (the work or the fluctuation).
+
+================================================================================================
+1. D02-F0, the starter hand-check: T = 10 + 2 sin(theta) N m over one turn, load at the mean
+================================================================================================
+  check work per cycle (closed form / Simpson): A +62.8318530717959  B +62.8318530717959  rel 7.9e-16  tol 1e-10  same
+  starter
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +62.8318530717959 J
+  mean torque W / span                                       +10 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 180.0000 deg
+  check highest stored energy (at the crossings / direct search): A +4  B +4  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +4  B +4.00000000000002  rel 4.0e-15  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +4.00000000000002 J
+  check fluctuation, grid 7200 (closed form / Simpson with the crossing triangle): A +4  B +4  rel 6.7e-16  tol 1e-07  same
+    Simpson fluctuation, grid 7200                           +4 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +4.000000 J at  180.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +4.000000 J at 180.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +4 J
+  coefficient of fluctuation of energy                       +0.0636619772367581
+  starter: work 20 pi                                        +62.8318530717959 J
+
+================================================================================================
+2. D02-F1, the preset: T = 1000 + 400 sin 2theta - 150 cos 4theta N m, load at the mean
+================================================================================================
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717958  rel 1.4e-15  tol 1e-10  same
+  preset
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +6283.18530717959 J
+  mean torque W / span                                       +1000 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 8.8839, 81.1161, 188.8839, 261.1161 deg
+  check highest stored energy (at the crossings / direct search): A +412.255534028346  B +412.255534028347  rel 6.7e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -12.255534028346  B -12.255534028346  rel 1.3e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +424.511068056692  B +424.511067496385  rel 1.3e-09  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +424.511067496385 J
+  check fluctuation, grid 7200 (closed form / Simpson with the crossing triangle): A +424.511068056692  B +424.511068015358  rel 9.7e-11  tol 1e-07  same
+    Simpson fluctuation, grid 7200                           +424.511068015358 J
+    E = +0.000000 J at    0.0000 deg, net torque -150.000000 N m
+    E = -12.255534 J at    8.8839 deg, net torque +0.000000 N m
+    E = +412.255534 J at   81.1161 deg, net torque -0.000000 N m
+    E = -12.255534 J at  188.8839 deg, net torque -0.000000 N m
+    E = +412.255534 J at  261.1161 deg, net torque -0.000000 N m
+  highest stored energy (first of equals)                    +412.255534 J at 81.1161 deg
+  lowest stored energy (first of equals)                     -12.255534 J at 8.8839 deg
+  fluctuation of energy                                      +424.511068056692 J
+  coefficient of fluctuation of energy                       +0.0675630348784426
+  largest torque                                             1550.000000 N m at 45.0000 deg
+  smallest torque                                            716.666667 N m at 110.9052 deg
+  stored energy at the largest torque                        +200.000004805119 J
+  torque at the cursor start, 0 deg                          +850 N m
+  what-if table (load always at the mean):
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717958  rel 1.4e-15  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +412.255534028346  B +412.255534028347  rel 6.7e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -12.255534028346  B -12.255534028346  rel 1.3e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +424.511068056692  B +424.511067496385  rel 1.3e-09  tol 1e-07  same
+    sin 2theta  400, cos 4theta  -150 N m: fluctuation 424.511068 J, coefficient 0.067563, highest at 81.1161 deg, lowest at 8.8839 deg, work 6283.185307 J
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717958  rel 1.3e-15  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +219.442904397211  B +219.442904397212  rel 1.3e-15  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -19.4429043972112  B -19.4429043972112  rel 3.0e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +238.885808794423  B +238.885809164619  rel 1.5e-09  tol 1e-07  same
+    sin 2theta  200, cos 4theta  -150 N m: fluctuation 238.885809 J, coefficient 0.038020, highest at 76.6794 deg, lowest at 13.3206 deg, work 6283.185307 J
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717957  rel 2.0e-15  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +608.749945455756  B +608.749945455756  rel 5.5e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -8.74994545575591  B -8.74994545575592  rel 1.7e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +617.499890911512  B +617.499890206857  rel 1.1e-09  tol 1e-07  same
+    sin 2theta  600, cos 4theta  -150 N m: fluctuation 617.499891 J, coefficient 0.098278, highest at 83.5061 deg, lowest at 6.4939 deg, work 6283.185307 J
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717957  rel 1.7e-15  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +400  B +400.000000000001  rel 8.5e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +400  B +400.000000000021  rel 5.2e-14  tol 1e-07  same
+    sin 2theta  400, cos 4theta    +0 N m: fluctuation 400.000000 J, coefficient 0.063662, highest at 90.0000 deg, lowest at 0.0000 deg, work 6283.185307 J
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717958  rel 1.2e-15  tol 1e-10  same
+  check highest stored energy (at the crossings / direct search): A +438.885808794423  B +438.885808794423  rel 4.8e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -38.8858087944225  B -38.8858087944225  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +477.771617588845  B +477.771618329238  rel 1.5e-09  tol 1e-07  same
+    sin 2theta  400, cos 4theta  -300 N m: fluctuation 477.771618 J, coefficient 0.076040, highest at 76.6794 deg, lowest at 13.3206 deg, work 6283.185307 J
+
+================================================================================================
+3. D02-F2, varying load: engine 1500 + 450 sin 3theta against load 1500 + 180 sin theta N m
+================================================================================================
+  check work per cycle (closed form / Simpson): A +9424.77796076938  B +9424.7779607694  rel 1.9e-15  tol 1e-10  same
+  varying load
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +9424.77796076938 J
+  mean torque W / span                                       +1500 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 53.7288, 126.2712, 180.0000, 233.7288, 306.2712 deg
+  check highest stored energy (at the crossings / direct search): A +218.475350890184  B +218.475350890184  rel 1.1e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -278.475350890184  B -278.475350890184  rel 1.1e-16  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +496.950701780368  B +496.950702598994  rel 1.6e-09  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +496.950702598994 J
+  check fluctuation, grid 7200 (closed form / Simpson with the crossing triangle): A +496.950701780368  B +496.950701830123  rel 1.0e-10  tol 1e-07  same
+    Simpson fluctuation, grid 7200                           +496.950701830123 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +218.475351 J at   53.7288 deg, net torque +0.000000 N m
+    E = -278.475351 J at  126.2712 deg, net torque -0.000000 N m
+    E = -60.000000 J at  180.0000 deg, net torque +0.000000 N m
+    E = -278.475351 J at  233.7288 deg, net torque +0.000000 N m
+    E = +218.475351 J at  306.2712 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +218.475351 J at 53.7288 deg
+  lowest stored energy (first of equals)                     -278.475351 J at 126.2712 deg
+  fluctuation of energy                                      +496.950701780368 J
+  coefficient of fluctuation of energy                       +0.0527281071075546
+  check crossing, F2 (closed form / grid and bisection): A +0  B +0  rel 0.0e+00  tol 1e-11  same
+  check crossing, F2 (closed form / grid and bisection): A +0.937744490405147  B +0.937744490405147  rel 1.1e-16  tol 1e-11  same
+  check crossing, F2 (closed form / grid and bisection): A +2.20384816318465  B +2.20384816318465  rel 0.0e+00  tol 1e-11  same
+  check crossing, F2 (closed form / grid and bisection): A +3.14159265358979  B +3.14159265358979  rel 0.0e+00  tol 1e-11  same
+  check crossing, F2 (closed form / grid and bisection): A +4.07933714399494  B +4.07933714399494  rel 8.9e-16  tol 1e-11  same
+  check crossing, F2 (closed form / grid and bisection): A +5.34544081677444  B +5.34544081677444  rel 8.9e-16  tol 1e-11  same
+
+================================================================================================
+3a. Grid without the in-cell triangle: the error bound max|T'| h^2 / 8 per extreme, h^2 / 4 for the fluctuation
+================================================================================================
+  F0, 3600 cells: max|T'| (N m/rad); nodes-only error        2.0000; 0.000e+00 J
+  F0, 3600 cells: bound per extreme / fluctuation            7.615e-07 / 1.523e-06 J
+  F0, 7200 cells: max|T'| (N m/rad); nodes-only error        2.0000; 0.000e+00 J
+  F0, 7200 cells: bound per extreme / fluctuation            1.904e-07 / 3.808e-07 J
+  F1, 3600 cells: max|T'| (N m/rad); nodes-only error        1219.5412; 8.820e-05 J
+  F1, 3600 cells: bound per extreme / fluctuation            4.644e-04 / 9.287e-04 J
+  F1, 7200 cells: max|T'| (N m/rad); nodes-only error        1219.5412; 8.820e-05 J
+  F1, 7200 cells: bound per extreme / fluctuation            1.161e-04 / 2.322e-04 J
+  F2, 3600 cells: max|T'| (N m/rad); nodes-only error        1440.9927; 3.498e-04 J
+  F2, 3600 cells: bound per extreme / fluctuation            5.487e-04 / 1.097e-03 J
+  F2, 7200 cells: max|T'| (N m/rad); nodes-only error        1440.9927; 1.895e-04 J
+  F2, 7200 cells: bound per extreme / fluctuation            1.372e-04 / 2.743e-04 J
+
+================================================================================================
+4. D02-F3, straight lines: (0,0) (60,900) (150,400) (180,0) (240,-300) (330,-100) (360,0), deg and N m
+================================================================================================
+  check work per cycle (closed form / Simpson): A +1099.55742875643  B +1099.55742875643  rel 0.0e+00  tol 1e-10  same
+  polyline
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +1099.55742875643 J
+  mean torque W / span                                       +175 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 11.6667, 166.8750 deg
+  check highest stored energy (at the crossings / direct search): A +1067.24156682497  B +1067.24156682497  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -17.8169027807755  B -17.8169027807755  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +1085.05846960575  B +1085.05846960574  rel 8.4e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +1085.05846960574 J
+    E = +0.000000 J at    0.0000 deg, net torque -175.000000 N m
+    E = -17.816903 J at   11.6667 deg, net torque +0.000000 N m
+    E = +1067.241567 J at  166.8750 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +1067.241567 J at 166.8750 deg
+  lowest stored energy (first of equals)                     -17.816903 J at 11.6667 deg
+  fluctuation of energy                                      +1085.05846960575 J
+  coefficient of fluctuation of energy                       +0.986813822751323
+    Simpson fluctuation, grid 1001 (corners not on nodes)    +1085.05764222993 J
+    its error                                                8.274e-04 J
+    Simpson fluctuation, grid 2003 (corners not on nodes)    +1085.05838477562 J
+    its error                                                8.483e-05 J
+
+================================================================================================
+5. D02-F4, the area ledger: +320 -410 +280 -350 +490 -330 mm2; 1 mm = 400 N m, 1 mm = 5 deg
+================================================================================================
+  F4
+  running totals at the crossings                            +0, +320, -90, +190, -160, +330, +0 mm2
+  closes to                                                  +0 mm2 (accepted within 0.5 mm2 per area: yes)
+  check ledger fluctuation in mm2 (running total / largest run of neighbours): A +490  B +490  rel 0.0e+00  tol 1e-12  same
+  1 mm2 of area is                                           +34.9065850398866 J
+  fluctuation                                                490 mm2 = 17104.226670 J
+  highest after area / lowest after area                     5 / 4 (of 6; the start is after area 0)
+  if the angle scale were left in degrees                    980000 (wrong by 57.2958)
+  F4x: last area -300 instead of -330
+  running totals at the crossings                            +0, +320, -90, +190, -160, +330, +30 mm2
+  closes to                                                  +30 mm2 (accepted within 0.5 mm2 per area: no)
+  status                                                     invalid-input: D02.areas-do-not-close
+
+================================================================================================
+6. D02-F5, the D01 engine rig, gas load 1200 N driving on both strokes, 100 rad/s
+================================================================================================
+  check work per turn, engine (closed-form energy / Simpson of the force-route torque): A +192  B +192.000000000001  rel 3.3e-15  tol 1e-10  same
+  check work per turn, engine (closed-form energy / 4 r F): A +192  B +192  rel 1.5e-16  tol 1e-12  same
+  check highest stored energy, engine (closed form at the crossings / direct search): A +11.415079493659  B +11.415079493659  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy, engine (closed form at the crossings / direct search): A -16.7376176867106  B -16.7376176867105  rel 2.0e-15  tol 1e-12  same
+  check fluctuation, engine, grid 7200 (closed form / Simpson of the force-route torque): A +28.1526971803695  B +28.152697180163  rel 7.4e-12  tol 1e-07  same
+  work per turn                                              +192 J
+  4 r F                                                      +192 J
+  mean torque                                                +30.5577490736439 N m
+  crossings                                                  41.4815, 137.0674, 242.3692, 337.2334 deg
+  highest stored energy                                      +11.415079 J at 137.0674 deg
+  lowest stored energy                                       -16.737618 J at 242.3692 deg
+  fluctuation of energy                                      +28.1526971803695 J
+  coefficient of fluctuation of energy                       +0.146628631147758
+  without the reciprocating mass: fluctuation                +27.202813557508 J
+    and its coefficient                                      +0.141681320612021
+  gas load on one stroke only: work per turn                 +0 J
+
+================================================================================================
+7. D02-F6, F7, F8: no fluctuation, a load never met, zero work
+================================================================================================
+  check work per cycle (closed form / Simpson): A +1570.7963267949  B +1570.7963267949  rel 0.0e+00  tol 1e-10  same
+  F6: T = 250 N m, constant
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +1570.7963267949 J
+  mean torque W / span                                       +250 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 none deg
+  check highest stored energy (at the crossings / direct search): A +0  B +1.78578867098042e-13  rel 1.8e-13  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +0  B +1.78578867098042e-13  rel 1.8e-13  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +1.78578867098042e-13 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +0.000000 J at 0.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +0 J
+  coefficient of fluctuation of energy                       +0
+  F6 diagnostic                                              D02.no-fluctuation (no crossings, fluctuation 0)
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717958  rel 1.4e-15  tol 1e-10  same
+  F7: preset against a steady load of 1600 N m
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +6283.18530717959 J
+  mean torque W / span                                       +1000 N m
+  net work per cycle (engine less load)                      -3769.91118430775 J
+  crossings of the load line                                 none deg
+  cycle balances?                                            no: fluctuation and coefficient not defined (infeasible)
+  check net work per cycle, F7 (closed form / Simpson): A -3769.91118430775  B -3769.91118430774  rel 2.8e-15  tol 1e-10  same
+  check fluctuation, F8 (direct search / (1/2) m v_max^2): A +6.92548962921402  B +6.92548962921402  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, F8, grid 7200 (direct search / Simpson of the force-route torque): A +6.92548962921402  B +6.92548962968871  rel 6.9e-11  tol 1e-07  same
+  F8: work per turn of the inertia torque alone              +0 J
+  F8: fluctuation                                            +6.92548962921402 J
+  F8: v_max                                                  +4.16097633651467 m/s
+  F8: coefficient                                            not defined (zero work): singular
+
+================================================================================================
+8. New cases: a touch that is not a crossing, crossings at vertices, a 720 deg cycle, refused inputs
+================================================================================================
+  check work per cycle (closed form / Simpson): A +6283.18530717959  B +6283.18530717959  rel 0.0e+00  tol 1e-10  same
+  F9: polyline that touches the mean at 90 deg
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +6283.18530717959 J
+  mean torque W / span                                       +1000 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 180.0000 deg
+  check highest stored energy (at the crossings / direct search): A +628.318530717958  B +628.318530717958  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B -3.41060513164848e-13  rel 5.4e-16  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +628.318530717958  B +628.318530717959  rel 7.2e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +628.318530717959 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +628.318531 J at  180.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +628.318531 J at 180.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +628.318530717958 J
+  coefficient of fluctuation of energy                       +0.1
+  touches (not crossings)                                    90.0000 deg
+  stored energy at the touch, 90 deg                         +314.159265358979 J
+  check work per cycle (closed form / Simpson): A +3769.91118430775  B +3769.91118430775  rel 0.0e+00  tol 1e-10  same
+  F10: a 720 deg cycle (P102)
+  cycle span                                                 720.000000 deg = +12.5663706143592 rad
+  work per cycle of the engine curve                         +3769.91118430775 J
+  mean torque W / span                                       +300 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 33.7500, 326.2500 deg
+  check highest stored energy (at the crossings / direct search): A +3229.94994697201  B +3229.94994697201  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -88.357293382213  B -88.357293382213  rel 4.3e-18  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +3318.30724035422  B +3318.30724035422  rel 9.6e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +3318.30724035422 J
+    E = +0.000000 J at    0.0000 deg, net torque -300.000000 N m
+    E = -88.357293 J at   33.7500 deg, net torque +0.000000 N m
+    E = +3229.949947 J at  326.2500 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +3229.949947 J at 326.2500 deg
+  lowest stored energy (first of equals)                     -88.357293 J at 33.7500 deg
+  fluctuation of energy                                      +3318.30724035422 J
+  coefficient of fluctuation of energy                       +0.880208333333333
+  mean torque if 2 pi were used instead of 4 pi (slip)       +600 N m
+  refused inputs:
+    cycle span zero (one vertex repeated)                    invalid-input: D02.cycle-span-not-positive
+    harmonic with span 0                                     invalid-input: D02.cycle-span-not-positive
+    vertices out of order                                    invalid-input: D02.vertices-out-of-order
+    polyline that stops at 300 deg of a 360 deg cycle        invalid-input: D02.curve-does-not-span-the-cycle
+    polyline whose end torque differs from its start         invalid-input: D02.curve-not-periodic
+    harmonic of order 1.5 on a 360 deg cycle                 invalid-input: D02.harmonic-not-periodic
+    harmonic of order 0.5 on a 720 deg cycle (allowed)       valid
+
+================================================================================================
+9. Solved problems (practice) and assessment items: new numbers
+================================================================================================
+
+  check work per cycle (closed form / Simpson): A +1884.95559215388  B +1884.95559215388  rel 2.4e-16  tol 1e-10  same
+  D02-F11, P002 practice O1: (0,200) (90,1100) (180,200) (270,-300) (360,200)
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +1884.95559215388 J
+  mean torque W / span                                       +300 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 10.0000, 170.0000 deg
+  check highest stored energy (at the crossings / direct search): A +1108.2840750164  B +1108.2840750164  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -8.72664625997164  B -8.72664625997164  rel 1.6e-18  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +1117.01072127637  B +1117.01072127637  rel 4.1e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +1117.01072127637 J
+    E = +0.000000 J at    0.0000 deg, net torque -100.000000 N m
+    E = -8.726646 J at   10.0000 deg, net torque +0.000000 N m
+    E = +1108.284075 J at  170.0000 deg, net torque -0.000000 N m
+  highest stored energy (first of equals)                    +1108.284075 J at 170.0000 deg
+  lowest stored energy (first of equals)                     -8.726646 J at 10.0000 deg
+  fluctuation of energy                                      +1117.01072127637 J
+  coefficient of fluctuation of energy                       +0.592592592592593
+
+  check work per cycle (closed form / Simpson): A +5026.54824574367  B +5026.54824574367  rel 7.2e-16  tol 1e-10  same
+  D02-F12, P004 practice O2: T = 800 + 300 sin 2theta + 200 cos theta, load at the mean
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +5026.54824574367 J
+  mean torque W / span                                       +800 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 90.0000, 199.4712, 270.0000, 340.5288 deg
+  check highest stored energy (at the crossings / direct search): A +500  B +500  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -33.3333333333333  B -33.3333333333333  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +533.333333333333  B +533.333333533392  rel 3.8e-10  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +533.333333533392 J
+    E = +0.000000 J at    0.0000 deg, net torque +200.000000 N m
+    E = +500.000000 J at   90.0000 deg, net torque +0.000000 N m
+    E = -33.333333 J at  199.4712 deg, net torque -0.000000 N m
+    E = +100.000000 J at  270.0000 deg, net torque +0.000000 N m
+    E = -33.333333 J at  340.5288 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +500.000000 J at 90.0000 deg
+  lowest stored energy (first of equals)                     -33.333333 J at 199.4712 deg
+  fluctuation of energy                                      +533.333333333333 J
+  coefficient of fluctuation of energy                       +0.106103295394597
+
+  check work per cycle (closed form / Simpson): A +3769.91118430775  B +3769.91118430777  rel 4.0e-15  tol 1e-10  same
+  D02-F13, P006 practice O3: T = 600 + 250 sin theta - 100 cos 2theta, load at the mean
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +3769.91118430775 J
+  mean torque W / span                                       +600 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 18.5861, 161.4139 deg
+  check highest stored energy (at the crossings / direct search): A +517.172068781443  B +517.172068781443  rel 2.1e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -17.1720687814434  B -17.1720687814434  rel 2.0e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +534.344137562887  B +534.344137467946  rel 1.8e-10  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +534.344137467946 J
+    E = +0.000000 J at    0.0000 deg, net torque -100.000000 N m
+    E = -17.172069 J at   18.5861 deg, net torque +0.000000 N m
+    E = +517.172069 J at  161.4139 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +517.172069 J at 161.4139 deg
+  lowest stored energy (first of equals)                     -17.172069 J at 18.5861 deg
+  fluctuation of energy                                      +534.344137562887 J
+  coefficient of fluctuation of energy                       +0.141739184675515
+
+  check work per cycle (closed form / Simpson): A +7539.8223686155  B +7539.8223686155  rel 1.2e-16  tol 1e-10  same
+  D02-F15, P010 practice O4: T = 1200 + 500 sin 2theta against a steady 1300 N m
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +7539.8223686155 J
+  mean torque W / span                                       +1200 N m
+  net work per cycle (engine less load)                      -628.318530717959 J
+  crossings of the load line                                 5.7685, 84.2315, 185.7685, 264.2315 deg
+  cycle balances?                                            no: fluctuation and coefficient not defined (infeasible)
+
+  check work per cycle (closed form / Simpson): A +2827.43338823081  B +2827.43338823081  rel 3.2e-16  tol 1e-10  same
+  D02-F16, P101 O1: T = 450 + 180 sin theta + 90 cos 2theta
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +2827.43338823081 J
+  mean torque W / span                                       +450 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 201.4707, 338.5293 deg
+  check highest stored energy (at the crossings / direct search): A +378.165126376873  B +378.165126376872  rel 1.4e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -18.1651263768725  B -18.1651263768725  rel 9.0e-18  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +396.330252753745  B +396.330252702402  rel 1.3e-10  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +396.330252702402 J
+    E = +0.000000 J at    0.0000 deg, net torque +90.000000 N m
+    E = +378.165126 J at  201.4707 deg, net torque +0.000000 N m
+    E = -18.165126 J at  338.5293 deg, net torque -0.000000 N m
+  highest stored energy (first of equals)                    +378.165126 J at 201.4707 deg
+  lowest stored energy (first of equals)                     -18.165126 J at 338.5293 deg
+  fluctuation of energy                                      +396.330252753745 J
+  coefficient of fluctuation of energy                       +0.140173152939153
+
+  check work per cycle (closed form / Simpson): A +3769.91118430775  B +3769.91118430775  rel 0.0e+00  tol 1e-10  same
+  D02-F17, P102 O1: the 720 deg cycle of F10
+  cycle span                                                 720.000000 deg = +12.5663706143592 rad
+  work per cycle of the engine curve                         +3769.91118430775 J
+  mean torque W / span                                       +300 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 33.7500, 326.2500 deg
+  check highest stored energy (at the crossings / direct search): A +3229.94994697201  B +3229.94994697201  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -88.357293382213  B -88.357293382213  rel 4.3e-18  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +3318.30724035422  B +3318.30724035422  rel 9.6e-16  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +3318.30724035422 J
+    E = +0.000000 J at    0.0000 deg, net torque -300.000000 N m
+    E = -88.357293 J at   33.7500 deg, net torque +0.000000 N m
+    E = +3229.949947 J at  326.2500 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +3229.949947 J at 326.2500 deg
+  lowest stored energy (first of equals)                     -88.357293 J at 33.7500 deg
+  fluctuation of energy                                      +3318.30724035422 J
+  coefficient of fluctuation of energy                       +0.880208333333333
+
+  check work per cycle (closed form / Simpson): A +5654.86677646163  B +5654.86677646162  rel 1.6e-15  tol 1e-10  same
+  D02-F18, P103 O2: engine 900 + 240 sin 2theta against load 900 + 120 sin theta
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +5654.86677646163 J
+  mean torque W / span                                       +900 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 75.5225, 180.0000, 284.4775 deg
+  check highest stored energy (at the crossings / direct search): A +135  B +135  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -240  B -240  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +375  B +375.000000134201  rel 3.6e-10  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +375.000000134201 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +135.000000 J at   75.5225 deg, net torque +0.000000 N m
+    E = -240.000000 J at  180.0000 deg, net torque -0.000000 N m
+    E = +135.000000 J at  284.4775 deg, net torque -0.000000 N m
+  highest stored energy (first of equals)                    +135.000000 J at 75.5225 deg
+  lowest stored energy (first of equals)                     -240.000000 J at 180.0000 deg
+  fluctuation of energy                                      +375 J
+  coefficient of fluctuation of energy                       +0.0663145596216231
+
+  check work per cycle (closed form / Simpson): A +2356.19449019235  B +2356.19449019235  rel 0.0e+00  tol 1e-10  same
+  D02-F19, P104 O2: (0,300) (90,900) (180,300) (270,0) (360,300), load at the mean
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +2356.19449019235 J
+  mean torque W / span                                       +375 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 11.2500, 168.7500 deg
+  check highest stored energy (at the crossings / direct search): A +714.221454839554  B +714.221454839555  rel 1.6e-16  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A -7.36310778185109  B -7.36310778185109  rel 1.2e-18  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +721.584562621406  B +721.584562621405  rel 1.3e-15  tol 1e-12  same
+    Simpson fluctuation, grid 3600                           +721.584562621405 J
+    E = +0.000000 J at    0.0000 deg, net torque -75.000000 N m
+    E = -7.363108 J at   11.2500 deg, net torque +0.000000 N m
+    E = +714.221455 J at  168.7500 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +714.221455 J at 168.7500 deg
+  lowest stored energy (first of equals)                     -7.363108 J at 11.2500 deg
+  fluctuation of energy                                      +721.584562621406 J
+  coefficient of fluctuation of energy                       +0.30625
+
+  check work per cycle (closed form / Simpson): A +11309.7335529233  B +11309.7335529232  rel 8.0e-16  tol 1e-10  same
+  D02-F20, P105 O3: T = 1800 + 600 sin theta - 200 sin 2theta, load at the mean
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +11309.7335529233 J
+  mean torque W / span                                       +1800 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 180.0000 deg
+  check highest stored energy (at the crossings / direct search): A +1200  B +1200  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B -2.22044604925031e-14  rel 1.9e-17  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +1200  B +1200  rel 3.8e-15  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +1200 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +1200.000000 J at  180.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +1200.000000 J at 180.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +1200 J
+  coefficient of fluctuation of energy                       +0.106103295394597
+
+  check work per cycle (closed form / Simpson): A +5026.54824574367  B +5026.54824574368  rel 1.3e-15  tol 1e-10  same
+  D02-F22, P107 O4: T = 800 + 200 sin 2theta against a steady 1100 N m
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +5026.54824574367 J
+  mean torque W / span                                       +800 N m
+  net work per cycle (engine less load)                      -1884.95559215388 J
+  crossings of the load line                                 none deg
+  cycle balances?                                            no: fluctuation and coefficient not defined (infeasible)
+
+  check work per cycle (closed form / Simpson): A +0  B +1.16665067488317e-13  rel 1.2e-13  tol 1e-10  same
+  D02-F23, P108 O4: T = 300 sin theta, load at the mean (zero)
+  cycle span                                                 360.000000 deg = +6.28318530717959 rad
+  work per cycle of the engine curve                         +0 J
+  mean torque W / span                                       +0 N m
+  net work per cycle (engine less load)                      +0 J
+  crossings of the load line                                 0.0000, 180.0000 deg
+  check highest stored energy (at the crossings / direct search): A +600  B +600  rel 0.0e+00  tol 1e-12  same
+  check lowest stored energy (at the crossings / direct search): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 3600 (closed form / Simpson with the crossing triangle): A +600  B +600.000000000002  rel 3.2e-15  tol 1e-07  same
+    Simpson fluctuation, grid 3600                           +600.000000000002 J
+    E = +0.000000 J at    0.0000 deg, net torque +0.000000 N m
+    E = +600.000000 J at  180.0000 deg, net torque +0.000000 N m
+  highest stored energy (first of equals)                    +600.000000 J at 180.0000 deg
+  lowest stored energy (first of equals)                     +0.000000 J at 0.0000 deg
+  fluctuation of energy                                      +600 J
+  coefficient of fluctuation of energy                       not defined (zero work)
+  check crossing, P004 (closed form / grid and bisection): A +1.5707963267949  B +1.5707963267949  rel 0.0e+00  tol 1e-11  same
+  check crossing, P004 (closed form / grid and bisection): A +3.48142956304391  B +3.48142956304391  rel 0.0e+00  tol 1e-11  same
+  check crossing, P004 (closed form / grid and bisection): A +4.71238898038469  B +4.71238898038469  rel 0.0e+00  tol 1e-11  same
+  check crossing, P004 (closed form / grid and bisection): A +5.94334839772546  B +5.94334839772547  rel 8.9e-16  tol 1e-11  same
+  check crossing, P006 (closed form / grid and bisection): A +0.324388570301367  B +0.324388570301367  rel 0.0e+00  tol 1e-11  same
+  check crossing, P006 (closed form / grid and bisection): A +2.81720408328843  B +2.81720408328843  rel 0.0e+00  tol 1e-11  same
+  check crossing, P103 (closed form / grid and bisection): A +0  B +0  rel 0.0e+00  tol 1e-11  same
+  check crossing, P103 (closed form / grid and bisection): A +1.31811607165282  B +1.31811607165282  rel 0.0e+00  tol 1e-11  same
+  check crossing, P103 (closed form / grid and bisection): A +3.14159265358979  B +3.14159265358979  rel 0.0e+00  tol 1e-11  same
+  check crossing, P103 (closed form / grid and bisection): A +4.96506923552677  B +4.96506923552677  rel 8.9e-16  tol 1e-11  same
+
+  D02-F14, P008 practice O3: +180 -260 +410 -150 +90 -270 mm2; 1 mm = 250 N m, 1 mm = 4 deg
+  running totals at the crossings                            +0, +180, -80, +330, +180, +270, +0 mm2
+  closes to                                                  +0 mm2 (accepted within 0.5 mm2 per area: yes)
+  check ledger fluctuation in mm2 (running total / largest run of neighbours): A +410  B +410  rel 0.0e+00  tol 1e-12  same
+  1 mm2 of area is                                           +17.4532925199433 J
+  fluctuation                                                410 mm2 = 7155.849933 J
+  highest after area / lowest after area                     3 / 2 (of 6; the start is after area 0)
+  if the angle scale were left in degrees                    410000 (wrong by 57.2958)
+
+  D02-F21, P106 O3: +240 -380 +310 -120 +150 -200 mm2; 1 mm = 500 N m, 1 mm = 6 deg
+  running totals at the crossings                            +0, +240, -140, +170, +50, +200, +0 mm2
+  closes to                                                  +0 mm2 (accepted within 0.5 mm2 per area: yes)
+  check ledger fluctuation in mm2 (running total / largest run of neighbours): A +380  B +380  rel 0.0e+00  tol 1e-12  same
+  1 mm2 of area is                                           +52.3598775598299 J
+  fluctuation                                                380 mm2 = 19896.753473 J
+  highest after area / lowest after area                     1 / 2 (of 6; the start is after area 0)
+  if the angle scale were left in degrees                    1140000 (wrong by 57.2958)
+
+================================================================================================
+10. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
+================================================================================================
+  ch:L160  printed            62.831853   here            62.831853   same
+  ch:L160  printed            10.000000   here            10.000000   same
+  ch:L161  printed             4.000000   here             4.000000   same
+  ch:L161  printed             0.063662   here             0.063662   same
+  ch:L169  printed          6283.185307   here          6283.185307   same
+  ch:L169  printed                8.884   here                8.884   same
+  ch:L169  printed               81.116   here               81.116   same
+  ch:L169  printed              188.884   here              188.884   same
+  ch:L169  printed              261.116   here              261.116   same
+  ch:L170  printed          +412.255534   here          +412.255534   same
+  ch:L170  printed           -12.255534   here           -12.255534   same
+  ch:L170  printed           424.511068   here           424.511068   same
+  ch:L170  printed             0.067563   here             0.067563   same
+  ch:L177  printed              1550.00   here              1550.00   same
+  ch:L177  printed                45.00   here                45.00   same
+  ch:L177  printed               716.67   here               716.67   same
+  ch:L177  printed               110.91   here               110.91   same
+  ch:L177  printed             +200.000   here             +200.000   same
+  ch:L172  printed              850.000   here              850.000   same
+  ch:L179  printed              424.511   here              424.511   same
+  ch:L179  printed              0.06756   here              0.06756   same
+  ch:L179  printed                81.12   here                81.12   same
+  ch:L179  printed                 8.88   here                 8.88   same
+  ch:L180  printed              238.886   here              238.886   same
+  ch:L180  printed              0.03802   here              0.03802   same
+  ch:L180  printed                76.68   here                76.68   same
+  ch:L180  printed                13.32   here                13.32   same
+  ch:L181  printed              617.500   here              617.500   same
+  ch:L181  printed              0.09828   here              0.09828   same
+  ch:L181  printed                83.51   here                83.51   same
+  ch:L181  printed                 6.49   here                 6.49   same
+  ch:L182  printed              400.000   here              400.000   same
+  ch:L182  printed              0.06366   here              0.06366   same
+  ch:L182  printed                90.00   here                90.00   same
+  ch:L182  printed                 0.00   here                 0.00   same
+  ch:L183  printed              477.772   here              477.772   same
+  ch:L183  printed              0.07604   here              0.07604   same
+  ch:L183  printed                76.68   here                76.68   same
+  ch:L183  printed                13.32   here                13.32   same
+  ch:L187  printed                0.000   here                0.000   same
+  ch:L187  printed               53.729   here               53.729   same
+  ch:L187  printed              126.271   here              126.271   same
+  ch:L187  printed              180.000   here              180.000   same
+  ch:L187  printed              233.729   here              233.729   same
+  ch:L187  printed              306.271   here              306.271   same
+  ch:L187  printed          9424.777961   here          9424.777961   same
+  ch:L188  printed          +218.475351   here          +218.475351   same
+  ch:L188  printed          -278.475351   here          -278.475351   same
+  ch:L188  printed           496.950702   here           496.950702   same
+  ch:L188  printed             0.052728   here             0.052728   same
+  ch:L162  printed             3.81e-07   here             3.81e-07   same
+  ch:L171  printed             2.32e-04   here             2.32e-04   same
+  ch:L189  printed             2.74e-04   here             2.74e-04   same
+  ch:L202  printed          1099.557429   here          1099.557429   same
+  ch:L202  printed           175.000000   here           175.000000   same
+  ch:L202  printed               11.667   here               11.667   same
+  ch:L202  printed              166.875   here              166.875   same
+  ch:L203  printed         +1067.241567   here         +1067.241567   same
+  ch:L203  printed           -17.816903   here           -17.816903   same
+  ch:L203  printed          1085.058470   here          1085.058470   same
+  ch:L203  printed             0.986814   here             0.986814   same
+  ch:L208  printed            34.906585   here            34.906585   same
+  ch:L208  printed            17104.227   here            17104.227   same
+  ch:L209  printed               980000   here               980000   same
+  ch:L209  printed               57.296   here               57.296   same
+  ch:L216  printed           192.000000   here           192.000000   same
+  ch:L216  printed            30.557749   here            30.557749   same
+  ch:L216  printed               41.482   here               41.482   same
+  ch:L216  printed              137.067   here              137.067   same
+  ch:L216  printed              242.369   here              242.369   same
+  ch:L216  printed              337.233   here              337.233   same
+  ch:L217  printed           +11.415079   here           +11.415079   same
+  ch:L217  printed           -16.737618   here           -16.737618   same
+  ch:L217  printed            28.152697   here            28.152697   same
+  ch:L217  printed             0.146629   here             0.146629   same
+  ch:L218  printed            27.202814   here            27.202814   same
+  ch:L218  printed             0.141681   here             0.141681   same
+  ch:L221  printed          1570.796327   here          1570.796327   same
+  ch:L223  printed  -3.769911184308e+03   here  -3.769911184308e+03   same
+  ch:L224  printed           -3769.9112   here           -3769.9112   same
+  ch:L228  printed             6.925490   here             6.925490   same
+  ch:L228  printed              4.16098   here              4.16098   same
+  82 of 82 same
+
+  Notes on chapter values (not discrepancies):
+  ch:L170  81.116 / 8.884 deg: first of two equal highs and lows; highs at 81.116 and 261.116 deg are equal, as are lows at 8.884 and 188.884 deg
+  ch:L162  bound 3.81e-07 J: max|T'| h^2 / 4; the chapter's bound is the fluctuation bound (two extremes); plan 6.2 writes h^2/8, the bound per extreme
+  ch:L208  crossing 6 / crossing 5: after area 5 / after area 4; the chapter counts the start as crossing 1
+
+================================================================================================
+11. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale)
+================================================================================================
+  crossing, F2                                                 8.9e-16  (tolerance 1e-11)
+  crossing, P004                                               8.9e-16  (tolerance 1e-11)
+  crossing, P006                                               0.0e+00  (tolerance 1e-11)
+  crossing, P103                                               8.9e-16  (tolerance 1e-11)
+  fluctuation, F8                                              0.0e+00  (tolerance 1e-12)
+  fluctuation, F8, grid 7200                                   6.9e-11  (tolerance 1e-07)
+  fluctuation, engine, grid 7200                               7.4e-12  (tolerance 1e-07)
+  fluctuation, grid 3600                                       1.6e-09  (tolerance 1e-07)
+  fluctuation, grid 7200                                       1.0e-10  (tolerance 1e-07)
+  highest stored energy                                        1.8e-13  (tolerance 1e-12)
+  highest stored energy, engine                                0.0e+00  (tolerance 1e-12)
+  ledger fluctuation in mm2                                    0.0e+00  (tolerance 1e-12)
+  lowest stored energy                                         5.4e-16  (tolerance 1e-12)
+  lowest stored energy, engine                                 2.0e-15  (tolerance 1e-12)
+  net work per cycle, F7                                       2.8e-15  (tolerance 1e-10)
+  work per cycle                                               1.2e-13  (tolerance 1e-10)
+  work per turn, engine                                        3.3e-15  (tolerance 1e-10)
+
+  route pairs that differ beyond tolerance: 0
+
+================================================================================================
+12. Intermediate steps and slip answers quoted in the specification
+================================================================================================
+  F3 / P001: area of the first triangle (0 to 60 deg)        +471.238898038469 J
+  F3 / P001: work if angles were left in degrees             +63000 N m deg
+  F1 / P005: 2 x (400 / 2) for the sin 2theta term alone     +400 J
+  F1: radians per degree                                     +0.0174532925199433
+  P101 slip: work over 180 deg instead of 360                +1773.71669411541 J
+  P105 slip: degrees in the integral, 1200 x 57.2958         +68754.9354156988 J
+  P106 slip: angle scale in degrees, 380 x 500 x 6           +1140000 N m deg
+  P108: (1/2) energy swing of 300 sin theta, 2 x 300         +600 J
+  P002, P107: 2 pi                                           +6.28318530717959
+END
