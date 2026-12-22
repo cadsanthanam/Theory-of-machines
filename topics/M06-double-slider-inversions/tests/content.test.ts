@@ -41,13 +41,14 @@ describe('M06 content reference', () => {
     const out = execFileSync(process.execPath, [fileURLToPath(new URL('./content-reference.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
     expect(out).toContain('check passed');
   }, 60000); // the script searches for every pose; about a second alone, longer when the whole suite runs beside it
-  it('the script uses no production code, and finds the positions without the sine or cosine of the angle', () => {
+  it('the script uses no production code, and its main trammel and yoke route is a search, not the closed forms', () => {
     const source = readFileSync(new URL('./content-reference.mjs', import.meta.url), 'utf8');
     expect([...source.matchAll(/^import .* from '([^']+)';$/gm)].map((m) => m[1])).toEqual(['node:fs']);
     expect(source).not.toMatch(/import\(/);
-    expect(source).not.toMatch(/Math\.(cos|sin)\(/);
     const body = (name: string) => source.slice(source.indexOf(`function ${name}(`), source.indexOf('\n}\n', source.indexOf(`function ${name}(`)));
-    expect(body('legs')).toContain('Math.atan2'); expect(body('legs')).toContain('Math.sqrt'); expect(body('legs')).not.toContain('turn(');
+    // legs() is the search: atan2 and Pythagoras, with no call of a sine, cosine or tangent and none of the half-angle helper.
+    // That is a different computation, not different mathematics; the cross-check and the Oldham route do use the half-angle tangent.
+    expect(body('legs')).toContain('Math.atan2'); expect(body('legs')).toContain('Math.sqrt'); expect(body('legs')).not.toMatch(/Math\.(cos|sin|tan)\(|turn\(/);
     expect(body('trammelPose')).toContain('legs(bar, deg)'); expect(body('yokePose')).toContain('legs(r, deg)');
   });
   it('the reference and the lesson state the same givens for the same cases', () => {
@@ -189,6 +190,18 @@ describe('M06 solved problems and assessment against the independent reference',
     for (const p of all) if (p.kind !== 'worked') for (const x of p.fields) if (x.kind === 'choice') { choices++; expect(p.explanation, `${p.id}.${x.id}`).toContain(lower(printAnswer(x))); }
     expect(choices).toBe(7);
   });
+  it('the right option does not sit in the same place from question to question', () => {
+    // Every choice a learner answers (practice and assessment): the place of the right option, counted from 0.
+    const places = all.filter((p) => p.kind !== 'worked').flatMap((p) => p.fields.filter((x) => x.kind === 'choice').map((x) => x.answer));
+    expect(places).toHaveLength(7);
+    const count = (place: number) => places.filter((x) => x === place).length, used = [...new Set(places)];
+    for (const place of used) expect(count(place), `place ${place} of ${places.join(', ')}`).toBeLessThanOrEqual(places.length / 2);
+    expect(used.length).toBeGreaterThanOrEqual(3);
+    // Within the assessment alone, too, and never the same place three questions running.
+    const asked = items.flatMap((p) => p.fields.filter((x) => x.kind === 'choice').map((x) => x.answer));
+    for (const place of new Set(asked)) expect(asked.filter((x) => x === place).length).toBeLessThanOrEqual(asked.length / 2);
+    for (let i = 2; i < asked.length; i++) expect(asked[i] === asked[i - 1] && asked[i] === asked[i - 2], asked.join(', ')).toBe(false);
+  });
   it('states where an angle is measured from, and asks for the Oldham distances from the shafts, not for travel', () => {
     for (const p of all) {
       const c = ref[p.id]!.input, said = [p.prompt, ...(p.given ?? [])].join(' ');
@@ -266,7 +279,7 @@ describe('M06 reading text', () => {
     }
   });
   it('the figure of a worked example draws and reads out the givens only', () => {
-    const draw = (id: string) => { const fig = figures[id]!, svg = renderToStaticMarkup(createElement(Stage, { m: fig.m, v: fig.v, deg: fig.deg, show: fig.show ?? 'all', names: true })); return { svg, said: nums([/aria-label="([^"]*)"/.exec(svg)![1]!, ...[...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]!)].join(' ')) }; };
+    const draw = (id: string) => { const svg = renderToStaticMarkup(createElement(Stage, { ...figures[id]!, names: true })); return { svg, said: nums([/aria-label="([^"]*)"/.exec(svg)![1]!, ...[...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]!)].join(' ')) }; };
     const asked = (id: string, keys: string[]) => keys.map((k) => (ref[id]!.expected[k] as number).toFixed(0));
     const design = draw('M06-P013'); // given: the path. Asked: the two distances and the bar.
     expect(design.said).toEqual(['130', '70', '130', '70']);
@@ -280,6 +293,14 @@ describe('M06 reading text', () => {
     const old = draw('M06-P017'); // given: the offset. Asked: the circle (its dashed drawing and its sentence are left off).
     expect(old.said).toEqual(['18']); expect(old.svg).not.toContain('Dashed circle'); expect(old.svg).not.toContain('var(--success)'); expect(old.svg).not.toMatch(/circles \d+ mm across/);
     expect(figureNotes.path).toContain('The trammel is left off'); expect(figureNotes.machine).toContain('The answers are left off');
+  });
+  it('a path-only figure can be asked for the trammel alone: the type refuses it for the other machines, and so does the drawing', () => {
+    for (const m of ['yoke', 'oldham'] as const) {
+      // @ts-expect-error show "path" is not in the type for the yoke or the Oldham coupling
+      const props: Parameters<typeof Stage>[0] = { m, v: [30, 0], deg: 20, show: 'path' };
+      expect(() => renderToStaticMarkup(createElement(Stage, props)), m).toThrow('show "path" exists only for the trammel');
+    }
+    for (const fig of Object.values(figures)) if (fig.show === 'path') expect(fig.m).toBe('trammel');
   });
   it('the Experiment still draws everything: the path, the sizes and no letters', () => {
     const plain = (m: 'trammel' | 'yoke' | 'oldham', i: number) => renderToStaticMarkup(createElement(Stage, { m, v: settings[m][i]!.v, deg: 60 }));
@@ -306,11 +327,19 @@ describe('M06 reading text', () => {
     expect(shared.parts[1]![1]).toContain('the sliding piece on the crank pin'); expect(shared.rows[1]![1]).toContain('The sliding piece along the slot'); expect(shared.yokePiece).toContain('fourth part');
     expect(concepts[1]!.body[0]).toContain('The sliding piece on its pin Q');
   });
-  it('the Recap leads to a section of the next topic that is written', () => {
-    const [, id, section] = /^\/lab\/(M\d\d)\/(\w+)$/.exec(recap.next.to)!;
-    expect(id).toBe('M07');
-    const lab = readFileSync(`topics/${readdirSync('topics').find((d) => d.startsWith('M07-'))}/Lab.tsx`, 'utf8');
-    if (lab.includes('not written yet')) { expect(section).toBe('experiment'); expect(lab).toMatch(/section === 'experiment' \? </); expect(recap.next.label).toContain('experiment'); }
+  it('the Recap leads to a section that the next topic serves by name', () => {
+    const [, id, section] = /^\/lab\/(M\d\d)\/(\w+)$/.exec(recap.next.to) ?? [];
+    expect(id).toBe('M07'); expect(metadata.sections).toContain(section);
+    const folder = readdirSync('topics').find((d) => d.startsWith('M07-'));
+    expect(folder, 'the folder of M07').toBeDefined();
+    const lab = readFileSync(`topics/${folder}/Lab.tsx`, 'utf8');
+    // The sections M07's Lab.tsx serves by name, each with the element it renders: "section === 'x' ? <Element".
+    const served = Object.fromEntries([...lab.matchAll(/section === '(\w+)'\s*\?\s*<(\w+)/g)].map((m) => [m[1]!, m[2]!]));
+    // If M07 stops choosing its sections this way the list is empty and this fails: read its Lab.tsx and rewrite the check, do not loosen it.
+    expect(Object.keys(served).length, 'sections that M07 Lab.tsx serves by name').toBeGreaterThan(0);
+    expect(Object.keys(served), 'the Recap link must point at a section M07 serves by name').toContain(section);
+    expect(served[section!], 'that section renders a component of its own, not a notice').toMatch(/^[A-Z]/);
+    if (section !== 'intro') expect(recap.next.label).toContain(section);
   });
   it('the style rules that lean on the shared page still have something to hold on to', () => {
     const css = readFileSync(new URL('../reading.css', import.meta.url), 'utf8'), page = readFileSync('src/shared/learning/Learning.tsx', 'utf8');

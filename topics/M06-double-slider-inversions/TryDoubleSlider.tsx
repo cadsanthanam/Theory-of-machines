@@ -48,8 +48,12 @@ const VIEWS: Record<Machine, { x: number; y: number; w: number; h: number }> = {
  * path only, and the text alternative names only the path. names: letter the points.
  */
 export type Show = 'all' | 'machine' | 'path';
-export function Stage({ m, v, deg, show = 'all', names = false }: { m: Machine; v: Size; deg: number; show?: Show; names?: boolean }) {
-  const bare = show === 'machine', pathOnly = show === 'path' && m === 'trammel';
+/** 'path' can be asked for the trammel only: the other two machines have no figure that gives a path and asks for the machine. */
+export type StageProps = { v: Size; deg: number; names?: boolean } & ({ m: Machine; show?: 'all' | 'machine' } | { m: 'trammel'; show: 'path' });
+export function Stage({ m, v, deg, show = 'all', names = false }: StageProps) {
+  // The type forbids it; this stops a caller that gets round the type from being handed the full drawing, answers and all.
+  if (show === 'path' && m !== 'trammel') throw new Error(`Stage: show "path" exists only for the trammel, not for the ${m}`);
+  const bare = show === 'machine', pathOnly = show === 'path';
   const svg = useRef<SVGSVGElement>(null), [scale, setScale] = useState(1), view = VIEWS[m];
   useEffect(() => {
     const node = svg.current;
