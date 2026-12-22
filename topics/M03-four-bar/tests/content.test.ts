@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import fixtures from './fixtures.json';
 import * as ref from './content-reference.mjs';
-import { KINDS, authoredLoops, bar, cases, examples, fixedFor, kindWithFixed, lengthTests, poseAt, practice, questions, swingOf, worked } from '../content';
+import { BEHAVIOURS, KINDS, authoredLoops, bar, behaviourWithFixed, cases, examples, fixedFor, kindWithFixed, lengthTests, poseAt, practice, questions, swingOf, turningWithFixed, worked } from '../content';
 import type { FigureSpec, Linkage, Loop, Task } from '../content';
 import { activities, concepts, learningMap, outcomes, overview, practiceIds, questionIds, recap, workedIds } from '../lesson';
 import { queryAt, roles } from '../model';
@@ -22,6 +22,11 @@ const number = (id: string, field: string): NumberField => { const f = task(id).
 const picked = (id: string, field: string): string => { const f = task(id).fields.find(x => x.id === field); if (!f || f.kind !== 'choice') throw new Error(`${id} ${field}`); return f.options[f.answer]!; };
 const loopOf = (k: Linkage): Loop => [k.OD, k.OA, k.AB, k.DB];
 const sortedKey = (mm: readonly number[]) => [...mm].sort((a, b) => a - b).join(',');
+/** "a, b, c and d", as the prompts write a set of lengths. Written out here so the test does not borrow the lesson's own helper. */
+const listed = (v: readonly number[]) => `${v[0]}, ${v[1]}, ${v[2]} and ${v[3]}`;
+const linkageGivens = (k: Linkage) => [`Fixed link OD = ${k.OD} mm`, `Input OA = ${k.OA} mm`, `Coupler AB = ${k.AB} mm`, `Output DB = ${k.DB} mm`];
+const labels = (id: string) => task(id).fields.map(f => f.label);
+const options = (id: string, field: string) => { const f = task(id).fields.find(x => x.id === field); if (!f || f.kind !== 'choice') throw new Error(`${id} ${field}`); return f.options; };
 
 describe('the reference stands on hand calculations', () => {
   it('every hand value written out in content-reference.mjs holds', () => { expect(ref.checkHandValues()).toBe(ref.handValues.length); });
@@ -40,7 +45,8 @@ describe('outcome 1: the pose at one input angle (model against the cosine rule)
     expect(Math.hypot(got.A[0] - pts.A[0], got.A[1] - pts.A[1])).toBeLessThan(TIGHT);
     expect(Math.hypot(got.B[0] - pts.B[0], got.B[1] - pts.B[1])).toBeLessThan(TIGHT);
     expect(task(id).given).toContain(`Input angle ${deg}°, measured at O from the line OD`);
-    expect(task(id).given.slice(0, 4)).toEqual([`Fixed link OD = ${k.OD} mm`, `Input OA = ${k.OA} mm`, `Coupler AB = ${k.AB} mm`, `Output DB = ${k.DB} mm`]);
+    expect(task(id).given.slice(0, 4)).toEqual(linkageGivens(k));
+    expect(task(id).given).toHaveLength(5);
   });
   it('the printed answers are the hand-worked ones', () => {
     expect(printAnswer(number('M03-P007', 'AD'))).toBe('87.2 mm');
@@ -65,13 +71,30 @@ describe('outcome 1: the pose at one input angle (model against the cosine rule)
     // Loop order: fixed, driven, then the link pinned to neither fixed pin (coupler), then the other link on the fixed link (output).
     expect(picked('M03-P015', 'coupler')).toBe(`The ${cases.Q1[2]} mm link`);
     expect(picked('M03-P015', 'output')).toBe(`The ${cases.Q1[3]} mm link`);
+    // What the learner is shown is the case that was checked: the loop in order, which link is fixed and which is turned, and the four links as choices.
+    expect(task('M03-P015').prompt).toBe(`Four links are pinned in a loop in this order: ${listed(cases.Q1)} mm. The ${cases.Q1[0]} mm link is fixed and the ${cases.Q1[1]} mm link is turned by hand.`);
+    for (const field of ['coupler', 'output']) expect(options('M03-P015', field)).toEqual(cases.Q1.map(l => `The ${l} mm link`));
     expect(roles(bar(cases.Q1, 1, 2))).toEqual({ g: cases.Q1[0], a: cases.Q1[1], b: cases.Q1[2], c: cases.Q1[3] });
   });
 });
 
 describe('outcome 2: can the links close, can a link turn fully (model margins against sorting and adding)', () => {
   const sets: Loop[] = [cases.W2, cases.P2, cases.Q3, cases.Q4, cases.Q6, ...Object.values(examples.loops)];
-  for (const mm of sets) it(`${mm.join(', ')} mm`, () => { expect(lengthTests(mm)).toEqual(ref.lengthTests(mm)); });
+  for (const mm of sets) it(`${mm.join(', ')} mm`, () => {
+    expect(lengthTests(mm)).toEqual(ref.lengthTests(mm));
+    // The turning verdict a second way, with no length rule: sweep every link through a whole turn and test the loop for closure.
+    expect(ref.anyTurnBySweep(mm)).toBe(lengthTests(mm).turns);
+  });
+  it('the lengths shown in each prompt are the lengths that were checked', () => {
+    for (const [id, mm] of [['M03-P008', cases.W2], ['M03-P012', cases.P2]] as const) {
+      expect(task(id).prompt).toBe(`Four links measure ${listed(mm)} mm. Can they close into a loop? Can any link turn all the way round?`);
+      expect(task(id).given).toEqual([`Link lengths ${listed(mm)} mm`]);
+    }
+    expect(task('M03-P017').prompt).toBe(`Four links measure ${listed(cases.Q3)} mm.`);
+    expect(task('M03-P018').prompt).toBe(`Four links measure ${listed(cases.Q4)} mm. They can close into a loop.`);
+    expect(ref.lengthTests(cases.Q4).closes).toBe(true);
+    for (const id of ['M03-P017', 'M03-P018']) expect(task(id).given).toEqual([]);
+  });
   it('the fields carry the reference sums and verdicts', () => {
     for (const [id, mm] of [['M03-P008', cases.W2], ['M03-P012', cases.P2]] as const) {
       const want = ref.lengthTests(mm);
@@ -108,8 +131,45 @@ describe('outcome 2: can the links close, can a link turn fully (model margins a
 });
 
 describe('outcome 3: fix a different link (model classification against the place of the fixed link in the loop)', () => {
-  for (const mm of [cases.W3, cases.P3, cases.Q5, cases.Q6]) it(`${mm.join(', ')} mm, each link fixed in turn`, () => {
-    for (const g of [1, 2, 3, 4]) expect(kindWithFixed(mm, g)).toBe(ref.kindWithFixed(mm, g));
+  for (const mm of [cases.W3, cases.P3, cases.Q5]) it(`${mm.join(', ')} mm, each link fixed in turn`, () => {
+    for (const g of [1, 2, 3, 4]) {
+      expect(kindWithFixed(mm, g)).toBe(ref.kindWithFixed(mm, g));
+      // The same case a third way, with no rule about lengths or places in the loop: sweep each link on the fixed link through a whole turn.
+      // Two turn fully in a double-crank, one in a crank-rocker, none in a double-rocker.
+      expect(turningWithFixed(mm, g)).toBe(ref.turningBySweep(mm, g));
+      expect(kindWithFixed(mm, g)).toBe(2 - ref.turningBySweep(mm, g));
+      expect(behaviourWithFixed(mm, g)).toBe(kindWithFixed(mm, g));
+    }
+    expect([1, 2, 3, 4].map(g => ref.turningBySweep(mm, g)).sort()).toEqual([0, 1, 1, 2]);
+  });
+  it('65, 40, 100, 50 mm: no link on any fixed link turns fully, by the model, by the length rule and by the sweep; the lesson gives the case no name', () => {
+    for (const g of [1, 2, 3, 4]) {
+      expect(turningWithFixed(cases.Q6, g)).toBe(0);
+      expect(ref.turningBySweep(cases.Q6, g)).toBe(0);
+      expect(ref.kindWithFixed(cases.Q6, g)).toBe(3);
+      expect(BEHAVIOURS[behaviourWithFixed(cases.Q6, g)]).toBe('Both only rock');
+      expect(() => kindWithFixed(cases.Q6, g)).toThrow(/no name/);
+    }
+    expect(KINDS).toHaveLength(3);
+  });
+  it('the loop, the fixed link and the choices shown are the case that was checked', () => {
+    const fixedLabel = (mm: Loop, g: number) => `With the ${mm[g - 1]} mm link fixed, what is the linkage?`, inOrder = (mm: Loop) => `Four links are pinned in a loop in this order: ${listed(mm)} mm.`;
+    const turnsBecause = (mm: Loop) => { const s = [...mm].sort((a, b) => a - b); return ` A link can turn fully, because ${s[0]} + ${s[3]} is less than ${s[1]} + ${s[2]}.`; };
+    expect(task('M03-P009').prompt).toBe(`${inOrder(cases.W3)} What does the linkage become when each link is fixed in turn?`);
+    expect(labels('M03-P009')).toEqual([1, 2, 3, 4].map(g => fixedLabel(cases.W3, g)));
+    expect(task('M03-P013').prompt).toBe(inOrder(cases.P3) + turnsBecause(cases.P3));
+    expect(labels('M03-P013')).toEqual([fixedLabel(cases.P3, 1), fixedLabel(cases.P3, 2), 'Which link must be fixed so that both links pinned to it turn all the way round?']);
+    expect(options('M03-P013', 'both')).toEqual(cases.P3.map(l => `The ${l} mm link`));
+    expect(task('M03-P019').prompt).toBe(inOrder(cases.Q5) + turnsBecause(cases.Q5));
+    expect(labels('M03-P019')).toEqual([fixedLabel(cases.Q5, 4), 'Which link must be fixed so that both links pinned to it turn all the way round?']);
+    expect(options('M03-P019', 'both')).toEqual(cases.Q5.map(l => `The ${l} mm link`));
+    for (const mm of [cases.P3, cases.Q5]) expect(ref.lengthTests(mm).turns).toBe(true);
+    for (const id of ['M03-P009', 'M03-P013']) expect(task(id).given).toEqual([`Order round the loop: ${listed(id === 'M03-P009' ? cases.W3 : cases.P3)} mm`]);
+    expect(task('M03-P020').prompt).toBe(`${inOrder(cases.Q6)} They can close into a loop. The ${cases.Q6[0]} mm link is fixed.`);
+    expect(ref.lengthTests(cases.Q6).closes).toBe(true);
+    expect(labels('M03-P020')[2]).toBe(`With the ${cases.Q6[0]} mm link fixed, what do the two links pinned to it do?`);
+    // The loop drawn beside each of these problems is the same loop, in the same order.
+    for (const [id, mm] of [['M03-P009', cases.W3], ['M03-P013', cases.P3], ['M03-P019', cases.Q5], ['M03-P020', cases.Q6]] as const) expect(task(id).figure!.mm).toEqual(mm);
   });
   it('the marked choices are the reference cases', () => {
     const name = (mm: Loop, g: number) => KINDS[ref.kindWithFixed(mm, g)];
@@ -121,8 +181,22 @@ describe('outcome 3: fix a different link (model classification against the plac
     expect(fixedFor(cases.P3, 0)).toBe([1, 2, 3, 4].find(g => ref.kindWithFixed(cases.P3, g) === 0));
     expect(picked('M03-P019', 'fix4')).toBe('A double-rocker');
     expect(picked('M03-P019', 'both')).toBe('The 35 mm link');
-    expect(picked('M03-P020', 'fix1')).toBe('None of these: no link turns fully');
-    expect([1, 2, 3, 4].map(g => ref.kindWithFixed(cases.Q6, g))).toEqual([3, 3, 3, 3]);
+    // Question 6 asks what the links do, not what the case is called: books differ on the name of a loop in which no link turns fully.
+    const t6 = ref.lengthTests(cases.Q6);
+    expect([t6.shortLong, t6.middleTwo, t6.turns]).toEqual([140, 115, false]);
+    expect(number('M03-P020', 'sl').expected).toBe(t6.shortLong);
+    expect(number('M03-P020', 'pq').expected).toBe(t6.middleTwo);
+    expect(options('M03-P020', 'does')).toEqual([...BEHAVIOURS]);
+    expect(picked('M03-P020', 'does')).toBe(BEHAVIOURS[2 - ref.turningBySweep(cases.Q6, 1)]);
+    expect(picked('M03-P020', 'does')).toBe('Both only rock');
+    expect(picked('M03-P020', 'other')).toBe(ref.anyTurnBySweep(cases.Q6) ? 'Yes' : 'No');
+    expect(picked('M03-P020', 'other')).toBe('No');
+    // No problem asks the learner to name that case, and no option names it.
+    for (const t of all) for (const f of t.fields) if (f.kind === 'choice' && f.options.some(o => (KINDS as readonly string[]).includes(o))) {
+      expect(f.options).toEqual([...KINDS]);
+      const loop = t.figure!.mm;
+      expect(ref.lengthTests(loop).turns, t.id).toBe(true);
+    }
   });
   it('the worked steps name the neighbours and the opposite link from the loop, not from a sorted list', () => {
     const steps = task('M03-P009').steps!;
@@ -184,8 +258,28 @@ describe('outcome 4: how far the output swings (model reachable arc against two 
     expect(steps).toContain(`= −0.1429, so the angle at D is ${want.angleFar.toFixed(2)}°`);
     expect(steps).toContain(`gives 0.8857, so the angle at D is ${want.angleNear.toFixed(2)}°`);
     expect(steps).toContain(`= ${want.swing.toFixed(2)}°, about ${want.swing.toFixed(1)}°`);
-    expect(task('M03-P021').hint).toContain('115 mm, and 55 mm');
+    expect(task('M03-P021').hint).toContain('115 mm and 55 mm');
     expect(task('M03-P021').hint).not.toContain(ref.swingOf(cases.Q7).swing.toFixed(1));
+  });
+  it('the linkage shown in each swing problem is the linkage that was checked', () => {
+    for (const [id, k] of swings) {
+      expect(task(id).given).toEqual(linkageGivens(k));
+      expect(task(id).figure!.mm).toEqual(loopOf(k));
+      expect([task(id).figure!.ground, task(id).figure!.input]).toEqual([1, 2]);
+    }
+  });
+  it('printed end angles subtract to the printed swing, so a learner who checks the subtraction agrees', () => {
+    const sentences = [task('M03-P010').steps!.at(-1)!, task('M03-P014').steps!.at(-1)!, task('M03-P021').explanation];
+    const cases4 = [cases.W1, cases.P1, cases.Q7], ids = ['M03-P010', 'M03-P014', 'M03-P021'];
+    sentences.forEach((s, i) => {
+      const want = ref.swingOf(cases4[i]!), shown = (i < 2 ? s : task('M03-P021').explanation).match(/\d+\.\d+(?=°)/g)!.map(Number);
+      const [far, near, difference, answer] = shown as [number, number, number, number];
+      expect([far, near]).toEqual([+want.angleFar.toFixed(2), +want.angleNear.toFixed(2)]);
+      expect((far - near).toFixed(2)).toBe(difference.toFixed(2));
+      expect(difference.toFixed(2)).toBe(want.swing.toFixed(2));
+      expect(answer.toFixed(1)).toBe(want.swing.toFixed(1));
+      expect(printAnswer(number(ids[i]!, 'swing'))).toBe(`${answer.toFixed(1)} °`);
+    });
   });
 });
 
@@ -211,13 +305,28 @@ describe('marking', () => {
       f.options.forEach((_, i) => expect(markField(String(i), f), `${id} ${f.id}`).toBe(i === f.answer ? 'right' : 'wrong'));
     }
   });
-  it('no assessment question shows its answer before a check: prompt, givens, hint, slip and figure caption do not contain it', () => {
+  /** Everything a learner can read on a question before an answer is marked right: title, prompt, givens, labels, hint, wrong-answer feedback, figure text. */
+  const beforeRight = (q: Task) => [q.title, q.prompt, ...q.given, ...q.fields.map(f => f.label), q.hint, q.slip, q.figure?.caption ?? '', q.figure?.alt ?? ''].join(' ').toLowerCase();
+  /** A keyed option as a phrase to look for: lower case, without a leading article. "Yes" and "No" are not phrases a text can give away by containing them. */
+  const phrase = (option: string) => option.toLowerCase().replace(/^(the|a|an) /, '');
+  it('no assessment question shows a numeric answer before a check: prompt, givens, hint, slip and figure caption do not contain it', () => {
     for (const q of questions) {
-      const shown = [q.title, q.prompt, ...q.given, q.hint, q.slip, q.figure?.caption ?? '', q.figure?.alt ?? ''].join(' ');
-      for (const f of q.fields) if (f.kind === 'number' && !Number.isInteger(f.expected)) expect(shown, q.id).not.toContain(f.expected.toFixed(f.decimals));
+      for (const f of q.fields) if (f.kind === 'number' && !Number.isInteger(f.expected)) expect(beforeRight(q), q.id).not.toContain(f.expected.toFixed(f.decimals));
       expect(q.figure?.angle ?? false, q.id).toBe(false);
       expect(q.steps, q.id).toBeUndefined();
     }
+  });
+  it('no hint or wrong-answer feedback states a keyed choice, of its own question or of another (the eight can be done in any order)', () => {
+    const keyed = questions.flatMap(q => q.fields.filter((f): f is ChoiceField => f.kind === 'choice').map(f => ({ id: q.id, option: f.options[f.answer]! }))).filter(k => !/^(yes|no)$/i.test(k.option));
+    expect(keyed.map(k => k.option)).toEqual(['The 105 mm link', 'The 80 mm link', 'A double-rocker', 'The 35 mm link', 'Both only rock', 'The input and the coupler']);
+    for (const q of questions) for (const k of keyed) expect(beforeRight(q), `${q.id} gives away ${k.id}`).not.toContain(phrase(k.option));
+    // The same idea in other words: no hint or feedback of the swing questions says which links line up, or how to build the two distances from them.
+    for (const id of ['M03-P021', 'M03-P022']) {
+      const said = (task(id).hint + ' ' + task(id).slip).toLowerCase();
+      expect(said, id).not.toMatch(/input|coupler|between them/);
+    }
+    // A Yes/No key is not stated either: no hint or feedback says outright that the links can or cannot close or turn.
+    for (const q of questions) expect((q.hint + ' ' + q.slip).toLowerCase(), q.id).not.toMatch(/\b(cannot|can never|no link can|only rock)\b/);
   });
 });
 
@@ -244,13 +353,16 @@ describe('figures are drawn from model poses', () => {
 });
 
 describe('numbers are newly authored (plan D.7, rights item OI-14)', () => {
-  it('no length set of the written sections is a set from the notes, the Experiment, the station, the fixtures or the earlier problem drafts', () => {
+  it('no length set of the written sections is one of the earlier sets on record: the chapter sets, the Experiment, the station, the fixtures and the earlier problem drafts', () => {
     const earlier = new Set([...ref.earlierSets, ...lengthSets.map(s => [...s.mm]), ...fixtures.fixtures.map(f => f.input.lengthsSI.map(v => Math.round(v * 1000)))].map(sortedKey));
     expect(authoredLoops).toHaveLength(18);
     for (const mm of authoredLoops) expect(earlier.has(sortedKey(mm)), mm.join(',')).toBe(false);
     // A set scaled from an earlier one would still be the same problem: compare shapes too.
     const shape = (mm: readonly number[]) => { const s = [...mm].sort((a, b) => a - b); return s.map(v => (v / s[0]!).toFixed(6)).join(','); };
-    const shapes = new Set([...ref.earlierSets, ...lengthSets.map(s => [...s.mm])].map(shape));
+    const fixtureSets = fixtures.fixtures.map(f => f.input.lengthsSI.map(v => Math.round(v * 1000)));
+    // Three fixture sets are in no hand-typed list; they must be in the comparison all the same.
+    for (const set of [[20, 30, 40, 80], [9, 20, 40, 50], [20, 30, 30, 40]]) expect(fixtureSets.map(sortedKey)).toContain(sortedKey(set));
+    const shapes = new Set([...ref.earlierSets, ...lengthSets.map(s => [...s.mm]), ...fixtureSets].map(shape));
     for (const mm of authoredLoops) expect(shapes.has(shape(mm)), mm.join(',')).toBe(false);
   });
   it('every length is a whole number of millimetres inside the model lattice', () => {

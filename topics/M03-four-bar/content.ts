@@ -28,13 +28,24 @@ export function lengthTests(mm: Loop) {
   return { longest: (T - C) / 2, shorterThree: (T + C) / 2, closes, flat: C === 0, shortLong: (T - G) / 2, middleTwo: (T + G) / 2, turns: closes && G > 0, borderline: closes && G === 0 };
 }
 
-export const KINDS = ['A double-crank', 'A crank-rocker', 'A double-rocker', 'None of these: no link turns fully'] as const;
+/** The three names this lesson uses. They are used only for loops in which a link can turn fully: books do not agree on a name for a loop in which
+ * no link can (some call every such case a double-rocker, some a triple-rocker), so no problem here asks for one (topic SSOT section 2C, question for faculty). */
+export const KINDS = ['A double-crank', 'A crank-rocker', 'A double-rocker'] as const;
 const kindOf = (c: Classification): number => {
-  const i = (['double-crank', 'crank-rocker', 'double-rocker', 'non-Grashof'] as Classification[]).indexOf(c);
-  if (i < 0) throw new Error(`M03 content: ${c} is not a case this lesson teaches`);
+  const i = (['double-crank', 'crank-rocker', 'double-rocker'] as Classification[]).indexOf(c);
+  if (i < 0) throw new Error(`M03 content: ${c} has no name in this lesson`);
   return i;
 };
-/** What the loop becomes with its k-th link (1 to 4) fixed: an index into KINDS, from the model's classification. */
+/** What the two links pinned to the fixed link do, in plain words. This holds for every loop that closes, whatever a book calls it. */
+export const BEHAVIOURS = ['Both turn all the way round', 'One turns all the way round and the other rocks', 'Both only rock'] as const;
+const before = (k: number) => ((k + 2) % 4) + 1;
+/** How many of the two links pinned to the k-th link (1 to 4) can turn all the way round when that link is fixed: the model is asked about each in turn as the driven link. */
+export function turningWithFixed(mm: Loop, ground: number): number {
+  return [next(ground), before(ground)].filter(input => runOf(bar(mm, ground, input)).domain?.uninterruptedRotation === true).length;
+}
+/** An index into BEHAVIOURS for the loop with its k-th link fixed. */
+export const behaviourWithFixed = (mm: Loop, ground: number): number => 2 - turningWithFixed(mm, ground);
+/** What the loop becomes with its k-th link (1 to 4) fixed: an index into KINDS, from the model's classification. Only for loops in which a link can turn fully. */
 export const kindWithFixed = (mm: Loop, ground: number): number => kindOf(runOf(bar(mm, ground, next(ground))).classification);
 /** The link (1 to 4) that must be fixed to get the given kind; throws unless exactly one link does. */
 export function fixedFor(mm: Loop, kind: number): number {
@@ -189,6 +200,7 @@ function swingFields(k: Linkage): Field[] {
 }
 function swingSteps(k: Linkage): string[] {
   const s = swingOf(k), cosAt = (deg: number) => signed(Math.cos(deg * DEG), 4);
+  swingDifference(s); // the last step prints the same subtraction: refuse a set whose rounded angles would not agree
   return [
     'The output is at an end of its swing when the input and the coupler lie in one straight line.',
     `Stretched out, the distance from O to B is ${k.AB} + ${k.OA} = ${f(s.far, 0)} mm.`,
@@ -198,6 +210,13 @@ function swingSteps(k: Linkage): string[] {
     `At the other end the sides are ${k.OD}, ${k.DB} and ${f(s.near, 0)} mm. The same rule gives ${cosAt(s.angleNear)}, so the angle at D is ${f(s.angleNear, 2)}°.`,
     `The swing is ${f(s.angleFar, 2)}° − ${f(s.angleNear, 2)}° = ${f(s.swing, 2)}°, about ${f(s.swing, 1)}°.`,
   ];
+}
+/** The closing sentence of a swing: the two end angles are printed to two decimals, and so is their difference, so the learner's own subtraction agrees.
+ * Throws if rounding ever made the printed numbers disagree, rather than print a subtraction that is off by a digit. */
+function swingDifference(s: ReturnType<typeof swingOf>): string {
+  const far = +f(s.angleFar, 2), near = +f(s.angleNear, 2);
+  if (f(far - near, 2) !== f(s.swing, 2)) throw new Error('M03 content: the printed end angles do not subtract to the printed swing');
+  return `The swing is their difference, ${f(s.swing, 2)}°, about ${f(s.swing, 1)}°.`;
 }
 function swingFigure(k: Linkage, ends: boolean): FigureSpec {
   const s = swingOf(k);
@@ -263,19 +282,22 @@ export const questions: readonly Task[] = [
     fields: [choice('fix4', fixedLabel(Q5, 4), KINDS, kindWithFixed(Q5, 4)), choice('both', 'Which link must be fixed so that both links pinned to it turn all the way round?', whichLink(Q5), fixedFor(Q5, 0) - 1)],
     hint: 'Find the shortest link in the loop. Then ask where the fixed link sits: on it, next to it or opposite it.', slip: 'Read "next to" and "opposite" from the order round the loop, not from a sorted list.',
     explanation: `The ${Q5[3]} mm link is opposite the shortest link, so both links pinned to it rock. Fixing the shortest link itself lets both its neighbours turn.`, figure: loopFigure(Q5) },
-  { id: 'M03-P020', kind: 'question', outcome: 3, title: 'Test before you name', prompt: `Four links are pinned in a loop in this order: ${list(Q6)} mm. The ${Q6[0]} mm link is fixed.`, given: [],
-    fields: [choice('fix1', fixedLabel(Q6, 1), KINDS, kindWithFixed(Q6, 1))],
+  { id: 'M03-P020', kind: 'question', outcome: 3, title: 'Fix a link and say what moves', prompt: `Four links are pinned in a loop in this order: ${list(Q6)} mm. They can close into a loop. The ${Q6[0]} mm link is fixed.`, given: [],
+    fields: [num('sl', 'Shortest link + longest link', 'mm', t6.shortLong, 0, MM), num('pq', 'The other two links added together', 'mm', t6.middleTwo, 0, MM),
+      choice('does', `With the ${Q6[0]} mm link fixed, what do the two links pinned to it do?`, BEHAVIOURS, behaviourWithFixed(Q6, 1)),
+      choice('other', 'Is there a different link you could fix so that a link turns all the way round?', YESNO, [2, 3, 4].some(g => turningWithFixed(Q6, g) > 0) ? 0 : 1)],
     hint: 'Apply the turning rule to the four lengths before you look at the fixed link.', slip: 'Test the lengths before you look at where the fixed link sits.',
-    explanation: `${f(t6.shortLong, 0)} mm is more than ${f(t6.middleTwo, 0)} mm, so no link can turn all the way round. That holds whichever link is fixed.`, figure: loopFigure(Q6) },
+    explanation: `${f(t6.shortLong, 0)} mm is more than ${f(t6.middleTwo, 0)} mm, so no link can turn all the way round. Both links on the fixed link only rock, whichever link is fixed.`, figure: loopFigure(Q6) },
   { id: 'M03-P021', kind: 'question', outcome: 4, title: 'Swing of the output', prompt: 'The input of this linkage turns all the way round. Through what angle does the output swing?', given: lengthsOf(Q7),
     fields: [num('swing', 'Swing of the output', '°', s7.swing, 1, ANGLE)],
-    hint: `The ends of the swing are where the input and the coupler are in one line. The distance from O to B is then ${f(s7.far, 0)} mm, and ${f(s7.near, 0)} mm.`,
-    slip: 'Use coupler + input and coupler − input as the side OB of triangle O, D, B. Take the angle at D each time.',
-    explanation: `The angle at D is ${f(s7.angleFar, 1)}° at one end and ${f(s7.angleNear, 1)}° at the other.`, figure: swingFigure(Q7, false) },
+    hint: `At the ends of the swing, pin B is at its furthest from O and at its nearest. Those two distances are ${f(s7.far, 0)} mm and ${f(s7.near, 0)} mm.`,
+    slip: 'Each end of the swing gives a triangle O, D, B with three known sides. Take the angle at D each time, then subtract.',
+    explanation: `The angle at D is ${f(s7.angleFar, 2)}° at one end and ${f(s7.angleNear, 2)}° at the other. ${swingDifference(s7)}`, figure: swingFigure(Q7, false) },
   { id: 'M03-P022', kind: 'question', outcome: 4, title: 'The ends of the swing', prompt: 'The input of this linkage turns all the way round and the output rocks.', given: lengthsOf(Q8),
     fields: [choice('line', 'At each end of the swing, which two links lie in one straight line?', ['The input and the coupler', 'The coupler and the output', 'The input and the fixed link'], s8.crankAndCouplerInLine ? 0 : 1),
       num('far', 'Longest distance from O to B', 'mm', s8.far, 0, MM), num('near', 'Shortest distance from O to B', 'mm', s8.near, 0, MM)],
-    hint: 'Pin B is furthest from O when the two links between them are stretched out in one line.', slip: 'B is joined to O through the input and the coupler. Add their lengths, then subtract them.',
+    hint: 'Pin B is furthest from O at one end of the swing and nearest to O at the other. Sketch both ends before you choose.',
+    slip: 'Sketch the linkage where the output stops and turns back. See which two links have fallen into one line, then use their lengths.',
     explanation: 'The input and the coupler are stretched out at one end of the swing and folded over each other at the other.', figure: swingFigure(Q8, false) },
 ];
 

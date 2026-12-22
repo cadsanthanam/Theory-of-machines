@@ -105,11 +105,12 @@ export const concepts: readonly Concept[] = [
       'Suppose the rule says a link can turn fully. What you then see depends on which link is fixed. Find the shortest link in the loop first.',
       'Holding a different link still is called an inversion. The links and their order round the loop stay the same. Only the fixed link changes.',
       'Now the order matters. Read “next to” and “opposite” from the order of the links round the loop.',
-      'If the rule says no link can turn fully, every choice of fixed link gives links that only rock.',
+      'The table gives the three cases and their names. The names are used here only when a link can turn fully.',
+      'If the rule says no link can turn fully, both links on the fixed link only rock, whichever link is fixed. Books do not agree on a name for that case, so this lesson does not name it.',
       'With the link opposite the shortest fixed, the shortest link is the coupler. It still turns fully relative to its two neighbours. The experiment stops at each limit and does not show that full turn.',
     ],
     table: {
-      head: ['Fixed link', 'What the two links on the fixed link do', 'Name'],
+      head: ['Fixed link, when a link can turn fully', 'What the two links on the fixed link do', 'Name'],
       rows: [
         ['The shortest link', 'Both turn all the way round', 'Double-crank'],
         ['A link next to the shortest', 'The shortest turns all the way round; the other one rocks', 'Crank-rocker'],
@@ -156,9 +157,10 @@ export const recap = {
     rows: [
       ['Can the links close?', 'Longest < the other three added together'],
       ['Can a link turn all the way round?', 'Shortest + longest < the other two added together'],
-      ['Shortest link fixed', 'Double-crank: both links on the fixed link turn fully'],
-      ['A neighbour of the shortest fixed', 'Crank-rocker: the shortest turns fully, the other link rocks'],
-      ['Link opposite the shortest fixed', 'Double-rocker: both links on the fixed link rock'],
+      ['A link can turn fully, and the shortest link is fixed', 'Double-crank: both links on the fixed link turn fully'],
+      ['A link can turn fully, and a neighbour of the shortest is fixed', 'Crank-rocker: the shortest turns fully, the other link rocks'],
+      ['A link can turn fully, and the link opposite the shortest is fixed', 'Double-rocker: both links on the fixed link rock'],
+      ['No link can turn fully', 'Both links on the fixed link only rock, whichever link is fixed'],
       ['Distance from A to D', 'AD² = OD² + OA² − 2 × OD × OA × cos(input angle)'],
       ['Angle between coupler and output', 'cos(angle at B) = (AB² + DB² − AD²) / (2 × AB × DB)'],
       ['Ends of a rocker’s swing', 'OB = coupler + input, and OB = coupler − input'],
@@ -166,7 +168,7 @@ export const recap = {
   },
   slipsHeading: 'Two slips to avoid',
   slips: [
-    'Naming the fixed-link case before testing the lengths. If no link can turn fully, none of the three names applies.',
+    'Looking at the fixed link before testing the lengths. If no link can turn fully, both links on the fixed link only rock, whichever link is fixed.',
     'Reading the neighbours of the shortest link from a sorted list. Read them from the order round the loop.',
   ],
   limitsHeading: 'What this lesson leaves out',
