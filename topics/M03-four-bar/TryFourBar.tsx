@@ -8,22 +8,15 @@ import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
 import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
-import { CASE_PARAM, lengthSets, openingFor } from './experimentCase';
+import { CASE_PARAM, inputOf, lengthSets, openingFor } from './experimentCase';
 import type { ExperimentCase, LengthSetId } from './experimentCase';
 
 // The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
-export { lengthSets };
+export { inputOf, lengthSets };
+export { inputFor } from './experimentCase';
 export type { LengthSetId };
 const DEG = Math.PI / 180, MIN_LABEL_PX = 12, SPEED = 45; // degrees per second at 1x
 export const instruction = 'Turn the handle and watch which links go all the way round.';
-
-/** The input is the shortest link when it touches the fixed link, otherwise the next link round. */
-export function inputFor(mm: readonly number[], ground: number): number {
-  const wrap = (k: number) => 1 + ((((k - 1) % 4) + 4) % 4), shortest = mm.indexOf(Math.min(...mm)) + 1;
-  return wrap(ground + 1) === shortest ? shortest : wrap(ground - 1) === shortest ? shortest : wrap(ground + 1);
-}
-export const inputOf = (mm: readonly number[], ground: number, branch: 1 | -1 = 1): FourBarInput =>
-  ({ lengthsMm: mm as [number, number, number, number], groundIndex: ground, inputIndex: inputFor(mm, ground), branch, couplerU: 0.5, couplerV: 0 });
 
 /** Whole-degree start angle that has a pose: 60 degrees when the input turns fully, else the middle of the first reachable arc. */
 export function startAngle(x: FourBarInput): number {
@@ -101,7 +94,7 @@ export function Stage({ run, q, view }: { run: Run; q: Query; view: { x: number;
 }
 
 /** The Experiment. The opening case comes from the address (`case`): a plain visit opens on the 60 mm link, the beam engine's link on its 80 mm frame.
- * An address that names a case this Experiment does not have opens the plain case and says so; nothing from it is applied.
+ * An address whose case cannot be read, or is not a case of this Experiment, opens the plain case and says so; nothing from it is applied.
  * A change of opening case starts the bench again; the learner's own choices are the bench's state and are not kept when it is left. */
 export function TryFourBar() {
   const [query] = useSearchParams(), { start, unknown } = openingFor(query.get(CASE_PARAM));
