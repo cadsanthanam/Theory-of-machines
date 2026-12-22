@@ -248,3 +248,26 @@ test('M03 Plant station: Play keeps turning the engine even when the host report
  await expect(page.getByRole('button',{name:'Pause'})).toBeVisible(); // still running, not stopped by the hidden flag
  await page.getByRole('button',{name:'Pause'}).click();
 });
+// Audit A-19: the station's link opens the 2D Experiment on the station's own fixed link (the 80 mm frame), not on the Experiment's opening case.
+test('M03 the beam engine opens the 2D Experiment on its own frame, and the station is as it was on return',async({page})=>{
+ await page.goto(url);
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await crankGroup(page).getByRole('button',{name:/^40 mm/}).click();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('plant-status-list')).toContainText('opens from here with the same link fixed, the 80 mm frame, and the 30 mm crank');
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page.getByTestId('try-fourbar')).toBeVisible();
+ await expect(page.getByLabel('Fixed link',{exact:true})).toHaveValue('4');
+ await expect(page.getByLabel('Fixed link',{exact:true}).locator('option:checked')).toHaveText('Fixed link: 80 mm');
+ await expect(page.getByTestId('observation')).toHaveText('');
+ await expect(page.getByRole('button',{name:'Play'})).toBeVisible();
+ await page.getByLabel('Handle: input angle').press('ArrowRight');
+ await expect(page.getByTestId('observation')).toContainText('shortest link turns all the way round');
+ // The station keeps its own crank for the return (chapter SSOT N6: the original case is retained).
+ await page.getByRole('link',{name:'Plant visit',exact:true}).click();
+ await expect(crankGroup(page).getByRole('button',{name:/^40 mm/})).toHaveAttribute('aria-pressed','true');
+});
+test('M03 a direct visit to the 2D Experiment still opens on the 60 mm link',async({page})=>{
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment');
+ await expect(page.getByLabel('Fixed link',{exact:true})).toHaveValue('2');
+});
