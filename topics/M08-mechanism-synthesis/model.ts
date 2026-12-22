@@ -17,7 +17,7 @@ export function validBlade(b: Blade): boolean {
   const l1 = len(sub(b.B1, b.A1)), l2 = len(sub(b.B2, b.A2));
   return l1 > TOL && Math.abs(l1 - l2) < 1e-9 * Math.max(1, l1) && len(sub(b.A2, b.A1)) > TOL && len(sub(b.B2, b.B1)) > TOL;
 }
-/** The turn from the blade's direction at position 1 to its direction at position 2, counter-clockwise, in (-pi, pi]. */
+/** The turn from the blade's direction at position 1 to its direction at position 2, anticlockwise, in (-pi, pi]. */
 export function turnAngle(b: Blade): number {
   const d1 = sub(b.B1, b.A1), d2 = sub(b.B2, b.A2);
   return Math.atan2(d1[0] * d2[1] - d1[1] * d2[0], d1[0] * d2[0] + d1[1] * d2[1]);
@@ -46,7 +46,7 @@ export function pivotOf(b: Blade): Pt | null {
   }
   return [(ca * Lb.n[1] - La.n[1] * cb) / det, (La.n[0] * cb - ca * Lb.n[0]) / det];
 }
-/** A point X carried round pivot P through psi radians counter-clockwise. */
+/** A point X carried round pivot P through psi radians anticlockwise. */
 export function rotateAbout(P: Pt, X: Pt, psi: number): Pt {
   const c = Math.cos(psi), s = Math.sin(psi), dx = X[0] - P[0], dy = X[1] - P[1];
   return [P[0] + c * dx - s * dy, P[1] + s * dx + c * dy];

@@ -30,11 +30,11 @@ export const guessLabel = (g: Guess): string => GUESSES.find(x => x.id === g)!.l
 
 export const arrive = 'Move the peg, then swing the wiper.';
 export const question = 'The wiper must turn from the first position to the second. How many peg positions can do it?';
-export const caveat = 'Ideal rigid blade and arm. Only the two end positions are set; the sweep between them is not designed here and nothing is said about collisions or manufacture. A draft: Case 2 and the numbers beyond Case 1 are proposals.';
+export const caveat = 'Ideal rigid blade and arm. Only the two end positions are set; the sweep between them is not designed here and nothing is said about collisions or manufacture. This is a teaching wiper, not a real product. Draft: Case 2 and the numbers beyond Case 1 are teaching values.';
 
 // ---- numbers from the model ----
 const bladeOf = (id: CaseId): Blade => caseOf(id).blade;
-/** The required turn of the blade, degrees (counter-clockwise). */
+/** The required turn of the blade, degrees (anticlockwise). */
 export const turnDeg = (id: CaseId): number => turnAngle(bladeOf(id)) / DEG;
 /** The one pivot, mm. */
 export function pivotMm(id: CaseId): readonly [number, number] {

@@ -7,7 +7,7 @@ Status: draft, preview only. These tests show that the code agrees with an indep
 | File | What it checks | Independent reference |
 | --- | --- | --- |
 | `model.test.ts` | `model.ts`: the pivot, the turn, each landing and miss, a pure slide, a stretched blade, a clockwise turn | `reference.json`, written by `make-reference.py` (exact rational arithmetic; needs Python, not part of `npm run test`) |
-| `station.test.ts` | Plant station and Experiment logic and wording (`station.ts`) | arithmetic in the test |
+| `station.test.ts` | Plant station and Experiment logic and wording (`station.ts`); the station says "not a real product"; the peg is called "Peg", a pin tried as the pivot | arithmetic in the test |
 | `pegs.test.ts` | `pegs.ts`, the pure functions the written sections add on the model; and that `model.ts` still exports what it did | `content-reference.json` and cases worked by hand in the test |
 | `content.test.ts` | The written sections (list below) | `content-reference.json`, written by `content-reference.mjs` |
 | `sections.test.tsx` | The five written sections as rendered pages (jsdom): what each shows, and how a problem card marks, advises, reveals and remembers | none: it checks behaviour, not numbers |
@@ -35,7 +35,8 @@ Uniqueness comes from the reference script: it solves the two equal-distance con
 Marking:
 
 - the answers as the page prints them (with a true minus sign) are marked right; a number outside the allowance and every other option are marked wrong;
-- a place on the paper is marked to half a millimetre and a turn to 0.2 degree;
+- a place on the paper is marked to half a millimetre and a turn to 0.2 degree; a length within half a percent or half its last printed digit, and refused at 1.5 percent;
+- a turn is asked the shorter way round, and 360 degrees less the turn is refused with its own sentence;
 - an answer worked from the rounded numbers a question prints (three questions) is still marked right.
 
 Feedback:
@@ -48,11 +49,12 @@ Feedback:
 Numbers in sentences:
 
 - each number in a prompt, a given, a worked step, a hint or an explanation is a given of that case, a reference value of that case, or a difference, half or quotient of those that the test lists. This is a membership check and is loose for small whole numbers;
-- so the arithmetic shown in the worked steps is also worked again, expression by expression: each square root, mean, quotient, product, one-step equation, slope angle and divided equation (16 expressions);
+- so the arithmetic shown in the worked steps is also worked again, expression by expression: each square root, mean, quotient, product, one-step equation, slope angle and divided equation (16 expressions), and also the sums in the explanations and in Concepts (2 expressions). A sum must give its printed result from its printed numbers, with no extra allowance;
 - the numbers in the Concepts paragraphs and in the Recap's transfer answer are compared with the reference values of their figures.
 
 Shape and wording:
 
+- one pivot is claimed only for a blade that turns, and the two cases of centre lines on top of each other are explained and worked;
 - four worked examples, four practice problems and eight questions; each objective has its activity, two worked examples, two practice problems and four questions; a practice problem asks for what its worked example showed;
 - no case repeats a case of the Experiment and no two problems share their givens;
 - the right option is not always in the same place; no question prints the pivot or a decimal answer it asks for;
@@ -106,3 +108,7 @@ Firefox and WebKit were not run.
 ## Not covered
 
 Faculty review, source and rights intake, screen-reader checks, Firefox and WebKit, real devices, the print view.
+
+## Review and WP-14 run, 22 December 2026 (base `9c3debe`, code as committed, Windows)
+
+`npm run check`, `npm run test` (135 files, 2,097 tests, none skipped) and `npm run build`: PASS in production and in preview. The browser tests of this topic: 21 passed on Chromium (preview build, port 4193). Firefox, WebKit, a screen reader and a real device were not run.
