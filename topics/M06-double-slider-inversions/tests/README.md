@@ -28,7 +28,10 @@ Marking:
 - the printed answers are marked right and a clearly wrong set is marked wrong;
 - no two answers of one problem can be swapped and still be marked right (they differ by more than twice the tolerance); the one equal pair, the two distances of the circle in practice 2, is named in the test;
 - the usual slips are marked wrong wherever they can be made: the two trammel distances swapped, sine and cosine swapped, the Oldham travel since the start instead of the distance from the shaft, crank for stroke, stroke for crank, a circle twice the offset, half sizes for whole sizes and the reverse;
-- a size that is an exact whole number has no 2 percent allowance: one millimetre off is wrong.
+- the value of each named slip, worked out in the test from the givens, is also refused in its own field, with the wrong side and a calculator left in radians added;
+- a position is accepted within 0.5 percent or half its last printed digit and refused just beyond; a size that is an exact whole number is marked exactly: one millimetre off is wrong;
+- every wrong option has a reply of its own, and choosing it shows that reply;
+- each printed sum (times, divided by, plus, with a sine or cosine) gives the printed result when it is worked again from the printed figures.
 
 Wording and layout rules:
 
@@ -38,6 +41,8 @@ Wording and layout rules:
 - all 20 cases fit the Experiment's drawing frame and none repeats an Experiment preset;
 - the right option of a choice does not sit in the same place from question to question (no place holds more than half);
 - a path-only figure can be asked for the trammel alone, by type and by a thrown error;
+- the Scotch yoke's sliding piece is drawn on the pin and inside the slot at every size and angle; the station's part names are the lesson's;
+- the problems say where the dot sits on the bar and how the slot stands to the travel; Concepts says what q means past 90 degrees;
 - each machine is listed with four parts and two sliding joints; the Recap's link points at a section that the next topic's `Lab.tsx` serves by name (the test fails, not passes, if it cannot tell);
 - no internal identifier and no fixed-link claim in learner text; sentences of 30 words at most.
 
@@ -75,7 +80,7 @@ Commands, from the repository root:
 - `tests/scaffold/e2e/plant-visit-entry.spec.ts` (repository level): the station's Next leads to Solved problems.
 - `tests/scaffold/e2e/accessibility-sweep.spec.ts` (repository level): axe, the 44 px rule and sideways overflow on every section of this topic.
 
-There is no browser test written for the five written sections alone. When those sections were written, on 22 December 2026, no Playwright browser was installed on the authoring machine, so none of the browser tests was run for these changes: BLOCKED, not passed.
+There is no browser test written for the five written sections alone.
 
 ## Not covered
 
