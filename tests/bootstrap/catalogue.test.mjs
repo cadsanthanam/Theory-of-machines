@@ -2,8 +2,8 @@ import { describe,it,expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED } from '../../scripts/generate-catalogue.mjs';
+import { join,dirname } from 'node:path';
+import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED,readManifests,findBoundaryViolations,parseBoundaryBaseline,checkTopicBoundaries,stationAssets,BOUNDARY_BASELINE } from '../../scripts/generate-catalogue.mjs';
 const source=readFileSync('TOPICS.md','utf8'),cat=parseCatalogue(source);
 const sample=(id,status='draft',extra={})=>{
   const c=cat.find(x=>x.id===id);
@@ -53,13 +53,24 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  it('admits only owner-authorised draft topics (M01 to M08 and the Chapter 2 topics K01, K02, K03, K04, K05, K06 and K07) to the preview review build',()=>{
-    expect(REVIEW_AUTHORIZED).toEqual(['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07']);
+  it('admits only owner-authorised draft topics to the preview review build',()=>{
+    // The allowlist itself is owned by the generator (REVIEW_AUTHORIZED, with the owner's words beside it). It is not repeated here, so a newly
+    // authorised topic edits one place. What is checked: its entries are catalogue IDs, in catalogue order, none twice, and a topic outside it is refused.
+    const ids=cat.map(x=>x.id);
+    expect(REVIEW_AUTHORIZED.length).toBeGreaterThan(0);
+    expect(REVIEW_AUTHORIZED).toEqual(ids.filter(id=>REVIEW_AUTHORIZED.includes(id)));
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
-    expect(()=>selectRegistry(cat,[sample('G01')],{mode:'preview',reviewIds:['G01']})).toThrow(/owner-authorized/);
+    const outside=ids.find(id=>!REVIEW_AUTHORIZED.includes(id));
+    expect(()=>selectRegistry(cat,[sample(outside)],{mode:'preview',reviewIds:[outside]})).toThrow(/owner-authorized/);
     expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
+  });
+  it('this repository: the review build holds exactly the authorised drafts and the production build holds no topic',()=>{
+    const manifests=readManifests('.');
+    for(const m of manifests)expect(m.metadata.status).toBe('draft');
+    expect(selectRegistry(cat,manifests,{mode:'preview',reviewIds:REVIEW_AUTHORIZED}).map(x=>x.metadata.id)).toEqual(REVIEW_AUTHORIZED);
+    expect(selectRegistry(cat,manifests)).toEqual([]);
   });
   it('rejects cycles, identity and owner API mismatches and unavailable prerequisites',()=>{
     expect(()=>selectRegistry(cat,[sample('M01','draft',{prerequisites:['M02']}),sample('M02','draft',{prerequisites:['M01']})])).toThrow(/cycle/);
@@ -73,7 +84,7 @@ describe('metadata-only catalogue',()=>{
       mkdirSync(join(root,'topics/M01-test-m01'),{recursive:true});
       writeFileSync(join(root,'TOPICS.md'),source);
       writeFileSync(join(root,'topics/M01-test-m01/topic.ts'),manifestSource(sample('M01')));
-      expect(generate(root)).toEqual({catalogueCount:52,eligibleCount:0,mode:'production'});
+      expect(generate(root)).toEqual({catalogueCount:cat.length,eligibleCount:0,mode:'production',boundaryExceptions:0});
       const first=readFileSync(join(root,'src/course-catalogue.ts'),'utf8');
       expect(readFileSync(join(root,'src/topic-registry.ts'),'utf8')).not.toContain('topics/M01');
       generate(root);expect(readFileSync(join(root,'src/course-catalogue.ts'),'utf8')).toBe(first);
@@ -81,5 +92,117 @@ describe('metadata-only catalogue',()=>{
       writeFileSync(join(root,'src/shared/invalid.ts'),'import "../app/App";');
       expect(()=>checkSharedBoundaries(root)).toThrow(/escapes/);
     }finally{rmSync(root,{recursive:true,force:true});}
+  });
+});
+// A made-up repository on disk: {path: text}. Topic folders are named as sample() names them, e.g. topics/M01-test-m01.
+const repo=files=>{
+  const root=mkdtempSync(join(tmpdir(),'tomm-boundary-'));
+  for(const [path,text] of Object.entries(files)){mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),text);}
+  return root;
+};
+const inRepo=(files,run)=>{const root=repo(files);try{return run(root);}finally{rmSync(root,{recursive:true,force:true});}};
+const pairs=list=>list.map(v=>v.importer+' -> '+v.imported);
+describe('topic boundaries (master SSOT A3)',()=>{
+  const m1=sample('M01','draft',{modelApiVersion:'1.0.0'}),m2=sample('M02','draft',{modelDependencies:[{topicId:'M01',apiVersion:'1.0.0'}]}),m3=sample('M03');
+  const A='topics/'+m1.directory,B='topics/'+m2.directory,C='topics/'+m3.directory;
+  it('allows a topic its own files, src/shared, packages and the model of a declared owner',()=>{
+    inRepo({
+      [A+'/model.ts']:'export const a=1;',
+      [B+'/model.ts']:'import { a } from "../'+m1.directory+'/model";\nimport type { T } from "../'+m1.directory+'/model.ts";\nexport const b=a;',
+      [B+'/Lab.tsx']:'import { b } from "./model";\nimport { x } from "../../src/shared/ui/x";\nimport React from "react";\nconst late=()=>import("../'+m1.directory+'/model");\nexport { b,x,React,late };',
+    },root=>expect(findBoundaryViolations(root,[m1,m2])).toEqual([]));
+  });
+  it('reports another topic\'s model when it is not declared, and any other module of another topic even when its model is declared',()=>{
+    inRepo({
+      [C+'/Lab.tsx']:'import { a } from "../'+m1.directory+'/model";export { a };',
+      [B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";\nexport * from "../'+m1.directory+'/view";\nimport plate from "../'+m1.directory+'/assets/plate.jpg?url";\nimport "../'+m1.directory+'/lesson.css";\ntype P=import("../'+m1.directory+'/station").P;\nconst late=()=>import("../'+m1.directory+'/Scene");\nexport { Rig,plate,late };export type { P };',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1,m2,m3]);
+      expect(pairs(found)).toEqual([B+'/Lab.tsx -> '+A+'/Rig',B+'/Lab.tsx -> '+A+'/Scene',B+'/Lab.tsx -> '+A+'/assets/plate.jpg',B+'/Lab.tsx -> '+A+'/lesson.css',B+'/Lab.tsx -> '+A+'/station',B+'/Lab.tsx -> '+A+'/view',C+'/Lab.tsx -> '+A+'/model']);
+      expect(found.at(-1).reason).toMatch(/M01 is not in the modelDependencies/);
+      expect(found[0].reason).toMatch(/only the model/);
+    });
+  });
+  it('reports a topic file that imports src/app, and leaves src/shared and the application alone',()=>{
+    inRepo({
+      [A+'/Plant.tsx']:'import { Next } from "../../src/app/StationNext";export { Next };',
+      'src/app/App.tsx':'import "../../'+A+'/Plant";',
+      'src/shared/ui/x.ts':'export const x=1;',
+    },root=>{
+      const found=findBoundaryViolations(root,[m1]);
+      expect(pairs(found)).toEqual([A+'/Plant.tsx -> src/app/StationNext']);
+      expect(found[0].reason).toMatch(/src\/app/);
+    });
+  });
+  it('lets a test import another topic\'s model without a declared dependency, and nothing else of it',()=>{
+    inRepo({
+      [C+'/tests/model.test.ts']:'import { a } from "../../'+m1.directory+'/model";export { a };',
+      [C+'/tests/e2e/plant.spec.ts']:'import { v } from "../../../'+m1.directory+'/view";\nimport { App } from "../../../../src/app/App";export { v,App };',
+    },root=>expect(pairs(findBoundaryViolations(root,[m1,m3]))).toEqual([C+'/tests/e2e/plant.spec.ts -> src/app/App',C+'/tests/e2e/plant.spec.ts -> '+A+'/view']));
+  });
+  it('refuses an import whose module is not a plain string, because it cannot be checked',()=>{
+    inRepo({[A+'/Lab.tsx']:'const name="../'+m2.directory+'/view";export const late=()=>import(name);'},root=>expect(()=>findBoundaryViolations(root,[m1])).toThrow(/Computed import/));
+  });
+  it('baseline: a listed violation passes, an unlisted one fails, and a line that matches no import fails',()=>{
+    const listed=B+'/Lab.tsx -> '+A+'/Rig',other=B+'/Lab.tsx -> src/app/StationNext';
+    inRepo({[B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";export { Rig };'},root=>{
+      expect(()=>checkTopicBoundaries(root,[m1,m2])).toThrow(/New violation/);
+      expect(checkTopicBoundaries(root,[m1,m2],'# a record, not an approval\n\n'+listed+'\n')).toBe(1);
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n'+other+'\n')).toThrow(/match no import any more[^]*StationNext/);
+      writeFileSync(join(root,B+'/Lab.tsx'),'import { Rig } from "../'+m1.directory+'/Rig";\nimport { Next } from "../../src/app/StationNext";export { Rig,Next };');
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n')).toThrow(/New violation[^]*StationNext/);
+      expect(checkTopicBoundaries(root,[m1,m2],listed+'\n'+other+'\n')).toBe(2);
+      writeFileSync(join(root,B+'/Lab.tsx'),'export const clean=1;');
+      expect(()=>checkTopicBoundaries(root,[m1,m2],listed+'\n')).toThrow(/match no import any more/);
+      expect(checkTopicBoundaries(root,[m1,m2])).toBe(0);
+    });
+  });
+  it('baseline: rejects a malformed line and a repeated line',()=>{
+    expect(parseBoundaryBaseline('# heading\r\n\r\n a -> b \r\n')).toEqual(['a -> b']);
+    expect(()=>parseBoundaryBaseline('a imports b')).toThrow(/Malformed line 1/);
+    expect(()=>parseBoundaryBaseline('a -> b\na -> b')).toThrow(/Duplicate/);
+  });
+  it('npm run generate applies the check with the committed baseline file',()=>{
+    const files={'TOPICS.md':source,[A+'/topic.ts']:manifestSource(m1),[B+'/topic.ts']:manifestSource(m2),[B+'/Lab.tsx']:'import { Rig } from "../'+m1.directory+'/Rig";export { Rig };'};
+    inRepo(files,root=>{
+      expect(()=>generate(root)).toThrow(/Topic boundary check failed[^]*New violation/);
+      mkdirSync(join(root,'scripts'));
+      writeFileSync(join(root,BOUNDARY_BASELINE),B+'/Lab.tsx -> '+A+'/Rig\n');
+      expect(generate(root).boundaryExceptions).toBe(1);
+      writeFileSync(join(root,B+'/Lab.tsx'),'export const clean=1;');
+      expect(()=>generate(root)).toThrow(/match no import any more/);
+    });
+  });
+  it('this repository: the baseline file lists exactly the violations that exist, and says it is not an approval',()=>{
+    const text=readFileSync(BOUNDARY_BASELINE,'utf8');
+    expect(text).toMatch(/NOT an approval/);
+    expect(checkTopicBoundaries('.',readManifests('.'),text)).toBe(parseBoundaryBaseline(text).length);
+  });
+});
+describe('station assets derived from the topics (no list of stations in the build script)',()=>{
+  const plant={plantVisit:{visualizationPolicy:'3d-primary'}};
+  const own=sample('M04','draft',plant),borrower=sample('M01','draft',plant),bench=sample('K01','draft',plant),plain=sample('M02');
+  const withPlant=m=>manifestSource(m)+'\nexport const loadPlant = () => import("./Plant");';
+  const dir=m=>'topics/'+m.directory;
+  it('gives a station its own asset files and those its Plant entry reaches in another topic; a topic without a Plant visit is no station',()=>{
+    inRepo({
+      [dir(own)+'/topic.ts']:withPlant(own),
+      [dir(own)+'/Plant.tsx']:'import light from "./assets/engine-house.hdr?gz";\nconst scene=()=>import("./PlantScene");export { light,scene };',
+      [dir(own)+'/PlantScene.tsx']:'import casting from "./assets/engine-casting.glb?gz";\nimport { stage } from "../../src/shared/plant/stage";export const Engine=[casting,stage];',
+      [dir(own)+'/assets/engine-house.hdr']:'',[dir(own)+'/assets/engine-casting.glb']:'',[dir(own)+'/assets/engine-plate.jpg']:'',
+      [dir(own)+'/assets/README.md']:'',[dir(own)+'/assets/anatomy.svg']:'',[dir(own)+'/assets/src/engine.jpg']:'',
+      [dir(borrower)+'/topic.ts']:withPlant(borrower),
+      [dir(borrower)+'/Plant.tsx']:'import { Engine } from "../'+own.directory+'/PlantScene";\nimport { Next } from "../../src/app/StationNext";export { Engine,Next };',
+      [dir(bench)+'/topic.ts']:withPlant(bench),
+      [dir(bench)+'/Plant.tsx']:'import { stage } from "../../src/shared/plant/stage";export default stage;',
+      [dir(plain)+'/topic.ts']:manifestSource(plain),
+      [dir(plain)+'/assets/unused-plate.jpg']:'',
+      'src/shared/plant/stage.ts':'import studio from "./studio.hdr?gz";export const stage=studio;',
+      'src/shared/plant/studio.hdr':'',
+      'src/app/StationNext.tsx':'import plate from "../../'+dir(plain)+'/assets/unused-plate.jpg?url";export const Next=plate;',
+    },root=>expect(stationAssets(root,readManifests(root))).toEqual({K01:[],M01:['engine-casting.glb'],M04:['engine-casting.glb','engine-house.hdr','engine-plate.jpg']}));
+  });
+  it('fails when a declared Plant entry does not exist',()=>{
+    inRepo({[dir(own)+'/topic.ts']:withPlant(own)},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Missing Plant entry for M04/));
   });
 });
