@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 // Audit A-19: the beam engine station's "Open the 2D experiment" link must land on the station's fixed link (the 80 mm frame),
-// not on the Experiment's own opening case (the 60 mm link). The opening case is named by the address (`?sub=beam-engine` on the
+// not on the Experiment's own opening case (the 60 mm link). The opening case is named by the address (`?case=beam-engine` on the
 // Experiment route, master U1), not by memory: so it survives a reload and a new tab, and no other way into the Experiment inherits it.
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter, useSearchParams } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Plant from '../Plant';
-import { STATION_SUB, caseFor, lengthSets, startCase, stationCase, stationExperimentPath } from '../experimentCase';
+import { CASE_PARAM, STATION_CASE, caseFor, lengthSets, openingFor, startCase, stationCase, stationExperimentPath } from '../experimentCase';
+import { practice, questions, worked } from '../content';
 import { TryFourBar, inputOf } from '../TryFourBar';
 import { roles, runOf } from '../model';
 import { BEAM_MM, FRAME_MM, ROD_MM, START_CRANK, inputOf as stationInput } from '../station';
@@ -18,7 +19,8 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); window.location.hash = ''; });
 
-const EXPERIMENT = '/lab/M03/experiment', STATION = `${EXPERIMENT}?sub=plant`, FROM_STATION = `${EXPERIMENT}?sub=${STATION_SUB}`;
+const EXPERIMENT = '/lab/M03/experiment', STATION = `${EXPERIMENT}?sub=plant`, FROM_STATION = `${EXPERIMENT}?case=beam-engine`;
+const note = () => screen.queryByTestId('case-note');
 const fixedLink = () => screen.getByLabelText('Fixed link') as HTMLSelectElement;
 const shownOption = () => fixedLink().selectedOptions[0]!.textContent;
 const ON_60 = 'Fixed link: 60 mm', ON_FRAME = `Fixed link: ${FRAME_MM} mm`;
@@ -43,12 +45,15 @@ describe('M03 station to Experiment hand-over (audit A-19)', () => {
     expect(fixedLink().value).toBe('2');
     expect(shownOption()).toBe(ON_60);
     expect(caseFor(null)).toEqual(startCase);
+    expect(openingFor(null)).toEqual({ start: startCase, unknown: false });
+    expect(note()).toBeNull();
   });
 
   it('the station case is the engine itself: same four lengths, same fixed link, same roles and the same kind of linkage', () => {
     const c = stationCase()!;
     expect(c).toEqual({ setId: 'grashof', ground: 4 });
-    expect(caseFor(STATION_SUB)).toEqual(c);
+    expect(caseFor(STATION_CASE)).toEqual(c);
+    expect(openingFor(STATION_CASE)).toEqual({ start: c, unknown: false });
     const mm = lengthSets.find(s => s.id === c.setId)!.mm;
     expect([...mm]).toEqual([START_CRANK, ROD_MM, BEAM_MM, FRAME_MM]);
     expect(mm[c.ground - 1]).toBe(FRAME_MM);
@@ -126,9 +131,59 @@ describe('M03 station to Experiment hand-over (audit A-19)', () => {
     expect(shownOption()).toBe(ON_60);
   });
 
-  it('only the one known subsection id changes the opening case', () => {
-    for (const sub of ['', 'frame', 'BEAM-ENGINE', 'plant', 'beam-engine2']) expect(caseFor(sub)).toEqual(startCase);
-    openAt(`${EXPERIMENT}?sub=frame`);
+  it('the hand-over path is the Experiment route with the named case, written in one place', () => {
+    expect(CASE_PARAM).toBe('case');
+    expect(STATION_CASE).toBe('beam-engine');
+    expect(stationExperimentPath()).toBe('/lab/M03/experiment?case=beam-engine');
+    expect(FROM_STATION).toBe(stationExperimentPath());
+    openAt(FROM_STATION);
+    expect(shownOption()).toBe(ON_FRAME);
+    expect(note()).toBeNull();
+  });
+
+  it('a case the Experiment does not have opens the plain case and says so; nothing from it is applied (master U1)', () => {
+    for (const id of ['', 'frame', 'BEAM-ENGINE', 'beam-engine2', ' beam-engine', 'plant', 'grashof', '4', 'M03-P020', 'eyJ2IjoxfQ']) {
+      expect(openingFor(id)).toEqual({ start: startCase, unknown: true });
+      const { view } = openAt(`${EXPERIMENT}?case=${encodeURIComponent(id)}`);
+      expect(shownOption()).toBe(ON_60);
+      expect(note()!.textContent).toBe('This link asks for a case that this experiment does not have. The experiment has opened on its usual case instead: the 60 mm link is fixed.');
+      expect(note()!.getAttribute('role')).toBe('status');
+      view.unmount();
+    }
+    // The first value is the one read; a second one does not rescue or change it.
+    openAt(`${EXPERIMENT}?case=frame&case=beam-engine`);
     expect(shownOption()).toBe(ON_60);
+    expect(note()).not.toBeNull();
+  });
+
+  it('the subsection parameter no longer names a case: sub=beam-engine opens the plain case, and sub=plant is still the Plant visit', async () => {
+    const { router } = openAt(`${EXPERIMENT}?sub=beam-engine`);
+    expect(shownOption()).toBe(ON_60);
+    expect(note()).toBeNull(); // not a case value at all, so nothing to report
+    await go(router, `${EXPERIMENT}?sub=frame`);
+    expect(shownOption()).toBe(ON_60);
+    expect(note()).toBeNull();
+    // Both parameters together: each keeps its own meaning.
+    await go(router, `${EXPERIMENT}?sub=beam-engine&case=beam-engine`);
+    expect(shownOption()).toBe(ON_FRAME);
+    await go(router, `${STATION}&case=beam-engine`);
+    expect(screen.getByTestId('plant-station')).toBeTruthy();
+    expect(screen.queryByTestId('try-fourbar')).toBeNull();
+    await go(router, STATION);
+    expect(screen.getByTestId('plant-station')).toBeTruthy();
+  });
+
+  it('the named case shares no value with a problem id, which shared pages put in the same parameter', () => {
+    // src/shared/learning/Board.tsx links a solved problem to "/lab/<topic>/experiment?case=<problem id>" and looks the id up among problems.
+    // M03 does not use that board today. If it ever does, neither reader can take the other's value for its own.
+    const problemIds = [...worked, ...practice, ...questions].map(p => p.id);
+    expect(problemIds.length).toBeGreaterThan(0);
+    for (const id of problemIds) {
+      expect(id).toMatch(/^M03-P\d{3}$/);
+      expect(id).not.toBe(STATION_CASE);
+      expect(openingFor(id)).toEqual({ start: startCase, unknown: true });
+    }
+    expect(STATION_CASE).not.toMatch(/^[A-Z]\d{2}-/);
+    expect(problemIds.find(id => id === STATION_CASE)).toBeUndefined(); // the board's own lookup: an exact match among problem ids
   });
 });

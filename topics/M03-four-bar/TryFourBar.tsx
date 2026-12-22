@@ -8,7 +8,7 @@ import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
 import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
-import { caseFor, lengthSets } from './experimentCase';
+import { CASE_PARAM, lengthSets, openingFor } from './experimentCase';
 import type { ExperimentCase, LengthSetId } from './experimentCase';
 
 // The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
@@ -100,11 +100,16 @@ export function Stage({ run, q, view }: { run: Run; q: Query; view: { x: number;
   </svg>;
 }
 
-/** The Experiment. The opening case comes from the address (`sub`): a plain visit opens on the 60 mm link, the beam engine's link on its 80 mm frame.
+/** The Experiment. The opening case comes from the address (`case`): a plain visit opens on the 60 mm link, the beam engine's link on its 80 mm frame.
+ * An address that names a case this Experiment does not have opens the plain case and says so; nothing from it is applied.
  * A change of opening case starts the bench again; the learner's own choices are the bench's state and are not kept when it is left. */
 export function TryFourBar() {
-  const [query] = useSearchParams(), start = caseFor(query.get('sub'));
-  return <Bench key={`${start.setId}:${start.ground}`} start={start} />;
+  const [query] = useSearchParams(), { start, unknown } = openingFor(query.get(CASE_PARAM));
+  const mm = lengthSets.find((s) => s.id === start.setId)!.mm;
+  return <>
+    {unknown && <p className="try-case-note" role="status" data-testid="case-note">This link asks for a case that this experiment does not have. The experiment has opened on its usual case instead: the {mm[start.ground - 1]} mm link is fixed.</p>}
+    <Bench key={`${start.setId}:${start.ground}`} start={start} />
+  </>;
 }
 
 function Bench({ start }: { start: ExperimentCase }) {

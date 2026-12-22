@@ -249,7 +249,7 @@ test('M03 Plant station: Play keeps turning the engine even when the host report
  await page.getByRole('button',{name:'Pause'}).click();
 });
 // Audit A-19: the station's link opens the 2D Experiment on the station's own fixed link (the 80 mm frame), not on the Experiment's opening case.
-// The case is named by the address (sub=beam-engine on the Experiment route), so it holds after a reload and in a new tab, and no later arrival inherits it.
+// The case is named by the address (case=beam-engine on the Experiment route; owner decision of 22 December 2026), so it holds after a reload and in a new tab, and no later arrival inherits it.
 const fixed=(page:Page)=>page.getByLabel('Fixed link',{exact:true});
 test('M03 the beam engine opens the 2D Experiment on its own frame, and the station is as it was on return',async({page})=>{
  await page.goto(url);
@@ -258,7 +258,7 @@ test('M03 the beam engine opens the 2D Experiment on its own frame, and the stat
  await page.getByText('More',{exact:true}).click();
  await expect(page.getByTestId('plant-status-list')).toContainText('opens from here with the same link fixed, the 80 mm frame, and the 30 mm crank');
  await page.getByRole('link',{name:'Open the 2D experiment'}).click();
- await expect(page).toHaveURL(/#\/lab\/M03\/experiment\?sub=beam-engine$/);
+ await expect(page).toHaveURL(/#\/lab\/M03\/experiment\?case=beam-engine$/);
  await expect(page.getByTestId('try-fourbar')).toBeVisible();
  await expect(page.getByTestId('current-section')).toHaveText('Experiment');
  await expect(fixed(page)).toHaveValue('4');
@@ -292,10 +292,21 @@ test('M03 the hand-over holds after a reload and in a new tab, and no other arri
  await expect(fixed(page)).toHaveValue('2');
  // Back to the entry the station link made: the frame again.
  await page.goBack();await page.goBack();
- await expect(page).toHaveURL(/sub=beam-engine$/);
+ await expect(page).toHaveURL(/\?case=beam-engine$/);
  await expect(fixed(page)).toHaveValue('4');
 });
 test('M03 a direct visit to the 2D Experiment still opens on the 60 mm link',async({page})=>{
  await page.goto('/Theory-of-machines/#/lab/M03/experiment');
  await expect(fixed(page)).toHaveValue('2');
+});
+test('M03 an unknown case opens the usual case and says so, and the old sub id names nothing',async({page})=>{
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?case=frame');
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toContainText('does not have');
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?sub=beam-engine');
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toHaveCount(0);
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?case=beam-engine');
+ await expect(fixed(page)).toHaveValue('4');
+ await expect(page.getByTestId('case-note')).toHaveCount(0);
 });
