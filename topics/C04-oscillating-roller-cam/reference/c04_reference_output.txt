@@ -1,0 +1,201 @@
+C04 oscillating roller cam reference run (c04_reference.py). Lengths in mm, angles in degrees, unless stated; full precision is the shortest repr that round-trips.
+====================================================================================================
+1. Starter hand-check (C04-F0) and the frame
+  starter: P = (0.08, 0) m, L = 0.03 m, psi = pi, theta = 0: roller centre A (0.05, 3.673940397442059e-18) m; B (the point (P + L, 0) turned about P by psi) (0.05, 3.673940397442059e-18) m; starter (0.05, 0): correct
+  the same check in the C04 layout (pivot left of O, CC4): P = (-0.08, 0) m, psi = 0: roller centre (-0.05, 0.0) m, on the line of centres, so it is a check of the formula, not a usable layout
+  inversion: the cam-frame pitch point turned forward through the cam angle is the ground roller centre again: difference 3.469446951953614e-18 m
+====================================================================================================
+2. The preset C04-P001 (plan C04-W1): the chapter program as a swing, cam counter-clockwise
+  [C04-P001] pivot 85.0 mm left of O, arm 75.0 mm, base 30.0, roller 10.0 mm (prime 40.0 mm); swing 15 deg; rise 120 SHM, dwell 60, return 90 SHM, dwell 90; cam counter-clockwise
+    start: arm direction 28.072486935852975 deg (cosine rule), 28.072486935852954 deg (crossing circles); roller centre (-18.823529411764724, 35.29411764705885) mm; angle O-C-P 90.0 deg
+    cam deg  swing deg            arm deg              roller centre from O mm  pressure angle deg      pitch radius mm      cam point (x, y) mm and distance from O
+       0.0  0.0                  28.072486935852975   40.00000000000003        0.0                     89.33219167924405    (-14.117647058823547, 26.47058823529414) 30.00000000000003
+      30.0  2.196699141100893    30.26918607695387    42.87480347289327        -11.638220907075441     63.24842156081564    (3.4503197616344106, 33.0675392582752) 33.24705790073908
+      60.0  7.499999999999997    35.57248693585297    49.79359861332522        -10.16247002356524      48.23059444919541    (23.32231136310388, 32.90487034014308) 40.33188192260798
+      90.0  12.803300858899105   40.87578779475208    56.651049693684136       0.3254173334924922      43.46273344744466    (41.48325362687581, 21.789080781383284) 46.8574900391533
+     120.0  14.999999999999998   43.07248693585297    59.46636633310555        12.536959252494965      59.46636633310555    (49.46420562829306, 0.46234160848772354) 49.46636633310555
+     150.0  14.999999999999998   43.07248693585297    59.46636633310555        12.536959252494965      59.46636633310555    (43.06842945636286, -24.33170323596962) 49.46636633310555
+     180.0  14.999999999999998   43.07248693585297    59.46636633310555        12.536959252494965      36.157988239340845   (25.132502392323456, -42.606087847875145) 49.466366333105555
+     210.0  11.249999999999995   39.32248693585297    54.650777922738015       25.9813113380951        41.40653190725322    (2.4694642212681717, -45.06904648184532) 45.136650344513356
+     240.0  3.7500000000000044   31.822486935852982   44.905521809089045       23.81421018215775       60.83867710046803    (-15.73244541148618, -32.03904312094011) 35.693278397071516
+     270.0  0.0                  28.072486935852975   40.00000000000003        0.0                     40.00000000000003    (-26.470588235294137, -14.117647058823552) 30.00000000000003
+     300.0  0.0                  28.072486935852975   40.00000000000003        0.0                     40.00000000000003    (-29.983025394293996, 1.0090531230432191) 30.000000000000032
+     330.0  0.0                  28.072486935852975   40.00000000000003        0.0                     40.00000000000003    (-25.461535112250935, 15.865378335470432) 30.00000000000003
+      41.0  3.921309298052937    31.993796233905915   45.1293172206372         -12.55640253453599      55.75843932077028    (10.544270588579838, 34.043602637053716) 35.63914312599
+     222.0  8.283963474507399    36.356450410360374   50.8119689266282         27.358878480670686      44.89854637700889    (-6.022414678583867, -41.114177101012636) 41.5529185166849
+    (at a join the row gives the value on the stroke that starts there)
+    largest pressure angle on the rise   12.556402571689379 deg at cam angle 40.99774429695047 deg (signed -12.556402571689379)
+    largest pressure angle on the return 27.359145768192977 deg at cam angle 222.16426248821253 deg (signed 27.359145768192977)
+    full swing: roller centre 59.46636633310555 mm from O (gain 19.466366333105547 mm); arc travelled L x swing 19.634954084936204 mm
+    40-75-85: 40^2 + 75^2 = 7225.0 = 85^2 = 7225.0, a right triangle: at the start the arm is at right angles to O-C and the pressure angle is 0.0 deg
+    smallest convex radius of the pitch curve 36.157988239340845 mm at 180.0 deg (B1 36.15798858994525 mm); cam radius there 26.157988239340845 mm
+    least travel rate along the cam 30.00000000000003 mm/rad at 270.0 deg
+    the cam nowhere turns back on itself
+    at 30 deg the touching point is 33.24705790073908 mm from O; the roller centre less 10 mm along the radius would be 32.87480347289327 mm
+  cam turned clockwise instead (same follower, stations stepped counter-clockwise):
+    largest pressure angle on the rise   22.866619462120898 deg at cam angle 67.57369609867554 deg (signed 22.866619462120898)
+    largest pressure angle on the return 17.728642407839878 deg at cam angle 237.27926281669343 deg (signed -17.728642407839878)
+    smallest convex radius of the pitch curve 35.60795601515834 mm at 189.58410972611875 deg (B1 35.60801261579265 mm); cam radius there 25.607956015158333 mm
+    least travel rate along the cam 30.00000000000003 mm/rad at 270.0 deg
+    the cam nowhere turns back on itself
+====================================================================================================
+3. C04-P002 (plan C04-W2): the follower's rates at 200 rev/min (C02's v and a scaled by swing / lift)
+  cam speed 20.943951023931955 rad/s; rise takes 0.09999999999999999 s, return 0.075 s
+  rise   largest angular velocity 4.112335167120566 rad/s (B1 4.112334849940524), angular acceleration 129.19281950124926 rad/s2; roller centre 0.30842513753404244 m/s and 9.689461462593693 m/s2 along its arc
+         (B1 second difference near the stroke ends 129.19267415641482 rad/s2, within 1.12502254371994e-06 of the end value)
+  return largest angular velocity 5.483113556160754 rad/s (B1 5.483113133050574), angular acceleration 229.67612355777644 rad/s2; roller centre 0.41123351671205655 m/s and 17.22570926683323 m/s2 along its arc
+         (B1 second difference near the stroke ends 229.6757095433536 rad/s2, within 1.802601055830154e-06 of the end value)
+  at cam angle 60 deg: swing 7.499999999999997 deg, follower 4.112335167120566 rad/s, 7.910778643751333e-15 rad/s2
+====================================================================================================
+4. Solved problems C04-P003 to C04-P006
+  [C04-P003 (plan C04-P1)] pivot 120.0 mm left of O, arm 100.0 mm, base 35.0, roller 12.0 mm (prime 47.0 mm); swing 20 deg; rise 150 CYC, dwell 30, return 120 CYC, dwell 60; cam counter-clockwise
+    start: arm direction 22.388124034360903 deg (cosine rule), 22.388124034360906 deg (crossing circles); roller centre (-27.537499999999994, 38.08787331618818) mm; angle O-C-P 103.47877318614923 deg
+    cam deg  swing deg            arm deg              roller centre from O mm  pressure angle deg      pitch radius mm      cam point (x, y) mm and distance from O
+       0.0  0.0                  22.388124034360903   46.99999999999999        -13.478773186149212     46.99999999999999    (-20.506648936170205, 28.363309916310342) 34.99999999999999
+      30.0  0.9726930854373715   23.360817119798273   48.65568611599248        -22.156841133988152     100.19293412321232   (-1.3832311426471238, 36.8757772815256) 36.90171105125979
+      60.0  6.129021432422721    28.517145466783624   57.54838951368544        -27.293092711378165     74.02410217285193    (24.40292828689918, 39.73077856038913) 46.62657690620469
+      90.0  13.870978567577277   36.25910260193818    71.04635345933725        -16.39550732492985      56.31338288525782    (51.864355436661334, 29.825016787371016) 59.82844633806986
+     120.0  19.027306914562626   41.41543094892353    80.0100587659497         0.573749995664899       57.430429104311      (68.00632595013114, 3.644107679803832) 68.10389041763683
+     150.0  20.0                 42.3881240343609     81.69282603679058        7.999394591839302       81.69282603679058    (62.84533262850919, -30.125639707836772) 69.69282603679056
+     180.0  20.0                 42.3881240343609     81.69282603679058        7.999394591839302       81.69282603679058    (39.36283471165367, -57.51223560649844) 69.69282603679056
+     210.0  18.183098861837905   40.571222896198805   78.54709675669017        18.103424364938547      49.6935795858712     (7.193287505588813, -66.44930814811583) 66.83751894333984
+     240.0  10.000000000000004   32.38812403436091    64.2920267461035         26.466238033439392      56.278517626283886   (-18.89294189816379, -50.534896348354174) 53.9510797158527
+     270.0  1.8169011381620923   24.205025172522994   50.09970218656061        8.344477695244981       803.366690489218     (-29.45714636875912, -25.512020939672222) 38.9690477766236
+     300.0  0.0                  22.388124034360903   46.99999999999999        -13.478773186149212     46.99999999999999    (-34.81667139102094, -3.5776239670573564) 34.99999999999999
+     330.0  0.0                  22.388124034360903   46.99999999999999        -13.478773186149212     46.99999999999999    (-31.94093388336771, 14.31002245485072) 34.99999999999999
+    largest pressure angle on the rise   27.61038100202235 deg at cam angle 54.366241278304145 deg (signed -27.61038100202235)
+    largest pressure angle on the return 26.52132676825348 deg at cam angle 238.06532361232655 deg (signed 26.52132676825348)
+    full swing: roller centre 81.69282603679059 mm from O (gain 34.69282603679059 mm); arc travelled 34.90658503988659 mm
+    pressure angle on the low dwell -13.478773186149212 deg, on the high dwell 7.999394591839302 deg
+    smallest convex radius of the pitch curve 46.99999999999999 mm at 0.0 deg (B1 46.99999749690528 mm); cam radius there 34.99999999999999 mm
+    least travel rate along the cam 34.99999999999999 mm/rad at 0.0 deg
+    the cam nowhere turns back on itself
+  [C04-P004 (plan C04-P2)] arm 90, pivot 110, prime 45 mm; roller centre to travel 24 mm along its arc
+    swing 0.26666666666666666 rad = 15.278874536821952 deg; start arm direction 23.374788265890846 deg; at full swing the roller centre is 68.82928873224327 mm from O (B1 68.8292887322433), gain 23.82928873224327 mm
+    slips: radial gain taken as the arc (24 mm): 69.0 mm from O; swing in degrees read as radians: 0.26666666666666666 deg
+  [C04-P005] the preset, counter-clockwise against clockwise, at 60 deg and 210 deg:
+     60 deg: swing 7.499999999999997 deg, lam' 0.19634954084936207; counter-clockwise -10.16247002356524 deg, clockwise 22.60591682525622 deg; N = L - c cos psi = 5.862683085766291 mm, L lam' = 14.726215563702155 mm, D = c sin psi = 49.447258871456306 mm
+    210 deg: swing 11.249999999999995 deg, lam' -0.22672492052927729; counter-clockwise 25.9813113380951 deg, clockwise -8.197758045059949 deg; N = L - c cos psi = 9.24471685040286 mm, L lam' = -17.004369039695796 mm, D = c sin psi = 53.86318536733886 mm
+    on the high dwell (150 deg) both give 12.536959252494965 and 12.536959252494965 deg: the direction matters only while the arm moves
+  [C04-P006] the C04-P003 follower turned clockwise instead:
+    largest pressure angle on the rise   21.74004271274225 deg at cam angle 80.35141754729345 deg (signed 21.74004271274225)
+    largest pressure angle on the return 31.98371622928033 deg at cam angle 254.7679399714282 deg (signed -31.98371622928033)
+====================================================================================================
+5. Setting out a swing sequence against a stated limit (C04-P007, C04-P008)
+  [C04-P007] preset follower, swing 15 deg, rise 120 SHM, dwell 60; the return (SHM) must keep the pressure angle at or below 25 deg; the bottom dwell takes what is left
+    return  90 deg: largest on the rise 12.556402571689379 deg, on the return 27.359145768192977 deg at 222.16426248821253 deg; meets 25: no
+    return 105 deg: largest on the rise 12.556402571689379 deg, on the return 24.814649491584056 deg at 227.53009234568003 deg; meets 25: yes
+    return 120 deg: largest on the rise 12.556402571689379 deg, on the return 22.86661946212089 deg at 232.42630390132442 deg; meets 25: yes
+  [C04-P008] C04-P003 follower, swing 20 deg, CYC both, dwell 30 at the top, return 120; both strokes must keep the pressure angle at or below 27 deg; the bottom dwell takes what is left
+    rise 150 deg: largest on the rise 27.61038100202235 deg at 54.366241278304145 deg, on the return 26.52132676825348 deg; meets 27: no
+    rise 165 deg: largest on the rise 25.95778481956686 deg at 58.647656458187534 deg, on the return 26.521326768253477 deg; meets 27: yes
+    rise 180 deg: largest on the rise 24.563383071792202 deg at 62.74785772414682 deg, on the return 26.521326768253473 deg; meets 27: yes
+  swing against the largest rise and return values on the preset layout (chapter angles):
+    swing 10 deg: rise 8.826221140183861 deg at 42.64448237052466 deg; return 20.11411240753236 deg at 220.94336957003875 deg
+    swing 15 deg: rise 12.556402571689379 deg at 40.99774429695047 deg; return 27.359145768192977 deg at 222.16426248821253 deg
+    swing 20 deg: rise 16.0588414255982 deg at 119.99999999999999 deg; return 33.210785149517385 deg at 223.1392930456215 deg
+    swing 25 deg: rise 19.402354457259598 deg at 119.99999999999999 deg; return 37.99189406904907 deg at 223.90093317347169 deg
+====================================================================================================
+6. Named states: a cam that turns back on itself, a sharp point, and the boundary
+  preset follower (roller 10, prime 40), swing 15 deg; rise 120 SHM, dwell 60, return 30 SHM, dwell 150:
+    smallest convex radius of the pitch curve 8.742953386842652 mm at 180.0 deg (B1 8.742953432055149 mm); cam radius there -1.2570466131573472 mm
+    least travel rate along the cam -8.549970597841613 mm/rad at 180.0 deg
+    the cam turns back on itself: 180.0 to 181.70803964988298 deg
+    drop test on the drawn curve: roller held off the program by 0.008682743517170188 mm of arc at 180 deg, 0.006912619517766837 mm of arc at 181 deg, 0.022372878551638054 mm of arc at 182 deg, 2.498001805406602e-14 mm of arc at 185 deg
+  preset follower (roller 10, prime 40), swing 15 deg; rise 120 SHM, dwell 60, return 40 SHM, dwell 140:
+    smallest convex radius of the pitch curve 13.948046625844167 mm at 180.0 deg (B1 13.948046527195197 mm); cam radius there 3.9480466258441664 mm
+    least travel rate along the cam 16.832176809447777 mm/rad at 180.0 deg
+    the cam nowhere turns back on itself
+  same pitch curve (prime 40), roller 8.0 mm: least travel rate 5.053296788347823 mm/rad at 180.0 deg: follows
+  same pitch curve (prime 40), roller 8.742953386842652 mm: least travel rate 6.938893903907228e-15 mm/rad at 180.0 deg: sharp point
+  same pitch curve (prime 40), roller 8.741953386842653 mm: least travel rate 0.006801633693105658 mm/rad at 180.0 deg: follows
+  same pitch curve (prime 40), roller 8.743953386842652 mm: least travel rate -0.006801633693084841 mm/rad at 180.0 deg: turns back
+====================================================================================================
+7. Assessment items C04-P101 to C04-P108 (rule |x - e| <= atol + rtol |e|, rtol 0.01; atol 0.02 mm, 0.2 deg; construction: 2 deg in direction and 3 percent of the arc travel in distance)
+  C04-P101 pivot 100 mm left of O, arm 80, base 32, roller 10 (prime 42), swing 18 deg
+    starting arm direction deg                     23.829751346615772 (accept +/- 0.43829751346615775); slips: base circle for the prime circle 16.054308074274207, angle at the cam centre 50.314623176864124; slips rejected: all
+    roller centre from O at full swing mm          66.91728670615207 (accept +/- 0.6891728670615207); slips: starting direction left out 34.39615878666605, prime radius plus the swing in degrees 60.0; slips rejected: all
+  C04-P102 arm 60, pivot 100, prime 45 mm; the roller centre must travel 14 mm along its arc
+    swing deg                                      13.36901521971921 (accept +/- 0.3336901521971921); slips: 14/60 read as degrees 0.23333333333333334, 14 / prime radius 17.825353626292276; slips rejected: all
+    roller centre from O at full swing mm          55.412685840687075 (accept +/- 0.5741268584068708); slips: prime plus the arc travel 59.0, starting direction left out 43.876955854099464; slips rejected: all
+    (start arm direction 15.294371992090381 deg)
+  C04-P103 pivot 90, arm 70, base 28, roller 10, swing 16 deg; rise 120 SHM, dwell 30, return 120 SHM, dwell 90; place the station points at 60 and 240 deg (arc travel 19.547687622336493 mm)
+    station 60 deg                   (16.510260627369767, 44.52839944378598) mm, 47.49070501697186 mm from O; band 2 deg and 0.5864306286700948 mm; slips rejected: all
+    station 240 deg                  (-12.91709000727114, -38.6280308460635) mm, 40.73052886104448 mm from O; band 2 deg and 0.5864306286700948 mm; slips rejected: all
+  C04-P104 the preset at 30 deg: roller centre 42.87480347289327 mm from O, pressure angle 11.638220907075441 deg
+    touching point from O mm                       33.24705790073908 (accept +/- 0.3524705790073908); slips: 10 mm straight in along the radius 32.87480347289327; slips rejected: all
+    (b) a pitch curve whose smallest convex radius is 8.742953386842652 mm cannot be followed by a 10 mm roller (C04-F19)
+  C04-P105 the C04-P101 follower on the chapter angles (rise 120 SHM, dwell 60, return 90 SHM, dwell 90)
+    size of the pressure angle at 60 deg           22.879362427749392 (accept +/- 0.4287936242774939); slips: measured from the arm 67.12063757225062, lam' per degree 4.595290751737434, clockwise value 15.289810482848704; slips rejected: all
+    size of the pressure angle at 210 deg          20.14879920503355 (accept +/- 0.40148799205033553); slips: measured from the arm 69.85120079496645, lam' per degree 0.8163041939346676, clockwise value 19.33836033068558; slips rejected: all
+  C04-P106 the same follower: which direction of turning gives the smaller largest angle on the rise?
+    counter-clockwise: rise 27.360930508918692 deg, return 21.49220498512206 deg; clockwise: rise 15.94694787021393 deg, return 32.14578200908115 deg: answer clockwise
+    size of the pressure angle on the top dwell deg 4.703365731901981 (accept +/- 0.24703365731901983); slips: zero on a dwell 0.0, low dwell value 15.855625476520107; slips rejected: all
+    (low dwell 15.855625476520107 deg; the direction of turning does not change a dwell value: clockwise 4.703365731901981 deg)
+  C04-P107 arm 80 mm; the roller centre must travel at least 20 mm along its arc; swings offered 14 and 16 deg; then the C04-P101 layout with that swing
+    swing 14 deg: arc 19.54768762233649 mm: short
+    swing 16 deg: arc 22.340214425527417 mm: meets 20 mm
+    pressure angle on the top dwell with 16 deg    2.864505270783661 (accept +/- 0.22864505270783664); slips: zero on a dwell 0.0, with the 14 deg swing 0.9493681202500535; slips rejected: all
+  C04-P108 the preset follower with a swing of 20 deg, rise 120 SHM, dwell 60; the return (SHM) must keep the pressure angle at or below 30 deg: 90 or 120 deg?
+    return 90 deg: rise 16.0588414255982 deg, return 33.210785149517385 deg at 223.1392930456215 deg
+    return 120 deg: rise 16.0588414255982 deg, return 28.086726940407704 deg at 233.4338378277126 deg
+    largest pressure angle on the 120 deg return   28.086726940407704 (accept +/- 0.48086726940407704); slips: the 90 deg return 33.210785149517385, the rise value 16.0588414255982; slips rejected: all
+  every slip listed is outside its acceptance band: yes
+====================================================================================================
+8. Properties, seam and joins
+  the cam is exactly one roller radius from the pitch curve at every degree: largest error 5.204170427930421e-18 m
+  seam: the cam point at 0 and 360 deg (-14.117647058823547, 26.47058823529414) and (-14.117647058823554, 26.470588235294137) mm
+  no zero tangent: |V| / (c sin psi) is at least 1.0 over 3600 angles of four cams (|V| >= c sin psi > 0 while 0 < psi < 180 deg)
+  start of the rise, preset 85, 75, 40: c^2 - L^2 - Rp^2 = 0.0 mm^2; pressure angle on the low dwell 0.0 deg
+  start of the rise, C04-P003 120, 100, 47: c^2 - L^2 - Rp^2 = 2191.0 mm^2; pressure angle on the low dwell -13.478773186149212 deg
+  start of the rise, C04-P101 100, 80, 42: c^2 - L^2 - Rp^2 = 1836.0 mm^2; pressure angle on the low dwell -15.855625476520107 deg
+  dwell at 150 deg: atan2(L - c cos psi, c sin psi) 12.536959252494965 deg; counter-clockwise 12.536959252494965, clockwise 12.536959252494965 deg
+  dwell at 300 deg: atan2(L - c cos psi, c sin psi) 0.0 deg; counter-clockwise 0.0, clockwise 0.0 deg
+  join   0 deg, 1e-9 rad either side: pressure angle 0.0 | -3.1640624999999975e-08 deg; pitch radius 40.00000000000003 | 89.33219167924405 mm; travel rate 30.00000000000003 | 35.522330836388335 mm/rad
+  join 120 deg, 1e-9 rad either side: pressure angle 12.536959231719392 | 12.536959252494965 deg; pitch radius 43.64176899136696 | 59.46636633310555 mm; travel rate 45.84034527034801 | 49.46636633310555 mm/rad
+  join 180 deg, 1e-9 rad either side: pressure angle 12.536959252494965 | 12.536959289429316 deg; pitch radius 59.46636633310555 | 36.157988245435554 mm; travel rate 49.46636633310555 | 43.020106683050344 mm/rad
+  join 270 deg, 1e-9 rad either side: pressure angle 5.625000809846494e-08 | 0.0 deg; pitch radius 2191.505142196041 | 40.00000000000003 mm; travel rate 39.81747704246812 | 30.00000000000003 mm/rad
+====================================================================================================
+9. Invalid and boundary inputs (rules of SSOT 2.6 restated in validate())
+  preset                                                         -> valid
+  clockwise                                                      -> valid
+  direction 'both'                                               -> unknown-direction
+  extra key 'offset'                                             -> unknown-key
+  no roller radius                                               -> missing-key
+  arm NaN                                                        -> not-a-number
+  arm 40 mm (|c - L| = 45 >= prime 40)                           -> arm-cannot-reach
+  arm 45.001 mm (|c - L| = 39.999 < 40)                          -> valid
+  arm 130 mm (|c - L| = 45 >= 40)                                -> arm-cannot-reach
+  pivot 30 mm, arm 5 mm (c + L = 35 <= 40)                       -> arm-cannot-reach
+  pivot 30, arm 30, base 45, swing 60 deg (arm would pass 180 deg) -> arm-past-line-of-centres
+  swing 150 deg                                                  -> swing-range
+  preset with a swing of 60 deg (roller centre 111 mm out)       -> pivot-inside-cam
+  swing 0.4 deg                                                  -> swing-range
+  pivot 45, arm 20, swing 60 deg (pivot inside the cam)          -> pivot-inside-cam
+  pivot 45, arm 20, swing 30 deg                                 -> valid
+  uniform-velocity rise                                          -> unsupported velocity-step-with-roller
+  angles 120 + 60 + 90 + 80                                      -> angles-sum (C02)
+  base 4 mm                                                      -> base-range
+  roller 0.5 mm                                                  -> roller-range
+  domain corners:
+    swing 60 deg, rise 10 SHM, return 340 CYC, pivot 300, arm 60, base 200, roller 50 -> valid
+    swing 60 deg, rise 10 SHM, return 340 CYC, pivot 300, arm 60, base 200, roller 50: largest pressure angle 71.84625799779212 deg and 52.812961130197635 deg; least travel rate -1437.8115877216667 mm/rad; turns back: yes
+    swing 0.5 deg, rise 340 CYC, return 10 P345, pivot 85, arm 75, base 30, roller 10 -> valid
+    swing 0.5 deg, rise 340 CYC, return 10 P345, pivot 85, arm 75, base 30, roller 10: largest pressure angle 0.49597526428052546 deg and 10.133118037754976 deg; least travel rate 0.35738311729863886 mm/rad; turns back: no
+====================================================================================================
+10. Largest disagreement between methods, per quantity (lengths relative to Rp + L x swing; angles in rad)
+  9.21e-06  cam angle of the largest pressure angle, rad (A vs B1)
+  4.67e-16  full-swing distance from O (cosine rule vs turned point)
+  7.72e-08  largest angular velocity (closed form vs B1 grid of differences), relative
+  8.64e-12  largest pressure angle on a stroke, rad (A roots of dphi = 0 vs B1 golden search)
+  1.08e-15  pitch point in the cam frame (A vs B1 crossing circles, turned about the pivot)
+  3.81e-08  pitch-curve radius of curvature (A vs B1 circle through three points)
+  6.50e-12  pressure angle, rad (A atan2 vs B1 numeric normal of the pitch curve)
+  4.44e-16  pressure angle, rad (A atan2(N, D) vs A from the normal vector)
+  1.86e-08  program recovered from the finished cam (A swing vs B2 drop test, as arc length)
+  1.44e-13  roller cam point (A normal offset vs B1 neighbouring roller circles)
+  1.59e-06  smallest convex pitch radius (A scan vs B1 three-point circles)
+  8.80e-10  travel rate sigma along the cam (A closed form vs B1 difference of B1 points)
+====================================================================================================
+11. Chapter values cited by the SSOT: printed text of ch04_reference_output.txt against this script
+  306 of 306 cited values print the same digits
