@@ -13,7 +13,6 @@ describe('plant visit stations',()=>{
     expect(stationPath(plantStations[7]!)).toBe('/lab/M08/experiment?sub=plant');
   });
   it('a station\'s Next never leads to a section that is not written yet (audit A-17)',()=>{
-    const preview=process.env.TOMM_BUILD_MODE==='preview';
     // The list of written Solved problems is checked against the topic folders: a Lab.tsx that still says "not written yet" must not be on it, and M01 (written) must be.
     const dirs=readdirSync('topics').filter(d=>/^M0[1-8]-/.test(d));
     expect(dirs).toHaveLength(8);
@@ -27,10 +26,7 @@ describe('plant visit stations',()=>{
     expect(stationExit('M04')).toEqual({label:'Next: Solved problems',path:'/lab/M04/solve'});
     expect(stationExit('M05')).toEqual({label:'Next: Solved problems',path:'/lab/M05/solve'});
     expect(stationExit('M06')).toEqual({label:'Next: Solved problems',path:'/lab/M06/solve'});
-    for(const [id,n] of [['M07',8]] as const){
-      // In preview the next station is open; in production no station is offered, so the exit falls back to the map.
-      expect(stationExit(id)).toEqual(preview?{label:`Next: Station ${n}`,path:`/lab/M0${n}/experiment?sub=plant`}:{label:'Back to all stations',path:plantMapPath});
-    }
+    expect(stationExit('M07')).toEqual({label:'Next: Solved problems',path:'/lab/M07/solve'});
     expect(stationExit('M08')).toEqual({label:'Back to all stations',path:plantMapPath});
     // Every exit is one of three kinds: a written Solved problems page, a station, or the station map.
     for(const s of plantStations){

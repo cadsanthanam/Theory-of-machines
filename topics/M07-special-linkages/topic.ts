@@ -1,4 +1,4 @@
-// M07 manifest. Preview-only draft: "Try the toggle clamp", not faculty-approved. Only the toggle is built; the Watt straight line and the steering geometry wait for sources (chapter SSOT OI-04).
+// M07 manifest. Preview-only draft, not faculty-approved. The toggle clamp is the taught and marked linkage; Watt's straight line and steering are unmarked reading (special.ts). No source is approved (chapter SSOT OI-04).
 export const metadata = {
   id:"M07",title:"Special linkages",family:"Mechanisms",slug:"special-linkages",
   prerequisites:["M02","M03"],
