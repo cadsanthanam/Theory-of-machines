@@ -7,7 +7,8 @@ import { project } from '../../../src/shared/plant/bench/Plate';
 // 50 percent of the forward time) and the ram stops at 210 and 330 degrees, so the forward stroke uses 240 degrees of crank travel.
 it('case 0: the outcome and Why? give the K03-F9 peak ratio 3.00, the 50 percent return time and the 240 / 120 degree split of the reference', () => {
   const s = bench(0);
-  expect(s.outcome).toBe('The return peak is ' + (0.5655 / 0.1885).toFixed(2) + ' times the forward peak, in ' + Math.round(100 / 2.0) + '% of the forward time.');
+  // reference output, crank 100: peak ratio 3.000 and time ratio 2.000, so the return takes 50 percent of the forward time
+  expect(s.outcome).toBe('The return peak is 3.00 times the forward peak, in 50% of the forward time.');
   expect(s.why[0]).toBe('Forward uses 240° of crank travel. Return uses 120°.');
 });
 it('the lesson has the five Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(5); });

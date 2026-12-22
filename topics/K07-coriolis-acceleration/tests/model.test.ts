@@ -12,7 +12,8 @@ const KEYS: readonly Key[] = ['coriolis', 'towardO', 'path', 'slide', 'alphaL', 
 const scale = (k: Key, s: Shaper, w: number) => (k === 'alphaL' ? w * w : (s.rMm / 1000) * w * w);
 const near = (a: number, b: number, natural: number, what: string) => expect(Math.abs(a - b), what).toBeLessThanOrEqual(Math.max(1e-9 * natural, 1e-12));
 // A value printed in the SSOT is matched to its last printed digit: |actual - printed| <= half a unit of that digit.
-const printed = (actual: number, text: string, what: string) => { const d = (text.split('.')[1] ?? '').length; expect(Math.abs(actual - Number(text)), `${what} against the printed ${text}`).toBeLessThanOrEqual(0.5 * 10 ** -d + 1e-12); };
+// A printed 0 is an exact zero of the SSOT, so it gets the KM3 tolerance instead (1e-9 of the natural scale, floor 1e-12).
+const printed = (actual: number, text: string, what: string, natural = 1) => { const d = (text.split('.')[1] ?? '').length; expect(Math.abs(actual - Number(text)), `${what} against the printed ${text}`).toBeLessThanOrEqual(Number(text) === 0 ? Math.max(1e-9 * natural, 1e-12) : 0.5 * 10 ** -d + 1e-12); };
 const refCase = (s: Shaper, deg: number, w: number) => {
   const c = ref.cases.find((x) => x.rig.dMm === s.dMm && x.rig.rMm === s.rMm && x.rig.LMm === s.LMm && x.rig.rodMm === s.rodMm && x.degrees === deg && Math.abs(x.omega - w) < 1e-12);
   if (!c) throw new Error(`no reference case for ${JSON.stringify(s)} at ${deg} degrees, ${w} rad/s`);
@@ -23,7 +24,7 @@ const check = (id: string, s: Shaper, deg: number, w: number, print: Partial<Rec
   const a = accelerationsAt(s, deg * DEG, w), e = refCase(s, deg, w);
   expect(a.status, id).toBe('valid');
   for (const k of KEYS) near(a[k]!, e[k], scale(k, s, w), `${id} ${k}`);
-  for (const [k, text] of Object.entries(print) as [Key, string][]) printed(a[k]!, text, `${id} ${k}`);
+  for (const [k, text] of Object.entries(print) as [Key, string][]) printed(a[k]!, text, `${id} ${k}`, scale(k, s, w));
 };
 
 describe('K07 shaper against the topic SSOT fixtures (preset at 30 rev/min)', () => {
@@ -53,6 +54,9 @@ describe('K07 shaper against the topic SSOT fixtures (preset at 30 rev/min)', ()
     }
   });
   it('the four parts close on the pin acceleration below 1e-15 m/s2 at 3600 positions, both as the model reports it and summed here from the parts (K07-F16)', () => {
+    // The bound 1e-15 is the one fixture K07-F16 states. Measured on 22 December 2026: largest residual 7.0e-16 (model) and 6.5e-16 (summed here),
+    // so the headroom is under a factor of 1.6. A harmless reordering of the arithmetic could break it; whether the SSOT bound is right for double
+    // precision (the pin acceleration is about 1 m/s2, so 1e-15 is about 4.5 units in the last place) is a question for the owner.
     for (let i = 0; i < 3600; i++) {
       const a = at(i / 10), e = a.e!, t = a.t!, along = a.slide! - a.towardO!, across = a.path! + a.coriolis!;
       expect(a.residual!).toBeLessThan(1e-15);
@@ -111,13 +115,11 @@ describe('K07 solved problem and item cases (fixtures K07-F11, K07-F12 and the u
 });
 
 describe('K07 plain turning arm (K07-F0, K07-F1, K07-F13, K07-T3, K07-T4)', () => {
-  it('K07-F0 starter hand-check: ω = 3 k rad/s, sliding 0.2 i m/s gives 2 ω × v = +1.2 j m/s², whatever the distance out', () => {
+  it('K07-F0 starter hand-check: ω = 3 k rad/s, sliding 0.2 i m/s gives a Coriolis part 2 ω v of 1.2 m/s² on the counter-clockwise side (+j for an arm along +x), whatever the distance out', () => {
     for (const rho of [0.05, 0.3, 1]) {
       const a = armAccel({ omega: 3, rho, s: 0.2 });
-      // the arm lies along +x, so its counter-clockwise normal t is +j and the Coriolis vector is coriolis × t
-      expect(Math.abs(a.coriolis - 1.2)).toBeLessThanOrEqual(1e-12); expect(a.side).toBe('counter-clockwise');
-      const t = [0, 1] as const, vector = [a.coriolis * t[0], a.coriolis * t[1]];
-      expect(Math.abs(vector[0]!)).toBeLessThanOrEqual(1e-12); expect(Math.abs(vector[1]! - 1.2)).toBeLessThanOrEqual(1e-12);
+      // the arm lies along +x, so a positive Coriolis part on the counter-clockwise side is +j
+      expect(Math.abs(a.coriolis - 1.2)).toBeLessThanOrEqual(1e-12); expect(a.size).toBeCloseTo(1.2, 12); expect(a.side).toBe('counter-clockwise');
     }
   });
   it('the preset arm (K07-F1): Coriolis 2.00 m/s2 counter-clockwise side, 1.20 m/s2 toward the pivot', () => { const a = armAccel(ARM_PRESET); expect(a.size).toBeCloseTo(2, 12); expect(a.side).toBe('counter-clockwise'); expect(a.towardPivot).toBeCloseTo(1.2, 12); expect(a.half).toBeCloseTo(1, 12); });

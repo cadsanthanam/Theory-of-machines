@@ -7,8 +7,10 @@ const DEG = Math.PI / 180;
 const at = (deg: number, s: Shaper = PRESET, w = PRESET_OMEGA) => velocitiesAt(s, deg * DEG, w);
 
 type Key = 'along' | 'across' | 'omegaL' | 'vR' | 'omegaRod';
-// a value printed in the SSOT is matched to its last printed digit
-const printed = (a: number, text: string, what: string) => expect(Math.abs(a - Number(text)), `${what} against the printed ${text}`).toBeLessThanOrEqual(0.5 * 10 ** -((text.split('.')[1] ?? '').length) + 1e-12);
+// A value printed in the SSOT is matched to its last printed digit. A printed 0 is an exact zero of the SSOT, so it gets
+// the KM3 tolerance of topic SSOT 2.1 instead: 1e-9 of the natural scale (r ω for speeds, ω for rates), floor 1e-12.
+const natural = (k: Key) => (k === 'omegaL' || k === 'omegaRod' ? PRESET_OMEGA : 0.1 * PRESET_OMEGA);
+const printed = (a: number, text: string, what: string, scale = 1) => expect(Math.abs(a - Number(text)), `${what} against the printed ${text}`).toBeLessThanOrEqual(Number(text) === 0 ? Math.max(1e-9 * scale, 1e-12) : 0.5 * 10 ** -((text.split('.')[1] ?? '').length) + 1e-12);
 describe('K03 velocities against the topic SSOT fixtures (preset d 200, r 100, L 180, rod 270 at 30 rev/min)', () => {
   // SSOT 5.1 K03-F1 to K03-F7 and K03-F11: along the slot, across, ω_L, ram, ω_rod
   const rows: [string, number, Record<Key, string>][] = [
@@ -28,7 +30,7 @@ describe('K03 velocities against the topic SSOT fixtures (preset d 200, r 100, L
     for (const k of ['along', 'across', 'vR'] as const) expect(Math.abs(v[k]! - e[k]), k).toBeLessThanOrEqual(1e-9 * vel);
     for (const k of ['omegaL', 'omegaRod'] as const) expect(Math.abs(v[k]! - e[k]), k).toBeLessThanOrEqual(1e-9 * PRESET_OMEGA);
     expect(Math.hypot(...v.vB!)).toBeCloseTo(0.3142, 4);
-    for (const [k, text] of Object.entries(print) as [Key, string][]) printed(v[k]!, text, `${id} ${k}`);
+    for (const [k, text] of Object.entries(print) as [Key, string][]) printed(v[k]!, text, `${id} ${k}`, natural(k));
   });
   it('the lever and the ram are still at 210 and 330 degrees (pin along the slot, rod not needed to say so)', () => {
     for (const deg of [210, 330]) { const v = at(deg); expect(Math.abs(v.across!)).toBeLessThan(1e-9); expect(Math.abs(v.omegaL!)).toBeLessThan(1e-9); expect(Math.abs(v.vR!)).toBeLessThan(1e-9); }

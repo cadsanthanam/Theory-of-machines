@@ -12,7 +12,8 @@ it.each([[0, 10], [1, 20]] as const)('case %i (%i rad/s): the outcome and Why? g
   const s = bench(choice), f10 = reference.peaks.find((p) => p.id === 'K01-F10')!, pin = Math.hypot(...(reference.cases.find((c) => c.id === 'K01-F1')!.expected.vA as [number, number]));
   expect(s.outcome).toBe('The crank pin keeps moving at ' + ((pin * w) / 10).toFixed(2) + ' m/s while the rocker end stops twice each turn.');
   expect(s.why[0]).toBe('At its fastest B reaches ' + ((f10.speed * w) / 10).toFixed(2) + ' m/s at ' + Math.round((f10.thetaRad * 180) / Math.PI) + '° of crank turn.');
-  expect(s.why[1]).toBe('The crank and coupler line up at ' + Math.round(48.19) + '° and ' + Math.round(240.0) + '°.');
+  // 48.19 and 240.00 degrees in the reference output round to the whole degrees the bench prints (the model's stops are tested in model.test.ts)
+  expect(s.why[1]).toBe('The crank and coupler line up at 48° and 240°.');
 });
 it('the lesson has the seven Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(7); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {

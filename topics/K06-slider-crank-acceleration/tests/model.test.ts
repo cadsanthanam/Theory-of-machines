@@ -66,7 +66,7 @@ describe('K06 stops and zero (F4, F8 to F11, F19)', () => {
     // F19: the K02 speed peak, from the K02 model and from the K02 reference fixture K02-F8 (given on the other half of the turn)
     const f8 = k02ref.peaks.find((p) => p.id === 'K02-F8')!;
     expect(Math.abs(z - peakPistonSpeed(40, 140, 100)!.theta)).toBeLessThan(1e-6);
-    expect(Math.abs(ref.zero.thetaRad - (2 * Math.PI - f8.thetaRad))).toBeLessThan(1e-6);
+    expect(Math.abs(z - (2 * Math.PI - f8.thetaRad))).toBeLessThan(1e-6);
   });
   it('the short formula at the zero is 3.37 m/s2, and at 90 degrees it is 114 against the exact 119 (F4, F5)', () => {
     expect(Math.abs(shortFormulaAccel(40, 140, ref.zero.thetaRad, 100))).toBeCloseTo(3.37, 2);
