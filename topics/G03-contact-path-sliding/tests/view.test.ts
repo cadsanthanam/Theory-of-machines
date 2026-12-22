@@ -36,6 +36,16 @@ describe('printed figures equal the chapter fixtures, rounded', () => {
     expect(view.interferenceNote(CUT)).toContain('Not defined: the driven gear’s tooth tip reaches past the end of the line of action.'); expect(view.interferenceNote(at({ z1: 60, z2: 12 }))).toContain('Not defined: the driver’s tooth tip'); expect(view.interferenceNote(START)).toBe('');
   });
   it('a contact ratio next to 1 is never printed as 1.000 unless it is the limit', () => { expect(view.ratioText(full(LIMIT))).toBe('1.000'); expect(view.ratioText(full(at({ addendum: 0.5737 })))).toMatch(/^1\.000[1-9]/); });
+  it('a share of the time never prints as 0.0 % or 100.0 %, and a contact ratio next to 2 never as 2.000', () => {
+    const near = (z1: number, z2: number, phiDeg: number, whole: number) => { let lo = 0.5, hi = 1.2; for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (full(at({ z1, z2, phiDeg, addendum: mid })).contactRatio < whole) lo = mid; else hi = mid; } return lo; };
+    const two = near(60, 120, 14.5, 2), one = near(18, 45, 20, 1);
+    for (const s of [at({ z1: 60, z2: 120, phiDeg: 14.5, addendum: two + 1e-5 }), at({ z1: 60, z2: 120, phiDeg: 14.5, addendum: two - 1e-5 }), at({ addendum: one + 1e-5 }), at({ addendum: one - 1e-5 })]) { expect(view.countSentence(contactOf(s))).not.toMatch(/ (0|100)\.0+ %/); expect(view.ratioText(full(s))).not.toMatch(/^[12]\.0+$/); }
+  });
+  it('with interference the drawing is not called a path of contact, and the plot says where it is cut', () => {
+    expect(view.stageNote(contactOf(START), true)).toMatch(/The thick line is the path of contact\. It ends where/); expect(view.plotNote(contactOf(START))).not.toContain('cut');
+    expect(view.stageNote(contactOf(CUT), true)).toContain('cut at N1, so it is not a full path'); expect(view.stageNote(contactOf(BOTH), true)).toContain('cut at N1 and N2'); expect(view.plotNote(contactOf(at({ z1: 60, z2: 12 })))).toContain('cut at N2');
+  });
+  it('the text alternative names the pitch point', () => { const w = (t: number) => view.whereText(instantOf(inputOf(START), t)); expect(w(0)).toBe('touches at the pitch point P'); expect(w(-6 * DEG)).toBe('touches 3.54 mm before the pitch point P, on the line of action'); });
   it('no minus sign on zero', () => { expect(view.fig(-0.004, 2)).toBe('0.00'); expect(view.fig(-0.4, 1)).toBe('−0.4'); });
 });
 

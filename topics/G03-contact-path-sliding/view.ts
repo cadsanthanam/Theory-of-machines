@@ -24,10 +24,11 @@ export function fig(x: number, decimals: number): string {
 }
 export const NOT_DEFINED = 'Not defined';
 const said = (q: Quantity, text: (x: number) => string): string => (typeof q === 'number' ? text(q) : NOT_DEFINED);
-const mm = (metres: number) => fig(1000 * metres, 2) + ' mm', deg = (rad: number) => fig(rad / DEG, 2) + '°', speed = (x: number) => fig(x, 3) + ' m/s', percent = (share: number) => fig(100 * share, 1) + ' %';
-/** Three decimals, or more when the value is so close to 1 that three would print 1.000 for a ratio that is not 1. */
+const mm = (metres: number) => fig(1000 * metres, 2) + ' mm', deg = (rad: number) => fig(rad / DEG, 2) + '°', speed = (x: number) => fig(x, 3) + ' m/s';
+/** Three decimals, or more when the value is so close to a whole number that three would print 1.000 or 2.000 for a ratio that is not whole. */
 export function ratioText(d: FullContact): string {
-  for (let n = 3; n < 9; n++) { const t = fig(d.contactRatio, n); if (Number(t) !== 1 || d.classification === 'limit') return t; }
+  const whole = d.pairsInContactMinimum === d.pairsInContactMaximum;
+  for (let n = 3; n < 9; n++) { const t = fig(d.contactRatio, n); if (whole || !Number.isInteger(Number(t))) return t; }
   return fig(d.contactRatio, 9);
 }
 
@@ -79,6 +80,8 @@ export const sliderDegrees = (from: number, to: number) => ({ min: Math.ceil((fr
 export const clampTurn = (turn: number, d: ContactData): number => Math.min(d.validTurnInterval_rad[1], Math.max(d.validTurnInterval_rad[0], turn));
 
 // ---- the drawing --------------------------------------------------------------------------------------------------------
+/** Width of the close view in modules. */
+export const CLOSE = 15;
 export const RATIO = 0.6; // height of a mesh stage over its width
 /** Positions of first and last involute contact on the line of action, from P, in metres. */
 export const endsOf = (d: ContactData): readonly [number, number] => [typeof d.pathOfApproach_m === 'number' ? -d.pathOfApproach_m : -d.approachLimit_m, typeof d.pathOfRecess_m === 'number' ? d.pathOfRecess_m : d.recessLimit_m];
@@ -96,7 +99,7 @@ export type Layout = ReturnType<typeof layout>;
 export interface Box { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 export type Zoom = 'close' | 'whole';
 export function boxOf(at: Layout, zoom: Zoom): Box {
-  if (zoom === 'close') { const width = 15 * at.moduleMm, height = width * RATIO; return { x: at.pitchPointMm[0] - width / 2, y: -height / 2, width, height }; }
+  if (zoom === 'close') { const width = CLOSE * at.moduleMm, height = width * RATIO; return { x: at.pitchPointMm[0] - width / 2, y: -height / 2, width, height }; }
   const left = -at.gear1.tipMm, right = at.gear2.centreMm[0] + at.gear2.tipMm, width = Math.max(1.06 * (right - left), (2.12 * Math.max(at.gear1.tipMm, at.gear2.tipMm)) / RATIO), height = width * RATIO;
   return { x: (left + right) / 2 - width / 2, y: -height / 2, width, height };
 }
@@ -139,19 +142,42 @@ export function interferenceNote(s: Settings): string {
   return r.status === 'event-limited' ? `${r.diagnostics.map((d) => d.message).join(' ')} Beyond that end the other tooth has no involute. The next topic, on interference and the smallest number of teeth, looks at this.` : '';
 }
 
+/** Where the drawn contact is cut because a tooth tip reaches past an end of the line of action. Empty for a pair without interference. */
+export const cutAt = (d: ContactData): string => [...(typeof d.pathOfApproach_m === 'number' ? [] : ['N1']), ...(typeof d.pathOfRecess_m === 'number' ? [] : ['N2'])].join(' and ');
+/** What the dots and the thick line of the drawing are. */
+export function stageNote(d: ContactData, tipCircles: boolean): string {
+  const cut = cutAt(d);
+  if (cut) return `The dot is the pair of teeth you follow. Other pairs are not drawn. The thick line is cut at ${cut}, so it is not a full path of contact.`;
+  return 'Each dot is a pair of teeth in contact. The thick line is the path of contact.' + (tipCircles ? ' It ends where the two tip circles cut the line of action.' : '');
+}
+export function plotNote(d: ContactData): string {
+  const cut = cutAt(d);
+  return 'Minus means before P. Plus means after P.' + (cut ? ` The line is cut at ${cut}.` : '');
+}
+/** Where the followed contact point is, for the text alternative of the stage. */
+export function whereText(q: ContactQueryData): string {
+  const mmText = fig(1000 * Math.abs(q.positionAlongLine_m), 2);
+  return Number(mmText) === 0 ? 'touches at the pitch point P' : `touches ${mmText} mm ${q.positionAlongLine_m < 0 ? 'before' : 'after'} the pitch point P, on the line of action`;
+}
+
 // ---- activity 2: how many pairs --------------------------------------------------------------------------------------------
 export type Change = 'rises' | 'stays the same' | 'falls';
 export const CHANGES: readonly (readonly [Change, string])[] = [['rises', 'It rises'], ['stays the same', 'It stays the same'], ['falls', 'It falls']];
 const pairsText = (n: number) => (n === 0 ? 'no pair' : n === 1 ? '1 pair' : `${n} pairs`), touch = (n: number) => (n > 1 ? 'touch' : 'touches');
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const countRows = (d: ContactData): Rows => [['Path of contact', said(d.pathOfContact_m, mm)], ['Base pitch', mm(d.basePitch_m)], ['Contact ratio', d.classification === 'interference' ? NOT_DEFINED : ratioText(d)]];
+/** Two shares of the time in percent, with enough decimals that neither prints as 0.0 or 100.0. */
+function shares(share: number): readonly [string, string] {
+  let n = 1; while (n < 9 && [0, 100].includes(Number(fig(100 * share, n)))) n++;
+  return [fig(100 * share, n) + ' %', fig(100 * (1 - share), n) + ' %'];
+}
 /** What the contact ratio means for this pair of gears. */
 export function countSentence(d: ContactData): string {
   if (d.classification === 'interference') return 'The contact ratio is not defined for this pair, so the pairs in contact cannot be counted.';
   const { pairsInContactMinimum: n, pairsInContactMaximum: most, shareOfCycleAtMaximum: share } = d;
   if (d.classification === 'limit') return 'One pair leaves at the instant the next arrives. There is no overlap.';
   if (n === most) return `${capital(pairsText(n))} ${touch(n)} all the time.`;
-  const split = `${capital(pairsText(most))} ${touch(most)} for ${percent(share)} of the time, and ${pairsText(n)} for the other ${percent(1 - share)}.`;
+  const [more, fewer] = shares(share), split = `${capital(pairsText(most))} ${touch(most)} for ${more} of the time, and ${pairsText(n)} for the other ${fewer}.`;
   return d.classification === 'discontinuous' ? `${split} This pair cannot drive steadily.` : split;
 }
 export function nowSentence(d: ContactData, q: ContactQueryData): string {
