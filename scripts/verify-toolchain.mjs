@@ -22,7 +22,10 @@ const besideVersion=besideCli?execFileSync(process.execPath,[besideCli,'--versio
 // Read one file from a gzipped tar archive (npm pack output) without an external tar, whose Windows
 // builds differ (Git's GNU tar reads "C:" in a path as a remote host). Handles ustar prefixes and pax paths;
 // refuses GNU long-name entries and a path that occurs more than once, as tar -xO would not give one answer.
+// Entry names are compared after normalising: package/x, ./package/x and package//x are the same entry.
+const tarName=name=>name.replace(/\/{2,}/g,'/').replace(/^(?:\.\/)+/,'');
 function readTarEntry(archive,wanted){
+  wanted=tarName(wanted);
   const tar=gunzipSync(readFileSync(archive));
   const found=[];
   let paxPath;
@@ -35,7 +38,7 @@ function readTarEntry(archive,wanted){
     if(type==='L'||type==='K')throw Error('Unsupported GNU long-name tar entry at byte '+at+' in '+archive);
     if(type==='x'){paxPath=/(?:^|\n)\d+ path=([^\n]*)\n/.exec(body.toString('utf8'))?.[1];}
     else if(type!=='g'){
-      const prefix=text(345,155),name=paxPath??(prefix?prefix+'/':'')+text(0,100);
+      const prefix=text(345,155),name=tarName(paxPath??(prefix?prefix+'/':'')+text(0,100));
       paxPath=undefined;
       if(name===wanted){
         if(type!=='0'&&type!=='')throw Error(wanted+' is not a regular file in '+archive);
