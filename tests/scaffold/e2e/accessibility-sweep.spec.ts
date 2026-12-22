@@ -14,7 +14,7 @@ import {readFileSync} from 'node:fs';
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
 const mechanisms=['M01','M02','M03','M04','M05','M06','M07','M08'];
 const kinematics=['K01','K02','K03','K04','K05','K06','K07'];
-const gears=['G01','G02','G03','G05','G06','G07'];
+const gears=['G01','G02','G03','G04','G05','G06','G07'];
 const topics=[...mechanisms,...kinematics,...gears];
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const station='experiment?sub=plant';
