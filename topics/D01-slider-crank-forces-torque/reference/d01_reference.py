@@ -245,6 +245,17 @@ def validate(c):
     return codes
 
 
+def validate_cylinder(bore, rod=0.0, pressures=()):
+    codes = []
+    if not (0.0 < bore):
+        codes.append("D01.bore-invalid")
+    if rod < 0.0 or rod >= bore:
+        codes.append("D01.piston-rod-not-smaller-than-bore")
+    if any(not math.isfinite(p) for p in pressures):
+        codes.append("D01.pressure-invalid")
+    return codes
+
+
 def weight_toward(c):
     return c["m"] * G0 * math.sin(math.radians(c["beta"]))
 
@@ -687,9 +698,12 @@ def main():
                       ("crank 150 mm", preset(r=0.15, l=0.30)),
                       ("speed 1200 rad/s", preset(w=1200.0)),
                       ("clockwise, -100 rad/s", preset(w=-100.0)),
-                      ("stroke direction 45 deg", preset(beta=45))):
+                      ("stroke direction 45 deg", preset(beta=45)),
+                      ("rod 350 mm", preset(l=0.35)),
+                      ("reciprocating mass 60 kg", preset(m=60.0))):
         codes = validate(cc)
         line(label, "invalid-input: " + ", ".join(codes))
+    line("piston rod 150 mm on a 150 mm bore", "invalid-input: " + ", ".join(validate_cylinder(0.15, 0.15)))
     line("the preset", "valid" if not validate(preset()) else "INVALID")
 
     # ---------------------------------------------------------------- F9 inertia work
@@ -786,6 +800,34 @@ def main():
         emit(f"  {q:<52} {rel:.1e}  (tolerance {tol:.0e})")
     emit("")
     emit(f"  route pairs that differ beyond tolerance: {len(FAILS)}")
+
+    # ---------------------------------------------------------------- steps and slips
+    header("16. Intermediate steps and slip answers quoted in the specification")
+    rpm2 = lambda n: n * 2 * math.pi / 60.0
+    line("P001: bore area pi (0.090)^2 / 4", math.pi * 0.09 ** 2 / 4, "m2")
+    sphi = 0.06 / 0.24 * math.sin(math.radians(40))
+    line("P003: sin phi = (60/240) sin 40", sphi)
+    line("P003: cos phi", math.sqrt(1 - sphi * sphi))
+    line("P003: theta + phi", f"{40 + math.degrees(math.asin(sphi)):.4f} deg")
+    line("P005: piston-rod area pi (0.030)^2 / 4", math.pi * 0.03 ** 2 / 4 * 1e6, "mm2")
+    line("P005: theta + phi", f"{60 + math.degrees(math.asin(0.1 / 0.3 * math.sin(math.radians(60)))):.4f} deg")
+    line("P007: m_R x'' at the extended stop", 0.8 * kin_A(0.04, 0.14, 0.0)[2], "kg m")
+    w101 = rpm2(3000)
+    line("P101 slip: m r w^2 (no rod part)", 0.5 * 0.03 * w101 ** 2, "N")
+    line("P101 slip: 800 - m r w^2", 800 - 0.5 * 0.03 * w101 ** 2, "N")
+    line("P102 slip: piston effort without the weight", -forces_A(dict(r=0.055, l=0.2, m=2.0, w=rpm2(1200), FL=0.0, beta=0),
+                                                                 math.radians(210))["FI"], "N")
+    line("P103 slip: 2400 tan 50 deg", 2400 * math.tan(math.radians(50)), "N")
+    line("P105 slip: 3000 x 0.070", 3000 * 0.070, "N m")
+    line("P107 slip: sqrt(1500 / (1.4 x 0.060))", math.sqrt(1500 / (1.4 * 0.060)), "rad/s")
+    for label, cc, deg in (("P105", dict(r=0.07, l=0.28, m=0.0, w=0.0, FL=3000.0, beta=0), 65.0),
+                           ("P001 (F3)", dict(r=0.06, l=0.24, m=1.5, w=rpm2(900), FL=0.70e6 * math.pi * 0.09 ** 2 / 4, beta=90), 40.0)):
+        Ex = forces_A(cc, math.radians(deg))["T"]
+        Sh = short_forces(cc, math.radians(deg))["T"]
+        line(f"{label}: short-form torque error, share of exact", f"{100 * (Sh - Ex) / Ex:+.4f} %")
+    for w in (200.0, 300.0):
+        tq, vq = grid_then_golden_max(lambda t: abs(forces_A(preset(w=w), t)["T"]), 0.0, 2 * math.pi, 3600)
+        line(f"rig at {w:g} rad/s: largest |T| over a turn", f"{vq:.4f} N m at {math.degrees(tq):.4f} deg")
     emit("END")
 
 

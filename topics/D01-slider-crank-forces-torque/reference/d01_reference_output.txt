@@ -612,6 +612,9 @@ Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural sc
   speed 1200 rad/s                                           invalid-input: D01.speed-out-of-range
   clockwise, -100 rad/s                                      invalid-input: D01.speed-out-of-range
   stroke direction 45 deg                                    invalid-input: D01.stroke-direction-unknown
+  rod 350 mm                                                 invalid-input: D01.rod-out-of-range
+  reciprocating mass 60 kg                                   invalid-input: D01.mass-out-of-range
+  piston rod 150 mm on a 150 mm bore                         invalid-input: D01.piston-rod-not-smaller-than-bore
   the preset                                                 valid
 
 ================================================================================================
@@ -1348,4 +1351,25 @@ Every value is SI. 'check' lines compare two routes; rel is |A - B| / natural sc
   work 180 to 360 deg                                  1.5e-15  (tolerance 1e-10)
 
   route pairs that differ beyond tolerance: 0
+
+================================================================================================
+16. Intermediate steps and slip answers quoted in the specification
+================================================================================================
+  P001: bore area pi (0.090)^2 / 4                           +0.00636172512351933 m2
+  P003: sin phi = (60/240) sin 40                            +0.160696902421635
+  P003: cos phi                                              +0.987003802197383
+  P003: theta + phi                                          49.2473 deg
+  P005: piston-rod area pi (0.030)^2 / 4                     +706.858347057703 mm2
+  P005: theta + phi                                          76.7787 deg
+  P007: m_R x'' at the extended stop                         -0.0411428571428571 kg m
+  P101 slip: m r w^2 (no rod part)                           +1480.4406601634 N
+  P101 slip: 800 - m r w^2                                   -680.440660163404 N
+  P102 slip: piston effort without the weight                +1256.22475890542 N
+  P103 slip: 2400 tan 50 deg                                 +2860.2086222261 N
+  P105 slip: 3000 x 0.070                                    +210 N m
+  P107 slip: sqrt(1500 / (1.4 x 0.060))                      +133.630620956212 rad/s
+  P105: short-form torque error, share of exact              -0.2545 %
+  P001 (F3): short-form torque error, share of exact         -0.1169 %
+  rig at 200 rad/s: largest |T| over a turn                  66.5375 N m at 258.3076 deg
+  rig at 300 rad/s: largest |T| over a turn                  95.9020 N m at 107.4337 deg
 END
