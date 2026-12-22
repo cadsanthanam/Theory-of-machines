@@ -1,11 +1,17 @@
-// M02 lab (preview). Only the Experiment is built; other sections say so rather than invent content.
-import { Link } from 'react-router-dom';
+// M02 lab (preview, draft). Six sections: the Experiment is TryMobility; the other five are authored in lesson.ts and content.ts
+// and drawn by Sections.tsx and Problems.tsx. All of it is draft wording that has had no faculty review.
 import type { SectionId } from '../../src/shared/catalogue';
 import { TryMobility } from './TryMobility';
+import { Concepts, Overview, Recap } from './Sections';
+import { AssessmentSection, SolveSection } from './Problems';
 import './lesson.css';
 
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="mobility-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TryMobility /> : <section className="panel mobility-draft"><h2>Draft: not written yet</h2><p>This section of Mobility and mechanisms has not been written. The experiment is ready to try.</p><Link className="primary-link" to="/lab/M02/experiment">Open the experiment</Link></section>}
+    {section === 'experiment' ? <TryMobility />
+      : <>
+        {section === 'intro' ? <Overview /> : section === 'concepts' ? <Concepts /> : section === 'solve' ? <SolveSection /> : section === 'assessment' ? <AssessmentSection /> : <Recap />}
+        <p className="muted mob-draft-note">Draft lesson. The wording and the examples are waiting for faculty review.</p>
+      </>}
   </div>;
 }

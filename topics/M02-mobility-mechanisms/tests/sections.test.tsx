@@ -1,0 +1,123 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
+import Lab from '../Lab';
+import { items, solved } from '../content';
+import { resetProblems } from '../Problems';
+import { resetGuesses } from '../Sections';
+import { metadata } from '../topic';
+import type { SectionId } from '../../../src/shared/catalogue';
+
+const show = (section: SectionId) => render(<MemoryRouter><Lab section={section} /></MemoryRouter>);
+const right = (id: string) => (id.startsWith('M02-P0') ? [...solved, ...items].find((p) => p.id === id)! : undefined)!.fields.map((f) => (f.kind === 'number' ? String(f.expected) : String(f.answer)));
+/** Types or picks the given answers on the card of one problem. */
+function answer(id: string, values: readonly string[]) {
+  const card = screen.getByTestId('mob-' + id), p = [...solved, ...items].find((x) => x.id === id)!;
+  p.fields.forEach((f, i) => {
+    if (f.kind === 'number') fireEvent.change(within(card).getByLabelText(f.label), { target: { value: values[i] } });
+    else fireEvent.click(within(card).getByLabelText(f.options[Number(values[i])]!));
+  });
+  fireEvent.click(within(card).getByTestId('mob-check'));
+  return card;
+}
+
+beforeEach(() => { resetProblems(); resetGuesses(); });
+afterEach(() => cleanup());
+
+describe('M02 Lab: the five written sections', () => {
+  it('no section shows a draft placeholder, and each written section says that it is a draft', () => {
+    for (const section of metadata.sections) {
+      const view = show(section);
+      expect(view.container.textContent).not.toMatch(/not written yet/i);
+      expect(screen.getByTestId('lesson-content')).toBeTruthy();
+      if (section !== 'experiment') expect(view.container.textContent).toContain('Draft lesson.');
+      view.unmount();
+    }
+  });
+  it('Overview: the question, the two objectives, the time, one drawing with its words, and the way on', () => {
+    show('intro');
+    expect(screen.getByRole('heading', { name: 'How many inputs does a machine need?' })).toBeTruthy();
+    for (const o of metadata.objectives) expect(screen.getByText(o.title)).toBeTruthy();
+    expect(screen.getByText('About 40 minutes for the topic')).toBeTruthy();
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('Pin A joins the frame and the boom.');
+    expect(screen.getByRole('link', { name: 'Start the experiment' }).getAttribute('href')).toBe('/lab/M02/experiment');
+    expect(screen.getByRole('link', { name: 'Read the concepts' }).getAttribute('href')).toBe('/lab/M02/concepts');
+  });
+  it('Concepts: seven ideas in order, the joint table, the slips and an unmarked guess that does not give the answer', () => {
+    show('concepts');
+    expect(screen.getAllByTestId('mob-concept')).toHaveLength(7);
+    expect(screen.getByRole('heading', { name: '5. The mobility count' })).toBeTruthy();
+    expect(screen.getByRole('table')).toBeTruthy();
+    const guess = screen.getByTestId('mob-guess');
+    expect(within(guess).getByRole('status').textContent).toBe('This guess is not marked.');
+    fireEvent.click(within(guess).getByRole('button', { name: 'Two' }));
+    expect(within(guess).getByRole('status').textContent).toContain('Keep that guess.');
+    expect(within(guess).getByRole('status').textContent).not.toMatch(/right|wrong|correct/i);
+  });
+  it('Solved problems: a worked example opens a step at a time and shows its answers only when asked', () => {
+    show('solve');
+    expect(screen.getAllByRole('article')).toHaveLength(8);
+    const card = screen.getByTestId('mob-M02-P003');
+    expect(within(card).queryByTestId('mob-steps')).toBeNull();
+    expect(within(card).queryByTestId('mob-answer-list')).toBeNull();
+    fireEvent.click(within(card).getByTestId('mob-step'));
+    expect(within(card).getByTestId('mob-steps').querySelectorAll('li')).toHaveLength(1);
+    for (let i = 0; i < 10; i++) fireEvent.click(within(card).getByTestId('mob-step'));
+    expect(within(card).getByTestId('mob-steps').querySelectorAll('li')).toHaveLength(7);
+    expect(within(card).getByTestId('mob-step').textContent).toBe('All steps shown');
+    fireEvent.click(within(card).getByTestId('mob-answers'));
+    expect(within(card).getByTestId('mob-answer-list').textContent).toContain('Mobility (M)1');
+  });
+  it('Practice: starts empty, a wrong count gets the method and not the answer, the solution opens only after a try', () => {
+    show('solve');
+    const card = screen.getByTestId('mob-M02-P006');
+    expect((within(card).getByLabelText('Links, counting the frame') as HTMLInputElement).value).toBe('');
+    expect(within(card).queryByTestId('mob-solution-button')).toBeNull();
+    fireEvent.click(within(card).getByTestId('mob-check'));
+    expect(within(card).getByTestId('mob-result').textContent).toBe('Fill in every answer, then check.');
+    answer('M02-P006', ['5', '2', '2']); // the shared pin counted once
+    expect(within(card).getByTestId('mob-result').textContent).toContain('A pin through k links counts as k − 1');
+    expect(within(card).getByTestId('mob-result').textContent).not.toContain('4');
+    fireEvent.click(within(card).getByTestId('mob-solution-button'));
+    expect(within(card).getByTestId('mob-solution').textContent).toContain('4 joints from 2 pins');
+    answer('M02-P006', right('M02-P006'));
+    expect(within(card).getByTestId('mob-result').textContent).toMatch(/^Right\. /);
+  });
+  it('Assessment: one question at a time, no hint before a try, a count of right answers, and answers kept when the learner leaves and returns', () => {
+    const first = show('assessment');
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByTestId('mob-count').textContent).toBe('0 of 8 right so far');
+    expect(screen.queryByTestId('mob-hint-button')).toBeNull();
+    answer('M02-P009', ['2', '2']); // the frame left out
+    expect(screen.getByTestId('mob-result').textContent).toContain('Count the frame as one link.');
+    expect(screen.getByTestId('mob-count').textContent).toBe('0 of 8 right so far');
+    fireEvent.click(screen.getByTestId('mob-hint-button'));
+    expect(screen.getByTestId('mob-hint').textContent).toBe('Which link does not move? It still counts.');
+    answer('M02-P009', right('M02-P009'));
+    expect(screen.getByTestId('mob-count').textContent).toBe('1 of 8 right so far');
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    expect(screen.getByTestId('mob-M02-P010')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Links, counting the frame'), { target: { value: '7' } });
+    first.unmount();
+    show('assessment');
+    expect(screen.getByTestId('mob-M02-P010')).toBeTruthy();
+    expect((screen.getByLabelText('Links, counting the frame') as HTMLInputElement).value).toBe('7');
+    expect(screen.getByTestId('mob-count').textContent).toBe('1 of 8 right so far');
+    expect(screen.getByRole('button', { name: 'Question 1, right' })).toBeTruthy();
+    expect(screen.getByTestId('mob-progress').textContent).toContain('1 of 4');
+  });
+  it('Assessment: all eight can be answered right, four for each objective', () => {
+    show('assessment');
+    items.forEach((p, i) => { fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Question ${i + 1}(,|$)`) })); answer(p.id, right(p.id)); });
+    expect(screen.getByTestId('mob-count').textContent).toBe('8 of 8 right so far');
+    expect(screen.getByTestId('mob-progress').textContent).not.toContain('3 of 4');
+  });
+  it('Recap: the take-away, the table, the answer to the opening question, recall prompts and the next topic', () => {
+    show('summary');
+    expect(screen.getByRole('heading', { name: 'Mobility is the number of separate inputs needed to hold every link in place.' })).toBeTruthy();
+    expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByTestId('mob-recap').textContent).toContain('which is why the arm has three cylinders');
+    expect(screen.getByRole('link', { name: 'Next: Four-bar chain and inversions' }).getAttribute('href')).toBe('/lab/M03/intro');
+  });
+});

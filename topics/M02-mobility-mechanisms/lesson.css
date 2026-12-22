@@ -83,3 +83,39 @@
   .fixture-chip,.fixture-leaders{display:none}
   .fixture-pin{width:18px;height:18px;font-size:11px}
 }
+
+/* ---- Written sections: Overview, Concepts, Solved problems, Assessment, Recap ---- */
+.mob-draft-note{max-width:900px;margin:20px auto 0;font-size:13px;line-height:19px}
+.mob-figure{margin:0;min-width:0}.mob-sketch{display:block;width:100%;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.mob-figure figcaption{margin-top:6px;font-size:13px;line-height:19px;color:var(--muted);text-align:center}
+.mob-words{font-size:14px;line-height:20px}.mob-words>summary,.mob-concept details>summary,.mob-recall summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}.mob-words ul{margin:0 0 6px;padding-left:20px}
+.mob-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.mob-reading p,.mob-concept p,.mob-recap p,.mob-recap li{max-width:72ch}
+.mob-reading h3{margin-top:20px}.mob-aside{display:grid;gap:16px;min-width:0}.mob-goals h2{font-size:18px;margin:12px 0 6px}.mob-goals ul{list-style:none;margin:0;padding:0}
+.mob-goals li{display:flex;align-items:start;gap:8px;margin:8px 0;font-size:14px;line-height:20px}.mob-goals svg{flex:none;margin-top:2px;color:var(--muted)}.mob-goals p{font-size:14px;line-height:21px}.mob-effort{display:flex;align-items:center;gap:8px}
+.mob-concepts{max-width:900px;margin:0 auto;display:grid;gap:16px}.mob-flow{display:grid}.mob-concept{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--border);min-width:0}.mob-concept:first-child{padding-top:0}
+.mob-concept h2{margin:0;font-size:19px;line-height:26px}.mob-concept p{margin:0 0 8px}.mob-gist{font-size:16px;font-weight:600}.mob-concept ol{margin:0 0 8px;padding-left:22px}.mob-concept li{margin-bottom:4px}
+.mob-scroll{overflow:auto;max-width:100%}.mob-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mob-table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}.mob-table th,.mob-table td{text-align:left;border-bottom:1px solid var(--border);padding:10px 8px;vertical-align:top}.mob-table thead{background:var(--soft)}.mob-table tbody th{font-weight:600}
+.mob-slips h2,.mob-guess h2{margin:0 0 8px;font-size:18px}.mob-slips dl,.mob-glossary{margin:0;display:grid;gap:8px}.mob-slips dt,.mob-glossary dt{font-weight:600}.mob-slips dd,.mob-glossary dd{margin:0}
+.mob-glossary div{display:flex;flex-wrap:wrap;gap:4px 8px}.mob-glossary dt::after{content:":"}
+.mob-guess-options{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.mob-guess-after{min-height:22px;margin:0 0 10px;font-size:14px}
+.mob-recap{max-width:900px;margin:0 auto}.mob-recap h3{margin-top:22px}.mob-recap ul{padding-left:22px}.mob-recap li{margin-bottom:6px}.mob-recall details{border-top:1px solid var(--border)}.mob-recall p{margin:0 0 10px}
+.mob-page{max-width:980px;margin:0 auto}.mob-lead{margin:0 0 12px;font-size:15px;line-height:22px}.mob-count{margin:0 0 8px;font-size:14px;font-weight:600}
+.mob-pairs{display:grid;gap:16px}.mob-pair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.mob-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.mob-card{display:grid;gap:10px;min-width:0}.mob-card h3{margin:0;font-size:15px;color:var(--muted)}.mob-prompt{margin:0;font-size:15px;line-height:22px}.mob-given{margin:0;padding-left:20px;font-size:14px;line-height:20px}
+.mob-steps{margin:0;padding-left:22px;font-size:14px;line-height:21px}.mob-steps li{margin-bottom:6px}
+.mob-fields{display:grid;gap:10px}.mob-field{display:grid;gap:4px;min-width:0;margin:0;padding:0;border:0;font-size:14px;font-weight:600}.mob-field legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
+.mob-field input[type=text]{min-height:44px;width:100%;max-width:140px;padding:0 8px;border:1px solid var(--control-border,var(--border));border-radius:6px;background:var(--surface);color:var(--text);font-weight:400;font-variant-numeric:tabular-nums}
+.mob-option{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--control-border,var(--border));border-radius:var(--radius-control,10px);background:var(--surface);font-weight:400;line-height:21px;cursor:pointer}.mob-option.picked{border-color:var(--accent);background:var(--accent-soft)}
+.mob-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mob-dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid var(--control-border,var(--border))}.mob-option.picked .mob-dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}.mob-option:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.mob-mark{font-size:13px;font-weight:600}.mob-mark[data-mark=right]{color:var(--success,inherit)}
+.mob-field input[aria-invalid=true]{outline:2px solid var(--accent);outline-offset:1px}
+.mob-actions{display:flex;flex-wrap:wrap;gap:8px}.mob-hint,.mob-result,.mob-solution{margin:0;font-size:14px;line-height:21px}.mob-result{min-height:21px;font-weight:600}
+.mob-hint,.mob-solution{border-left:2px solid var(--accent);padding:8px 12px;background:var(--soft);border-radius:0 6px 6px 0}
+.mob-answer-list{margin:0;font-size:14px}.mob-answer-list div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:3px 0;border-bottom:1px solid var(--border)}.mob-answer-list dd{margin:0;font-variant-numeric:tabular-nums;max-width:60ch}
+.mob-navigator{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}.mob-question-grid{display:flex;flex-wrap:wrap;gap:6px}.mob-question-grid button{min-width:44px}.mob-navigator .mob-actions{margin-left:auto}
+.mob-progress{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}.mob-progress h3{margin:0 0 6px;font-size:16px}.mob-progress p{margin:0 0 6px;font-size:14px}
+@media(max-width:899px){.mob-intro{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:600px){.mob-navigator .mob-actions{margin-left:0}.mob-table{font-size:13px}}
+@media print{.mobility-lesson button,.mobility-lesson a,.mob-draft-note{display:none!important}.mobility-lesson details>*{display:block}.mob-table{font-size:11pt}}
