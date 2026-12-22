@@ -591,3 +591,102 @@ header("12. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the n
 for q in ORDER:
     d, where = WORST[q]
     out("    %-86s %.2e  (%s)" % (q, d, where))
+
+
+# ---------------------------------------------------------------- 13. phases and domain limits
+def phase_of(samples, w, t0, h):
+    sa = sb = 0.0
+    n = len(samples)
+    for i, s in enumerate(samples):
+        t = t0 + i * h
+        sa += s * math.sin(w * t)
+        sb += s * math.cos(w * t)
+    return math.atan2(-2 * sb / n, 2 * sa / n)
+
+
+def c_phases_force(m, k, c, f0, w):
+    n = 800
+    h = TWO_PI / w / n
+    x = v = t = 0.0
+    for _ in range(settle_periods(m, k, c, w) * n):
+        x, v = rk4_force(m, k, c, f0, w, t, x, v, h)
+        t += h
+    t0 = t
+    xs, fs = [], []
+    for _ in range(n):
+        xs.append(x)
+        fs.append(k * x + c * v)
+        x, v = rk4_force(m, k, c, f0, w, t, x, v, h)
+        t += h
+    return phase_of(xs, w, t0, h), phase_of(fs, w, t0, h)
+
+
+def c_phases_base(m, k, c, Y, w):
+    n = 800
+    h = TWO_PI / w / n
+    x = v = t = 0.0
+    for _ in range(settle_periods(m, k, c, w) * n):
+        x, v = rk4_base(m, k, c, Y, w, t, x, v, h)
+        t += h
+    t0 = t
+    xs, zs = [], []
+    for _ in range(n):
+        xs.append(x)
+        zs.append(x - Y * math.sin(w * t))
+        x, v = rk4_base(m, k, c, Y, w, t, x, v, h)
+        t += h
+    return phase_of(xs, w, t0, h), phase_of(zs, w, t0, h)
+
+
+header("13. PHASES BY THREE ROUTES; LIMITS OF THE DESIGN HELPER AND OF THE INPUTS")
+for tag, m, k, c, f0, w in (("preset at 600 rev/min", 100.0, 40000.0, 400.0, 200.0, 600 / RPM),
+                            ("preset at r=1", 100.0, 40000.0, 400.0, 200.0, 20.0),
+                            ("V04-P005", 50.0, 180000.0, 600.0, 300.0, 1440 / RPM)):
+    a = force_a(m, k, c, f0, w)
+    xc = f0 / complex(k - m * w * w, c * w)
+    fc = complex(k, c * w) * xc
+    pb_x, pb_f = -math.atan2(xc.imag, xc.real), -math.atan2(fc.imag, fc.real)
+    pc_x, pc_f = c_phases_force(m, k, c, f0, w)
+    note("lag of x behind the force: closed form / phasor", a["phi"], pb_x, math.pi, tag)
+    note("lag of x behind the force: closed form / Runge-Kutta Fourier phase", a["phi"], pc_x, math.pi, tag)
+    note("lag of the floor force behind the force: phi - alpha / phasor", a["phi"] - a["alpha"], pb_f, math.pi, tag)
+    note("lag of the floor force behind the force: phi - alpha / Runge-Kutta Fourier phase", a["phi"] - a["alpha"], pc_f, math.pi, tag)
+    out("    [%s] lag of x %s deg (phasor %s, time run %s); floor force lags the force by %s deg (phasor %s, time run %s)" %
+        (tag, g(a["phi"] * DEG), g(pb_x * DEG), g(pc_x * DEG), g((a["phi"] - a["alpha"]) * DEG), g(pb_f * DEG), g(pc_f * DEG)))
+for tag, m, k, c, Y, w in (("base preset", 2.0, 800.0, 16.0, 0.002, 50.0), ("V04-P008", 5.0, 4500.0, 60.0, 0.0015, 12 * TWO_PI),
+                           ("V04-P108", 1.5, 600.0, 12.0, 0.003, 15.0)):
+    wn, cc, z = basics(m, k, c)
+    r = w / wn
+    phi = math.atan2(2 * z * r, 1 - r * r)
+    alpha = math.atan2(c * w, k)
+    xc = Y * complex(k, c * w) / complex(k - m * w * w, c * w)
+    zc = xc - Y
+    pb_x, pb_z = -math.atan2(xc.imag, xc.real), -math.atan2(zc.imag, zc.real)
+    pc_x, pc_z = c_phases_base(m, k, c, Y, w)
+    note("lag of x behind the support: phi - alpha / phasor", phi - alpha, pb_x, math.pi, tag)
+    note("lag of x behind the support: phi - alpha / Runge-Kutta Fourier phase", phi - alpha, pc_x, math.pi, tag)
+    note("lag of the stretch z behind the support: phi / phasor", phi, pb_z, math.pi, tag)
+    note("lag of the stretch z behind the support: phi / Runge-Kutta Fourier phase", phi, pc_z, math.pi, tag)
+    out("    [%s] F0 handed to the forced model k Y=%s N; x lags y by %s deg (phasor %s, time run %s); z lags y by %s deg (phasor %s, time run %s)" %
+        (tag, g(k * Y), g((phi - alpha) * DEG), g(pb_x * DEG), g(pc_x * DEG), g(phi * DEG), g(pb_z * DEG), g(pc_z * DEG)))
+for z, tr in ((0.0, 0.003), (0.0, 0.002), (0.2, 0.03), (0.2, 0.02)):
+    ra_ = design_a(tr, z)
+    rs_ = design_s(tr, z)
+    note("design ratio: quadratic in r^2 / bisection", ra_, rs_, ra_, "TR=%g z=%g" % (tr, z))
+    out("    design TR=%g with z=%g: r=%s (bisection %s): %s" % (tr, z, g(ra_), g(rs_), "inside r <= 20" if ra_ <= 20 else "beyond r = 20: infeasible"))
+out("    smallest TR inside r <= 20: z=0 %s; z=0.2 %s; z=1 %s" % (g(tr_rz(20.0, 0.0)), g(tr_rz(20.0, 0.2)), g(tr_rz(20.0, 1.0))))
+out("    preset at w=400 and 401 rad/s: r=%s and %s" % (g(400 / 20.0), g(401 / 20.0)))
+out("    instrument cases k Y: base preset %s N, V04-P107 %s N, V04-P108 %s N; k=1e9 with Y=0.01 gives %s N (beyond the forced model's 1e6 N)" %
+    (g(800 * 0.002), g(2700 * 0.001), g(600 * 0.003), g(1e9 * 0.01)))
+a = force_a(100.0, 40000.0, 4.0, 200.0, 20.0)
+out("    preset with c=4 (z=0.001) at r=1: X=%s m (beyond 1 m, omitted), TR=%s, FT=%s N" % (g(a["X"]), g(a["TR"]), g(a["FT"])))
+out("    preset weight m g=%s N carried by the mounts at rest; at 600 rev/min the floor force swings %s N to %s N about it" %
+    (g(100 * G0), g(100 * G0 - force_a(100, 40000, 400, 200, 600 / RPM)["FT"]), g(100 * G0 + force_a(100, 40000, 400, 200, 600 / RPM)["FT"])))
+a = force_a(100.0, 40000.0, 400.0, 200.0, 280 / RPM)
+out("    A001 at 280 rev/min: TR=%s, isolation %s %%; at 190 rev/min TR=%s" % (g(a["TR"]), g((1 - a["TR"]) * 100), g(force_a(100, 40000, 400, 200, 190 / RPM)["TR"])))
+
+header("14. LARGEST DISAGREEMENT FOR THE QUANTITIES OF SECTION 13")
+for q in ORDER:
+    if "lag" in q:
+        d, where = WORST[q]
+        out("    %-86s %.2e  (%s)" % (q, d, where))

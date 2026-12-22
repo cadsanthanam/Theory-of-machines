@@ -398,3 +398,31 @@ Ideal linear model; steady running only; g = 9.80665 m/s^2. Not measurements. SI
     Z/Y: closed form / Runge-Kutta Fourier sum                                             3.55e-10  (V04-P108)
     force in the mounts: m w^2 X / Runge-Kutta Fourier sum of k z + c z'                   1.11e-09  (A004 at 10 rad/s)
     no damper at r=1, floor force k x: closed form / Runge-Kutta                           9.02e-12  (t=2)
+====================================================================================================
+13. PHASES BY THREE ROUTES; LIMITS OF THE DESIGN HELPER AND OF THE INPUTS
+    [preset at 600 rev/min] lag of x 175.947963382649 deg (phasor 175.947963382649, time run 175.947963381813); floor force lags the force by 143.806055747307 deg (phasor 143.806055747307, time run 143.806055746044)
+    [preset at r=1] lag of x 90 deg (phasor 90, time run 90.0000000166755); floor force lags the force by 78.6900675259798 deg (phasor 78.6900675259798, time run 78.6900675423118)
+    [V04-P005] lag of x 174.599004656124 deg (phasor 174.599004656124, time run 174.599004656339); floor force lags the force by 147.912394553909 deg (phasor 147.912394553909, time run 147.912394553957)
+    [base preset] F0 handed to the forced model k Y=1.6 N; x lags y by 124.215702132437 deg (phasor 124.215702132437, time run 124.215702133421); z lags y by 169.215702132437 deg (phasor 169.215702132437, time run 169.215702133201)
+    [V04-P008] F0 handed to the forced model k Y=6.75 N; x lags y by 124.140617023103 deg (phasor 124.140617023103, time run 124.140617023372); z lags y by 169.292324155268 deg (phasor 169.292324155268, time run 169.292324155508)
+    [V04-P108] F0 handed to the forced model k Y=1.8 N; x lags y by 17.73974507481 deg (phasor 17.73974507481, time run 17.7397450765889); z lags y by 34.4389893088036 deg (phasor 34.4389893088036, time run 34.4389893067646)
+    design TR=0.003 with z=0: r=18.2847842025366 (bisection 18.2847842025366): inside r <= 20
+    design TR=0.002 with z=0: r=22.3830292855994 (bisection 22.3830292855994): beyond r = 20: infeasible
+    design TR=0.03 with z=0.2: r=13.62347282206 (bisection 13.62347282206): inside r <= 20
+    design TR=0.02 with z=0.2: r=20.1981562945933 (bisection 20.1981562945933): beyond r = 20: infeasible
+    smallest TR inside r <= 20: z=0 0.0025062656641604; z=0.2 0.0202020994801909; z=1 0.0997817906421075
+    preset at w=400 and 401 rad/s: r=20 and 20.05
+    instrument cases k Y: base preset 1.6 N, V04-P107 2.7 N, V04-P108 1.8 N; k=1e9 with Y=0.01 gives 10000000 N (beyond the forced model's 1e6 N)
+    preset with c=4 (z=0.001) at r=1: X=2.5 m (beyond 1 m, omitted), TR=500.000999999, FT=100000.1999998 N
+    preset weight m g=980.665 N carried by the mounts at rest; at 600 rev/min the floor force swings 954.101072881195 N to 1007.2289271188 N about it
+    A001 at 280 rev/min: TR=0.878526914877342, isolation 12.1473085122658 %; at 190 rev/min TR=5.11761379747524
+====================================================================================================
+14. LARGEST DISAGREEMENT FOR THE QUANTITIES OF SECTION 13
+    lag of x behind the force: closed form / phasor                                        0.00e+00  (V04-P005)
+    lag of x behind the force: closed form / Runge-Kutta Fourier phase                     9.26e-11  (preset at r=1)
+    lag of the floor force behind the force: phi - alpha / phasor                          0.00e+00  (V04-P005)
+    lag of the floor force behind the force: phi - alpha / Runge-Kutta Fourier phase       9.07e-11  (preset at r=1)
+    lag of x behind the support: phi - alpha / phasor                                      1.41e-16  (V04-P008)
+    lag of x behind the support: phi - alpha / Runge-Kutta Fourier phase                   9.88e-12  (V04-P108)
+    lag of the stretch z behind the support: phi / phasor                                  0.00e+00  (V04-P108)
+    lag of the stretch z behind the support: phi / Runge-Kutta Fourier phase               1.13e-11  (V04-P108)
