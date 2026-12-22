@@ -690,3 +690,31 @@ for q in ORDER:
     if "lag" in q:
         d, where = WORST[q]
         out("    %-86s %.2e  (%s)" % (q, d, where))
+
+
+# ---------------------------------------------------------------- 15. further values cited by the SSOT
+header("15. FURTHER VALUES CITED BY THE SSOT")
+out("    V04-P005/P006: sqrt 2 wn = %s rad/s = %s rev/min" % (g(math.sqrt(2) * 60), g(math.sqrt(2) * 60 * RPM)))
+a420, a900 = force_a(40.0, 36000.0, 240.0, 1.0, 420 / RPM), force_a(40.0, 36000.0, 240.0, 1.0, 900 / RPM)
+out("    V04-P103: wn = 30 rad/s = %s rev/min; isolation at 420 rev/min %s %%, at 900 rev/min %s %%" % (g(30 * RPM), g((1 - a420["TR"]) * 100), g((1 - a900["TR"]) * 100)))
+rs7 = 1000 / RPM / math.sqrt(1 / 0.005)
+out("    V04-P106 slip (g left out): r=%s TR=1/(r^2-1)=%s isolation %s %%" % (g(rs7), g(1 / (rs7 * rs7 - 1)), g((1 - 1 / (rs7 * rs7 - 1)) * 100)))
+for n in (600.0, 20 * RPM, 190.0):
+    out("    one shaking cycle at %s rev/min lasts %s s; slowed 10 times %s s on screen" % (g(n), g(60 / n), g(600 / n)))
+for z in (0.1, 0.05):
+    pts = [10 ** (-1 + i / 200.0) for i in range(401)] + [1.0, math.sqrt(2)] + ([tr_peak_a(z)[0]])
+    pts = sorted(set(pts))
+    worst = 0.0
+    for i in range(len(pts) - 1):
+        a0, b0 = pts[i], pts[i + 1]
+        la, lb = math.log10(tr_rz(a0, z)), math.log10(tr_rz(b0, z))
+        for j in range(1, 20):
+            rr = a0 + (b0 - a0) * j / 20
+            lr = math.log10(a0) + (math.log10(b0) - math.log10(a0)) * j / 20
+            rr = 10 ** lr
+            e = abs(10 ** (la + (lb - la) * j / 20) / tr_rz(rr, z) - 1)
+            worst = max(worst, e)
+    out("    log view (r 0.1 to 10, 401 log-spaced points plus r=1, sqrt 2 and the largest-TR point), z=%g: %d points, largest error of the joined line %s of TR" % (z, len(pts), g(worst)))
+out("    TR on the log view at r=10: z=0 %s, z=0.5 %s; at r=0.1: z=0 %s" % (g(tr_rz(10.0, 0.0)), g(tr_rz(10.0, 0.5)), g(tr_rz(0.1, 0.0))))
+for z in (0.1, 0.5):
+    out("    z=%g: at 600 rev/min (r=pi) the damper part c w X is %s of the floor force FT (2 z r/sqrt(1+(2 z r)^2); the two parts are a quarter cycle apart)" % (z, g(2 * z * math.pi / math.sqrt(1 + (2 * z * math.pi) ** 2))))

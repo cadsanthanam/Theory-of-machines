@@ -426,3 +426,16 @@ Ideal linear model; steady running only; g = 9.80665 m/s^2. Not measurements. SI
     lag of x behind the support: phi - alpha / Runge-Kutta Fourier phase                   9.88e-12  (V04-P108)
     lag of the stretch z behind the support: phi / phasor                                  0.00e+00  (V04-P108)
     lag of the stretch z behind the support: phi / Runge-Kutta Fourier phase               1.13e-11  (V04-P108)
+====================================================================================================
+15. FURTHER VALUES CITED BY THE SSOT
+    V04-P005/P006: sqrt 2 wn = 84.8528137423857 rad/s = 810.284684541396 rev/min
+    V04-P103: wn = 30 rad/s = 286.478897565412 rev/min; isolation at 420 rev/min 12.1473085122658 %, at 900 rev/min 86.7180364405978 %
+    V04-P106 slip (g left out): r=7.40480489693061 TR=1/(r^2-1)=0.0185766097922185 isolation 98.1423390207782 %
+    one shaking cycle at 600 rev/min lasts 0.1 s; slowed 10 times 1 s on screen
+    one shaking cycle at 190.985931710274 rev/min lasts 0.314159265358979 s; slowed 10 times 3.14159265358979 s on screen
+    one shaking cycle at 190 rev/min lasts 0.315789473684211 s; slowed 10 times 3.15789473684211 s on screen
+    log view (r 0.1 to 10, 401 log-spaced points plus r=1, sqrt 2 and the largest-TR point), z=0.1: 403 points, largest error of the joined line 0.00163536237093254 of TR
+    log view (r 0.1 to 10, 401 log-spaced points plus r=1, sqrt 2 and the largest-TR point), z=0.05: 403 points, largest error of the joined line 0.00631163262523937 of TR
+    TR on the log view at r=10: z=0 0.0101010101010101, z=0.5 0.100999949500038; at r=0.1: z=0 1.01010101010101
+    z=0.1: at 600 rev/min (r=pi) the damper part c w X is 0.532018044501408 of the floor force FT (2 z r/sqrt(1+(2 z r)^2); the two parts are a quarter cycle apart)
+    z=0.5: at 600 rev/min (r=pi) the damper part c w X is 0.952890513988687 of the floor force FT (2 z r/sqrt(1+(2 z r)^2); the two parts are a quarter cycle apart)
