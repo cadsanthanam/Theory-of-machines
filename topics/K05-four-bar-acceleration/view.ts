@@ -3,10 +3,23 @@
 import { fixedScale, formatAccel, lengthOf } from '../../src/shared/kinematics/arrows';
 import type { Scale, Vec } from '../../src/shared/kinematics/arrows';
 import { queryAt } from '../M03-four-bar/model';
-import { PRESET, SCALE_BAR_AT, STAGE, shorterSide, toStage, DEG, SLOW, FRAME_MM } from '../K01-relative-velocity-four-bar/view';
 import { accelerationsAt, rigInput, rockerStopAngles } from './model';
 import type { Accelerations } from './model';
-export { PRESET, SCALE_BAR_AT, STAGE, shorterSide, toStage, DEG, SLOW, FRAME_MM, formatAccel };
+export { formatAccel };
+
+/** The preset rig (crank, coupler, rocker, frame in mm), open assembly: the same four-bar as K01 (topic SSOT 2.2 and 2.4). */
+export const PRESET = [30, 60, 70, 80] as const;
+export const FRAME_MM = PRESET[3];
+export const DEG = Math.PI / 180;
+/** Slow motion of Play (KV5). */
+export const SLOW = 5;
+
+/** The stage in its own units (1 unit = 1 mm of the rig), y down on the screen. The acceleration diagram sits at the right (KV4). */
+export const STAGE = { x: -90, y: -168, w: 430, h: 258 } as const;
+export const SCALE_BAR_AT: Vec = [75, 68];
+export const shorterSide = Math.min(STAGE.w, STAGE.h);
+/** Stage point (y down) of a model point given in mm (y up). */
+export const toStage = (p: readonly [number, number]): Vec => [p[0], -p[1]];
 /** The origin o of the acceleration diagram: left of K01's, so that the long names of the chips (aBAn 0.282) stay inside the stage at 320 px. */
 // Reserve room below c and to the right of the short normal component at 320 px.
 export const POLE: Vec = [165, -48];
