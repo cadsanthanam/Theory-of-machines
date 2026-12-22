@@ -26,7 +26,7 @@ describe('K03 stage layout (KV2, KV4)', () => {
     expect(c.longest).toBeGreaterThanOrEqual(c.back.speed - 1e-9);
   });
   it('the two parts of the pin arrow make the pin arrow, at every angle', () => {
-    for (let i = 0; i < 3600; i += 11) { const v = at(i / 10); const sx = v.e![0] * v.along! + v.t![0] * v.across!, sy = v.e![1] * v.along! + v.t![1] * v.across!; expect(Math.hypot(sx - v.vB![0], sy - v.vB![1])).toBeLessThan(1e-12); expect(lengthOf(v.vB!)).toBeCloseTo(cycleStats().pin, 12); }
+    for (let i = 0; i < 3600; i++) { const v = at(i / 10); const sx = v.e![0] * v.along! + v.t![0] * v.across!, sy = v.e![1] * v.along! + v.t![1] * v.across!; expect(Math.hypot(sx - v.vB![0], sy - v.vB![1])).toBeLessThan(1e-12); expect(lengthOf(v.vB!)).toBeCloseTo(cycleStats().pin, 12); }
   });
 });
 

@@ -19,7 +19,7 @@ describe('K05 stage layout (KV2)', () => {
     expect(scale1()).toEqual(fixedScale(12, shorterSide));
   });
   it('activity 1: crank pin and arrow tip stay inside the stage for every angle at both speeds', () => {
-    for (const w of [OMEGA, OMEGA_TWICE]) for (let i = 0; i < 3600; i += 3) {
+    for (const w of [OMEGA, OMEGA_TWICE]) for (let i = 0; i < 3600; i++) {
       const d = i / 10, pose = poseAt(d)!, A = toStage(pose.A), a = at(d, w).aA!, s = scale1();
       if (!pose) continue;
       expect(inside(A, 20)).toBe(true); expect(inside([A[0] + a[0] * s.unitsPer, A[1] - a[1] * s.unitsPer], 12)).toBe(true);

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { items, solve, solved } from '../content';
 import { markAll, printAnswer } from '../../../src/shared/learning/grade';
 import type { Problem } from '../../../src/shared/learning/types';
+import reference from './reference.json';
 
 // The right-hand sides are the values printed in the topic SSOT (3.3, fixtures K01-F13 to K01-F16), computed by the independent reference script.
 const SSOT: Record<string, Record<string, number>> = {
@@ -17,14 +18,27 @@ const num = (p: Problem, id: string) => { const f = p.fields.find((x) => x.id ==
 
 describe('K01 solved problems against the SSOT values', () => {
   it('has two worked examples and two practice problems, in that order of pairs', () => { expect(solved.map((p) => p.id)).toEqual(['K01-W1', 'K01-W2', 'K01-P1', 'K01-P2']); expect(solved.map((p) => p.kind)).toEqual(['worked', 'worked', 'practice', 'practice']); });
-  for (const [id, want] of Object.entries(SSOT)) it(`${id}: every expected value is the SSOT value to its fifth significant figure`, () => {
+  for (const [id, want] of Object.entries(SSOT)) it(`${id}: every expected value is the SSOT 5.1 value to its four significant figures`, () => {
     const p = solved.find((x) => x.id === id)!;
     for (const [k, v] of Object.entries(want)) expect(num(p, k).expected, `${id} ${k}`).toBeCloseTo(v, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v))) - 1));
   });
-  it('the printed answers of the SSOT table (two decimals) are marked right, and a value 10 percent and 0.02 off is not', () => {
+  it('every expected value equals reference fixtures K01-F13 to K01-F16 to the model tolerance (1e-9 of r ω, and of ω for rates)', () => {
+    for (const [id, f] of [['K01-W1', 'K01-F13'], ['K01-W2', 'K01-F14'], ['K01-P1', 'K01-F15'], ['K01-P2', 'K01-F16']] as const) {
+      const c = reference.cases.find((x) => x.id === f)!, p = solved.find((x) => x.id === id)!, vel = (c.lengthsMm[0]! / 1000) * Math.abs(c.omega2), w = Math.abs(c.omega2);
+      const near = (a: number, b: number, natural: number, k: string) => expect(Math.abs(a - b), `${id} ${k}`).toBeLessThanOrEqual(1e-9 * natural + 1e-12);
+      near(num(p, 'vA').expected, Math.hypot(...(c.expected.vA as [number, number])), vel, 'vA'); near(num(p, 'vB').expected, Math.hypot(...(c.expected.vB as [number, number])), vel, 'vB'); near(num(p, 'vBA').expected, Math.hypot(...(c.expected.vBA as [number, number])), vel, 'vBA');
+      near(num(p, 'w3').expected, c.expected.omega3, w, 'w3'); near(num(p, 'w4').expected, c.expected.omega4, w, 'w4');
+    }
+  });
+  it('the answers printed in the SSOT table 3.3 (two decimals) are marked right, and a value 10 percent and 0.02 off is not', () => {
+    // field order: v_A, v_B, v_BA, ω3, ω4 (signed, counter-clockwise positive)
+    const printed: Record<string, string[]> = {
+      'K01-W1': ['0.38', '0.23', '0.48', '-8.01', '-3.34'], 'K01-W2': ['0.40', '0.10', '0.35', '-2.91', '0.98'],
+      'K01-P1': ['0.48', '0.37', '0.20', '-1.84', '4.68'], 'K01-P2': ['0.57', '0.55', '0.04', '0.27', '-6.09']
+    };
     for (const p of solved) {
-      const exact = p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : ''));
-      expect(markAll(exact, p.fields).allRight, p.id).toBe(true);
+      expect(p.fields.map((f) => f.id), p.id).toEqual(['vA', 'vB', 'vBA', 'w3', 'w4']);
+      expect(markAll(printed[p.id]!, p.fields).allRight, p.id).toBe(true);
       const off = p.fields.map((f) => (f.kind === 'number' ? (f.expected * 1.1 + Math.sign(f.expected || 1) * 0.02).toFixed(f.decimals + 1) : ''));
       expect(markAll(off, p.fields).marks.every((m) => m === 'wrong'), p.id).toBe(true);
     }
@@ -79,5 +93,5 @@ describe('K01 assessment items against the SSOT answers', () => {
     expect(solve([30, 60, 70, 80], 120, 10).vB).toBeCloseTo(0.303, 3); expect(solve([30, 60, 70, 80], 120, 10).omega4).toBeCloseTo(4.33, 2);
     expect(solve([30, 60, 70, 80], 90, 10).vA).toBeCloseTo(0.3, 6); expect(solve([30, 60, 70, 80], 90, 10).vB).toBeCloseTo(0.252, 3);
   });
-  it('each prompt and slip has sentences of 20 words or fewer', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
+  it('each sentence of a prompt and a slip is 25 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(25); });
 });

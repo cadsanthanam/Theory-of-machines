@@ -1,20 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { PRESET, PRESET_OMEGA, peakRamSpeeds, topSpeedRatio, velocitiesAt } from '../model';
 import type { Shaper } from '../model';
+import ref from './reference.json';
 
 const DEG = Math.PI / 180;
 const at = (deg: number, s: Shaper = PRESET, w = PRESET_OMEGA) => velocitiesAt(s, deg * DEG, w);
 
-describe('K03 velocities against the topic SSOT table (preset d 200, r 100, L 180, rod 270 at 30 rev/min)', () => {
-  // [angle, along, across, omega_L, ram]
-  const rows: [number, number, number, number, number][] = [
-    [0, 0.281, 0.140, 0.628, -0.098], [30, 0.206, 0.237, 0.898, -0.151], [90, 0, 0.314, 1.047, -0.188],
+type Key = 'along' | 'across' | 'omegaL' | 'vR' | 'omegaRod';
+// A value printed in the SSOT is matched to its last printed digit. A printed 0 is an exact zero of the SSOT, so it gets
+// the KM3 tolerance of topic SSOT 2.1 instead: 1e-9 of the natural scale (r ω for speeds, ω for rates), floor 1e-12.
+const natural = (k: Key) => (k === 'omegaL' || k === 'omegaRod' ? PRESET_OMEGA : 0.1 * PRESET_OMEGA);
+const printed = (a: number, text: string, what: string, scale = 1) => expect(Math.abs(a - Number(text)), `${what} against the printed ${text}`).toBeLessThanOrEqual(Number(text) === 0 ? Math.max(1e-9 * scale, 1e-12) : 0.5 * 10 ** -((text.split('.')[1] ?? '').length) + 1e-12);
+describe('K03 velocities against the topic SSOT fixtures (preset d 200, r 100, L 180, rod 270 at 30 rev/min)', () => {
+  // SSOT 5.1 K03-F1 to K03-F7 and K03-F11: along the slot, across, ω_L, ram, ω_rod
+  const rows: [string, number, Record<Key, string>][] = [
+    ['K03-F1', 0, { along: '0.281', across: '0.1405', omegaL: '0.6283', vR: '-0.09759', omegaRod: '-0.1878' }],
+    ['K03-F2', 30, { along: '0.2057', across: '0.2375', omegaL: '0.8976', vR: '-0.1507', omegaRod: '-0.196' }],
+    ['K03-F3', 90, { along: '0', across: '0.3142', omegaL: '1.047', vR: '-0.1885', omegaRod: '0' }],
+    ['K03-F4', 150, { along: '-0.2057', across: '0.2375', omegaL: '0.8976', vR: '-0.1546', omegaRod: '0.196' }],
+    ['K03-F5', 210, { along: '-0.3142', across: '0', omegaL: '0', vR: '0', omegaRod: '0' }],
+    ['K03-F6', 270, { along: '0', across: '-0.3142', omegaL: '-3.142', vR: '0.5655', omegaRod: '0' }],
+    ['K03-F7', 330, { along: '0.3142', across: '0', omegaL: '0', vR: '0', omegaRod: '0' }],
+    ['K03-F11', 120, { along: '-0.108', across: '0.295', omegaL: '1.014', vR: '-0.1801', omegaRod: '0.1162' }]
   ];
-  for (const [deg, along, across, wl, ram] of rows) it(`at ${deg} degrees`, () => {
-    const v = at(deg);
+  for (const [id, deg, print] of rows) it(`${id} at ${deg} degrees: the reference values to 1e-9 of r ω, and the SSOT 5.1 printed values to their last digit`, () => {
+    const v = at(deg), e = ref.cases.find((c) => c.rig.rMm === 100 && c.rig.dMm === 200 && c.degrees === deg && c.omega === PRESET_OMEGA)!.expected;
     expect(v.status).toBe('valid');
-    expect(v.along!).toBeCloseTo(along, 3); expect(v.across!).toBeCloseTo(across, 3);
-    expect(v.omegaL!).toBeCloseTo(wl, 3); expect(v.vR!).toBeCloseTo(ram, 3);
+    const vel = 0.1 * PRESET_OMEGA;
+    for (const k of ['along', 'across', 'vR'] as const) expect(Math.abs(v[k]! - e[k]), k).toBeLessThanOrEqual(1e-9 * vel);
+    for (const k of ['omegaL', 'omegaRod'] as const) expect(Math.abs(v[k]! - e[k]), k).toBeLessThanOrEqual(1e-9 * PRESET_OMEGA);
+    expect(Math.hypot(...v.vB!)).toBeCloseTo(0.3142, 4);
+    for (const [k, text] of Object.entries(print) as [Key, string][]) printed(v[k]!, text, `${id} ${k}`, natural(k));
   });
   it('the lever and the ram are still at 210 and 330 degrees (pin along the slot, rod not needed to say so)', () => {
     for (const deg of [210, 330]) { const v = at(deg); expect(Math.abs(v.across!)).toBeLessThan(1e-9); expect(Math.abs(v.omegaL!)).toBeLessThan(1e-9); expect(Math.abs(v.vR!)).toBeLessThan(1e-9); }
@@ -26,16 +42,11 @@ describe('K03 velocities against the topic SSOT table (preset d 200, r 100, L 18
     expect(p.back.speed).toBeCloseTo(0.56549, 4); expect(p.back.theta / DEG).toBeCloseTo(270, 1);
     expect(topSpeedRatio(PRESET)).toBeCloseTo(3, 12);
   });
-  it('solved problem W1: 120 degrees', () => {
-    const v = at(120);
-    expect(v.along!).toBeCloseTo(-0.108, 3); expect(v.across!).toBeCloseTo(0.295, 3); expect(v.omegaL!).toBeCloseTo(1.014, 3);
-    expect(v.vR!).toBeCloseTo(-0.18, 2); expect(v.omegaRod!).toBeCloseTo(0.116, 3);
-  });
 });
 
 describe('K03 consistency, whatever the angle', () => {
   it('the two parts of the pin velocity add to the pin velocity; the rod pin P and the ram pin obey the rigid-body rule', () => {
-    for (let i = 0; i < 3600; i += 13) {
+    for (let i = 0; i < 3600; i++) {
       const v = at(i / 10);
       expect(v.status).toBe('valid');
       expect(Math.hypot(v.along!, v.across!)).toBeCloseTo(Math.hypot(v.vB![0], v.vB![1]), 12);
@@ -51,6 +62,16 @@ describe('K03 consistency, whatever the angle', () => {
       expect(at(deg).vR!).toBeCloseTo(((f(t0 + h) - f(t0 - h)) / (2 * h)) * PRESET_OMEGA, 6);
     }
   });
-  it('every velocity is proportional to the crank speed, and the positions do not change with it', () => { const a = at(50), b = at(50, PRESET, 2 * PRESET_OMEGA); expect(b.vR!).toBeCloseTo(2 * a.vR!, 12); expect(b.omegaL!).toBeCloseTo(2 * a.omegaL!, 12); expect(b.R).toEqual(a.R); });
-  it('invalid input carries a message and no numbers', () => { const v = at(10, { ...PRESET, rMm: 250 }); expect(v.status).toBe('invalid-input'); expect(v.message).toBeTruthy(); expect(v.vR).toBeUndefined(); });
+  it('every velocity is proportional to the crank speed, and the positions do not change with it', () => {
+    for (const deg of [50, 160, 290]) {
+      const a = at(deg), b = at(deg, PRESET, 2 * PRESET_OMEGA);
+      for (const k of ['along', 'across', 'vR', 'omegaL', 'omegaRod'] as const) expect(b[k]!).toBeCloseTo(2 * a[k]!, 12);
+      for (const k of ['vB', 'vP'] as const) for (const j of [0, 1]) expect(b[k]![j]!).toBeCloseTo(2 * a[k]![j]!, 12);
+      expect(b.R).toEqual(a.R); expect(b.P).toEqual(a.P); expect(b.B).toEqual(a.B);
+    }
+  });
+  it('invalid input carries the M05 message and no numbers: ω = 0.5 rad/s (K03-F17) and r = 180 mm (K03-F18)', () => {
+    const slow = at(10, PRESET, 0.5); expect(slow.status).toBe('invalid-input'); expect(slow.message).toBe('omega must be between 1.0471975511965976 and 12.566370614359172'); expect(slow.vR).toBeUndefined();
+    const big = at(10, { ...PRESET, rMm: 180 }); expect(big.status).toBe('invalid-input'); expect(big.message).toBe('r/d must be 0 or between 0.01 and 0.8'); expect(big.vR).toBeUndefined(); expect(big.omegaL).toBeUndefined();
+  });
 });
