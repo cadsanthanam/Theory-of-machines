@@ -508,7 +508,7 @@ if __name__ == "__main__":
     agree("ratio e^(mu theta): closed form (A) / belt elements (B)", "3 turns", a_ratio(0.25, 6 * PI), b_ratio(0.25, 6 * PI))
     agree("ratio e^(mu theta): closed form (A) / Runge-Kutta (C)", "3 turns", a_ratio(0.25, 6 * PI),
           c_march(0.25, 6 * PI, 0, 0, 1.0, 4000))
-    P("  properties over a grid (mu 0.05 to 0.6, wrap 30 to 340 deg, m 0 to 1 kg/m, v 1 to 40 m/s, limit 500 to 3000 N):")
+    P("  properties over a grid (mu 0.05 to 0.6, wrap 30 to 340 deg, m 0.1 to 1 kg/m, v 1 and 10 m/s, limit 500 and 3000 N):")
     worst = {"ratio rises with wrap (least step)": 1e9, "V-belt ratio over flat, least (groove 30 to 60 deg)": 1e9,
              "best speed: P(vb) - max(P(0.99 vb), P(1.01 vb)), least, W": 1e9,
              "slip power for T0 = preset T0 equals the limit power, largest relative difference": 0.0,
@@ -604,5 +604,9 @@ if __name__ == "__main__":
     ]
     bad = check_chapter(lines, rows)
     P("    %d of %d cited values print the same digits in the chapter output" % (len(rows) - bad, len(rows)))
+    head("9. SI INPUTS OF THE FIXTURES (SSOT 5.1): angles in degrees and their radians")
+    for d in (36, 38, 40, 150, 158, 160, 165, 170, 202):
+        P("  %s deg = %s rad" % (F(float(d)), F(d * DEG)))
+    P("  3 turns = 6 pi = %s rad; pi = %s rad" % (F(6 * PI), F(PI)))
     sys.stdout.write("\n".join(OUT) + "\n")
     sys.exit(1 if bad else 0)

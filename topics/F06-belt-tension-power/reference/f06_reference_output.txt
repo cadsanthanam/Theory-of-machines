@@ -145,7 +145,7 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
     T0 400 N read that way: slips at 3078.95637570245 W (against 2839.65023470584 W)
   [pair at the limit] T1 900 N, T2 396.111870083908 N, Tc 31.0892538634315 N: gripping ratio 2.38042988988863, total ratio 2.27208540811805, limit 2.38042988988863: on-the-point-of-slipping; power 4749.03374152649 W
   [several turns, F07's rope] mu 0.25, 3 turns (6 pi), massless: ratio 111.317778489856 (elements 111.317778460716, Runge-Kutta 111.317778489848)
-  properties over a grid (mu 0.05 to 0.6, wrap 30 to 340 deg, m 0 to 1 kg/m, v 1 to 40 m/s, limit 500 to 3000 N):
+  properties over a grid (mu 0.05 to 0.6, wrap 30 to 340 deg, m 0.1 to 1 kg/m, v 1 and 10 m/s, limit 500 and 3000 N):
     ratio rises with wrap (least step): 0.000513391158908139
     V-belt ratio over flat, least (groove 30 to 60 deg): 1.0265256436279
     best speed: P(vb) - max(P(0.99 vb), P(1.01 vb)), least, W: 0.0166241879533686
@@ -237,3 +237,15 @@ T1, T2 are the tensions in the belt; the gripping tension is T - Tc, Tc = m v^2 
     chapter output line 202 prints tight 256.633 N yes
     chapter output line 202 prints power 1566.33 W yes
     57 of 57 cited values print the same digits in the chapter output
+
+==== 9. SI INPUTS OF THE FIXTURES (SSOT 5.1): angles in degrees and their radians
+  36 deg = 0.628318530717959 rad
+  38 deg = 0.663225115757845 rad
+  40 deg = 0.698131700797732 rad
+  150 deg = 2.61799387799149 rad
+  158 deg = 2.75762021815104 rad
+  160 deg = 2.79252680319093 rad
+  165 deg = 2.87979326579064 rad
+  170 deg = 2.96705972839036 rad
+  202 deg = 3.52556508902855 rad
+  3 turns = 6 pi = 18.8495559215388 rad; pi = 3.14159265358979 rad
