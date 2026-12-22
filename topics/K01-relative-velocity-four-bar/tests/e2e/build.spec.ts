@@ -82,7 +82,7 @@ test('K01 activity 3: a wrong choice is drawn as chosen, Compare shows the diffe
   await expect(page.getByTestId('build-hint')).toHaveText('A point on a turning link moves at right angles to that link.');
   await expect(page.getByTestId('build-faint')).toHaveCount(0);
   await page.getByTestId('build-hint-button').click();
-  await expect(page.getByTestId('build-hint')).toHaveText('Choose the crank O2A and at right angles to it. The crank turns counter-clockwise.');
+  await expect(page.getByTestId('build-hint')).toHaveText('Choose the crank O2A and at right angles to it. The crank turns anticlockwise.');
   await expect(page.locator('[data-link="crank"][data-hint="on"]')).toHaveCount(1);
   await page.getByTestId('build-hint-button').click();
   await expect(page.getByTestId('build-hint')).toHaveText('The faint arrow is the velocity of A.');

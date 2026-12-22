@@ -33,7 +33,7 @@ export const fourBarVelocityRun = defineSweptRun({
     rockerM: { label: 'rocker length', unitSI: 'm', inMillimetres: true },
     frameM: { label: 'frame length', unitSI: 'm', inMillimetres: true },
     branch: { label: 'assembly, +1 open or -1 crossed', unitSI: '1' },
-    omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omega2RadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
     couplerFraction: { label: 'place of the coupler point from A', unitSI: '1' },
   },
   // Topic SSOT 2.1, Method: one closed-form solve; greatest speeds from a grid, then golden section.

@@ -106,7 +106,7 @@ export function compare(c: Construction, t: Target = target()): Comparison | nul
   };
 }
 
-/** Read from the learner's diagram: alpha3 = (c to b across the coupler) / AB and alpha4 = (d to b along the path) / O4B, with the sign of the turn (counter-clockwise +). */
+/** Read from the learner's diagram: alpha3 = (c to b across the coupler) / AB and alpha4 = (d to b along the path) / O4B, with the sign of the turn (anticlockwise +). */
 export function readings(c: Construction): { alpha3: number; alpha4: number } | null {
   const cc = c.points['c'], d = c.points['d'], b = c.points['b'];
   if (!cc || !d || !b) return null;

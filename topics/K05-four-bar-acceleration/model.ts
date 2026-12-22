@@ -1,5 +1,5 @@
 // K05 acceleration layer for the four-bar linkage (topic SSOT 2.1, 2.3, 2.4): closed form over the K01 velocities and the M03 positions.
-// Frame K-xy-ccw-v1 (KV6): O2 at the origin, O4 at (g, 0), x right, y up, counter-clockwise positive. No root search and no time stepping.
+// Frame K-xy-ccw-v1 (KV6): O2 at the origin, O4 at (g, 0), x right, y up, anticlockwise positive. No root search and no time stepping.
 import { velocitiesFromPose, rigInput, rockerStopAngles, SINGULAR_RELATIVE } from '../K01-relative-velocity-four-bar/model';
 import type { Pose } from '../K01-relative-velocity-four-bar/model';
 import { queryAt, validateInput } from '../M03-four-bar/model';
@@ -17,7 +17,7 @@ export interface Accelerations {
   readonly aBAn?: Vec; readonly aBAt?: Vec;
   /** B on the rocker: toward the pivot O4 (-omega4^2 O4B), along its path (alpha4 k x O4B) and the sum. */
   readonly aBn?: Vec; readonly aBt?: Vec; readonly aB?: Vec;
-  /** rad/s and rad/s^2, counter-clockwise positive. */
+  /** rad/s and rad/s^2, anticlockwise positive. */
   readonly omega3?: number; readonly omega4?: number; readonly alpha3?: number; readonly alpha4?: number;
 }
 

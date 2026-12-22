@@ -15,6 +15,13 @@ it.each([[0, 10], [1, 20]] as const)('case %i (%i rad/s): the outcome and Why? g
   // 48.19 and 240.00 degrees in the reference output round to the whole degrees the bench prints (the model's stops are tested in model.test.ts)
   expect(s.why[1]).toBe('The crank and coupler line up at 48° and 240°.');
 });
+it('the first caption about the dots says that the flashes are equal times apart, and they are', () => {
+  const s = bench(0);
+  expect(s.captions[0]).toBe('Each dot marks one flash, and the flashes are equal times apart. Wide gaps mean fast motion. Close gaps mean slow motion.');
+  // one flash every 0.02 s: at 10 rad/s the crank pin turns 0.2 rad between neighbours, so its dots are all 2 x 30 sin(0.1) mm apart
+  const a = trace(s)[0]!;
+  for (let i = 1; i < a.length; i++) expect(Math.hypot(a[i]![0] - a[i - 1]![0], a[i]![1] - a[i - 1]![1])).toBeCloseTo(60 * Math.sin(0.1), 6);
+});
 it('the lesson has the seven Concepts blocks of topic SSOT 3.1', () => { expect(lesson.concepts.length).toBe(7); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {
   const s = bench(choice);

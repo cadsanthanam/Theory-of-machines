@@ -1,6 +1,6 @@
 // K01 velocity layer for the four-bar linkage. Closed form only (chapter rule KM2): positions come from M03, which
 // owns them; this file owns the velocity equations (topic SSOT 2.1 and 2.3). No root search and no time stepping run
-// here. Frame K-xy-ccw-v1 (KV6): O2 at the origin, O4 at (g, 0), x right, y up, counter-clockwise positive.
+// here. Frame K-xy-ccw-v1 (KV6): O2 at the origin, O4 at (g, 0), x right, y up, anticlockwise positive.
 import { queryAt, validateInput } from '../M03-four-bar/model';
 import type { FourBarInput } from '../M03-four-bar/model';
 
@@ -15,7 +15,7 @@ export interface Velocities {
   /** Set only when status is 'invalid-input': the M03 message, shown as is. */
   readonly message?: string;
   readonly vA?: Vec; readonly vB?: Vec; readonly vBA?: Vec; readonly vP?: Vec;
-  /** rad/s, counter-clockwise positive. */
+  /** rad/s, anticlockwise positive. */
   readonly omega3?: number; readonly omega4?: number;
 }
 

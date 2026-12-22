@@ -3,7 +3,7 @@ export const lesson: Lesson = {
   id: 'K01',
   question: 'The crank turns steadily. Does the rocker?',
   intro:
-    'Follow the crank pin of a beam engine. Its neighbour on the rocker must follow an arc and also stay one rod length away.',
+    'Follow the crank pin of a beam engine. Its neighbour on the rocker must follow an arc and also stay one rod length away. The beam engine at station 3 of Chapter 1 shows the mirror image of this linkage, with the same link lengths.',
   task: 'Watch the rocker at a reversal. Compare its arrow with the arrow on the moving crank pin.',
   prior: [['M03', 'A four-bar joins a crank and rocker by a rigid coupler.']],
   concepts: [
@@ -34,7 +34,7 @@ export const lesson: Lesson = {
     ],
     [
       'The velocity image',
-      'The side ab is the velocity image of the link AB: each point of AB has its own point on ab, at the same fraction of the length. The line from o to that point is its velocity. Never average the two speeds, because the arrows point different ways.',
+      'The side ab is the velocity image of the link AB. Each point of AB has its own point on ab, at the same fraction of the length. The line from o to that point is its velocity. Never average the two speeds, because the arrows point different ways.',
       'v_P = v_A + u v_BA   ·   u = AP / AB',
     ],
     [
