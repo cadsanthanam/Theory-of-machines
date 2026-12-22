@@ -15,7 +15,7 @@ Sole topic SSOT candidate. It replaces the 0.1 starter. It follows the Gears cha
 | LO1 | Calculate the path of approach, the path of recess, the path of contact and the arc of contact | G03-A001 | C1, C2 | W1, P1 | T1, T2 |
 | LO2 | Calculate the contact ratio, and say how many pairs touch and for how much of the time | G03-A002 | C3 | W2, P2 | T3, T4 |
 | LO3 | Calculate the sliding speed at a point of contact, and find where it is zero | G03-A003 | C4 | W3, P3 | T5, T6 |
-| LO4 | Predict how the contact ratio changes with tooth height, pressure angle and number of teeth | G03-A002 | C5 | none | T7, T8 |
+| LO4 | Predict how the contact ratio changes with tooth height, pressure angle and number of teeth | G03-A002 | C5 | none: a prediction, not a calculation; practised in A002 | T7, T8 |
 
 **Wrong ideas addressed** `[Memory; FG-15]`: teeth roll without sliding; one pair always carries the drive; a contact ratio of 1.6 means that 1.6 teeth touch at once; taller teeth always raise the contact ratio.
 
@@ -43,7 +43,7 @@ r, rb, ra: pitch, base and tip radius (m inside, mm shown), with 1 for the drive
 
 **Interference.** If a tip crossing lies past N1 or N2 by more than 10⁻⁹ of the module, contact on the involute ends there. The model does not shorten the path. It returns `event-limited`, the overrun along the line of action, and withholds every quantity that needs the missing part. The overrun here is along the line; G04 measures an excess along a radius. The two must not be compared.
 
-**Rules and their condition.** Each of these holds only while no tip reaches past N1 or N2, and the learner text says so wherever it gives one: taller teeth raise ε, a larger pressure angle lowers it, more teeth raise it, the module has no effect. "Moving the shafts apart shortens the contact" also holds only for such a normal pair. With one end cut the length stays constant at first; with both ends cut it grows at first (12 and 12 teeth at 14.5°: 12.02 mm at the standard distance, 12.79 mm when 0.2 mm further apart, module 4 mm).
+**Rules and their condition.** Each of these holds only while no tip reaches past N1 or N2, and the learner text says so wherever it gives one: taller teeth raise ε, a larger pressure angle lowers it, more teeth raise it, the module has no effect. "Moving the shafts apart shortens the contact" also holds only if no tip reaches past N1 or N2 at the standard distance. With one end cut the length stays constant at first; with both ends cut it grows at first (12 and 12 teeth at 14.5°: 12.02 mm at the standard distance, 12.79 mm when 0.2 mm further apart, module 4 mm).
 
 ### 2.4 Inputs, ranges and API
 
@@ -97,7 +97,7 @@ Entry is paused with the chapter pair in contact at P.
 |---|---|
 | ε equal to 1 | "One pair leaves at the instant the next arrives. There is no overlap." |
 | ε below 1 | "1 pair touches for 88.3 % of the time, and no pair for the other 11.7 %. This pair cannot drive steadily." |
-| A tip past N1 or N2 | "Not defined: the driven gear’s tooth tip reaches past the end of the line of action.", or the driver's, with a link to the next topic. Path, arc and contact ratio show "Not defined" |
+| A tip past N1 or N2 | "Not defined: the driven gear’s tooth tip reaches past the end of the line of action.", or the driver's, with a link to the next topic. Path, arc and contact ratio show "Not defined". The stage note says that the thick line is cut at N1 or N2 and is not a full path of contact |
 | Turn outside the contact | "These two teeth touch only from −17.36° to 15.30°." |
 | Speed 0 | "The gears are at rest, so nothing slides." |
 | A bad entry | A message at the field; the previous pair stays and is labelled previous |
@@ -115,7 +115,7 @@ Entry is paused with the chapter pair in contact at P.
 
 ### 3.4 Assessment
 
-Free retry, one reply per known slip, no hint and no answer shown before a right attempt, nothing stored. Calculated answers are accepted within 0.5 percent or half the last printed digit; shares of the time within 0.3 percentage points `[New; FG-14]`.
+Free retry, one reply per known slip, no hint and no answer shown before a right attempt, nothing stored. Calculated answers are accepted within 0.5 percent or half the last printed digit; shares of the time within 0.5 percentage points, so that a contact ratio rounded to two decimals gives a share that is also accepted `[New; FG-14]`.
 
 | ID | Objective | Item | Answer |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Free retry, one reply per known slip, no hint and no answer shown before a right
 
 ## 4. Interface
 
-2D only; no Plant station in this pass (WD, OG-2). The drawing uses the shared display parts in `src/shared/gears`; no shared part was changed. Drawn flanks touch at every contact point of the model. On a narrow stage the end labels are shortened to "first" and "last". Every control works by keyboard and is at least 44 by 44 px. Stage, strip and plot have text alternatives. No notebook entry, saved evidence or export exists yet.
+The strip covers the life of one pair, which is longer than one tooth spacing; its caption says that the share of the time is counted from one first contact to the next. 2D only; no Plant station in this pass (WD, OG-2). The drawing uses the shared display parts in `src/shared/gears`; no shared part was changed. Drawn flanks touch at every contact point of the model. On a narrow stage the end labels are shortened to "first" and "last". Every control works by keyboard and is at least 44 by 44 px. Stage, strip and plot have text alternatives. No notebook entry, saved evidence or export exists yet.
 
 ## 5. Verification
 
@@ -160,7 +160,7 @@ Expected values come from `chapters/CH03-gears/reference/ch03_reference.py` (clo
 
 Codes without a chapter fixture have their own tests in `tests/model.test.ts`. Numbers of sections 3.3 and 3.4 are checked against `tests/content-reference.json`.
 
-**Checks still missing:** independent review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
+An independent development review of 22 December 2026 recomputed the model, the readouts and the keyed answers from geometry without this code; it is not a faculty or source review. **Checks still missing:** faculty review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
 
 ## 6. Readiness and open questions
 
@@ -168,7 +168,7 @@ Codes without a chapter fixture have their own tests in `tests/model.test.ts`. N
 |---|---|---|
 | Sources and rights | BLOCKED | No source opened |
 | Topic SSOT and faculty content review | BLOCKED | This draft has no reviewer |
-| Independent science review | BLOCKED | The reference has several methods, but one author |
+| Independent science review | BLOCKED | A development review of 22 December 2026 found no wrong model output; no qualified independent reviewer has signed |
 | Browser matrix, devices, accessibility review | BLOCKED | Development checks on Chromium only |
 | Notebook, evidence and export | BLOCKED | Not built |
 | Release | BLOCKED | Not authorised; the manifest stays `draft` and production lists no G topic |

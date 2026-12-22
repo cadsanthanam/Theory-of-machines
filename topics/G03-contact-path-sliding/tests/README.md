@@ -15,6 +15,7 @@ No gate is claimed here and no result is recorded here: results belong in the ev
 - `view.test.ts`: printed figures against the fixtures; typed values and their messages; drawn teeth touch at every contact point; strip and curve; the sentences.
 - `rig.test.tsx`: labels of the mesh drawing inside the stage and clear of one another at 270, 296 and 860 px. Text widths are estimates.
 - `content.test.ts`: every marked answer against `content-reference.json`; the answers in words; the condition of each design rule; printed arithmetic worked out again; one reply for every slip; no reply contains the answer; language rules.
+- `wrong-methods.test.tsx`: named wrong methods, each worked out from the printed question without the model, are refused by the marker and named by the reply; figures and terms beside the text they belong to.
 - `e2e/experiment.spec.ts` and `e2e/sections.spec.ts`: browser tests. In a production build only the first test of `experiment.spec.ts` asserts anything (that the route is closed); the others return at once.
 
 ## Tolerances

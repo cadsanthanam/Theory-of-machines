@@ -2,8 +2,8 @@
 // The labels of the drawings on a phone and on a wide stage: every one inside the stage, and none on top of another.
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { MeshRig } from '../Rig';
-import { START, boxOf, contactOf, drawAngles, inputOf, instantOf, layout, pointsMm } from '../view';
+import { MeshRig, PairStrip } from '../Rig';
+import { START, boxOf, contactOf, drawAngles, fullOf, inputOf, instantOf, layout, pointsMm, stripOf } from '../view';
 import type { Settings, Zoom } from '../view';
 
 afterEach(cleanup);
@@ -22,4 +22,16 @@ describe('labels of the mesh drawing', () => {
       all.forEach((a, k) => all.slice(k + 1).forEach((b) => expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${tag} ${a.name} on ${b.name}`).toBe(false)));
     }
   });
+});
+
+describe('what the close view names', () => {
+  const draw = (z1: number, z2: number) => {
+    const s: Settings = { ...START, z1, z2, phiDeg: 14.5 }, i = inputOf(s), d = contactOf(s), l = layout(i, d), box = boxOf(l, 'close'), q = instantOf(i, d.validTurnInterval_rad[0]);
+    const { container } = render(<svg><MeshRig at={l} box={box} u={box.width / 860} angles={drawAngles(z1, z2, d.drivingSense, q)} contactsMm={pointsMm(q)} tip /></svg>);
+    return { names: [...container.querySelectorAll('text')].map((t) => t.textContent), way: container.querySelector('[data-testid=g03-way]'), order: container.innerHTML };
+  };
+  it('two small gears: N1, N2 and both gears are named, with the small arrows of the close view', () => { const { names, way } = draw(12, 12); expect(names).toEqual(expect.arrayContaining(['N1', 'N2', 'Driver', 'Driven'])); expect(way).not.toBeNull(); });
+  it('where the contact is cut at N1 or N2 no first or last contact is named there', () => { expect(draw(12, 12).names).not.toEqual(expect.arrayContaining(['first contact'])); expect(draw(12, 12).names).not.toContain('last contact'); expect(draw(12, 30).names).not.toContain('first contact'); expect(draw(12, 30).names).toContain('last contact'); expect(draw(60, 120).names).toEqual(expect.arrayContaining(['first contact', 'last contact'])); });
+  it('the ring of the followed pair is drawn after the point N1, so N1 does not hide it', () => { const { order } = draw(12, 30); expect(order.indexOf('g03-followed')).toBeGreaterThan(order.indexOf('>N1<')); });
+  it('the cursor of the strip never covers a count', () => { const { container } = render(<PairStrip strip={stripOf(fullOf(contactOf({ ...START, z1: 60, z2: 120, phiDeg: 14.5 }))!)} atDeg={0} label="x" />), html = container.innerHTML; expect(container.querySelectorAll('text')).toHaveLength(8); expect(html.indexOf('data-cursor')).toBeLessThan(html.indexOf('>3</text>')); });
 });

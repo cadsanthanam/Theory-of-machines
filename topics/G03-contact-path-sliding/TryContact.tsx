@@ -11,7 +11,7 @@ import { DEG } from '../../src/shared/learning/authoring';
 import { MeshRig, PairStrip, SlidePlot, Stage } from './Rig';
 import {
   CHANGES, FIRST_TOUCH, MODULES, NO_SLIDE, PRESSURE_ANGLES, RANGE, START, TURN_RATE,
-  boxOf, changeSentence, clampTurn, contactOf, countRows, countSentence, drawAngles, fig, fullOf, inputOf, instantOf, interferenceNote, layout, nowSentence, pathRows, pathSentence, pointsMm, read, readAngle, slideCurve, slideRows, slideSentence, sliderDegrees, stripOf, stripText, textsOf,
+  boxOf, changeSentence, clampTurn, contactOf, countRows, countSentence, drawAngles, fig, fullOf, inputOf, instantOf, interferenceNote, layout, nowSentence, pathRows, pathSentence, plotNote, pointsMm, read, readAngle, slideCurve, slideRows, slideSentence, sliderDegrees, stageNote, stripOf, stripText, textsOf, whereText,
 } from './view';
 import type { Change, FirstTouch, NoSlide, Rows, Settings, Texts, Zoom } from './view';
 import './lab.css';
@@ -20,7 +20,7 @@ type Step = 1 | 2 | 3;
 const STEPS: readonly (readonly [Step, string])[] = [[1, '1. Follow one pair of teeth'], [2, '2. Count the pairs'], [3, '3. Roll or slide?']];
 const INSTRUCTION: Record<Step, string> = {
   1: 'Guess first. Then go to the first contact and run the gears. The ring marks the pair of teeth to follow.',
-  2: 'Guess first. Then make the teeth shorter and watch how many pairs touch at once.',
+  2: 'Guess first. Then make the teeth shorter and watch how many pairs touch at once. The contact ratio is the average number of pairs in contact.',
   3: 'Guess first. Then run the gears and watch how fast the teeth slide on each other.',
 };
 type Rest = Pick<Settings, 'moduleMm' | 'phiDeg'>;
@@ -71,16 +71,16 @@ export function TryContact() {
       : step === 2 ? <Choice name="g03-change" legend="My guess: the teeth are made shorter. What happens to the contact ratio?" options={CHANGES} value={change} onPick={setChange} />
       : <Choice name="g03-slide" legend="My guess: where do the teeth not slide on each other?" options={NO_SLIDE} value={slide} onPick={setSlide} />}
     <Stage box={box} testId="g03-stage" data={{ 'data-turn': now.toFixed(5), 'data-pairs': String(q.contactPoints_m.length) }}
-      label={`A driver with ${good.z1} teeth on the left ${good.rpm === 0 ? 'is at rest' : `turns ${good.rpm > 0 ? 'anticlockwise' : 'clockwise'}`} and meets a gear with ${good.z2} teeth. The followed pair of teeth touches ${fig(1000 * Math.abs(q.positionAlongLine_m), 2)} mm ${q.positionAlongLine_m < 0 ? 'before' : 'after'} the pitch point P, on the line of action.`}>
+      label={`A driver with ${good.z1} teeth on the left ${good.rpm === 0 ? 'is at rest' : `turns ${good.rpm > 0 ? 'anticlockwise' : 'clockwise'}`} and meets a gear with ${good.z2} teeth. The followed pair of teeth ${whereText(q)}.`}>
       {(u) => <MeshRig at={at} box={box} u={u} angles={drawAngles(good.z1, good.z2, d.drivingSense, q)} contactsMm={pointsMm(q)} followed={q.positionsInContact_m.indexOf(q.positionAlongLine_m)} base={show.base} tip={show.tip} moving={good.rpm !== 0} />}
     </Stage>
-    <p className="gear-note">Each dot is a pair of teeth in contact. The thick line is the path of contact. {show.tip && full ? 'It ends where the two tip circles cut the line of action.' : ''}</p>
+    <p className="gear-note" data-testid="g03-stage-note">{stageNote(d, show.tip)}</p>
     {usable ? null : <p className="g03-previous" role="status" data-testid="g03-previous">The picture and the numbers still show the previous pair: {good.z1} and {good.z2} teeth, addendum {good.addendum} modules, {fig(good.rpm, 0)} rev/min.</p>}
     {note ? <p className="g03-cut" role="status" data-testid="g03-cut">{note} <Link className="gear-link" to="/lab/G04/intro">Go to the next topic</Link></p> : null}
     <p className="vel-observation" role="status" data-testid="g03-says">{step === 1 ? pathSentence(d, q, now, touch) : step === 2 ? countSentence(d) : moved || good.rpm === 0 ? slideSentence(good, q, slide) : 'Run the gears to see the sliding speed.'}</p>
     {step === 2 ? <><p className="g03-now" data-testid="g03-now">{nowSentence(d, q)}</p>{changed ? <p role="status" data-testid="g03-changed">Since the start of this activity: {changed.charAt(0).toLowerCase() + changed.slice(1)}</p> : null}
-      {strip ? <figure className="gear-figure"><PairStrip strip={strip} atDeg={now / DEG} label={stripText(strip)} /><figcaption>Pairs in contact while the driver turns. The upright line is the present position.</figcaption></figure> : null}</> : null}
-    {step === 3 && moved ? <figure className="gear-figure"><SlidePlot curve={curve} at={[1000 * q.positionAlongLine_m, q.slidingSpeed_m_s]} label={`Sliding speed against the distance of the contact point from P. It falls in a straight line to zero at P and rises again. Now ${fig(q.slidingSpeed_m_s, 3)} metres per second.`} /><figcaption>Minus means before P. Plus means after P.</figcaption></figure> : null}
+      {strip ? <figure className="gear-figure"><PairStrip strip={strip} atDeg={now / DEG} label={stripText(strip)} /><figcaption>Pairs in contact while the driver turns. The upright line is the present position. The share of the time is counted from one first contact to the next. Then the pattern repeats.</figcaption></figure> : null}</> : null}
+    {step === 3 && moved ? <figure className="gear-figure"><SlidePlot curve={curve} at={[1000 * q.positionAlongLine_m, q.slidingSpeed_m_s]} label={`Sliding speed against the distance of the contact point from P. It falls in a straight line to zero at P and rises again. Now ${fig(q.slidingSpeed_m_s, 3)} metres per second.`} /><figcaption>{plotNote(d)}</figcaption></figure> : null}
     <div className="vel-controls">
       <Button tone="primary" disabled={!usable} onClick={run} data-testid="g03-run">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Run'}</Button>
       <Button disabled={!usable} onClick={() => stopAt(from)}>{typeof d.pathOfApproach_m === 'number' ? 'First contact' : 'Start at N1'}</Button><Button disabled={!usable} onClick={() => stopAt(0)}>Pitch point</Button><Button disabled={!usable} onClick={() => stopAt(to)}>{typeof d.pathOfRecess_m === 'number' ? 'Last contact' : 'Stop at N2'}</Button>

@@ -50,6 +50,8 @@ test('G03 activity 2: a tip past the end of the line of action gives a reason an
   await open(page); await activity(page, 2); await expect(page.getByTestId('g03-cut')).toHaveCount(0);
   await box(page, 'g03-z1').fill('12'); await expect(page.getByTestId('g03-cut')).toContainText('the driven gear’s tooth tip reaches past the end of the line of action');
   await expect(figure(page, 'Path of contact')).toHaveText('Not defined'); await expect(figure(page, 'Contact ratio')).toHaveText('Not defined'); await expect(page.getByTestId('g03-strip')).toHaveCount(0);
+  await expect(page.getByTestId('g03-stage-note')).toContainText('cut at N1, so it is not a full path of contact'); await expect(page.getByTestId('g03-stage')).not.toContainText('first');
+  await box(page, 'g03-z2').fill('12'); for (const name of ['N1', 'N2', 'Driver', 'Driven']) await expect(page.getByTestId('g03-stage').getByText(name, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Start at N1' }).click(); await activity(page, 1); await page.getByRole('button', { name: 'Start at N1' }).click(); await expect(says(page)).toContainText('This is N1.');
 });
 

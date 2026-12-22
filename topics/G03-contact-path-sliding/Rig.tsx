@@ -5,7 +5,7 @@ import type { Vec } from '../../src/shared/kinematics/arrows';
 import { MeshBench } from '../../src/shared/gears/MeshBench';
 import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { fig } from './view';
+import { CLOSE, fig } from './view';
 import type { Box, Curve, Layout, Strip } from './view';
 
 export function Letter({ at, dx = 0, dy = 0, u, anchor = 'middle', children }: { at: Vec; dx?: number; dy?: number; u: number; anchor?: 'start' | 'middle' | 'end'; children: string }) {
@@ -36,10 +36,11 @@ export interface MeshRigProps {
   readonly moving?: boolean;
   readonly children?: ReactNode;
 }
+const same = (a: Vec, b: Vec) => a[0] === b[0] && a[1] === b[1];
 const HIDE = { pitchCircles: false, rootCircles: false };
 export function MeshRig({ at, box, u, angles, contactsMm = [], followed = 0, base = true, tip = false, line = true, pitchPoint = true, names = true, moving = true, children }: MeshRigProps) {
   const { line: l, sense } = at, inside = ([x, y]: Vec) => x > box.x + 26 * u && x < box.x + box.width - 26 * u && -y > box.y + 22 * u && -y < box.y + box.height - 22 * u;
-  const close = box.width < at.gear2.centreMm[0], up = sense > 0, main = contactsMm[followed];
+  const close = box.width < (CLOSE + 0.5) * at.moduleMm, up = sense > 0, main = contactsMm[followed];
   const [first, last] = box.width < 420 * u ? ['first', 'last'] : ['first contact', 'last contact']; // a phone has no room for the long names
   // The mark of P stands just above P. A label at that height keeps clear of it, and every label stays inside the stage.
   const beside = ([x, y]: Vec, side: 1 | -1): Vec => [y > 0 && y < 48 * u ? side * Math.max(side * x, side * at.pitchPointMm[0]) : x, Math.min(-box.y - 18 * u, Math.max(-box.y - box.height + 18 * u, y))];
@@ -48,12 +49,13 @@ export function MeshRig({ at, box, u, angles, contactsMm = [], followed = 0, bas
   const head = (x: number, y: number) => <path d={`M${x - 5 * u} ${-y + (up ? 0 : -8) * u}h${10 * u}l${-5 * u} ${(up ? -9 : 9) * u}Z`} />;
   return <MeshBench u={u} show={{ ...HIDE, baseCircles: base, tipCircles: tip, pitchPoint, lineOfAction: line }} pitchPointMm={at.pitchPointMm} lineOfAction={l} contactPointsMm={contactsMm}
     gear1={{ ...at.gear1, angleRad: angles[0], highlight: true }} gear2={{ ...at.gear2, angleRad: angles[1] }}>
-    {main ? <circle cx={main[0]} cy={-main[1]} r={9 * u} fill="none" stroke="var(--marker)" strokeWidth={2.4 * u} data-testid="g03-followed" /> : null}
     {names ? <>
       {close && line ? <>
         {inside(l.n1Mm) ? <><Dot at={l.n1Mm} u={u} /><Letter at={l.n1Mm} dx={-16} dy={up ? 14 : -4} u={u}>N1</Letter></> : null}
         {inside(l.n2Mm) ? <><Dot at={l.n2Mm} u={u} /><Letter at={l.n2Mm} dx={18} dy={up ? -6 : 16} u={u}>N2</Letter></> : null}
-        <Letter at={beside(l.firstContactMm, 1)} dx={12} dy={up ? 13 : -4} u={u} anchor="start">{first}</Letter><Letter at={beside(l.lastContactMm, -1)} dx={-12} dy={up ? -4 : 13} u={u} anchor="end">{last}</Letter>
+        {/* a contact that is cut at N1 or N2 has no first or last contact there, so the name of the point is enough */}
+        {same(l.firstContactMm, l.n1Mm) ? null : <Letter at={beside(l.firstContactMm, 1)} dx={12} dy={up ? 13 : -4} u={u} anchor="start">{first}</Letter>}
+        {same(l.lastContactMm, l.n2Mm) ? null : <Letter at={beside(l.lastContactMm, -1)} dx={-12} dy={up ? -4 : 13} u={u} anchor="end">{last}</Letter>}
       </> : null}
       {close ? <>
         <Letter at={corner1} dx={moving ? 12 : 0} u={u} anchor="start">Driver</Letter><Letter at={corner2} dx={moving ? -12 : 0} u={u} anchor="end">Driven</Letter>
@@ -63,6 +65,7 @@ export function MeshRig({ at, box, u, angles, contactsMm = [], followed = 0, bas
         {moving ? <><TurnArrow centreMm={at.gear1.centreMm} radiusMm={at.gear1.rootMm * 0.66} sense={sense} u={u} middleRad={Math.PI / 2} /><TurnArrow centreMm={at.gear2.centreMm} radiusMm={at.gear2.rootMm * 0.66} sense={-sense} u={u} middleRad={Math.PI / 2} colour="var(--output)" /></> : null}
       </>}
     </> : null}
+    {main ? <><Dot at={main} u={u} colour="var(--marker)" /><circle cx={main[0]} cy={-main[1]} r={9 * u} fill="none" stroke="var(--marker)" strokeWidth={2.4 * u} data-testid="g03-followed" /></> : null}
     {children}
   </MeshBench>;
 }
@@ -74,13 +77,14 @@ export function PairStrip({ strip, atDeg, label }: { strip: Strip; atDeg?: numbe
   return <Stage box={STRIP} label={label} testId="g03-strip" data={atDeg === undefined ? {} : { 'data-at': atDeg.toFixed(3) }}>{(u) => {
     const floor = STRIP.height - 20 * u, unit = (floor - 8 * u) / most;
     return <>
-      {strip.parts.map((p) => { const w = x(p.to) - x(p.from), h = p.pairs * unit; return <g key={p.from} data-pairs={p.pairs}>
-        <rect x={x(p.from)} y={floor - h} width={w} height={h} fill={p.pairs === most ? 'var(--accent)' : 'var(--coupler)'} opacity={0.85} stroke="var(--surface)" strokeWidth={u} />
-        {w > 14 * u ? <text x={x(p.from) + w / 2} y={p.pairs ? floor - h / 2 + 5 * u : floor - 6 * u} fontSize={14 * u} fontWeight={700} textAnchor="middle" style={{ fill: p.pairs ? 'var(--on-accent)' : 'var(--text)' }}>{p.pairs}</text> : null}
+      {strip.parts.map((p) => { const h = p.pairs * unit; return <g key={p.from} data-pairs={p.pairs}>
+        <rect x={x(p.from)} y={floor - h} width={x(p.to) - x(p.from)} height={h} fill={p.pairs === most ? 'var(--accent)' : 'var(--coupler)'} opacity={0.85} stroke="var(--surface)" strokeWidth={u} />
       </g>; })}
       <line x1={2} x2={98} y1={floor} y2={floor} stroke="var(--text)" strokeWidth={1.4 * u} />
       <Letter at={[3, -floor]} dy={15} u={u} anchor="start">first contact</Letter><Letter at={[x(0), -floor]} dy={15} u={u}>P</Letter>{strip.parts.at(-1)!.pairs === 0 ? <Letter at={[97, -floor]} dy={15} u={u} anchor="end">next pair</Letter> : <Letter at={[97, -floor]} dy={15} u={u} anchor="end">last contact</Letter>}
       {atDeg === undefined ? null : <line x1={x(atDeg)} x2={x(atDeg)} y1={3 * u} y2={floor} stroke="var(--marker)" strokeWidth={3 * u} data-cursor="true" />}
+      {/* the counts come after the cursor, with an edge in the colour of their block, so that the cursor never hides one */}
+      {strip.parts.map((p) => { const w = x(p.to) - x(p.from), h = p.pairs * unit; return w > 14 * u ? <text key={p.from} x={x(p.from) + w / 2} y={p.pairs ? floor - h / 2 + 5 * u : floor - 6 * u} fontSize={14 * u} fontWeight={700} textAnchor="middle" stroke={p.pairs === 0 ? 'var(--stage)' : p.pairs === most ? 'var(--accent)' : 'var(--coupler)'} strokeWidth={6 * u} style={{ fill: p.pairs ? 'var(--on-accent)' : 'var(--text)', paintOrder: 'stroke' }}>{p.pairs}</text> : null; })}
     </>; }}</Stage>;
 }
 
