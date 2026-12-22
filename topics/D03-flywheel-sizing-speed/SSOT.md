@@ -17,7 +17,7 @@ Sole topic SSOT for D03. It replaces the starter (revision 0.1-authoring). Maste
 | Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
 | Difficulty | intermediate |
 | Status in the syllabus | Catalogue N+P/R1 (`TOPICS.md` line 44: "Inertia, speed extrema, exact/linearized models, stall eligibility"; "Select inertia for allowable speed fluctuation"), provisional; the syllabus is not approved |
-| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D03-C1 to D03-C7); Experiment activities D03-A001 to D03-A003; worked and practice problems D03-P001 to D03-P012; assessment items D03-P101 to D03-P108; figures D03-FIG1 to D03-FIG5; fixtures D03-F0 to D03-F20, with D03-F2a, D03-F2b and D03-F4b |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c7` (D03-C1 to D03-C7); Experiment activities D03-A001 to D03-A003; worked and practice problems D03-P001 to D03-P012; assessment items D03-P101 to D03-P108; figures D03-FIG1 to D03-FIG5; fixtures D03-F0, D03-F1, D03-F2a, D03-F2b and D03-F3 to D03-F20, with D03-F4b and D03-F7b |
 
 ### 1.2 Objectives
 
@@ -25,7 +25,7 @@ The four objectives are the plan's D03-O1 to D03-O4 (plan 6.3 heading 3), worded
 
 | ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
 |---|---|---|---|---|---|---|
-| O1 | Find the flywheel inertia that keeps the speed within a stated total fluctuation, from the fluctuation of energy and the mean speed; and the reverse | C1, C2, C3 | D03-A001 | P001 (worked), P002 (practice) | P101, P102 | F0, F1, F8, F14, F15 |
+| O1 | Find the flywheel inertia that keeps the speed within a stated total fluctuation, from the fluctuation of energy and the mean speed; and the reverse | C1, C2, C3 | D03-A001 | P001 (worked), P002 (practice) | P101, P102 | F0, F1, F7b, F8, F14, F15 |
 | O2 | Find the highest and lowest speeds and say where in the cycle each occurs | C4 | D03-A002 | P003 (worked), P004 (practice) | P103, P104 | F2a, F2b, F9, F16, F17 |
 | O3 | Tell the exact speed curve from the linearised one, and the midpoint speed from the time-average speed, and say when the difference matters | C5 | D03-A002 | P005, P007 (worked), P006, P008 (practice) | P105, P106 | F2a, F2b, F3, F7, F10, F11, F18 |
 | O4 | Recognise a flywheel too light to carry the cycle, and find where the machine stops | C6 | D03-A003 | P009 (worked), P010 (practice) | P107, P108 | F4, F4b, F5, F12, F19, F20 |
@@ -406,7 +406,7 @@ Model tests compare at rtol 1e-9 for speeds and inertias, 1e-8 for cycle time an
 
 | Objective | Concepts | Activity | Solved | Assessment | Fixtures |
 |---|---|---|---|---|---|
-| O1 | C1, C2, C3 | A001 | P001, P002 | P101, P102 | F0, F1, F8, F14, F15 |
+| O1 | C1, C2, C3 | A001 | P001, P002 | P101, P102 | F0, F1, F7b, F8, F14, F15 |
 | O2 | C4 | A002 | P003, P004 | P103, P104 | F2a, F2b, F9, F16, F17 |
 | O3 | C5 | A002 | P005 to P008 | P105, P106 | F1, F2a, F2b, F3, F7, F10, F11, F18 |
 | O4 | C6 | A003 | P009, P010 | P107, P108 | F4, F4b, F5, F12, F19, F20 |
