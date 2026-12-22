@@ -7,7 +7,7 @@ import { markAll } from '../../../src/shared/learning/grade';
 import ref from './content-reference.json';
 import { DOUBLES, FITS, SIMPLE, TORQUES, items, show, showDouble, showTorque, solved } from '../content';
 import type { Cond } from '../view';
-import { bestCount, solveTrain } from '../view';
+import { bestCount, rpmOf, solveDouble, solveTrain } from '../view';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
 
@@ -101,11 +101,30 @@ describe('questions and feedback', () => {
     ['T7', 'out', 80, 'the sign is not'], ['T7', 'out', -20, 'passed on unchanged'], ['T7', 'out', (-20 * 100) / 400, 'upside down'], ['T7', 'out', (-20 * 90) / 30, 'tooth ratio of sun and ring'], ['T7', 'hold', 20 + 80, 'sizes were added'], ['T7', 'hold', 0, 'no power'],
     ['T8', 'out', (-45 * 150) / 220, 'upside down'], ['T8', 'hold', 45 + 66, 'sizes were added'], ['T8', 'hold', (45 * 60) / 28, 'upside down'], ['T8', 'hold', -21, 'size only'],
     ['P1', 'arm', (255 * 30) / 102, 'teeth of the sun are on top'], ['P2', 'ring', (-30 / 72) * -300, 'this is row 2'], ['P2', 'ring', (-30 / 72) * -240, 'arm is left out'], ['P3', 'most', 6, 'neighbours would overlap'], ['P4', 'n', 120 - (50 * 30 * 120) / (25 * 45), 'x was set to minus y'], ['P5', 'out', -40 * 1.4, 'upside down'], ['P5', 'n', (100 * 60) / 84, 'upside down'],
+    // The sign of the ring dropped in row 1: 1 - 28/60 for 1 + 28/60, and so on.
+    ['T1', 'arm', 660 - 660 / (1 - 28 / 60), 'minus sign of the ring'], ['P1', 'arm', 0 + 255 / (1 - 30 / 72), 'minus sign of the ring'], ['P2', 'ring', (30 / 72) * -300 + 60, 'minus sign of the ring'],
+    ['T7', 'hold', (20 * 30) / 90, 'tooth ratio is upside down'], ['P5', 'hold', (-40 / 1.4) * (60 / 24), 'tooth ratio is upside down'],
   ] as const)('%s %s = %s is refused and the slip is named', (id, field, value, says) => {
     const p = byId(id), i = p.fields.findIndex((f) => f.id === field);
     const values = answers(p).map((x, k) => (k === i ? String(value) : x)), res = markAll(values, p.fields);
     expect(res.marks[i]).toBe('wrong'); expect(adviceFor(p, values, res)).toContain(says);
   });
+  // Wrong methods that have no reply of their own must still be refused: none may fall inside the tolerance.
+  it.each([
+    ['T1', 'arm', [660 * (60 / 28), 660 / (60 / 28), 660 / (60 / 28 - 1), 450, 660]], ['T1', 'planet', [660 * (16 / 28), -660 * (16 / 28), -787.5 - 210, 210 - 450 * (16 / 28), 577.5]], ['P1', 'arm', [255 * (72 / 30), 255 / (1 + 72 / 30), 255 / (72 / 30), 255 * (1 + 30 / 72)]], ['P1', 'planet', [180 * (30 / 21), -(30 / 21) * 180 + 180, 255 * (72 / 21)]],
+    ['P2', 'ring', [-0.4167 * -180 + 60, -300 * (72 / 30) + 60, 125, 100]], ['P2', 'planet', [(30 / 21) * -300 + 60, (30 / 21) * 240 + 60, (30 / 21) * 180 + 60]], ['T5', 'n', [-180, 420, 240 * 1.75, 240 - 240 / 0.75, 240 * 0.9]], ['P4', 'n', [120 - 120 * 1.3333, 120 / 1.3333, 160, 210]],
+    ['T7', 'out', [-60, 60, -(20 * 30) / 90, -20 * (1 + 30 / 90)]], ['T7', 'hold', [100, 20, 80, -60, 20 / 4 - 20]], ['T8', 'out', [-45 * (60 / 28), -45 * (1 + 60 / 28), 66, -45 / (1 + 28 / 60)]], ['T8', 'hold', [66, 45, 111, (45 * 60) / 28]], ['P5', 'out', [-40 * (84 / 60), -40 * (24 / 60), -40 * (60 / 24), 28.57]], ['P5', 'hold', [11.43, -68.57, -28.57, -40]],
+  ] as const)('%s %s: wrong methods are refused', (id, field, values) => { const f = byId(id).fields.find((x) => x.id === field)!; for (const v of values) expect(markAll([String(v)], [f]).marks[0], `${id} ${field} ${v}`).toBe('wrong'); });
+  it('every problem about torques says that it is a draft part, and so do the recap entries', () => {
+    for (const p of all) expect(p.prompt.startsWith('Draft part. '), p.id).toBe(/W5|P5|T7|T8/.test(p.id));
+    expect(lesson.concepts.find((c) => c.id === 'torque')!.title).toContain('(draft)'); expect(lesson.recap.recall.find((r) => r.objective === 'LO4')!.prompt).toMatch(/^Draft part\./);
+    for (const m of lesson.recap.mistakes) if (/torque/.test(m.wrong)) expect(m.right).toMatch(/^Draft part\./); for (const f of lesson.recap.formulas) if (/T_/.test(f[1]!)) expect(f[0]).toContain('(draft)');
+  });
+  it('the rule about held members names its train, because with two suns a held sun can reverse the direction', () => {
+    const t = DOUBLES.P4.train, back = solveDouble(t, [{ kind: 'speed', member: 'A', rpm: 0 }, { kind: 'speed', member: 'arm', rpm: 120 }]); expect(rpmOf(back.data!.omegaD_rad_s!)).toBeCloseTo(-40, 9); // 120 x (1 - 4/3)
+    for (const s of [lesson.concepts.find((c) => c.id === 'held')!.gist, lesson.recap.ideas.find((x) => x.includes('reverses'))!, lesson.recap.recall.find((r) => r.objective === 'LO2')!.prompt, byId('T4').explanation]) expect(s).toMatch(/sun, planets and ring/);
+  });
+  it('the picture of a worked example does not show its answer', () => { expect(byId('W3').figure).toBeUndefined(); });
   it('signed answers say which direction is positive', () => { for (const p of all) for (const f of p.fields) if (f.kind === 'number' && f.unit) expect(f.label).toMatch(/anticlockwise positive|without a sign/); });
 });
 
@@ -116,5 +135,6 @@ describe('language', () => {
   it('uses the words of the chapter and no internal names', () => { for (const s of learner) { expect(s).not.toMatch(/counter-?clockwise|speed ratio|fixture|infeasible|invalid|undefined|NaN/i); if (!s.startsWith('/lab/')) expect(s).not.toMatch(/\bG0\d|\bLO\d.+/); } });
   it('worked steps have at most two sentences, each of at most 25 words', () => { for (const p of solved) for (const s of p.methods![0]!.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x.replace(/[=×/+−():]/g, ' ')), x).toBeLessThanOrEqual(25); } });
   it('concept checks have one reply per option, and only the right one says so', () => { for (const c of lesson.concepts) { const k = c.check!; expect(k.replies).toHaveLength(k.options.length); k.replies.forEach((r, i) => expect(r.startsWith('Right.')).toBe(i === k.answer)); } });
+  it('prints a true minus sign, and calls the driven side input: a driven gear is the output in the topics before', () => { for (const s of learner) { if (!s.startsWith('/lab/')) expect(s, s).not.toMatch(/(?<![\w/])-\d/); expect(s).not.toMatch(/driven (gear|member)/); } });
   it('recalls every objective', () => { expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id)); });
 });

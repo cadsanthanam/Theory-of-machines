@@ -31,8 +31,13 @@ export function fig(x: number, decimals: number): string {
   const s = Math.abs(x).toFixed(decimals);
   return (x < 0 && Number(s) !== 0 ? '−' : '') + s;
 }
+/** Like fig, but a small value keeps two significant figures, so that a member that turns slowly is never printed as 0.0. Below 1e-9 it is a rounding remainder. */
+export function small(x: number, decimals: number): string {
+  const a = Math.abs(x);
+  return fig(x, a < 1e-9 || a >= 10 ** (1 - decimals) ? decimals : Math.max(decimals, 1 - Math.floor(Math.log10(a))));
+}
 /** Always with a sign, for speeds in a table. */
-export const signed = (x: number, decimals = 1): string => { const s = fig(x, decimals); return Number(Math.abs(x).toFixed(decimals)) === 0 || s.startsWith('−') ? s : '+' + s; };
+export const signed = (x: number, decimals = 1): string => { const s = small(x, decimals); return s.startsWith('−') || Number(s) === 0 ? s : '+' + s; };
 export const way = (x: number): string => (x > 0 ? 'anticlockwise' : x < 0 ? 'clockwise' : 'at rest');
 export const rpmOf = (omega: number): number => omega / RPM;
 
@@ -125,12 +130,19 @@ export function gearsAt(l: Layout, t: Turned): StageGear[] {
   const [b, c] = l.planets[0]! as [Part, Part], one = [first, gear('planet-B', b, centres[0]!, t.planet, true)], two = [last, gear('planet-C', c, centres[0]!, t.planet, true)];
   return l.first.teeth <= l.last.teeth ? [...two, ...one] : [...one, ...two];
 }
+/** Planets that would clear each other at equal steps can still overlap at the places where the picture puts them. */
+export function drawnOverlap(l: Layout): boolean {
+  const n = l.places.length, tip = l.planets[0]![0]!.tipMm;
+  return l.places.some((a, i) => { const step = i + 1 < n ? l.places[i + 1]! - a : l.places[0]! + 2 * Math.PI - a; return 2 * l.armMm * Math.sin(step / 2) <= 2 * tip; });
+}
+/** What the picture does with planets that cannot be equally spaced. */
+export const placesNote = (l: Layout): string => 'The picture puts them at the nearest places where the teeth fit.' + (drawnOverlap(l) ? ' Some of them overlap there.' : '');
 export const pins = (l: Layout, t: Turned): Vec[] => l.places.map((a) => [l.armMm * Math.cos(a + t.arm), l.armMm * Math.sin(a + t.arm)]);
 export const describe = (t: Train): string => `Epicyclic train in end view: a sun with ${t.sun} teeth in the middle, ${t.planets} planets with ${t.planet} teeth each on a turning arm, and a ring with ${t.ring} teeth round them.`;
 export const describeDouble = (t: Double): string => `Epicyclic train with two suns in end view: sun A with ${t.a} teeth meshes with planet B, ${t.b} teeth. Planet C, ${t.c} teeth, is fixed to planet B on one pin and meshes with sun D, ${t.d} teeth. The arm carries the pin.`;
 
 // Words.
-export const NAME = { sun: 'sun', ring: 'ring', arm: 'arm', planet: 'planet', A: 'sun A', D: 'sun D', planets: 'planet pair' } as const;
+export const NAME = { sun: 'sun', ring: 'ring', arm: 'arm', planet: 'planet', A: 'sun A', D: 'sun D', planets: 'double planet' } as const;
 export type AnyMember = keyof typeof NAME;
 /** With its article, for the middle of a sentence. */
 export const the = (m: AnyMember): string => (m === 'A' || m === 'D' ? NAME[m] : 'the ' + NAME[m]);
@@ -151,8 +163,8 @@ export function resultOf(d: SimpleTrainData, driven: TorqueMember, output: Torqu
 export function holdSentence(d: SimpleTrainData, held: TorqueMember, driven: TorqueMember, guess: Outcome3 | null): string {
   const output = thirdOf(held, driven), r = resultOf(d, driven, output), w = omegaOf(d, output);
   if (!r) return `Nothing turns, because the ${driven} is at rest and the ${held} is held.`;
-  const size = r.kind === 'reversed' ? ` and ${Math.abs(r.ratio) < 1 ? 'slower' : 'faster'} than the ${driven}` : '';
-  return `The ${output} turns ${way(w)} at ${fig(Math.abs(rpmOf(w)), 1)} rev/min. Compared with the ${driven}, it turns ${RESULT[r.kind]}${size}.${guess ? ` You guessed: ${RESULT[guess]}.` : ''}`;
+  const size = r.kind === 'reversed' ? ` and ${Math.abs(r.ratio) < 1 ? 'slower' : 'faster'}` : '';
+  return `The ${output} turns ${way(w)} at ${small(Math.abs(rpmOf(w)), 1)} rev/min. Compared with the ${driven}, it turns ${RESULT[r.kind]}${size}.${guess ? ` You guessed: ${RESULT[guess]}.` : ''}`;
 }
 /** One row of the learner's record of cases. */
 export const recordRow = (d: SimpleTrainData, held: TorqueMember, driven: TorqueMember): readonly string[] => { const out = thirdOf(held, driven), r = resultOf(d, driven, out); return [cap(held), `${cap(driven)} ${signed(rpmOf(omegaOf(d, driven)))}`, `${cap(out)} ${signed(rpmOf(omegaOf(d, out)))}`, r ? fig(r.ratio, 4) : 'Not defined: nothing turns']; };
@@ -173,24 +185,25 @@ export const classSentence = (d: { readonly classification: EpicyclicClass }): s
 export const oneLine = (t: Train, d: SimpleTrainData): string => `${t.sun} × (${signed(rpmOf(d.omegaSun_rad_s))}) + ${t.ring} × (${signed(rpmOf(d.omegaRing_rad_s))}) = ${t.sun + t.ring} × (${signed(rpmOf(d.omegaArm_rad_s))})`;
 
 // The table. Row 1 is in turns, rows 2 and 3 are in rev/min.
-export const headOf = (kind: Layout['kind']): readonly string[] => (kind === 'simple' ? ['Step', 'Arm', 'Sun', 'Planet', 'Ring'] : ['Step', 'Arm', 'Sun A', 'Planets B and C', 'Sun D']);
+export const headOf = (kind: Layout['kind']): readonly string[] => (kind === 'simple' ? ['Arm', 'Sun', 'Planet', 'Ring'] : ['Arm', 'Sun A', 'Planets B and C', 'Sun D']);
 export const rowOneOf = (t: Train | Double): RowOne => {
   // Any two conditions do: row 1 depends on the teeth only.
   return 'sun' in t ? dataOf(solveTrain(t, [{ kind: 'speed', member: 'arm', rpm: 0 }, { kind: 'speed', member: 'sun', rpm: 1 }])).rowOne : dataOf(solveDouble(t, [{ kind: 'speed', member: 'arm', rpm: 0 }, { kind: 'speed', member: 'A', rpm: 1 }])).rowOne;
 };
 export const rowOneSums = (t: Train | Double): readonly string[] => ('sun' in t ? [`Planet: −${t.sun} / ${t.planet}`, `Ring: −${t.sun} / ${t.ring}`] : [`Planets B and C: −${t.a} / ${t.b}`, `Sun D: +${t.a} / ${t.b} × ${t.c} / ${t.d}`]);
 export function tableRows(row: RowOne, xy: { readonly x: number; readonly y: number } | null): readonly (readonly string[])[] {
-  const one = ['1. Arm held, first gear +1 turn', '0', signed(row.first, 4), signed(row.planet, 4), signed(row.last, 4)];
+  const one = ['1. Arm held, first gear +1 turn (in turns)', '0', signed(row.first, 4), signed(row.planet, 4), signed(row.last, 4)];
   if (!xy) return [one];
   const two = rowThree(row, xy.x, 0), three = rowThree(row, xy.x, xy.y), cells = (r: typeof two) => [r.arm, r.first, r.planet, r.last].map((v) => signed(v));
-  return [one, ['2. Row 1 times x', ...cells(two)], ['3. Add y to every entry', ...cells(three)]];
+  return [one, ['2. Row 1 times x (in rev/min)', ...cells(two)], ['3. Add y to every entry (in rev/min)', ...cells(three)]];
 }
-/** Judges the learner's x and y by what row 3 then says, and never tells the right values. */
+/** Judges the learner's x and y by what row 3 then says, and never tells the right values. It allows for x and y rounded to one decimal, and for nothing more. */
 export function checkXY(row: RowOne, cs: readonly Cond<string>[], x: number, y: number): { readonly right: boolean; readonly text: string } {
   const three = rowThree(row, x, y), entry = (m: string) => (m === 'arm' ? three.arm : m === 'sun' || m === 'A' ? three.first : m === 'ring' || m === 'D' ? three.last : three.planet), name = (m: string) => the(m as AnyMember);
   for (const c of cs) {
-    const got = entry(c.member), want = c.kind === 'speed' ? c.rpm : entry(c.with);
-    if (Math.abs(got - want) <= Math.max(0.05, 0.002 * Math.abs(want))) continue;
+    const got = entry(c.member), want = c.kind === 'speed' ? c.rpm : entry(c.with), share = (m: string) => (m === 'arm' ? 0 : m === 'sun' || m === 'A' ? row.first : m === 'ring' || m === 'D' ? row.last : row.planet);
+    const room = c.kind === 'speed' ? 0.05 * (Math.abs(share(c.member)) + 1) : 0.05 * Math.abs(share(c.member) - share(c.with));
+    if (Math.abs(got - want) <= room + 1e-9 * Math.max(1, Math.abs(want))) continue;
     return { right: false, text: c.kind === 'speed' ? `Not yet. With your x and y, row 3 gives ${name(c.member)} ${signed(got)} rev/min. The condition says ${signed(want)}.` : `Not yet. With your x, ${name(c.member)} and ${name(c.with)} turn at different speeds in row 3. But they are locked together.` };
   }
   return { right: true, text: 'Right. Row 3 agrees with both conditions, so it holds the speed of every member.' };
@@ -200,14 +213,16 @@ export function checkXY(row: RowOne, cs: readonly Cond<string>[], x: number, y: 
 export const torqueOf = (d: TorqueData, m: TorqueMember): number => ({ sun: d.torqueSun_N_m, ring: d.torqueRing_N_m, arm: d.torqueArm_N_m })[m];
 const wOf = (d: TorqueData, m: TorqueMember): number => ({ sun: d.omegaSun_rad_s, ring: d.omegaRing_rad_s, arm: d.omegaArm_rad_s })[m];
 const powerOf = (d: TorqueData, m: TorqueMember): number => ({ sun: d.powerSun_W, ring: d.powerRing_W, arm: d.powerArm_W })[m];
-export const torqueRows = (d: TorqueData): readonly (readonly string[])[] => MAIN.map((m) => [cap(m) + (m === d.heldMember ? ' (held)' : m === d.outputMember ? ' (output)' : ' (input)'), signed(torqueOf(d, m), 2), signed(rpmOf(wOf(d, m))), signed(powerOf(d, m))]);
+/** Power enters at the input and leaves at the output. A given torque that acts against the motion therefore makes its member the output. */
+const roleOf = (d: TorqueData, m: TorqueMember): string => (m === d.heldMember ? ' (held)' : powerOf(d, m) > 0 ? ' (input)' : powerOf(d, m) < 0 ? ' (output)' : m === d.outputMember ? ' (output)' : ' (input)');
+export const torqueRows = (d: TorqueData): readonly (readonly string[])[] => MAIN.map((m) => [cap(m) + roleOf(d, m), signed(torqueOf(d, m), 2), signed(rpmOf(wOf(d, m))), signed(powerOf(d, m))]);
 export type TorqueGuess = 'larger' | 'smaller' | 'equal';
 export const TORQUE_GUESS: Record<TorqueGuess, string> = { larger: 'Larger than the input torque', smaller: 'Smaller than the input torque', equal: 'Equal to the input torque' };
 export function torqueSentence(d: TorqueData, driven: TorqueMember, guess: TorqueGuess | null): string {
   const out = d.outputMember, tin = torqueOf(d, driven), said = guess ? ` You guessed: ${TORQUE_GUESS[guess].toLowerCase()}.` : '';
   if (tin === 0) return 'Without an input torque, every torque is zero.';
-  const size = Math.abs(d.outputTorque_N_m), k = size / Math.abs(tin), pace = Math.abs(wOf(d, driven) / wOf(d, out)), hold = ` The ${d.heldMember} must be held with ${fig(Math.abs(d.holdingTorque_N_m), 2)} N m, ${way(d.holdingTorque_N_m)}.`;
+  const size = Math.abs(d.outputTorque_N_m), k = size / Math.abs(tin), pace = Math.abs(wOf(d, driven) / wOf(d, out)), hold = ` The ${d.heldMember} must be held with ${small(Math.abs(d.holdingTorque_N_m), 2)} N m, ${way(d.holdingTorque_N_m)}.`;
   const why = k > 1 ? `${fig(k, 2)} times the input torque, because the ${out} turns ${fig(pace, 2)} times slower` : `only ${fig(k, 4)} of the input torque, because the ${out} turns ${fig(1 / pace, 2)} times faster`;
-  return (powerOf(d, driven) > 0 ? `The ${out} delivers ${fig(size, 2)} N m. This is ${why}.` : `This torque acts against the turning of the ${driven}, so the ${driven} takes power out. The ${out} must be driven with ${fig(size, 2)} N m.`) + hold + said;
+  return (powerOf(d, driven) > 0 ? `The ${out} delivers ${small(size, 2)} N m. This is ${why}.` : `This torque acts against the turning of the ${driven}, so the ${driven} takes power out. The ${out} must be driven with ${small(size, 2)} N m.`) + hold + said;
 }
-export const turnsText = (turned: number): string => signed(turned / (2 * Math.PI), 2);
+export const turnsText = (turned: number): string => { const s = fig(turned / (2 * Math.PI), 2); return s.startsWith('−') || Number(s) === 0 ? s : '+' + s; };

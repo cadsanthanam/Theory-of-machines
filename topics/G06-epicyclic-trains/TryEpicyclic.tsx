@@ -14,7 +14,7 @@ import type { Senses } from './Rig';
 import type { TorqueMember, TwoSunMember } from './model';
 import {
   COUNTS, DOUBLE, MAIN, MODULES, NAME, PLANET_TEETH, RESULT, SLOW, SPEED, START, STILL, SUN_TEETH, TORQUE, TORQUE_GUESS,
-  advance, cap, checkXY, classSentence, describe, describeDouble, doubleDraftOf, draftOf, fig, headOf, holdSentence, layoutDouble, layoutOf, oneLine, readDouble, readNumber, readTrain, recordRow, resultOf, rowOneOf, rowOneSums, rpmOf, solveDouble, solveTrain, speedLineSentence, speedsOf, tableRows, the, thirdOf, torqueOf, torqueRows, torqueSentence, torquesOf, turnsText,
+  advance, cap, checkXY, classSentence, describe, describeDouble, doubleDraftOf, draftOf, headOf, holdSentence, layoutDouble, layoutOf, oneLine, placesNote, readDouble, readNumber, readTrain, recordRow, resultOf, rowOneOf, rowOneSums, rpmOf, small, solveDouble, solveTrain, speedLineSentence, speedsOf, tableRows, the, thirdOf, torqueOf, torqueRows, torqueSentence, torquesOf, turnsText,
 } from './view';
 import type { AnyMember, Cond, Layout, Outcome3, Speeds, TorqueGuess, Train } from './view';
 import './lab.css';
@@ -29,6 +29,13 @@ function Choice<T extends string>({ name, legend, options, value, onPick }: { na
 const Table = ({ label, head, rows, testId }: { label: string; head: readonly string[]; rows: readonly (readonly string[])[]; testId: string }) =>
   <div className="gear-scroll g06-table" role="region" aria-label={label} tabIndex={0} data-testid={testId}><table className="gear-table"><thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
     <tbody>{rows.map(([first, ...others], i) => <tr key={i}><th scope="row">{first}</th>{others.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody></table></div>;
+/** The three-row table. Each step has a heading line of its own, so that the four numbers fit side by side on a phone. */
+const StepTable = ({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }) =>
+  <div className="gear-scroll g06-table g06-rows" role="region" aria-label="Three-row table" tabIndex={0} data-testid="g06-table"><table className="gear-table"><thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+    {rows.map(([step, ...cells]) => <tbody key={step}><tr><th scope="rowgroup" colSpan={head.length}>{step}</th></tr><tr data-row="">{cells.map((c, k) => <td key={k}>{c}</td>)}</tr></tbody>)}</table></div>;
+/** Shown wherever the picture has planets that cannot be equally spaced or that overlap. */
+const Fit = ({ notes, at }: { notes: readonly { readonly code: string; readonly message: string }[]; at: Layout }) =>
+  <>{notes.filter((x) => x.code.startsWith('planets-')).map((x) => <p key={x.code} className="g06-note" role="status" data-testid="g06-fit">{x.message}{x.code === 'planets-not-equally-spaced' ? ' ' + placesNote(at) : ''}</p>)}</>;
 const named = <T extends AnyMember>(ms: readonly T[]): Options<T> => ms.map((m) => [m, cap(NAME[m])] as const);
 
 /** The tooth counts of the simple train: what is typed, and the last train that fits together. */
@@ -91,9 +98,9 @@ function HoldOne() {
       before={<Button tone={shown ? 'secondary' : 'primary'} disabled={!t.usable || !d || shown} onClick={show} data-testid="g06-show">Show the result</Button>} />
     <Previous t={t} />
     <p className="vel-observation" role="status" data-testid="g06-says">{open && d ? holdSentence(d, p.held, p.driven, guess) : ''}</p>
-    {t.usable && r ? r.diagnostics.map((x) => <p key={x.code} className="g06-note" role="status" data-testid="g06-fit">{x.message}{x.code === 'planets-not-equally-spaced' ? ' The picture puts them at the nearest places where the teeth fit.' : ''}</p>) : null}
+    {t.usable && r ? <Fit notes={r.diagnostics} at={at} /> : null}
     {open && d ? <><h3>Speeds along one radius</h3><SpeedLine points={d.speedLine} /><p>{speedLineSentence(d)}</p></> : null}
-    {record.length ? <Table testId="g06-record" label="Table of the cases you have shown, in rev/min" head={['Held', 'Driven (rev/min)', 'Output (rev/min)', 'Output over driven']} rows={record.map((x) => x.row)} /> : null}
+    {record.length ? <Table testId="g06-record" label="Table of the cases you have shown, in rev/min" head={['Held', 'Input (rev/min)', 'Output (rev/min)', 'Output over input']} rows={record.map((x) => x.row)} /> : null}
     <div className="gear-controls"><NumberControl label={`Speed of the ${p.driven}, anticlockwise positive`} unit="rev/min" text={rpm} onText={(v) => { setRpm(v); setShown(false); }} {...SPEED} error={speed.error} testId="g06-rpm" /></div>
     {t.controls}{t.count}
     <More>{t.more}</More>
@@ -114,7 +121,7 @@ function FillTable() {
   const r = !ready ? null : simple ? solveTrain(t.train, conds as Cond[]) : solveDouble(double, conds as Cond<TwoSunMember>[]), d = r?.status === 'valid' ? r.data : null, rowOne = rowOneOf(simple ? t.train : double);
   const right = d ? { x: rpmOf(d.tableX_rad_s), y: rpmOf(d.tableY_rad_s) } : null, mine = { x: parseNumber(x), y: parseNumber(y) };
   const check = () => { if (mine.x === null || mine.y === null) { setVerdict('Enter a number for x and a number for y.'); return; } const v = checkXY(rowOne, conds, mine.x, mine.y); setVerdict(v.text); if (v.right) setDone(true); };
-  const giveUp = () => { if (!right) return; setX(fig(right.x, 2)); setY(fig(right.y, 2)); setVerdict(`x = ${fig(right.x, 2)} and y = ${fig(right.y, 2)}. Put them into the conditions and check that both are true.`); setDone(true); };
+  const giveUp = () => { if (!right) return; setX(small(right.x, 2)); setY(small(right.y, 2)); setVerdict(`x = ${small(right.x, 2)} and y = ${small(right.y, 2)}. Put them into the conditions and check that both are true.`); setDone(true); };
   const pickOne = (member: string) => { setOne({ ...one, member }); if (two.member === member) setTwo({ ...two, member: one.member }); hide(); };
   const locks: Options<string> = members.flatMap((a, i) => members.slice(i + 1).map((b) => [`${a}-${b}`, `${cap(NAME[a])} and ${NAME[b]}`] as const));
   const open = done && d !== null, notes = r?.diagnostics.filter((n) => !n.code.startsWith('planets-')) ?? [];
@@ -123,6 +130,7 @@ function FillTable() {
     <Choice name="g06-layout" legend="Train" options={[['simple', 'Sun, planets and ring'], ['double', 'Two suns and a double planet']]} value={layout} onPick={defaults} />
     <Stage key={JSON.stringify([simple ? t.train : double, conds])} at={at} speeds={d ? speedsOf(d) : null} senses={open && d ? signs(speedsOf(d)) : {}} open={open} label={simple ? describe(t.train) : describeDouble(double)} onReset={() => { t.reset(); setPairDraft(doubleDraftOf(DOUBLE)); setDouble(DOUBLE); defaults(layout); }} />
     {simple ? <Previous t={t} /> : entry.train ? null : <p className="g06-previous" role="status" data-testid="g06-previous">{entry.message ? entry.message + ' ' : ''}The picture still shows the previous train.</p>}
+    {simple && r ? <Fit notes={r.diagnostics} at={at} /> : null}
     {simple ? null : <SideView at={at} />}
     <div className="g06-options">
       <div><Choice name="g06-one" legend="First condition: the speed of" options={named(members)} value={one.member as AnyMember} onPick={pickOne} />
@@ -136,10 +144,10 @@ function FillTable() {
     <h3>The table</h3>
     {row ? <>
       <p data-testid="g06-row-one">Row 1, in turns, with the arm held. {rowOneSums(simple ? t.train : double).join('. ')}.</p>
-      <Table testId="g06-table" label="Three-row table" head={headOf(at.kind)} rows={tableRows(rowOne, open && mine.x !== null && mine.y !== null ? { x: mine.x, y: mine.y } : null)} />
+      <StepTable head={headOf(at.kind)} rows={tableRows(rowOne, open ? right : null)} />
       {d ? <><div className="g06-xy"><label>x (rev/min)<input type="text" inputMode="text" autoComplete="off" value={x} onChange={(e) => { setX(e.target.value); setVerdict(''); setDone(false); }} data-testid="g06-x" /></label><label>y (rev/min)<input type="text" inputMode="text" autoComplete="off" value={y} onChange={(e) => { setY(e.target.value); setVerdict(''); setDone(false); }} data-testid="g06-y" /></label>
         <Button tone="primary" onClick={check} data-testid="g06-check">Check x and y</Button><Button onClick={giveUp} data-testid="g06-give">Show x and y</Button></div>
-        <p className="gear-note">Each entry of row 3 is its row 1 entry times x, plus y. The arm has 0 in row 1, so y is the speed of the arm.</p></> : <p>x and y cannot be found from these conditions.</p>}
+        <p className="gear-note">Each entry of row 3 is its row 1 entry times x, plus y. The arm has 0 in row 1, so y is the speed of the arm. Give x and y to one decimal or better.</p></> : <p>x and y cannot be found from these conditions.</p>}
     </> : <div className="vel-controls"><Button tone="primary" disabled={!ready} onClick={() => setRow(true)} data-testid="g06-row">Show row 1</Button><span className="gear-note">First work it out: hold the arm and give the first gear one turn. How far do the others turn?</span></div>}
     <p className="vel-observation" role="status" data-testid="g06-verdict">{verdict}</p>
     {open && d ? <div data-testid="g06-solved"><p>{classSentence(d)}</p>{notes.filter((n) => n.code !== 'locked-train').map((n) => <p key={n.code} className="g06-note">{n.message}</p>)}{'omegaSun_rad_s' in d ? <p>Check in one line: {oneLine(t.train, d)}.</p> : null}</div> : null}
@@ -165,6 +173,7 @@ function Torques() {
       before={<Button tone={shown ? 'secondary' : 'primary'} disabled={!t.usable || !d || shown} onClick={() => setShown(true)} data-testid="g06-show">Show the torques</Button>} />
     <p className="gear-note">The curved arrows here show torques, not speeds: the torque that acts on each member from outside.</p>
     <Previous t={t} />
+    {t.usable && r ? <Fit notes={r.diagnostics} at={at} /> : null}
     {r && !d && speed.value === 0 ? <p className="g06-note" role="status" data-testid="g06-state">Nothing turns at this speed, so the power balance gives no torque. Enter a speed that is not zero.</p> : null}
     <p className="vel-observation" role="status" data-testid="g06-says">{open && d ? torqueSentence(d, p.driven, guess) : ''}</p>
     {open && d ? <><Table testId="g06-torques" label="Table of torques and powers" head={['Member', 'Torque from outside (N m)', 'Speed (rev/min)', 'Power into the train (W)']} rows={torqueRows(d)} />
@@ -184,6 +193,6 @@ export function TryEpicyclic() {
   return <section className="try-velocity" data-testid="g06-experiment" aria-label="An epicyclic train" data-step={step}>
     <nav className="g06-steps" aria-label="Activities">{STEPS.map(([n, text]) => <Button key={n} tone={n === step ? 'primary' : 'secondary'} aria-current={n === step ? 'step' : undefined} onClick={() => setStep(n)}>{text}</Button>)}</nav>
     {step === 1 ? <HoldOne /> : step === 2 ? <FillTable /> : <Torques />}
-    {step < 3 ? <div className="vel-controls"><Button onClick={() => setStep((step + 1) as Step)} data-testid="g06-next">{step === 1 ? 'Next: fill the table' : 'Next: torques'}</Button></div> : null}
+    {step < 3 ? <div className="vel-controls"><Button onClick={() => setStep((step + 1) as Step)} data-testid="g06-next">{step === 1 ? 'Next: fill the table' : 'Next: torques (draft)'}</Button></div> : null}
   </section>;
 }
