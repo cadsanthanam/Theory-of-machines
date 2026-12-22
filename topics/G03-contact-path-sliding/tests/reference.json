@@ -1,0 +1,1178 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G03, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G03-F1",
+   "topic": "G03",
+   "kind": "nominal",
+   "purpose": "Chapter pair at 750 rev/min",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.012312725159724083,
+     "recessLimit_m": 0.0307818128993102,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -31.415926535897935,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.010248907364513345,
+     "pathOfRecess_m": 0.009032138411142395,
+     "pathOfContact_m": 0.019281045775655738,
+     "arcOfContact_m": 0.020518460344543417,
+     "angleOfApproach1_rad": 0.3029627613744384,
+     "angleOfRecess1_rad": 0.2669944704184344,
+     "angleOfAction1_rad": 0.5699572317928727,
+     "angleOfApproach2_rad": 0.12118510454977537,
+     "angleOfRecess2_rad": 0.10679778816737376,
+     "angleOfAction2_rad": 0.2279828927171491,
+     "contactRatio": 1.6328071942345592,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.6328071942345592,
+     "slidingSpeedAtFirstContact_m_s": 1.126926222928711,
+     "slidingSpeedAtLastContact_m_s": 0.9931354887527898,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.3029627613744384,
+      0.2669944704184344
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F2",
+   "topic": "G03",
+   "kind": "nominal",
+   "purpose": "Solved-problem pair",
+   "inputs": {
+    "module_m": 0.006,
+    "z1": 21,
+    "z2": 56,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 50.26548245743669
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.021547269029517126,
+     "recessLimit_m": 0.05745938407871234,
+     "basePitch_m": 0.017712788604561297,
+     "omega2_rad_s": -18.84955592153876,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.015708783991186602,
+     "pathOfRecess_m": 0.013896839121632448,
+     "pathOfContact_m": 0.02960562311281905,
+     "arcOfContact_m": 0.031505646056961156,
+     "angleOfApproach1_rad": 0.26534823422295595,
+     "angleOfRecess1_rad": 0.2347413857288084,
+     "angleOfAction1_rad": 0.5000896199517644,
+     "angleOfApproach2_rad": 0.09950558783360848,
+     "angleOfRecess2_rad": 0.08802801964830315,
+     "angleOfAction2_rad": 0.1875336074819116,
+     "contactRatio": 1.671426435089683,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.671426435089683,
+     "slidingSpeedAtFirstContact_m_s": 1.085713208437897,
+     "slidingSpeedAtLastContact_m_s": 0.960480569238074,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.26534823422295595,
+      0.2347413857288084
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F3",
+   "topic": "G03",
+   "kind": "nominal",
+   "purpose": "Practice pair with stub teeth (addendum 0.8 module)",
+   "inputs": {
+    "module_m": 0.003,
+    "z1": 16,
+    "z2": 40,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 0.8,
+    "addendumCoefficient2": 0.8,
+    "omega1_rad_s": 125.66370614359172
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.008208483439816047,
+     "recessLimit_m": 0.020521208599540118,
+     "basePitch_m": 0.008856394302280649,
+     "omega2_rad_s": -50.26548245743669,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.006216031392385735,
+     "pathOfRecess_m": 0.00551518955183361,
+     "pathOfContact_m": 0.011731220944219346,
+     "arcOfContact_m": 0.01248410457284211,
+     "angleOfApproach1_rad": 0.27562343503289144,
+     "angleOfRecess1_rad": 0.2445475888355298,
+     "angleOfAction1_rad": 0.5201710238684212,
+     "angleOfApproach2_rad": 0.11024937401315657,
+     "angleOfRecess2_rad": 0.09781903553421192,
+     "angleOfAction2_rad": 0.2080684095473685,
+     "contactRatio": 1.3246046352293042,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.32460463522930416,
+     "slidingSpeedAtFirstContact_m_s": 1.0935813591809433,
+     "slidingSpeedAtLastContact_m_s": 0.9702828228349566,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.27562343503289144,
+      0.2445475888355298
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F4",
+   "topic": "G03",
+   "kind": "nominal",
+   "purpose": "Practice pair at 25 degrees",
+   "inputs": {
+    "module_m": 0.005,
+    "z1": 20,
+    "z2": 32,
+    "pressureAngle_rad": 0.4363323129985824,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 62.83185307179586
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.021130913087034974,
+     "recessLimit_m": 0.033809460939255964,
+     "basePitch_m": 0.014236249428227812,
+     "omega2_rad_s": -39.269908169872416,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.42261826174069944,
+      0.9063077870366499
+     ],
+     "pathOfApproach_m": 0.010553582790892607,
+     "pathOfRecess_m": 0.010038230114083436,
+     "pathOfContact_m": 0.020591812904976043,
+     "arcOfContact_m": 0.022720551670757448,
+     "angleOfApproach1_rad": 0.232891804348269,
+     "angleOfRecess1_rad": 0.22151922906687996,
+     "angleOfAction1_rad": 0.454411033415149,
+     "angleOfApproach2_rad": 0.14555737771766813,
+     "angleOfRecess2_rad": 0.13844951816679996,
+     "angleOfAction2_rad": 0.2840068958844681,
+     "contactRatio": 1.4464352432703476,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.44643524327034756,
+     "slidingSpeedAtFirstContact_m_s": 1.077539390359896,
+     "slidingSpeedAtLastContact_m_s": 1.0249209743970713,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.232891804348269,
+      0.22151922906687996
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F5",
+   "topic": "G03",
+   "kind": "property",
+   "purpose": "A pair with a contact ratio above 2: two or three pairs share the drive",
+   "inputs": {
+    "module_m": 0.002,
+    "z1": 40,
+    "z2": 80,
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 94.24777960769379
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.010015200162177662,
+     "recessLimit_m": 0.020030400324355324,
+     "basePitch_m": 0.0060830510292043125,
+     "omega2_rad_s": -47.12388980384689,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.25038000405444144,
+      0.9681476403781077
+     ],
+     "pathOfApproach_m": 0.006899451831828791,
+     "pathOfRecess_m": 0.006242236114446138,
+     "pathOfContact_m": 0.013141687946274929,
+     "arcOfContact_m": 0.013574053582511934,
+     "angleOfApproach1_rad": 0.17816114877722128,
+     "angleOfRecess1_rad": 0.1611901907855771,
+     "angleOfAction1_rad": 0.33935133956279834,
+     "angleOfApproach2_rad": 0.08908057438861064,
+     "angleOfRecess2_rad": 0.08059509539278854,
+     "angleOfAction2_rad": 0.16967566978139917,
+     "contactRatio": 2.160377725451025,
+     "pairsInContactMinimum": 2,
+     "pairsInContactMaximum": 3,
+     "shareOfCycleAtMaximum": 0.16037772545102502,
+     "slidingSpeedAtFirstContact_m_s": 0.9753870234901485,
+     "slidingSpeedAtLastContact_m_s": 0.8824753403602595,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.17816114877722128,
+      0.1611901907855771
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F6",
+   "topic": "G03",
+   "kind": "property",
+   "purpose": "Chapter pair with the driver turning clockwise: the other flanks drive",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": -78.53981633974483
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.012312725159724083,
+     "recessLimit_m": 0.0307818128993102,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": 31.415926535897935,
+     "drivingSense": -1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      -0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.010248907364513345,
+     "pathOfRecess_m": 0.009032138411142395,
+     "pathOfContact_m": 0.019281045775655738,
+     "arcOfContact_m": 0.020518460344543417,
+     "angleOfApproach1_rad": 0.3029627613744384,
+     "angleOfRecess1_rad": 0.2669944704184344,
+     "angleOfAction1_rad": 0.5699572317928727,
+     "angleOfApproach2_rad": 0.12118510454977537,
+     "angleOfRecess2_rad": 0.10679778816737376,
+     "angleOfAction2_rad": 0.2279828927171491,
+     "contactRatio": 1.6328071942345592,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.6328071942345592,
+     "slidingSpeedAtFirstContact_m_s": 1.126926222928711,
+     "slidingSpeedAtLastContact_m_s": 0.9931354887527898,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.3029627613744384,
+      0.2669944704184344
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-F7",
+   "topic": "G03",
+   "kind": "zero",
+   "purpose": "Chapter pair at rest: the geometry is unchanged and every sliding speed is zero",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "approachLimit_m": 0.012312725159724083,
+     "recessLimit_m": 0.0307818128993102,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": 0.0,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.010248907364513345,
+     "pathOfRecess_m": 0.009032138411142395,
+     "pathOfContact_m": 0.019281045775655738,
+     "arcOfContact_m": 0.020518460344543417,
+     "angleOfApproach1_rad": 0.3029627613744384,
+     "angleOfRecess1_rad": 0.2669944704184344,
+     "angleOfAction1_rad": 0.5699572317928727,
+     "angleOfApproach2_rad": 0.12118510454977537,
+     "angleOfRecess2_rad": 0.10679778816737376,
+     "angleOfAction2_rad": 0.2279828927171491,
+     "contactRatio": 1.6328071942345592,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 2,
+     "shareOfCycleAtMaximum": 0.6328071942345592,
+     "slidingSpeedAtFirstContact_m_s": 0.0,
+     "slidingSpeedAtLastContact_m_s": 0.0,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.3029627613744384,
+      0.2669944704184344
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-L1",
+   "topic": "G03",
+   "kind": "limit",
+   "purpose": "Contact ratio of exactly one: one pair leaves as the next arrives",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 0.5736272103805697,
+    "addendumCoefficient2": 0.5736272103805697,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "limit",
+    "diagnostics": [
+     "contact-ratio-at-limit"
+    ],
+    "outputs": {
+     "approachLimit_m": 0.012312725159724083,
+     "recessLimit_m": 0.0307818128993102,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -31.415926535897935,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.006174869414798757,
+     "pathOfRecess_m": 0.005633656321575432,
+     "pathOfContact_m": 0.01180852573637419,
+     "arcOfContact_m": 0.012566370614359165,
+     "angleOfApproach1_rad": 0.18253218831028278,
+     "angleOfRecess1_rad": 0.1665336620885829,
+     "angleOfAction1_rad": 0.3490658503988657,
+     "angleOfApproach2_rad": 0.07301287532411313,
+     "angleOfRecess2_rad": 0.06661346483543316,
+     "angleOfAction2_rad": 0.13962634015954628,
+     "contactRatio": 0.9999999999999992,
+     "pairsInContactMinimum": 1,
+     "pairsInContactMaximum": 1,
+     "shareOfCycleAtMaximum": 0.0,
+     "slidingSpeedAtFirstContact_m_s": 0.6789623536642829,
+     "slidingSpeedAtLastContact_m_s": 0.6194528659448877,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.18253218831028278,
+      0.1665336620885829
+     ]
+    }
+   },
+   "methods": [
+    "A: closed form with the addendum found by bisection",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-L2",
+   "topic": "G03",
+   "kind": "limit",
+   "purpose": "Contact ratio below one: the geometry is computed and the drive is flagged",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 0.5,
+    "addendumCoefficient2": 0.5,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "discontinuous",
+    "diagnostics": [
+     "contact-ratio-below-one"
+    ],
+    "outputs": {
+     "approachLimit_m": 0.012312725159724083,
+     "recessLimit_m": 0.0307818128993102,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -31.415926535897935,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.0054331012296524595,
+     "pathOfRecess_m": 0.004996324521263676,
+     "pathOfContact_m": 0.010429425750916136,
+     "arcOfContact_m": 0.01109876306381285,
+     "angleOfApproach1_rad": 0.1606051545613248,
+     "angleOfRecess1_rad": 0.14769381943347656,
+     "angleOfAction1_rad": 0.3082989739948014,
+     "angleOfApproach2_rad": 0.06424206182452993,
+     "angleOfRecess2_rad": 0.05907752777339064,
+     "angleOfAction2_rad": 0.12331958959792057,
+     "contactRatio": 0.883211501905782,
+     "pairsInContactMinimum": 0,
+     "pairsInContactMaximum": 1,
+     "shareOfCycleAtMaximum": 0.883211501905782,
+     "slidingSpeedAtFirstContact_m_s": 0.5974006818250044,
+     "slidingSpeedAtLastContact_m_s": 0.5493745743833377,
+     "slidingSpeedAtPitchPoint_m_s": 0.0,
+     "validTurnInterval_rad": [
+      -0.1606051545613248,
+      0.14769381943347656
+     ]
+    }
+   },
+   "methods": [
+    "A: closed forms on G02's line-of-action geometry",
+    "B: numerically solved contact of two involute flanks traced from the driven gear's tip circle to the driver's, with the velocities of the two coincident points",
+    "C: sampled count of tooth pairs in contact over one mesh cycle"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-L3",
+   "topic": "G03",
+   "kind": "limit",
+   "purpose": "Interference on approach: the driven wheel's tip reaches past the driver's interference point",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 12,
+    "z2": 30,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "event-limited",
+    "classification": "interference",
+    "diagnostics": [
+     "interference-on-approach"
+    ],
+    "outputs": {
+     "approachLimit_m": 0.008208483439816047,
+     "recessLimit_m": 0.020521208599540118,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -31.415926535897935,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "pathOfRecess_m": 0.008386069894990359,
+     "pathOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "arcOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "contactRatio": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "angleOfAction1_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "angleOfAction2_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "pairsInContactMinimum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "pairsInContactMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "shareOfCycleAtMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "approachOverrun_m": 0.001554297169231257,
+     "events": [
+      {
+       "type": "interference-point-reached",
+       "end": "approach",
+       "positionAlongLine_m": -0.008208483439816047,
+       "turnFromPitchPoint_rad": -0.36397023426620223
+      }
+     ],
+     "validTurnInterval_rad": [
+      -0.36397023426620223,
+      0.37184454919492277
+     ]
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings compared with rb tan(phi)",
+    "B: tip circles intersected with the line of action as vectors, against the feet of the perpendiculars from the two centres"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G03-L4",
+   "topic": "G03",
+   "kind": "limit",
+   "purpose": "Interference on recess: a 60-tooth driver's tip reaches past the 12-tooth driven gear's interference point",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 60,
+    "z2": 12,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "event-limited",
+    "classification": "interference",
+    "diagnostics": [
+     "interference-on-recess"
+    ],
+    "outputs": {
+     "approachLimit_m": 0.04104241719908019,
+     "recessLimit_m": 0.008208483439816039,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -392.69908169872417,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": 0.008386069894990368,
+     "pathOfRecess_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "pathOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "arcOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "contactRatio": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "angleOfAction1_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "angleOfAction2_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "pairsInContactMinimum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "pairsInContactMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "shareOfCycleAtMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "recessOverrun_m": 0.0023289404770218906,
+     "events": [
+      {
+       "type": "interference-point-reached",
+       "end": "recess",
+       "positionAlongLine_m": 0.008208483439816039,
+       "turnFromPitchPoint_rad": 0.07279404685324037
+      }
+     ],
+     "validTurnInterval_rad": [
+      -0.07436890983898463,
+      0.07279404685324037
+     ]
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings compared with rb tan(phi)",
+    "B: tip circles intersected with the line of action as vectors, against the feet of the perpendiculars from the two centres"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G03-L5",
+   "topic": "G03",
+   "kind": "limit",
+   "purpose": "Interference at both ends: two 12-tooth gears",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 12,
+    "z2": 12,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "event-limited",
+    "classification": "interference",
+    "diagnostics": [
+     "interference-on-approach",
+     "interference-on-recess"
+    ],
+    "outputs": {
+     "approachLimit_m": 0.008208483439816047,
+     "recessLimit_m": 0.008208483439816047,
+     "basePitch_m": 0.011808525736374198,
+     "omega2_rad_s": -78.53981633974483,
+     "drivingSense": 1,
+     "lineOfActionDirection": [
+      0.3420201433256687,
+      0.9396926207859084
+     ],
+     "pathOfApproach_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach"
+     },
+     "pathOfRecess_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-recess"
+     },
+     "pathOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "arcOfContact_m": {
+      "valueSI": null,
+      "unitSI": "m",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "contactRatio": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "angleOfAction1_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "angleOfAction2_rad": {
+      "valueSI": null,
+      "unitSI": "rad",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "pairsInContactMinimum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "pairsInContactMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "shareOfCycleAtMaximum": {
+      "valueSI": null,
+      "unitSI": "1",
+      "status": "unsupported",
+      "reason": "interference-on-approach and interference-on-recess"
+     },
+     "approachOverrun_m": 0.00017758645517431185,
+     "recessOverrun_m": 0.00017758645517431185,
+     "events": [
+      {
+       "type": "interference-point-reached",
+       "end": "approach",
+       "positionAlongLine_m": -0.008208483439816047,
+       "turnFromPitchPoint_rad": -0.36397023426620223
+      },
+      {
+       "type": "interference-point-reached",
+       "end": "recess",
+       "positionAlongLine_m": 0.008208483439816047,
+       "turnFromPitchPoint_rad": 0.36397023426620223
+      }
+     ],
+     "validTurnInterval_rad": [
+      -0.36397023426620223,
+      0.36397023426620223
+     ]
+    }
+   },
+   "methods": [
+    "A: closed-form tip crossings compared with rb tan(phi)",
+    "B: tip circles intersected with the line of action as vectors, against the feet of the perpendiculars from the two centres"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G03-Q1",
+   "topic": "G03",
+   "kind": "query",
+   "purpose": "Query: chapter pair half-way through approach",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483,
+    "query": {
+     "turnFromPitchPoint_rad": -0.1514813806872192
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": -0.005124453682256672,
+     "contactPoint_m": [
+      0.034247333617128825,
+      -0.004815411310775771
+     ],
+     "slidingSpeed_m_s": 0.5634631114643555,
+     "pairsInContact": 2,
+     "driverAngle_rad": -0.1514813806872192,
+     "drivenAngle_rad": 0.06059255227488768
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action, sliding |w1 - w2| |s|, pairs counted one base pitch apart",
+    "B: Newton solution of the two flanks at that angle, velocities of the two coincident points, and neighbouring pairs tested against the two tip circles"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-Q2",
+   "topic": "G03",
+   "kind": "query",
+   "purpose": "Query: chapter pair half-way through recess",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483,
+    "query": {
+     "turnFromPitchPoint_rad": 0.1334972352092172
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": 0.004516069205571197,
+     "contactPoint_m": [
+      0.0375445866369581,
+      0.004243716907433734
+     ],
+     "slidingSpeed_m_s": 0.4965677443763949,
+     "pairsInContact": 2,
+     "driverAngle_rad": 0.1334972352092172,
+     "drivenAngle_rad": -0.05339889408368688
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action, sliding |w1 - w2| |s|, pairs counted one base pitch apart",
+    "B: Newton solution of the two flanks at that angle, velocities of the two coincident points, and neighbouring pairs tested against the two tip circles"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-Q3",
+   "topic": "G03",
+   "kind": "query",
+   "purpose": "Query: the contact-ratio-above-2 pair at pitch-point contact (three pairs touching)",
+   "inputs": {
+    "module_m": 0.002,
+    "z1": 40,
+    "z2": 80,
+    "pressureAngle_rad": 0.2530727415391778,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 94.24777960769379,
+    "query": {
+     "turnFromPitchPoint_rad": 0.0
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": 0.0,
+     "contactPoint_m": [
+      0.04,
+      0.0
+     ],
+     "slidingSpeed_m_s": 0.0,
+     "pairsInContact": 3,
+     "driverAngle_rad": 0.0,
+     "drivenAngle_rad": 0.0
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action, sliding |w1 - w2| |s|, pairs counted one base pitch apart",
+    "B: Newton solution of the two flanks at that angle, velocities of the two coincident points, and neighbouring pairs tested against the two tip circles"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-Q4",
+   "topic": "G03",
+   "kind": "query",
+   "purpose": "Query: chapter pair, driver clockwise, half-way through recess",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": -78.53981633974483,
+    "query": {
+     "turnFromPitchPoint_rad": 0.1334972352092172
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "positionAlongLine_m": 0.004516069205571197,
+     "contactPoint_m": [
+      0.0375445866369581,
+      -0.004243716907433734
+     ],
+     "slidingSpeed_m_s": 0.4965677443763949,
+     "pairsInContact": 2,
+     "driverAngle_rad": -0.1334972352092172,
+     "drivenAngle_rad": 0.05339889408368688
+    }
+   },
+   "methods": [
+    "A: contact at P + rb1 turn along the line of action, sliding |w1 - w2| |s|, pairs counted one base pitch apart",
+    "B: Newton solution of the two flanks at that angle, velocities of the two coincident points, and neighbouring pairs tested against the two tip circles"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-09
+  },
+  {
+   "id": "G03-Q5",
+   "topic": "G03",
+   "kind": "query",
+   "purpose": "Query beyond last contact",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483,
+    "query": {
+     "turnFromPitchPoint_rad": 0.3490658503988659
+    }
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "pair-not-in-contact"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: turn compared with the closed-form interval",
+    "B: turn compared with the traced last contact"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G03-I1",
+   "topic": "G03",
+   "kind": "invalid",
+   "purpose": "Zero addendum",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": 0.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "addendum-not-positive"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G03-I2",
+   "topic": "G03",
+   "kind": "invalid",
+   "purpose": "Negative addendum",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.3490658503988659,
+    "addendumCoefficient1": -0.5,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "addendum-not-positive"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G03-I3",
+   "topic": "G03",
+   "kind": "invalid",
+   "purpose": "Pressure angle outside the model domain",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "pressureAngle_rad": 0.0,
+    "addendumCoefficient1": 1.0,
+    "addendumCoefficient2": 1.0,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "pressure-angle-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G03-F0",
+   "topic": "G03",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check of the G03 starter specification",
+   "inputs": {
+    "pathOfContact_m": 0.012,
+    "basePitch_m": 0.008
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "continuous",
+    "diagnostics": [],
+    "outputs": {
+     "contactRatio": 1.5,
+     "slidingSpeedAtPitchPoint_m_s": 0.0
+    }
+   },
+   "methods": [
+    "A: quotient"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": 1e-12
+  }
+ ]
+}
