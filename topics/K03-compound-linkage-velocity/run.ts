@@ -14,19 +14,21 @@ export const shaperVelocityRun = defineSweptRun({
   topicId: metadata.id,
   modelId: 'shaper-velocity',
   modelVersion: metadata.modelApiVersion,
+  upstream: metadata.modelDependencies,
   conventionId: 'K-xy-ccw-v1',
   parameters: {
-    centreDistanceM: { label: 'distance from the lever pivot to the crank centre', unitSI: 'm' },
-    crankM: { label: 'crank radius', unitSI: 'm' },
-    leverM: { label: 'distance from the lever pivot to the rod pin', unitSI: 'm' },
-    rodM: { label: 'rod length', unitSI: 'm' },
+    centreDistanceM: { label: 'distance from the lever pivot to the crank centre', unitSI: 'm', inMillimetres: true },
+    crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
+    leverM: { label: 'distance from the lever pivot to the rod pin', unitSI: 'm', inMillimetres: true },
+    rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
     omegaRadS: { label: 'crank speed, counter-clockwise', unitSI: 'rad/s' },
   },
   // Topic SSOT 2.1, Method: closed form; the greatest speeds from a grid, then golden section.
   solver: {
     method: { label: 'method', unitSI: '', value: 'closed form' },
-    peakGrid: { label: 'crank positions in the search for a greatest speed', unitSI: '1', value: 3600 },
-    peakIterations: { label: 'refinement steps at most', unitSI: '1', value: 200 },
+    peakGrid: { label: 'crank positions per turn in the search for a greatest speed', unitSI: '1', value: 3600 },
+    peakIterations: { label: 'golden-section refinement steps at most', unitSI: '1', value: 200 },
+    peakTolerance: { label: 'width of the interval at which refinement stops', unitSI: 'rad', value: 1e-14 },
   },
   coordinate: crankAngle,
   // A reversed crank is refused as the model refuses it today (K03-F19 is open).

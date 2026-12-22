@@ -43,7 +43,7 @@ const frame=(t:number)=>({parts:[],handle:[0,0],pivot:[0,0],cursor:360*t/3,coord
 const place={label:'crank angle',unitSI:'rad',minSI:0,maxSI:1} as const;
 const typed=defineSweptRun({topicId:'K99',modelId:'typed',modelVersion:'0.1.0',conventionId:'K-xy-ccw-v1',
   parameters:{gapM:{label:'gap',unitSI:'m'}},solver:{method:{label:'method',unitSI:'',value:'=typed'},grid:{label:'grid',unitSI:'1',value:9}},
-  coordinate:place,refuse:()=>null,solve:()=>wholeRange(place,false),at:()=>({status:'valid',data:{},diagnostics:[]})});
+  coordinate:place,upstream:[],refuse:()=>null,solve:()=>wholeRange(place,false),at:()=>({status:'valid',data:{},diagnostics:[]})});
 const source=typed.source({gapM:0.1}),run=await source.capture(),runId=run.runId;
 const spec={id:'K99',run:source,results:[{name:'peak',valueSI:2/3,unitSI:'m/s'}],badge:'Crank 2.0 rad/s',cards:['Wider gap'],cases:['First','Second'],frame} as unknown as Spec;
 const topic={id:'K99',modelApiVersion:'0.1.0',contentVersion:'0.3.0'};
@@ -150,6 +150,24 @@ it('marks a value that is not finite invalid with its reason in both files',()=>
   expect(out.invalidSamples).toBe(1);expect(out.csv).not.toMatch(/NaN/);
 });
 
+it('gives each value that is not finite its own reason in its own CSV cell',()=>{
+  const two=(t:number)=>[{name:'one',valueSI:t===0.5?Number.NaN:1,unitSI:'m'},{name:'two',valueSI:t===0.5?Infinity:2,unitSI:'s'},{name:'three',valueSI:3,unitSI:'1'}];
+  const out=benchExport({...spec,frame:(t:number)=>({...frame(t),quantities:two(t)})} as unknown as Spec,0,'',topic,build,stamp,run),rows=readCsv(out.csv);
+  const why='invalid: not a finite number at this position';
+  for(const row of rows)expect([row['value: one (m)'],row['value: two (s)'],row['value: three (1)'],row.validity]).toEqual(row.sample===50?[why,why,3,'invalid']:[1,2,3,'valid']);
+  expect(JSON.parse(out.json).samples[50].quantities.map((q:{validity:string})=>q.validity)).toEqual(['invalid','invalid','valid']);
+});
+
+it('refuses a case result that is not finite and tells the learner which one, in both formats',async()=>{
+  vi.stubGlobal('__TOMM_BUILD_INFO__',build);
+  for(const valueSI of [Number.NaN,Infinity,-Infinity])for(const format of ['csv','json']){
+    const s={...spec,results:[{name:'peak',valueSI:1,unitSI:'m/s'},{name:'greatest speed',valueSI,unitSI:'m/s'}]} as Spec;
+    expect(()=>benchExport(s,0,'',topic,build,stamp,run)).toThrow();
+    expect(await saveBench(s,0,'',topic,format,ref())).toBe('The file could not be made: this case has no number for the greatest speed. Your observation is still here.');
+  }
+  expect(download).not.toHaveBeenCalled();
+});
+
 /** A strict reader of the files the shared csv() writes: quoted text, plain numbers. */
 function readCsv(text:string):Record<string,string|number>[]{
   const rows:(string|number)[][]=[[]];let i=1;
@@ -177,7 +195,7 @@ const adapter=(a:unknown):Adapter=>{
 const size=(v:unknown)=>Math.hypot(...(v as [number,number]));
 const first=(v:unknown)=>(v as [number,number])[0];
 /** Each reading value as the run's own output, where the topic's own run holds it. */
-interface Case{id:string;make:MakeSpec;meta:{id:string;modelApiVersion:string;contentVersion:string};adapter:(choice:number)=>Adapter;outputs:(d:Record<string,unknown>,p:Params,choice:number)=>(number|null)[]}
+interface Case{id:string;make:MakeSpec;/** the run of another topic that owns some of the numbers */owner?:(p:Params)=>{adapter:Adapter;input:Params};meta:{id:string;modelApiVersion:string;contentVersion:string};adapter:(choice:number)=>Adapter;outputs:(d:Record<string,unknown>,p:Params,choice:number,owned:Record<string,unknown>,x:number|null)=>number[]}
 const CASES:Case[]=[
   {id:'K01',make:k01,meta:k01Meta,adapter:()=>adapter(fourBarVelocityRun),outputs:d=>[size(d.vA),size(d.vB)]},
   {id:'K02',make:k02,meta:k02Meta,adapter:()=>adapter(sliderCrankVelocityRun),outputs:(d,p)=>[Math.abs(first(d.vB)),(d.xMm as number)/1000,(Math.round(p.rodM!*1000)+40-(d.xMm as number))/1000]},
@@ -187,10 +205,12 @@ const CASES:Case[]=[
     return c===1?[(d.I13 as [number,number])[1]/1000,n('distA')/1000,n('omega3'),n('pistonSpeed')]:c===2?[n('d12')/1000,n('d14')/1000,n('ratio'),n('omega4')]:[at('contact'),n('centre'),at('side'),at('top'),n('omega')];
   }},
   // the speed of B comes from K01, the declared owner of the velocities
-  {id:'K05',make:k05,meta:k05Meta,adapter:()=>adapter(fourBarAccelerationRun),outputs:d=>[null,size(d.aB)]},
+  {id:'K05',make:k05,meta:k05Meta,adapter:()=>adapter(fourBarAccelerationRun),
+    owner:p=>({adapter:adapter(fourBarVelocityRun),input:{crankM:p.crankM!,couplerM:p.couplerM!,rockerM:p.rockerM!,frameM:p.frameM!,branch:p.branch!,omega2RadS:p.omega2RadS!,couplerFraction:0.5}}),outputs:(d,_p,_c,k01Run)=>[size(k01Run.vB),size(d.aB)]},
   // the velocity comes from K02, the declared owner of the velocities
-  {id:'K06',make:k06,meta:k06Meta,adapter:()=>adapter(sliderCrankAccelerationRun),outputs:d=>[null,first(d.aB),(d.xMm as number)/1000]},
-  {id:'K07',make:k07,meta:k07Meta,adapter:()=>adapter(armRun),outputs:d=>[d.coriolis as number,d.towardPivot as number,null]},
+  {id:'K06',make:k06,meta:k06Meta,adapter:()=>adapter(sliderCrankAccelerationRun),
+    owner:p=>({adapter:adapter(sliderCrankVelocityRun),input:{crankM:p.crankM!,rodM:p.rodM!,omegaRadS:p.omegaRadS!}}),outputs:(d,_p,_c,k02Run)=>[first(k02Run.vB),first(d.aB),(d.xMm as number)/1000]},
+  {id:'K07',make:k07,meta:k07Meta,adapter:()=>adapter(armRun),outputs:(d,_p,_c,_o,rho)=>[d.coriolis as number,d.towardPivot as number,rho!]},
 ];
 const PER:Record<string,[string,number]>={'m/s':['m/s',1],'m/s²':['m/s²',1],'rad/s':['rad/s',1],mm:['m',1000],'°':['rad',180/Math.PI],s:['s',1]};
 /** Every number with a unit in a sentence must be the rounding of one of the full-precision values. */
@@ -240,7 +260,7 @@ it('covers every topic that has a bench',()=>{
   expect(CASES.map(c=>c.id)).toEqual(benches.sort());
 });
 
-describe.each(CASES)('$id bench export',({make,meta,adapter:of,outputs})=>{
+describe.each(CASES)('$id bench export',({make,meta,adapter:of,owner,outputs})=>{
   const versions={id:meta.id,modelApiVersion:meta.modelApiVersion,contentVersion:meta.contentVersion};
   it.each([0,1,2,3])('case %i: both files give back the inputs, solver settings, run ID and full-precision values, and the inputs give the same run ID',async choice=>{
     const s=make(choice),captured=await s.run.capture(),out=benchExport(s,choice,'What I saw.',versions,build,stamp,captured);
@@ -258,6 +278,7 @@ describe.each(CASES)('$id bench export',({make,meta,adapter:of,outputs})=>{
     expect(await snapshotIdentity(snapshot)).toBe(record.runId);
     const again=await a.run(record.inputSI);
     expect(again.runId).toBe(record.runId);expect(again.input).toEqual(snapshot);
+    const owns=owner?.(record.inputSI),ownerRun=owns&&await owns.adapter.run(owns.input);
     // CSV: the same inputs and settings, from the headers and their units
     const row0=rows[0]!,named=(p:string,k:string,f:{label:string;unitSI:string})=>row0[p+': '+f.label+(f.unitSI?` (${f.unitSI})`:'')]??`missing ${k}`;
     const fromCsv=Object.fromEntries(Object.entries(record.inputFields).map(([k,f])=>[k,named('input',k,f as {label:string;unitSI:string})]));
@@ -285,7 +306,9 @@ describe.each(CASES)('$id bench export',({make,meta,adapter:of,outputs})=>{
       const {runCoordinate}=record.sampling;
       if(runCoordinate)expect(row[`coordinate: ${runCoordinate.label} (${runCoordinate.unitSI})`]).toBe(sample.coordinateSI);
       else{expect(s.run.coordinate).toBeNull();expect(record.sampling.runCoordinateReason).toMatch(/no coordinate/);expect(Object.keys(row).some(k=>k.startsWith('coordinate: '))).toBe(false);}
-      for(const [k,value] of outputs(a.at(again,sample.coordinateSI),record.inputSI,choice).entries())if(value!==null)expect(sample.quantities[k].valueSI,`${f.quantities[k]!.name} at ${i}`).toBe(zero(value));
+      const values=outputs(a.at(again,sample.coordinateSI),record.inputSI,choice,owns?owns.adapter.at(ownerRun!,sample.coordinateSI):{},sample.coordinateSI);
+      expect(values).toHaveLength(sample.quantities.length);
+      for(const [k,value] of values.entries())expect(sample.quantities[k].valueSI,`${f.quantities[k]!.name} at ${i}`).toBe(zero(value));
     }
   });
   it('gives each case with its own inputs its own run ID',async()=>{

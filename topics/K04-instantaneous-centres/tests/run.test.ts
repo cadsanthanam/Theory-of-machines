@@ -47,31 +47,33 @@ describe('K04 centre at infinity', () => {
       expect(q.status).toBe('valid');
       expect(q.data).toMatchObject({ status: 'at-infinity', omega3: 0 });
       expect(q.data).not.toHaveProperty('I13');
-      expect(codes(q)).toEqual([['centre-at-infinity', 'I13']]);
+      expect(q.diagnostics).toEqual([{ code: 'centre-at-infinity', message: 'The two lines never cross: the rod is not turning at this instant.', fields: ['I13', 'distA'] }]);
     }
     expect(engineCentresRun.model.query(run, 60 * DEG).diagnostics).toEqual([]);
   });
   // One step of topic SSOT 2.1 is 1 degree. Four-bar 60/100/70/120: the coupler AB is level where cos(theta) = -0.375 (A and B at one height).
   const LEVEL = Math.acos(-0.375), LINKS: Lengths = [60, 100, 70, 120];
+  // Preset 30/60/70/80: with the rocker parallel to the crank, |AB| = 60 gives (80 + 40 cos(theta))^2 + (40 sin(theta))^2 = 60^2, so cos(theta) = -0.6875.
+  const PRESET: Lengths = [30, 60, 70, 80], SIDE_BY_SIDE = Math.acos(-0.6875);
   const POSES = [
-    { name: 'engine at 90 degrees', theta: 90 * DEG, centre: 'I13', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
-    { name: 'engine at 270 degrees', theta: 270 * DEG, centre: 'I13', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
-    { name: 'four-bar with the coupler level', theta: LEVEL, centre: 'I24', run: () => fourBarCentresRun.run(fourBar(LINKS, 10)), at: fourBarCentresRun.model.query, direct: (t: number) => fourBarCentres(LINKS, t, 10) },
+    { name: 'engine at 90 degrees', theta: 90 * DEG, omitted: ['I13', 'distA'], status: 'at-infinity', says: 'The two lines never cross: the rod is not turning at this instant.', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
+    { name: 'engine at 270 degrees', theta: 270 * DEG, omitted: ['I13', 'distA'], status: 'at-infinity', says: 'The two lines never cross: the rod is not turning at this instant.', run: () => engineCentresRun.run(engine(40, 140, 100)), at: engineCentresRun.model.query, direct: (t: number) => engineCentres(40, 140, t, 100) },
+    { name: 'four-bar with the coupler level', theta: LEVEL, omitted: ['I24', 'd12', 'd14'], status: 'at-infinity', says: 'The coupler is parallel to the frame: the crank and the rocker turn at the same speed.', run: () => fourBarCentresRun.run(fourBar(LINKS, 10)), at: fourBarCentresRun.model.query, direct: (t: number) => fourBarCentres(LINKS, t, 10) },
+    { name: 'four-bar with the crank and rocker parallel', theta: SIDE_BY_SIDE, omitted: ['I13', 'omega3'], status: 'valid', says: 'The crank and the rocker are parallel: the coupler is not turning at this instant.', run: () => fourBarCentresRun.run(fourBar(PRESET, 10)), at: fourBarCentresRun.model.query, direct: (t: number) => fourBarCentres(PRESET, t, 10) },
   ] as const;
-  it.each(POSES)('$name: the centre is absent and named there, and present without a diagnostic one step either side', async (pose) => {
+  it.each(POSES)('$name: every output left out is named there, and is present without a diagnostic one step either side', async (pose) => {
     const run = await pose.run(), at = pose.at as (r: unknown, t: number) => ReturnType<typeof engineCentresRun.model.query>;
     const q = at(run, pose.theta);
     expect(q.status).toBe('valid');
     expect(q.data).toEqual(pose.direct(pose.theta));
-    expect(q.data!.status).toBe('at-infinity');
-    expect(Object.keys(q.data!)).not.toContain(pose.centre);
-    expect(codes(q)).toEqual([['centre-at-infinity', pose.centre]]);
-    expect(q.diagnostics[0]!.message).toMatch(/turn/);
+    expect(q.data!.status).toBe(pose.status);
+    expect(q.diagnostics).toEqual([{ code: 'centre-at-infinity', message: pose.says, fields: [...pose.omitted] }]);
     expect(JSON.stringify(q)).not.toContain('null');
     for (const step of [-DEG, DEG]) {
       const near = at(run, pose.theta + step);
       expect(near).toEqual({ status: 'valid', data: pose.direct(pose.theta + step), diagnostics: [] });
-      expect(Object.keys(near.data!)).toContain(pose.centre);
+      // what the model gives here and not at the instant itself is exactly what the diagnostic names
+      expect(Object.keys(near.data!).filter((k) => !(k in q.data!)).sort()).toEqual([...pose.omitted].sort());
     }
   });
   it('a diagnostic is there exactly when the model leaves a centre out', async () => {
@@ -81,7 +83,8 @@ describe('K04 centre at infinity', () => {
       for (const theta of STEPS) {
         const q = fourBarCentresRun.model.query(run, theta);
         if (q.status !== 'valid') continue;
-        const expected = (['I13', 'I24'] as const).filter((k) => q.data![k] === undefined).map((k) => ['centre-at-infinity', k]);
+        const expected = ([['I13', 'omega3'], ['I24', 'd12', 'd14']] as const).filter(([k]) => q.data![k] === undefined).map((keys) => ['centre-at-infinity', ...keys]);
+        for (const [, ...keys] of expected) for (const k of keys) expect(q.data).not.toHaveProperty(k);
         expect(codes(q)).toEqual(expected);
         missing += expected.length;
       }
@@ -115,7 +118,7 @@ describe('K04 statuses', () => {
 });
 
 type Input = Record<string, number>;
-interface Adapter { run(p: Input): Promise<Run<Input, unknown>>; snapshot(p: Input): Snapshot<Input>; model: typeof wheelRun.model }
+interface Adapter { run(p: Input): Promise<Run<Input, unknown>>; snapshot(p: Input): Snapshot<Input>; source: typeof wheelRun.source extends (p: never) => infer S ? (p: Input) => S : never; model: typeof wheelRun.model }
 const common = (a: unknown) => a as Adapter;
 const ADAPTERS: { name: string; adapter: Adapter; modelId: string; input: Input; changed: Input; refused: Input[] }[] = [
   { name: 'wheel', adapter: common(wheelRun), modelId: 'rolling-wheel-centre', input: { radiusM: 0.1, centreSpeedMS: 1 }, changed: { radiusM: 0.11, centreSpeedMS: 2 },
@@ -140,8 +143,10 @@ describe.each(ADAPTERS)('K04 $name run identity and refusals', ({ adapter, model
     expect(Object.keys(changed).sort()).toEqual(Object.keys(input).sort());
     expect(seen.size).toBe(1 + Object.keys(input).length);
   });
-  it('the run ID changes with every solver setting, and another setting, model or version is refused', async () => {
+  it('hashes every declared solver setting, and refuses any other setting, model or version', async () => {
     const snapshot = adapter.snapshot(input), id = (await adapter.run(input)).runId;
+    expect(snapshot.solverConfig).toEqual(Object.fromEntries(Object.entries(adapter.source(input).solver).map(([k, s]) => [k, s.value])));
+    expect(id).toBe(await snapshotIdentity(snapshot));
     for (const key of [...Object.keys(snapshot.solverConfig), 'extra']) {
       const other = { ...snapshot, solverConfig: { ...snapshot.solverConfig, [key]: 7 } };
       expect(await snapshotIdentity(other)).not.toBe(id);

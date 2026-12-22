@@ -12,10 +12,11 @@ export const sliderCrankAccelerationRun = defineSweptRun({
   topicId: metadata.id,
   modelId: 'slider-crank-acceleration',
   modelVersion: metadata.modelApiVersion,
+  upstream: metadata.modelDependencies,
   conventionId: 'K-xy-ccw-v1',
   parameters: {
-    crankM: { label: 'crank radius', unitSI: 'm' },
-    rodM: { label: 'rod length', unitSI: 'm' },
+    crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
+    rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
     omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
     alphaRadS2: { label: 'crank angular acceleration, counter-clockwise positive', unitSI: 'rad/s²' },
   },

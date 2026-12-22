@@ -11,17 +11,20 @@ export const sliderCrankVelocityRun = defineSweptRun({
   topicId: metadata.id,
   modelId: 'slider-crank-velocity',
   modelVersion: metadata.modelApiVersion,
+  upstream: metadata.modelDependencies,
   conventionId: 'K-xy-ccw-v1',
   parameters: {
-    crankM: { label: 'crank radius', unitSI: 'm' },
-    rodM: { label: 'rod length', unitSI: 'm' },
+    crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
+    rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
     omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
   },
-  // Topic SSOT 2.1, Method: closed form; the greatest speed from a grid, then golden section.
+  // Topic SSOT 2.1, Method: closed form; the greatest speed from a grid, then golden section, then stationaryAngle.
   solver: {
     method: { label: 'method', unitSI: '', value: 'closed form' },
-    peakGrid: { label: 'crank positions in the search for a greatest speed', unitSI: '1', value: 3600 },
-    peakIterations: { label: 'refinement steps at most', unitSI: '1', value: 200 },
+    peakGrid: { label: 'crank positions per turn in the search for a greatest speed', unitSI: '1', value: 3600 },
+    peakIterations: { label: 'golden-section refinement steps at most', unitSI: '1', value: 200 },
+    peakTolerance: { label: 'width of the interval at which refinement stops', unitSI: 'rad', value: 1e-14 },
+    peakAngle: { label: 'angle of the greatest speed', unitSI: '', value: 'analytic stationary angle, when it lies in the best grid step' },
   },
   coordinate: crankAngle,
   // At crank angle 0 only the lengths or the speed can be refused. The model's l <= r answer stays 'invalid-input' (K02-F21, K02-F22 are open).
