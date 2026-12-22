@@ -19,16 +19,19 @@ const branchOf = (p: FourBarVelocityInput) => p.branch as 1 | -1;
 const SQUARE = { O2: [0, 0], A: [0, 1], B: [1, 1], O4: [1, 0] } as const;
 const crankAngle = { label: 'crank angle', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI } as const;
 
+/** The bench hands this grid to the model's search; the model's own default is the same (tests/run.test.ts). */
+export const PEAK_GRID = 3600;
 export const fourBarVelocityRun = defineSweptRun({
   topicId: metadata.id,
   modelId: 'four-bar-velocity',
   modelVersion: metadata.modelApiVersion,
+  upstream: metadata.modelDependencies,
   conventionId: 'K-xy-ccw-v1',
   parameters: {
-    crankM: { label: 'crank length', unitSI: 'm' },
-    couplerM: { label: 'coupler length', unitSI: 'm' },
-    rockerM: { label: 'rocker length', unitSI: 'm' },
-    frameM: { label: 'frame length', unitSI: 'm' },
+    crankM: { label: 'crank length', unitSI: 'm', inMillimetres: true },
+    couplerM: { label: 'coupler length', unitSI: 'm', inMillimetres: true },
+    rockerM: { label: 'rocker length', unitSI: 'm', inMillimetres: true },
+    frameM: { label: 'frame length', unitSI: 'm', inMillimetres: true },
     branch: { label: 'assembly, +1 open or -1 crossed', unitSI: '1' },
     omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
     couplerFraction: { label: 'place of the coupler point from A', unitSI: '1' },
@@ -37,8 +40,8 @@ export const fourBarVelocityRun = defineSweptRun({
   solver: {
     method: { label: 'method', unitSI: '', value: 'closed form, 2 x 2 linear solve' },
     singularRelative: { label: 'relative determinant taken as singular', unitSI: '1', value: SINGULAR_RELATIVE },
-    peakGrid: { label: 'crank positions in the search for a greatest speed', unitSI: '1', value: 3600 },
-    peakIterations: { label: 'refinement steps at most', unitSI: '1', value: 200 },
+    peakGrid: { label: 'crank positions per turn in the search for a greatest speed', unitSI: '1', value: PEAK_GRID },
+    peakIterations: { label: 'golden-section refinement steps', unitSI: '1', value: 200 },
   },
   coordinate: crankAngle,
   refuse: (p: FourBarVelocityInput) =>

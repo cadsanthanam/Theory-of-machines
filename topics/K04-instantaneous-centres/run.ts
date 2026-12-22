@@ -8,6 +8,7 @@ import type { CentreStatus } from './model';
 import { metadata } from './topic';
 
 const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, conventionId: 'K-xy-ccw-v1' } as const;
+const from = (owner: string) => metadata.modelDependencies.filter((d) => d.topicId === owner);
 const closedForm = { label: 'method', unitSI: '', value: 'closed form' } as const;
 // The value `meet` holds in the K04 model: two lines closer to parallel than this have no crossing.
 const parallelRelative = { label: 'relative cross product taken as parallel lines', unitSI: '1', value: 1e-9 } as const;
@@ -17,7 +18,8 @@ const crankAngle = { label: 'crank angle', unitSI: 'rad', minSI: 0, maxSI: 2 * M
 export const ROD_NOT_TURNING = 'The two lines never cross: the rod is not turning at this instant.';
 export const COUPLER_NOT_TURNING = 'The crank and the rocker are parallel: the coupler is not turning at this instant.';
 export const SAME_SPEED = 'The coupler is parallel to the frame: the crank and the rocker turn at the same speed.';
-const atInfinity = (centre: string, message: string): Diagnostic => ({ code: 'centre-at-infinity', message, fields: [centre] });
+/** `fields` names the centre first, then every other output the model leaves out with it. */
+const atInfinity = (message: string, ...fields: string[]): Diagnostic => ({ code: 'centre-at-infinity', message, fields });
 /**
  * Master S2 has no status for a centre at infinity. DRAFT reading, awaiting the owner (topic SSOT 6): it is a correct answer, so the
  * outcome is valid, the centre stays omitted as the model omits it, and a diagnostic names it. The model's own `status` is passed on
@@ -34,6 +36,8 @@ export type WheelInput = Readonly<{ radiusM: number; centreSpeedMS: number }>;
 export const wheelRun = defineStaticRun({
   ...shared,
   modelId: 'rolling-wheel-centre',
+  // wheelAt calls no other topic's model.
+  upstream: [],
   parameters: {
     radiusM: { label: 'wheel radius', unitSI: 'm' },
     centreSpeedMS: { label: 'speed of the wheel centre', unitSI: 'm/s' },
@@ -59,9 +63,10 @@ const engineAt = (p: EngineInput, theta: number) => engineCentres(millimetres(p.
 export const engineCentresRun = defineSweptRun({
   ...shared,
   modelId: 'slider-crank-centres',
+  upstream: from('M04'),
   parameters: {
-    crankM: { label: 'crank radius', unitSI: 'm' },
-    rodM: { label: 'rod length', unitSI: 'm' },
+    crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
+    rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
     omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
   },
   solver: { method: closedForm, parallelRelative },
@@ -76,7 +81,7 @@ export const engineCentresRun = defineSweptRun({
     const c = engineAt(p, theta);
     return outcomeOfCentres(
       c,
-      c.I13 ? [] : [atInfinity('I13', ROD_NOT_TURNING)],
+      c.I13 ? [] : [atInfinity(ROD_NOT_TURNING, 'I13', 'distA')],
       { infeasible: 'The rod cannot reach the stroke line at this crank angle.' },
     );
   },
@@ -88,11 +93,12 @@ const lengths = (p: FourBarCentresInput) =>
 export const fourBarCentresRun = defineSweptRun({
   ...shared,
   modelId: 'four-bar-centres',
+  upstream: from('M03'),
   parameters: {
-    crankM: { label: 'crank length', unitSI: 'm' },
-    couplerM: { label: 'coupler length', unitSI: 'm' },
-    rockerM: { label: 'rocker length', unitSI: 'm' },
-    frameM: { label: 'frame length', unitSI: 'm' },
+    crankM: { label: 'crank length', unitSI: 'm', inMillimetres: true },
+    couplerM: { label: 'coupler length', unitSI: 'm', inMillimetres: true },
+    rockerM: { label: 'rocker length', unitSI: 'm', inMillimetres: true },
+    frameM: { label: 'frame length', unitSI: 'm', inMillimetres: true },
     omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
   },
   // The assembly is not a parameter: fourBarCentres always takes the open one.
@@ -115,8 +121,8 @@ export const fourBarCentresRun = defineSweptRun({
     return outcomeOfCentres(
       c,
       [
-        ...(c.I13 ? [] : [atInfinity('I13', COUPLER_NOT_TURNING)]),
-        ...(c.I24 === undefined ? [atInfinity('I24', SAME_SPEED)] : []),
+        ...(c.I13 ? [] : [atInfinity(COUPLER_NOT_TURNING, 'I13', 'omega3')]),
+        ...(c.I24 === undefined ? [atInfinity(SAME_SPEED, 'I24', 'd12', 'd14')] : []),
       ],
       { infeasible: 'The links cannot reach this crank angle.' },
     );

@@ -53,9 +53,10 @@ describe('K02 run identity', () => {
     expect(Object.keys(CHANGED).sort()).toEqual(Object.keys(INPUT).sort());
     expect(seen.size).toBe(1 + Object.keys(INPUT).length);
   });
-  it('changes with every solver setting, and a setting this model version does not have is refused', async () => {
+  it('hashes every declared solver setting, and refuses any other value or setting', async () => {
     const input = sliderCrankVelocityRun.snapshot(INPUT), id = (await sliderCrankVelocityRun.run(INPUT)).runId;
-    expect(Object.keys(input.solverConfig).length).toBeGreaterThan(0);
+    expect(input.solverConfig).toEqual(Object.fromEntries(Object.entries(sliderCrankVelocityRun.source(INPUT).solver).map(([k, s]) => [k, s.value])));
+    expect(id).toBe(await snapshotIdentity(input));
     for (const key of [...Object.keys(input.solverConfig), 'extra']) {
       const other = { ...input, solverConfig: { ...input.solverConfig, [key]: 7 } };
       expect(await snapshotIdentity(other)).not.toBe(id);

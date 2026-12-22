@@ -96,8 +96,11 @@ const fullPrecision = (q: Quantity) =>
     : Number.isFinite(q.valueSI)
     ? { name: q.name, valueSI: q.valueSI, unitSI: q.unitSI, validity: 'valid' as const }
     : { name: q.name, valueSI: null, unitSI: q.unitSI, validity: 'invalid' as const, reason: notFinite };
-/** The CSV cell: the number, or for a quantity that does not apply its reason in words, so it cannot be read as zero. */
-const cell = (q: ReturnType<typeof fullPrecision>) => (q.validity === 'not-applicable' ? 'not applicable: ' + q.reason : (q.valueSI ?? ''));
+/** The CSV cell: the number, or the reason there is none in words, so it cannot be read as zero. */
+const cell = (q: ReturnType<typeof fullPrecision>): string | number =>
+  q.validity === 'valid' ? q.valueSI! : (q.validity === 'not-applicable' ? 'not applicable: ' : 'invalid: ') + q.reason;
+/** A refusal whose sentence the learner sees. */
+class ExportRefusal extends Error {}
 const supplied = (value: unknown): string | number => {
   if (typeof value !== 'number' && typeof value !== 'string') throw Error('This case does not supply one of its inputs or solver settings.');
   return value;
@@ -190,6 +193,8 @@ export function benchExport(
     };
   });
   if (!kinds.length) throw Error('No position of this case could be calculated.');
+  const lostResult = s.results.find((q) => fullPrecision(q).validity === 'invalid');
+  if (lostResult) throw new ExportRefusal('The file could not be made: this case has no number for the ' + lostResult.name + '. Your observation is still here.');
   const results = s.results.map(fullPrecision),
     // In the order the topic declares them; the run itself keeps them in canonical (alphabetical) order.
     settings = Object.keys(solver).map((k) => [k, supplied(input.solverConfig[k])] as const),
@@ -242,7 +247,7 @@ export function benchExport(
     model: { modelId: input.modelId, modelVersion: input.modelVersion, schemaVersion: input.schemaVersion },
     convention: input.conventionId,
     inputSI: input.parametersSI,
-    inputFields: parameters,
+    inputFields: Object.fromEntries(Object.entries(parameters).map(([k, f]) => [k, { label: f.label, unitSI: f.unitSI }])),
     solverConfig: input.solverConfig,
     solverFields: Object.fromEntries(Object.entries(solver).map(([k, f]) => [k, { label: f.label, unitSI: f.unitSI }])),
     runResult: result,
@@ -297,7 +302,8 @@ export async function saveBench(
     return files.invalidSamples
       ? files.invalidSamples + ' of 101 positions could not be calculated. They are marked “invalid” in the file, with the reason.'
       : 'Downloaded ' + (format === 'csv' ? files.names.csv : files.names.json) + '.';
-  } catch {
+  } catch (error) {
+    if (error instanceof ExportRefusal) return error.message;
     return 'The file could not be made. Your observation is still here; try again.';
   }
 }

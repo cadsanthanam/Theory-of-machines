@@ -8,16 +8,26 @@ export interface Field {
   readonly label: string;
   readonly unitSI: string;
 }
+export interface ParameterField extends Field {
+  /** The model takes this length in millimetres, so `recordedMetres` applies to it. */
+  readonly inMillimetres?: true;
+}
 /** Every parameter of these runs is one number in SI units (a branch is +1 or -1 with unit 1). */
 export type Parameters = Readonly<Record<string, number>>;
 export interface Coordinate extends Field {
   readonly minSI: number;
   readonly maxSI: number;
+  /** A bound may be missed by one rounding step, because positions are found by subtraction (0.3 - 0.25 is just under 0.05). */
+  readonly roundedBounds?: true;
 }
 /** A solver setting with the only value this model version supports. Any other value is refused, never ignored. */
 export interface Setting extends Field {
   readonly value: string | number;
 }
+/** The declared versions of the models of other topics that a model calls. The generator refuses a declaration that is not the owner's own version. */
+export type Upstream = readonly { readonly topicId: string; readonly apiVersion: string }[];
+const upstreamSettings = (upstream: Upstream): Record<string, Setting> =>
+  Object.fromEntries(upstream.map((u) => ['model' + u.topicId, { label: 'version of the ' + u.topicId + ' model used', unitSI: '', value: u.apiVersion }]));
 export type SweepDomain = {
   coordinate: string;
   unitSI: string;
@@ -37,14 +47,14 @@ export class RunRefusal extends Error {
 }
 
 /**
- * The millimetre number a model takes for a length recorded in metres: the one that gives back exactly these metres when
- * the model divides by 1000, so 0.0637 m is 63.7 mm and not the neighbouring number
- * that 0.0637 * 1000 gives.
+ * One rule for every length a model takes in millimetres: 15 significant digits. The snapshot keeps the metres rounded to
+ * them, and the model gets the same digits moved three places. So the run records what the model received, and two lengths
+ * that reach the model as one number (0.043 m and the next double above it) give one run ID.
  */
+export const recordedMetres = (metres: number): number => Number(metres.toExponential(14));
 export function millimetres(metres: number): number {
-  const product = metres * 1000;
-  for (const mm of [Math.round(product), Number(product.toPrecision(15))]) if (mm / 1000 === metres) return mm;
-  return product;
+  const [digits, power] = metres.toExponential(14).split('e');
+  return Number(digits + 'e' + (Number(power) + 3));
 }
 
 /** An independent frozen copy with every bit kept (canonical JSON would turn -0 into 0). */
@@ -120,8 +130,10 @@ interface Definition<P extends Parameters, O> {
   readonly modelId: string;
   readonly modelVersion: string;
   readonly conventionId: string;
-  readonly parameters: { readonly [K in keyof P]: Field };
+  readonly parameters: { readonly [K in keyof P]: ParameterField };
   readonly solver: Readonly<Record<string, Setting>>;
+  /** Recorded with the solver settings, so a changed upstream model cannot keep an old run ID. */
+  readonly upstream: Upstream;
   /** The model's own reason to refuse these finite numbers, or null. */
   readonly refuse: (p: P) => string | null;
   readonly solve: (p: P) => Outcome<O>;
@@ -147,7 +159,9 @@ export interface RunSource {
 
 function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
   const keys = Object.keys(d.parameters),
-    solverConfig = Object.fromEntries(Object.entries(d.solver).map(([k, s]) => [k, s.value]));
+    solver = { ...d.solver, ...upstreamSettings(d.upstream) },
+    lengths = keys.filter((k) => (d.parameters as Record<string, ParameterField>)[k]!.inMillimetres),
+    solverConfig = Object.fromEntries(Object.entries(solver).map(([k, s]) => [k, s.value]));
   function parametersOf(raw: unknown): P {
     let p: unknown;
     try {
@@ -158,6 +172,7 @@ function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
     if (!exact(p, keys)) throw refusal('invalid-input', 'input-names', 'An input is missing or is not known to this model.', ['parametersSI']);
     const wrong = keys.filter((k) => typeof (p as Record<string, unknown>)[k] !== 'number');
     if (wrong.length) throw refusal('invalid-input', 'not-a-number', 'Every input must be a finite number.', wrong);
+    if (lengths.length) p = immutableJson({ ...p, ...Object.fromEntries(lengths.map((k) => [k, recordedMetres((p as Record<string, number>)[k]!)])) });
     const reason = d.refuse(p as unknown as P);
     if (reason !== null) throw refusal('invalid-input', 'outside-model-range', reason, ['parametersSI']);
     return p as unknown as P;
@@ -214,7 +229,7 @@ function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
     snapshot: (parametersSI: P) => snapshotOf(parametersOf(parametersSI)),
     source: (parametersSI: P, coordinate: Coordinate | null): RunSource => ({
       parameters: d.parameters,
-      solver: d.solver,
+      solver,
       coordinate,
       capture: () => run(parametersSI),
     }),
@@ -242,8 +257,8 @@ export function defineSweptRun<P extends Parameters, O, Q>(d: Definition<P, O> &
     query(run, coordinateSI) {
       const { result } = run;
       if (result.status !== 'valid' && result.status !== 'event-limited') return { status: result.status, diagnostics: result.diagnostics };
-      // A bound may be missed by one rounding step (0.3 - 0.25 is just under 0.05). The value is passed on unchanged.
-      const slack = 8 * Number.EPSILON * Math.max(1, Math.abs(coordinate.maxSI));
+      // The value is passed on unchanged.
+      const slack = coordinate.roundedBounds ? 8 * Number.EPSILON * Math.max(1, Math.abs(coordinate.maxSI)) : 0;
       if (!Number.isFinite(coordinateSI) || coordinateSI < coordinate.minSI - slack || coordinateSI > coordinate.maxSI + slack)
         return {
           status: 'invalid-input',
