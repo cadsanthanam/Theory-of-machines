@@ -32,13 +32,14 @@ export function resetProblems(): void { session.clear(); current = 0; }
 const sameAnswer = (a: string, b: string) => a.trim() === b.trim();
 const WORD: Record<Mark, string> = { right: 'right', wrong: 'check this one', empty: 'needs an answer', 'not-a-number': 'enter a whole number' };
 
-/** What to say after a check that is not all right: the first field that needs work and the method for it, never the answer. */
+/** What to say after a check that is not all right: the first field that needs work and what to look at, never the answer.
+ *  The problem's own slip for that field comes first; the general help for the kind of answer is used only when it has none. */
 export function adviceFor(p: MobilityProblem, res: Marks): string {
   if (res.anyEmpty) return 'Fill in every answer, then check.';
   const i = res.marks.findIndex((m) => m !== 'right'), f = p.fields[i];
   if (!f) return '';
   if (res.marks[i] === 'not-a-number') return `${f.label}: type a whole number, with no unit.`;
-  return `Not yet. ${f.label}: ${f.kind === 'choice' ? p.slip : FIELD_HELP[f.id] ?? p.slip}`;
+  return `Not yet. ${f.label}: ${p.slips[f.id] ?? FIELD_HELP[f.id] ?? ''}`;
 }
 
 function FieldInput({ f, id, value, mark, onChange }: { f: Field; id: string; value: string; mark: Mark | null; onChange: (v: string) => void }) {

@@ -90,7 +90,7 @@ describe('M02 Lab: the five written sections', () => {
     fireEvent.click(within(card).getByTestId('mob-check'));
     expect(within(card).getByTestId('mob-result').textContent).toBe('Fill in every answer, then check.');
     answer('M02-P006', ['5', '2', '2']); // the shared pin counted once
-    expect(within(card).getByTestId('mob-result').textContent).toContain('A pin through k links counts as k − 1');
+    expect(within(card).getByTestId('mob-result').textContent).toBe('Not yet. Pin and slide joints to count (j₁): Count the links on pin A, with the frame as one of them.'); // this problem's own slip
     expect(within(card).getByTestId('mob-result').textContent).not.toContain('4');
     const solve = within(card).getByTestId('mob-solution-button');
     expect(solve.getAttribute('aria-expanded')).toBe('false');

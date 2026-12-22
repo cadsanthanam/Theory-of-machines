@@ -15,6 +15,8 @@ export interface MobilityProblem extends Problem {
   /** Caption of the drawing. It names the parts and gives away no count. */
   readonly title: string;
   readonly lo: 'LO1' | 'LO2';
+  /** What to look at when one named answer is wrong, by field id. It takes the place of the general help for that answer (FIELD_HELP). */
+  readonly slips: Readonly<Record<string, string>>;
 }
 
 function counted(id: string): MobilityCount {
@@ -51,6 +53,8 @@ function byGeometry(c: MobilityCount, want: GeometryClass, id: string, label: st
 }
 
 const STEPS = 'Step by step';
+const READ_AS_INPUTS = 'Read the mobility again as a number of inputs.';
+const NOT_JOINED = 'A part belongs to the mechanism only if joints connect it to the frame.';
 const free = (c: MobilityCount) => `The ${c.n - 1 === 1 ? 'one moving link starts' : `${c.n - 1} moving links start`} with 3 × ${c.n - 1} = ${c.freeCoordinates} freedoms.`;
 const taken = (c: MobilityCount) => `The joints take away 2 × ${c.j1}${c.j2 ? ` + ${c.j2}` : ''} = ${c.constraints}.`;
 const M = (c: MobilityCount) => String(c.mobility).replace('-', '−');
@@ -61,7 +65,7 @@ const worked: readonly MobilityProblem[] = [
   { id: workedIds[0], kind: 'worked', lo: 'LO1', caseId: 'F04', title: 'A crank, a rod and a sliding block',
     prompt: 'A crank turns on a fixed pin. A rod joins the crank to a block, and the block slides along a fixed guide. Count the links and the joints.',
     given: ['Pins at A, B and C', 'The block slides on the guide at D'],
-    fields: [LINKS(w1), JOINTS(w1)], slip: '', explanation: '',
+    fields: [LINKS(w1), JOINTS(w1)], slip: '', slips: {}, explanation: '',
     methods: [{ name: STEPS, steps: [
       'Find the frame first. The support at A and the guide do not move, so together they are one link.',
       `Now the moving parts: the crank, the rod and the block. With the frame that makes ${w1.n} links.`,
@@ -72,7 +76,7 @@ const worked: readonly MobilityProblem[] = [
   { id: workedIds[1], kind: 'worked', lo: 'LO1', caseId: 'F03', title: 'Three bars that share a pin',
     prompt: 'Two bars are pinned to the frame at A and B and meet at pin C. A third bar hangs on the same pin C. Count the links and the joints.',
     given: ['Fixed pins at A and B', 'Pin C passes through all three bars'],
-    fields: [LINKS(w2), PLACES(w2), JOINTS(w2)], slip: '', explanation: '',
+    fields: [LINKS(w2), PLACES(w2), JOINTS(w2)], slip: '', slips: {}, explanation: '',
     methods: [{ name: STEPS, steps: [
       `The frame and the three bars are ${w2.n} links.`,
       `You can see ${w2.physicalJoints} pins: A, B and C.`,
@@ -83,7 +87,7 @@ const worked: readonly MobilityProblem[] = [
   { id: workedIds[2], kind: 'worked', lo: 'LO2', caseId: 'F13', title: 'A cam and its follower',
     prompt: 'A cam turns on a fixed pin. It pushes a follower that slides in a fixed guide. The cam and the follower stay touching, and the contact can slide. Find the mobility.',
     given: ['Pin at A', 'The follower slides in the guide at B', 'Contact at C'],
-    fields: [LINKS(w3), JOINTS(w3), CONTACTS(w3), MOBILITY(w3), MEANS(w3, ['rigid', 'one', 'two'])], slip: '', explanation: '',
+    fields: [LINKS(w3), JOINTS(w3), CONTACTS(w3), MOBILITY(w3), MEANS(w3, ['rigid', 'one', 'two'])], slip: '', slips: {}, explanation: '',
     methods: [{ name: STEPS, steps: [
       `The frame, the cam and the follower are ${w3.n} links.`,
       `The pin at A and the slide at B are ${w3.j1} joints that take away two freedoms each.`,
@@ -98,7 +102,7 @@ const worked: readonly MobilityProblem[] = [
     given: ['Slides at A and B', 'The two guides are exactly parallel'],
     fields: [LINKS(w4), JOINTS(w4), CONTACTS(w4), MOBILITY(w4),
       byGeometry(w4, 'redundant-compatible', 'slides', 'Can the block still slide?', 'Yes. The second guide repeats the first, so it takes nothing more away.', ['No. A mobility below zero means the block is locked.'], 0)],
-    slip: '', explanation: '',
+    slip: '', slips: {}, explanation: '',
     methods: [{ name: STEPS, steps: [
       `The frame and the block are ${w4.n} links. The two slides are ${w4.j1} joints, and there is no contact joint.`,
       free(w4),
@@ -117,25 +121,25 @@ const practice: readonly MobilityProblem[] = [
     prompt: 'An arm is pinned to the frame at A. A sleeve slides along the arm at B. A link is pinned to the sleeve at C, and an end bar is pinned to the link at D. Count the links and the joints.',
     fields: [LINKS(p1), JOINTS(p1)],
     hint: 'The sleeve is a link of its own. Its slide on the arm is a joint between two moving links.',
-    slip: 'Count the frame, then each part that can move on its own.',
+    slip: '', slips: { links: 'Count the frame, then each part that can move on its own.' },
     explanation: `The frame, the arm, the sleeve, the link and the end bar are ${p1.n} links. Pins A, C and D and the slide B are ${p1.j1} joints.` },
   { id: practiceIds[1], kind: 'practice', lo: 'LO1', caseId: 'F22', title: 'Three bars on a fixed pin',
     prompt: 'Three bars swing on one fixed pin A. An end bar is pinned to one of them at B. Count the links and the joints.',
     fields: [LINKS(p2), PLACES(p2), JOINTS(p2)],
     hint: 'Pin A is fixed, so the frame is one of the links on it. How many links does pin A pass through?',
-    slip: 'Count the links on pin A, with the frame as one of them.',
+    slip: '', slips: { joints: 'Count the links on pin A, with the frame as one of them.' },
     explanation: `The frame and four bars are ${p2.n} links. Pin A joins four links, the frame and three bars, so it counts as 3 joints. Pin B adds 1. That makes ${p2.j1} joints from ${p2.physicalJoints} pins.` },
   { id: practiceIds[2], kind: 'practice', lo: 'LO2', caseId: 'F16', title: 'An arm with a disk on a track',
     prompt: 'An arm is pinned to the frame at A. A disk is pinned to the end of the arm at B and rests on a fixed flat track at C. The disk can slide and spin on the track. Find the mobility.',
     fields: [LINKS(p3), JOINTS(p3), CONTACTS(p3), MOBILITY(p3), MEANS(p3, ['two', 'rigid', 'one'])],
     hint: 'The disk touching the track is a contact joint. It takes away one freedom, not two.',
-    slip: 'Read the mobility again as a number of inputs.',
+    slip: '', slips: { means: READ_AS_INPUTS },
     explanation: `The frame, the arm and the disk are ${p3.n} links. Pins A and B give j₁ = ${p3.j1}, and the contact at C gives j₂ = ${p3.j2}. M = ${sum(p3)}. Set the angle of the arm and the centre of the disk has one place to be.` },
   { id: practiceIds[3], kind: 'practice', lo: 'LO2', caseId: 'F05', title: 'Two bars and the frame',
     prompt: 'Two bars are pinned to the frame at A and C, and pinned to each other at B. Find the mobility.',
     fields: [LINKS(p4), JOINTS(p4), CONTACTS(p4), MOBILITY(p4), MEANS(p4, ['one', 'two', 'rigid'])],
     hint: 'Every pin here passes through two links, so each pin is one joint. Then use M = 3(n − 1) − 2j₁ − j₂.',
-    slip: 'Read the mobility again as a number of inputs.',
+    slip: '', slips: { means: READ_AS_INPUTS },
     explanation: `The frame and the two bars are ${p4.n} links, with ${p4.j1} pins. M = ${sum(p4)}. Nothing can move: the two bars and the frame make a rigid triangle.` }
 ];
 export const solved: readonly MobilityProblem[] = [...worked, ...practice];
@@ -148,43 +152,43 @@ const q4 = (() => {
   if (r.ok || r.status !== 'DISCONNECTED_GRAPH' || !r.components) throw new Error('M02 content: F12 must be reported as not joined up');
   return { joined: r.components[0]!.length, groups: r.components.length };
 })();
-const question = (i: number, lo: 'LO1' | 'LO2', caseId: string, title: string, prompt: string, fields: readonly Field[], hint: string, slip: string, explanation: string): MobilityProblem =>
-  ({ id: questionIds[i]!, kind: 'item', lo, caseId, title, prompt, fields, hint, slip, explanation });
+const question = (i: number, lo: 'LO1' | 'LO2', caseId: string, title: string, prompt: string, fields: readonly Field[], hint: string, slips: Readonly<Record<string, string>>, explanation: string): MobilityProblem =>
+  ({ id: questionIds[i]!, kind: 'item', lo, caseId, title, prompt, fields, hint, slip: '', slips, explanation });
 export const items: readonly MobilityProblem[] = [
   question(0, 'LO1', 'F08', 'Two bars in a row', 'A bar is pinned to the frame at A. A second bar is pinned to its free end at B. Count the links and the joints.',
-    [LINKS(q1), JOINTS(q1)], 'Which link does not move? It still counts.', 'Count the frame as one link.',
+    [LINKS(q1), JOINTS(q1)], 'Which link does not move? It still counts.', { links: 'Count the frame as one link.' },
     `The frame and the two bars are ${q1.n} links. Pins A and B are ${q1.j1} joints.`),
   question(1, 'LO1', 'F18', 'Two bars on a fixed pin', 'Two bars swing on one fixed pin A. An end bar is pinned to one of them at B. Count the links and the joints.',
-    [LINKS(q2), PLACES(q2), JOINTS(q2)], 'Pin A is fixed, so the frame is one of the links on it.', 'Count how many links pin A passes through, with the frame as one of them.',
+    [LINKS(q2), PLACES(q2), JOINTS(q2)], 'Pin A is fixed, so the frame is one of the links on it.', { joints: 'Count how many links pin A passes through, with the frame as one of them.' },
     `The frame and three bars are ${q2.n} links. Pin A joins three links, so it counts as 2 joints. Pin B adds 1. That makes ${q2.j1} joints from ${q2.physicalJoints} pins.`),
   question(2, 'LO1', 'F09', 'A linkage with a three-cornered plate', 'Bars and one three-cornered plate make this linkage. Count the links and the joints.',
-    [LINKS(q3), PLACES(q3), JOINTS(q3)], 'The plate is one link, though it has three pins. Then look for a pin where more than two links meet.', 'Check each pin: how many links does it pass through?',
+    [LINKS(q3), PLACES(q3), JOINTS(q3)], 'The plate is one link, though it has three pins. Then look for a pin where more than two links meet.', { joints: 'Check each pin: how many links does it pass through?' },
     `The frame, four bars and the plate are ${q3.n} links. Pin B joins three bars, so it counts as 2 joints. The other five pins count as 1 each. That makes ${q3.j1} joints from ${q3.physicalJoints} pins.`),
   question(3, 'LO1', 'F12', 'A pinned bar and a loose bar', 'One bar is pinned to the frame at A. A second bar lies nearby and has no joint. How many links does the mechanism have, and what should you do with the second bar?',
     [whole('links', 'Links in the mechanism, counting the frame', q4.joined),
       choice('loose', 'The loose bar', ['Count it as a link, because it is in the drawing.', 'Leave it out. It has no joint, so it is not part of the mechanism.', 'Count it as a joint.'], q4.groups > 1 ? 1 : 0)],
-    'Follow the joints outward from the frame. Which parts can you reach?', 'A part belongs to the mechanism only if joints connect it to the frame.',
+    'Follow the joints outward from the frame. Which parts can you reach?', { links: NOT_JOINED, loose: NOT_JOINED },
     `Only the frame and the pinned bar are joined, so the mechanism has ${q4.joined} links. The loose bar is left out.`),
   question(4, 'LO2', 'F06', 'A disk on a track', 'A disk rests on a fixed flat track at A. It stays touching the track, and it can slide and spin there. Find the mobility.',
-    [LINKS(q5), JOINTS(q5), CONTACTS(q5), MOBILITY(q5), MEANS(q5, ['one', 'two', 'three'])], 'Ask of each joint: is it a pin, a slide, or a contact that can slide?', 'Read the mobility again as a number of inputs.',
+    [LINKS(q5), JOINTS(q5), CONTACTS(q5), MOBILITY(q5), MEANS(q5, ['one', 'two', 'three'])], 'Ask of each joint: is it a pin, a slide, or a contact that can slide?', { means: READ_AS_INPUTS },
     `The frame and the disk are ${q5.n} links, with j₁ = ${q5.j1} and j₂ = ${q5.j2}. M = ${sum(q5)}. The disk can slide along the track and it can spin: two separate inputs.`),
   question(5, 'LO2', 'F19', 'Two blocks pressed together', 'Two blocks slide on a fixed guide, at A and at B. They stay pressed together, face to face, at C. Find the mobility.',
-    [LINKS(q6), JOINTS(q6), CONTACTS(q6), MOBILITY(q6), MEANS(q6, ['rigid', 'two', 'one'])], 'Each block has its own slide joint with the frame. The faces that touch are a contact joint.', 'Read the mobility again as a number of inputs.',
+    [LINKS(q6), JOINTS(q6), CONTACTS(q6), MOBILITY(q6), MEANS(q6, ['rigid', 'two', 'one'])], 'Each block has its own slide joint with the frame. The faces that touch are a contact joint.', { means: READ_AS_INPUTS },
     `The frame and the two blocks are ${q6.n} links, with j₁ = ${q6.j1} and j₂ = ${q6.j2}. M = ${sum(q6)}. Move one block and the other has one place to be.`),
   question(6, 'LO2', 'F10', 'Three bars on one fixed pin', 'Three bars swing on one fixed pin A. Nothing else joins them. Find the mobility.',
-    [LINKS(q7), JOINTS(q7), CONTACTS(q7), MOBILITY(q7), MEANS(q7, ['one', 'three', 'rigid'])], 'The pin is fixed, so the frame is one of the links on it.', 'Read the mobility again as a number of inputs.',
+    [LINKS(q7), JOINTS(q7), CONTACTS(q7), MOBILITY(q7), MEANS(q7, ['one', 'three', 'rigid'])], 'The pin is fixed, so the frame is one of the links on it.', { means: READ_AS_INPUTS },
     `The frame and three bars are ${q7.n} links. One pin through four links counts as ${q7.j1} joints. M = ${sum(q7)}. Each bar swings on its own, so three inputs are needed.`),
   question(7, 'LO2', 'F14', 'Two bars in one straight line', 'Two bars are pinned to the frame at A and C, and to each other at B. All three pins lie on one straight line. Find the mobility, then choose the statement that is right.',
     [LINKS(q8), JOINTS(q8), CONTACTS(q8), MOBILITY(q8),
       byGeometry(q8, 'singular-locked', 'trust', 'What the count tells you here', 'The count assumes ordinary shapes. Bars in one straight line are a special shape, so the real geometry must be checked as well.',
         ['A count of 0 always proves that the frame is rigid, whatever its shape.', 'The count is wrong whenever it gives 0.'], 1)],
-    'Count it like any two bars and a frame. Then think about what the count never looks at.', 'The count uses only the numbers of links and joints. It never looks at lengths or angles.',
+    'Count it like any two bars and a frame. Then think about what the count never looks at.', { trust: 'The count uses only the numbers of links and joints. It never looks at lengths or angles.' },
     `The frame and the two bars are ${q8.n} links, with ${q8.j1} pins. M = ${sum(q8)}. The count is ${M(q8)}, but with the pins in one straight line a count alone is not enough.`)
 ];
 
 export const SOLVE_LEAD = 'Read each worked example a step at a time. Then try the practice problem beside it before you look at its solution.';
 export const ASSESSMENT_LEAD = 'Eight new mechanisms, one at a time. Check an answer as often as you like. Nothing is saved or sent anywhere.';
-/** What to check when a field is wrong. It names the method, never the answer. */
+/** What to check when a field is wrong and the problem has no slip of its own for it. It names the method, never the answer. */
 export const FIELD_HELP: Readonly<Record<string, string>> = {
   links: 'Count the frame as one link. Parts fixed together are one link, and a pin is not a link.',
   places: 'Count each pin you can see once, wherever it is.',

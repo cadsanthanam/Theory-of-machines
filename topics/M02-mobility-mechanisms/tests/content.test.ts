@@ -23,7 +23,7 @@ const learnerText = (): string[] => [
   ...concepts.flatMap((c) => [c.title, c.gist, ...c.body, ...(c.list ?? []), ...(c.figure ? [c.figure.title] : [])]),
   ...jointTable.head, ...jointTable.rows.flat(), ...slips.flat(), prediction.question, ...prediction.options, prediction.after,
   recap.takeAway, ...recap.ideas, ...recap.table.flat(), ...recap.answer, ...recap.limits, ...recap.recall.flatMap((r) => [r.prompt, r.answer]), ...recap.glossary.flat(), recap.next.title,
-  ...all.flatMap((p) => [p.title, p.prompt, ...(p.given ?? []), p.hint ?? '', p.slip, p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])])]),
+  ...all.flatMap((p) => [p.title, p.prompt, ...(p.given ?? []), p.hint ?? '', ...Object.values(p.slips), p.explanation, ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])])]),
   ...Object.values(FIELD_HELP), ...Object.keys(LAYOUTS).flatMap((id) => sketchFor(id).words)
 ].filter(Boolean);
 
@@ -83,16 +83,27 @@ describe('M02 marking', () => {
       p.fields.forEach((f, i) => {
         const values = rightValues(p).map((v, k) => (k !== i ? v : f.kind === 'number' ? String(f.expected + 1) : String((f.answer + 1) % f.options.length)));
         const said = adviceFor(p, markAll(values, p.fields));
-        expect(said.startsWith(`Not yet. ${f.label}: `), `${p.id} ${f.id}`).toBe(true);
-        expect(said).toContain(f.kind === 'number' ? FIELD_HELP[f.id]! : p.slip);
+        expect(said).toBe(`Not yet. ${f.label}: ${p.slips[f.id] ?? FIELD_HELP[f.id]!}`);
         if (f.kind === 'choice') expect(said).not.toContain(f.options[f.answer]!);
       });
       const typed = rightValues(p).map((v, k) => (k === 0 ? 'four' : v));
       expect(adviceFor(p, markAll(typed, p.fields))).toContain('type a whole number');
     }
   });
+  it('every slip of a problem can be reached: it belongs to one of its answers, and every choice has one', () => {
+    for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) {
+      expect(Object.keys(p.slips).length, p.id).toBeGreaterThan(0);
+      for (const id of Object.keys(p.slips)) expect(p.fields.some((f) => f.id === id), `${p.id} ${id}`).toBe(true);
+      for (const f of p.fields) if (f.kind === 'choice') expect(p.slips[f.id], `${p.id} ${f.id}`).toBeTruthy();
+    }
+    // The loose bar counted as a link: the advice is about what belongs to the mechanism, not about the frame.
+    const q4 = items.find((x) => x.id === 'M02-P012')!;
+    const said = adviceFor(q4, markAll(['3', '1'], q4.fields));
+    expect(said).toContain('only if joints connect it to the frame');
+    expect(said).not.toContain(FIELD_HELP.links!);
+  });
   it('a hint or a slip never states the mobility or the full count of its own problem', () => {
-    for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', p.slip]) {
+    for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips)]) {
       expect(text.length, p.id).toBeGreaterThan(10);
       expect(text, p.id).not.toMatch(/M = [−-]?\d+(?![\d(])|\b\d+ (links|joints|pins)\b/);
     }
