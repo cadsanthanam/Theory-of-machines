@@ -8,8 +8,10 @@
 # are violations. A test file (topics/<A>/tests/) may import another topic's model without that declaration,
 # and nothing else of it; a file outside tests/ may not import from its own tests/ folder. A wildcard pattern
 # must stay inside the topic's own folder or src/shared. A path written in the wrong letter case, and a module
-# that is not named by a plain string (shown as "(computed)"), are violations too. The full wording is in the
-# comment above the check in scripts/generate-catalogue.mjs.
+# that is not named by a plain string, are violations too. The second kind is one line for the file, written
+# "(computed:N)" with N the number of such places in it, so a listed file cannot gain another unnoticed.
+# new URL(..., import.meta.url) in a test file is not an import unless it names a code file or stylesheet.
+# The full wording is in the comment above the check in scripts/generate-catalogue.mjs.
 #
 # This file lists the imports that broke the rule on 22 December 2026, when the check was added.
 # It is a record of exceptions awaiting the owner. It is NOT an approval of any of them.
@@ -24,7 +26,8 @@
 # therefore start using more of that module without failing. Do not treat a listed line as room to grow.
 #
 # Format: one exception per line, "importing file -> imported module", both from the repository root,
-# the module without its .ts or .tsx ending. Blank lines and lines starting with # are ignored.
+# the module without its .ts or .tsx ending, a space in a path written %20 and the repository root written ".".
+# Blank lines and lines starting with # are ignored.
 # The headings group the lines by what has to happen to remove them.
 
 # 1. Topics that import the application shell (11).
