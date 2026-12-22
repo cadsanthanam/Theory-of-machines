@@ -1,0 +1,519 @@
+D04 Multi-cylinder torque: independent reference (DRAFT, newly authored numbers)
+Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 or 720 deg.
+'check' lines compare two routes; rel is |A - B| / natural scale (a torque, a work or a fluctuation).
+
+================================================================================================
+1. D04-F0, the starter hand-check: two curves 10 + 2 sin(theta) N m, half a turn apart
+================================================================================================
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  F0: combined mean torque                                              +20 N m
+  F0: combined harmonics (order, cos, sin)                              none
+  F0: one cylinder: work, fluctuation                                   62.831853 J, 4.000000 J
+  F0: one cylinder: coefficient                                         +0.0636619772367581
+  F0: combined: work, fluctuation                                       125.663706 J, 0.000000 J
+  F0: combined: coefficient                                             +0
+  F0: combined crossings                                                none deg
+  F0: equal basis: one cylinder of the same work, fluctuation           +8 J
+  F0: equal basis ratio                                                 no value (the combined fluctuation is zero)
+  F0: largest departure of the sum from 20 N m, 720 angles              +0 N m
+  starter value (a steady 20 N m)                                       CORRECT
+
+================================================================================================
+2. D04-F1, three cylinders on 360 deg, 120 deg apart; each 400 + 250 sin th - 90 cos 2th + 60 sin 3th + 25 cos 6th
+================================================================================================
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +6.82121026329696e-13  B +0  rel 5.7e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +4.54747350886464e-13  B +0  rel 3.8e-16  tol 1e-12  same
+  check combined fluctuation (closed form at crossings / Simpson of the direct sum, 72000): A +128.854081376383  B +128.854081333229  rel 3.3e-10  tol 1e-07  same
+  F1: combined mean torque                                              +1200 N m
+  F1: combined harmonics (order, cos, sin)                              3: +0.000000, +180.000000; 6: +75.000000, +0.000000
+  F1: one cylinder: work, fluctuation                                   2513.274123 J, 550.615196 J
+  F1: one cylinder: coefficient                                         +0.219082825381008
+  F1: combined: work, fluctuation                                       7539.822369 J, 128.854081 J
+  F1: combined: coefficient                                             +0.0170898033238473
+  F1: combined crossings                                                66.3696, 113.6304, 186.3696, 233.6304, 306.3696, 353.6304 deg
+  F1: equal basis: one cylinder of the same work, fluctuation           +1651.84558738721 J
+  F1: equal basis ratio                                                 12.819505
+
+================================================================================================
+3. D04-F1c, Explore: the D02 preset 1000 + 400 sin 2th - 150 cos 4th as one cylinder on 360 deg, evenly spaced
+================================================================================================
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check combined fluctuation (closed form at crossings / Simpson of the direct sum, 72000): A +424.511068056692  B +424.511063030869  rel 1.2e-08  tol 1e-07  same
+    1 cylinder(s) 360 deg apart: mean 1000.000 N m, surviving orders [2, 4], fluctuation 424.511068 J, coefficient 0.067563, equal-basis ratio 1.000000
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +1.13686837721616e-12  B +0  rel 5.7e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +9.09494701772928e-13  B +0  rel 4.5e-16  tol 1e-12  same
+  check combined fluctuation (closed form at crossings / Simpson of the direct sum, 72000): A +849.022136113384  B +849.022126061739  rel 1.2e-08  tol 1e-07  same
+    2 cylinder(s) 180 deg apart: mean 2000.000 N m, surviving orders [2, 4], fluctuation 849.022136 J, coefficient 0.067563, equal-basis ratio 1.000000
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +9.09494701772928e-13  B +0  rel 3.0e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+    3 cylinder(s) 120 deg apart: mean 3000.000 N m, surviving orders none, fluctuation 0.000000 J, coefficient 0.000000, equal-basis ratio no value
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +1.81898940354586e-12  B +0  rel 4.5e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +9.09494701772928e-13  B +0  rel 2.3e-16  tol 1e-12  same
+  check combined fluctuation (closed form at crossings / Simpson of the direct sum, 72000): A +300  B +300.000000000001  rel 1.9e-15  tol 1e-07  same
+    4 cylinder(s) 90 deg apart: mean 4000.000 N m, surviving orders [4], fluctuation 300.000000 J, coefficient 0.011937, equal-basis ratio 5.660148
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +1.81898940354586e-12  B +0  rel 3.0e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+    6 cylinder(s) 60 deg apart: mean 6000.000 N m, surviving orders none, fluctuation 0.000000 J, coefficient 0.000000, equal-basis ratio no value
+
+================================================================================================
+4. D04-F2, four-stroke cylinders of D05's preset (-30, -220, +1050, -50 J as triangles) on 720 deg
+================================================================================================
+  check combined work (n x one cylinder / area of the summed curve): A +750  B +750.000000000001  rel 1.4e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.4210854715202e-11  B +0  rel 2.1e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +870.87053571428  B +870.87037037037  rel 1.9e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +2.74243723812482e-12  B +0  rel 4.1e-15  tol 1e-12  same
+  F2-1 one cylinder: firing delays                                      0 deg
+  F2-1 one cylinder: combined work per 720 deg                          +750.000000000001 J
+  F2-1 one cylinder: combined mean torque                               +59.6831036594608 N m
+  F2-1 one cylinder: largest and smallest combined torque               +668.450761, -140.056350 N m
+  F2-1 one cylinder: lowest stored energy                               -629.185268 J at 368.0357 deg
+  F2-1 one cylinder: highest stored energy                              +241.685268 J at 531.9643 deg
+  F2-1 one cylinder: combined fluctuation of energy                     +870.87053571428 J
+  F2-1 one cylinder: combined coefficient                               +1.1611607142857
+  F2-1 one cylinder: equal basis: one cylinder of the same work, fluctuation+870.870535714285 J
+  F2-1 one cylinder: equal basis ratio                                  +1.00000000000001
+  F2-1 one cylinder: combined fluctuation against one cylinder's        +0.999999999999994
+
+  check combined work (n x one cylinder / area of the summed curve): A +1500  B +1500  rel 2.1e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.38697942020372e-11  B +0  rel 2.1e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +679.466911764704  B +679.466666666667  rel 3.6e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.84196760893181e-12  B +0  rel 2.8e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +2.83423934198676e-12  B +0  rel 4.2e-15  tol 1e-12  same
+  F2-2 two, 360 deg apart: firing delays                                0, 360 deg
+  F2-2 two, 360 deg apart: combined work per 720 deg                    +1500 J
+  F2-2 two, 360 deg apart: combined mean torque                         +119.366207318922 N m
+  F2-2 two, 360 deg apart: largest and smallest combined torque         +649.352168, -171.887339 N m
+  F2-2 two, 360 deg apart: lowest stored energy                         -17.233456 J at 16.5441 deg
+  F2-2 two, 360 deg apart: highest stored energy                        +662.233456 J at 163.4559 deg
+  F2-2 two, 360 deg apart: combined fluctuation of energy               +679.466911764704 J
+  F2-2 two, 360 deg apart: combined coefficient                         +0.452977941176468
+  F2-2 two, 360 deg apart: equal basis: one cylinder of the same work, fluctuation+1741.74107142857 J
+  F2-2 two, 360 deg apart: equal basis ratio                            +2.56339350933946
+  F2-2 two, 360 deg apart: combined fluctuation against one cylinder's  +0.780215754121716
+
+  check combined work (n x one cylinder / area of the summed curve): A +1500  B +1499.99999999999  rel 5.8e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.0122570276726e-11  B +0  rel 3.0e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +1118.75658885541  B +1118.7565  rel 7.9e-08  tol 1e-06  same
+  F2-2u two, 180 deg then 540 deg: firing delays                        0, 180 deg
+  F2-2u two, 180 deg then 540 deg: combined work per 720 deg            +1499.99999999999 J
+  F2-2u two, 180 deg then 540 deg: combined mean torque                 +119.366207318921 N m
+  F2-2u two, 180 deg then 540 deg: largest and smallest combined torque +636.619772, -159.154943 N m
+  F2-2u two, 180 deg then 540 deg: lowest stored energy                 -1101.178464 J at 380.3313 deg
+  F2-2u two, 180 deg then 540 deg: highest stored energy                +17.578125 J at 703.1250 deg
+  F2-2u two, 180 deg then 540 deg: combined fluctuation of energy       +1118.75658885541 J
+  F2-2u two, 180 deg then 540 deg: combined coefficient                 +0.745837725903613
+  F2-2u two, 180 deg then 540 deg: equal basis: one cylinder of the same work, fluctuation+1741.74107142857 J
+  F2-2u two, 180 deg then 540 deg: equal basis ratio                    +1.55685435847178
+  F2-2u two, 180 deg then 540 deg: combined fluctuation against one cylinder's+1.28464168091048
+
+  check combined work (n x one cylinder / area of the summed curve): A +2250  B +2250  rel 1.2e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.30784280574881e-11  B +0  rel 3.5e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +430.037767223673  B +430.037580246915  rel 4.3e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.18269116841172e-12  B +0  rel 1.8e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +2.9669052055996e-12  B +0  rel 4.4e-15  tol 1e-12  same
+  F2-3 three, 240 deg apart: firing delays                              0, 240, 480 deg
+  F2-3 three, 240 deg apart: combined work per 720 deg                  +2250 J
+  F2-3 three, 240 deg apart: combined mean torque                       +179.049310978382 N m
+  F2-3 three, 240 deg apart: largest and smallest combined torque       +611.154981, -106.103295 N m
+  F2-3 three, 240 deg apart: lowest stored energy                       -401.564944 J at 149.2354 deg
+  F2-3 three, 240 deg apart: highest stored energy                      +28.472823 J at 18.8365 deg
+  F2-3 three, 240 deg apart: combined fluctuation of energy             +430.037767223673 J
+  F2-3 three, 240 deg apart: combined coefficient                       +0.191127896543855
+  F2-3 three, 240 deg apart: equal basis: one cylinder of the same work, fluctuation+2612.61160714286 J
+  F2-3 three, 240 deg apart: equal basis ratio                          +6.07530734802642
+  F2-3 three, 240 deg apart: combined fluctuation against one cylinder's+0.493802177921839
+
+  check combined work (n x one cylinder / area of the summed curve): A +3000  B +2999.99999999999  rel 2.1e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.50066625792533e-11  B +0  rel 2.2e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +187.500000000002  B +187.500000000005  rel 1.7e-14  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +2.45816827570341e-12  B +0  rel 3.7e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +5.82443448463658e-12  B +0  rel 8.7e-15  tol 1e-12  same
+  F2-4 four, 180 deg apart: firing delays                               0, 180, 360, 540 deg
+  F2-4 four, 180 deg apart: combined work per 720 deg                   +2999.99999999999 J
+  F2-4 four, 180 deg apart: combined mean torque                        +238.732414637843 N m
+  F2-4 four, 180 deg apart: largest and smallest combined torque        +477.464829, +0.000000 N m
+  F2-4 four, 180 deg apart: lowest stored energy                        -93.750000 J at 45.0000 deg
+  F2-4 four, 180 deg apart: highest stored energy                       +93.750000 J at 495.0000 deg
+  F2-4 four, 180 deg apart: combined fluctuation of energy              +187.500000000002 J
+  F2-4 four, 180 deg apart: combined coefficient                        +0.0625000000000009
+  F2-4 four, 180 deg apart: equal basis: one cylinder of the same work, fluctuation+3483.48214285714 J
+  F2-4 four, 180 deg apart: equal basis ratio                           +18.5785714285712
+  F2-4 four, 180 deg apart: combined fluctuation against one cylinder's +0.215301806997311
+
+  check combined work (n x one cylinder / area of the summed curve): A +4500  B +4500  rel 6.1e-16  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.22826201934367e-11  B +0  rel 3.3e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294122  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.39541088767016e-12  B +0  rel 2.1e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.80447927303746e-12  B +0  rel 5.7e-15  tol 1e-12  same
+  F2-6 six, 120 deg apart: firing delays                                0, 120, 240, 360, 480, 600 deg
+  F2-6 six, 120 deg apart: combined work per 720 deg                    +4500 J
+  F2-6 six, 120 deg apart: combined mean torque                         +358.098621956764 N m
+  F2-6 six, 120 deg apart: largest and smallest combined torque         +534.760609, +261.014107 N m
+  F2-6 six, 120 deg apart: lowest stored energy                         -73.581495 J at 65.5147 deg
+  F2-6 six, 120 deg apart: highest stored energy                        +1.914828 J at 594.4853 deg
+  F2-6 six, 120 deg apart: combined fluctuation of energy               +75.4963235294122 J
+  F2-6 six, 120 deg apart: combined coefficient                         +0.0167769607843138
+  F2-6 six, 120 deg apart: equal basis: one cylinder of the same work, fluctuation+5225.22321428571 J
+  F2-6 six, 120 deg apart: equal basis ratio                            +69.2116247521649
+  F2-6 six, 120 deg apart: combined fluctuation against one cylinder's  +0.0866906393468581
+
+  check four cylinders: fluctuation (exact segments / net work of one cylinder / 4): A +187.500000000002  B +187.5  rel 1.2e-14  tol 1e-12  same
+  check four cylinders: largest torque (merged corners / 2 x net work of one / pi): A +477.464829275685  B +477.464829275686  rel 2.1e-15  tol 1e-12  same
+  F2-2: combined torque at 0, 90, 270, 450, 630 deg                     +0.000000, +649.352168, -171.887339, +649.352168, -171.887339 N m
+  F2-2: one cylinder at 450 deg and its partner at 90 deg               +668.450761 + -19.098593 N m
+  F2-2u against one cylinder alone: extra fluctuation                   +247.886053141134 J
+
+================================================================================================
+5. D04-F3, firing order: 1-3-4-2 against 1-2-4-3 for four cylinders on 720 deg
+================================================================================================
+  delays by cylinder for 1-3-4-2                                        0, 540, 180, 360 deg
+  delays by cylinder for 1-2-4-3                                        0, 180, 540, 360 deg
+  check combined curve under two firing orders (1-3-4-2 / 1-2-4-3, 1440 angles): A +1.13686837721616e-13  B +0  rel 1.7e-16  tol 1e-12  same
+
+================================================================================================
+6. D04-F4, two engine rigs with the double-acting load of D02-F5, cranks 90 deg apart (360 deg)
+================================================================================================
+  check work per turn, one rig (load x 4 r / Simpson of the torque): A +192  B +192  rel 2.2e-15  tol 1e-09  same
+  check two rigs: fluctuation (sum of closed-form energies / Simpson of the summed torque, 72000): A +18.0313919302758  B +18.0313917841344  rel 8.1e-09  tol 1e-07  same
+  check one rig: fluctuation (closed-form energy / Simpson, 72000): A +28.1526971803695  B +28.1526971379432  rel 1.5e-09  tol 1e-07  same
+  one rig: work per turn (4 r F)                                        +192 J
+  one rig: mean torque                                                  +30.5577490736439 N m
+  one rig: fluctuation, coefficient                                     28.152697 J, 0.146629
+  two rigs 90 deg apart: mean torque                                    +61.1154981472878 N m
+  two rigs 90 deg apart: crossings                                      15.4155, 83.3883, 110.2622, 163.6977, 290.2646, 340.8371 deg
+  two rigs 90 deg apart: fluctuation, coefficient                       18.031392 J, 0.046957
+  equal basis: one rig of twice the work, fluctuation                   +56.3053943607391 J
+  equal basis ratio                                                     +3.12263160705851
+
+================================================================================================
+7. Named states: cylinders that coincide (D04-F6), offsets on the wrong cycle (D04-F8), bunched firing (D04-F9)
+================================================================================================
+  check combined work (n x one cylinder / area of the summed curve): A +1500  B +1500  rel 1.4e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.8421709430404e-11  B +0  rel 4.3e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +1741.74107142856  B +1741.74074074074  rel 1.9e-07  tol 1e-06  same
+  F6 two at the same firing angle: firing delays                        0, 0 deg
+  F6 two at the same firing angle: combined work per 720 deg            +1500 J
+  F6 two at the same firing angle: combined mean torque                 +119.366207318922 N m
+  F6 two at the same firing angle: largest and smallest combined torque +1336.901522, -280.112700 N m
+  F6 two at the same firing angle: lowest stored energy                 -1258.370536 J at 368.0357 deg
+  F6 two at the same firing angle: highest stored energy                +483.370536 J at 531.9643 deg
+  F6 two at the same firing angle: combined fluctuation of energy       +1741.74107142856 J
+  F6 two at the same firing angle: combined coefficient                 +1.1611607142857
+  F6 two at the same firing angle: equal basis: one cylinder of the same work, fluctuation+1741.74107142857 J
+  F6 two at the same firing angle: equal basis ratio                    +1.00000000000001
+  F6 two at the same firing angle: combined fluctuation against one cylinder's+1.99999999999999
+  check coincident pair (fluctuation / 2 x one cylinder's): A +1741.74107142856  B +1741.74107142857  rel 6.4e-15  tol 1e-12  same
+  F6: status and notes                                                  valid, D04.cylinders-coincide, D04.uneven-firing
+
+  check combined work (n x one cylinder / area of the summed curve): A +2250  B +2250  rel 1.8e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.81943357549608e-11  B +0  rel 4.2e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +1545.71331521738  B +1545.71311111111  rel 1.3e-07  tol 1e-06  same
+  F6b three, two of them together (0, 0, 360 deg): firing delays        0, 0, 360 deg
+  F6b three, two of them together (0, 0, 360 deg): combined work per 720 deg+2250 J
+  F6b three, two of them together (0, 0, 360 deg): combined mean torque +179.049310978383 N m
+  F6b three, two of them together (0, 0, 360 deg): largest and smallest combined torque+1317.802929, -311.943688 N m
+  F6b three, two of them together (0, 0, 360 deg): lowest stored energy -644.106658 J at 372.2283 deg
+  F6b three, two of them together (0, 0, 360 deg): highest stored energy+901.606658 J at 527.7717 deg
+  F6b three, two of them together (0, 0, 360 deg): combined fluctuation of energy+1545.71331521738 J
+  F6b three, two of them together (0, 0, 360 deg): combined coefficient +0.686983695652166
+  F6b three, two of them together (0, 0, 360 deg): equal basis: one cylinder of the same work, fluctuation+2612.61160714286 J
+  F6b three, two of them together (0, 0, 360 deg): equal basis ratio    +1.69023038193563
+  F6b three, two of them together (0, 0, 360 deg): combined fluctuation against one cylinder's+1.77490597261921
+  F6b: status and notes                                                 valid, D04.cylinders-coincide, D04.uneven-firing
+
+  check combined work (n x one cylinder / area of the summed curve): A +3000  B +3000  rel 1.5e-16  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +7.38964445190504e-12  B +0  rel 1.1e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +1896.68981481481  B +1896.6897777777  rel 2.0e-08  tol 1e-06  same
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): firing delays0, 90, 180, 270 deg
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined work per 720 deg+3000 J
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined mean torque+238.732414637843 N m
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): largest and smallest combined torque+636.619772, -159.154943 N m
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): lowest stored energy-1715.844907 J at 412.0833 deg
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): highest stored energy+180.844907 J at 52.0833 deg
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined fluctuation of energy+1896.68981481481 J
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined coefficient+0.632229938271604
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): equal basis: one cylinder of the same work, fluctuation+3483.48214285714 J
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): equal basis ratio+1.83661140353477
+  F8 four, 90 deg apart on a 720 deg cycle (spacing of a 360 deg cycle): combined fluctuation against one cylinder's+2.17792397036277
+  F8: status and notes                                                  valid, D04.uneven-firing
+  F8 against even firing (F2-4): fluctuation ratio                      +10.1156790123455
+
+  check combined work (n x one cylinder / area of the summed curve): A +2250  B +2249.99999999999  rel 2.8e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.56319401867222e-11  B +0  rel 2.3e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +952.712477851154  B +952.712395061726  rel 8.7e-08  tol 1e-06  same
+  F9 three, 0, 180, 360 deg (bunched): firing delays                    0, 180, 360 deg
+  F9 three, 0, 180, 360 deg (bunched): combined work per 720 deg        +2249.99999999999 J
+  F9 three, 0, 180, 360 deg (bunched): combined mean torque             +179.049310978382 N m
+  F9 three, 0, 180, 360 deg (bunched): largest and smallest combined torque+617.521179, -190.985932 N m
+  F9 three, 0, 180, 360 deg (bunched): lowest stored energy             -504.438477 J at 391.6406 deg
+  F9 three, 0, 180, 360 deg (bunched): highest stored energy            +448.274001 J at 153.9046 deg
+  F9 three, 0, 180, 360 deg (bunched): combined fluctuation of energy   +952.712477851154 J
+  F9 three, 0, 180, 360 deg (bunched): combined coefficient             +0.423427767933847
+  F9 three, 0, 180, 360 deg (bunched): equal basis: one cylinder of the same work, fluctuation+2612.61160714286 J
+  F9 three, 0, 180, 360 deg (bunched): equal basis ratio                +2.74228759240732
+  F9 three, 0, 180, 360 deg (bunched): combined fluctuation against one cylinder's+1.09397716282793
+  F9: status and notes                                                  valid, D04.uneven-firing
+  F9 against even firing (F2-3): fluctuation ratio                      +2.21541583196721
+
+================================================================================================
+8. D04-F5 and D04-F7, refused inputs (status and code from the rules of the specification, 2.6)
+================================================================================================
+  F5a firing order 1-3-3-2                                              invalid-input, D04.firing-order-not-a-permutation
+  F5b three cylinders, two delays                                       invalid-input, D04.delay-count-mismatch
+  F5c delay 7 rad (401 deg) on 360 deg                                  invalid-input, D04.delay-outside-cycle
+  F5d a 720 deg curve on a declared 360 deg cycle                       unsupported, D04.mixed-cycle-basis
+  F7a delay 720 deg on 720 deg                                          invalid-input, D04.delay-outside-cycle
+  F7b delay -90 deg                                                     invalid-input, D04.delay-outside-cycle
+  F7c delay 540 deg on a 360 deg cycle                                  invalid-input, D04.delay-outside-cycle
+  F7d no cylinders                                                      invalid-input, D04.cylinder-count
+  F7e thirteen cylinders                                                invalid-input, D04.cylinder-count
+  F7f cycle of 540 deg                                                  invalid-input, D04.cycle-not-declared
+  accepted: four, even, 720 deg                                         valid
+  accepted: four, order 1-3-4-2                                         valid
+  accepted: two, 180 then 540 deg                                       valid, D04.uneven-firing
+  accepted: twelve, even                                                valid
+
+================================================================================================
+9. Solved problems
+================================================================================================
+  P001 (worked, O1): F2-2, two cylinders 360 deg apart (section 4)
+  P001: at 90 deg, cylinder 1 at 90 + cylinder 2 at 450                 -19.098593 + +668.450761 = +649.352168 N m
+  P001: at 450 deg, cylinder 1 at 450 + cylinder 2 at 90                +668.450761 + -19.098593 = +649.352168 N m
+  P001: at 540 deg, cylinder 1 at 540 + cylinder 2 at 180               +0.000000 + +0.000000 = +0.000000 N m
+  P001: at 630 deg, cylinder 1 at 630 + cylinder 2 at 270               -31.830989 + -140.056350 = -171.887339 N m
+
+  D04-F10, P002 (practice, O1): two cylinders of D05's P004 cycle (-40, -260, +1300, -60 J), 360 deg apart
+  check combined work (n x one cylinder / area of the summed curve): A +1880  B +1880  rel 1.9e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.70530256582424e-11  B +0  rel 2.1e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +833.829365079363  B +833.829333333334  rel 3.8e-08  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +2.29827629760937e-12  B +0  rel 2.8e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.77057210269548e-12  B +0  rel 4.6e-15  tol 1e-12  same
+  P002: firing delays                                                   0, 360 deg
+  P002: combined work per 720 deg                                       +1880 J
+  P002: combined mean torque                                            +149.605646506382 N m
+  P002: largest and smallest combined torque                            +802.140913, -203.718327 N m
+  P002: lowest stored energy                                            -21.914683 J at 16.7857 deg
+  P002: highest stored energy                                           +811.914683 J at 163.2143 deg
+  P002: combined fluctuation of energy                                  +833.829365079363 J
+  P002: combined coefficient                                            +0.443526258020937
+  P002: equal basis: one cylinder of the same work, fluctuation         +2151.24038461538 J
+  P002: equal basis ratio                                               +2.57995277536266
+  P002: combined fluctuation against one cylinder's                     +0.775207987951975
+  P002: combined torque at 450 deg                                      +802.140913183153 N m
+
+  P003 (worked, O2): firing angles
+  P003: even spacing, three, 720 deg                                    0, 240, 480 deg
+  P003: even spacing, four, 720 deg                                     0, 180, 360, 540 deg
+  P003: even spacing, six, 720 deg                                      0, 120, 240, 360, 480, 600 deg
+  P003: even spacing, three, 360 deg                                    0, 120, 240 deg
+  P003: even spacing, two, 360 deg                                      0, 180 deg
+  P003: four, order 1-3-4-2, delays of cylinders 1 to 4                 0, 540, 180, 360 deg
+  D04-F11, P004 (practice, O2): six cylinders on 720 deg, order 1-5-3-6-2-4
+  P004: delays of cylinders 1 to 6                                      0, 480, 240, 600, 120, 360 deg
+  check combined work (n x one cylinder / area of the summed curve): A +4500  B +4500  rel 6.1e-16  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.22826201934367e-11  B +0  rel 3.3e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +75.4963235294123  B +75.4962962962987  rel 3.6e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.38530779968249e-12  B +0  rel 2.1e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.80447927303746e-12  B +0  rel 5.7e-15  tol 1e-12  same
+  check six cylinders by firing order (fluctuation / even spacing): A +75.4963235294123  B +75.4963235294122  rel 5.6e-16  tol 1e-12  same
+
+  P005 (worked, O3) is D04-F1 (section 2)
+  D04-F12, P006 (practice, O3): two cylinders 180 deg apart on 360 deg; each 300 + 120 sin th + 80 cos 2th - 40 sin 3th + 30 sin 4th
+  check combined curve (rotated harmonics / direct sum of shifted copies, 3600 angles): A +4.54747350886464e-13  B +0  rel 7.6e-16  tol 1e-12  same
+  check combined curve (rotated harmonics / surviving harmonics x n, 3600 angles): A +2.27373675443232e-13  B +0  rel 3.8e-16  tol 1e-12  same
+  check combined fluctuation (closed form at crossings / Simpson of the direct sum, 72000): A +160  B +160  rel 1.4e-15  tol 1e-07  same
+  P006: combined mean torque                                            +600 N m
+  P006: combined harmonics (order, cos, sin)                            2: +160.000000, +0.000000; 4: +0.000000, +60.000000
+  P006: one cylinder: work, fluctuation                                 1884.955592 J, 280.349579 J
+  P006: one cylinder: coefficient                                       +0.148730071054573
+  P006: combined: work, fluctuation                                     3769.911184 J, 160.000000 J
+  P006: combined: coefficient                                           +0.0424413181578388
+  P006: combined crossings                                              45.0000, 135.0000, 225.0000, 315.0000 deg
+  P006: equal basis: one cylinder of the same work, fluctuation         +560.69915831152 J
+  P006: equal basis ratio                                               3.504370
+
+  P007 (worked, O3) is D04-F2 (section 4); P008 (worked, O3, reference-only) is D04-F4 (section 6)
+  P009 (worked, O4) is D04-F2-2u (section 4); P010 (practice, O4) is D04-F9 (section 7);
+  P011 (worked, O4) is D04-F6 (section 7)
+
+================================================================================================
+10. Assessment items
+================================================================================================
+  D04-F13, P101: one cylinder -35, -210, +1100, -45 J; two cylinders 360 deg apart; at 420 deg
+  P101: cylinder 1 at 420 deg                                           +466.854499736227 N m
+  P101: cylinder 2 at 60 deg                                            -14.8544613552436 N m
+  P101: combined at 420 deg                                             +452.000038380983 N m
+  P101 slip: cylinder 2 read at 420 deg as well                         +933.708999472453 N m
+  D04-F14, P102, P105, P106: three of those cylinders, 240 deg apart
+  check combined work (n x one cylinder / area of the summed curve): A +2430  B +2430  rel 1.3e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +2.41016095969826e-11  B +0  rel 3.4e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +450.775418061665  B +450.775358024693  rel 1.3e-07  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +1.35499202968665e-12  B +0  rel 1.9e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +3.0633540225079e-12  B +0  rel 4.4e-15  tol 1e-12  same
+  P102: firing delays                                                   0, 240, 480 deg
+  P102: combined work per 720 deg                                       +2430 J
+  P102: combined mean torque                                            +193.373255856653 N m
+  P102: largest and smallest combined torque                            +646.169069, -103.981229 N m
+  P102: lowest stored energy                                            -419.601252 J at 149.4839 deg
+  P102: highest stored energy                                           +31.174166 J at 499.3773 deg
+  P102: combined fluctuation of energy                                  +450.775418061665 J
+  P102: combined coefficient                                            +0.185504287268175
+  P102: equal basis: one cylinder of the same work, fluctuation         +2720.45880681818 J
+  P102: equal basis ratio                                               +6.03506468590537
+  P102: combined fluctuation against one cylinder's                     +0.497094920458163
+  P102 slip: mean over 360 deg                                          +386.746511713305 N m
+  P106 slip: equal basis left out (one cylinder's own fluctuation / combined)+2.01168822863512
+  D04-F15, P103: five cylinders on 720 deg, even
+  P103: firing angles                                                   0, 144, 288, 432, 576 deg
+  P103 slip: spaced on 360 deg                                          0, 72, 144, 216, 288 deg
+  D04-F16, P104: three cylinders on 720 deg, orders 1-3-2 and 1-2-3
+  P104: delays for 1-3-2                                                0, 480, 240 deg
+  P104: delays for 1-2-3                                                0, 240, 480 deg
+  check combined curve under two firing orders, P104 (1-3-2 / 1-2-3, 1440 angles): A +1.13686837721616e-13  B +0  rel 1.6e-16  tol 1e-12  same
+  P107 uses F2-2 and F2-2u (section 4)
+  D04-F17, P108: four cylinders of the P101 cylinder spaced 90 deg on 720 deg, against 180 deg
+  check combined work (n x one cylinder / area of the summed curve): A +3240  B +3240  rel 2.8e-16  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +7.73070496506989e-12  B +0  rel 1.1e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +1992.24669603524  B +1992.24645061724  rel 1.2e-07  tol 1e-06  same
+  P108 at 90 deg: firing delays                                         0, 90, 180, 270 deg
+  P108 at 90 deg: combined work per 720 deg                             +3240 J
+  P108 at 90 deg: combined mean torque                                  +257.831007808871 N m
+  P108 at 90 deg: largest and smallest combined torque                  +671.633860, -155.971844 N m
+  P108 at 90 deg: lowest stored energy                                  -1806.123348 J at 411.5419 deg
+  P108 at 90 deg: highest stored energy                                 +186.123348 J at 51.5419 deg
+  P108 at 90 deg: combined fluctuation of energy                        +1992.24669603524 J
+  P108 at 90 deg: combined coefficient                                  +0.614890955566432
+  P108 at 90 deg: equal basis: one cylinder of the same work, fluctuation+3627.27840909091 J
+  P108 at 90 deg: equal basis ratio                                     +1.82069741478781
+  P108 at 90 deg: combined fluctuation against one cylinder's           +2.19696033372255
+  check combined work (n x one cylinder / area of the summed curve): A +3240  B +3239.99999999999  rel 2.0e-15  tol 1e-12  same
+  check combined curve (merged corners / direct sum of shifted copies, 1440 angles): A +1.62572177941911e-11  B +0  rel 2.3e-14  tol 1e-12  same
+  check combined fluctuation (exact segments / Simpson of the direct sum, 14400): A +202.500000000002  B +202.500000000006  rel 1.7e-14  tol 1e-06  same
+  check harmonics that cancel (Fourier of the sum, orders 1 to 24 not multiples of n / 0): A +2.43763894915861e-12  B +0  rel 3.5e-15  tol 1e-12  same
+  check harmonics that survive (Fourier of the sum / n x Fourier of one, multiples of n): A +6.1196379652837e-12  B +0  rel 8.7e-15  tol 1e-12  same
+  P108 at 180 deg: firing delays                                        0, 180, 360, 540 deg
+  P108 at 180 deg: combined work per 720 deg                            +3239.99999999999 J
+  P108 at 180 deg: combined mean torque                                 +257.83100780887 N m
+  P108 at 180 deg: largest and smallest combined torque                 +515.662016, +0.000000 N m
+  P108 at 180 deg: lowest stored energy                                 -101.250000 J at 45.0000 deg
+  P108 at 180 deg: highest stored energy                                +101.250000 J at 495.0000 deg
+  P108 at 180 deg: combined fluctuation of energy                       +202.500000000002 J
+  P108 at 180 deg: combined coefficient                                 +0.0625000000000008
+  P108 at 180 deg: equal basis: one cylinder of the same work, fluctuation+3627.27840909091 J
+  P108 at 180 deg: equal basis ratio                                    +17.9124859708191
+  P108 at 180 deg: combined fluctuation against one cylinder's          +0.223307920883585
+  P108: fluctuation ratio, 90 deg spacing / 180 deg spacing             +9.8382552890628
+
+================================================================================================
+11. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
+================================================================================================
+  ch:L341  printed          1651.845587   here          1651.845587   same
+  ch:L341  printed               12.820   here               12.820   same
+  ch:L339  printed            2513.2741   here            2513.2741   same
+  ch:L339  printed           550.615196   here           550.615196   same
+  ch:L339  printed             0.219083   here             0.219083   same
+  ch:L340  printed            7539.8224   here            7539.8224   same
+  ch:L340  printed           128.854081   here           128.854081   same
+  ch:L340  printed             0.017090   here             0.017090   same
+  ch:L345  printed               750.00   here               750.00   same
+  ch:L345  printed              59.6831   here              59.6831   same
+  ch:L345  printed             668.4508   here             668.4508   same
+  ch:L345  printed            -140.0563   here            -140.0563   same
+  ch:L346  printed             870.8705   here             870.8705   same
+  ch:L346  printed             1.161161   here             1.161161   same
+  ch:L346  printed             870.8705   here             870.8705   same
+  ch:L346  printed                1.000   here                1.000   same
+  ch:L349  printed              1500.00   here              1500.00   same
+  ch:L349  printed             119.3662   here             119.3662   same
+  ch:L349  printed             649.3522   here             649.3522   same
+  ch:L349  printed            -171.8873   here            -171.8873   same
+  ch:L350  printed             679.4669   here             679.4669   same
+  ch:L350  printed             0.452978   here             0.452978   same
+  ch:L350  printed            1741.7411   here            1741.7411   same
+  ch:L350  printed                2.563   here                2.563   same
+  ch:L353  printed              1500.00   here              1500.00   same
+  ch:L353  printed             119.3662   here             119.3662   same
+  ch:L353  printed             636.6198   here             636.6198   same
+  ch:L353  printed            -159.1549   here            -159.1549   same
+  ch:L354  printed            1118.7566   here            1118.7566   same
+  ch:L354  printed             0.745838   here             0.745838   same
+  ch:L354  printed            1741.7411   here            1741.7411   same
+  ch:L354  printed                1.557   here                1.557   same
+  ch:L357  printed              2250.00   here              2250.00   same
+  ch:L357  printed             179.0493   here             179.0493   same
+  ch:L357  printed             611.1550   here             611.1550   same
+  ch:L357  printed            -106.1033   here            -106.1033   same
+  ch:L358  printed             430.0378   here             430.0378   same
+  ch:L358  printed             0.191128   here             0.191128   same
+  ch:L358  printed            2612.6116   here            2612.6116   same
+  ch:L358  printed                6.075   here                6.075   same
+  ch:L363  printed              3000.00   here              3000.00   same
+  ch:L363  printed             238.7324   here             238.7324   same
+  ch:L363  printed             477.4648   here             477.4648   same
+  ch:L363  printed               0.0000   here               0.0000   same
+  ch:L364  printed             187.5000   here             187.5000   same
+  ch:L364  printed             0.062500   here             0.062500   same
+  ch:L364  printed            3483.4821   here            3483.4821   same
+  ch:L364  printed               18.579   here               18.579   same
+  ch:L367  printed              4500.00   here              4500.00   same
+  ch:L367  printed             358.0986   here             358.0986   same
+  ch:L367  printed             534.7606   here             534.7606   same
+  ch:L367  printed             261.0141   here             261.0141   same
+  ch:L368  printed              75.4963   here              75.4963   same
+  ch:L368  printed             0.016777   here             0.016777   same
+  ch:L368  printed            5225.2232   here            5225.2232   same
+  ch:L368  printed               69.212   here               69.212   same
+  ch:L371  printed   [0, 540, 180, 360]   here   [0, 540, 180, 360]   same
+  ch:L371  printed   [0, 180, 540, 360]   here   [0, 180, 540, 360]   same
+  ch:L374  printed              28.1527   here              28.1527   same
+  ch:L374  printed             0.146629   here             0.146629   same
+  ch:L374  printed              18.0314   here              18.0314   same
+  ch:L374  printed             0.046957   here             0.046957   same
+  ch:L375  printed              56.3054   here              56.3054   same
+  ch:L375  printed                3.123   here                3.123   same
+  ch:L334  printed             0.00e+00   here             0.00e+00   same
+  ch:L338  printed                 1200   here                 1200   same
+  ch:L338  printed                  180   here                  180   same
+  ch:L338  printed                   75   here                   75   same
+  68 of 68 same
+
+  Notes on chapter wording (not discrepancies of value):
+  ch:L369  'firing order changes which cylinder fires, not the combined curve': true because both orders
+           use the same set of firing angles; a firing order with a different set changes the curve
+  ch:L380  D04-F5d names cycleSpansRad [360, 720 deg] for two cylinders; the plan's D04Params has one
+           single curve for every cylinder, so this file reads F5d as a curve whose span differs from the
+           declared cycle
+
+================================================================================================
+12. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale)
+================================================================================================
+  coincident pair                                                        6.4e-15  (tolerance 1e-12)
+  combined curve                                                         4.3e-14  (tolerance 1e-12)
+  combined curve under two firing orders                                 1.7e-16  (tolerance 1e-12)
+  combined curve under two firing orders, P104                           1.6e-16  (tolerance 1e-12)
+  combined fluctuation                                                   4.3e-07  (tolerance 1e-06)
+  combined work                                                          5.8e-15  (tolerance 1e-12)
+  four cylinders: fluctuation                                            1.2e-14  (tolerance 1e-12)
+  four cylinders: largest torque                                         2.1e-15  (tolerance 1e-12)
+  harmonics that cancel                                                  3.7e-15  (tolerance 1e-12)
+  harmonics that survive                                                 8.7e-15  (tolerance 1e-12)
+  one rig: fluctuation                                                   1.5e-09  (tolerance 1e-07)
+  six cylinders by firing order                                          5.6e-16  (tolerance 1e-12)
+  two rigs: fluctuation                                                  8.1e-09  (tolerance 1e-07)
+  work per turn, one rig                                                 2.2e-15  (tolerance 1e-09)
+
+  route pairs that differ beyond tolerance: 0
+
+================================================================================================
+13. Intermediate steps quoted in the specification
+================================================================================================
+  720 deg / 4, 720 deg / 6, 360 deg / 3                                 180, 120, 120 deg
+  one cylinder of the preset: net work per 720 deg                      +750 J
+  one cylinder of the preset: fluctuation                               +870.87053571428 J
+  F1: one cylinder x 3 (equal basis)                                    +1651.84558738721 J
+  4 pi                                                                  +12.5663706143592
+  2 pi                                                                  +6.28318530717959
+END
