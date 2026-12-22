@@ -286,6 +286,14 @@ P is the rod attachment at OP = L. The end of the slotted bar is a different poi
 
 Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T3, T4. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
 
+### Run contract and bench export, preview candidate · 22 December 2026
+
+Draft for owner and faculty review. Nothing here approves a gate, a release or this specification.
+
+**Run contract (master S2).** `run.ts` wraps the model and solves nothing; `model.ts` is unchanged and the outputs equal a direct model call bit for bit. `shaperVelocityRun` (model `shaper-velocity`) takes the centre distance, crank, lever and rod in SI units and the crank speed. The crank angle is the query coordinate. A reversed crank is refused as `invalid-input`, as the model answers today, so such a case has no run ID; fixture K03-F19 asks for reversed velocities and stays open for the owner. The run ID is the SHA-256 of the canonical snapshot: topic, model and version, convention `K-xy-ccw-v1`, SI inputs and solver settings. Bad input is refused before any run exists, with a reason and no partial result. The solver settings are fixed for a model version; any other value is `unsupported`. Tests: `tests/run.test.ts`.
+
+**Bench export (master E2).** The strobe bench writes layout version 4. The JSON and the CSV both carry the input SI values, the solver settings, the run ID and the full-precision numbers behind the rounded readings and sentences, with units in the CSV headers; the readings stay rounded. The two files share the export ID and time. A case that cannot supply one of these is refused, not exported with blanks. The bench exports 101 equal steps of the case on screen, not the 1° step of 2.1. Tests: `tests/scaffold/bench-export.test.ts`.
+
 ### Historical implementation notes through 19 December 2026
 
 The records below describe the scope of each earlier change on its own date. Use the candidate above for current coverage and marking.
