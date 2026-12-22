@@ -47,7 +47,7 @@ describe('M03 case envelope: what is written', () => {
   });
 
   it('every case of the Experiment makes the round trip, in one spelling each, inside the cap and in the URL-safe alphabet', () => {
-    expect(all).toHaveLength(8);
+    expect(all).toHaveLength(12);
     const seen = new Set<string>();
     for (const c of all) {
       const payload = encodeCase(c), text = Buffer.from(payload, 'base64url').toString('utf8'), snapshot = JSON.parse(text) as ReturnType<typeof good>;
@@ -63,7 +63,7 @@ describe('M03 case envelope: what is written', () => {
       expect(Object.keys(snapshot).sort()).toEqual(['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId']);
       seen.add(payload);
     }
-    expect(seen.size).toBe(8);
+    expect(seen.size).toBe(12);
     // No notes, scores or personal data: nothing in the envelope but the snapshot's own keys (master U1, E1).
     expect(STATION_JSON).not.toMatch(/note|score|name|mail|user/i);
   });

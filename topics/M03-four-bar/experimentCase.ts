@@ -15,11 +15,13 @@ import { validateInput } from './model';
 import type { FourBarInput } from './model';
 import { BEAM_MM, FRAME_MM, ROD_MM, START_CRANK } from './station';
 
-// Link lengths in cyclic order L1..L4. Chapter SSOT M03: 30, 60, 70, 80 mm (Grashof) and 40, 50, 60, 80 mm (not Grashof).
+// Link lengths in cyclic order L1..L4. Chapter SSOT M03: 30, 60, 70, 80 mm (Grashof) and 40, 50, 60, 80 mm (not Grashof);
+// change point 40, 60, 60, 80 mm (40 + 80 = 60 + 60; no source, working convention C1-11 of 22 December 2026, for faculty review).
 // The notes do not fix the cyclic order; this order is a proposal (chapter SSOT OI-02) and is stated in More.
 export const lengthSets = [
   { id: 'grashof', label: '30, 60, 70 and 80 mm: a link can turn fully', mm: [30, 60, 70, 80] },
-  { id: 'rocking', label: '40, 50, 60 and 80 mm: no link can turn fully', mm: [40, 50, 60, 80] }
+  { id: 'rocking', label: '40, 50, 60 and 80 mm: no link can turn fully', mm: [40, 50, 60, 80] },
+  { id: 'change', label: '40, 60, 60 and 80 mm: all four links can line up', mm: [40, 60, 60, 80] }
 ] as const;
 export type LengthSetId = (typeof lengthSets)[number]['id'];
 
@@ -35,6 +37,13 @@ export function stationCase(): ExperimentCase | undefined {
   return set ? { setId: set.id, ground: engine.indexOf(FRAME_MM) + 1 } : undefined;
 }
 
+/** A link of a set as the fixed-link choice names it. Two links of one length are told apart by the link before or after them in the loop. */
+export function linkName(mm: readonly number[], i: number): string {
+  const l = mm[i]!;
+  if (mm.indexOf(l) === mm.lastIndexOf(l)) return `${l} mm`;
+  const before = mm[(i + 3) % 4]!, after = mm[(i + 1) % 4]!;
+  return `${l} mm, next to the ${before === l ? after : before} mm link`;
+}
 /** The input is the shortest link when it touches the fixed link, otherwise the next link round. */
 export function inputFor(mm: readonly number[], ground: number): number {
   const wrap = (k: number) => 1 + ((((k - 1) % 4) + 4) % 4), shortest = mm.indexOf(Math.min(...mm)) + 1;

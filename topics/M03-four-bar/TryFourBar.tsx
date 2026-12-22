@@ -1,16 +1,19 @@
 // M03 Experiment, "Turn the crank / Fix a different link / Change a length" (chapter SSOT M03, sections 4 and 4A: X1, X8).
-// One screen: one instruction, the stage, one handle, one observation after an action, five controls.
+// One screen: one instruction, the stage, one handle, one observation after an action, five controls; where the links line up, one more button (motion.ts).
 // Every pose and classification comes from model.ts; this file draws and times, it solves nothing.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
 import { reviewHref } from '../../src/app/course-view';
 import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
-import { CASE_PARAM, inputOf, lengthSets, openingFor } from './experimentCase';
+import { CASE_PARAM, inputOf, lengthSets, linkName, openingFor } from './experimentCase';
 import type { ExperimentCase, LengthSetId } from './experimentCase';
 import { chainName } from './station';
+import { inLineAt, onward, otherWay, travel } from './motion';
+import type { Direction, InLine } from './motion';
 
 // The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
 export { inputOf, lengthSets };
@@ -28,24 +31,28 @@ export function startAngle(x: FourBarInput): number {
   return 0;
 }
 
-export function observationFor(c: Classification, touched: boolean, atLimit: boolean): string {
+export const OTHER_WAY = 'Carry on the other way';
+export function observationFor(c: Classification, touched: boolean, inLine: InLine | null): string {
   if (!touched) return '';
-  if (atLimit) return 'The links line up here: this is as far as the handle can go.';
+  if (inLine === 'limit') return `The links line up here: this is as far as the handle can go. Play goes back in the same shape. “${OTHER_WAY}” goes back in the other shape, with the coupler and the output bent to the other side.`;
+  if (inLine === 'change-point') return `All four links line up here, so there are two ways on. Play keeps the same shape. “${OTHER_WAY}” takes the other shape, with the coupler and the output bent to the other side.`;
   switch (c) {
     case 'crank-rocker': return 'The shortest link turns all the way round; the other link on the fixed link only rocks to and fro.';
     case 'double-crank': return 'Both links on the fixed link turn all the way round.';
     case 'double-rocker': return 'Neither link on the fixed link can turn all the way round: both only rock to and fro.';
     case 'non-Grashof': return 'No link can turn all the way round.';
+    case 'change-point': return 'Shortest plus longest equals the other two. The links can all fall into one line, and the motion stops there.';
     default: return 'These links cannot move normally.';
   }
 }
 
 
-/** Fixed drawing frame for one choice of lengths, fixed link and input: bounds of every reachable pose, so the stage does not jump. */
-export function bounds(x: FourBarInput, run: Run) {
+/** Fixed drawing frame for one choice of lengths, fixed link and input: bounds of every reachable pose, so the stage does not jump.
+ * `bothShapes` makes room for the two assemblies, for a linkage that can pass from one to the other. */
+export function bounds(x: FourBarInput, run: Run, bothShapes = false) {
   const pts: Pt[] = [[0, 0], [run.rolesMm!.g, 0]];
-  for (const [s, e] of run.domain!.intervals) for (let k = 0; k <= 36; k++) {
-    const q = queryAt(x, s + ((e - s) * k) / 36);
+  for (const branch of bothShapes ? [1, -1] as const : [x.branch]) for (const [s, e] of run.domain!.intervals) for (let k = 0; k <= 36; k++) {
+    const q = queryAt({ ...x, branch }, s + ((e - s) * k) / 36);
     if (q.A) pts.push(q.A); if (q.B) pts.push(q.B);
   }
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), m = 16;
@@ -108,17 +115,27 @@ export function TryFourBar() {
 function Bench({ start }: { start: ExperimentCase }) {
   const [setId, setSetId] = useState<LengthSetId>(start.setId), [ground, setGround] = useState(start.ground);
   const mm = lengthSets.find((s) => s.id === setId)!.mm;
-  const x = useMemo(() => inputOf(mm, ground), [mm, ground]), run = useMemo(() => runOf(x), [x]);
-  const view = useMemo(() => bounds(x, run), [x, run]);
-  const [deg, setDeg] = useState(() => startAngle(inputOf(mm, ground))), [playing, setPlaying] = useState(false), [dir, setDir] = useState<1 | -1>(1), [touched, setTouched] = useState(false), [limit, setLimit] = useState(false);
+  // Which of the two assemblies is on show: the opening one (+1) until the learner carries on the other way (motion.ts).
+  const [branch, setBranch] = useState<Direction>(1);
+  const x = useMemo(() => inputOf(mm, ground, branch), [mm, ground, branch]), run = useMemo(() => runOf(inputOf(mm, ground)), [mm, ground]);
+  const view = useMemo(() => bounds(inputOf(mm, ground), run, run.domain!.events.length > 0), [mm, ground, run]);
+  const [deg, setDeg] = useState(() => startAngle(inputOf(mm, ground))), [playing, setPlaying] = useState(false), [dir, setDir] = useState<Direction>(1), [touched, setTouched] = useState(false);
   const degRef = useRef(deg), dirRef = useRef(dir);
   degRef.current = deg; dirRef.current = dir;
+  const inLine = inLineAt(run, deg * DEG);
+  // While the pointer is down on the handle, a pose in line holds it: going on needs a new press, so the stop cannot slip past unseen. Going back is free.
+  const handle = useRef<HTMLInputElement>(null), pressed = useRef(false), held = useRef<{ at: number; back: Direction } | null>(null);
+  useEffect(() => {
+    const up = () => { pressed.current = false; held.current = null; };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    return () => { window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+  }, []);
   const q = queryAt(x, deg * DEG), good = useRef<Query>(q);
   if (q.A && q.B) good.current = q; // keep the last real pose if the handle asks for an unreachable angle
   const shown = q.A ? q : good.current;
   const choose = (nextSet: LengthSetId, nextGround: number) => {
     const m = lengthSets.find((s) => s.id === nextSet)!.mm, nx = inputOf(m, nextGround);
-    setPlaying(false); setSetId(nextSet); setGround(nextGround); setDeg(startAngle(nx)); setTouched(false); setLimit(false); setDir(1);
+    setPlaying(false); setSetId(nextSet); setGround(nextGround); setDeg(startAngle(nx)); setTouched(false); setDir(1); setBranch(1); held.current = null;
   };
   const reset = () => choose(setId, ground);
   const move = (d: number) => {
@@ -126,43 +143,55 @@ function Bench({ start }: { start: ExperimentCase }) {
     // trailing change event) is not a new request and must not undo the limit.
     if (d === Math.round(degRef.current)) return;
     setTouched(true); setPlaying(false);
-    const next = queryAt(x, d * DEG);
-    if (next.status === 'valid' || next.status === 'event-limited') { setDeg(d); setLimit(false); return; }
-    // An unreachable request moves the linkage to the real motion limit (where the links line up), so the sentence is true.
-    const edge = nearestReachable(run, d * DEG);
-    if (edge !== null) { setDeg(edge / DEG); setLimit(true); }
+    if (held.current && (d - held.current.at) * held.current.back <= 0) return;
+    held.current = null;
+    const way: Direction = d > degRef.current ? 1 : -1, step = travel(run, degRef.current * DEG, (d - degRef.current) * DEG), next = queryAt(x, d * DEG);
+    // On the way the handle stops at a change point. An unreachable request moves the linkage to the real motion limit (where the links line up), so the sentence is true.
+    const to = step.stopped === 'change-point' ? step.theta : next.status === 'valid' || next.status === 'event-limited' ? d * DEG : nearestReachable(run, d * DEG);
+    if (to === null) return;
+    if (inLineAt(run, to) !== null && pressed.current) held.current = { at: to / DEG, back: -way as Direction };
+    setDir(way); setDeg(to / DEG);
   };
-  // Entry is paused (X8). Playback runs at constant speed; at a motion limit it stops and the next Play goes the other way.
+  // Entry is paused (X8). Playback runs at constant speed; where the links line up it stops, and the next Play goes on in the same shape (back again at a limit).
   useEffect(() => {
     if (!playing) return;
     let id = 0, last: number | null = null;
     const frame = (now: number) => {
       if (document.hidden) { setPlaying(false); return; }
       if (last !== null) {
-        const step = (SPEED * Math.min(now - last, 100)) / 1000 * dirRef.current, want = degRef.current + step;
-        const wrapped = ((want % 360) + 360) % 360; // wrap across the 0/360 seam; the model decides where the real motion limits are
-        const probe = queryAt(x, wrapped * DEG);
-        if ((probe.status === 'valid' || probe.status === 'event-limited')) { setDeg(wrapped); degRef.current = wrapped; }
-        else { setPlaying(false); setLimit(true); setDir((v) => (v === 1 ? -1 : 1)); return; }
+        const step = (SPEED * Math.min(now - last, 100)) / 1000 * dirRef.current, next = travel(run, degRef.current * DEG, step * DEG);
+        if (step !== 0) { degRef.current = next.theta / DEG; setDeg(degRef.current); }
+        if (step !== 0 && next.stopped) { setPlaying(false); return; }
       }
       last = now; id = requestAnimationFrame(frame);
     };
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
-  }, [playing, x, run]);
+  }, [playing, run]);
   useEffect(() => { const hide = () => { if (document.hidden) setPlaying(false); }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide); }, []);
-  const toggle = () => { setTouched(true); setLimit(false); setPlaying((v) => !v); };
+  const toggle = () => { setTouched(true); if (!playing && inLine) setDir(onward(run, deg * DEG, dir)); setPlaying((v) => !v); };
+  const carryOn = () => {
+    const next = otherWay(run, { theta: deg * DEG, branch, dir });
+    if (!next) return;
+    setBranch(next.branch); setDir(next.dir); setPlaying(true);
+    handle.current?.focus(); // the button goes away as the motion starts: the handle takes the focus, and Space there pauses
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === ' ') { e.preventDefault(); toggle(); }
+    else if (e.repeat && inLine && /^(Arrow|Page)/.test(e.key)) e.preventDefault(); // a key held down stops at a pose in line too; a new press goes on
+  };
   const sorted = [...mm].sort((a, b) => a - b) as [number, number, number, number];
   return <section className="try-fourbar" data-testid="try-fourbar" aria-label="Turn the crank">
     <p className="try-instruction">{instruction}</p>
     <Stage run={run} q={shown} view={view} />
     <ul className="fb-key" aria-label="Key"><li><i className="key-ground" aria-hidden="true" />Fixed link</li><li><i className="key-in" aria-hidden="true" />Input (handle)</li><li><i className="key-co" aria-hidden="true" />Coupler</li><li><i className="key-out" aria-hidden="true" />Output</li><li><i className="key-arc" aria-hidden="true" />Reachable by the input</li></ul>
     <div className="try-handle"><label><span className="try-cue" aria-hidden={touched}>{touched ? '' : 'Drag me'}</span>
-      <input type="range" min={0} max={360} step={1} value={deg} aria-label="Handle: input angle" aria-valuetext={deg + ' degrees'} onChange={(e) => move(+e.target.value)} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); toggle(); } }} /></label></div>
-    <p className="try-observation" role="status" data-testid="observation">{observationFor(run.classification, touched, limit)}</p>
+      <input ref={handle} type="range" min={0} max={360} step={1} value={deg} aria-label="Handle: input angle" aria-valuetext={deg + ' degrees'} onChange={(e) => move(+e.target.value)} onPointerDown={() => { pressed.current = true; held.current = null; }} onKeyDown={onKey} /></label></div>
+    <p className="try-observation" role="status" data-testid="observation">{observationFor(run.classification, touched, playing ? null : inLine)}</p>
+    {touched && inLine && !playing && <p className="try-other-way"><Button onClick={carryOn} data-testid="other-way">{OTHER_WAY}</Button></p>}
     <div className="try-controls">
       <label className="sr-only" htmlFor="try-fourbar-ground">Fixed link</label>
-      <select id="try-fourbar-ground" value={ground} onChange={(e) => choose(setId, +e.target.value)}>{mm.map((l, i) => <option key={i} value={i + 1}>Fixed link: {l} mm</option>)}</select>
+      <select id="try-fourbar-ground" value={ground} onChange={(e) => choose(setId, +e.target.value)}>{mm.map((_, i) => <option key={i} value={i + 1}>Fixed link: {linkName(mm, i)}</option>)}</select>
       <Button tone="primary" onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Link className="primary-link" to="/lab/M03/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
@@ -175,9 +204,11 @@ function Bench({ start }: { start: ExperimentCase }) {
         <div><dt>Shortest plus longest</dt><dd data-testid="fb-sl">{sorted[0]} + {sorted[3]} = {sorted[0] + sorted[3]} mm</dd></div>
         <div><dt>The other two</dt><dd data-testid="fb-pq">{sorted[1]} + {sorted[2]} = {sorted[1] + sorted[2]} mm</dd></div>
         <div><dt>This chain</dt><dd data-testid="fb-class">{chainName(run.classification)}</dd></div>
+        <div><dt>Shape on show</dt><dd data-testid="fb-shape">{branch === 1 ? 'the opening shape' : 'the other shape'}</dd></div>
         {shown.mu !== undefined && <div><dt>Angle between coupler and output</dt><dd>{(shown.mu / DEG).toFixed(1)}°</dd></div>}
       </dl>
       <p data-testid="fb-rule">If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead.</p>
+      {run.classification === 'change-point' && <p data-testid="fb-change">Here the two sums are equal. This is called a change point: all four links can fall into one line, and from there the linkage can go on in either of its two shapes.</p>}
       <a className="fb-earlier" data-testid="legacy-review-link" href={reviewHref('experiment')}>Try the earlier four-bar demonstration</a>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; positions only, no forces or speeds. The order of the four links around the loop is a proposal. Draft content, faculty review pending.</p></details>
     </div></details>

@@ -66,7 +66,7 @@ export const concepts: readonly Concept[] = [
     body: [
       'Turn the input to an angle. Pin A is now in a known place, because OA has a fixed length.',
       'Pin B must be one coupler length from A and one output length from D. In general two points fit, one on each side of the line AD.',
-      'So one input angle leaves two possible shapes. The experiment draws one of them and keeps to it.',
+      'So one input angle leaves two possible shapes. The experiment opens on one of them and keeps to it until the links line up.',
       'Once you know which shape the linkage is in, one number, the input angle, sets every position. That is why a four-bar has one freedom. The count from the topic on mobility agrees.',
     ],
     rules: ['Freedoms = 3 × (links − 1) − 2 × (pin joints) = 3 × 3 − 2 × 4 = 1'],
@@ -109,7 +109,7 @@ export const concepts: readonly Concept[] = [
       'Now the order matters. Read “next to” and “opposite” from the order of the links round the loop.',
       'The table gives the three cases and their names. The names are used here only when a link can turn fully.',
       'If the rule says no link can turn fully, all links rock, whichever link is fixed. This lesson calls that loop a triple-rocker. Books do not agree on the name, so no problem asks for it.',
-      'With the link opposite the shortest fixed, the shortest link is the coupler. It still turns fully relative to its two neighbours. The experiment stops at each limit and does not show that full turn.',
+      'With the link opposite the shortest fixed, the shortest link is the coupler. It still turns fully relative to its two neighbours. To see that turn in the experiment, press “Carry on the other way” at each limit.',
     ],
     table: {
       head: ['Fixed link, when a link can turn fully', 'What the two links on the fixed link do', 'Name'],
@@ -130,7 +130,7 @@ export const concepts: readonly Concept[] = [
       'At one end they are stretched out. The distance from O to B is then coupler + input.',
       'At the other end they are folded over each other. The input is the shortest link here, so the distance from O to B is then coupler − input.',
       'Each end gives a triangle O, D, B with three known sides. The cosine rule gives the angle at D. The difference between the two angles is the swing.',
-      'An input that cannot turn fully stops in the same way. It stops where the coupler and the output fall into one line. The experiment tells you when the handle reaches that place.',
+      'An input that cannot turn fully stops in the same way. It stops where the coupler and the output fall into one line. The experiment stops there and offers two ways to go on.',
       'The angle between the coupler and the output at pin B is called the transmission angle. Near 90° the coupler turns the output well. Near 0° or 180° the two links are almost in one line, and the coupler hardly turns the output.',
       'This is a statement about shape only. This lesson works out no forces.',
     ],
