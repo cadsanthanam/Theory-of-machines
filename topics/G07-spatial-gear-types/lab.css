@@ -1,0 +1,10 @@
+/* G07 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g07-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g07-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px;align-items:start}
+.gear-figure:has(>.g07-views){max-width:none}.gear-read .panel>.g07-views{max-width:760px}
+.g07-view{min-width:0}.g07-views+*{margin-top:4px}
+.g07-shafts{max-width:460px}
+.g07-previous{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:6px 0}.g07-previous p{margin:0;font-weight:600;color:var(--error)}
+.g07-questions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:8px 0}
+.gear-card .g07-view{max-width:420px}
+.g07-view[data-view=along-wheel]{max-width:340px}
