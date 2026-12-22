@@ -208,10 +208,10 @@ Both assumptions are always shown: uniform pressure (new faces) and uniform wear
   F02's collar: friction radius 20 mm is the uniform-wear radius of a 15 to 25 mm ring -> section 3 P007
 ====================================================================================================
 6. QUERIES OF THE PRESSURE STRIP (SSOT 2.8): preset collar, 100 intervals from ri to ro
-    r=0.03 m: uniform pressure 1414710.60526129 Pa; uniform wear 2122065.90789194 Pa; load per metre of radius 266666.666666667 and 400000 N/m
-    r=0.0303 m: uniform pressure 1414710.60526129 Pa; uniform wear 2101055.35434845 Pa; load per metre of radius 269333.333333333 and 400000 N/m
-    r=0.045 m: uniform pressure 1414710.60526129 Pa; uniform wear 1414710.60526129 Pa; load per metre of radius 400000 and 400000 N/m
-    r=0.06 m: uniform pressure 1414710.60526129 Pa; uniform wear 1061032.95394597 Pa; load per metre of radius 533333.333333333 and 400000 N/m
+    r=0.03 m: uniform pressure 1414710.60526129 Pa, load per metre 266666.666666667 N/m, torque per metre 400 N; uniform wear 2122065.90789194 Pa, load per metre 400000 N/m, torque per metre 600 N
+    r=0.0303 m: uniform pressure 1414710.60526129 Pa, load per metre 269333.333333333 N/m, torque per metre 408.04 N; uniform wear 2101055.35434845 Pa, load per metre 400000 N/m, torque per metre 606 N
+    r=0.045 m: uniform pressure 1414710.60526129 Pa, load per metre 400000 N/m, torque per metre 900 N; uniform wear 1414710.60526129 Pa, load per metre 400000 N/m, torque per metre 900 N
+    r=0.06 m: uniform pressure 1414710.60526129 Pa, load per metre 533333.333333333 N/m, torque per metre 1600 N; uniform wear 1061032.95394597 Pa, load per metre 400000 N/m, torque per metre 1200 N
     grid step (ro - ri)/100 = 0.0003 m; query outside [ri, ro] -> unsupported
   solid pivot 0 to 60 mm: query at r = 0 -> uniform pressure 1061032.95394597 Pa; uniform wear: singular (unbounded)
 ====================================================================================================

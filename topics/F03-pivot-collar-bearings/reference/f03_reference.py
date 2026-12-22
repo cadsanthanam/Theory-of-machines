@@ -341,9 +341,11 @@ if __name__ == "__main__":
 
     head("6. QUERIES OF THE PRESSURE STRIP (SSOT 2.8): preset collar, 100 intervals from ri to ro")
     for r in (0.030, 0.0303, 0.045, 0.060):
-        P("    r=%s m: uniform pressure %s Pa; uniform wear %s Pa; load per metre of radius %s and %s N/m"
-          % (F(r), F(a_pressure(12000.0, 0.03, 0.06, "up", r)), F(a_pressure(12000.0, 0.03, 0.06, "uw", r)),
-             F(a_pressure(12000.0, 0.03, 0.06, "up", r) * 2 * math.pi * r), F(12000.0 / 0.03)))
+        pu, pwr = a_pressure(12000.0, 0.03, 0.06, "up", r), a_pressure(12000.0, 0.03, 0.06, "uw", r)
+        P("    r=%s m: uniform pressure %s Pa, load per metre %s N/m, torque per metre %s N; "
+          "uniform wear %s Pa, load per metre %s N/m, torque per metre %s N"
+          % (F(r), F(pu), F(pu * 2 * math.pi * r), F(0.05 * pu * 2 * math.pi * r * r),
+             F(pwr), F(pwr * 2 * math.pi * r), F(0.05 * pwr * 2 * math.pi * r * r)))
     P("    grid step (ro - ri)/100 = %s m; query outside [ri, ro] -> unsupported" % F(0.0003))
     P("  solid pivot 0 to 60 mm: query at r = 0 -> uniform pressure %s Pa; uniform wear: singular (unbounded)"
       % F(a_pressure(12000.0, 0.0, 0.06, "up", 0.0)))
