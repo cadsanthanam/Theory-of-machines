@@ -17,7 +17,7 @@ import { ENGINE_SETTING } from '../../src/shared/plant/engine/setting';
 import '../../src/shared/plant/engine/exhibit.css';
 import { JointOverlay } from './PlantOverlay';
 import { jointSession, resetStation } from './plantStore';
-import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, schematicAt, setGuess, toggleRule, turnTo } from './station';
+import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, conditionOf, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, schematicAt, setGuess, toggleRule, turnTo } from './station';
 import './lesson.css';
 
 const SPEED = 45; // degrees per second, as at station 4
@@ -48,7 +48,7 @@ const Plant: PlantVisitComponent = () => {
       <li>Using this engine as station 1, and the three joints chosen, are proposals (chapter SSOT M01, OI-09, OI-10, OI-11). The chapter had deferred this station; it is built as a draft. The question and sentences are draft wording, faculty review pending.</li>
       <li>The engine is a cutaway teaching model drawn larger than life. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless joints. No force, friction or wear is modelled or implied.</li>
-      <li>A rigidly bolted joint (two parts acting as one link) is not shown: the M01 joint model has no zero-freedom pair. The cam and spring follower and the windscreen wiper are not built.</li>
+      <li>A bolted joint (two parts acting as one link) is not shown on this machine; the 2D experiment has one. The cam and spring follower and the windscreen wiper are not built.</li>
     </ul>
     <p>{caveat}</p>
     <Link className="touch-link" to="/lab/M01/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
@@ -79,7 +79,8 @@ const Plant: PlantVisitComponent = () => {
     {learnedText && <p className="engine-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.rule && <div className="engine-count panel" data-testid="rule-panel">
       <h2>Show the joint type</h2>
-      <p>The M01 joint model calls this a <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
+      <p>{conditionOf(joint) ? 'In the assembled engine this behaves as a' : 'The M01 joint model calls this a'} <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
+      {conditionOf(joint) && <p data-testid="rule-condition">{conditionOf(joint)}</p>}
       <details><summary>Show the equation</summary><p data-testid="rule-equation">{equation(joint)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}
