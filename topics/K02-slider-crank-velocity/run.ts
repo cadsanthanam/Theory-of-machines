@@ -16,7 +16,7 @@ export const sliderCrankVelocityRun = defineSweptRun({
   parameters: {
     crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
     rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
-    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+    omegaRadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
   },
   // Topic SSOT 2.1, Method: closed form; the greatest speed from a grid, then golden section, then stationaryAngle.
   solver: {

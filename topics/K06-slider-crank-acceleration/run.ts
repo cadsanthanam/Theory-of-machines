@@ -18,8 +18,8 @@ export const sliderCrankAccelerationRun = defineSweptRun({
   parameters: {
     crankM: { label: 'crank radius', unitSI: 'm', inMillimetres: true },
     rodM: { label: 'rod length', unitSI: 'm', inMillimetres: true },
-    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
-    alphaRadS2: { label: 'crank angular acceleration, counter-clockwise positive', unitSI: 'rad/s²' },
+    omegaRadS: { label: 'crank speed, anticlockwise positive', unitSI: 'rad/s' },
+    alphaRadS2: { label: 'crank angular acceleration, anticlockwise positive', unitSI: 'rad/s²' },
   },
   // Topic SSOT 2.1, Method: closed form. The short formula is a separate, approximate function and is not part of this run.
   solver: { method: { label: 'method', unitSI: '', value: 'closed form' } },

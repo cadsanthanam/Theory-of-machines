@@ -26,10 +26,10 @@ Plan note on identity: Prerequisites M04, K02. Owns slider-crank acceleration (K
 
 | ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
 |---|---|---|---|---|
-| LO1 | Find the piston's acceleration at a crank angle from the acceleration diagram and from the exact formula | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO1 | Find the piston's acceleration at a crank angle from the acceleration diagram and from the exact formula | K06-A002; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
 | LO2 | Explain why the acceleration is greatest at the extended stop, r ω² (1 + r/l), and why it is smaller but not zero at the folded stop, r ω² (1 - r/l) | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
 | LO3 | Relate zero acceleration to greatest speed | K06-A001; Concepts C4; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
-| LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio | Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
+| LO4 | State how far the short formula is from the exact one for a given rod-to-crank ratio | K06-A003; Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
 
 Excluded content, and why: Force, pressure, balancing and torque (D-family; master PV14, rule KS4). The crank speed varying beyond the single α input of problems K06-W3 and K06-P2. Offset slider-cranks. Jerk.
 
@@ -150,7 +150,7 @@ Stable IDs: row 1 is K06-A001, row 2 is K06-A002, row 3 is K06-A003. Policy: `2d
 |---|---|---|---|---|---|
 | K06-A001 | LO2, LO3 | Crank at the extended stop (0°), paused, 100 rad/s badge | Done when Play has run once; no score (X7) | Observation row 1 with model values | Station 2.6 asks for the whole turn |
 | K06-A002 | LO1, LO2 | Crank at 0°, paused; arrows a_A and the rod's part toward A shown | Done when "Show the parts" has been pressed once; no score | Observation row 2 with model values | The same parts at the folded stop show why the ends differ |
-| K06-A003 | LO1 | Crank at 45°; the construction kit shows the pole and a_A | Unmarked; Compare shows the learner's value and the model's; free retry; hint ladder | "Your diagram gives {measured} m/s². The model gives {exact} m/s²." | Assessment item K06-T1 |
+| K06-A003 | LO4 | Crank at 90°, paused, 140 mm rod chosen; the exact and the short-formula arrow of the piston, one below the other, to one scale for all three rods | Unmarked, no score and nothing to complete; the learner chooses a rod of 100, 140 or 200 mm and turns the crank; Reset this returns to the starting state | "With the {rod} mm rod the short formula is out by about {share} % of r ω² at most. The longer the rod, the smaller the difference." | Assessment items K06-T7 and K06-T8 |
 
 ### 3.3 Solve
 
@@ -196,7 +196,7 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
 | Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
 | Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
-| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, decided 18 December 2026). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
 | Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
 | Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
 | Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
@@ -281,14 +281,14 @@ None recorded: no source was opened (1.4). If the notes give a different answer 
 
 | Objective | Activity or content | Assessment items | Fixtures |
 |---|---|---|---|
-| LO1 | K06-A002, K06-A003; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
+| LO1 | K06-A002; Concepts C1, C2; Solve K06-W1, K06-W2, K06-W3 | K06-T1, K06-T2 | K06-F1 to K06-F3, K06-F5 to K06-F7, K06-F15 to K06-F17 |
 | LO2 | K06-A001, K06-A002; station 2.6 (K06-S2.6) | K06-T3, K06-T4 | K06-F1, K06-F7 to K06-F11 |
 | LO3 | K06-A001; Concepts C4; station 2.6 | K06-T5, K06-T6 | K06-F4, K06-F19 |
-| LO4 | Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
+| LO4 | K06-A003; Concepts C5 (the short formula and its limit) | K06-T7, K06-T8 | K06-F12 to K06-F14 |
 
 Findings of slice a (gaps found while writing this file; none changes a number):
 
-1. LO4 has no Experiment task: it is a statement about an approximation, taught in Concepts C5 and assessed in K06-T7 and K06-T8. Slice c may add a More row to K06-A001 that shows the exact and the short value side by side.
+1. LO4 had no Experiment task when this was written; since the build it is K06-A003 (3.2).
 2. The plan (6.6 table) says "the zero is at 75.139°". The root is 75.1356° by bisection of the exact formula and by the speed peak of K02 (K06-F4, K06-F19); both round to 75.14° and the short formula there is 3.33 m/s² as the table says. The plan's "75.139°" is a slip and is corrected in plan draft 1.7.
 3. Item K06-T7 and K06-T8 state a percentage that the model computes on a grid; the tests must use the same grid as K06-F12 to K06-F14. *(22 December 2026: the tests also use the closed form 1/√(n² - 1) - 1/n, the difference at 90° and 270°.)*
 
@@ -333,6 +333,18 @@ Draft, provisional until ratified. Nothing here approves a gate, a release or th
 - **Still open for the owner.** K06-F20 (status of a rod shorter than the crank) and K06-A003 (this file asks for a construction, the preview compares the exact and the short formula).
 
 **Proposed scope addition, draft, 22 December 2026, awaiting faculty; not built.** Klein's construction for the piston's acceleration with a steady crank.
+
+### Words, activity 3 and the Concepts picture · 22 December 2026 (draft)
+
+Working decision of the coordinating agent under the owner's standing delegation of 22 December 2026, **provisional until ratified**. It approves no gate, release or specification.
+
+**Sentence limit.** No learner sentence of the lesson, the problems, the items or the station is longer than 25 words; one test holds this limit (`tests/content.test.ts`).
+
+**Activity 3.** The task contract of K06-A003 in 3.2 now describes what is built: the learner compares the exact and the short formula. The diagram is drawn in the problems, where it is marked.
+
+**Concepts picture.** The arrow scale lay on the name "Crank". The picture now leaves the scale out, and a sentence under it gives the size of the arrow.
+
+**Stopped, not applied: the names of the two dead centres.** The working decision asks for "top dead centre" (extended stop) and "bottom dead centre" (folded stop), once in Concepts and once in the glossary. The chapter SSOT section 3 (the slider-crank convention, and KF11) says that no textbook name is printed until faculty confirm it (FK-7, FK-15). The chapter SSOT governs, so the names are not in the learner text. Proposed change to Concepts C3, once allowed: "At the extended stop (top dead centre) ..." and "At the folded stop (bottom dead centre) ...".
 
 ### Historical implementation notes through 19 December 2026
 

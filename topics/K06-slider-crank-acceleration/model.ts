@@ -1,5 +1,5 @@
 // K06 slider-crank acceleration layer (topic SSOT 2.1, 2.4): closed form over the K02 velocities and the M04 positions.
-// Frame and signs as K02 (KV6): crank shaft O at the origin, stroke line the x axis, y up, angle counter-clockwise from the extended stop.
+// Frame and signs as K02 (KV6): crank shaft O at the origin, stroke line the x axis, y up, angle anticlockwise from the extended stop.
 // Acceleration along the stroke is negative toward the crank shaft. The crank turns at a declared speed; alpha (default 0) is its angular acceleration.
 import { stationaryAngle, velocitiesAt } from '../K02-slider-crank-velocity/model';
 import type { Status, Vec } from '../K02-slider-crank-velocity/model';
@@ -12,7 +12,7 @@ export interface Accelerations {
   readonly aAn?: Vec; readonly aAt?: Vec; readonly aA?: Vec;
   /** B relative to A: the part along the rod toward A (normal, -omega3^2 AB) and the part at right angles to the rod (tangential, alpha3 AB turned a quarter). */
   readonly aBAn?: Vec; readonly aBAt?: Vec;
-  /** Piston acceleration (along x) and the rod's angular acceleration (rad/s^2, counter-clockwise positive); omega3 is the rod's angular speed. */
+  /** Piston acceleration (along x) and the rod's angular acceleration (rad/s^2, anticlockwise positive); omega3 is the rod's angular speed. */
   readonly aB?: Vec; readonly alpha3?: number; readonly omega3?: number;
   readonly message?: string;
 }

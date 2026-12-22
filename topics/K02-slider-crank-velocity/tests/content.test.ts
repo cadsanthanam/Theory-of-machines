@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { items, solved } from '../content';
+import { bench } from '../bench';
+import { lesson } from '../lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import { sentences, words } from '../../../src/shared/learning/authoring';
 import type { Problem } from '../../../src/shared/learning/types';
@@ -56,8 +58,8 @@ describe('K02 solved problems against the SSOT values', () => {
       const fast = [...v]; fast[1] = (Number(v[1]) * 1.1).toFixed(2); expect(markAll(fast, p.fields).marks[1], p.id).toBe('wrong');
     }
   });
-  it('worked examples: two methods, one or two sentences a step, each 20 words or fewer; the equation route of W2 ends with the rubbing speeds', () => {
-    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(20); } }
+  it('worked examples: two methods, one or two sentences a step, each 25 words or fewer; the equation route of W2 ends with the rubbing speeds', () => {
+    for (const p of solved.filter((x) => x.kind === 'worked')) { expect(p.methods!.map((m) => m.name)).toEqual(['By construction', 'By the equations']); for (const m of p.methods!) for (const s of m.steps) { expect(sentences(s).length, s).toBeLessThanOrEqual(2); for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(25); } }
     const eq = byId(solved, 'K02-W2').methods![1]!.steps; expect(eq.at(-1)).toContain('0.04 m/s'); expect(eq.at(-2)).toContain('0.53 m/s');
     expect(byId(solved, 'K02-W1').methods![1]!.steps[0]).toBe('Change the speed first: ω2 = 1200 × 2π / 60 = 125.66 rad/s.');
   });
@@ -94,5 +96,15 @@ describe('K02 assessment items against the SSOT answers', () => {
     near(num(byId(items, 'K02-T7'), 'rel'), Math.abs(480 * RPM - h7.w3), 480 * RPM); near(num(byId(items, 'K02-T7'), 'rub'), 0.012 * Math.abs(480 * RPM - h7.w3), 0.012 * 480 * RPM);
     near(num(byId(items, 'K02-T8'), 'rel'), Math.abs(h8.w3), 150 * RPM); near(num(byId(items, 'K02-T8'), 'rub'), 0.009 * Math.abs(h8.w3), 0.009 * 150 * RPM);
   });
-  it('each sentence of a prompt and a slip is 30 words or fewer (the limit this topic was built to; no SSOT clause sets one for items)', () => { for (const p of items) for (const x of [...sentences(p.prompt), ...sentences(p.slip)]) expect(words(x), p.id + ': ' + x).toBeLessThanOrEqual(30); });
+});
+
+describe('K02 sentence limit (working decision of 22 December 2026, provisional)', () => {
+  it('no sentence of the lesson, the problems, the items or the station is longer than 25 words', () => {
+    const text: string[] = [lesson.question, lesson.intro, lesson.task, lesson.trap, ...lesson.transfer, lesson.recap, lesson.quiz, ...lesson.options, lesson.reason, ...(lesson.feedback ?? []), ...lesson.prior.map((p) => p[1]), ...lesson.concepts.flatMap((c) => [c[0], c[1]])];
+    for (const p of [...solved, ...items]) text.push(p.prompt, ...(p.given ?? []), p.hint ?? '', p.slip, p.explanation, ...p.fields.flatMap((f) => [f.label, f.slip ?? '', ...(f.kind === 'choice' ? [...f.options, ...(f.slips ?? [])] : [])]));
+    for (const choice of [0, 1, 2, 3]) { const s = bench(choice); text.push(s.title, s.question, ...s.guess, s.instruction, ...s.cards, ...s.cases, ...s.machine, ...s.term, ...s.captions, s.outcome, ...s.why, s.learned); }
+    expect(text.length).toBeGreaterThan(150);
+    for (const s of text) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(25);
+    for (const p of solved) for (const m of p.methods ?? []) for (const s of m.steps) for (const x of sentences(s)) expect(words(x), x).toBeLessThanOrEqual(25);
+  });
 });

@@ -1,5 +1,5 @@
 // K02 slider-crank velocity layer (topic SSOT 2.1, 2.4): closed form over the M04 positions. No solver beyond the three expressions of 2.4.
-// Frame (KV6): crank shaft O at the origin, the stroke line is the x axis, y up. The crank angle is measured counter-clockwise from the
+// Frame (KV6): crank shaft O at the origin, the stroke line is the x axis, y up. The crank angle is measured anticlockwise from the
 // extended stop (crank and rod in one line, piston farthest from O), which is 0. Piston speed is negative toward the crank shaft.
 import { queryAt } from '../M04-single-slider-crank-inversions/model';
 import type { SliderCrankInput } from '../M04-single-slider-crank-inversions/model';
@@ -12,7 +12,7 @@ export interface Velocities {
   readonly xMm?: number;
   /** Crank pin velocity, piston velocity (along x) and the velocity of B relative to A, in m/s. */
   readonly vA?: Vec; readonly vB?: Vec; readonly vBA?: Vec;
-  /** Rod angular velocity, rad/s, counter-clockwise positive. */
+  /** Rod angular velocity, rad/s, anticlockwise positive. */
   readonly omega3?: number;
   readonly message?: string;
 }
@@ -36,7 +36,7 @@ export function reachOf(rMm: number, lMm: number) {
   return lMm === rMm ? turns([[0, full]], ends, true) : turns([[0, ends[0]!], [ends[1]!, ends[2]!], [ends[3]!, full]], ends, false);
 }
 
-/** Velocities at crank angle theta (radians, 0 to 2 pi) for crank speed omega (rad/s, counter-clockwise). omega of zero, not finite, or over 1000 in size is invalid input. */
+/** Velocities at crank angle theta (radians, 0 to 2 pi) for crank speed omega (rad/s, anticlockwise). omega of zero, not finite, or over 1000 in size is invalid input. */
 export function velocitiesAt(rMm: number, lMm: number, theta: number, omega: number): Velocities {
   if (!Number.isFinite(omega) || omega === 0 || Math.abs(omega) > 1000) return { status: 'invalid-input', message: 'The crank speed must be a steady non-zero value of at most 1000 rad/s.' };
   const q = queryAt(rigInput(rMm, lMm), theta);
