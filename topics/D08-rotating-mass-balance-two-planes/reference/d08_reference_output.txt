@@ -1,0 +1,888 @@
+D08 ROTATING MASS BALANCE: TWO PLANES - topic-local reference (d08_reference.py)
+Topic SSOT revision 0.2 (draft). Values in SI unless a unit is printed.
+Python 3.11.9
+
+------------------------------------------------------------------------------
+1. PRESET OF THE EXPERIMENT (fixtures D08-F1 to D08-F9)
+------------------------------------------------------------------------------
+Preset: bearings 0 and 800 mm, planes L 100 and M 700 mm, radius 125 mm, 900 rev/min
+  mass 1: 1.200 kg at 100.0 mm, 0 deg, z 200.0 mm              m r 120 kg mm; arm 100 mm; m r z 12000 kg mm^2
+  mass 2: 1.000 kg at 120.0 mm, 120.0 deg, z 400.0 mm          m r 120 kg mm; arm 300 mm; m r z 36000 kg mm^2
+  mass 3: 0.8000 kg at 150.0 mm, 250.0 deg, z 600.0 mm         m r 120 kg mm; arm 500 mm; m r z 60000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.018957582800919803, -0.00884006604017637
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.02091737825943801; 0.36; not zero
+  |U| kg mm, angle deg (6 s.f.)                                20.9174 at 335
+  angle of U (deg, full)                                       335.00000000000006
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          -0.026521208599540106, -0.02520464271091471
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03658754596533069; 36587.5 at 223.542
+  angle of U_z (deg, full)                                     223.54197884505157
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  -0.06315959713348665, -0.033167671811348144
+    C_L kg mm at deg (6 s.f.); angle full                      71.3388 at 207.706; 207.70578979883442
+    mass at 125 mm, kg (full; 6 s.f.)                          0.5707106679051799; 0.570711
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  0.04420201433256685, 0.042007737851524514
+    C_M kg mm at deg (6 s.f.); angle full                      60.9792 at 43.542; 43.541978845051574
+    mass at 125 mm, kg (full; 6 s.f.)                          0.48783394620440923; 0.487834
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               3.10e-17; 0.00e+00
+  speed 900 rev/min = omega rad/s (full)                       94.24777960769379
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       489.67912917933324; 489.679; 25.5434
+  bearing B (z = 800 mm): load N (full; 6 s.f.); angle deg     398.3333556512291; 398.333; 226.653
+  largest bearing load after both corrections N (samples)      9.1e-13
+
+Preset: reference-plane invariance (corrections with moments about other planes)
+  about z = 0 mm: |U_z| kg mm^2; change of C_L + C_M kg m      35875.2; 2.8e-17
+  about z = 700 mm: |U_z| kg mm^2; change of C_L + C_M kg m    42803.3; 5.1e-17
+  about z = 400 mm: |U_z| kg mm^2; change of C_L + C_M kg m    39319.3; 2.8e-17
+  about z = -350 mm: |U_z| kg mm^2; change of C_L + C_M kg m   34282.3; 3.1e-17
+  about z = 1500 mm: |U_z| kg mm^2; change of C_L + C_M kg m   54590.6; 5.1e-17
+
+Preset: shifting every z (masses, planes, bearings) by +0.25 m
+  change of C_L, C_M (kg m); of the bearing loads (N)          6.9e-18; 0.0e+00
+
+Preset: speeds 450, 900 and 1800 rev/min (bearing loads with omega^2)
+  450 rev/min: loads A, B N (full)                             122.41978229483331, 99.58333891280728
+  1800 rev/min: loads A, B N (full)                            1958.716516717333, 1593.3334226049164
+  ratio of the loads 1800 to 900 rev/min                       4.0
+
+Activity A001: two equal masses opposite, z = 200 and 600 mm (balanced at rest only)
+A001 pair
+  mass 1: 1.000 kg at 100.0 mm, 0 deg, z 200.0 mm              m r 100 kg mm; arm 100 mm; m r z 10000 kg mm^2
+  mass 2: 1.000 kg at 100.0 mm, 180.0 deg, z 600.0 mm          m r 100 kg mm; arm 500 mm; m r z 50000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 1.2246467991473533e-17
+  |U| (kg m, full); S = sum m r (kg m); zero rule              1.2246467991473533e-17; 0.2; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          -0.04, 6.123233995736766e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.04; 40000 at 180
+  angle of U_z (deg, full)                                     180.0
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  -0.06666666666666667, -2.0410779985789216e-18
+    C_L kg mm at deg (6 s.f.); angle full                      66.6667 at 180; 180.0
+    mass at 125 mm, kg (full; 6 s.f.)                          0.5333333333333333; 0.533333
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  0.06666666666666667, -1.0205389992894611e-17
+    C_M kg mm at deg (6 s.f.); angle full                      66.6667 at 0; 0.0
+    mass at 125 mm, kg (full; 6 s.f.)                          0.5333333333333333; 0.533333
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               2.04e-17; 6.12e-18
+  speed 900 rev/min = omega rad/s (full)                       94.24777960769379
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       444.132198049021; 444.132; 3.50835e-15
+  bearing B (z = 800 mm): load N (full; 6 s.f.); angle deg     444.1321980490209; 444.132; 180
+  largest bearing load after both corrections N (samples)      8.4e-13
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              355.3057584392168; 355.306
+
+  A001 force phasor size kg m (rounding only)                  1.2e-17
+  A001 couple size kg mm^2, about L and about the shaft end z = 0 40000; 40000
+  A001 bearing loads: equal; directions differ by (deg)        180
+
+Activity A002: the preset corrected in plane L only, by the one-plane rule of D07
+  one-plane mass in L kg (full); angle deg (full)              0.16733902607550408; 155.0
+A002 preset plus the one-plane correction in L
+  mass 1: 1.200 kg at 100.0 mm, 0 deg, z 200.0 mm              m r 120 kg mm; arm 100 mm; m r z 12000 kg mm^2
+  mass 2: 1.000 kg at 120.0 mm, 120.0 deg, z 400.0 mm          m r 120 kg mm; arm 300 mm; m r z 36000 kg mm^2
+  mass 3: 0.8000 kg at 150.0 mm, 250.0 deg, z 600.0 mm         m r 120 kg mm; arm 500 mm; m r z 60000 kg mm^2
+  mass 4: 0.1673 kg at 125.0 mm, 155.0 deg, z 100.0 mm         m r 20.9174 kg mm; arm 0 mm; m r z 0 kg mm^2
+  force phasor U x, y (kg m, full)                             6.938893903907228e-18, 2.0816681711721685e-17
+  |U| (kg m, full); S = sum m r (kg m); zero rule              2.1942709178604383e-17; 0.380917378259438; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          -0.026521208599540106, -0.02520464271091471
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03658754596533069; 36587.5 at 223.542
+  angle of U_z (deg, full)                                     223.54197884505157
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  -0.044202014332566854, -0.042007737851524535
+    C_L kg mm at deg (6 s.f.); angle full                      60.9792 at 223.542; 223.54197884505157
+    mass at 125 mm, kg (full; 6 s.f.)                          0.48783394620440934; 0.487834
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  0.04420201433256685, 0.042007737851524514
+    C_M kg mm at deg (6 s.f.); angle full                      60.9792 at 43.542; 43.541978845051574
+    mass at 125 mm, kg (full; 6 s.f.)                          0.48783394620440923; 0.487834
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               2.86e-17; 0.00e+00
+  speed 900 rev/min = omega rad/s (full)                       94.24777960769379
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       406.24268027004797; 406.243; 43.542
+  bearing B (z = 800 mm): load N (full; 6 s.f.); angle deg     406.2426802700475; 406.243; 223.542
+  largest bearing load after both corrections N (samples)      9.3e-13
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              324.9941442160382; 324.994
+
+  A002 couple left kg mm^2 (equal to the preset couple about L) 36587.5; preset 36587.5
+
+Activity A003: the exact balance masses placed at whole degrees (handle steps 1 deg)
+  exact angles: L deg; M deg                                   207.70578979883442; 43.541978845051574
+  couple polygon (plane M placed; closed marker below 0.5 units = 500 kg mm^2)
+    M at 0 deg: couple left kg mm^2; units; closed             27140; 27.1; no
+    M at 40 deg: couple left kg mm^2; units; closed            2261; 2.26; no
+    M at 42 deg: couple left kg mm^2; units; closed            984.6; 0.985; no
+    M at 43 deg: couple left kg mm^2; units; closed            346.1; 0.346; yes
+    M at 44 deg: couple left kg mm^2; units; closed            292.5; 0.292; yes
+    M at 45 deg: couple left kg mm^2; units; closed            931.0; 0.931; no
+    M at 46 deg: couple left kg mm^2; units; closed            1570; 1.57; no
+    M at 50 deg: couple left kg mm^2; units; closed            4122; 4.12; no
+  force polygon (both placed, M at 44 deg; closed marker below 0.5 units = 1 kg mm)
+    L at 205 deg: force left kg mm; units; closed; loads A, B N 3.84; 1.92; no; 26.7, 7.44
+    L at 206 deg: force left kg mm; units; closed; loads A, B N 2.59; 1.30; no; 17.0, 6.08
+    L at 207 deg: force left kg mm; units; closed; loads A, B N 1.35; 0.677; no; 7.35, 4.73
+    L at 208 deg: force left kg mm; units; closed; loads A, B N 0.168; 0.0842; yes; 2.33, 3.40
+    L at 209 deg: force left kg mm; units; closed; loads A, B N 1.15; 0.574; no; 12.0, 2.12
+    L at 210 deg: force left kg mm; units; closed; loads A, B N 2.39; 1.19; no; 21.7, 1.09
+    L at 208, M at 44 deg: loads A, B N (full)                 2.3313910720233086, 3.399424706204369
+    L at 208, M at 43 deg: loads A, B N (full)                 3.4687468243107, 4.876521333573139
+    L at 207, M at 44 deg: loads A, B N (full)                 7.350858379527, 4.732717173920494
+    L at 210, M at 45 deg: loads A, B N (full)                 20.54444778663905, 9.042471238389977
+    L at 205, M at 45 deg: loads A, B N (full)                 27.826672501719063, 15.661644261222232
+    exact angles: loads A, B N                                 3.1e-13, 2.9e-13
+    M only, exact angle (L at 0 deg): loads A, B N (full)      1076.680669552875, 153.81152422183945
+    start (both at 0 deg): loads A, B N (full)                 1084.7407781019679, 402.691994933257
+
+Experiment diagrams of the preset (drawn by the model; fixed scales)
+  couple polygon 10 units = 10 000 kg mm^2: arrows             12.00 at 0; 36.00 at 120.0; 60.00 at 250.0
+    heads (units)                                              (12.00, 0); (-6.000, 31.18); (-26.52, -25.20)
+    closing side C_M times gap (units)                         36.59
+  force polygon 10 units = 20 kg mm: arrows with C_M           60.00 at 0; 60.00 at 120.0; 60.00 at 250.0; 30.49 at 43.54
+    heads (units)                                              (60.00, 0); (30.00, 51.96); (9.479, -4.420); (31.58, 16.58)
+    closing side C_L (units)                                   35.67
+  A001 force polygon: arrows; closing (units)                  50.00 at 0; 50.00 at 180.0; 0.0e+00
+  A001 couple polygon: arrows; closing (units)                 10.00 at 0; 50.00 at 180.0; 40.00
+
+------------------------------------------------------------------------------
+2. STARTER HAND-CHECK (fixture D08-F0)
+------------------------------------------------------------------------------
+Starter: U = 0.1 kg m at z = 0.5 m, angle 0; planes 0 and 1 m; radius 1 m (C read as m r)
+  mass 1: 1.000 kg at 100.0 mm, 0 deg, z 500.0 mm              m r 100 kg mm; arm 500 mm; m r z 50000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.1, 0.0
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.1; 0.1; not zero
+  |U| kg mm, angle deg (6 s.f.)                                100 at 0
+  angle of U (deg, full)                                       0.0
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            0.05, 0.0
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.05; 50000 at 0
+  angle of U_z (deg, full)                                     0.0
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.05, -0.0
+    C_L kg mm at deg (6 s.f.); angle full                      50 at 180; 180.0
+    mass at 1000 mm, kg (full; 6 s.f.)                         0.05; 0.05
+  plane M (z = 1000 mm): C_M x, y (kg m, full)                 -0.05, 0.0
+    C_M kg mm at deg (6 s.f.); angle full                      50 at 180; 180.0
+    mass at 1000 mm, kg (full; 6 s.f.)                         0.05; 0.05
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               1.22e-17; 6.12e-18
+
+  starter stated: -0.05 kg m in each plane; recomputed C_L, C_M x (kg m) -0.05, -0.05
+  imaginary parts                                              -0.0e+00, 0.0e+00
+
+------------------------------------------------------------------------------
+3. BOUNDARY, DEGENERATE AND PROPERTY CASES (fixtures D08-F10 to D08-F19)
+------------------------------------------------------------------------------
+  F10 planes L = M = 400 mm: determinant (z_M - z_L)           0.0 -> singular (no pair exists)
+  F10 comp route returns                                       no solution
+  F11 preset, planes centred at 400 mm, gap shrinking; radius 125 mm
+    gap 600 mm: masses L, M kg (full)                          0.5707106679051799, 0.4878339462044093
+    gap 100 mm: masses L, M kg (full)                          3.1882021300880057, 3.1045548115549892
+    gap 10 mm: masses L, M kg (full)                           31.497356604647024, 31.413687313602917
+    gap 1 mm: masses L, M kg (full)                            314.59622810822054, 314.5125585974027  (above 100 kg: infeasible)
+    gap 0.1 mm: masses L, M kg (full)                          3145.5856856611663, 3145.5020161481507  (above 100 kg: infeasible)
+F12 every mass in plane L (zero couple arm); planes 100 and 700 mm, 100 mm
+  mass 1: 0.5000 kg at 100.0 mm, 30.00 deg, z 100.0 mm         m r 50 kg mm; arm 0 mm; m r z 0 kg mm^2
+  mass 2: 0.4000 kg at 150.0 mm, 160.0 deg, z 100.0 mm         m r 60 kg mm; arm 0 mm; m r z 0 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.013080287057932558, 0.04552120859954013
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.0473632171825433; 0.11; not zero
+  |U| kg mm, angle deg (6 s.f.)                                47.3632 at 106.032
+  angle of U (deg, full)                                       106.03173475809068
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          0.0, 0.0
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.0; 0 (angle not defined)
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  0.013080287057932558, -0.04552120859954013
+    C_L kg mm at deg (6 s.f.); angle full                      47.3632 at 286.032; 286.0317347580907
+    mass at 100 mm, kg (full; 6 s.f.)                          0.473632171825433; 0.473632
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  -0.0, 0.0
+    C_M kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          0.0; 0
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               1.26e-17; 0.00e+00
+
+  F12 C_M kg m (zero rule on S_c)                              0.0e+00; zero
+F13 one mass in plane M: no correction needed in L
+  mass 1: 0.5000 kg at 100.0 mm, 30.00 deg, z 700.0 mm         m r 50 kg mm; arm 600 mm; m r z 30000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.04330127018922194, 0.024999999999999998
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.05; 0.05; not zero
+  |U| kg mm, angle deg (6 s.f.)                                50 at 30
+  angle of U (deg, full)                                       29.999999999999996
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          0.02598076211353316, 0.014999999999999998
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03; 30000 at 30
+  angle of U_z (deg, full)                                     29.999999999999996
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  -6.938893903907228e-18, 0.0
+    C_L kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          6.938893903907228e-17; 6.93889e-17
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  -0.04330127018922193, -0.024999999999999998
+    C_M kg mm at deg (6 s.f.); angle full                      50 at 210; 210.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.49999999999999994; 0.5
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               9.81e-18; 7.76e-18
+
+F14 already balanced: equal m r opposite in one plane
+  mass 1: 0.4000 kg at 150.0 mm, 60.00 deg, z 200.0 mm         m r 60 kg mm; arm 200 mm; m r z 12000 kg mm^2
+  mass 2: 0.6000 kg at 100.0 mm, 240.0 deg, z 200.0 mm         m r 60 kg mm; arm 200 mm; m r z 12000 kg mm^2
+  force phasor U x, y (kg m, full)                             -2.0816681711721685e-17, 6.938893903907228e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              2.1942709178604383e-17; 0.12; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -3.469446951953614e-18, 1.734723475976807e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                3.878959614448864e-18; 0 (angle not defined)
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    1.5034270125132327e-17, -4.047688110612549e-18
+    C_L kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          1.5569619688233896e-16; 1.55696e-16
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  5.782411586589357e-18, -2.8912057932946786e-18
+    C_M kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          6.464932690748107e-17; 6.46493e-17
+  state of the shaft                                           fully balanced (at rest and running)
+  after both corrections: |U| kg m; |U_z| kg m^2               3.55e-33; 1.54e-33
+  speed 1500 rev/min = omega rad/s (full)                      157.07963267948966
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       4.582862941503293e-13; 4.58286e-13; 150.255
+  bearing B (z = 600 mm): load N (full; 6 s.f.); angle deg     1.7053025658242404e-13; 1.7053e-13; 180
+  largest bearing load after both corrections N (samples)      1.3e-12
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              9.570949220603099e-14; 9.57095e-14
+
+  F15 bearings A = B = 300 mm                                  gap 0 -> bearing loads singular; corrections still found
+  F16 six orders of the preset: largest change of C_L + C_M (kg m) 0.0e+00
+  F17 preset at omega = 0: bearing loads N                     0.0, 0.0
+  F18 masses L, M kg (full)                                    0.006791611773453794, 100.00269501828213
+  F19 lever shares of a mass at z = -100 mm, planes 0 and 500 mm: L, M 1.2, -0.2
+
+------------------------------------------------------------------------------
+4. SOLVED PROBLEMS (fixtures D08-F24 to D08-F31)
+------------------------------------------------------------------------------
+P001 (plan D08-W1), worked, analytical: planes and bearings 0 and 750 mm, 150 mm, 600 rev/min
+  mass 1: 2.000 kg at 120.0 mm, 0 deg, z 150.0 mm              m r 240 kg mm; arm 150 mm; m r z 36000 kg mm^2
+  mass 2: 1.500 kg at 100.0 mm, 90.00 deg, z 300.0 mm          m r 150 kg mm; arm 300 mm; m r z 45000 kg mm^2
+  mass 3: 1.800 kg at 80.00 mm, 200.0 deg, z 450.0 mm          m r 144 kg mm; arm 450 mm; m r z 64800 kg mm^2
+  mass 4: 1.000 kg at 140.0 mm, 300.0 deg, z 600.0 mm          m r 140 kg mm; arm 600 mm; m r z 84000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.1746842626068292, -0.02049445716871768
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.17588238791059232; 0.674; not zero
+  |U| kg mm, angle deg (6 s.f.)                                175.882 at 353.308
+  angle of U (deg, full)                                       353.3084855564957
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            0.017107918173073135, -0.049909039205396175
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.052759767423884066; 52759.8 at 288.921
+  angle of U_z (deg, full)                                     288.92078966305746
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.15187370504273168, -0.046050928438477225
+    C_L kg mm at deg (6 s.f.); angle full                      158.702 at 196.868; 196.86827819711831
+    mass at 150 mm, kg (full; 6 s.f.)                          1.058013028557723; 1.05801
+  plane M (z = 750 mm): C_M x, y (kg m, full)                  -0.022810557564097514, 0.0665453856071949
+    C_M kg mm at deg (6 s.f.); angle full                      70.3464 at 108.921; 108.92078966305749
+    mass at 150 mm, kg (full; 6 s.f.)                          0.46897571043452513; 0.468976
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               3.21e-17; 4.43e-18
+  speed 600 rev/min = omega rad/s (full)                       62.83185307179586
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       626.5302025837909; 626.53; 16.8683
+  bearing B (z = 750 mm): load N (full; 6 s.f.); angle deg     277.71628414251575; 277.716; 288.921
+  largest bearing load after both corrections N (samples)      6.5e-13
+
+P002 (new), worked, graphical: planes 0 and 600 mm, radius 100 mm
+  mass 1: 1.000 kg at 120.0 mm, 30.00 deg, z 150.0 mm          m r 120 kg mm; arm 150 mm; m r z 18000 kg mm^2
+  mass 2: 1.500 kg at 100.0 mm, 150.0 deg, z 300.0 mm          m r 150 kg mm; arm 300 mm; m r z 45000 kg mm^2
+  mass 3: 1.200 kg at 90.00 mm, 260.0 deg, z 450.0 mm          m r 108 kg mm; arm 450 mm; m r z 48600 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.044734765301561646, 0.028640762674681526
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.053117723155018934; 0.378; not zero
+  |U| kg mm, angle deg (6 s.f.)                                53.1177 at 147.371
+  angle of U (deg, full)                                       147.37120574914496
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.031821987336792666, -0.01636165679639331
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03578187657440504; 35781.9 at 207.211
+  angle of U_z (deg, full)                                     207.21050581417393
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.008301880259759468, -0.05591019066867038
+    C_L kg mm at deg (6 s.f.); angle full                      56.5232 at 261.554; 261.55409046559487
+    mass at 100 mm, kg (full; 6 s.f.)                          0.5652318671531587; 0.565232
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.053036645561321115, 0.027269427993988852
+    C_M kg mm at deg (6 s.f.); angle full                      59.6365 at 27.2105; 27.21050581417394
+    mass at 100 mm, kg (full; 6 s.f.)                          0.5963646095734173; 0.596365
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               1.56e-17; 3.88e-18
+
+P002 construction: printed scales force 10 units = 20.0 kg mm; couple 10 units = 10000 kg mm^2
+  couple arrows: lengths (units), directions (deg)             18.00 at 30.00; 45.00 at 150.0; 48.60 at 260.0
+  couple heads (units)                                         (15.59, 9.000); (-23.38, 31.50); (-31.82, -16.36)
+  couple extent x, y (units)                                   -31.82 .. 15.59, -16.36 .. 31.50
+  couple closing side (units): to O from the last head         35.7819 at 27.2105 deg
+  force arrows: lengths (units), directions (deg)              60.00 at 30.00; 75.00 at 150.0; 54.00 at 260.0; 29.82 at 27.21
+  force heads (units)                                          (51.96, 30.00); (-12.99, 67.50); (-22.37, 14.32); (4.151, 27.96)
+  force extent x, y (units)                                    -22.37 .. 51.96, 0 .. 67.50
+  force closing side (units): to O from the last head          28.2616 at 261.554 deg
+  couple reading: worst error kg mm^2; tau_c = 0.025 (S_z + |U_z|) 3109.52; 3684.55; within
+  C_M: worst error kg mm; tau_M = tau_c / gap                  5.18253; 6.14091; within
+  C_L: worst error kg mm; tau_L = 0.025 (S + |C_M| + |C_L|) + tau_M 14.6993; 18.4949; within
+  bands: tau_M, tau_L as percent of |C_M|, |C_L|; as angle (deg) 10.3, 32.7; 5.90, 18.7
+
+P003 (plan D08-W2), worked: overhung mass; planes and bearings 0 and 500 mm, 100 mm, 1000 rev/min
+  mass 1: 1.000 kg at 100.0 mm, 0 deg, z -100.0 mm             m r 100 kg mm; arm -100 mm; m r z -10000 kg mm^2
+  mass 2: 1.500 kg at 120.0 mm, 150.0 deg, z 250.0 mm          m r 180 kg mm; arm 250 mm; m r z 45000 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.05588457268119895, 0.08999999999999998
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.10593906486164678; 0.28; not zero
+  |U| kg mm, angle deg (6 s.f.)                                105.939 at 121.838
+  angle of U (deg, full)                                       121.8377874154501
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.04897114317029974, 0.022499999999999996
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.05389269768165252; 53892.7 at 155.323
+  angle of U_z (deg, full)                                     155.32338314501933
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.04205771365940053, -0.04499999999999999
+    C_L kg mm at deg (6 s.f.); angle full                      61.5942 at 226.936; 226.9356865704917
+    mass at 100 mm, kg (full; 6 s.f.)                          0.6159424711980921; 0.615942
+  plane M (z = 500 mm): C_M x, y (kg m, full)                  0.09794228634059948, -0.04499999999999999
+    C_M kg mm at deg (6 s.f.); angle full                      107.785 at 335.323; 335.3233831450193
+    mass at 100 mm, kg (full; 6 s.f.)                          1.0778539536330505; 1.07785
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               2.50e-17; 1.25e-17
+  speed 1000 rev/min = omega rad/s (full)                      104.71975511965977
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       675.4565027282827; 675.457; 46.9357
+  bearing B (z = 500 mm): load N (full; 6 s.f.); angle deg     1181.9991249453685; 1182; 155.323
+  largest bearing load after both corrections N (samples)      1.7e-12
+
+P004 (new), worked: balanced at rest only; planes and bearings 0 and 500 mm, 100 mm, 1500 rev/min
+  mass 1: 0.6000 kg at 125.0 mm, 40.00 deg, z 100.0 mm         m r 75 kg mm; arm 100 mm; m r z 7500 kg mm^2
+  mass 2: 0.5000 kg at 150.0 mm, 220.0 deg, z 400.0 mm         m r 75 kg mm; arm 400 mm; m r z 30000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 0.0
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.0; 0.15; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.017235999970177003, -0.014462721217947132
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.022499999999999996; 22500 at 220
+  angle of U_z (deg, full)                                     220.0
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.034471999940354006, -0.028925442435894264
+    C_L kg mm at deg (6 s.f.); angle full                      45 at 220; 220.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.4499999999999999; 0.45
+  plane M (z = 500 mm): C_M x, y (kg m, full)                  0.034471999940354006, 0.028925442435894264
+    C_M kg mm at deg (6 s.f.); angle full                      45 at 40; 40.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.4499999999999999; 0.45
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               0.00e+00; 1.94e-18
+  speed 1500 rev/min = omega rad/s (full)                      157.07963267948966
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       1110.330495122553; 1110.33; 40
+  bearing B (z = 500 mm): load N (full; 6 s.f.); angle deg     1110.330495122553; 1110.33; 220
+  largest bearing load after both corrections N (samples)      1.7e-12
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              555.1652475612764; 555.165
+
+P005 (plan D08-P1), practice, analytical: planes and bearings 0 and 600 mm, 120 mm, 750 rev/min
+  mass 1: 0.9000 kg at 150.0 mm, 45.00 deg, z 100.0 mm         m r 135 kg mm; arm 100 mm; m r z 13500 kg mm^2
+  mass 2: 1.200 kg at 110.0 mm, 160.0 deg, z 350.0 mm          m r 132 kg mm; arm 350 mm; m r z 46200 kg mm^2
+  mass 3: 0.7000 kg at 130.0 mm, 280.0 deg, z 500.0 mm         m r 91 kg mm; arm 500 mm; m r z 45500 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.012778026315865349, 0.050988568855061284
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.052565312806224916; 0.358; not zero
+  |U| kg mm, angle deg (6 s.f.)                                52.5653 at 104.069
+  angle of U (deg, full)                                       104.06890179340121
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.025966865450445256, -0.01946148059439117
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03245038255933806; 32450.4 at 216.851
+  angle of U_z (deg, full)                                     216.8505907054722
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.03050008276821008, -0.08342436984571325
+    C_L kg mm at deg (6 s.f.); angle full                      88.825 at 249.918; 249.91750709179223
+    mass at 120 mm, kg (full; 6 s.f.)                          0.7402083290187642; 0.740208
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.04327810908407543, 0.03243580099065196
+    C_M kg mm at deg (6 s.f.); angle full                      54.084 at 36.8506; 36.85059070547223
+    mass at 120 mm, kg (full; 6 s.f.)                          0.4506997577685842; 0.4507
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               4.72e-17; 3.88e-18
+  speed 750 rev/min = omega rad/s (full)                       78.53981633974483
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       547.9172536354947; 547.917; 69.9175
+  bearing B (z = 600 mm): load N (full; 6 s.f.); angle deg     333.61712346320445; 333.617; 216.851
+  largest bearing load after both corrections N (samples)      8.8e-13
+
+P006 (new), practice, graphical: planes 0 and 700 mm, radius 120 mm
+  mass 1: 0.8000 kg at 150.0 mm, 70.00 deg, z 100.0 mm         m r 120 kg mm; arm 100 mm; m r z 12000 kg mm^2
+  mass 2: 1.100 kg at 100.0 mm, 190.0 deg, z 350.0 mm          m r 110 kg mm; arm 350 mm; m r z 38500 kg mm^2
+  mass 3: 0.9000 kg at 120.0 mm, 310.0 deg, z 550.0 mm         m r 108 kg mm; arm 550 mm; m r z 59400 kg mm^2
+  force phasor U x, y (kg m, full)                             0.002134626213883599, 0.010929015094096998
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.011135528725660001; 0.338; not zero
+  |U| kg mm, angle deg (6 s.f.)                                11.1355 at 78.9483
+  angle of U (deg, full)                                       78.9482755646271
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            0.004370727244318448, -0.040912183312013226
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.041144987544049653; 41145 at 276.098
+  angle of U_z (deg, full)                                     276.0978900002861
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    0.00410926984942847, -0.06937499125411589
+    C_L kg mm at deg (6 s.f.); angle full                      69.4966 at 273.39; 273.38982449455295
+    mass at 120 mm, kg (full; 6 s.f.)                          0.5791382193375822; 0.579138
+  plane M (z = 700 mm): C_M x, y (kg m, full)                  -0.006243896063312069, 0.0584459761600189
+    C_M kg mm at deg (6 s.f.); angle full                      58.7786 at 96.0979; 96.09789000028611
+    mass at 120 mm, kg (full; 6 s.f.)                          0.4898212802863054; 0.489821
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               1.51e-17; 4.67e-18
+
+P006 construction: printed scales force 10 units = 20.0 kg mm; couple 10 units = 10000 kg mm^2
+  couple arrows: lengths (units), directions (deg)             12.00 at 70.00; 38.50 at 190.0; 59.40 at 310.0
+  couple heads (units)                                         (4.104, 11.28); (-33.81, 4.591); (4.371, -40.91)
+  couple extent x, y (units)                                   -33.81 .. 4.371, -40.91 .. 11.28
+  couple closing side (units): to O from the last head         41.1450 at 96.0979 deg
+  force arrows: lengths (units), directions (deg)              60.00 at 70.00; 55.00 at 190.0; 54.00 at 310.0; 29.39 at 96.10
+  force heads (units)                                          (20.52, 56.38); (-33.64, 46.83); (1.067, 5.465); (-2.055, 34.69)
+  force extent x, y (units)                                    -33.64 .. 20.52, 0 .. 56.38
+  force closing side (units): to O from the last head          34.7483 at 273.390 deg
+  couple reading: worst error kg mm^2; tau_c = 0.025 (S_z + |U_z|) 3396.82; 3776.12; within
+  C_M: worst error kg mm; tau_M = tau_c / gap                  4.85260; 5.39446; within
+  C_L: worst error kg mm; tau_L = 0.025 (S + |C_M| + |C_L|) + tau_M 13.8779; 17.0513; within
+  bands: tau_M, tau_L as percent of |C_M|, |C_L|; as angle (deg) 9.18, 24.5; 5.26, 14.1
+
+P007 (new), practice: moments about plane M; planes 50 and 550 mm, 100 mm
+  mass 1: 1.200 kg at 100.0 mm, 20.00 deg, z 150.0 mm          m r 120 kg mm; arm -400 mm; m r z -48000 kg mm^2
+  mass 2: 0.8000 kg at 150.0 mm, 110.0 deg, z 400.0 mm         m r 120 kg mm; arm -150 mm; m r z -18000 kg mm^2
+  mass 3: 0.6000 kg at 120.0 mm, 240.0 deg, z 700.0 mm         m r 72 kg mm; arm 150 mm; m r z 10800 kg mm^2
+  force phasor U x, y (kg m, full)                             0.03572069729522873, 0.09145170262090968
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.09818035509978898; 0.312; not zero
+  |U| kg mm, angle deg (6 s.f.)                                98.1804 at 68.6646
+  angle of U (deg, full)                                       68.66456707635119
+  couple phasor about z = 550 mm, x, y (kg m^2, full)          -0.04434888321786157, -0.04268450841465038
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.061553153463262; 61553.2 at 223.904
+  angle of U_z (deg, full)                                     223.90444313635012
+  plane L (z = 50 mm): C_L x, y (kg m, full)                   -0.08869776643572314, -0.08536901682930076
+    C_L kg mm at deg (6 s.f.); angle full                      123.106 at 223.904; 223.90444313635012
+    mass at 100 mm, kg (full; 6 s.f.)                          1.2310630692652398; 1.23106
+  plane M (z = 550 mm): C_M x, y (kg m, full)                  0.0529770691404944, -0.006082685791608922
+    C_M kg mm at deg (6 s.f.); angle full                      53.3251 at 353.45; 353.4501332518461
+    mass at 100 mm, kg (full; 6 s.f.)                          0.5332512467079814; 0.533251
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               5.77e-17; 2.31e-17
+
+  P007 change of the corrections between the two reference planes (kg m) 5.7e-17
+  P007 couple about L: kg mm^2 at deg                          26662.6 at 173.45
+P008 (plan D08-P2), practice: three equal m r; planes and bearings 0 and 600 mm, 100 mm, 1200 rev/min
+  mass 1: 0.5000 kg at 100.0 mm, 0 deg, z 100.0 mm             m r 50 kg mm; arm 100 mm; m r z 5000 kg mm^2
+  mass 2: 0.5000 kg at 100.0 mm, 120.0 deg, z 300.0 mm         m r 50 kg mm; arm 300 mm; m r z 15000 kg mm^2
+  mass 3: 0.5000 kg at 100.0 mm, 240.0 deg, z 500.0 mm         m r 50 kg mm; arm 500 mm; m r z 25000 kg mm^2
+  force phasor U x, y (kg m, full)                             -1.0408340855860843e-17, 1.3877787807814457e-17
+  |U| (kg m, full); S = sum m r (kg m); zero rule              1.734723475976807e-17; 0.15000000000000002; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.015000000000000006, -0.008660254037844383
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.017320508075688777; 17320.5 at 210
+  angle of U_z (deg, full)                                     209.99999999999997
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.025, -0.014433756729740652
+    C_L kg mm at deg (6 s.f.); angle full                      28.8675 at 210; 210.00000000000003
+    mass at 100 mm, kg (full; 6 s.f.)                          0.2886751345948129; 0.288675
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.025000000000000012, 0.014433756729740638
+    C_M kg mm at deg (6 s.f.); angle full                      28.8675 at 30; 29.99999999999998
+    mass at 100 mm, kg (full; 6 s.f.)                          0.2886751345948129; 0.288675
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               1.26e-17; 0.00e+00
+  speed 1200 rev/min = omega rad/s (full)                      125.66370614359172
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       455.85750062112453; 455.858; 30
+  bearing B (z = 600 mm): load N (full; 6 s.f.); angle deg     455.85750062112453; 455.858; 210
+  largest bearing load after both corrections N (samples)      8.2e-13
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              273.5145003726748; 273.515
+
+
+------------------------------------------------------------------------------
+5. ASSESSMENT ITEMS (fixtures D08-F32 to D08-F39)
+------------------------------------------------------------------------------
+P101 shaft A; planes 0 and 500 mm, 100 mm
+  mass 1: 0.4000 kg at 150.0 mm, 60.00 deg, z 200.0 mm         m r 60 kg mm; arm 200 mm; m r z 12000 kg mm^2
+  mass 2: 0.6000 kg at 100.0 mm, 240.0 deg, z 200.0 mm         m r 60 kg mm; arm 200 mm; m r z 12000 kg mm^2
+  force phasor U x, y (kg m, full)                             -2.0816681711721685e-17, 6.938893903907228e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              2.1942709178604383e-17; 0.12; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -3.469446951953614e-18, 1.734723475976807e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                3.878959614448864e-18; 0 (angle not defined)
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    1.3877787807814457e-17, -3.469446951953614e-18
+    C_L kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          1.430489624538199e-16; 1.43049e-16
+  plane M (z = 500 mm): C_M x, y (kg m, full)                  6.938893903907228e-18, -3.469446951953614e-18
+    C_M kg mm at deg (6 s.f.); angle full                      0 (angle not defined; zero rule on S_c)
+    mass at 100 mm, kg (full; 6 s.f.)                          7.757919228897728e-17; 7.75792e-17
+  state of the shaft                                           fully balanced (at rest and running)
+  after both corrections: |U| kg m; |U_z| kg m^2               5.83e-33; 1.22e-33
+
+P101 shaft B; planes 0 and 500 mm, 100 mm
+  mass 1: 0.5000 kg at 120.0 mm, 0 deg, z 100.0 mm             m r 60 kg mm; arm 100 mm; m r z 6000 kg mm^2
+  mass 2: 0.3000 kg at 200.0 mm, 180.0 deg, z 400.0 mm         m r 60 kg mm; arm 400 mm; m r z 24000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 7.347880794884118e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              7.347880794884118e-18; 0.12; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.018000000000000002, 2.9391523179536477e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.018000000000000002; 18000 at 180
+  angle of U_z (deg, full)                                     180.0
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.036000000000000004, -1.469576158976823e-18
+    C_L kg mm at deg (6 s.f.); angle full                      36 at 180; 180.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.36000000000000004; 0.36
+  plane M (z = 500 mm): C_M x, y (kg m, full)                  0.036000000000000004, -5.8783046359072955e-18
+    C_M kg mm at deg (6 s.f.); angle full                      36 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.36000000000000004; 0.36
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               1.18e-17; 3.41e-18
+
+P101 shaft C; planes 0 and 500 mm, 100 mm
+  mass 1: 0.5000 kg at 100.0 mm, 0 deg, z 300.0 mm             m r 50 kg mm; arm 300 mm; m r z 15000 kg mm^2
+  mass 2: 0.5000 kg at 140.0 mm, 180.0 deg, z 300.0 mm         m r 70 kg mm; arm 300 mm; m r z 21000 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.020000000000000004, 8.572527594031473e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.020000000000000004; 0.12000000000000001; not zero
+  |U| kg mm, angle deg (6 s.f.)                                20 at 180
+  angle of U (deg, full)                                       179.99999999999997
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.006000000000000002, 2.571758278209442e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.006000000000000002; 6000 at 180
+  angle of U_z (deg, full)                                     179.99999999999997
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    0.008, -3.42901103761259e-18
+    C_L kg mm at deg (6 s.f.); angle full                      8 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.08; 0.08
+  plane M (z = 500 mm): C_M x, y (kg m, full)                  0.012000000000000004, -5.143516556418884e-18
+    C_M kg mm at deg (6 s.f.); angle full                      12 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.12000000000000004; 0.12
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               8.57e-18; 2.57e-18
+
+P102 build both polygons: planes 0 and 600 mm, radius 100 mm
+  mass 1: 0.9000 kg at 100.0 mm, 30.00 deg, z 100.0 mm         m r 90 kg mm; arm 100 mm; m r z 9000 kg mm^2
+  mass 2: 0.6000 kg at 150.0 mm, 150.0 deg, z 250.0 mm         m r 90 kg mm; arm 250 mm; m r z 22500 kg mm^2
+  mass 3: 0.7500 kg at 120.0 mm, 270.0 deg, z 500.0 mm         m r 90 kg mm; arm 500 mm; m r z 45000 kg mm^2
+  force phasor U x, y (kg m, full)                             -2.654943980674809e-18, -6.938893903907228e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              7.429466747365002e-18; 0.27; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.01169134295108993, -0.02925
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.03150000000000001; 31500 at 248.213
+  angle of U_z (deg, full)                                     248.21321070173818
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.01948557158514988, -0.048749999999999995
+    C_L kg mm at deg (6 s.f.); angle full                      52.5 at 248.213; 248.21321070173818
+    mass at 100 mm, kg (full; 6 s.f.)                          0.5249999999999999; 0.525
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.019485571585149884, 0.04875
+    C_M kg mm at deg (6 s.f.); angle full                      52.5 at 68.2132; 68.21321070173818
+    mass at 100 mm, kg (full; 6 s.f.)                          0.525; 0.525
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               1.82e-17; 3.37e-18
+
+P102 construction (no correction stage): printed scales force 10 units = 15.0 kg mm; couple 10 units = 5000 kg mm^2
+  couple arrows: lengths (units), directions (deg)             18.00 at 30.00; 45.00 at 150.0; 90.00 at 270.0
+  couple heads (units)                                         (15.59, 9.000); (-23.38, 31.50); (-23.38, -58.50)
+  couple extent x, y (units)                                   -23.38 .. 15.59, -58.50 .. 31.50
+  couple closing side (units): to O from the last head         63.0000 at 68.2132 deg
+  force arrows: lengths (units), directions (deg)              60.00 at 30.00; 60.00 at 150.0; 60.00 at 270.0
+  force heads (units)                                          (51.96, 30.00); (0, 60.00); (0, 0)
+  force extent x, y (units)                                    0 .. 51.96, 0 .. 60.00
+  force closing side (units): to O from the last head          0
+  couple reading: worst error kg mm^2; tau_c = 0.025 (S_z + |U_z|) 2273.03; 2700.00; within
+  force closing side: tau_f = 0.025 (S + |U|), kg mm           6.75000
+  band: tau_c as percent of |U_z|; as angle (deg)              8.57; 4.91
+
+P103 corrections: planes 50 and 650 mm, radius 120 mm
+  mass 1: 1.400 kg at 90.00 mm, 15.00 deg, z 120.0 mm          m r 126 kg mm; arm 70 mm; m r z 8820 kg mm^2
+  mass 2: 0.9000 kg at 130.0 mm, 135.0 deg, z 380.0 mm         m r 117 kg mm; arm 330 mm; m r z 38610 kg mm^2
+  mass 3: 1.100 kg at 110.0 mm, 245.0 deg, z 520.0 mm          m r 121 kg mm; arm 470 mm; m r z 56870 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.012161648957028051, 0.005679450850308999
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.01342243894808455; 0.364; not zero
+  |U| kg mm, angle deg (6 s.f.)                                13.4224 at 154.968
+  angle of U (deg, full)                                       154.96757703631096
+  couple phasor about z = 50 mm, x, y (kg m^2, full)           -0.042816227578936585, -0.021957547049357467
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.048118221252619435; 48118.2 at 207.15
+  angle of U_z (deg, full)                                     207.1502191614818
+  plane L (z = 50 mm): C_L x, y (kg m, full)                   -0.05919873034119959, -0.042275362599238114
+    C_L kg mm at deg (6 s.f.); angle full                      72.744 at 215.532; 215.53162438942638
+    mass at 120 mm, kg (full; 6 s.f.)                          0.6062003677797697; 0.6062
+  plane M (z = 650 mm): C_M x, y (kg m, full)                  0.07136037929822764, 0.036595911748929115
+    C_M kg mm at deg (6 s.f.); angle full                      80.197 at 27.1502; 27.15021916148181
+    mass at 120 mm, kg (full; 6 s.f.)                          0.6683086285086033; 0.668309
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               2.86e-17; 6.51e-18
+
+  P103 slip: |U_z about 0| / gap / r_M, kg                     0.674064070674783
+  P103 slip: C_M left out of the force polygon, mass in L = |U| / r_L, kg 0.11185365790070459
+P104 overhung beyond M, moments about M: planes 0 and 600 mm, radius 100 mm
+  mass 1: 0.8000 kg at 120.0 mm, 70.00 deg, z 700.0 mm         m r 96 kg mm; arm 100 mm; m r z 9600 kg mm^2
+  mass 2: 1.200 kg at 100.0 mm, 200.0 deg, z 250.0 mm          m r 120 kg mm; arm -350 mm; m r z -42000 kg mm^2
+  force phasor U x, y (kg m, full)                             -0.07992918073504479, 0.04916807439636696
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.09384121414827352; 0.216; not zero
+  |U| kg mm, angle deg (6 s.f.)                                93.8412 at 148.402
+  angle of U (deg, full)                                       148.40243669836255
+  couple phasor about z = 600 mm, x, y (kg m^2, full)          0.04275048344893457, 0.0233858951792228
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.04872888187154744; 48728.9 at 28.6801
+  angle of U_z (deg, full)                                     28.680083659037106
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    0.07125080574822429, 0.03897649196537134
+    C_L kg mm at deg (6 s.f.); angle full                      81.2148 at 28.6801; 28.680083659037106
+    mass at 100 mm, kg (full; 6 s.f.)                          0.8121480311924574; 0.812148
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.008678374986820503, -0.0881445663617383
+    C_M kg mm at deg (6 s.f.); angle full                      88.5708 at 275.623; 275.62299974866113
+    mass at 100 mm, kg (full; 6 s.f.)                          0.8857075573523554; 0.885708
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               5.55e-17; 2.17e-18
+
+  P104 slip: every arm taken as a positive distance from M: masses L, M kg; angles deg 0.6096, 1.459; 188.4, 344.0
+P105 bearing loads: bearings 0 and 600 mm, 1500 rev/min (planes at the bearings, 100 mm)
+  mass 1: 0.6000 kg at 150.0 mm, 0 deg, z 150.0 mm             m r 90 kg mm; arm 150 mm; m r z 13500 kg mm^2
+  mass 2: 0.9000 kg at 100.0 mm, 100.0 deg, z 500.0 mm         m r 90 kg mm; arm 500 mm; m r z 45000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.07437166400997627, 0.08863269777109874
+  |U| (kg m, full); S = sum m r (kg m); zero rule              0.11570176974357708; 0.18; not zero
+  |U| kg mm, angle deg (6 s.f.)                                115.702 at 50
+  angle of U (deg, full)                                       50.0
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            0.005685832004988135, 0.04431634888554937
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.04467960904187368; 44679.6 at 82.6888
+  angle of U_z (deg, full)                                     82.6888361485753
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.06489527733499605, -0.014772116295183116
+    C_L kg mm at deg (6 s.f.); angle full                      66.5553 at 192.824; 192.8237329900237
+    mass at 100 mm, kg (full; 6 s.f.)                          0.6655533367224948; 0.665553
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  -0.009476386674980226, -0.07386058147591562
+    C_M kg mm at deg (6 s.f.); angle full                      74.466 at 262.689; 262.6888361485753
+    mass at 100 mm, kg (full; 6 s.f.)                          0.7446601506978947; 0.74466
+  state of the shaft                                           unbalanced (rolls on knife edges)
+  after both corrections: |U| kg m; |U_z| kg m^2               3.96e-17; 1.11e-17
+  speed 1500 rev/min = omega rad/s (full)                      157.07963267948966
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       1642.1870353190104; 1642.19; 12.8237
+  bearing B (z = 600 mm): load N (full; 6 s.f.); angle deg     1837.3752751609516; 1837.38; 82.6888
+  largest bearing load after both corrections N (samples)      2.7e-12
+
+  P105 slip: bearings swapped (lever shares exchanged) A, B N  1837, 1642
+  P105 slip: total force split equally, N                      1427
+P106 couple only: bearings 0 and 600 mm, 1800 rev/min
+  mass 1: 0.2500 kg at 160.0 mm, 0 deg, z 100.0 mm             m r 40 kg mm; arm 100 mm; m r z 4000 kg mm^2
+  mass 2: 0.2500 kg at 160.0 mm, 180.0 deg, z 500.0 mm         m r 40 kg mm; arm 500 mm; m r z 20000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 4.898587196589413e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              4.898587196589413e-18; 0.08; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.016, 2.4492935982947064e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.016; 16000 at 180
+  angle of U_z (deg, full)                                     180.0
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.02666666666666667, -8.164311994315688e-19
+    C_L kg mm at deg (6 s.f.); angle full                      26.6667 at 180; 180.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.26666666666666666; 0.266667
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.02666666666666667, -4.082155997157844e-18
+    C_M kg mm at deg (6 s.f.); angle full                      26.6667 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.26666666666666666; 0.266667
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               8.16e-18; 2.45e-18
+  speed 1800 rev/min = omega rad/s (full)                      188.49555921538757
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       947.4820225045785; 947.482; 1.75418e-15
+  bearing B (z = 600 mm): load N (full; 6 s.f.); angle deg     947.4820225045784; 947.482; 180
+  largest bearing load after both corrections N (samples)      1.4e-12
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              568.4892135027469; 568.489
+
+  P106 slip: speed left in rev/min, N                          86400
+  P106 slip: couple arm taken as the bearing span, N           1421
+  P107 one-plane mass in L (z 100 mm, r 100 mm) kg (full); angle deg (full) 1.414213562373095; 225.0
+P107 after the one-plane correction: bearings 0 and 700 mm, 1000 rev/min
+  mass 1: 1.000 kg at 100.0 mm, 0 deg, z 200.0 mm              m r 100 kg mm; arm 100 mm; m r z 10000 kg mm^2
+  mass 2: 0.8000 kg at 125.0 mm, 90.00 deg, z 500.0 mm         m r 100 kg mm; arm 400 mm; m r z 40000 kg mm^2
+  mass 3: 1.414 kg at 100.0 mm, 225.0 deg, z 100.0 mm          m r 141.421 kg mm; arm 0 mm; m r z 0 kg mm^2
+  force phasor U x, y (kg m, full)                             -7.75455381207769e-18, 1.3877787807814457e-17
+  |U| (kg m, full); S = sum m r (kg m); zero rule              1.589736139310962e-17; 0.3414213562373095; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 100 mm, x, y (kg m^2, full)          0.010000000000000004, 0.04000000000000001
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.04123105625617662; 41231.1 at 75.9638
+  angle of U_z (deg, full)                                     75.96375653207352
+  plane L (z = 100 mm): C_L x, y (kg m, full)                  0.020000000000000014, 0.08
+    C_L kg mm at deg (6 s.f.); angle full                      82.4621 at 75.9638; 75.96375653207352
+    mass at 100 mm, kg (full; 6 s.f.)                          0.8246211251235321; 0.824621
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  -0.020000000000000007, -0.08000000000000002
+    C_M kg mm at deg (6 s.f.); angle full                      82.4621 at 255.964; 255.96375653207352
+    mass at 100 mm, kg (full; 6 s.f.)                          0.8246211251235323; 0.824621
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               1.82e-17; 7.96e-18
+  speed 1000 rev/min = omega rad/s (full)                      104.71975511965977
+  bearing A (z = 0 mm): load N (full; 6 s.f.); angle deg       645.9273242659104; 645.927; 255.964
+  bearing B (z = 700 mm): load N (full; 6 s.f.); angle deg     645.9273242659104; 645.927; 75.9638
+  largest bearing load after both corrections N (samples)      1.6e-12
+  shaking couple omega^2 |U_z| N m (full; 6 s.f.)              452.1491269861373; 452.149
+
+P108 couple pair, planes 0 and 600 mm, radius 100 mm
+  mass 1: 0.5000 kg at 100.0 mm, 0 deg, z 200.0 mm             m r 50 kg mm; arm 200 mm; m r z 10000 kg mm^2
+  mass 2: 0.5000 kg at 100.0 mm, 180.0 deg, z 400.0 mm         m r 50 kg mm; arm 400 mm; m r z 20000 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 6.123233995736766e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              6.123233995736766e-18; 0.1; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 0 mm, x, y (kg m^2, full)            -0.010000000000000002, 2.4492935982947068e-18
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.010000000000000002; 10000 at 180
+  angle of U_z (deg, full)                                     180.0
+  plane L (z = 0 mm): C_L x, y (kg m, full)                    -0.01666666666666667, -2.0410779985789216e-18
+    C_L kg mm at deg (6 s.f.); angle full                      16.6667 at 180; 180.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.16666666666666669; 0.166667
+  plane M (z = 600 mm): C_M x, y (kg m, full)                  0.01666666666666667, -4.082155997157845e-18
+    C_M kg mm at deg (6 s.f.); angle full                      16.6667 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          0.16666666666666669; 0.166667
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               8.16e-18; 2.45e-18
+
+P108 the same pair, planes 250 and 350 mm, radius 100 mm
+  mass 1: 0.5000 kg at 100.0 mm, 0 deg, z 200.0 mm             m r 50 kg mm; arm -50 mm; m r z -2500 kg mm^2
+  mass 2: 0.5000 kg at 100.0 mm, 180.0 deg, z 400.0 mm         m r 50 kg mm; arm 150 mm; m r z 7500 kg mm^2
+  force phasor U x, y (kg m, full)                             0.0, 6.123233995736766e-18
+  |U| (kg m, full); S = sum m r (kg m); zero rule              6.123233995736766e-18; 0.1; balanced
+  |U| kg mm, angle deg (6 s.f.)                                0 (angle not defined)
+  couple phasor about z = 250 mm, x, y (kg m^2, full)          -0.010000000000000002, 9.18485099360515e-19
+  |U_z| (kg m^2, full); kg mm^2 at deg (6 s.f.)                0.010000000000000002; 10000 at 180
+  angle of U_z (deg, full)                                     180.0
+  plane L (z = 250 mm): C_L x, y (kg m, full)                  -0.10000000000000005, 3.0616169978683855e-18
+    C_L kg mm at deg (6 s.f.); angle full                      100 at 180; 180.0
+    mass at 100 mm, kg (full; 6 s.f.)                          1.0000000000000004; 1
+  plane M (z = 350 mm): C_M x, y (kg m, full)                  0.10000000000000005, -9.184850993605152e-18
+    C_M kg mm at deg (6 s.f.); angle full                      100 at 0; 0.0
+    mass at 100 mm, kg (full; 6 s.f.)                          1.0000000000000004; 1
+  state of the shaft                                           balanced at rest only
+  after both corrections: |U| kg m; |U_z| kg m^2               1.84e-17; 1.26e-18
+
+  P108 ratio of the masses (100 mm gap to 600 mm gap)          6.000000000000002
+  P108 planes 299.5 and 300.5 mm: mass kg (full)               99.99999999999993
+
+------------------------------------------------------------------------------
+6. WORKING VALUES PRINTED IN THE STEPS (4 s.f., kg mm and kg mm^2)
+------------------------------------------------------------------------------
+  P001 m r x parts                                             240.0, 0, -135.3, 70.00
+  P001 m r y parts                                             0, 150.0, -49.25, -121.2
+  P001 m r z x parts                                           36000, 0, -60890, 42000
+  P001 m r z y parts                                           0, 45000, -22160, -72750
+  P002 m r x parts                                             103.9, -129.9, -18.75
+  P002 m r y parts                                             60.00, 75.00, -106.4
+  P002 m r z x parts                                           15590, -38970, -8439
+  P002 m r z y parts                                           9000, 22500, -47860
+  P003 m r x parts                                             100.0, -155.9
+  P003 m r y parts                                             0, 90.00
+  P003 m r z x parts                                           -10000, -38970
+  P003 m r z y parts                                           0, 22500
+  P004 m r x parts                                             57.45, -57.45
+  P004 m r y parts                                             48.21, -48.21
+  P004 m r z x parts                                           5745, -22980
+  P004 m r z y parts                                           4821, -19280
+  P005 m r x parts                                             95.46, -124.0, 15.80
+  P005 m r y parts                                             95.46, 45.15, -89.62
+  P005 m r z x parts                                           9546, -43410, 7901
+  P005 m r z y parts                                           9546, 15800, -44810
+  P006 m r x parts                                             41.04, -108.3, 69.42
+  P006 m r y parts                                             112.8, -19.10, -82.73
+  P006 m r z x parts                                           4104, -37920, 38180
+  P006 m r z y parts                                           11280, -6685, -45500
+  P007 about M m r x parts                                     112.8, -41.04, -36.00
+  P007 about M m r y parts                                     41.04, 112.8, -62.35
+  P007 about M m r z x parts                                   -45110, 6156, -5400
+  P007 about M m r z y parts                                   -16420, -16910, -9353
+  P102 m r x parts                                             77.94, -77.94, 0
+  P102 m r y parts                                             45.00, 45.00, -90.00
+  P102 m r z x parts                                           7794, -19490, 0
+  P102 m r z y parts                                           4500, 11250, -45000
+  P103 m r x parts                                             121.7, -82.73, -51.14
+  P103 m r y parts                                             32.61, 82.73, -109.7
+  P103 m r z x parts                                           8519, -27300, -24030
+  P103 m r z y parts                                           2283, 27300, -51540
+  P104 about M m r x parts                                     32.83, -112.8
+  P104 about M m r y parts                                     90.21, -41.04
+  P104 about M m r z x parts                                   3283, 39470
+  P104 about M m r z y parts                                   9021, 14360
+  P105 about A m r x parts                                     90.00, -15.63
+  P105 about A m r y parts                                     0, 88.63
+  P105 about A m r z x parts                                   13500, -7814
+  P105 about A m r z y parts                                   0, 44320
+
+------------------------------------------------------------------------------
+7. ANSWER RULE: printed answers accepted, slips rejected (fixture D08-F40)
+------------------------------------------------------------------------------
+  P101: shaft A fully, B at rest only, C unbalanced (exact set) accepted
+  P101: shaft C taken as balanced (equal masses opposite)      rejected
+  P103: printed answers accepted (masses 3 s.f., angles 1 decimal) accepted
+  P103: arms from the shaft end (mass in M)                    rejected
+  P103: C_M left out of the force polygon (mass in L)          rejected
+  P104: printed answers accepted                               accepted
+  P104: every arm positive from M (mass in L)                  rejected
+  P105: printed loads accepted                                 accepted
+  P105: bearings swapped                                       rejected
+  P105: total split equally (bearing A)                        rejected
+  P106: printed load accepted                                  accepted
+  P106: speed left in rev/min                                  rejected
+  P106: couple arm taken as the bearing span                   rejected
+  P107: printed couple and loads accepted                      accepted
+  P107: nothing left (0 N m)                                   rejected
+  P108: printed mass at 100 mm gap accepted                    accepted
+  P108: mass unchanged as the planes close (0.167 kg)          rejected
+  P002, P006, P102: every drawing within the geometry marking is accepted accepted
+  P102 slip: third couple arrow turned 180 deg moves the closing point, kg mm^2 90000
+  P102: third couple arrow turned 180 deg                      rejected
+  items behaving as intended                                   19 of 19
+
+------------------------------------------------------------------------------
+8. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the named scale)
+------------------------------------------------------------------------------
+  Each quantity is compared in every case where it occurs; the worst case is named.
+  A003 residual bearing loads                  lever, samples      1 cases; worst 3.0e-15 (property)
+  bearing directions at phi = 0                lever, samples     13 cases; worst 1.2e-16 (P106)
+  bearing load A                               lever, samples     13 cases; worst 2.4e-16 (F14)
+  bearing load B                               lever, samples     13 cases; worst 2.7e-16 (Preset)
+  bearing loads after correction               lever, samples     13 cases; worst 6.1e-16 (P105)
+  bearing loads at a new speed                 lever, ratio        1 cases; worst 0.0e+00 (property)
+  correction in L                              comp, lever        29 cases; worst 1.4e-16 (F13)
+  correction in M                              comp, lever        29 cases; worst 2.8e-16 (F18)
+  corrections, any reference plane             refL, refz          1 cases; worst 1.4e-16 (property)
+  corrections, reference plane                 refL, refM         29 cases; worst 2.8e-16 (F13)
+  couple phasor                                comp, cplx         29 cases; worst 9.5e-17 (F18)
+  couple phasor moved to another plane         comp, shift rule    1 cases; worst 2.9e-17 (property)
+  force phasor                                 comp, cplx         29 cases; worst 5.0e-17 (P007)
+  order of the masses                          comp, comp          1 cases; worst 0.0e+00 (property)
+  shaking couple                               comp, samples       7 cases; worst 1.5e-16 (A002)
+  shift of every z                             comp, comp          1 cases; worst 0.0e+00 (property)
+  210 comparisons in 16 quantities; largest                    3.0e-15
+
+------------------------------------------------------------------------------
+9. VALUES CITED FROM THE CHAPTER OUTPUT (ch06_d07_d12_reference_output.txt)
+------------------------------------------------------------------------------
+  chapter line 67: cited 20.9174                               recomputed 20.9174
+  chapter line 67: cited 335                                   recomputed 335
+  chapter line 68: cited 36587.5                               recomputed 36587.5
+  chapter line 68: cited 223.542                               recomputed 223.542
+  chapter line 69: cited 71.3388                               recomputed 71.3388
+  chapter line 69: cited 207.706                               recomputed 207.706
+  chapter line 70: cited 0.570711                              recomputed 0.570711
+  chapter line 71: cited 60.9792                               recomputed 60.9792
+  chapter line 71: cited 43.542                                recomputed 43.542
+  chapter line 72: cited 0.487834                              recomputed 0.487834
+  chapter line 73: cited 489.679                               recomputed 489.679
+  chapter line 73: cited 398.333                               recomputed 398.333
+  chapter line 78: cited 40000                                 recomputed 40000
+  chapter line 79: cited 355.306                               recomputed 355.306
+  chapter line 80: cited 444.132                               recomputed 444.132
+  chapter line 84: cited 36587.5                               recomputed 36587.5
+  chapter line 84: cited 324.994                               recomputed 324.994
+  chapter line 85: cited 406.243                               recomputed 406.243
+  chapter line 93: cited 175.882                               recomputed 175.882
+  chapter line 93: cited 353.308                               recomputed 353.308
+  chapter line 94: cited 52759.8                               recomputed 52759.8
+  chapter line 94: cited 288.921                               recomputed 288.921
+  chapter line 95: cited 158.702                               recomputed 158.702
+  chapter line 95: cited 196.868                               recomputed 196.868
+  chapter line 96: cited 1.05801                               recomputed 1.05801
+  chapter line 97: cited 70.3464                               recomputed 70.3464
+  chapter line 97: cited 108.921                               recomputed 108.921
+  chapter line 98: cited 0.468976                              recomputed 0.468976
+  chapter line 99: cited 626.53                                recomputed 626.53
+  chapter line 99: cited 277.716                               recomputed 277.716
+  chapter line 106: cited 105.939                              recomputed 105.939
+  chapter line 106: cited 121.838                              recomputed 121.838
+  chapter line 107: cited 53892.7                              recomputed 53892.7
+  chapter line 107: cited 155.323                              recomputed 155.323
+  chapter line 108: cited 61.5942                              recomputed 61.5942
+  chapter line 108: cited 226.936                              recomputed 226.936
+  chapter line 109: cited 0.615942                             recomputed 0.615942
+  chapter line 110: cited 107.785                              recomputed 107.785
+  chapter line 110: cited 335.323                              recomputed 335.323
+  chapter line 111: cited 1.07785                              recomputed 1.07785
+  chapter line 112: cited 675.457                              recomputed 675.457
+  chapter line 112: cited 1182                                 recomputed 1182
+  chapter line 120: cited 52.5653                              recomputed 52.5653
+  chapter line 120: cited 104.069                              recomputed 104.069
+  chapter line 121: cited 32450.4                              recomputed 32450.4
+  chapter line 121: cited 216.851                              recomputed 216.851
+  chapter line 122: cited 88.825                               recomputed 88.825
+  chapter line 122: cited 249.918                              recomputed 249.918
+  chapter line 123: cited 0.740208                             recomputed 0.740208
+  chapter line 124: cited 54.084                               recomputed 54.084
+  chapter line 124: cited 36.8506                              recomputed 36.8506
+  chapter line 125: cited 0.4507                               recomputed 0.4507
+  chapter line 126: cited 547.917                              recomputed 547.917
+  chapter line 126: cited 333.617                              recomputed 333.617
+  chapter line 130: cited 273.515                              recomputed 273.515
+  chapter line 136: cited 17320.5                              recomputed 17320.5
+  chapter line 136: cited 210                                  recomputed 210
+  chapter line 137: cited 28.8675                              recomputed 28.8675
+  chapter line 137: cited 210                                  recomputed 210
+  chapter line 138: cited 0.288675                             recomputed 0.288675
+  chapter line 139: cited 28.8675                              recomputed 28.8675
+  chapter line 139: cited 30                                   recomputed 30
+  chapter line 140: cited 0.288675                             recomputed 0.288675
+  chapter line 141: cited 455.858                              recomputed 455.858
+  chapter line 141: cited 455.858                              recomputed 455.858
+  chapter line 475: cited -0.05                                recomputed -0.05
+  chapter line 475: cited -0.05                                recomputed -0.05
+  cited chapter values printing the same digits                67 of 67
+
+------------------------------------------------------------------------------
+10. QUERY OF THE PRESET RUN AT ROTOR ANGLES (fixture D08-F41)
+------------------------------------------------------------------------------
+  Forces of the shaft on its bearings, total force and the couple vector of the rotating pulls
+  about the axis point in plane L (N m; the couple vector is the couple phasor turned a quarter
+  turn ahead, plan rule YQ5), at 900 rev/min. Route lever (phasors turned by phi) against
+  route samples (3D forces at the rotor angle, cross products about bearing A and about L).
+  phi = 0 deg: bearing A Fx, Fy N (full)                       441.81734283946315, 211.14706988283407
+  phi = 0 deg: bearing B Fx, Fy N (full)                       -273.4238844580865, -289.6702291092745
+  phi = 0 deg: total force Fx, Fy N (full)                     168.39345838137658, -78.52315922644073
+  phi = 0 deg: couple vector about L, Mx, My N m (full)        223.8838673647757, -235.5784534046069
+  phi = 90 deg: bearing A Fx, Fy N (full)                      -211.14706988283405, 441.81734283946315
+  phi = 90 deg: bearing B Fx, Fy N (full)                      289.6702291092745, -273.4238844580865
+  phi = 90 deg: total force Fx, Fy N (full)                    78.52315922644074, 168.39345838137658
+  phi = 90 deg: couple vector about L, Mx, My N m (full)       235.5784534046069, 223.88386736477568
+  phi = 360 deg: bearing A Fx, Fy N (full)                     441.81734283946315, 211.14706988283407
+  phi = 360 deg: bearing B Fx, Fy N (full)                     -273.4238844580865, -289.6702291092745
+  phi = 360 deg: total force Fx, Fy N (full)                   168.39345838137658, -78.52315922644073
+  phi = 360 deg: couple vector about L, Mx, My N m (full)      223.8838673647757, -235.5784534046069
+  seam: direct evaluation at 2 pi differs from phi = 0 by, N   3.0e-13
+  size of the couple vector N m (full); omega^2 |U_z|          324.9941442160382; 324.9941442160382
+  angle of the couple vector minus angle of U_z (deg)          90
+  largest disagreement of the query, lever against samples     2.5e-16
