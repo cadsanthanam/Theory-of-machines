@@ -97,7 +97,7 @@ export function TryGears() {
         <Button onClick={reset} data-testid="g01-reset"><RotateCcw size={16} aria-hidden="true" />Reset</Button>
         <span className="gear-note">Slow motion: {Math.round(1 / SLOW)} times slower than real speed.</span>
       </div>
-      {ran ? <p data-testid="g01-turns">Turns made: {turnsText(turned[0])} by the driver and {turnsText(turned[1])} by the driven gear.</p> : null}
+      {ran ? <p data-testid="g01-turns">The driver has made {turnsText(turned[0])} and the driven gear {turnsText(turned[1])}.</p> : null}
       {ran ? <p data-testid="g01-teeth">Teeth that have passed P: {teethPassed(turned[0], good.z1)} of the driver and {teethPassed(turned[1], good.z2)} of the driven gear.</p> : null}
     </> : null}
 
