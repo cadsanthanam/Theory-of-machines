@@ -45,3 +45,38 @@
 @container shaper (max-width:600px){
   .shaper-chip{font-size:11px;padding:2px 8px;min-height:22px}.shaper-chip::after{inset:-11px}
 }
+
+/* ---- Written sections: Overview, Concepts, Recap (topic-local reading layout), and the links under Solved problems and Assessment ---- */
+.shaper-read{max-width:900px;min-width:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:16px;line-height:25px;overflow-wrap:anywhere}
+.shaper-read h2{margin:0 0 6px;font-size:21px;line-height:28px}.shaper-read h3{margin:16px 0 4px;font-size:16px;line-height:24px}
+.shaper-read p{margin:0 0 10px;max-width:72ch}.shaper-read ul{margin:0 0 10px;padding-left:20px}.shaper-read li{margin:4px 0;max-width:72ch}
+.shaper-read .panel h2{font-size:18px;line-height:26px}
+.shaper-intro{max-width:1100px}.shaper-intro-side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+@media(min-width:900px){.shaper-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}}
+.shaper-goals ul,.shaper-before ul{list-style:none;padding:0}.shaper-goals li{display:flex;align-items:start;gap:8px}.shaper-goals li svg{flex:none;margin-top:4px;color:var(--muted)}
+.shaper-effort{display:flex;align-items:center;gap:8px;font-size:14px}
+.shaper-before li{display:grid;gap:0;margin:0 0 6px}.shaper-before a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.shaper-before span{font-size:14px;line-height:20px;color:var(--muted)}
+.shaper-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0}
+.shaper-actions .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0}
+.shaper-actions a:not(.primary-link){display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+.shaper-after{max-width:900px;margin:16px auto 0}
+.shaper-concept{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.shaper-concept>p{margin:0}.shaper-gist{font-weight:600}
+.shaper-formula{padding:8px 12px;border-radius:8px;background:var(--soft);font-variant-numeric:tabular-nums;font-weight:600;max-width:none!important}
+.shaper-example{padding-left:12px;border-left:3px solid var(--border)}
+.shaper-figure{margin:0;min-width:0}.shaper-figure>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.shaper-figure text{fill:var(--text)}
+.shaper-figure-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;list-style:none;margin:8px 0 0!important;padding:0!important;font-size:13px;line-height:20px}.shaper-figure-key li{display:flex;align-items:center;gap:6px;margin:0}.shaper-swatch{flex:none}
+.shaper-table{overflow-x:auto;max-width:100%}.shaper-table table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}
+.shaper-table th,.shaper-table td{padding:6px 10px 6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:normal}.shaper-table thead th{font-size:13px;color:var(--muted);font-weight:600}.shaper-table tbody th{font-weight:600}.shaper-table td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shaper-mistakes,.shaper-glossary{margin:0;display:grid;gap:10px}.shaper-mistakes dt,.shaper-glossary dt{font-weight:600}.shaper-mistakes dd,.shaper-glossary dd{margin:0;max-width:72ch}
+.shaper-glossary div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:4px 12px}@media(max-width:600px){.shaper-glossary div{grid-template-columns:minmax(0,1fr)}}
+.shaper-recall{display:grid;gap:4px}.shaper-recall details{border-bottom:1px solid var(--border)}.shaper-recall summary,.shaper-concept summary,.shaper-read summary{font-weight:600}
+@media print{.shaper-no-print{display:none}}
+/* Choice questions in this topic: each option's radio button is a 44 by 44 px target (chapter SSOT X9) with a ring of ordinary size drawn inside it. */
+.shaper-lesson .lrn-option input[type=radio]{appearance:none;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;box-shadow:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
+.shaper-lesson .lrn-option input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
+.shaper-lesson .lrn-option input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+.shaper-lesson .lrn-option{gap:2px;cursor:pointer}
+.shaper-table:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* This topic has no drawing tasks, so the shared line that counts checked drawings (always 0/0 here) is not shown. */
+.shaper-lesson [data-testid=lrn-parts]{display:none}
