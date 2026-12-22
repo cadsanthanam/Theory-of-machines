@@ -5,7 +5,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { writeThirdPartyNotices } from './third-party-notices.mjs';
 import { entryClosure } from './entry-closure.mjs';
-import { closureTransfer, isShared, sourceName, stationReach, stationTransfer } from './station-transfer.mjs';
+import { closureTransfer, isShared, sourceName, stationClosures, stationTransfer } from './station-transfer.mjs';
 import { parseCatalogue, readManifests, stationAssets } from './generate-catalogue.mjs';
 const root=resolve('dist'),sha=b=>createHash('sha256').update(b).digest('hex');
 const info=JSON.parse(readFileSync(resolve(root,'build-info.json'),'utf8'));
@@ -81,18 +81,11 @@ const {gzipStations,servedStations}=stationTransfer(plantFiles,STATION_ASSETS,gz
 const gzipAssets=Math.max(0,...Object.entries(STATION_ASSETS).map(([id])=>gzipStations[id]-gzipLazy));
 // Recorded beside the cap figure, never checked against the cap: the lazy JS/CSS each built station can really load, and the cap figure with that in place of
 // ALL lazy JS/CSS (scripts/station-transfer.mjs, stationReach). The cap above still charges every station with all lazy code; changing that needs the owner's word.
-const byPath=new Map(files.map(f=>[f.path,f])),reach={};
-for(const f of files.filter(f=>f.path.startsWith('assets/')&&f.path.endsWith('.js')&&!closure.has(f.path))){
-  const found=stationReach(f.path,p=>readFileSync(resolve(root,p),'utf8'),closure);
-  if(!found)continue;
-  if(reach[found.id])throw new Error('Two built Plant visits for station '+found.id);
-  for(const p of found.files)if(!byPath.has(p))throw new Error('Station closure names a missing file '+p);
-  reach[found.id]=found.files.map(p=>byPath.get(p)).filter(jsCss);
-}
+// The values are never a gate, but the record must be honest: stationClosures and closureTransfer stop the build when they cannot read it (the five cases
+// are listed at the top of scripts/station-transfer.mjs).
 const builtStations=catalogueOrder.filter(id=>registry.includes('import("../topics/'+manifests.find(m=>m.metadata.id===id).directory+'/topic")'));
-if(builtStations.join()!==catalogueOrder.filter(id=>reach[id]).join()||Object.keys(reach).length!==builtStations.length)throw new Error('Built Plant visits do not match the registry');
-const {gzipLazyClosure,gzipClosureStations}=closureTransfer(gzipStations,gzipLazy,Object.fromEntries(builtStations.map(id=>[id,reach[id]])));
-for(const id of builtStations)if(gzipLazyClosure[id]>gzipLazy)throw new Error('Station closure larger than all lazy code '+id);
+const reach=stationClosures(files,p=>readFileSync(resolve(root,p),'utf8'),closure,builtStations);
+const {gzipLazyClosure,gzipClosureStations}=closureTransfer(gzipStations,gzipLazy,reach);
 const lazyClosureFiles=Object.fromEntries(builtStations.map(id=>[id,reach[id].map(f=>f.path)]));
 if(gzipJsCss>250*1024)throw new Error('Home JS/CSS budget exceeded');
 for(const [id,n] of Object.entries(gzipStations))if(n>2*1024*1024)throw new Error('Lazy JS/CSS and 3D asset budget exceeded for station '+id+' (2 MiB gzip)');

@@ -8,13 +8,19 @@
 //  - closure: the gzip figure again, but with only the lazy JS/CSS this station can really load in place of ALL lazy JS/CSS (which includes every other
 //             topic's lesson). See stationReach below for what "can load" means.
 // "served" and "closure" are records, not gates: nothing fails on their values, and the cap and what it measures are as before.
+// The closure record can still stop the build, in five cases where it could not be made honestly (each is named where it is thrown and has a test):
+// a built manifest chunk whose Plant loader cannot be read, two chunks claiming one station, a chunk naming a file the build does not hold, built
+// stations that are not the stations in the registry, and a station's own code larger than all lazy code. All five mean the reading of the build is
+// wrong (in practice: a new Vite writes its chunks differently), never that a station is too large.
 import { posix } from 'node:path';
 import { staticImports } from './entry-closure.mjs';
 
 /** Base name of a fingerprinted asset: "assets/fixture-bay-plate-AbCd1234.jpg" gives "fixture-bay-plate", "assets/fixture-bay.hdr-AbCd1234.gz" gives "fixture-bay". */
 export const baseName = f => f.path.slice('assets/'.length).replace(/-[A-Za-z0-9_-]{8}\.[a-z]+$/, '').replace(/\.(?:glb|hdr)$/, '');
 /** Name of the source file a built plant asset came from: "assets/fixture-bay-plate-AbCd1234.jpg" gives "fixture-bay-plate.jpg", "assets/fixture-bay.hdr-AbCd1234.gz" gives "fixture-bay.hdr". */
-export const sourceName = f => f.path.slice('assets/'.length).replace(/-[A-Za-z0-9_-]{8}\.gz$/, '').replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9]+)$/, '$1');
+// A gzipped casting or light map carries its fingerprint after the extension, anything else before it; only that one fingerprint is removed, so a name
+// whose last word happens to be eight characters long ("gear-flywheel.glb") stays whole.
+export const sourceName = f => { const name = f.path.slice('assets/'.length); return name.endsWith('.gz') ? name.replace(/-[A-Za-z0-9_-]{8}\.gz$/, '') : name.replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9]+)$/, '$1'); };
 /** True for a light map, as the build ships it ("assets/<name>.hdr-<hash>.gz"). */
 export const isLightMap = f => /\.hdr-[A-Za-z0-9_-]{8}\.gz$/.test(f.path);
 export const isShared = f => baseName(f) === 'studio';
@@ -99,6 +105,29 @@ export function stationReach(topicChunk, readText, skip = new Set()) {
   return { id: entry.id, files: [...seen].sort() };
 }
 /**
+ * Every built station's lazy JS and CSS: stationReach from each built manifest chunk.
+ * Stops the build, by name, when the record cannot be made honestly: two chunks claim one station, a station's chunks name a file the build does not
+ * hold, or the stations found are not exactly the stations the registry builds.
+ * @param {{path:string,gzipBytes:number}[]} files every file of the build
+ * @param {(path: string) => string} readText reads a built asset by dist-relative path
+ * @param {Set<string>} entry the entry closure
+ * @param {string[]} expected ids of the stations the registry builds, in the order wanted
+ * @returns {Record<string,{path:string,gzipBytes:number}[]>} station id to its lazy JS and CSS files, in the order of `expected`
+ */
+export function stationClosures(files, readText, entry, expected) {
+  const byPath = new Map(files.map(f => [f.path, f])), reach = {};
+  const held = path => { if (!byPath.has(path)) throw new Error('Station closure names a missing file ' + path); return path; };
+  for (const f of files) {
+    if (!f.path.startsWith('assets/') || !f.path.endsWith('.js') || entry.has(f.path)) continue;
+    const found = stationReach(f.path, path => readText(held(path)), entry);
+    if (!found) continue;
+    if (reach[found.id]) throw new Error('Two built Plant visits for station ' + found.id);
+    reach[found.id] = found.files.map(path => byPath.get(held(path))).filter(x => /\.(?:js|css)$/.test(x.path));
+  }
+  if ([...expected].sort().join() !== Object.keys(reach).sort().join()) throw new Error('Built Plant visits do not match the registry: built ' + (Object.keys(reach).sort().join(' ') || 'none') + ', registry ' + ([...expected].sort().join(' ') || 'none'));
+  return Object.fromEntries(expected.map(id => [id, reach[id]]));
+}
+/**
  * The closure figures, recorded beside the cap figure and never checked against the cap.
  * @param {Record<string,number>} gzipStations the cap figure per station (stationTransfer)
  * @param {number} gzipLazy gzip size of all lazy JS and CSS, which the cap figure contains
@@ -111,6 +140,7 @@ export function closureTransfer(gzipStations, gzipLazy, reach) {
   for (const [id, files] of Object.entries(reach)) {
     if (!(id in gzipStations)) throw new Error('Closure for a station the cap does not measure: ' + id);
     gzipLazyClosure[id] = files.reduce((n, f) => n + f.gzipBytes, 0);
+    if (gzipLazyClosure[id] > gzipLazy) throw new Error('Station closure larger than all lazy code ' + id);
     gzipClosureStations[id] = gzipStations[id] - gzipLazy + gzipLazyClosure[id];
   }
   return { gzipLazyClosure, gzipClosureStations };

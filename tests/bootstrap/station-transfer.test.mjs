@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { baseName, closureTransfer, dynamicImports, isLightMap, plantEntry, preloadList, servedBytes, sourceName, stationReach, stationTransfer } from '../../scripts/station-transfer.mjs';
+import { baseName, closureTransfer, dynamicImports, isLightMap, plantEntry, preloadList, servedBytes, sourceName, stationClosures, stationReach, stationTransfer } from '../../scripts/station-transfer.mjs';
 
 // A made-up build: two stations with their own files, one without a light map of its own, and the shared studio map.
 // Castings and light maps are named as the build ships them since plan item P1-1: gzipped, "assets/<name>.glb-<hash>.gz". Their size on disk is the
@@ -23,6 +23,11 @@ describe('station transfer: the gzip figure the cap uses and the actual transfer
   it('reads the source file name of a built plant asset', () => {
     expect(files.map(sourceName)).toEqual(['studio.hdr', 'fixture-bay.hdr', 'fixture-casting.glb', 'fixture-plate.jpg', 'beam-house.hdr', 'beam-casting.glb', 'bare-casting.glb']);
     expect(sourceName(file('assets/engine-casting-base-Ab_d-234.jpg', 1, 1))).toBe('engine-casting-base.jpg');
+    // A last word of exactly eight characters looks like a fingerprint: it must survive in a gzipped casting or light map, whose fingerprint comes after the extension.
+    expect(sourceName(file('assets/gear-flywheel.glb-AbCd1234.gz', 1, 1))).toBe('gear-flywheel.glb');
+    expect(sourceName(file('assets/fixture-pedestal.hdr-AbCd1234.gz', 1, 1))).toBe('fixture-pedestal.hdr');
+    expect(sourceName(file('assets/gear-flywheel-AbCd1234.jpg', 1, 1))).toBe('gear-flywheel.jpg');
+    expect(stationTransfer([file('assets/gear-flywheel.glb-AbCd1234.gz', 90, 93)], { G01: ['gear-flywheel.glb'] }, 0).gzipStations.G01).toBe(93);
   });
   it('counts text at its gzip size and binary files at their size on disk, as the review host sends them', () => {
     expect(servedBytes(file('assets/index-AAAAAAAA.js', 900, 300))).toBe(300); expect(servedBytes(file('assets/index-AAAAAAAA.css', 90, 30))).toBe(30);
@@ -104,5 +109,30 @@ describe('the lazy code one station can really load, recorded beside the cap fig
       gzipLazyClosure: { M02: 340, M03: 250 }, gzipClosureStations: { M02: 340 + 205 + 63 + 255 + 299, M03: 250 + 205 + 65 + 184 } });
     expect(closureTransfer(gzipStations, lazy, {})).toEqual({ gzipLazyClosure: {}, gzipClosureStations: {} });
     expect(() => closureTransfer(gzipStations, lazy, { M09: [code(1)] })).toThrow(/M09/);
+  });
+  // The build check stops in these cases, although the figures are records: a record that is silently missing or wrong is worse than a stopped build.
+  const built = Object.keys(chunks).map(path => ({ path, bytes: chunks[path].length, gzipBytes: 10 }));
+  it('all stations of a build: each station\'s lazy JS and CSS, for exactly the stations the registry builds', () => {
+    const found = stationClosures(built, read, entry, ['M02']);
+    expect(Object.keys(found)).toEqual(['M02']);
+    expect(found.M02.map(f => f.path)).toEqual(stationReach(topic, read, entry).files);
+    expect(stationClosures(built.filter(f => entry.has(f.path)), read, entry, [])).toEqual({});
+  });
+  it('stops when two built chunks claim the same station', () => {
+    const twice = { ...chunks, 'assets/topic-ZZZZZZZZ.js': chunks[topic] };
+    expect(() => stationClosures([...built, { path: 'assets/topic-ZZZZZZZZ.js', bytes: 1, gzipBytes: 1 }], p => twice[p], entry, ['M02'])).toThrow(/Two built Plant visits for station M02/);
+  });
+  it('stops when a station\'s chunks name a file the build does not hold', () => {
+    expect(() => stationClosures(built.filter(f => f.path !== 'assets/three-GGGGGGGG.js'), read, entry, ['M02'])).toThrow(/Station closure names a missing file assets\/three-GGGGGGGG\.js/);
+  });
+  it('stops when the built Plant visits are not the stations the registry builds', () => {
+    expect(() => stationClosures(built, read, entry, ['M02', 'M03'])).toThrow(/Built Plant visits do not match the registry/);
+    expect(() => stationClosures(built, read, entry, [])).toThrow(/Built Plant visits do not match the registry/);
+    expect(() => stationClosures(built.filter(f => f.path !== topic), read, entry, ['M02'])).toThrow(/Built Plant visits do not match the registry/);
+  });
+  it('stops when a station\'s own lazy code comes out larger than all lazy code, which can only be an error in the reading', () => {
+    const { gzipStations } = stationTransfer(files, stations, lazy);
+    expect(() => closureTransfer(gzipStations, lazy, { M02: [{ gzipBytes: lazy + 1 }] })).toThrow(/larger than all lazy code/);
+    expect(closureTransfer(gzipStations, lazy, { M02: [{ gzipBytes: lazy }] }).gzipLazyClosure.M02).toBe(lazy);
   });
 });
