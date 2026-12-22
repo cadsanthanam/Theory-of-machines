@@ -72,11 +72,14 @@ const FIXED_P013 = { d: 240, L: 200, rod: 300, rpm: 45 }, Q_P013 = 1.5;
 const FIXED_P014 = { d: 180, L: 150, rod: 300, rpm: 20 }, Q_P014 = 3;
 const FIXED_P020 = { d: 230, L: 250, rod: 400, rpm: 48 }, Q_P020 = 1.25;
 
+const DRAWING_SCALE = 2; // machine millimetres for each millimetre on paper in the "By drawing" method
 /** The Experiment's shaper worked through; the Concepts and Recap text takes its example numbers from here. */
 export const example = solve(EXPERIMENT);
 
 function workedTiming(id: string, prompt: string, s: Shaper): Problem {
   const a = solve(s), cut = n(a.cut, 1), back = n(a.back, 1), alpha = alphaText(a), turn = n(a.turn, 2);
+  const paper = (machine: number) => n(machine / DRAWING_SCALE, 1); // a machine length as it is drawn
+
   return {
     id, kind: 'worked', prompt, given: givenShaper(s), slip: '', explanation: '', fields: timing(a),
     methods: [
@@ -91,8 +94,9 @@ function workedTiming(id: string, prompt: string, s: Shaper): Problem {
         `Average speed is stroke over time: ${n(a.cutSpeed, 0)} mm/s on the cut and ${n(a.backSpeed, 0)} mm/s on the return.`,
       ] },
       { name: 'By drawing', steps: [
-        `Choose a scale, for example 1 mm on paper for 2 mm on the machine. Mark O, then mark C ${s.d} mm straight above it.`,
-        `Draw the circle of the crank pin: centre C, radius ${s.r} mm.`,
+        `Choose a scale, for example 1 mm on paper for every ${DRAWING_SCALE} mm on the machine. Angles are the same at any scale.`,
+        `The fixed pivots are ${s.d} mm apart on the machine, so ${paper(s.d)} mm on paper. Mark O, then mark C ${paper(s.d)} mm straight above it.`,
+        `The crank radius is ${s.r} mm on the machine, so ${paper(s.r)} mm on paper. Draw the circle of the crank pin with centre C and that radius.`,
         'Draw the two lines from O that just touch the circle. They are the two end positions of the lever.',
         'Join C to the two touching points. Each of these crank positions is at right angles to the lever.',
         `Measure the angle between the two crank positions on the side facing O. It is the return angle, about ${n(a.back, 0)}°.`,
