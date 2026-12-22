@@ -59,17 +59,19 @@ const ADDED = 'the ratios of the meshes were added. The second mesh works on a s
 
 type Shown = ReturnType<typeof show>;
 const product = (xs: readonly number[]) => xs.reduce((p, x) => p * x, 1), sum = (xs: readonly number[]) => xs.reduce((p, x) => p + x, 0);
+/** The sum of the ratios, with the right sign and with the other one. */
+const added = (right: number, size: number): [number, string][] => [[Math.sign(right) * size, ADDED], [-Math.sign(right) * size, ADDED]];
 /** Slips for the speed of shaft k + 1 (k meshes after the input). */
 function speedAdvice(s: Shown, k: number): Advice {
   const n = s.n[k]!, used = s.r.slice(0, k), slips: [number, string][] = [[-n, SIGN], [s.rpm / product(used), UPSIDE]];
   if (k > 1) {
     const before = s.n[k - 1]!, lastOnly = s.rpm * used.at(-1)!;
-    slips.push([s.rpm * sum(used.map(Math.abs)), ADDED], [before, 'this is the speed of the shaft before. One more mesh follows.']);
+    slips.push(...added(n, Math.abs(s.rpm) * sum(used.map(Math.abs))), [before, 'this is the speed of the shaft before. One more mesh follows.']);
     if (Math.abs(lastOnly - before) > 1e-6) slips.push([lastOnly, 'only the last mesh was used, with the speed of shaft 1. Its driver turns with the shaft before it, not with shaft 1.']);
   }
   return wrong('go through the train one mesh at a time. Multiply the speed of the driver by its teeth and divide by the teeth of the driven gear.', ...slips);
 }
-const valueAdvice = (s: Shown): Advice => wrong('multiply the ratio of every mesh, driver teeth over driven teeth, and count the reversals for the sign.', [-s.e, SIGN], [1 / s.e, UPSIDE], [sum(s.r.map(Math.abs)), ADDED]);
+const valueAdvice = (s: Shown): Advice => wrong('multiply the ratio of every mesh, driver teeth over driven teeth, and count the reversals for the sign.', [-s.e, SIGN], [1 / s.e, UPSIDE], ...added(s.e, sum(s.r.map(Math.abs))));
 const speed = (s: Shown, k: number) => num('n' + (k + 1), `Speed of shaft ${k + 1}` + POSITIVE, 'rev/min', s.n[k]!, 1, FINE);
 const value = (s: Shown, decimals = 4) => num('e', `Train value, ω${s.n.length}/ω1, with its sign`, '', s.e, decimals, FINE);
 const distance = (s: Shown, i: number) => num('a' + (i + 1), `Centre distance of stage ${i + 1}`, 'mm', s.a[i]!, 2, FINE);
@@ -91,7 +93,7 @@ const valueStep = (s: Shown): string => {
 };
 const cancelStep = (s: Shown): string => { const first = s.stages[0]!.driver, last = s.stages.at(-1)!.driven; return `The teeth of ${s.stages.length > 2 ? 'both idlers' : 'the idler'} cancel, so the size needs only the end gears: ${first} / ${last} × ${Math.abs(s.rpm)} = ${rpm(Math.abs(s.n.at(-1)!))} rev/min.`; };
 const distanceSteps = (s: Shown): string[] => s.stages.map((g, i) => `Stage ${i + 1} is an external pair, so add its pitch radii: a${i + 1} = ${g.moduleMm} × (${g.driver} + ${g.driven}) / 2 = ${mm(s.a[i]!)}.`);
-const revertedSteps = (s: Shown): string[] => [...distanceSteps(s), 'The two distances are equal. So the second stage brings the motion back to the line of shaft 1.', ...speedSteps(s), valueStep(s)];
+const revertedSteps = (s: Shown): string[] => [...distanceSteps(s), 'The two distances are equal. So shaft 3 can lie in line with shaft 1, and the train can be reverted.', ...speedSteps(s), valueStep(s)];
 function designSteps(t: Design, z: FourGears): string[] {
   const [n1, d1] = t.first, [n2, d2] = t.second, p = n1 + d1, q = n2 + d2, total = z[0] + z[1], step = p * q, before = total - step;
   const small = (S: number) => ((S / p) * n1 <= (S / q) * n2 ? [`${S} × ${n1} / ${p}`, (S * n1) / p] : [`${S} × ${n2} / ${q}`, (S * n2) / q]) as [string, number];
@@ -117,7 +119,7 @@ function designReplies(t: Design, z: FourGears): Readonly<Record<string, Advice>
   const S = z[0] + z[1], gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a), p = t.first[0] + t.first[1], q = t.second[0] + t.second[1], step = (p * q) / gcd(p, q), swapped = 'driver and driven are swapped. The train slows the motion down, so in each stage the driver has fewer teeth.';
   const share = 'find S first. Then cut it into equal parts in the ratio of this stage.';
   return {
-    S: wrong(`it must divide by ${p} for stage 1 and by ${q} for stage 2, and no gear may have fewer than ${t.min} teeth.`, [S - step, `this sum divides well, but one gear would have fewer than ${t.min} teeth.`], [S + step, 'this sum works, but a smaller one works too.']),
+    S: wrong(`it must be a multiple of ${p} for stage 1 and of ${q} for stage 2, and no gear may have fewer than ${t.min} teeth.`, [S - step, `this sum is a multiple of both numbers of parts, but one gear would have fewer than ${t.min} teeth.`], [S + step, 'this sum works, but a smaller one works too.']),
     ...Object.fromEntries(z.map((_, i) => ['z' + (i + 1), wrong(share, [z[i ^ 1]!, swapped], [z[(i + 2) % 4]!, 'this gear belongs to the other stage. Use the ratio of its own stage.'])])),
   };
 }
@@ -131,14 +133,14 @@ export const solved: readonly GearProblem[] = [
     fields: [...speedFields(w2), value(w2, 5)], methods: [{ name: 'Solution', steps: [...speedSteps(w2), valueStep(w2)] }], slip: '', explanation: '' },
   { id: 'G05-P2', kind: 'practice', prompt: 'The last gear of this compound train is a ring. Find the speeds of shafts 2 and 3 and the train value.', given: given(CASES.P2),
     fields: [...speedFields(p2), value(p2)], advice: { ...speedReplies(p2), e: valueAdvice(p2) }, methods: [{ name: 'Solution', steps: [...speedSteps(p2), valueStep(p2)] }], hint: 'Only one of the two meshes reverses the direction.', slip: '', explanation: 'The outside pair reverses the direction once. The ring turns the same way as the gear inside it.' },
-  { id: 'G05-W3', kind: 'worked', prompt: 'Show that this train is reverted. Then find the speed of the last shaft and the train value.', given: given(CASES.W3), figure: 'reverted',
+  { id: 'G05-W3', kind: 'worked', prompt: 'Show that the last shaft of this train can lie in line with the first. Then find the speed of the last shaft and the train value.', given: given(CASES.W3), figure: 'reverted',
     fields: revertedFields(w3), methods: [{ name: 'Solution', steps: revertedSteps(w3) }], slip: '', explanation: '' },
   { id: 'G05-P3', kind: 'practice', prompt: 'The two stages of this train have different modules. Find both centre distances, the speed of shaft 3 and the train value.', given: given(CASES.P3),
-    fields: revertedFields(p3), advice: revertedReplies(p3), methods: [{ name: 'Solution', steps: revertedSteps(p3) }], hint: 'Do not compare the tooth sums, because the modules differ. Compare the centre distances.', slip: '', explanation: 'The tooth sums differ, but the centre distances are equal. So the train is reverted.' },
+    fields: revertedFields(p3), advice: revertedReplies(p3), methods: [{ name: 'Solution', steps: revertedSteps(p3) }], hint: 'Do not compare the tooth sums, because the modules differ. Compare the centre distances.', slip: '', explanation: 'The tooth sums differ, but the centre distances are equal. So the last shaft can lie in line with the first.' },
   { id: 'G05-W4', kind: 'worked', prompt: `Design a reverted train with train value +1/${DESIGNS.W4.one}. Every gear has outside teeth and the same module. Let stage 1 give 3/10 and stage 2 give 1/3, and use the smallest gears allowed.`, given: [`From ${DESIGNS.W4.min} to ${DESIGNS.W4.max} teeth on every gear`],
     fields: designFields(w4.answer), methods: [{ name: 'Solution', steps: [...designSteps(DESIGNS.W4, w4.answer), `Other shares give other answers. A search of all tooth counts finds ${w4.count} trains, and the smallest is ${w4.smallest[0]} to ${w4.smallest[1]}, then ${w4.smallest[2]} to ${w4.smallest[3]}.`] }], slip: '', explanation: '' },
   { id: 'G05-P4', kind: 'practice', prompt: `Design a reverted train with train value +1/${DESIGNS.P4.one}. Every gear has outside teeth and the same module. Let stage 1 give 1/3 and stage 2 give 1/4, and use the smallest gears allowed.`, given: [`From ${DESIGNS.P4.min} to ${DESIGNS.P4.max} teeth on every gear`],
-    fields: designFields(p4.answer), advice: designReplies(DESIGNS.P4, p4.answer), methods: [{ name: 'Solution', steps: designSteps(DESIGNS.P4, p4.answer) }], hint: 'Both stages have the same tooth sum. Find the parts of each stage, then a sum that divides by both.', slip: '', explanation: `A search finds ${p4.count} trains with this value. Yours has the smallest gears for these two shares.` },
+    fields: designFields(p4.answer), advice: designReplies(DESIGNS.P4, p4.answer), methods: [{ name: 'Solution', steps: designSteps(DESIGNS.P4, p4.answer) }], hint: 'Both stages have the same tooth sum. Find the parts of each stage, then the smallest sum that is a multiple of both.', slip: '', explanation: `A search finds ${p4.count} trains with this value. Yours has the smallest gears for these two shares.` },
 ];
 
 const t1 = show('T1'), t2 = show('T2'), t3a = show('T3a'), t3b = show('T3b'), t4 = show('T4'), t5 = show('T5'), t6 = show('T6'), least = (LIMITS.min / LIMITS.max) ** 2;
@@ -160,7 +162,7 @@ export const items: readonly GearProblem[] = [
       e: wrong('the idlers cancel, so divide the teeth of the first gear by the teeth of the last.', [-t4.e, 'the size is right but the sign is not. The two gears must turn the same way.'], [1 / t4.e, UPSIDE]) }, slip: '', explanation: 'One idler makes two meshes. Two reversals bring back the first direction, whatever the size of the idler.' },
   { id: 'G05-T5', kind: 'item', lo: 'LO3', prompt: 'The last shaft of a two-stage train must be in line with the first. All teeth are outside. Find the centre distance of each stage and decide whether these gears can do it.', given: given(CASES.T5).slice(0, 2),
     fields: [distance(t5, 0), distance(t5, 1), choice('can', 'Can these gears make a reverted train?', ['Yes', 'No, because the tooth sums differ', 'No, because the modules differ'], 0)],
-    advice: { a1: distanceAdvice(t5, 0), a2: distanceAdvice(t5, 1), can: ['', 'the tooth sums do differ. But teeth of different size need different sums to fill the same distance.', 'only two gears that mesh need the same module. The two stages may have different modules.'] }, slip: '', explanation: 'Both stages need the same centre distance. This is the only condition for a reverted train.' },
+    advice: { a1: distanceAdvice(t5, 0), a2: distanceAdvice(t5, 1), can: ['', 'the tooth sums do differ. But teeth of different size need different sums to fill the same distance.', 'only two gears that mesh need the same module. The two stages may have different modules.'] }, slip: '', explanation: 'Both stages need the same centre distance, so the last shaft can lie in line with the first. The modules and the tooth sums may differ.' },
   { id: 'G05-T6', kind: 'item', lo: 'LO3', prompt: `All gears of a reverted train have module ${g6[0]!.moduleMm} mm. In stage 1, ${g6[0]!.driver} teeth drive ${g6[0]!.driven} teeth, both outside. In stage 2, a gear with ${g6[1]!.driver} teeth drives a ring from the inside. How many teeth must the ring have?`,
     fields: [distance(t6, 0), num('ring', 'Teeth of the ring', '', g6[1]!.driven, 0, EXACT)],
     advice: { a1: distanceAdvice(t6, 0), ring: wrong('the centre distance of stage 2 is half of the module times the difference of the teeth. Set it equal to that of stage 1.', [sum6 - g6[1]!.driver, 'this makes the tooth sums equal. That rule is for two outside pairs, and here stage 2 has a ring.'], [sum6, 'this is the difference between the ring and its gear. Add the teeth of the gear.'], [sum6 / 2 + g6[1]!.driver, 'the 2 is missing. The centre distance is half of the module times the difference.']) },
@@ -172,4 +174,4 @@ export const items: readonly GearProblem[] = [
     advice: { least: wrong('use the smallest driver and the largest driven gear in both stages, and multiply.', [LIMITS.min / LIMITS.max, 'this is one stage only. The second stage reduces the speed again.'], [1 / least, UPSIDE], [(2 * LIMITS.min) / LIMITS.max, ADDED]),
       none: ['this one is possible. For example, 15 to 45 in both stages gives it.', 'this one is possible. For example, 15 to 45 and then 15 to 60 gives it.', 'this one is possible. For example, 15 to 60 and then 16 to 60 gives it.', ''] }, slip: '', explanation: `The smallest value is ${LIMITS.min}/${LIMITS.max} in both stages, which is 1/16. A smaller value needs a third stage or wider limits.` },
 ];
-export const ASSESSMENT_NOTE = 'Anticlockwise is positive. Shaft 1 is always the input. Draft questions, faculty review pending.';
+export const ASSESSMENT_NOTE = 'Anticlockwise is positive, with every shaft seen from the same end. Shaft 1 is always the input. Draft questions, faculty review pending.';

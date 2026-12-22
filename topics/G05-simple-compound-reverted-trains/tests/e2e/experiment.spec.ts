@@ -26,7 +26,7 @@ test('G05 activity 1: shaft by shaft, with guesses, a table that grows, and a ru
   await expect(page.getByTestId('g05-says')).toHaveText('Shaft 2 turns clockwise at 420.0 rev/min. It is slower than shaft 1 and turns the opposite way. You guessed: slower than shaft 1, the same way.');
   await expect(page.getByTestId('g05-table').locator('tbody tr')).toHaveCount(1); await expect(page.getByTestId('g05-run')).toBeDisabled();
   await page.getByTestId('g05-next').click();
-  await expect(page.getByTestId('g05-table').locator('tbody tr')).toHaveCount(2); await expect(page.getByTestId('g05-table').locator('tbody tr').nth(1)).toContainText('120.0 rev/min');
+  await expect(page.getByTestId('g05-table').locator('tbody tr')).toHaveCount(2); await expect(page.getByTestId('g05-table').locator('tbody tr').nth(1)).toContainText('120.0');
   await expect(figure(page, 'Train value')).toHaveText('0.09524'); await expect(page.locator('[data-turn]')).toHaveCount(3);
   const [a, b, c] = await run(page); expect(b! / a!).toBeCloseTo(-1 / 3, 3); expect(c! / a!).toBeCloseTo(2 / 21, 3);
 });
@@ -88,4 +88,13 @@ test('G05 every activity works by keyboard, has 44 px targets and does not overf
   }
   const slider = page.getByTestId('g05-2-driven').locator('input[type=range]');
   await slider.focus(); await page.keyboard.press('ArrowRight'); await expect(box(page, 'g05-2-driven')).toHaveValue('73');
+});
+
+test('G05 at 320 px the table of meshes shows its speed column without scrolling, and breaks no word', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 640 }); await open(page);
+  await page.getByTestId('g05-next').click(); await page.getByTestId('g05-next').click();
+  const table = page.getByTestId('g05-table'); await expect(table.locator('tbody tr')).toHaveCount(2);
+  expect(await table.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+  for (const cell of await table.locator('td').all()) expect((await cell.boundingBox())!.height).toBeLessThan(60);
 });

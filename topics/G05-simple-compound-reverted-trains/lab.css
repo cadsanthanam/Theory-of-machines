@@ -6,6 +6,7 @@
 .g05-stage-card{min-width:0;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-control,10px)}
 .g05-stage-card>legend{padding:0 6px;font-weight:600}
 .g05-table{margin:10px 0}
+@container lesson (max-width:420px){.g05-table .gear-table{font-size:13px}.g05-table .gear-table :is(th,td){padding:8px 4px}}
 .gear-lesson .gear-figure .g05-still{max-width:520px}
 .g05-stage~.gear-options{margin-top:12px}
 .g05-stage~.gear-options+.vel-controls{margin-top:12px}

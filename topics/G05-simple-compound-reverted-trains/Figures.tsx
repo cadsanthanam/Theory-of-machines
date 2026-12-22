@@ -29,8 +29,8 @@ function LoopFigure() {
     <TurnArrow centreMm={gear3} radiusMm={24} sense={1} u={u} middleRad={0} colour="var(--output)" />
     <TurnArrow centreMm={gear3} radiusMm={24} sense={-1} u={u} middleRad={Math.PI} />
     {centres.map((p, i) => <StageBadge key={i} atMm={p} text={String(i + 1)} u={u} />)}
-    <text x={gear3[0]} y={-gear3[1] + 28 * u} fontSize={14 * u} fontWeight={600} textAnchor="middle" fill="var(--text)" {...halo(u)}>which way?</text>
-  </svg><figcaption>The dashed circles are pitch circles. Gear 3 would have to turn both ways at once.</figcaption></figure>;
+    <text x={gear3[0]} y={-gear3[1] + 47 * u} fontSize={14 * u} fontWeight={600} textAnchor="middle" fill="var(--text)" {...halo(u)}>which way?</text>
+  </svg><figcaption>The dashed circles are pitch circles. On gear 3, each arrow shows the direction that one of its neighbours asks for.</figcaption></figure>;
 }
 
 export const figures: Readonly<Record<string, ReactNode>> = {

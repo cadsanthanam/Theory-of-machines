@@ -46,7 +46,9 @@ export const ratio = (x: number): string => fig(x, x === 0 ? 3 : Math.max(0, 3 -
 export const way = (x: number): string => (x > 0 ? 'anticlockwise' : x < 0 ? 'clockwise' : 'at rest');
 export const rpmOf = (omega_rad_s: number): number => omega_rad_s / RPM;
 const mm = (x: number): string => fig(x, 2) + ' mm';
-const rpmText = (omega: number): string => fig(rpmOf(omega), 1) + ' rev/min';
+/** A speed in rev/min to one decimal. Below 1 rev/min two significant figures, so that a slow shaft that turns is never printed as 0.0. */
+export const speedFig = (rpm: number): string => { const size = Math.abs(rpm); return fig(rpm, size > 0 && size < 1 ? 1 - Math.floor(Math.log10(size)) : 1); };
+const rpmText = (omega: number): string => speedFig(rpmOf(omega)) + ' rev/min';
 
 export const inputOf = (s: Settings): TrainInput => ({ omegaIn_rad_s: s.rpm * RPM, reverted: s.reverted, stages: s.stages.map((g) => ({ zDriver: g.driver, zDriven: g.driven, mesh: g.mesh, module_m: g.moduleMm / 1000, driverIsPreviousDriven: g.idler })) });
 /** A train that can be drawn. `data` is null when the two stages of a reverted train do not line up: then no speed is defined. */
@@ -148,9 +150,9 @@ export function describe({ settings: s, centresMm }: Solved): string {
   return `Gear train${s.reverted ? ' in reverted layout' : ''}: ${meshes.join('; ')}.`;
 }
 
-/** One row of the table for each mesh. */
+/** One row of the table for each mesh. Speeds in rev/min: the unit is in the heading. */
 export const meshRows = (s: Settings, d: TrainData): readonly { mesh: string; ratio: string; product: string; shaft: string; speed: string }[] =>
-  s.stages.map((g, i) => ({ mesh: `${g.driver} → ${g.driven}${g.mesh === 'internal' ? ' (ring)' : ''}`, ratio: ratio(d.meshRatios[i]!), product: ratio(d.runningProducts[i]!), shaft: String(i + 2), speed: rpmText(d.shaftSpeeds_rad_s[i + 1]!) }));
+  s.stages.map((g, i) => ({ mesh: `${g.driver} → ${g.driven}${g.mesh === 'internal' ? ' (ring)' : ''}`, ratio: ratio(d.meshRatios[i]!), product: ratio(d.runningProducts[i]!), shaft: String(i + 2), speed: speedFig(rpmOf(d.shaftSpeeds_rad_s[i + 1]!)) }));
 const KIND: Record<TrainData['trainKind'], string> = { 'single-pair': 'one pair of gears', simple: 'simple: every gear between the ends is an idler', compound: 'compound: at least one shaft carries two gears' };
 export const NOT_DEFINED = 'Not defined: the shafts do not line up';
 export function trainFigures({ settings, data, centresMm }: Solved): readonly (readonly [string, string])[] {
@@ -171,13 +173,13 @@ export interface Guess { readonly pace: Speeder | null; readonly way: Direction 
 export function shaftSentence(s: Settings, d: TrainData, i: number, guess: Guess): string {
   const w = d.shaftSpeeds_rad_s[i + 1]!, r = d.meshRatios[i]!;
   if (s.rpm === 0) return `Shaft ${i + 2} is at rest, because the input is at rest. The ratio of the mesh is still ${ratio(r)}.`;
-  const told = `Shaft ${i + 2} turns ${way(w)} at ${fig(Math.abs(rpmOf(w)), 1)} rev/min. It is ${PACE[paceOf(r)]} shaft ${i + 1} and turns the ${directionOf(r)}.`;
+  const told = `Shaft ${i + 2} turns ${way(w)} at ${speedFig(Math.abs(rpmOf(w)))} rev/min. It is ${PACE[paceOf(r)]} shaft ${i + 1} and turns the ${directionOf(r)}.`;
   return guess.pace && guess.way ? `${told} You guessed: ${PACE[guess.pace]} shaft ${i + 1}, the ${guess.way}.` : told;
 }
 /** The last shaft with and without the idlers. */
 export function idlerSentence(plain: TrainData, now: TrainData, count: number): string {
   if (count === 0) return 'There is no idler now. Add one and compare.';
-  const size = fig(Math.abs(rpmOf(now.omegaOut_rad_s)), 1), turned = Math.sign(plain.trainValue) !== Math.sign(now.trainValue);
+  const size = speedFig(Math.abs(rpmOf(now.omegaOut_rad_s))), turned = Math.sign(plain.trainValue) !== Math.sign(now.trainValue);
   const those = count === 1 ? 'the idler' : 'the two idlers';
   return now.omegaOut_rad_s === 0 ? 'Every gear is at rest, because the input is at rest.'
     : `The last gear turns at ${size} rev/min with and without ${those}. ${turned ? 'Its direction is reversed.' : 'Its direction is the same again, because it was reversed twice.'}`;
@@ -206,7 +208,9 @@ export function checkTrain(t: Task, { settings, data, centresMm }: Solved): Verd
     const found = searchOf(t), n = found.data?.numberOfSolutions ?? 0;
     return { right: true, text: `Right. ${teeth[0]}/${teeth[1]} × ${teeth[2]}/${teeth[3]} = 1/${t.one}, and both stages need ${mm(a1)}. Your train is one of ${n} answers within these limits.` };
   }
-  const why = [...(outside.length ? [`${outside.join(' and ')} teeth: outside the limits of ${t.min} to ${t.max}.`] : []), ...(data ? [valueOk ? 'The train value is right.' : `The train value is ${ratio(data.trainValue)}, not ${ratio(1 / t.one)}.`] : [apart])];
+  // A near miss can round to the same four figures as the target.
+  const missed = (v: number) => (ratio(v) === ratio(1 / t.one) ? `The train value is ${fig(v, 6)}. That is close to 1/${t.one}, but not equal to it.` : `The train value is ${ratio(v)}, not ${ratio(1 / t.one)}.`);
+  const why = [...(outside.length ? [`${outside.join(' and ')} teeth: outside the limits of ${t.min} to ${t.max}.`] : []), ...(data ? [valueOk ? 'The train value is right.' : missed(data.trainValue)] : [apart])];
   return { right: false, text: `Not yet. ${why.join(' ')}` };
 }
 export function checkNone(t: Task): Verdict {

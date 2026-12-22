@@ -105,7 +105,7 @@ export function solveTrain(input: TrainInput): Outcome<TrainData> {
     const before = stages[i - 1]!;
     if (!same(s.module_m, before.module_m)) return { status: 'infeasible', diagnostics: [note('module-mismatch', 'An idler is one gear, so both of its meshes need the same module.', at(i - 1, 'module_m'), at(i, 'module_m'))] };
     // A ring has its teeth inside. As a driver it would need teeth outside too, and that is a second gear on the same shaft.
-    if (before.mesh === 'internal') return { status: 'infeasible', diagnostics: [note('idler-is-ring', 'A ring has its teeth inside, so it cannot drive the next gear as an idler. Put a second gear on its shaft.', at(i, 'driverIsPreviousDriven'))] };
+    if (before.mesh === 'internal') return { status: 'infeasible', diagnostics: [note('idler-is-ring', 'The ring has teeth on its inside only, and the next mesh needs teeth on the outside. So the ring cannot be an idler here. Put a second gear on its shaft.', at(i, 'driverIsPreviousDriven'))] };
   }
   const idler = stages.some((s) => s.driverIsPreviousDriven), twoFixed = stages.length === 2 && !idler;
   if (reverted && !twoFixed) return { status: 'unsupported', diagnostics: [note('reverted-needs-two-stages-without-idler', 'A reverted train here has exactly two stages and no idler.', 'reverted', 'stages')] };

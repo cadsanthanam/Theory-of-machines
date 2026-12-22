@@ -1,6 +1,6 @@
 # G05 — Simple, compound, reverted trains
 
-Revision 0.2-draft | 22 December 2026 | Status: draft (preview-only runtime draft of all six sections; not reviewed, not approved, not eligible for production) | Master: root `SSOT.md` revision 0.11 as at commit 286a333 | Reviewer pending
+Revision 0.3-draft | 22 December 2026 | Status: draft (preview-only runtime draft of all six sections; one independent development review on 22 December 2026, no source or faculty review, not approved, not eligible for production) | Master: root `SSOT.md` revision 0.11 as at commit 286a333 | Reviewer pending
 
 Sole topic SSOT candidate. It replaces the 0.1 starter. It follows the Gears chapter plan `chapters/CH03-gears/MASTER_PLAN.md` draft 0.2, which is itself a draft. The conventions marked WD are working decisions taken on 22 December 2026 under the owner's standing delegation. They are provisional until the owner and the faculty confirm them. Nothing here is a source review, a faculty approval or a passed gate. Template: [template](../TOPIC_TEMPLATE.md); protocol: [protocol](../../docs/PARALLEL_AUTHORING.md).
 
@@ -35,7 +35,7 @@ Model `gear-train`, API 0.1.0, static, exact within its assumptions, convention 
 |---|---|---|---|
 | z1, z2; z3, z4; z5, z6 | teeth of driver and driven gear of stages 1, 2, 3 | none | whole number |
 | m1, m2, m3 | module of each stage | m | mm |
-| ω1, ω2, … (n1, n2, …) | shaft speeds, anticlockwise positive | rad/s | rev/min, 1 decimal |
+| ω1, ω2, … (n1, n2, …) | shaft speeds, all seen from the output end, anticlockwise positive | rad/s | rev/min, 1 decimal; 2 significant figures below 1 rev/min |
 | ω2/ω1 | velocity ratio of one mesh, driven over driver, signed. Written in full (WD, FG-1) | none | 4 figures |
 | ω_out/ω_in (ω3/ω1 for two stages) | train value, output over input, signed (WD, FG-1) | none | 4 figures |
 | a1, a2 | centre distance of each stage | m | mm, 2 decimals |
@@ -48,7 +48,7 @@ Model `gear-train`, API 0.1.0, static, exact within its assumptions, convention 
 3. Shaft speeds: ω of shaft k+1 = ω of shaft k times the ratio of stage k.
 4. Idler: its teeth are once below and once above the line, so they cancel: (−z1/z2)(−z2/z3) = +z1/z3.
 5. Reverted layout (last shaft in line with the first): **a1 = a2**, with G01's centre distance. Two external pairs: m1 (z1 + z2) = m2 (z3 + z4); with one module, z1 + z2 = z3 + z4. Second pair internal: m1 (z1 + z2) = m2 (z4 − z3).
-6. Closed loop of external meshes: it can turn only when the product of the signed ratios round the loop is +1. The tooth counts cancel, so this is an even number of meshes.
+6. Closed loop of external meshes: it can turn only when the product of the signed ratios round the loop is +1. The tooth counts cancel, so this is an even number of meshes. The condition is on the speeds only: whether the teeth also fit where the loop closes is not checked.
 7. Design of two stages: all whole z1 to z4 within the limits whose product has the target value and, when reverted with one module, whose centre distances are equal.
 
 ### 2.4 Inputs, ranges and API
@@ -74,7 +74,7 @@ Results: `trainValue`, `shaftSpeeds_rad_s`, `omegaOut_rad_s`, `centreDistances_m
 | `invalid-input` | `no-stage`, `teeth-not-integer` (also for a value that is not a number), `teeth-out-of-range`, `module-not-positive`, `mesh-unknown`, `speed-not-finite`, `idler-without-previous-stage`, `idler-teeth-mismatch` | as named |
 | `invalid-input` | `loop-not-closed`, `target-not-finite`, `target-is-zero`, `tooth-limits-reversed` | **new here** |
 | `infeasible` | `ring-not-larger-than-pinion`; `module-mismatch`; `centre-distance-mismatch` (both distances still returned); `locked-loop` (loop product returned); `no-integer-solution` | as named |
-| `infeasible` | `idler-is-ring` | **new here**: a ring has teeth inside only, so it cannot drive the next gear as an idler. The chapter reference would accept this train; no fixture covers it |
+| `infeasible` | `idler-is-ring` | **new here**: a ring has teeth inside only, and both kinds of mesh that can follow (an external gear, or a larger ring round it) need teeth outside. The chapter reference accepts this train; no fixture covers it. See section 6 |
 | `unsupported` | `reverted-needs-two-stages-without-idler` | as named |
 | `unsupported` | `design-needs-two-stages`, `search-too-large` | **new here** |
 
@@ -171,7 +171,7 @@ Expected values come from `chapters/CH03-gears/reference/ch03_reference.py`, nev
 
 Codes without a chapter fixture have their own tests in `tests/model.test.ts`. Numbers of sections 3.2 to 3.4 are checked against `tests/content-reference.json`, written by `reference/make_content_reference.py`.
 
-**Checks still missing:** independent review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
+**Checks still missing:** faculty review of the science and of the wording; comparison with the lecture notes; Firefox, WebKit and a real phone; a screen-reader pass; a student trial.
 
 ## 6. Readiness and open questions
 
@@ -179,11 +179,13 @@ Codes without a chapter fixture have their own tests in `tests/model.test.ts`. N
 |---|---|---|
 | Sources and rights | BLOCKED | No source opened |
 | Topic SSOT and faculty content review | BLOCKED | This draft has no reviewer |
-| Independent science review | BLOCKED | The reference has two methods, but one author |
+| Independent science review | BLOCKED | A development review recomputed every number on 22 December 2026 with a script of its own; it is not a faculty or source review |
 | Browser matrix, devices, accessibility review | BLOCKED | Development checks on Chromium only |
 | Notebook, evidence and export | BLOCKED | Not built |
 | Release | BLOCKED | Not authorised; the manifest stays `draft` and production lists no G topic |
 
-Open for faculty: FG-1 (symbols; the train value as output over input), FG-9 and FG-10 (all numbers and sentences), FG-11 (how far internal gears go), FG-14 (rounding in answers), FG-15 (the wrong ideas), and the rule `idler-is-ring`. Open for the owner: OG-2 (no station in this pass), OG-6 (topic order), OG-9 (student test), and admission of G05 to the preview build, which rests on the standing delegation only.
+Open for faculty: FG-1 (symbols; the train value as output over input), FG-9 and FG-10 (all numbers and sentences), FG-11 (how far internal gears go), FG-14 (rounding in answers), FG-15 (the wrong ideas), and FQ-G05-1. Open for the owner: OG-2 (no station in this pass), OG-6 (topic order), OG-9 (student test), and admission of G05 to the preview build, which rests on the standing delegation only.
 
-**Change log.** 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; stages with an idler flag; reverted layout asked for; loop check; bounded design search; preview build of six sections.
+**FQ-G05-1, the rule `idler-is-ring` (for faculty).** The model refuses a train in which a ring is driven by a pinion inside it and is then flagged as the idler that drives the next stage. The chapter reference script returns a number for it. The development review finds the model right for the trains that this input can describe. In an internal stage the driven gear is always the ring, so the stage after a ring is an external gear or a larger ring, and both need teeth on the outside. One gear with one tooth count and one module cannot have the same pitch circle for teeth inside and outside; teeth cut on the outside of a ring are a second gear on the same shaft, which the model accepts. A ring can be an idler between two pinions that are both inside it (pinion, ring, pinion). This model has no input for that train, because it has no stage in which a ring drives. Question: should the course treat pinion, ring, pinion as an idler case, and should the chapter reference refuse the case that the model refuses?
+
+**Change log.** 0.3-draft (22 December 2026): repairs of the independent development review: slow speeds never print as 0.0; a near miss in the design task is said in words; equal distances allow the reverted layout but do not make a train reverted; the loop rule names its condition; the added-ratios slip is named with either sign; the table of meshes fits 320 px; turn arrows of close shafts no longer cross. 0.1-authoring: starter. 0.2-draft (22 December 2026): rewritten from the chapter plan; stages with an idler flag; reverted layout asked for; loop check; bounded design search; preview build of six sections.
