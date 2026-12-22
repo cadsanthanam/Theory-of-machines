@@ -37,7 +37,7 @@ describe('K04 solved problems against the reference and the SSOT prints', () => 
   it('W1 equals reference fixture K04-F2 to KM3: I24 height, piston speed, I13, its distance from A and the rod speed', () => {
     const p = byId(solved, 'K04-W1'), f = engine('K04-F2'), r = f.rMm, rw = (f.rMm / 1000) * f.omega;
     near(num(p, 'i24'), f.I24y, r); near(num(p, 'piston'), Math.abs(f.pistonSpeed), rw);
-    near(num(p, 'x13'), f.I13![0]!, r); near(num(p, 'y13'), f.I13![1]!, r); near(num(p, 'd'), f.distA, r); near(num(p, 'w3'), Math.abs(f.omega3), f.omega);
+    near(num(p, 'x13'), f.I13![0]!, r); near(num(p, 'y13'), f.I13![1]!, r); near(num(p, 'd'), f.distA!, r); near(num(p, 'w3'), Math.abs(f.omega3), f.omega);
   });
   it('W2 equals reference fixture K04-F5 to KM3, and the sense is opposite because the ratio is negative', () => {
     const p = byId(solved, 'K04-W2'), f = fourbar('K04-F5'), a = f.lengthsMm[0]!;
