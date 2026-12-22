@@ -5,8 +5,8 @@
 //
 // LIMIT, AN OWNER QUESTION (22 December 2026): the gate sees only what the report records. About 126 browser tests
 // (23 spec files) start with an early return such as "if(mode!=='preview')return;", so in a production run they
-// pass without asserting anything, and neither the skip table nor the floors can count or bound them. In production
-// Chromium only about 27 tests were found to assert anything. The owner decides whether those guards become
+// pass without asserting anything, and neither the skip table nor the floors can count or bound them. A review of the
+// integrated tree estimated that only about 27 tests assert anything in production Chromium (not re-counted here). The owner decides whether those guards become
 // annotated skips (test.skip with a reason, which this gate then counts against ALLOWED_SKIPS) or are accepted as
 // they are. This file does not rewrite the specs.
 import {readFileSync} from 'node:fs';
