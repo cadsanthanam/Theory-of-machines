@@ -169,6 +169,17 @@ function Line({ s, line }: { s: Spec; line: Path }) {
     </>
   );
 }
+/** One arrow scale: a bar as long as an arrow of `max`, with its value under it. `x` is the left end of both, `y` the text baseline. */
+function ArrowScale({ x, y, max, unit, stroke }: { x: number; y: number; max: number; unit: string; stroke: string }) {
+  return (
+    <g data-arrow-scale={unit}>
+      <path d={'M' + x + ' 4v12m0 -6h108m0 -6v12'} stroke={stroke} strokeWidth="2" fill="none" />
+      <text x={x} y={y} style={{ textAnchor: 'start' }}>
+        {Number(max.toPrecision(3))} {unit}
+      </text>
+    </g>
+  );
+}
 export type PlateProps = {
   quiz?: boolean;
   recall?: boolean;
@@ -253,11 +264,17 @@ export function Plate({
   const arrows = phase >= (['K04', 'K05'].includes(s.id) ? 1 : 2) && show && !tilt;
   const fadeDots = phase === 3 || (phase === 2 && !!f.bars);
   const fadeArrows = phase === 3 && (!!f.bars || (s.id === 'K04' && !!f.flags?.length));
+  const velocityArrow = f.arrows?.find((v) => v.kind === 'v');
   const older = (faded: boolean) => (faded !== recall ? 0.4 : 1);
   const late = phase === 3 && show && !tilt,
     namesList = f.parts.filter((p) => p.name && p.kind !== 'pin' && p.kind !== 'rail');
   const ticks = Math.max(1, Math.floor((0.91 * s.width) / 10));
   const [hx, hy] = pin;
+  // The strip along the top edge of every plate is kept for the arrow scales. The names of the parts start below it.
+  // A line of text reaches about 1.1 font sizes above its baseline and 0.3 below; the font grows in drawing units as the plate shrinks.
+  const font = Math.max(17, 16 / scale),
+    scaleLine = 20 + 0.73 * font,
+    firstName = scaleLine + 1.4 * font + 9;
   // Keep leaders on their own side of the assembly, including the five-part quick return.
   const tags = namesList
     .map((p) => ({ p, v: P(p.kind === 'block' ? p.p : p.kind === 'wheel' ? p.p : mid(p.p, p.q)) }))
@@ -268,7 +285,8 @@ export function Plate({
       .sort((a, b) => a.v[1] - b.v[1])
       .map(({ p, v }, i) => {
         const x = side,
-          y = rows.length === 1 ? 100 : 76 + (201 * i) / (rows.length - 1);
+          top = Math.max(rows.length === 1 ? 100 : 76, firstName),
+          y = rows.length === 1 ? top : top + ((277 - top) * i) / (rows.length - 1);
         return (
           <g key={p.name + v[0]}>
             <path d={'M' + v.join(' ') + ' L' + x + ' ' + y} stroke="#b6d1df" strokeWidth="1.75" />
@@ -282,7 +300,7 @@ export function Plate({
   return (
     <svg
       ref={stage}
-      style={{ fontSize: Math.max(17, 16 / scale) }}
+      style={{ fontSize: font }}
       className="bench-plate"
       viewBox="0 0 640 360"
       role="img"
@@ -358,12 +376,13 @@ export function Plate({
                 <Vector key={i} s={s} v={v} scale={scale} />
               ))}
               {!quiz && f.arrows[0] && (
-                <g stroke="#dcecf8" strokeWidth="2">
-                  <path d="M28 38V26m0 6h108m0 6V26" />
-                  <text x={scale < 0.7 ? 125 : 84} y={scale < 0.7 ? 72 : 59}>
-                    {Number(f.arrows[0].max.toPrecision(3))} {f.arrows[0].kind === 'v' ? 'm/s' : 'm/s²'}
-                  </text>
-                </g>
+                <ArrowScale
+                  x={28}
+                  y={scaleLine}
+                  max={f.arrows[0].max}
+                  unit={f.arrows[0].kind === 'v' ? 'm/s' : 'm/s²'}
+                  stroke="#dcecf8"
+                />
               )}
             </g>
           )}
@@ -394,12 +413,9 @@ export function Plate({
               })}
             </g>
           )}
-          {!quiz && arrows && s.id === 'K05' && phase >= 2 && (
+          {!quiz && arrows && phase >= 2 && s.id === 'K05' && velocityArrow && (
             <g opacity={older(false)}>
-              <path stroke="#b5e7ff" d="M60 240h108m-108 -5v10m108 -10v10" strokeWidth="2" />
-              <text x="114" y="265">
-                {Number(f.arrows?.find((v) => v.kind === 'v')?.max.toPrecision(3))} m/s
-              </text>
+              <ArrowScale x={440} y={scaleLine} max={velocityArrow.max} unit="m/s" stroke="#b5e7ff" />
             </g>
           )}
           {f.parts
