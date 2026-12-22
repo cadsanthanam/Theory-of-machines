@@ -30,7 +30,7 @@ test('G02 activity 1: the string starts wound, its length equals the arc, and it
   await box(page, 'g02-roll').fill('40'); await expect(page.getByTestId('g02-roll')).toContainText('Use from 0.00° to 36.15°.');
   await expect(figure(page, 'Straight string')).toHaveText('17.71 mm'); // the last good position stays
   await box(page, 'g02-roll').fill('35'); await page.getByTestId('g02-run').click();
-  await expect(page.getByTestId('g02-says')).toContainText('reached the tip circle');
+  await expect(page.getByTestId('g02-says')).toContainText('reached the tip circle', { timeout: 20_000 }); // the run is animated in real time; a loaded machine needs more than the default 5 s
   await expect(page.getByTestId('g02-run')).toHaveText('Run');
   await expect(figure(page, 'Distance of A')).toHaveText('40.00 mm');
 });
