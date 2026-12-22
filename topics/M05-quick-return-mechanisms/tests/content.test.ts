@@ -186,7 +186,12 @@ describe('M05 reading sections', () => {
     expect(heights.map((h) => h.railMm)).toEqual([100, 180, 260]);
     for (const h of heights) { near(h.strokeMm, ref('M05-P011', 'strokeMm'), 1e-7, `stroke with the rail at ${h.railMm} mm`); near(h.cutAngleDeg, ref('M05-P011', 'cutAngleDeg'), 1e-7, `cutting angle with the rail at ${h.railMm} mm`); }
     const body = concepts[4]!.body.join(' ');
-    expect(body).toContain('The rail is at right angles to the line OC.'); expect(body).toContain('The height of the rail and the length of the rod do not change the stroke.');
+    // The claim and its condition are read together: a rod long enough to keep the ram moving one way between its two ends.
+    expect(body).toContain('The rail is at right angles to the line OC.');
+    expect(body).toContain('This needs a rod long enough to keep the ram moving one way between its two ends. Then the height of the rail and the length of the rod do not change the stroke.');
+    const highRail = (stored as unknown as { checks: { experimentWithHighRail: { railMm: number; rodMm: number; reversals: number; travelMm: number }[] } }).checks.experimentWithHighRail;
+    expect(highRail.map((x) => [x.railMm, x.rodMm, x.reversals])).toEqual([[260, 150, 2], [260, 110, 4]]);
+    near(highRail[0]!.travelMm, ref('M05-P011', 'strokeMm'), 1e-6, 'travel with a 150 mm rod'); expect(Math.abs(highRail[1]!.travelMm - ref('M05-P011', 'strokeMm'))).toBeGreaterThan(1);
     expect(recap.limits.join(' ')).toContain('The stroke formula needs the rail at right angles to the line through O and C.');
     for (const s of [...reading, ...problems]) expect(/this layout only|level with the pin P/.test(s), s).toBe(false);
   });

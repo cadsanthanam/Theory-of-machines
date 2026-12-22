@@ -83,7 +83,7 @@ export const concepts: readonly Concept[] = [
       'The stroke S is the distance between the two ends of the ram\'s travel.',
       'The rail is at right angles to the line OC. So the two end positions of the lever are mirror images, with the pin P at the same height in both.',
       'Between them P moves 2 × L × sin α sideways, and the ram moves just as far. So the stroke is S = 2 × L × r / d.',
-      'The height of the rail and the length of the rod do not change the stroke.',
+      'This needs a rod long enough to keep the ram moving one way between its two ends. Then the height of the rail and the length of the rod do not change the stroke.',
       'Average speed is the stroke divided by the time. The return is not shorter. It is faster.',
       'The ram does not move at one speed. It stops for an instant at each end and is fastest near the middle.',
     ],

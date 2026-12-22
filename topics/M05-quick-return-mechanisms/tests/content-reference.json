@@ -217,6 +217,20 @@
     "strokeMm": 180,
     "cutAngleDeg": 239.99999999999997
    }
+  ],
+  "experimentWithHighRail": [
+   {
+    "railMm": 260,
+    "rodMm": 150,
+    "reversals": 2,
+    "travelMm": 180
+   },
+   {
+    "railMm": 260,
+    "rodMm": 110,
+    "reversals": 4,
+    "travelMm": 182.95614355473444
+   }
   ]
  }
 }
