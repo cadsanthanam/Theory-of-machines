@@ -124,7 +124,7 @@ const SOLVERS = {
     const d = CLAMPS[c.clamp], w = windowOf(d, c.window[0], c.window[1]), far = windowOf({ ...d, jaw: c.far }, c.window[0], c.window[1]);
     return { t1: w.t1, t2: w.t2, turn: w.turn, travel: w.travel, turnFar: far.turn, travelFar: far.travel };
   },
-  /** The dead centre: which points are in line, the angle at B, the rate there, and where the jaw is a little past the line. */
+  /** The toggle position: which points are in line, the angle at B, the rate there, and where the jaw is a little past the line. */
   dead: (c) => {
     const d = CLAMPS[c.clamp], p = checkedPose(d, 0), past = checkedPose(d, -c.past), pts = { A: d.A, B: p.B, C: p.C, D: [0, 0] }, names = Object.keys(pts), inLine = [];
     for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) for (let k = j + 1; k < names.length; k++) {
@@ -132,7 +132,7 @@ const SOLVERS = {
       if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 1e-6) inLine.push(names[i] + names[j] + names[k]);
     }
     const perDeg = d.jaw * rate(d, 0) * DEG;
-    check(perDeg < 1e-6, 'the jaw is not at rest at the dead centre');
+    check(perDeg < 1e-6, 'the jaw is not at rest in the toggle position');
     return { inLine: inLine.join(','), beta: p.beta, perDeg: 0, pastTurn: past.turn, pastS: past.s };
   },
 };

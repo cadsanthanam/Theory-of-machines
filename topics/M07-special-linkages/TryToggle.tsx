@@ -53,7 +53,7 @@ export function Stage({ H, line = false }: { H: number; line?: boolean }) {
 }
 
 export function TryToggle() {
-  // The handle is the Plant visit's handle (chapter SSOT N6, X3): one session, so moving it here moves it there. Play, the cue and the dead-centre line are presentation only and stay local.
+  // The handle is the Plant visit's handle (chapter SSOT N6, X3): one session, so moving it here moves it there. Play, the cue and the toggle-position line are presentation only and stay local.
   const store = clampSession, H = useSyncExternalStore(store.subscribe, () => store.get().handle);
   const setH = (h: number) => store.set(turnTo(store.get(), h));
   const [playing, setPlaying] = useState(false), [touched, setTouched] = useState(() => clampSession.get().handle !== START), [line, setLine] = useState(false);
@@ -88,7 +88,7 @@ export function TryToggle() {
     <p className="try-observation" role="status" data-testid="observation">{observation}</p>
     <div className="try-controls">
       <Button tone="primary" onClick={() => { setTouched(true); setPlaying(p => !p); }}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
-      <Button aria-pressed={line} onClick={() => setLine(v => !v)}><Ruler size={16} aria-hidden="true" />Show dead centre</Button>
+      <Button aria-pressed={line} onClick={() => setLine(v => !v)}><Ruler size={16} aria-hidden="true" />Show toggle position</Button>
       <Button onClick={reset}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Link className="primary-link" to="/lab/M07/solve">Next: Solved problems<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
@@ -99,9 +99,9 @@ export function TryToggle() {
         <div><dt>Jaw movement per degree of handle</dt><dd data-testid="tg-rate">{perDegree(H).toFixed(2)} mm</dd></div>
         <div><dt>Angle at the handle pin B</dt><dd data-testid="tg-angle">{angleAtB(H).toFixed(1)}°</dd></div>
       </dl>
-      <p>The handle turns the link, and the link moves the arm. When the handle pivot A, the handle pin B and the link pin C lie in one straight line, the arm stops for an instant while the handle keeps turning: that is the dead centre. A few degrees further the handle meets its stop.</p>
+      <p>The handle turns the link, and the link moves the arm. When the handle pivot A, the handle pin B and the link pin C lie in one straight line, the arm stops for an instant while the handle keeps turning: that is the toggle position. A few degrees further the handle meets its stop.</p>
       <p>For a closer look at the same clamp with a guess and a test, open the plant visit.</p>
-      <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid parts and frictionless pins; positions only, no forces or speeds. The clamp is a teaching model with proposed sizes, not a product. Only the toggle is built; the Watt straight line and the steering geometry wait for sources. Draft content, faculty review pending.</p></details>
+      <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid parts and frictionless pins; positions only, no forces or speeds. The clamp is a teaching model with proposed sizes, not a real product. Only the toggle is built; the Watt straight line and the steering geometry wait for sources. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;
 }

@@ -2,7 +2,7 @@
 // Every number in a sentence is computed from the model through content.ts (the toggle clamp) or from special.ts (Watt, steering)
 // and checked by tests/content.test.ts against the independent reference.
 // Movement only (chapter SSOT PV14): no sentence states or implies a force. The Watt and steering text is reading only, not marked,
-// and has no approved source (OI-04); the steering length is worded as the distance between the pivots, a proposal (audit A-18).
+// and has no approved source (OI-04); the steering length is the distance between the pivots (working decision C1-07, 22 December 2026, provisional).
 import { f } from '../../src/shared/learning/authoring';
 import { armRadius, cases, clampAt, clamps, windowOf } from './content';
 import type { ClampKey } from './content';
@@ -60,7 +60,7 @@ export const overview = {
   ],
   question: 'The handle is turned the same 10° at different places in its swing. Where does the jaw move most, and why does it almost stop at the end?',
   tryFirst: 'Hold one arm out with the elbow bent, then straighten it slowly. Watch how far your hand is from your shoulder. Over the last few degrees of straightening, does that distance still change much?',
-  caption: `The toggle clamp of the experiment, seen from the side, with its handle at ${onDial(rr.at[0])}° from the stop. A and D are fixed pivots; B and C are the pins of the link.`,
+  caption: `The toggle clamp of the experiment, seen from the side, with its handle raised ${onDial(rr.at[0])}° from the stop it rests on when closed. A and D are fixed pivots; B and C are the pins of the link.`,
   stage: onDial(rr.at[0]),
   prior: [
     { to: '/lab/M03/concepts', label: 'Four-bar chain', text: 'A toggle clamp is a four-bar chain: the base, the handle, the link and the clamp arm, joined by four pins.' },
@@ -78,8 +78,8 @@ export const parts = {
     ['Link', 'It joins pin B on the handle to pin C on the clamp arm.'],
     ['Clamp arm', 'It turns about D. It carries pin C and, further out, the jaw J that comes down on the work.'],
   ],
-  angle: `In the problems here the handle angle is measured back from the in-line position, so that position is 0°. The experiment reads the same handle from its stop, which is ${OVER}° past the line, so its readings are ${OVER}° larger.`,
-  caption: `The same clamp as a line drawing, with the handle ${rr.at[0]}° back from the in-line position. The dashed arc is the path of the jaw J about D.`,
+  angle: `Pins A, B and C can come into one straight line. That is the toggle position. In the problems here the handle angle is measured back from it, towards open, so the toggle position is 0°. The experiment reads the same handle from its stop, which is ${OVER}° past that line, so its readings are ${OVER}° larger.`,
+  caption: `The same clamp as a line drawing, with the handle ${rr.at[0]}° back from the toggle position. The dashed arc is the path of the jaw J about D.`,
 } as const;
 
 export const symbols: readonly (readonly [string, string, string])[] = [
@@ -87,7 +87,7 @@ export const symbols: readonly (readonly [string, string, string])[] = [
   ['b', 'Link: from pin B to pin C', 'mm'],
   ['r', 'From the arm pivot D to the link pin C', 'mm'],
   ['R', 'From the arm pivot D to the jaw J', 'mm'],
-  ['t', 'Arm turn: how far the arm has turned from its clamped position', 'degrees'],
+  ['t', 'Arm turn: how far the arm turns in the part of the swing you look at', 'degrees'],
   ['s', 'Jaw travel along its arc', 'mm'],
   ['β', 'Angle at pin B between the handle crank and the link', 'degrees'],
   ['ζ', 'Angle at pin C between the link and the line from C to D', 'degrees'],
@@ -120,18 +120,18 @@ export const concepts: readonly Concept[] = [
     ],
     equation: 'n = a sin β ÷ (r sin ζ)        jaw movement for each degree = R × n × π ÷ 180',
     after: [
-      `The rate changes through the swing. In the experiment’s clamp the jaw moves ${f(rates[1]!.perDeg, 2)} mm for each degree of handle at ${rr.at[1]}° back, ${f(mid.perDeg, 2)} mm at ${rr.at[0]}° back and ${f(rates[2]!.perDeg, 2)} mm at ${rr.at[2]}° back.`,
+      `The jaw movement for each degree of handle is called the rate here. It changes through the swing. In the experiment’s clamp the jaw moves ${f(rates[1]!.perDeg, 2)} mm for each degree of handle at ${rr.at[1]}° back, ${f(mid.perDeg, 2)} mm at ${rr.at[0]}° back and ${f(rates[2]!.perDeg, 2)} mm at ${rr.at[2]}° back.`,
       'The rate tells you about a small movement at one position. Over a large part of the swing, use the arm readings and the arc instead.',
     ],
     figure: 'rate',
     caption: `Here the handle is ${rr.at[0]}° back from the line, with a = ${bench.a} mm and r = ${f(armRadius('bench'), 1)} mm. β = ${f(mid.beta, 1)}° and ζ = ${f(mid.zeta, 1)}°, so the arm turns ${f(mid.n, 2)} degrees and the jaw moves ${f(mid.perDeg, 2)} mm for each degree of handle.`,
     slip: 'β is at pin B and belongs with the crank length a. ζ is at pin C and belongs with r. Do not swap them.',
     ask: ['Before you look: what is n when β is exactly 180°?', 'Zero, because sin 180° is zero. For that instant the arm does not turn at all.'] },
-  { id: 'dead', title: 'The dead centre',
-    gist: 'When A, B and C lie in one straight line the arm stops for an instant. That position is the dead centre.',
+  { id: 'dead', title: 'The toggle position',
+    gist: 'When A, B and C lie in one straight line the arm stops for an instant. That is the toggle position.',
     body: [
       'Lower the handle and pin B swings round A until A, B and C lie in one straight line, with B between A and C. Pin C is then as far from A as it can ever be.',
-      'At that instant pin B is moving at right angles to the link, so none of its movement lies along the link. The arm stops, although the handle is still turning. Some books call this position the toggle position.',
+      'At that instant pin B is moving at right angles to the link, so none of its movement lies along the link. The arm stops, although the handle is still turning. Some books call this position a dead centre.',
       `Just before the line the distance from A to C hardly changes. In the experiment’s clamp, with the handle ${rl.h}° back, pin B has moved ${f(nearLine.swing, 2)} mm along its circle, yet AC is only ${f(inLine.AC - nearLine.AC, 2)} mm short of its in-line length. That is why the jaw barely moves there.`,
     ],
     equation: 'AC = a + b        β = 180°        n = 0',
@@ -140,7 +140,7 @@ export const concepts: readonly Concept[] = [
       'This lesson is about movement only. It does not work out how hard the jaw presses or how firmly the clamp holds.',
     ],
     figure: 'dead',
-    caption: `The dead centre of the experiment’s clamp. A, B and C are in one line, and AC = ${bench.a} + ${bench.b} = ${f(inLine.AC, 0)} mm.`,
+    caption: `The toggle position of the experiment’s clamp. A, B and C are in one line, and AC = ${bench.a} + ${bench.b} = ${f(inLine.AC, 0)} mm.`,
     slip: 'The arm does not stand still all the way to the line. It stops only at the one instant when the links are in line.',
     ask: [`Before you look: the handle goes ${OVER}° past the line onto its stop. Is the jaw lower than it was with the links in line?`, `No. The jaw is lowest with the links in line. Past the line the arm turns back, and the jaw is ${f(past.s, 1)} mm back up its arc.`] },
 ];
@@ -155,7 +155,7 @@ export const others = {
     text: [
       'Watt’s linkage has two equal bars that turn about fixed pivots on opposite sides. A short link joins their free ends. Mark the middle point P of the short link.',
       'As the bars swing, P traces a curve. Near the middle of the swing that curve is very nearly a straight line, although no part of the linkage slides in a straight guide.',
-      `With bars of ${WATT.bar} mm and a short link of ${WATT.link} mm, P travels ${f(wattNumbers.travel, 1)} mm while the bars swing ${WATT.near}° each way. In that range it stays within ${f(wattNumbers.stray, 2)} mm of a straight line. Swing the bars to ${WATT.far}° and P is ${f(wattNumbers.far, 2)} mm off the line.`,
+      `With bars of ${WATT.bar} mm and a short link of ${WATT.link} mm, P travels ${f(wattNumbers.travel, 1)} mm while the bars swing ${WATT.near}° each way. In that range it stays within ${f(Math.ceil(wattNumbers.stray * 100) / 100, 2)} mm of a straight line. Swing the bars to ${WATT.far}° and P is up to ${f(wattNumbers.far, 2)} mm off the line.`,
       'So the straight line is approximate, and it holds only over a short range. Linkages that give an exact straight line exist, such as the Peaucellier–Lipkin linkage, but they need more links and are not covered here.',
     ],
     caption: `Watt’s linkage with bars of ${WATT.bar} mm and a short link of ${WATT.link} mm. The dashed curve is the path of P. The thin upright line is the straight line it nearly follows.`,
@@ -163,10 +163,10 @@ export const others = {
   steering: {
     title: 'Steering a car round a corner',
     text: [
-      'In a turn the inner front wheel runs round a smaller circle than the outer one. For every wheel to roll without scrubbing sideways, the lines of all the wheel axles must meet at one point, the turn centre. That point lies on the line of the rear axle.',
+      'In a turn the inner front wheel runs round a smaller circle than the outer one. For every wheel to roll without scrubbing sideways, the lines of all the wheel axles must meet at one point, the turn centre. The rear wheels do not steer, so that point lies on the line of the rear axle.',
       'So the inner wheel must be steered through a larger angle than the outer wheel. The condition is cot(outer) − cot(inner) = w ÷ L. Here w is the distance between the two front-wheel pivots and L is the wheelbase.',
       `With pivots ${f(STEER.pivots, 1)} m apart and a wheelbase of ${f(STEER.wheelbase, 1)} m, an inner wheel steered ${STEER.inner}° needs the outer wheel at ${f(steerNumbers.outer, 1)}°. The turn centre is then ${f(steerNumbers.centre, 2)} m to the side of the inner pivot. If both wheels were steered ${STEER.inner}°, their axle lines would be parallel and would never meet.`,
-      'A real steering linkage only comes close to this condition. Some books use the track width for w; which length this course uses is still to be confirmed.',
+      'A real steering linkage only comes close to this condition. Some books use the track width, from wheel to wheel, for w. The two lengths are equal only if each pivot stands at the centre of its wheel.',
     ],
     caption: `A car seen from above, turning left. The lines of the two front axles meet the line of the rear axle at one point. Inner wheel ${STEER.inner}°, outer wheel ${f(steerNumbers.outer, 1)}°.`,
   },
@@ -178,25 +178,25 @@ export const recap = {
   ideas: [
     'A special linkage is laid out so that its geometry alone gives one wanted behaviour.',
     'A toggle clamp is a four-bar chain. Its jaw moves on a circle about the arm pivot, so jaw travel is an arc: radius times arm turn in radians.',
-    'Equal turns of the handle do not move the jaw equally. The jaw moves most in mid-swing and least as the links come into line.',
-    'At the dead centre A, B and C are in one line. The arm stops for an instant, and past the line it turns back.',
+    'Equal turns of the handle do not move the jaw equally. In the clamps of this lesson the jaw moves most in mid-swing and least as the links come into line.',
+    'In the toggle position A, B and C are in one line. The arm stops for an instant, and past the line it turns back.',
   ],
   table: [
     ['Jaw travel', 's = R × t × π ÷ 180', 't is the arm turn in degrees within the part of the swing.'],
     ['Arm turn for each degree of handle', 'n = a sin β ÷ (r sin ζ)', 'β at pin B, ζ at pin C. For one position only.'],
     ['Jaw movement for each degree of handle', 'R × n × π ÷ 180', 'A rate of movement with position, not a speed and not a force.'],
-    ['Dead centre', 'AC = a + b, β = 180°, n = 0', 'A, B and C in one line. The jaw is at its lowest point.'],
+    ['Toggle position', 'AC = a + b, β = 180°, n = 0', 'A, B and C in one line. The jaw is at its lowest point.'],
     ['Distance from A to C out of line', 'AC² = a² + b² − 2ab cos β', 'The cosine rule in triangle A, B, C.'],
   ],
   recall: [
-    { objective: 'LO1', prompt: 'Where in the swing does the same turn of the handle move the jaw most?', answer: 'In mid-swing. The jaw moves less at the opening end and least in the last few degrees before the links come into line.' },
-    { objective: 'LO2', prompt: 'Which three points are in one line at the dead centre, and what does the arm do there?', answer: 'The handle pivot A, pin B and pin C. Pin B then moves at right angles to the link, so the arm stops for an instant.' },
-    { objective: 'LO2', prompt: 'Why does the jaw barely move just before the dead centre?', answer: 'Pin B moves almost at right angles to the link, so the distance from A to C hardly changes. Where C sits depends on that distance.' },
+    { objective: 'LO1', prompt: 'In the clamps of this lesson, where in the swing does the same turn of the handle move the jaw most?', answer: 'In mid-swing. The jaw moves less at the opening end and least in the last few degrees before the links come into line.' },
+    { objective: 'LO2', prompt: 'Which three points are in one line in the toggle position, and what does the arm do there?', answer: 'The handle pivot A, pin B and pin C. Pin B then moves at right angles to the link, so the arm stops for an instant.' },
+    { objective: 'LO2', prompt: 'Why does the jaw barely move just before the toggle position?', answer: 'Pin B moves almost at right angles to the link, so the distance from A to C hardly changes. Where C sits depends on that distance.' },
   ],
   glossary: [
     ['Special linkage', 'A linkage laid out so that its geometry gives one particular motion.'],
     ['Toggle clamp', 'A hand clamp whose handle, link and arm come into line as it closes.'],
-    ['Dead centre', 'The position where two links lie in one straight line, so that the driven part stops for an instant. Also called the toggle position.'],
+    ['Toggle position', 'The position where the handle crank and the link lie in one straight line, so that the arm stops for an instant. Some books call it a dead centre.'],
     ['Arc', 'A part of a circle. Its length is the radius times the angle in radians.'],
     ['Wheelbase', 'The distance from the front axle of a vehicle to its rear axle.'],
   ],

@@ -69,20 +69,22 @@ const rateSlips = (id: string, x: Ref) => ({
   n: { swapped: (clampOf(id).a * Math.sin(x.zeta * DEG)) / (radiusOf(id) * Math.sin(x.beta * DEG)), 'no-sines': clampOf(id).a / radiusOf(id) },
   perDeg: { 'per-radian': clampOf(id).jaw * x.n, 'no-radius': x.n * DEG },
 });
+/** The two angle slips carried on to the jaw movement. */
+const jawSlips = (id: string, x: Ref) => Object.fromEntries(Object.entries(rateSlips(id, x).n).map(([k, v]) => [k, clampOf(id).jaw * v * DEG]));
 const lineSlips = (id: string, e: Ref) => ({ line: { folded: clampOf(id).b - clampOf(id).a }, AC: { plus: e.plus, 'in-line': e.line } });
 const slips: Record<string, (e: Ref, input: Ref) => Record<string, Record<string, number>>> = {
   'M07-P014': (e, c) => ({ turn1: { handle: c.windows[0][0] - c.windows[0][1] }, travel1: arcSlips('M07-P014', e.windows[0]), turn2: { handle: c.windows[1][0] - c.windows[1][1] }, travel2: arcSlips('M07-P014', e.windows[1]) }),
   'M07-P016': (e) => rateSlips('M07-P016', e.at[0]),
   'M07-P018': (e, c) => ({ ...lineSlips('M07-P018', e), swing: { degrees: clampOf('M07-P018').a * c.h } }),
-  'M07-P020': (e) => ({ DB: { 'in-line': e.inLineDB }, turn: { before: e.before } }),
+  'M07-P020': (e) => ({ DB: { 'in-line': e.inLineDB }, atD: { direction: e.dirDC }, turn: { before: e.before, 'no-DB': e.dead - e.atD }, s: { 'pin-C': radiusOf('M07-P020') * e.turn * DEG } }),
   'M07-P021': (e, c) => ({ turn: { handle: c.windows[0][0] - c.windows[0][1] }, travel: arcSlips('M07-P021', e.windows[0]) }),
   'M07-P022': (e) => rateSlips('M07-P022', e.at[0]),
-  'M07-P023': (e) => ({ perDeg: Object.fromEntries(e.at.map((x: Ref, i: number) => [PLACES[i]!, x.perDeg] as const).filter((_: unknown, i: number) => i !== best(e))) }),
-  'M07-P024': (e) => ({ travel: arcSlips('M07-P024', e), travelFar: { unchanged: e.travel } }),
+  'M07-P023': (e) => ({ perDeg: { ...jawSlips('M07-P023', e.at[best(e)]), ...Object.fromEntries(e.at.map((x: Ref, i: number) => [PLACES[i]!, x.perDeg] as const).filter((_: unknown, i: number) => i !== best(e))) } }),
+  'M07-P024': (e, c) => ({ travel: { ...arcSlips('M07-P024', e), handle: clampOf('M07-P024').jaw * (c.window[0] - c.window[1]) * DEG }, travelFar: { unchanged: e.travel } }),
   'M07-P025': (e) => lineSlips('M07-P025', e),
   'M07-P026': () => ({ beta: { folded: 0, square: 90 } }),
-  'M07-P027': (e) => ({ far: { 'per-radian': clampOf('M07-P027').jaw * e.at[0].n }, near: { 'per-radian': clampOf('M07-P027').jaw * e.at[1].n } }),
-  'M07-P028': (e) => ({ DB: { 'in-line': e.inLineDB } }),
+  'M07-P027': (e) => ({ far: { 'per-radian': clampOf('M07-P027').jaw * e.at[0].n, ...jawSlips('M07-P027', e.at[0]) }, near: { 'per-radian': clampOf('M07-P027').jaw * e.at[1].n, ...jawSlips('M07-P027', e.at[1]) } }),
+  'M07-P028': (e) => ({ DB: { 'in-line': e.inLineDB }, atD: { direction: e.dirDC }, turn: { 'no-DB': e.dead - e.atD } }),
 };
 
 describe('M07 content reference', () => {
@@ -139,7 +141,7 @@ describe('M07 model positions against the independent search', () => {
     }
   });
   it('a position where the model leaves the branch the clamp is built in is refused, not printed', () => {
-    // model.ts keeps the root nearer the clamped arm angle. For clamp T that is the mirror-image assembly from 68° to 79° of handle,
+    // model.ts keeps the root nearer the toggle-position arm angle. For clamp T that is the mirror-image assembly from 68° to 79° of handle,
     // which the search of the reference does not follow. The lesson must never print such a position.
     expect(() => clampAt('T', 70)).toThrow(/built branch/);
     expect(() => clampAt('T', 60)).not.toThrow();
@@ -189,6 +191,14 @@ describe('M07 solved problems and assessment against the independent reference',
       for (const x of numbersOf(p)) for (const sign of [1, -1]) expect(markAll(answer(p, { [x.id]: (x.expected + sign * 3 * tolerance(x)).toFixed(4) }), p.fields).allRight, `${p.id} ${x.id}`).toBe(false);
       for (const x of choicesOf(p)) for (let i = 0; i < x.options.length; i++) expect(markAll(answer(p, { [x.id]: i }), p.fields).allRight, `${p.id} ${x.id} option ${i}`).toBe(i === x.answer);
     }
+  });
+  it('a length is marked within half a percent or half its last printed digit, and a rate within 2 percent', () => {
+    let lengths = 0;
+    for (const p of all) for (const x of numbersOf(p)) {
+      if (/^(travel|swing|about)/.test(x.id)) { lengths++; expect(tolerance(x), `${p.id} ${x.id}`).toBeCloseTo(Math.max(0.005 * x.expected, 0.5 * 10 ** -x.decimals), 12); expect(markAll(answer(p, { [x.id]: (x.expected * 1.015).toFixed(3) }), p.fields).allRight, `${p.id} ${x.id}`).toBe(false); }
+      if (/^(n|perDeg|far|near)$/.test(x.id)) expect(tolerance(x), `${p.id} ${x.id}`).toBeCloseTo(Math.max(0.02 * x.expected, 0.005), 12);
+    }
+    expect(lengths).toBe(11); expect(ASSESSMENT_NOTE).toContain('half a percent or half its last digit');
   });
   it('small differences are marked on an absolute allowance, not on 2 percent', () => {
     for (const id of ['M07-P017', 'M07-P018', 'M07-P025']) for (const fid of ['AC', 'short']) { const x = numbersOf(byId(id)).find((y) => y.id === fid)!; expect(tolerance(x), `${id} ${fid}`).toBeCloseTo(0.02, 12); }
@@ -349,7 +359,9 @@ describe('M07 numbers written in the text', () => {
     says(`AC = ${clamps.bench.a} + ${clamps.bench.b} = ${rl.line.toFixed(0)} mm`);
     says(`arm turns ${rt.turn.toFixed(2)}° while its handle goes from 50° to 40°`); says(`grows from ${rt.travel.toFixed(1)} mm to ${rt.travelFar.toFixed(1)} mm`);
     const w = reference.watt.expected, s = reference.steering.expected;
-    says(`P travels ${w.travel.toFixed(1)} mm while the bars swing ${WATT.near}° each way`); says(`within ${w.stray.toFixed(2)} mm of a straight line`); says(`P is ${w.far.toFixed(2)} mm off the line`);
+    says(`P travels ${w.travel.toFixed(1)} mm while the bars swing ${WATT.near}° each way`); says(`P is up to ${w.far.toFixed(2)} mm off the line`);
+    // "Stays within" is a bound, so the printed number is not below the largest stray, and it is the tightest such number of two decimals.
+    const bound = Number(/within (\d+\.\d+) mm of a straight line/.exec(text)![1]); expect(bound).toBeGreaterThanOrEqual(w.stray); expect(bound - w.stray).toBeLessThan(0.01);
     says(`needs the outer wheel at ${s.outer.toFixed(1)}°`); says(`${s.centre.toFixed(2)} m to the side of the inner pivot`);
   });
   it('every number in the reading text is a given or a reference value', () => {
@@ -357,7 +369,7 @@ describe('M07 numbers written in the text', () => {
     const add = (v: number) => { for (const n of [0, 1, 2]) ok.add(Math.abs(v).toFixed(n)); };
     const walk = (v: unknown) => { if (typeof v === 'number') add(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
     for (const id of ['reading-windows', 'reading-rate', 'reading-line', 'reading-past', 'recap-transfer']) { walk(ref[id]!.input); walk(ref[id]!.expected); walk(clampOf(id)); add(radiusOf(id)); }
-    walk(reference.watt); walk(reference.steering); add(overview.stage); add(clamps.bench.a + clamps.bench.b); add(10);
+    walk(reference.watt); add(Math.ceil(reference.watt.expected.stray * 100) / 100); walk(reference.steering); add(overview.stage); add(clamps.bench.a + clamps.bench.b); add(10);
     for (const s of lessonTexts) for (const n of nums(s)) expect([...ok], `"${n}" in "${s}"`).toContain(n);
   });
 });
@@ -439,9 +451,27 @@ describe('M07 lesson structure and wording', () => {
     const long = [...lessonTexts, ...all.flatMap((p) => [p.prompt, p.slip, p.explanation, p.hint ?? '']), ...all.flatMap((p) => [...numbersOf(p).flatMap((x) => trapsOf(x).map((t) => t.say)), ...choicesOf(p).flatMap((x) => x.options.map((_, i) => whyOf(x, i)))])].flatMap((s) => sentences(s)).filter((x) => words(x) > 30);
     expect(long).toEqual([]);
   });
-  it('the reading text keeps the open wording choices open: both names of the dead centre, and the steering length still to be confirmed', () => {
+  it('the in-line pose is the toggle position everywhere; its other name is given twice, once in Concepts and once in the glossary', () => {
+    const everything = [...lessonTexts, ASSESSMENT_NOTE, ...metadata.objectives.map((o) => o.title), ...all.flatMap((p) => [...texts(p), ...numbersOf(p).flatMap((x) => trapsOf(x).map((t) => t.say)), ...choicesOf(p).flatMap((x) => x.options.map((_, i) => whyOf(x, i)))])];
+    expect(everything.filter((s) => /dead cent/i.test(s)).map((s) => sentences(s).find((x) => /dead cent/i.test(x)))).toEqual(['Some books call this position a dead centre.', 'Some books call it a dead centre.']);
+    for (const s of everything) expect(s, s).not.toMatch(/in-line position|clamped position|counter-?clockwise/i);
+    expect(parts.angle).toMatch(/^Pins A, B and C can come into one straight line\. That is the toggle position\./); // defined where it is first used
+  });
+  it('steering uses the distance between the pivots and says when the track width agrees; the check value of the topic file is 32.0°', () => {
+    const text = others.steering.text.join(' ');
+    expect(text).toContain('w is the distance between the two front-wheel pivots'); expect(text).toContain('equal only if each pivot stands at the centre of its wheel');
+    // Pivots 1.5 m apart, wheelbase 2.5 m, inner wheel 45°: the turn centre is 2.5 m from the inner pivot and 4 m from the outer one.
+    expect(steerFor(1.5, 2.5, 45)!.outer).toBeCloseTo(Math.atan2(2.5, 2.5 + 1.5) / DEG, 9); expect(steerFor(1.5, 2.5, 45)!.outer.toFixed(1)).toBe('32.0');
+    expect(steerFor(1.5, 2.5, 45)!.outer).toBeCloseTo(Math.atan(1 / 1.6) / DEG, 9);
+  });
+  it('a position problem says where angles start, which way is positive and which of the two assemblies the clamp is in', () => {
+    for (const id of ['M07-P019', 'M07-P020', 'M07-P028']) { const s = stem(byId(id)); expect(s, id).toContain('anticlockwise from the x axis'); expect(s, id).toContain('Pin C stays on the anticlockwise side of the line from D to B'); expect(s, id).toMatch(/with pin B moving (up|down)/); }
+  });
+  it('what holds only for these clamps is said of these clamps', () => {
+    for (const s of [...recap.ideas, ...recap.recall.map((r) => r.prompt + ' ' + r.answer)]) if (/moves most in mid-swing|move the jaw most/.test(s)) expect(s, s).toMatch(/clamps of this lesson/);
+  });
+  it('the reading text on the other linkages is reading only, and names Peaucellier without a number', () => {
     const text = lessonTexts.join(' | ');
-    expect(text).toContain('Some books call this position the toggle position'); expect(text).toContain('still to be confirmed');
     expect(others.note).toMatch(/reading only/); expect(text).toContain('Peaucellier');
     // Peaucellier is named and nothing more: no size and no number stands beside it.
     const sentence = sentences(others.watt.text.join(' ')).find((s) => s.includes('Peaucellier'))!; expect(nums(sentence)).toEqual([]);

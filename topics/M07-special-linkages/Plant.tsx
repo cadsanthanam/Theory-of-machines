@@ -55,8 +55,8 @@ const Plant: PlantVisitComponent = () => {
     <h2>What is checked and what is not</h2>
     <ul className="clamp-status-list" data-testid="plant-status-list">
       <li>The jaw positions are the M07 model&rsquo;s: a four-bar (handle crank, link, clamp arm) closed by geometry. Unit tests check every pose against an independent 50-digit calculation, and the arm&rsquo;s turn per handle turn against a numerical derivative.</li>
-      <li>The clamp&rsquo;s dimensions, the three 10° windows, the stop 5° past the dead centre and the setting are proposals (chapter SSOT OI-04, OI-06, OI-08). The question and sentences are draft wording, faculty review pending.</li>
-      <li>The clamp is a teaching model drawn six times life size, not a particular product. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
+      <li>The clamp&rsquo;s dimensions, the three 10° windows, the stop 5° past the toggle position and the setting are proposals (chapter SSOT OI-04, OI-06, OI-08). The question and sentences are draft wording, faculty review pending.</li>
+      <li>The clamp is a teaching model drawn six times life size, not a real product. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts, no friction, no flexing. The station shows how far the jaw moves, never how hard it presses: do not read a force from it.</li>
       <li>The Watt straight line and the steering geometry are not built here (no approved source, OI-04).</li>
     </ul>
@@ -91,18 +91,18 @@ const Plant: PlantVisitComponent = () => {
     <p className="try-observation" role="status" data-testid="plant-outcome">{text}</p>
     {learnedText && <p className="clamp-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.line && <div className="clamp-count panel" data-testid="line-panel">
-      <h2>Show dead centre</h2>
+      <h2>Show toggle position</h2>
       <p>The amber line runs from the handle pivot A to the link pin C. When the handle pin B lies on it, the three pins are in line: the angle at B is 180°, the arm stops turning, and that is the lowest the jaw goes. Now the angle at B is <strong data-testid="line-angle">{angleAtB(H).toFixed(1)}°</strong> and the jaw moves <strong data-testid="line-rate">{perDegree(H).toFixed(2)} mm</strong> for each degree of handle.</p>
       <p data-testid="line-ghost">{ghostLine} <small>Draft wording, faculty review pending.</small></p>
       <div className="clamp-rate" aria-hidden="true" data-testid="line-rate-bar" data-share={rateShare(H).toFixed(3)}><span style={{ width: `${(rateShare(H) * 100).toFixed(1)}%` }} /></div>
       <p className="muted" data-testid="line-rate-text">{rateLine(H)}</p>
       {WINDOWS.every(w => isTested(snap.records[w.id])) ? <p data-testid="line-windows">{WINDOWS.map(w => windowLine(w.id)).join(' ')}</p> : <p className="muted">Lower the handle through each window to fill in the numbers.</p>}
-      <p>Past the dead centre, on the stop {OVER}° further, the jaw has come back <strong data-testid="line-over">{overRiseMm().toFixed(1)} mm</strong> along its arc.</p>
+      <p>Past the toggle position, on the stop {OVER}° further, the jaw has come back <strong data-testid="line-over">{overRiseMm().toFixed(1)} mm</strong> along its arc.</p>
       <details><summary>Show the equation</summary><p data-testid="line-equation">{equation(H)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}
     <div className="try-controls">
-      <Button tone="primary" aria-expanded={snap.line} onClick={() => apply(toggleLine(snap))}><Ruler size={16} aria-hidden="true" />Show dead centre</Button>
+      <Button tone="primary" aria-expanded={snap.line} onClick={() => apply(toggleLine(snap))}><Ruler size={16} aria-hidden="true" />Show toggle position</Button>
       <Button onClick={() => { setPlaying(false); dir.current = -1; resetStation(store); }}><RotateCcw size={16} aria-hidden="true" />Reset</Button>
       <Button aria-pressed={labelsOn} onClick={() => setLabelsOn(v => !v)}><Tag size={16} aria-hidden="true" />Labels</Button>
       <LookAroundButton />

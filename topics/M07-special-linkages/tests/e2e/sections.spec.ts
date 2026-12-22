@@ -75,11 +75,11 @@ test('M07 Solved problems: steps come one at a time, a wrong option gets its own
  // The worked route of the practice problem, typed as a learner would have it (values from the explanation of the card itself are not used).
  await card.getByLabel('Distance from D to pin B').fill('55.95');
  await card.getByLabel('Angle at D between DB and DC').fill('116.19');
- await card.getByLabel('Arm turn from the clamped position').fill('0.79');
+ await card.getByLabel('Arm turn from the toggle position').fill('0.79');
  await card.getByLabel('Jaw distance along its arc from its lowest point').fill('1.38');
  await card.getByLabel('Lower than with the links in line').check();
  await card.getByTestId('tgl-check').click();
- await expect(card.getByTestId('tgl-result')).toHaveText('Not yet. Where the jaw is, compared with the in-line position: With the links in line the jaw is at its lowest point. Past the line the arm turns back, so the jaw comes up again. You can change an answer and check again.');
+ await expect(card.getByTestId('tgl-result')).toHaveText('Not yet. Where the jaw is, compared with the toggle position: With the links in line the jaw is at its lowest point. Past the line the arm turns back, so the jaw comes up again. You can change an answer and check again.');
  await card.getByLabel('Exactly where it was with the links in line').check();
  await expect(card.getByTestId('tgl-result')).toHaveText('');
  await card.getByTestId('tgl-check').click();
@@ -88,7 +88,7 @@ test('M07 Solved problems: steps come one at a time, a wrong option gets its own
  await card.getByTestId('tgl-check').click();
  await expect(card.getByTestId('tgl-result')).toContainText(/^Right\. DB is 55\.95 mm/);
  // A number that a known slip gives: the arm turn with the handle on the wrong side of the line.
- await card.getByLabel('Arm turn from the clamped position').fill('0.89');
+ await card.getByLabel('Arm turn from the toggle position').fill('0.89');
  await card.getByTestId('tgl-check').click();
  await expect(card.getByTestId('tgl-result')).toContainText('That is the arm turn with the handle the same angle before the line.');
 });

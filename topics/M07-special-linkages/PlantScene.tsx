@@ -34,7 +34,7 @@ const material = {
   oxide: grained({ color: '#2a2d31', metalness: 0.7, roughness: 0.5 }, 0.3),
   guide: { color: '#F59E0B', emissive: '#F59E0B', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.9 },
   jaw: { color: '#14B8A6', emissive: '#14B8A6', emissiveIntensity: 0.5, metalness: 0, roughness: 0.5, transparent: true, opacity: 0.9 },
-  // The ghost clamp at the dead centre: see-through, unlit, in the guide colour. It writes no depth and is pushed a hair back, so where the live part stands
+  // The ghost clamp in the toggle position: see-through, unlit, in the guide colour. It writes no depth and is pushed a hair back, so where the live part stands
   // in the same place the live part is what shows.
   ghost: { color: '#F59E0B', transparent: true, opacity: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 },
 } as const;
@@ -64,7 +64,7 @@ function Machine() {
   const tested = useSyncExternalStore(clampSession.subscribe, () => isTested(clampSession.get().records[clampSession.get().window]));
   const root = useRef<Group>(null), arm = useRef<Group>(null), handle = useRef<Group>(null), link = useRef<Group>(null), line = useRef<Group>(null), centre = useRef<Group>(null);
   const ghost = useRef<Group>(null), { gl } = useThree();
-  // On request only (plan item P2-3): the clamp at its dead centre, from the model (clampView.ts ghostPose). Nothing is solved here.
+  // On request only (plan item P2-3): the clamp in its toggle position, from the model (clampView.ts ghostPose). Nothing is solved here.
   const dead = useMemo(() => ghostPose(), []);
   const g = useMemo(() => ({
     handlePlate: handlePlate(), yoke: yokeGeometry(), grip: gripGeometry(), linkPlate: linkPlate(), arm: armGeometry(), spindle: spindleGeometry(), nut: nutGeometry(), pad: padGeometry(),
@@ -89,7 +89,7 @@ function Machine() {
     link.current?.position.set(p.b[0], p.b[1], 0); if (link.current) link.current.rotation.z = p.gamma;
     if (gripA.current) { gripA.current.position.set(p.a[0], p.a[1], GUIDE_Z); }
     if (jawA.current) { jawA.current.position.set(p.d[0], p.d[1], GUIDE_Z); jawA.current.visible = isTested(snap.records[snap.window]); }
-    // The straight line through A and C that the links lie on at the dead centre, shown on request, with a dot where the handle pin B is.
+    // The straight line through A and C that the links lie on in the toggle position, shown on request, with a dot where the handle pin B is.
     if (line.current) {
       line.current.visible = snap.line;
       const dx = p.c[0] - p.a[0], dy = p.c[1] - p.a[1], len = Math.hypot(dx, dy) / k, ext = 1.0;
@@ -130,10 +130,10 @@ function Machine() {
     <group ref={link} position={[p0.b[0], p0.b[1], 0]}>
       {[-1, 1].map(s => <mesh key={s} geometry={g.linkPlate} position={[0, 0, s * Z(mid(L.link))]}><meshStandardMaterial {...material.link} /></mesh>)}
     </group>
-    {/* guides, in front of everything: the straight line through A and C with a dot at B (Show dead centre), the arc the grip is lowered through and the arc the jaw moves along */}
+    {/* guides, in front of everything: the straight line through A and C with a dot at B (Show toggle position), the arc the grip is lowered through and the arc the jaw moves along */}
     <group ref={line} visible={false}><mesh geometry={g.strip} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.guide} /></mesh></group>
     <group ref={centre} visible={false}><mesh geometry={g.dot} raycast={noHit} userData={{ flat: true }}><meshStandardMaterial {...material.guide} /></mesh></group>
-    {/* the ghost clamp: the front handle plate with its grip, the front link plate and the arm, standing at the dead centre while the live parts move */}
+    {/* the ghost clamp: the front handle plate with its grip, the front link plate and the arm, standing in the toggle position while the live parts move */}
     <group ref={ghost} visible={false}>
       <group position={[dead.a[0], dead.a[1], 0]} rotation={[0, 0, dead.phi]}>
         <mesh geometry={g.handlePlate} position={[0, 0, Z(mid(L.handle))]} raycast={noHit} userData={{ flat: true }}><meshBasicMaterial {...material.ghost} /></mesh>
