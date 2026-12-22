@@ -652,6 +652,28 @@ def main():
         d, where = WORST[q]
         P(f"  {q:84s} {d:.2e}  ({where})")
 
+    # ------------------------------------------------------------------ 11. further inputs and checks
+    bar("11. FURTHER INPUTS AND VALUES CITED BY THE SSOT (closed forms; appended so earlier line numbers stay)")
+    P(f"  D12-F18 radius of gyration of the 0.15 m disc, R/sqrt 2: {f(0.15 / math.sqrt(2.0))} m")
+    P(f"  D12-F22 spins: 1200 rev/min = {f(1200 * RPM)} rad/s; 600 rev/min = {f(600 * RPM)} rad/s")
+    P(f"  D12-F25 spin 3000 rev/min = {f(3000 * RPM)} rad/s; D12-F26 spin 6000 rev/min = {f(6000 * RPM)} rad/s")
+    Om3 = 2.2 * G0 * 0.18 / (0.198 * 240 * RPM)
+    P(f"  D12-F19 ratio Omega/w = {f(Om3 / (240 * RPM))}")
+    P(f"  D12-F20 ratio Omega/w = {f(Om6 / w6)}")
+    for nq in (1200.0, 600.0):
+        wq = nq * RPM
+        P(f"  D12-F22 ratio Omega/w at {nq:.0f} rev/min: {f((2.5 * G0 * 0.15 / (0.036 * wq)) / wq)}")
+    P("  D12-F32 preset wheel (m 1.2 kg, k R/sqrt 2 with R 0.060 m, d 0.100 m) at slow spins: Omega/w against the limit 0.05")
+    Iw = 1.2 * (0.060 / math.sqrt(2.0)) ** 2
+    for wq in (10.0, 30.0, 80.0, 120.0):
+        Oq = 1.2 * G0 * 0.1 / (Iw * wq)
+        P(f"    w = {f(wq)} rad/s: Omega = {f(Oq)} rad/s; Omega/w = {f(Oq / wq)}; {'unsupported' if Oq / wq > 0.05 else 'valid'}")
+    wlim = math.sqrt(1.2 * G0 * 0.1 / (Iw * 0.05))
+    P(f"    slowest supported spin for the preset wheel: w = sqrt(m g d/(0.05 I)) = {f(wlim)} rad/s = {f(wlim / RPM)} rev/min")
+    Mq, sq, Wq = a7["size"], 0.8, 0.5 * 250.0 * G0
+    P(f"  P107 slip M/(s/2) = {f(2 * Mq / sq)} N: loads front {f(Wq - 2 * Mq / sq)} N, back {f(Wq + 2 * Mq / sq)} N")
+    P(f"  P107 check: downward loads add to the weight {f(-a7['rotorOnFront'][2] - a7['rotorOnBack'][2])} = m g {f(250.0 * G0)}")
+
 
 if __name__ == "__main__":
     main()
