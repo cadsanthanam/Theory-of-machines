@@ -93,6 +93,18 @@ describe('M05 pose geometry', () => {
 });
 
 describe('M05 input validation and inverse design', () => {
+  it('says in plain English which value is out of range, with its limits and unit', () => {
+    const ok = cases['F-C2']!, said = (patch: Partial<CslParams>) => { const v = validateCsl({ ...ok, ...patch }); return v.ok ? '' : v.reason; };
+    expect(said({ d: 0.6 })).toBe('The distance between the fixed pivots must be between 20 and 500 mm.');
+    expect(said({ r: 0.41 })).toBe('The crank radius must be between 0 and 400 mm.');
+    expect(said({ L: 0.31 })).toBe('The lever length must be between 20 and 300 mm.');
+    expect(said({ rodLength: 1 })).toBe('The rod length must be between 22 and 900 mm.');
+    expect(said({ omega: 0.5 })).toMatch(/^The crank speed must be between [\d.]+ and [\d.]+ rad\/s, which is 10 to 120 rev\/min\.$/);
+    expect(said({ r: 0.18 })).toBe('The crank radius must be zero, or between 1 and 80 percent of the distance between the fixed pivots.');
+    expect(said({ rodLength: 0.19 })).toBe('The rod must be between 1.1 and 3 times as long as the lever.');
+    expect(said({ L: NaN })).toBe('The lever length must be a number.');
+    for (const patch of [{ d: 0.6 }, { r: 0.41 }, { r: 0.18 }, { L: NaN }, { rodLength: 0.19 }, { omega: 0.5 }]) expect(said(patch)).not.toMatch(/omega|rodLength|r\/d|finite/);
+  });
   it('rejects values outside the draft domain with a reason', () => {
     const ok = cases['F-C1']!;
     expect(validateCsl(ok)).toEqual({ ok: true });
