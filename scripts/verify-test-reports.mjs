@@ -73,6 +73,7 @@ export const ALLOWED_SKIPS=[
   // WebGL scenes are only exercised on Chromium (software renderer in CI).
   {reason:'WebGL runs on Chromium only',projects:NON_CHROMIUM,modes:MODES,files:{...sharedPlant,...Object.assign({},...Object.keys(M).map(topicFiles))}},
   {reason:'WebGL runs on Chromium only',projects:NON_CHROMIUM,modes:['preview'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':8}},
+  {reason:'The lesson text is read on Chromium and Firefox',projects:['webkit'],modes:['preview'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':22}},
   {reason:'WebGL fixture runs on Chromium only',projects:NON_CHROMIUM,modes:MODES,files:{'tests/plant/e2e/plant-shell.spec.ts':5}},
   {reason:'3D preview on Chromium',projects:NON_CHROMIUM,modes:MODES,files:{'tests/plant/e2e/inspection.spec.ts':3}},
   {reason:'3D preview on Chromium',projects:['chromium'],modes:['production'],files:{'tests/plant/e2e/inspection.spec.ts':3}},
