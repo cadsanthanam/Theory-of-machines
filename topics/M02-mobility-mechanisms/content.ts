@@ -155,7 +155,7 @@ const worked: readonly MobilityProblem[] = [
       free(w4),
       taken(w4),
       `M = ${sum(w4)}.`,
-      'A part cannot have less than no motion. A number below zero is a warning that the count has taken away too much.',
+      'A part cannot have less than no motion. A number below zero means the joints take away more freedoms than the block has. On paper the block is held too many times.',
       'Look at the guides. The second guide holds the block in exactly the same way as the first. It repeats the first and takes nothing more away.',
       'So the block still slides along the guides. The count is a first check: it assumes that every joint takes away something new.'
     ] }], motion: { freedoms: 1, moving: [1] } }
@@ -229,9 +229,11 @@ export const items: readonly MobilityProblem[] = [
   question(4, 'LO2', 'F06', 'A disk on a track', 'A disk rests on a fixed flat track at A. It stays touching the track, and it can slide and spin there. Find the mobility.',
     [LINKS(q5), JOINTS(q5), CONTACTS(q5), MOBILITY(q5), MEANS(q5, ['one', 'two', 'three'])], 'Ask of each joint: is it a pin, a slide, or a contact that can slide?', { means: READ_AS_INPUTS },
     `The frame and the disk are ${q5.n} links, with j₁ = ${q5.j1} and j₂ = ${q5.j2}. M = ${sum(q5)}. The disk can slide along the track and it can spin: ${word(q5.mobility)} separate inputs.`, { freedoms: 2, moving: [1] }),
-  question(5, 'LO2', 'F19', 'Two blocks pressed together', 'Two blocks slide on a fixed guide, at A and at B. They stay pressed together, face to face, at C. Find the mobility.',
-    [LINKS(q6), JOINTS(q6), CONTACTS(q6), MOBILITY(q6), MEANS(q6, ['rigid', 'two', 'one'])], 'Each block has its own slide joint with the frame. The faces that touch are a contact joint.', { means: READ_AS_INPUTS },
-    `The frame and the two blocks are ${q6.n} links, with j₁ = ${q6.j1} and j₂ = ${q6.j2}. M = ${sum(q6)}. Move one block and the other has one place to be.`, { freedoms: 1, moving: [1, 2] }),
+  // The contact is a rounded nose on a flat face, so it is plainly a contact that can slide and turn (one freedom taken away), and not
+  // a second slide. Two flat faces pressed together could fairly be read as a slide, which would make the question ambiguous.
+  question(5, 'LO2', 'F19', 'Two blocks on a guide, one with a rounded nose', 'Two blocks slide on a fixed guide, at A and at B. The left block has a rounded nose. The nose stays touching the flat face of the right block at C, and the contact can slide. Find the mobility.',
+    [LINKS(q6), JOINTS(q6), CONTACTS(q6), MOBILITY(q6), MEANS(q6, ['rigid', 'two', 'one'])], 'Sort the joints into two kinds before you count: those that take away two freedoms, and those that take away one.', { means: READ_AS_INPUTS },
+    `The frame and the ${word(q6.n - 1)} blocks are ${q6.n} links. The slides at A and B give j₁ = ${q6.j1}. The rounded nose on the flat face is a contact, so j₂ = ${q6.j2}. M = ${sum(q6)}. Move one block and the other has one place to be.`, { freedoms: 1, moving: [1, 2] }),
   question(6, 'LO2', 'F10', 'Three bars on one fixed pin', 'Three bars swing on one fixed pin A. Nothing else joins them. Find the mobility.',
     [LINKS(q7), JOINTS(q7), CONTACTS(q7), MOBILITY(q7), MEANS(q7, ['one', 'three', 'rigid'])], 'The pin is fixed, so the frame is one of the links on it.', { means: READ_AS_INPUTS },
     `The frame and ${word(q7.n - 1)} bars are ${q7.n} links. One pin through ${word(onPin('F10', 'A'))} links counts as ${q7.j1} joints. M = ${sum(q7)}. Each bar swings on its own, so ${word(q7.mobility)} inputs are needed.`, { freedoms: 3, moving: [1, 2, 3] }),
@@ -250,6 +252,6 @@ export const FIELD_HELP: Readonly<Record<string, string>> = {
   links: 'Count the frame as one link. Parts fixed together are one link, and a pin is not a link.',
   places: 'Count each pin you can see once, wherever it is.',
   joints: 'A pin through two links is one joint. A pin through k links counts as k − 1. A slide is one joint.',
-  contacts: 'Count only the places where two parts touch and can slide against each other.',
+  contacts: 'A contact joint is a place where two parts only touch, as a cam touches its follower, and can slide and turn there. A block on its guide is a slide, not a contact.',
   mobility: 'Use M = 3(n − 1) − 2j₁ − j₂ with your own counts, and keep the sign.'
 };

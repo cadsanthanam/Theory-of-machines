@@ -78,8 +78,8 @@ describe('M02 written sections against the independent reference (tests/referenc
     const quoted = reference.quoted as Record<string, { links: number; joints: number; contacts: number; mobility: number }>;
     for (const [name, c] of Object.entries(examples)) expect({ links: c.n, joints: c.j1, contacts: c.j2, mobility: c.mobility }, name).toEqual(quoted[name]);
     expect(concepts[4]!.body.at(-1)).toContain('M = 3 × 3 − 2 × 4 = 9 − 8 = 1');
-    expect(recap.answer[0]).toContain('M = 3 × 3 − 2 × 3 = 9 − 6 = 3');
-    expect(recap.answer[1]).toContain('M = 3 × 3 − 2 × 4 = 9 − 8 = 1');
+    expect(recap.answer[1]).toContain('M = 3 × 3 − 2 × 3 = 9 − 6 = 3');
+    expect(recap.answer[2]).toContain('M = 3 × 3 − 2 × 4 = 9 − 8 = 1');
   });
 });
 
@@ -132,6 +132,9 @@ describe('M02 marking', () => {
     expect(said).toContain('only if joints connect it to the frame');
     expect(said).not.toContain(FIELD_HELP.links!);
   });
+  it('an assessment hint does not say which kind a joint of the question is: sorting the joints is the task', () => {
+    for (const p of items) expect(p.hint, p.id).not.toMatch(/\b(is|are) (a|an|the|its own)? ?(contact|slide|pin) joints?\b|\bown (slide|pin|contact) joint\b/i);
+  });
   it('a hint or a slip never states the mobility or the full count of its own problem', () => {
     for (const p of [...solved.filter((x) => x.kind === 'practice'), ...items]) for (const text of [p.hint ?? '', ...Object.values(p.slips)]) {
       expect(text.length, p.id).toBeGreaterThan(10);
@@ -174,6 +177,12 @@ describe('M02 lesson structure (master L1, L2; audit plan D.7)', () => {
     // The caveat that a count can fail for special geometry stays visible (chapter SSOT, M02 open item).
     expect(concepts.at(-1)!.title).toBe('When the count can mislead');
     expect(recap.ideas.at(-1)).toContain('first check');
+    // The Overview asks a question and says the Recap answers it; the first answer is that one.
+    expect(overview.tryFirst).toContain('can the stick still move?');
+    expect(recap.answer[0]).toContain('yes, the stick can still move');
+    // The two counting slips say what goes wrong and by how much; each is true only of the mobility.
+    expect(slips[0]![1]).toContain('the mobility comes out three too low');
+    expect(slips[1]![1]).toContain('the mobility comes out two too high');
   });
 });
 
@@ -207,6 +216,15 @@ describe('M02 lesson drawings', () => {
       expect(s.box.h, id).toBeGreaterThan(1);
       for (const x of s.shapes) for (const v of Object.values(x).flat(2)) if (typeof v === 'number') expect(Number.isFinite(v), id).toBe(true);
     }
+  });
+  it('the two blocks of the guide question meet at a rounded nose, not face to face', () => {
+    const s = sketchFor('F19'), nose = s.shapes.find((x) => x.kind === 'disk');
+    expect(nose && nose.kind === 'disk' && nose.body).toBe(1);
+    const touch = s.shapes.find((x) => x.kind === 'touch');
+    // The contact point lies on the nose and on the left face of the right block.
+    expect(nose && nose.kind === 'disk' && touch && touch.kind === 'touch' && Math.hypot(touch.p[0] - nose.c[0], touch.p[1] - nose.c[1])).toBeCloseTo(0.2, 9);
+    expect(s.shapes.filter((x) => x.kind === 'foot' || x.kind === 'bar')).toHaveLength(0);
+    expect(items.find((p) => p.caseId === 'F19')!.prompt).toContain('rounded nose');
   });
   it('the words under a drawing list every joint with the parts it joins, and a part with no joint', () => {
     expect(sketchFor('F03').words).toEqual(['Pin A joins the frame and the left bar.', 'Pin B joins the frame and the right bar.', 'Pin C joins the left bar, the right bar and the third bar.']);

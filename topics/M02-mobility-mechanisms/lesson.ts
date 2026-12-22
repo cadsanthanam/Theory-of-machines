@@ -115,8 +115,8 @@ export const jointTable = {
 } as const;
 
 export const slips = [
-  ['Forgetting the frame', 'The frame is a link. Leave it out and every answer comes out three too low.'],
-  ['Counting a shared pin once', 'A pin through three links is two joints. Count it as one and the answer comes out two too high.'],
+  ['Forgetting the frame', 'The frame is a link. Leave it out and the number of links is one too low, so the mobility comes out three too low.'],
+  ['Counting a shared pin once', 'A pin through three links is two joints. Count it as one and the mobility comes out two too high.'],
   ['Reading the number as a speed or a force', 'Mobility only counts inputs. It says nothing about how fast or how hard.']
 ] as const;
 
@@ -145,6 +145,8 @@ export const recap = {
     ['M = 3(n − 1) − 2j₁ − j₂', 'Mobility: the number of separate inputs needed']
   ],
   answer: [
+    // The Overview asks: "If you hold the boom still, can the stick still move?"
+    'Your first question: yes, the stick can still move. Hold the boom still and the stick still swings on its pin, and so does the bucket. Holding one input out of three leaves two.',
     `The excavator arm: the machine body is the frame, and the boom, the stick and the bucket are three bars pinned end to end. So n = ${arm.n} and j₁ = ${arm.j1}, and M = ${sum(arm)}. Three inputs are needed, which is why the arm has three cylinders.`,
     `The engine: the frame, the crank, the rod and the piston are ${engine.n} links. Three pins and one slide are ${engine.j1} joints. So M = ${sum(engine)}. One input, the crankshaft, places every part.`
   ],
