@@ -1,0 +1,38 @@
+// K02 run adapter (master S2; topic SSOT 2.1). It calls the K02 model and repackages the answer; it solves nothing.
+import { defineSweptRun, millimetres, outcomeOf, wholeRange } from '../../src/shared/plant/bench/runAdapter';
+import { velocitiesAt } from './model';
+import { metadata } from './topic';
+
+export type SliderCrankVelocityInput = Readonly<{ crankM: number; rodM: number; omegaRadS: number }>;
+const crankAngle = { label: 'crank angle from the extended stop', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI } as const;
+const at = (p: SliderCrankVelocityInput, theta: number) => velocitiesAt(millimetres(p.crankM), millimetres(p.rodM), theta, p.omegaRadS);
+
+export const sliderCrankVelocityRun = defineSweptRun({
+  topicId: metadata.id,
+  modelId: 'slider-crank-velocity',
+  modelVersion: metadata.modelApiVersion,
+  conventionId: 'K-xy-ccw-v1',
+  parameters: {
+    crankM: { label: 'crank radius', unitSI: 'm' },
+    rodM: { label: 'rod length', unitSI: 'm' },
+    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+  },
+  // Topic SSOT 2.1, Method: closed form; the greatest speed from a grid, then golden section.
+  solver: {
+    method: { label: 'method', unitSI: '', value: 'closed form' },
+    peakGrid: { label: 'crank positions in the search for a greatest speed', unitSI: '1', value: 3600 },
+    peakIterations: { label: 'refinement steps at most', unitSI: '1', value: 200 },
+  },
+  coordinate: crankAngle,
+  // At crank angle 0 only the lengths or the speed can be refused. The model's l <= r answer stays 'invalid-input' (K02-F21, K02-F22 are open).
+  refuse: (p: SliderCrankVelocityInput) => {
+    const v = at(p, 0);
+    return v.status === 'invalid-input' ? (v.message ?? 'The inputs are outside the range of the model.') : null;
+  },
+  solve: () => wholeRange(crankAngle, true),
+  at: (p, theta) =>
+    outcomeOf(at(p, theta), {
+      singular: 'The rod is at right angles to the stroke, so the speeds are not fixed here.',
+      infeasible: 'The rod cannot reach the stroke line at this crank angle.',
+    }),
+});

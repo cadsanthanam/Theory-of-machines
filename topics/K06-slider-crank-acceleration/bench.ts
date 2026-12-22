@@ -1,6 +1,7 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { O, slider, polar, speed, acc, deg } from '../../src/shared/plant/bench/spec';
+import { O, slider, polar, speed, acc, deg, quantity } from '../../src/shared/plant/bench/spec';
 import { accelerationsAt, zeroAcceleration } from './model';
+import { sliderCrankAccelerationRun } from './run';
 import { velocitiesAt } from '../K02-slider-crank-velocity/model';
 const max = Math.abs(accelerationsAt(40, 140, 0, 200).aB![0]);
 export function bench(choice = 0): Spec {
@@ -14,6 +15,13 @@ export function bench(choice = 0): Spec {
     f = at(Math.PI).aB![0];
   return {
     id: 'K06',
+    run: sliderCrankAccelerationRun.source({ crankM: 40 / 1000, rodM: l / 1000, omegaRadS: w, alphaRadS2: 0 }),
+    results: [
+      quantity('acceleration at the extended stop, positive away from the crank shaft', e, 'm/s²'),
+      quantity('acceleration at the folded stop, positive away from the crank shaft', f, 'm/s²'),
+      quantity('crank angle at the greatest speed', zero, 'rad'),
+      quantity('slider velocity there, positive away from the crank shaft', v(zero)[0], 'm/s'),
+    ],
     title: 'Two stops, two readings',
     question: 'Where is the slider’s acceleration largest, at the fastest point or at a stop?',
     guess: ['At peak speed', 'Both stops equally', 'Extended stop'],
@@ -63,6 +71,13 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: A,
         cursor: t * 360,
+        coordinateSI: a,
+        // The model's own numbers: at a stop the velocity is zero to rounding, and the reading shows it as 0.00.
+        quantities: [
+          quantity('slider velocity, positive away from the crank shaft', v(a)[0], 'm/s'),
+          quantity('slider acceleration, positive away from the crank shaft', m.aB![0], 'm/s²'),
+          quantity('slider position from the crank shaft', m.xMm! / 1000, 'm'),
+        ],
         read: 'Slider · ' + speed(vb[0]) + ' · ' + acc(ab[0]) + ' · rod ' + l + ' mm',
         arrows: [{ at: B, value: ab, kind: 'a', max }],
         bars: [

@@ -1,0 +1,124 @@
+// K04 run adapters (master S2; topic SSOT 2.1): the rolling wheel, the engine and the four-bar. They call the K04 model and
+// repackage the answer; they solve nothing.
+import { defineStaticRun, defineSweptRun, frozenCopy, millimetres, outcomeOf, rangeFromPositions, wholeRange } from '../../src/shared/plant/bench/runAdapter';
+import type { Diagnostic, Failure, Outcome } from '../../src/shared/scientific-run';
+import { runOf } from '../M03-four-bar/model';
+import { engineCentres, fourBarCentres, SINGULAR_RELATIVE, wheelAt } from './model';
+import type { CentreStatus } from './model';
+import { metadata } from './topic';
+
+const shared = { topicId: metadata.id, modelVersion: metadata.modelApiVersion, conventionId: 'K-xy-ccw-v1' } as const;
+const closedForm = { label: 'method', unitSI: '', value: 'closed form' } as const;
+// The value `meet` holds in the K04 model: two lines closer to parallel than this have no crossing.
+const parallelRelative = { label: 'relative cross product taken as parallel lines', unitSI: '1', value: 1e-9 } as const;
+const crankAngle = { label: 'crank angle', unitSI: 'rad', minSI: 0, maxSI: 2 * Math.PI } as const;
+
+/** What is so at the instant when a centre is at infinity; the diagnostics and the bench export say the same. */
+export const ROD_NOT_TURNING = 'The two lines never cross: the rod is not turning at this instant.';
+export const COUPLER_NOT_TURNING = 'The crank and the rocker are parallel: the coupler is not turning at this instant.';
+export const SAME_SPEED = 'The coupler is parallel to the frame: the crank and the rocker turn at the same speed.';
+const atInfinity = (centre: string, message: string): Diagnostic => ({ code: 'centre-at-infinity', message, fields: [centre] });
+/**
+ * Master S2 has no status for a centre at infinity. DRAFT reading, awaiting the owner (topic SSOT 6): it is a correct answer, so the
+ * outcome is valid, the centre stays omitted as the model omits it, and a diagnostic names it. The model's own `status` is passed on
+ * unchanged inside the data.
+ */
+function outcomeOfCentres<Q extends { readonly status: CentreStatus; readonly message?: string }>(
+  output: Q, missing: Diagnostic[], sentences: Partial<Record<Failure, string>>,
+): Outcome<Q> {
+  if (output.status === 'valid' || output.status === 'at-infinity') return { status: 'valid', data: frozenCopy(output), diagnostics: missing };
+  return outcomeOf(output as Q & { readonly status: Failure }, sentences);
+}
+
+export type WheelInput = Readonly<{ radiusM: number; centreSpeedMS: number }>;
+export const wheelRun = defineStaticRun({
+  ...shared,
+  modelId: 'rolling-wheel-centre',
+  parameters: {
+    radiusM: { label: 'wheel radius', unitSI: 'm' },
+    centreSpeedMS: { label: 'speed of the wheel centre', unitSI: 'm/s' },
+  },
+  solver: { method: closedForm },
+  // wheelAt answers for any positive numbers, so the ranges are those of topic SSOT 2.2.
+  refuse: (p: WheelInput) =>
+    !(p.radiusM >= 0.01 && p.radiusM <= 1)
+      ? 'The wheel radius must be from 0.01 to 1 m.'
+      : !(p.centreSpeedMS >= 0.1 && p.centreSpeedMS <= 10)
+        ? 'The speed of the wheel centre must be from 0.1 to 10 m/s.'
+        : null,
+  solve: (p) => {
+    const wheel = wheelAt(p.radiusM, p.centreSpeedMS);
+    return wheel
+      ? { status: 'valid', data: frozenCopy(wheel), diagnostics: [] }
+      : { status: 'invalid-input', diagnostics: [{ code: 'invalid-input', message: 'The wheel needs a positive radius and speed.', fields: ['parametersSI'] }] };
+  },
+});
+
+export type EngineInput = Readonly<{ crankM: number; rodM: number; omegaRadS: number }>;
+const engineAt = (p: EngineInput, theta: number) => engineCentres(millimetres(p.crankM), millimetres(p.rodM), theta, p.omegaRadS);
+export const engineCentresRun = defineSweptRun({
+  ...shared,
+  modelId: 'slider-crank-centres',
+  parameters: {
+    crankM: { label: 'crank radius', unitSI: 'm' },
+    rodM: { label: 'rod length', unitSI: 'm' },
+    omegaRadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+  },
+  solver: { method: closedForm, parallelRelative },
+  coordinate: crankAngle,
+  // At crank angle 0 only the lengths or the speed can be refused.
+  refuse: (p: EngineInput) => {
+    const c = engineAt(p, 0);
+    return c.status === 'invalid-input' ? (c.message ?? 'The inputs are outside the range of the model.') : null;
+  },
+  solve: () => wholeRange(crankAngle, true),
+  at: (p, theta) => {
+    const c = engineAt(p, theta);
+    return outcomeOfCentres(
+      c,
+      c.I13 ? [] : [atInfinity('I13', ROD_NOT_TURNING)],
+      { infeasible: 'The rod cannot reach the stroke line at this crank angle.' },
+    );
+  },
+});
+
+export type FourBarCentresInput = Readonly<{ crankM: number; couplerM: number; rockerM: number; frameM: number; omega2RadS: number }>;
+const lengths = (p: FourBarCentresInput) =>
+  [millimetres(p.crankM), millimetres(p.couplerM), millimetres(p.rockerM), millimetres(p.frameM)] as const;
+export const fourBarCentresRun = defineSweptRun({
+  ...shared,
+  modelId: 'four-bar-centres',
+  parameters: {
+    crankM: { label: 'crank length', unitSI: 'm' },
+    couplerM: { label: 'coupler length', unitSI: 'm' },
+    rockerM: { label: 'rocker length', unitSI: 'm' },
+    frameM: { label: 'frame length', unitSI: 'm' },
+    omega2RadS: { label: 'crank speed, counter-clockwise positive', unitSI: 'rad/s' },
+  },
+  // The assembly is not a parameter: fourBarCentres always takes the open one.
+  solver: {
+    method: closedForm,
+    assembly: { label: 'assembly', unitSI: '', value: 'open' },
+    parallelRelative,
+    singularRelative: { label: 'relative cross product taken as singular', unitSI: '1', value: SINGULAR_RELATIVE },
+  },
+  coordinate: crankAngle,
+  refuse: (p: FourBarCentresInput) => {
+    const c = fourBarCentres(lengths(p), 0, p.omega2RadS);
+    return c.status === 'invalid-input' ? (c.message ?? 'The inputs are outside the range of the model.') : null;
+  },
+  // Where the links can be assembled is M03's answer, for the same mechanism fourBarCentres asks M03 about.
+  solve: (p) =>
+    rangeFromPositions(crankAngle, runOf({ lengthsMm: lengths(p), groundIndex: 4, inputIndex: 1, branch: 1, couplerU: 0.5, couplerV: 0 })),
+  at: (p, theta) => {
+    const c = fourBarCentres(lengths(p), theta, p.omega2RadS);
+    return outcomeOfCentres(
+      c,
+      [
+        ...(c.I13 ? [] : [atInfinity('I13', COUPLER_NOT_TURNING)]),
+        ...(c.I24 === undefined ? [atInfinity('I24', SAME_SPEED)] : []),
+      ],
+      { infeasible: 'The links cannot reach this crank angle.' },
+    );
+  },
+});
