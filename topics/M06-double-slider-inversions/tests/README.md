@@ -8,6 +8,7 @@ Status: draft, preview only. These tests show that the code agrees with an indep
 | --- | --- | --- |
 | `double-slider.test.ts` | `model.ts`: trammel, Scotch yoke and Oldham positions, the loci, stroke 2r, the Oldham circle, invalid input | `reference.json`, written by `make-reference.py` (mpmath, 50 digits; needs Python, not part of `npm run test`) |
 | `geometry.test.ts` | Plant station: each hub tongue stays inside its groove of the middle disc at every offset and angle | arithmetic in the test |
+| `grip.test.ts` | Plant station: where the two knobs stand, that they clear the disc, the output hub, the panel and the bolts, that one is always in view, the angle a hand asks for, and that drawing the parts apart changes no pose, reading or record | distances, plates and lines of sight worked out in the test; the reading and pose comparisons are before against after, not against a second model |
 | `station.test.ts` | Plant station logic and wording (`station.ts`) | cross products and a separate circle calculation in the test |
 | `content.test.ts` | The written sections (list below) | `content-reference.json`, written by `content-reference.mjs` |
 
@@ -69,12 +70,13 @@ Commands, from the repository root:
 ## Browser tests (Playwright, after a preview build)
 
 - `e2e/doubleslider.spec.ts`: the Experiment.
-- `e2e/plant.spec.ts`: the Plant station.
+- `e2e/plant.spec.ts`: the Plant station (Chromium).
+- `e2e/plant-drag.spec.ts`: dragging a knob, and the parts drawn apart (Chromium and WebKit; skipped on Firefox). The finger drag is real touch input on Chromium. On WebKit the finger, and on both browsers the pen and the press on a knob while Play runs, are pointer events made in the page, which is weaker evidence than a real device.
 - `tests/scaffold/e2e/plant-visit-entry.spec.ts` (repository level): the station's Next leads to Solved problems.
 - `tests/scaffold/e2e/accessibility-sweep.spec.ts` (repository level): axe, the 44 px rule and sideways overflow on every section of this topic.
 
-There is no browser test written for the five written sections alone. On 22 December 2026 no Playwright browser was installed on the authoring machine, so none of the browser tests was run for these changes: BLOCKED, not passed.
+There is no browser test written for the five written sections alone. When those sections were written, on 22 December 2026, no Playwright browser was installed on the authoring machine, so none of the browser tests was run for these changes: BLOCKED, not passed.
 
 ## Not covered
 
-Faculty review, source and rights intake, screen-reader checks, Firefox and WebKit, real devices, the print view.
+Faculty review, source and rights intake, screen-reader checks, Firefox, WebKit apart from `plant-drag.spec.ts`, real devices, the print view.
