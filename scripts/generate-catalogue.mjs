@@ -3,6 +3,7 @@ import { resolve, relative, sep, dirname, basename, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { catalogueEntrySchema, familyOf, topicMetadataSchema } from '../src/shared/catalogue.ts';
+import { EVERY_STATION_ASSET } from './station-transfer.mjs';
 
 const tableHeader='| ID / title | Source / priority | Interaction and outputs (candidate) | Learner task (candidate) |';
 const fail=(message)=>{throw new Error(message)};
@@ -442,11 +443,16 @@ function resolveModule(target){
 }
 /**
  * For every topic that declares a Plant visit, the file names of the plant assets (.jpg, .glb, .hdr) its station can load: the files in its own assets/
- * folder, and any topic asset its Plant entry reaches (followed through topics/ and src/shared, never through src/app). The second part is what charges
- * a station that borrows another station's scene with that scene's files. Every form the boundary check reads is followed: relative and root-absolute
- * paths, stylesheets and their url(), and wildcard patterns, which are expanded against the files that exist (that is what the build bundles).
+ * folder, and any plant asset its Plant entry reaches in a topic's assets/ folder or anywhere under src/shared (followed through topics/ and src/shared,
+ * never through src/app). The second part charges a station that borrows another station's scene with that scene's files, and charges every station that
+ * uses a shared exhibit (src/shared/plant/engine: stations 1 and 4) with the exhibit's files: a station pays for what it loads, wherever the file lives.
+ * A shared file is charged only to the stations whose own module graph reaches it, never to the others. The one exception is the file the cap already
+ * adds to every station (EVERY_STATION_ASSET in scripts/station-transfer.mjs, the studio light map): it is left out here so it is not counted twice.
+ * Every form the boundary check reads is followed, in topic files and shared files alike: relative and root-absolute paths, stylesheets and their url(),
+ * and wildcard patterns, which are expanded against the files that exist (that is what the build bundles).
  * A module that cannot be followed (not named by a string, or a pattern fixed outside topics/ and src/shared) fails here: leaving a borrowed file out
- * of the borrower's size figure silently would be worse. The build check (scripts/verify-dist.mjs) uses this list, so a new station needs no script edit.
+ * of the borrower's size figure silently would be worse. The build check (scripts/verify-dist.mjs) uses this list, so a new station needs no script edit;
+ * a shared plant file that no station reaches is in no list, and that check then stops the build ("Plant asset claimed by no station").
  * @returns {Record<string,string[]>} station id to sorted asset file names, in the order of `manifests`
  */
 export function stationAssets(root,manifests){
@@ -474,7 +480,7 @@ export function stationAssets(root,manifests){
         }
         else targets=[targetOf(root,file,ref)].filter(Boolean);
         for(const target of targets){
-          if(PLANT_ASSET.test(target)){if(within(target,topics)&&slash(relative(topics,target)).split('/')[1]==='assets')names.add(basename(target));continue;}
+          if(PLANT_ASSET.test(target)){if((within(target,topics)&&slash(relative(topics,target)).split('/')[1]==='assets')||(within(target,shared)&&basename(target)!==EVERY_STATION_ASSET))names.add(basename(target));continue;}
           const next=resolveModule(target);
           if(next&&SCANNED.test(next)&&(within(next,topics)||within(next,shared)))queue.push(next);
         }

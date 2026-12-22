@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { queryAt } from '../../M04-single-slider-crank-inversions/model';
 import type { Pose as SliderPose } from '../../M04-single-slider-crank-inversions/model';
-import { inputOf } from '../../M04-single-slider-crank-inversions/station';
 import { home, makeCase, pose } from '../model';
-import { CRANK_MM, DEG, GUESSES, JOINTS, MM, START_DEG, START_JOINT, allTested, allowedOf, chooseJoint, equation, foundText, guessLine, headline, infoOf, isTested, learned, modelLine, outcome, pairOf, positionsSeen, progressText, question, rangeOf, readout, setGuess, slideOf, startSnapshot, testedCount, toggleRule, turnOf, turnTo } from '../station';
+import { CRANK_MM, DEG, ENGINE_ROD_MM, GUESSES, INNER_MM, JOINTS, MM, MOTION, OUTER_MM, START_DEG, START_JOINT, allTested, allowedOf, chooseJoint, equation, foundText, guessLine, headline, infoOf, isTested, learned, modelLine, outcome, pairOf, poseMm, positionsSeen, progressText, question, rangeOf, readout, schematicAt, setGuess, slideOf, startSnapshot, testedCount, toggleRule, turnOf, turnTo } from '../station';
 import type { JointId, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
 /** Turn the crank the way a learner does: steps of at most 60 degrees through a full circle. */
 const fullTurn = (s: StationSnapshot): StationSnapshot => { let now = s; for (const a of [120, 180, 240, 300, 360, 60, 120]) now = apply(now, turnTo(now, a)); return now; };
 const testJoint = (s: StationSnapshot, j: JointId): StationSnapshot => fullTurn(apply(s, chooseJoint(s, j)));
-const at = (deg: number) => queryAt(inputOf(CRANK_MM), deg * DEG) as SliderPose;
+// The engine as the chapter gives it (crank 40 mm, rod 140 mm, in line), typed in here in metres so that the check does not lean on the station's own input.
+const at = (deg: number) => queryAt({ r: 0.04, l: 0.14, e: 0, branch: 1 }, deg * DEG) as SliderPose;
 
 describe('what each joint allows comes from the M01 model, and the motion from the M04 engine', () => {
   it('a revolute pair has one freedom (rotation about z) and five restraints, a prismatic pair one freedom (axial travel) and five restraints', () => {
@@ -104,5 +104,23 @@ describe('the teaching loop', () => {
     expect(equation('cylinder')).toBe('restraints = 6 − freedoms = 6 − 1 = 5: a prismatic pair leaves only axial travel');
     expect(toggleRule(startSnapshot)).toEqual({ rule: true });
     expect(MM).toBe(1000);
+  });
+});
+
+describe('what the shared engine exhibit draws at this station', () => {
+  it('is the M04 model\'s engine with a 40 mm crank and a 140 mm rod: pins, ends of travel and the flat drawing', () => {
+    expect(CRANK_MM).toBe(40); expect(ENGINE_ROD_MM).toBe(140);
+    for (let d = 0; d <= 360; d += 9) {
+      const q = at(d), p = poseMm(d);
+      expect(p.a[0]).toBe(q.A![0] * MM); expect(p.a[1]).toBe(q.A![1] * MM); expect(p.b[0]).toBe(q.B![0] * MM); expect(p.b[1]).toBe(q.B![1] * MM); expect(p.x).toBe(q.x! * MM);
+      expect(Math.hypot(p.a[0], p.a[1])).toBeCloseTo(40, 9); expect(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1])).toBeCloseTo(140, 9); // crank and rod keep their lengths
+      expect(MOTION.pose(999, d)).toEqual(p); // one crank only: the exhibit is always given this station's engine
+    }
+    expect(INNER_MM).toBe(100); expect(OUTER_MM).toBe(180); // rod - crank and rod + crank
+    expect(MOTION.rodMm).toBe(140); expect(MOTION.gauge).toBeUndefined();
+    const flat = schematicAt(60);
+    expect(flat.crankMm).toBe(40); expect(flat.rodMm).toBe(140); expect(flat.strokeMm).toBe(80);
+    expect(flat.xMin).toBeCloseTo(100, 9); expect(flat.xMax).toBeCloseTo(180, 9);
+    expect(flat.a).toEqual(poseMm(60).a); expect(flat.b).toEqual(poseMm(60).b);
   });
 });

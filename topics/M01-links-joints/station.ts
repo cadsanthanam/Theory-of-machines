@@ -1,19 +1,24 @@
-// M01 Plant station, "Assembly line" (station 1): the joints of the station 4 engine, as pure state and sentences (guess, test, explain, what did you learn).
+// M01 Plant station, "Assembly line" (station 1): the joints of the engine exhibit that station 4 shows too, as pure state and sentences (guess, test, explain, what did you learn).
 // No React, no three.js and no clock, so the poster rung and the unit tests load none of the 3D code. The motion of each joint comes from the M04 slider-crank model
 // (the same engine as station 4: crank 40 mm, rod 140 mm, in line); what each kind of joint allows, and its freedoms and restraints, come from the M01 joint model
 // (model.ts: pose of a revolute or a prismatic pair). Kinematics only (chapter SSOT PV14). DRAFT: the choice of this engine for station 1, the three joints and the
 // wording are proposals (OI-09, OI-10, OI-11), not faculty-approved. Not built: a rigidly bolted joint (the M01 model has no zero-freedom pair), the cam and spring
 // follower, the windscreen wiper.
-import { queryAt } from '../M04-single-slider-crank-inversions/model';
-import type { Pose as SliderPose } from '../M04-single-slider-crank-inversions/model';
-import { DEG, MM, ROD_MM, START_CRANK, inputOf } from '../M04-single-slider-crank-inversions/station';
+// The M04 model is the only thing this station takes from M04, and this file is the only one in M01 that reads it: the exhibit's drawing code is shared
+// (src/shared/plant/engine/) and is given its poses from here.
+import { queryAt, runOf } from '../M04-single-slider-crank-inversions/model';
+import type { Pose as SliderPose, SliderCrankInput } from '../M04-single-slider-crank-inversions/model';
+import type { EngineMotion, EnginePose } from '../../src/shared/plant/engine/engineView';
+import type { SchematicProps } from '../../src/shared/plant/engine/EngineSchematic';
 import { coordLabel, home, joints, pose as jointPose } from './model';
 import type { Joint } from './model';
 
-export { DEG, MM };
-/** The engine of this station is station 4's: the 40 mm crank and 140 mm rod of the M04 model, in line (chapter SSOT M04, r = 40 mm is `[Source]`). */
-export const CRANK_MM = START_CRANK, ENGINE_ROD_MM = ROD_MM;
+export const MM = 1000, DEG = Math.PI / 180;
+/** The engine of this station is the one station 4 starts on: a 40 mm crank and a 140 mm rod, in line (chapter SSOT M01 and M04; r = 40 mm is `[Source]`). A test holds the two stations to the same lengths. */
+export const CRANK_MM = 40, ENGINE_ROD_MM = 140;
 export const START_DEG = 60;
+/** That engine as the M04 model takes it: metres, the cylinder line through the crank pivot, the piston on the far side of the crank. */
+const ENGINE_INPUT: SliderCrankInput = { r: CRANK_MM / MM, l: ENGINE_ROD_MM / MM, e: 0, branch: 1 };
 
 export type JointId = 'crankpin' | 'pistonpin' | 'cylinder';
 export interface JointInfo {
@@ -42,9 +47,26 @@ const jointsAllow = (pair: Joint) => joints[pair].coords;
 export const arrive = 'Turn the crank and watch the joint.';
 export const caveat = 'Ideal rigid parts and frictionless joints. Only the motion each joint allows is shown; no force, friction or wear is modelled. A draft: the engine and the three joints are proposals.';
 
+// ---- what the shared engine exhibit draws at this station, all from the M04 model ----
+/** The pose of the chain at a crank angle, in millimetres from the crank pivot: crank pin A, piston pin B, and B's distance along the cylinder. */
+export function poseMm(deg: number): EnginePose {
+  const q = queryAt(ENGINE_INPUT, deg * DEG) as SliderPose;
+  return { a: [q.A![0] * MM, q.A![1] * MM], b: [q.B![0] * MM, q.B![1] * MM], x: q.x! * MM };
+}
+const ENGINE_RUN = runOf(ENGINE_INPUT);
+/** The piston pin's distance from the crank pivot at the inner and the outer end of its travel, in whole millimetres. */
+export const INNER_MM = Math.round(ENGINE_RUN.xMin! * MM), OUTER_MM = Math.round(ENGINE_RUN.xMax! * MM);
+/** For the 3D scene: the rod and the live pose. This station never shows the stroke, so it passes no stroke gauge. */
+export const MOTION: EngineMotion = { rodMm: ENGINE_ROD_MM, pose: (_crankMm, deg) => poseMm(deg) };
+/** For the still-image view: the flat drawing of the same engine at a crank angle. */
+export function schematicAt(deg: number): SchematicProps {
+  const p = poseMm(deg);
+  return { crankMm: CRANK_MM, rodMm: ENGINE_ROD_MM, a: p.a, b: p.b, xMin: ENGINE_RUN.xMin! * MM, xMax: ENGINE_RUN.xMax! * MM, strokeMm: Math.round(ENGINE_RUN.stroke! * MM) };
+}
+
 // ---- the motion of each joint, from the M04 model ----
-const rodDeg = (deg: number): number => ((queryAt(inputOf(CRANK_MM), deg * DEG) as SliderPose).theta3 ?? 0) / DEG;
-const sliderMm = (deg: number): number => ((queryAt(inputOf(CRANK_MM), deg * DEG) as SliderPose).x ?? 0) * MM;
+const rodDeg = (deg: number): number => ((queryAt(ENGINE_INPUT, deg * DEG) as SliderPose).theta3 ?? 0) / DEG;
+const sliderMm = (deg: number): number => ((queryAt(ENGINE_INPUT, deg * DEG) as SliderPose).x ?? 0) * MM;
 /** How far the two parts of the joint have turned relative to each other, in degrees, since the crank stood at 0 degrees. */
 export function turnOf(id: JointId, deg: number): number {
   if (id === 'crankpin') return deg - rodDeg(deg) + rodDeg(0);

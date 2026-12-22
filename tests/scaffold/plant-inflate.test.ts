@@ -7,8 +7,8 @@ import { InflatingGLTFLoader } from '../../src/shared/plant/stageParts';
 // Castings and light maps are shipped gzipped and inflated in the browser (plan item P1-1). Both ways of inflating must give back the file exactly.
 const exact = (b: Buffer): ArrayBuffer => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 const same = (a: ArrayBuffer, b: Buffer) => Buffer.from(a).equals(b);
-const casting = readFileSync('topics/M04-single-slider-crank-inversions/assets/engine-casting.glb');
-const lightMap = readFileSync('topics/M04-single-slider-crank-inversions/assets/engine-house.hdr');
+const casting = readFileSync('src/shared/plant/engine/assets/engine-casting.glb');
+const lightMap = readFileSync('src/shared/plant/engine/assets/engine-house.hdr');
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('plant assets shipped gzipped', () => {
@@ -75,7 +75,7 @@ describe('a casting that arrives but cannot be read is a load error', () => {
 // A gzipped file handed to three.js's own loaders would fail in a build and work on the dev server (which serves the plain file), so the mistake
 // would be easy to miss. Every casting and light map therefore goes through the inflating loaders, and none is imported as a plain URL.
 describe('every casting and light map goes through the inflating loaders', () => {
-  const sources = ['src/shared/plant', ...readdirSync('topics').filter(d => /^M0\d-/.test(d)).map(d => `topics/${d}`)]
+  const sources = ['src/shared/plant', 'src/shared/plant/engine', ...readdirSync('topics').filter(d => /^M0\d-/.test(d)).map(d => `topics/${d}`)]
     .flatMap(dir => readdirSync(dir).filter(f => /\.tsx?$/.test(f) && !f.endsWith('.d.ts')).map(f => `${dir}/${f}`));
   const text = (file: string) => readFileSync(file, 'utf8');
   it('no .glb or .hdr is imported as a plain URL, and at least one of each is imported gzipped', () => {

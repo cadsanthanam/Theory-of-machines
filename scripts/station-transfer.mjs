@@ -23,7 +23,13 @@ export const baseName = f => f.path.slice('assets/'.length).replace(/-[A-Za-z0-9
 export const sourceName = f => { const name = f.path.slice('assets/'.length); return name.endsWith('.gz') ? name.replace(/-[A-Za-z0-9_-]{8}\.gz$/, '') : name.replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9]+)$/, '$1'); };
 /** True for a light map, as the build ships it ("assets/<name>.hdr-<hash>.gz"). */
 export const isLightMap = f => /\.hdr-[A-Za-z0-9_-]{8}\.gz$/.test(f.path);
-export const isShared = f => baseName(f) === 'studio';
+/**
+ * Source file name of the one plant file that is charged to EVERY station: the shared studio light map (src/shared/plant/assets/studio.hdr), which the
+ * cap figure adds to each station below. This is the only place that says which file that is. isShared reads built files with it, and stationAssets
+ * (scripts/generate-catalogue.mjs) reads source files with it, so the list of a station's own files can never claim what is already added to all.
+ */
+export const EVERY_STATION_ASSET = 'studio.hdr';
+export const isShared = f => sourceName(f) === EVERY_STATION_ASSET;
 const isText = f => /\.(?:js|css)$/.test(f.path);
 /** Bytes the review host sends for one file: gzip size for text, the size on disk for binary files (a casting or a light map is gzipped by the build already). */
 export const servedBytes = f => (isText(f) ? f.gzipBytes : f.bytes);

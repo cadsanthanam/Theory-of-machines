@@ -52,23 +52,15 @@ topics/M08-mechanism-synthesis/Plant.tsx -> src/app/StationNext
 #    To remove: the owner approves the model-owner edge (master Q3) and the manifest and topic SSOT
 #    declare it, or the import goes. Declaring it makes the importer depend on that topic being in the build.
 #    Owner decision.
+#    The M01 line stays, undeclared, after the engine exhibit became shared (see 4): it is the only import of M04
+#    left in M01, and it cannot be declared, because M04 lists M01 as a prerequisite and M01 naming M04 in
+#    modelDependencies would be a dependency cycle, which the registry is right to refuse.
 topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/model
 
-# 4. The M01 station is built from the M04 station: its scene, view, station data, lesson component,
-#    stylesheet and plant assets (14, two of them in M01's tests).
-#    To remove: the owner decides whether M01 gets a station of its own or the engine station becomes
-#    a shared one in the chapter's station register. Owner decision, then M01 reconciliation.
-topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/TrySliderCrank
-topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/assets/engine-house.hdr
-topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/engineView
-topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/lesson.css
-topics/M01-links-joints/Plant.tsx -> topics/M04-single-slider-crank-inversions/station
-topics/M01-links-joints/PlantOverlay.tsx -> topics/M04-single-slider-crank-inversions/engineView
-topics/M01-links-joints/PlantOverlay.tsx -> topics/M04-single-slider-crank-inversions/station
-topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/PlantScene
-topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/assets/engine-house-plate.jpg
-topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/engineView
-topics/M01-links-joints/PlantScene.tsx -> topics/M04-single-slider-crank-inversions/station
-topics/M01-links-joints/station.ts -> topics/M04-single-slider-crank-inversions/station
-topics/M01-links-joints/tests/e2e/plant-drag.spec.ts -> topics/M04-single-slider-crank-inversions/engineView
-topics/M01-links-joints/tests/station.test.ts -> topics/M04-single-slider-crank-inversions/station
+# 4. The M01 station was built from the M04 station: its scene, view, station data, lesson component,
+#    stylesheet and plant assets (14 lines, two of them in M01's tests). None is left.
+#    Removed on 22 December 2026, on the owner's direction of that day to make the engine a shared exhibit (a draft,
+#    preview only): the scene, view, flat drawing, stylesheet and plant assets are in src/shared/plant/engine/, and
+#    each station passes it the poses it takes from the M04 model. The one M01 import of M04 that remains is the
+#    model import under heading 3; it cannot be declared in M01's manifest while M04 lists M01 as a prerequisite
+#    (the registry reports a dependency cycle), so it still waits for the owner.

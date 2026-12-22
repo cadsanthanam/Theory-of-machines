@@ -1,5 +1,5 @@
 // M01 Plant visit: station 1, the assembly line (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
-// The learner picks a joint of the station 4 engine, guesses how its two parts can move relative to each other, turns the crank to watch, and reads the joint type that explains it.
+// The learner picks a joint of the engine exhibit (the engine station 4 shows too; src/shared/plant/engine/), guesses how its two parts can move relative to each other, turns the crank to watch, and reads the joint type that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
@@ -11,21 +11,17 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
-import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from '../M04-single-slider-crank-inversions/assets/engine-house.hdr?gz';
-import { LIGHT } from '../M04-single-slider-crank-inversions/engineView';
-import { runFor, inputOf } from '../M04-single-slider-crank-inversions/station';
-import { Stage } from '../M04-single-slider-crank-inversions/TrySliderCrank';
-import '../M04-single-slider-crank-inversions/lesson.css';
+import type { PlantVisitComponent } from '../../src/shared/plant/contract';
+import { EngineSchematic } from '../../src/shared/plant/engine/EngineSchematic';
+import { ENGINE_SETTING } from '../../src/shared/plant/engine/setting';
+import '../../src/shared/plant/engine/exhibit.css';
 import { JointOverlay } from './PlantOverlay';
 import { jointSession, resetStation } from './plantStore';
-import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, setGuess, toggleRule, turnTo } from './station';
+import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, schematicAt, setGuess, toggleRule, turnTo } from './station';
 import './lesson.css';
 
 const SPEED = 45; // degrees per second, as at station 4
 const loadScene = () => import('./PlantScene');
-// The sun and the light map of the rendered house behind the engine (station 4's assets); they travel with the backdrop.
-const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 
 const Plant: PlantVisitComponent = () => {
   // The joint, the angle and the guesses live in the shared page session, so a rung change or a return visit keeps them.
@@ -42,7 +38,7 @@ const Plant: PlantVisitComponent = () => {
   useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
   const text = outcome(snap), learnedText = learned(snap), pair = pairOf(joint);
-  const poster = <div className="p-3"><Stage x={inputOf(CRANK_MM)} run={runFor(CRANK_MM)} deg={snap.deg} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
+  const poster = <div className="p-3"><EngineSchematic {...schematicAt(snap.deg)} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
     <dl className="engine-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{CRANK_MM} mm</dd></div><div><dt>Rod</dt><dd>{ENGINE_ROD_MM} mm</dd></div><div><dt>Chosen joint is a</dt><dd data-testid="plant-pair">{pair.name.toLowerCase()} pair</dd></div><div><dt>Its freedoms and restraints</dt><dd data-testid="plant-freedoms">{pair.freedoms} and {pair.restraints}</dd></div></dl>
@@ -62,7 +58,7 @@ const Plant: PlantVisitComponent = () => {
   return <section className="try-engine" data-testid="plant-station" aria-label="Assembly line station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Engine: crank, rod and piston, and their joints" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<JointOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Engine: crank, rod and piston, and their joints" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={ENGINE_SETTING} overlay={<JointOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the joint</p>
         <div className="engine-cranks joint-picks" role="group" aria-label="Change the joint">

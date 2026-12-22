@@ -1,9 +1,10 @@
 import { describe,it,expect } from 'vitest';
 import fc from 'fast-check';
-import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs';
+import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync,readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join,dirname } from 'node:path';
 import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED,readManifests,findBoundaryViolations,parseBoundaryBaseline,checkTopicBoundaries,stationAssets,BOUNDARY_BASELINE } from '../../scripts/generate-catalogue.mjs';
+import { EVERY_STATION_ASSET,isShared,sourceName,stationTransfer } from '../../scripts/station-transfer.mjs';
 const source=readFileSync('TOPICS.md','utf8'),cat=parseCatalogue(source);
 const sample=(id,status='draft',extra={})=>{
   const c=cat.find(x=>x.id===id);
@@ -391,5 +392,104 @@ describe('station assets: the borrower is charged whichever way it names the fil
   it('fails, and does not leave a file out silently, when the Plant visit names a module it cannot follow',()=>{
     inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const late=name=>import(name);'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));
     inRepo({...owner,[dir(borrower)+'/Plant.tsx']:'export const all=import.meta.glob("/**/*.jpg");'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*M01/));
+  });
+});
+// A shared exhibit (owner direction of 22 December 2026): the engine of stations 1 and 4 lives in src/shared/plant/engine, so its plant files are no
+// topic's own. A station still pays for every plant file it loads, wherever the file lives. The check named "build check" below is the one in
+// scripts/verify-dist.mjs ("Plant asset claimed by no station"), written out here with the same two functions it uses, because that script needs a build.
+describe('station assets: a shared exhibit is charged to the stations that load it, and to no other',()=>{
+  const plant={plantVisit:{visualizationPolicy:'3d-primary'}},first=sample('M01','draft',plant),fourth=sample('M04','draft',plant),other=sample('M02','draft',plant),bench=sample('K01','draft',plant);
+  const withPlant=m=>manifestSource(m)+'\nexport const loadPlant = () => import("./Plant");',dir=m=>'topics/'+m.directory,exhibit='src/shared/plant/engine';
+  const stations={
+    [dir(first)+'/topic.ts']:withPlant(first),
+    [dir(first)+'/Plant.tsx']:'import { SETTING } from "../../'+exhibit+'/setting";\nconst scene=()=>import("./PlantScene");export { SETTING,scene };',
+    [dir(first)+'/PlantScene.tsx']:'import { Room } from "../../'+exhibit+'/EngineScene";export default Room;',
+    [dir(fourth)+'/topic.ts']:withPlant(fourth),
+    [dir(fourth)+'/Plant.tsx']:'import { SETTING } from "../../'+exhibit+'/setting";\nimport { Room } from "../../'+exhibit+'/EngineScene";export { SETTING,Room };',
+    [dir(fourth)+'/assets/stroke-plate.jpg']:'',
+    [dir(other)+'/topic.ts']:withPlant(other),
+    [dir(other)+'/Plant.tsx']:'import table from "./assets/fixture-table.glb?gz";\nimport { stage } from "../../src/shared/plant/stage";export { table,stage };',
+    [dir(other)+'/assets/fixture-table.glb']:'',
+    [dir(bench)+'/topic.ts']:withPlant(bench),
+    [dir(bench)+'/Plant.tsx']:'import { stage } from "../../src/shared/plant/stage";export default stage;',
+    'src/shared/plant/stage.ts':'import studio from "./assets/'+EVERY_STATION_ASSET+'?gz";export const stage=studio;',
+    ['src/shared/plant/assets/'+EVERY_STATION_ASSET]:'',
+  };
+  const shared={
+    [exhibit+'/EngineScene.tsx']:'import casting from "./assets/engine-casting.glb?gz";\nimport plate from "./assets/engine-plate.jpg?url";\nimport { stage } from "../stage";export const Room=[casting,plate,stage];',
+    [exhibit+'/setting.ts']:'import light from "./assets/engine-house.hdr?gz";export const SETTING=light;',
+    [exhibit+'/assets/engine-casting.glb']:'',[exhibit+'/assets/engine-plate.jpg']:'',[exhibit+'/assets/engine-house.hdr']:'',
+    [exhibit+'/assets/PROVENANCE.md']:'',[exhibit+'/assets/src/engine.py']:'',
+  };
+  const engine=['engine-casting.glb','engine-house.hdr','engine-plate.jpg'];
+  // the build's plant files, as verify-dist.mjs sees them: [path, gzip size]
+  const built=list=>list.map(([path,gzipBytes])=>({path,bytes:gzipBytes,gzipBytes}));
+  const engineBuilt=[['assets/engine-casting.glb-AAAAAAAA.gz',1000],['assets/engine-house.hdr-BBBBBBBB.gz',300],['assets/engine-plate-CCCCCCCC.jpg',70]];
+  const allBuilt=built([...engineBuilt,['assets/'+EVERY_STATION_ASSET+'-DDDDDDDD.gz',20],['assets/fixture-table.glb-EEEEEEEE.gz',4000],['assets/stroke-plate-FFFFFFFF.jpg',5]]);
+  /** The build check of scripts/verify-dist.mjs: the plant files that the transfer script does not charge to every station and that no station's list names. */
+  const unclaimed=(files,lists)=>files.filter(f=>!isShared(f)&&!Object.values(lists).some(names=>names.includes(sourceName(f)))).map(f=>f.path);
+  it('two stations that reach the same shared plant files are both charged for them, and the build check finds every file claimed',()=>{
+    inRepo({...stations,...shared},root=>{
+      const lists=stationAssets(root,readManifests(root));
+      expect(lists).toEqual({K01:[],M01:engine,M02:['fixture-table.glb'],M04:[...engine,'stroke-plate.jpg']});
+      expect(unclaimed(allBuilt,lists)).toEqual([]);
+    });
+  });
+  it('a station is not charged for a shared plant file that only another station reaches',()=>{
+    inRepo({...stations,...shared},root=>{
+      const lists=stationAssets(root,readManifests(root)),{gzipStations}=stationTransfer(allBuilt,lists,10000);
+      for(const name of engine){expect(lists.M02).not.toContain(name);expect(lists.K01).not.toContain(name);}
+      expect(gzipStations.M01).toBe(10000+1000+300+70+20);   // all lazy code, the three engine files once each, the studio map once
+      expect(gzipStations.M04).toBe(10000+1000+300+70+5+20); // the same, and its own plate
+      expect(gzipStations.M02).toBe(10000+4000+20);
+      expect(gzipStations.K01).toBe(10000+20);
+    });
+  });
+  it('the file the transfer script charges to every station is in no station\'s list, so it is counted once',()=>{
+    inRepo({...stations,...shared},root=>{
+      const lists=stationAssets(root,readManifests(root));
+      expect(isShared(allBuilt[3])).toBe(true);
+      for(const names of Object.values(lists))expect(names).not.toContain(EVERY_STATION_ASSET);
+      // every station reaches the studio map (through the shared stage); and had a list named it, the transfer script would still count it once
+      const listed=Object.fromEntries(Object.entries(lists).map(([id,names])=>[id,[...names,EVERY_STATION_ASSET]]));
+      expect(stationTransfer(allBuilt,listed,10000).gzipStations).toEqual(stationTransfer(allBuilt,lists,10000).gzipStations);
+    });
+  });
+  it('a shared plant file that no station reaches is in no list, and the build check still stops on it',()=>{
+    inRepo({...stations,...shared,[exhibit+'/assets/engine-spare.jpg']:'',[exhibit+'/spare.ts']:'import spare from "./assets/engine-spare.jpg?url";export default spare;'},root=>{
+      const lists=stationAssets(root,readManifests(root));
+      for(const names of Object.values(lists))expect(names).not.toContain('engine-spare.jpg');
+      expect(unclaimed([...allBuilt,...built([['assets/engine-spare-GGGGGGGG.jpg',9]])],lists)).toEqual(['assets/engine-spare-GGGGGGGG.jpg']);
+    });
+    // and with no station reaching the exhibit at all, every one of its built files is unclaimed
+    inRepo({...stations,...shared,[dir(first)+'/Plant.tsx']:'export default 1;',[dir(fourth)+'/Plant.tsx']:'export default 4;'},root=>{
+      const lists=stationAssets(root,readManifests(root));
+      expect(lists).toEqual({K01:[],M01:[],M02:['fixture-table.glb'],M04:['stroke-plate.jpg']});
+      expect(unclaimed(allBuilt,lists)).toEqual(engineBuilt.map(([path])=>path));
+    });
+  });
+  it('follows every route inside src/shared too: a wildcard pattern with a base, a root-absolute path, a stylesheet url() and image-set()',()=>{
+    inRepo({...stations,...shared,
+      [exhibit+'/EngineScene.tsx']:'const castings=import.meta.glob("./*.glb",{base:"./assets",query:"?gz"});\nimport "./exhibit.css";\nimport "./plate.pcss";export const Room=castings;',
+      [exhibit+'/exhibit.css']:'.room{background:url(./assets/engine-house.hdr)}',
+      [exhibit+'/plate.pcss']:'.plate{background:image-set("/'+exhibit+'/assets/engine-plate.jpg" 1x)}',
+      [exhibit+'/setting.ts']:'export const SETTING=1;',
+    },root=>{
+      const lists=stationAssets(root,readManifests(root));
+      expect(lists.M01).toEqual(engine);expect(lists.M04).toEqual([...engine,'stroke-plate.jpg']);expect(lists.M02).toEqual(['fixture-table.glb']);
+    });
+    // a topic file may also name a shared plant file itself, by a pattern or a root-absolute path
+    inRepo({...stations,...shared,
+      [dir(other)+'/Plant.tsx']:'const all=import.meta.glob("../../'+exhibit+'/assets/engine-*.glb",{query:"?gz"});\nimport plate from "/'+exhibit+'/assets/engine-plate.jpg?url";export { all,plate };',
+    },root=>expect(stationAssets(root,readManifests(root)).M02).toEqual(['engine-casting.glb','engine-plate.jpg','fixture-table.glb']));
+    inRepo({...stations,...shared,[exhibit+'/EngineScene.tsx']:'export const late=name=>import(name);'},root=>expect(()=>stationAssets(root,readManifests(root))).toThrow(/Cannot follow[^]*EngineScene/));
+  });
+  it('this repository: stations 1 and 4 are charged the same engine files, and every plant file under src/shared is charged to someone',()=>{
+    const lists=stationAssets('.',readManifests('.')),files=readdirSync('src/shared',{recursive:true,withFileTypes:true}).filter(e=>e.isFile()&&/\.(?:jpg|glb|hdr)$/.test(e.name)).map(e=>e.name);
+    expect(lists.M01).toEqual(['engine-casting-base.jpg','engine-casting-orm.jpg','engine-casting.glb','engine-house-plate.jpg','engine-house.hdr']);
+    expect(lists.M04).toEqual(lists.M01);
+    expect(files).toContain(EVERY_STATION_ASSET);
+    for(const name of files)expect(name===EVERY_STATION_ASSET||Object.values(lists).some(names=>names.includes(name)),name).toBe(true);
+    for(const [id,names] of Object.entries(lists))if(id!=='M01'&&id!=='M04')for(const name of lists.M01)expect(names,id).not.toContain(name);
   });
 });
