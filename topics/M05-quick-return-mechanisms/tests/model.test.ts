@@ -99,7 +99,7 @@ describe('M05 input validation and inverse design', () => {
     expect(said({ r: 0.41 })).toBe('The crank radius must be between 0 and 400 mm.');
     expect(said({ L: 0.31 })).toBe('The lever length must be between 20 and 300 mm.');
     expect(said({ rodLength: 1 })).toBe('The rod length must be between 22 and 900 mm.');
-    expect(said({ omega: 0.5 })).toMatch(/^The crank speed must be between [\d.]+ and [\d.]+ rad\/s, which is 10 to 120 rev\/min\.$/);
+    expect(said({ omega: 0.5 })).toBe('The crank speed must be between 1.05 and 12.6 rad/s, which is 10 to 120 rev/min.');
     expect(said({ r: 0.18 })).toBe('The crank radius must be zero, or between 1 and 80 percent of the distance between the fixed pivots.');
     expect(said({ rodLength: 0.19 })).toBe('The rod must be between 1.1 and 3 times as long as the lever.');
     expect(said({ L: NaN })).toBe('The lever length must be a number.');

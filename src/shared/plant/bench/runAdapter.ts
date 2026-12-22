@@ -95,6 +95,12 @@ export const wholeRange = (c: Coordinate, periodic: boolean): Outcome<SweepDomai
   diagnostics: [],
 });
 
+/** The same, with the model's own answer for the whole mechanism beside the range. */
+export const wholeRangeWith = <R>(c: Coordinate, periodic: boolean, results: R): Outcome<SweepDomain & { readonly results: R }> => {
+  const range = wholeRange(c, periodic);
+  return { status: 'valid', data: { ...(range.data as SweepDomain), results }, diagnostics: range.diagnostics };
+};
+
 /** The reachable intervals and events that the owner of the positions (M03) reports, repackaged. */
 export function rangeFromPositions(
   c: Coordinate,
@@ -125,18 +131,26 @@ export function rangeFromPositions(
   };
 }
 
-interface Definition<P extends Parameters, O> {
+interface Identity<P, O> {
   readonly topicId: string;
   readonly modelId: string;
   readonly modelVersion: string;
   readonly conventionId: string;
-  readonly parameters: { readonly [K in keyof P]: ParameterField };
   readonly solver: Readonly<Record<string, Setting>>;
   /** Recorded with the solver settings, so a changed upstream model cannot keep an old run ID. */
   readonly upstream: Upstream;
+  readonly solve: (p: P) => Outcome<O>;
+}
+interface Definition<P extends Parameters, O> extends Identity<P, O> {
+  readonly parameters: { readonly [K in keyof P]: ParameterField };
   /** The model's own reason to refuse these finite numbers, or null. */
   readonly refuse: (p: P) => string | null;
-  readonly solve: (p: P) => Outcome<O>;
+}
+/** For a model whose input is not a flat list of numbers (the joints of a mechanism, or lengths kept in cyclic order). */
+interface StructuredDefinition<P, O> extends Identity<P, O> {
+  readonly parameters: { readonly [K in keyof P]: Field };
+  /** The model's strict check of plain JSON values: the parameters as they are to be recorded, or its diagnostics. */
+  readonly read: (raw: unknown) => { ok: true; value: P } | { ok: false; diagnostics: Diagnostic[] };
 }
 interface Sweep<P, Q> {
   readonly coordinate: Coordinate;
@@ -149,26 +163,27 @@ const refusal = (status: Failure, code: string, message: string, fields: string[
 
 export type BenchRun = Run<Parameters, unknown>;
 /** What the bench export needs from a topic: units for the headers and one captured run of the case on screen. */
-export interface RunSource {
+export interface RunSource<R = BenchRun> {
   readonly parameters: Readonly<Record<string, Field>>;
   readonly solver: Readonly<Record<string, Setting>>;
   /** Null for a static model, which has no coordinate to sweep. */
   readonly coordinate: Coordinate | null;
-  readonly capture: () => Promise<BenchRun>;
+  readonly capture: () => Promise<R>;
 }
 
+/** Finite JSON values only, as an independent frozen copy. */
+function plainJson(raw: unknown): unknown {
+  try {
+    return immutableJson(raw);
+  } catch {
+    throw refusal('invalid-input', 'not-finite-json', 'Every input must be a finite number.', ['parametersSI']);
+  }
+}
 function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
   const keys = Object.keys(d.parameters),
-    solver = { ...d.solver, ...upstreamSettings(d.upstream) },
-    lengths = keys.filter((k) => (d.parameters as Record<string, ParameterField>)[k]!.inMillimetres),
-    solverConfig = Object.fromEntries(Object.entries(solver).map(([k, s]) => [k, s.value]));
-  function parametersOf(raw: unknown): P {
-    let p: unknown;
-    try {
-      p = immutableJson(raw);
-    } catch {
-      throw refusal('invalid-input', 'not-finite-json', 'Every input must be a finite number.', ['parametersSI']);
-    }
+    lengths = keys.filter((k) => (d.parameters as Record<string, ParameterField>)[k]!.inMillimetres);
+  return adapterCore<P, O>(d, d.parameters, (raw) => {
+    let p = plainJson(raw);
     if (!exact(p, keys)) throw refusal('invalid-input', 'input-names', 'An input is missing or is not known to this model.', ['parametersSI']);
     const wrong = keys.filter((k) => typeof (p as Record<string, unknown>)[k] !== 'number');
     if (wrong.length) throw refusal('invalid-input', 'not-a-number', 'Every input must be a finite number.', wrong);
@@ -176,7 +191,19 @@ function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
     const reason = d.refuse(p as unknown as P);
     if (reason !== null) throw refusal('invalid-input', 'outside-model-range', reason, ['parametersSI']);
     return p as unknown as P;
-  }
+  });
+}
+function structuredBase<P, O>(d: StructuredDefinition<P, O>) {
+  return adapterCore<P, O>(d, d.parameters, (raw) => {
+    const read = d.read(plainJson(raw));
+    if (!read.ok) throw new RunRefusal('invalid-input', read.diagnostics);
+    return immutableJson(read.value);
+  });
+}
+/** Identity, version and settings checks, refusals and hashing, the same for every adapter. `parametersOf` refuses with a RunRefusal. */
+function adapterCore<P, O>(d: Identity<P, O>, parameters: Readonly<Record<string, Field>>, parametersOf: (raw: unknown) => P) {
+  const solver = { ...d.solver, ...upstreamSettings(d.upstream) },
+    solverConfig = Object.fromEntries(Object.entries(solver).map(([k, s]) => [k, s.value]));
   function validateSnapshot(raw: unknown): Snapshot<P> {
     if (!exact(raw, SNAPSHOT_KEYS)) throw refusal('unsupported', 'snapshot-shape', 'This is not a run of this model.', ['input']);
     const other = (['topicId', 'modelId', 'modelVersion', 'conventionId'] as const).filter((k) => raw[k] !== d[k]);
@@ -227,8 +254,8 @@ function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
     failed,
     run,
     snapshot: (parametersSI: P) => snapshotOf(parametersOf(parametersSI)),
-    source: (parametersSI: P, coordinate: Coordinate | null): RunSource => ({
-      parameters: d.parameters,
+    source: (parametersSI: P, coordinate: Coordinate | null): RunSource<Run<P, O>> => ({
+      parameters,
       solver,
       coordinate,
       capture: () => run(parametersSI),
@@ -236,8 +263,8 @@ function adapterBase<P extends Parameters, O>(d: Definition<P, O>) {
   };
 }
 
-export function defineStaticRun<P extends Parameters, O>(d: Definition<P, O>) {
-  const base = adapterBase(d);
+type Base<P, O> = ReturnType<typeof adapterCore<P, O>>;
+function staticAdapter<P, O>(base: Base<P, O>) {
   const model: Extract<Model<P, O, never>, { kind: 'static' }> = { kind: 'static', ...base.model };
   return {
     model,
@@ -248,9 +275,8 @@ export function defineStaticRun<P extends Parameters, O>(d: Definition<P, O>) {
   };
 }
 
-export function defineSweptRun<P extends Parameters, O, Q>(d: Definition<P, O> & Sweep<P, Q>) {
-  const base = adapterBase(d),
-    { coordinate } = d;
+function sweptAdapter<P, O, Q>(base: Base<P, O>, d: Sweep<P, Q>) {
+  const { coordinate } = d;
   const model: Extract<Model<P, O, Q>, { kind: 'swept' }> = {
     kind: 'swept',
     ...base.model,
@@ -285,3 +311,8 @@ export function defineSweptRun<P extends Parameters, O, Q>(d: Definition<P, O> &
     source: (p: P) => base.source(p, coordinate),
   };
 }
+
+export const defineStaticRun = <P extends Parameters, O>(d: Definition<P, O>) => staticAdapter(adapterBase(d));
+export const defineSweptRun = <P extends Parameters, O, Q>(d: Definition<P, O> & Sweep<P, Q>) => sweptAdapter(adapterBase(d), d);
+export const defineStructuredStaticRun = <P, O>(d: StructuredDefinition<P, O>) => staticAdapter(structuredBase(d));
+export const defineStructuredSweptRun = <P, O, Q>(d: StructuredDefinition<P, O> & Sweep<P, Q>) => sweptAdapter(structuredBase(d), d);
