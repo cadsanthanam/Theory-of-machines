@@ -68,6 +68,7 @@ it('writes a BOM-marked CSV with units in headers, validity, full precision, quo
   expect(rows[7]!.endsWith(`"'@cell",${mid(3)},${tail(`K99-bench-case-2-${id}.json`)}`)).toBe(true);
   expect(rows[9]!.endsWith(`"Slider ""B"" · 0.50 m/s",${mid(4)},${tail(`K99-bench-case-2-${id}.json`)}`)).toBe(true);
   expect(csv).not.toContain('\\"');
+  expect(BENCH_EXPORT_SCHEMA).toBe(4);
 });
 
 it('marks non-finite values and failed positions invalid with a reason, never a silent null or NaN',()=>{

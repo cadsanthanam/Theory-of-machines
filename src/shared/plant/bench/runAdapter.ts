@@ -38,7 +38,8 @@ export class RunRefusal extends Error {
 
 /**
  * The millimetre number a model takes for a length recorded in metres: the one that gives back exactly these metres when
- * the model divides by 1000, so 0.07 m is 70 mm and not 70.00000000000001 mm.
+ * the model divides by 1000, so 0.0637 m is 63.7 mm and not the neighbouring number
+ * that 0.0637 * 1000 gives.
  */
 export function millimetres(metres: number): number {
   const product = metres * 1000;

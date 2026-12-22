@@ -31,8 +31,9 @@ describe('K01 run outputs equal the direct model call exactly', () => {
       }
     }
   });
-  it('every whole millimetre from 10 to 300 reaches the model as that whole number', () => {
-    for (let mm = 10; mm <= 300; mm++) expect(millimetres(mm / 1000)).toBe(mm);
+  it('every tenth of a millimetre from 10 to 300 reaches the model as that number', () => {
+    expect(0.0637 * 1000).not.toBe(63.7);
+    for (let i = 100; i <= 3000; i++) expect(millimetres(i / 10 / 1000)).toBe(i / 10);
   });
 });
 
