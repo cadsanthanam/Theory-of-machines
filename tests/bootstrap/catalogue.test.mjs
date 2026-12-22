@@ -1,10 +1,13 @@
-import { describe,it,expect } from 'vitest';
+import { describe,it,expect,vi } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync,readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join,dirname } from 'node:path';
 import { parseCatalogue,parseManifest,selectRegistry,generate,checkSharedBoundaries,REVIEW_AUTHORIZED,readManifests,findBoundaryViolations,parseBoundaryBaseline,checkTopicBoundaries,stationAssets,BOUNDARY_BASELINE } from '../../scripts/generate-catalogue.mjs';
 import { EVERY_STATION_ASSET,isShared,sourceName,stationTransfer } from '../../scripts/station-transfer.mjs';
+// These tests read the whole repository or load large modules. On a machine busy with other work they have
+// overrun the default 5 s limit and passed on a re-run, so the limit here is 30 s. It bounds a hang; it is not a speed check.
+vi.setConfig({testTimeout:30_000});
 const source=readFileSync('TOPICS.md','utf8'),cat=parseCatalogue(source);
 const sample=(id,status='draft',extra={})=>{
   const c=cat.find(x=>x.id===id);

@@ -5,6 +5,9 @@ import type { ComponentType,ReactNode } from 'react';
 import { Link,MemoryRouter } from 'react-router-dom';
 import { App } from '../../src/app/App';
 import { topicRegistry } from '../../src/topic-registry';
+// These tests read the whole repository or load large modules. On a machine busy with other work they have
+// overrun the default 5 s limit and passed on a re-run, so the limit here is 30 s. It bounds a hang; it is not a speed check.
+vi.setConfig({testTimeout:30_000});
 const build={commit:'a'.repeat(40),buildId:'b'.repeat(64),lockSha256:'c'.repeat(64),catalogueSha256:'d'.repeat(64),mode:'production'} as const;
 beforeEach(()=>{
   localStorage.clear();

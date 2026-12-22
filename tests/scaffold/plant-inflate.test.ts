@@ -3,6 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { fetchInflated, inflate, isGzip } from '../../src/shared/plant/inflate';
 import { InflatingGLTFLoader } from '../../src/shared/plant/stageParts';
+// These tests read the whole repository or load large modules. On a machine busy with other work they have
+// overrun the default 5 s limit and passed on a re-run, so the limit here is 30 s. It bounds a hang; it is not a speed check.
+vi.setConfig({testTimeout:30_000});
 
 // Castings and light maps are shipped gzipped and inflated in the browser (plan item P1-1). Both ways of inflating must give back the file exactly.
 const exact = (b: Buffer): ArrayBuffer => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
