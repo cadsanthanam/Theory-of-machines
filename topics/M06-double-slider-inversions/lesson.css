@@ -35,7 +35,7 @@
 .try-drive .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-drive .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-drive .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -45,7 +45,7 @@
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-drive .plant-panel-bar,.try-drive .plant-reopen{display:none}
 .drive-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:drive/inline-size}
