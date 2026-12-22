@@ -346,6 +346,20 @@ def least_case(tag, mu, theta, m, v, Pd, groove=None, Tmax=None):
     return T2, T1, T0
 
 
+def budget_case(tag, mu, theta, m, v, Pd, Tmax, groove=None):
+    """The initial tensions at which a load holds without the tight side passing the limit."""
+    me = mu_eff(mu, groove)
+    T2, T1, lo = a_least(me, theta, m, v, Pd)
+    hi = Tmax - Pd / v / 2
+    # route B: bisection on the state of the load at T0, and on the tight side at T0
+    R = a_ratio(me, theta)
+    loB = bisect(lambda T0: a_slip_power(me, theta, m, v, T0)[0] - Pd, m * v * v, 10 * Tmax + Pd / v)
+    agree("least initial tension for a load: A / bisection on the slip power (B)", tag, lo, loB)
+    P("  [%s] load %s W at %s m/s, limit %s N: holds for initial tensions from %s N (bisection %s) to %s N: %s"
+      % (tag, F(Pd), F(v), F(Tmax), F(lo), F(loB), F(hi), "feasible" if lo <= hi * (1 + 1e-12) else "no initial tension works"))
+    return lo, hi
+
+
 def check_chapter(lines, rows):
     bad = 0
     for ln, fmt, val in rows:
@@ -375,6 +389,13 @@ if __name__ == "__main__":
       % (F(TH), F(a_ratio(0.3, TH)), F(THL), F(a_ratio(0.3, THL))))
     P("    the driver (small pulley, smaller wrap) reaches its limit first; it governs")
     crs = limit_case("preset crossed (F05 P002 wraps)", 0.30, THX, 0.35, V, 900.0)
+    VC = 9.66039740978861  # F05's belt speed on the centre line of the 5 mm belt
+    P("  preset at F05's centre-line speed %s m/s: centrifugal tension %s N, power at the limit %s W"
+      % (F(VC), F(0.35 * VC * VC), F(a_power_at(0.3, TH, 0.35, VC, 900.0))))
+    P("  the feasible budget of the preset (tension limit 900 N, 9.42 m/s):")
+    budget_case("budget 3000 W", 0.30, TH, 0.35, V, 3000.0, 900.0)
+    budget_case("budget at the limit power", 0.30, TH, 0.35, V, pre["P"], 900.0)
+    budget_case("budget 5000 W", 0.30, TH, 0.35, V, 5000.0, 900.0)
 
     head("2. EXPERIMENT (SSOT 3.3)")
     P("  A001 Follow the tension round the wrap: preset at its limit, tension at angle psi from the slack side")
@@ -416,6 +437,7 @@ if __name__ == "__main__":
     slip_case("P005 (c) crossed, T0 400", 0.30, THX, 0.35, V, 400.0)
     P("  F06-P006 (practice, new): mu 0.35, wrap 170 deg, 0.25 kg/m, 12 m/s, T0 500 N, load 2.5 kW; limit 800 N")
     load_case("P006 (a)", 0.35, 170 * DEG, 0.25, 12.0, 500.0, 2500.0, Tmax=800.0)
+    budget_case("P006 (a) budget", 0.35, 170 * DEG, 0.25, 12.0, 2500.0, 800.0)
     slip_case("P006 (b)", 0.35, 170 * DEG, 0.25, 12.0, 500.0)
     speed_case("P006 (c)", 0.35, 170 * DEG, 0.25, 800.0)
 
@@ -430,6 +452,7 @@ if __name__ == "__main__":
     P("    slip: wrap in degrees, e^(0.25 x 158) = %s" % F(math.exp(0.25 * 158)))
     q3 = limit_case("P103", 0.25, 170 * DEG, 0.40, 15.0, 1000.0)
     least_case("P104", 0.30, 165 * DEG, 0.30, 12.0, 12000.0, Tmax=1500.0)
+    budget_case("P104 two belts, 6000 W each", 0.30, 165 * DEG, 0.30, 12.0, 6000.0, 1500.0)
     P("    one belt at the limit: %s W" % F(a_power_at(0.3, 165 * DEG, 0.3, 12.0, 1500.0)))
     p0 = a_power_at(0.3, 165 * DEG, 0.0, 12.0, 1500.0)
     P("    slips: centrifugal tension left out, one belt %s W, belts %s -> %d; rounded down %d"
