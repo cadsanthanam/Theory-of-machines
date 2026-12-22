@@ -90,15 +90,24 @@ describe('Solved problems', () => {
     expect(box.queryByRole('list', { name: '' })).toBeNull();
     expect(box.queryByText(steps[0]!)).toBeNull();
     expect(box.queryByTestId('fb-answer-list')).toBeNull();
+    expect(box.getByTestId('fb-step').hasAttribute('aria-disabled')).toBe(false);
     fireEvent.click(box.getByTestId('fb-step'));
     expect(box.getByText(steps[0]!)).toBeTruthy();
     expect(box.queryByText(steps[1]!)).toBeNull();
     for (let i = 1; i < steps.length; i++) fireEvent.click(box.getByTestId('fb-step'));
     for (const s of steps) expect(box.getByText(s)).toBeTruthy();
-    expect((box.getByTestId('fb-step') as HTMLButtonElement).disabled).toBe(true);
-    expect(box.getByTestId('fb-step').textContent).toBe('All steps shown');
+    // At the end the button says so and does nothing more, but it is not disabled: it keeps the keyboard focus it has.
+    const step = box.getByTestId('fb-step') as HTMLButtonElement;
+    step.focus();
+    expect(step.textContent).toBe('All steps shown');
+    expect(step.getAttribute('aria-disabled')).toBe('true');
+    expect(step.disabled).toBe(false);
+    fireEvent.click(step);
+    expect(box.getAllByRole('listitem').filter(li => li.closest('.fb-steps'))).toHaveLength(steps.length);
+    expect(document.activeElement).toBe(step);
     const show = box.getByTestId('fb-answers');
     expect(show.getAttribute('aria-expanded')).toBe('false');
+    expect(show.hasAttribute('aria-controls')).toBe(false); // nothing to point at while the answers are not on the page
     fireEvent.click(show);
     const answers = box.getByTestId('fb-answer-list').textContent!;
     for (const f of w.fields) expect(answers).toContain(printAnswer(f));
@@ -110,6 +119,7 @@ describe('Solved problems', () => {
     fireEvent.click(show);
     expect(box.queryByTestId('fb-answer-list')).toBeNull();
     expect(show.getAttribute('aria-expanded')).toBe('false');
+    expect(show.hasAttribute('aria-controls')).toBe(false);
     expect(show.textContent).toBe('Show the answers');
   });
 
@@ -136,6 +146,14 @@ describe('Solved problems', () => {
     fireEvent.click(box.getByTestId('fb-check'));
     expect(result()).toBe(`Right. ${p.explanation}`);
     expect(AD.getAttribute('aria-invalid')).toBeNull();
+    // A space typed after a marked answer is not a new answer: the marks and the message stay. A changed digit clears them.
+    type(AD, '130 '); type(mu, ' 91.8');
+    expect(result()).toBe(`Right. ${p.explanation}`);
+    expect(box.getAllByTestId('fb-mark').map(m => m.textContent)).toEqual(['right', 'right']);
+    expect(AD.value).toBe('130 ');
+    type(AD, '131 ');
+    expect(result()).toBe('');
+    expect(box.queryAllByTestId('fb-mark')).toHaveLength(0);
   });
 
   it('a hint is shown on request and does not contain a marked answer', () => {
@@ -145,6 +163,7 @@ describe('Solved problems', () => {
       expect(box.queryByTestId('fb-hint')).toBeNull();
       const button = box.getByTestId('fb-hint-button');
       expect(button.getAttribute('aria-expanded')).toBe('false');
+      expect(button.hasAttribute('aria-controls')).toBe(false);
       fireEvent.click(button);
       expect(box.getByTestId('fb-hint').textContent).toBe(p.hint);
       expect(button.getAttribute('aria-expanded')).toBe('true');
@@ -153,6 +172,7 @@ describe('Solved problems', () => {
       fireEvent.click(button);
       expect(box.queryByTestId('fb-hint')).toBeNull();
       expect(button.getAttribute('aria-expanded')).toBe('false');
+      expect(button.hasAttribute('aria-controls')).toBe(false);
     }
   });
 
@@ -179,7 +199,20 @@ describe('Assessment', () => {
     expect(screen.queryByTestId('fb-step')).toBeNull();
     expect(screen.queryByTestId('fb-answers')).toBeNull();
     expect(screen.queryByTestId('fb-solution')).toBeNull();
-    expect((screen.getByRole('button', { name: 'Previous question' }) as HTMLButtonElement).disabled).toBe(true);
+    // At either end the button that has nowhere to go says so and does nothing, and stays focusable.
+    const previous = screen.getByRole('button', { name: 'Previous question' }) as HTMLButtonElement, next = screen.getByRole('button', { name: 'Next question' }) as HTMLButtonElement;
+    expect(previous.getAttribute('aria-disabled')).toBe('true');
+    expect(previous.disabled).toBe(false);
+    expect(next.hasAttribute('aria-disabled')).toBe(false);
+    fireEvent.click(previous);
+    expect(screen.getByRole('heading', { name: 'Question 1 of 8' })).toBeTruthy();
+    next.focus();
+    for (let i = 0; i < 9; i++) fireEvent.click(next);
+    expect(screen.getByRole('heading', { name: 'Question 8 of 8' })).toBeTruthy();
+    expect(next.getAttribute('aria-disabled')).toBe('true');
+    expect(next.disabled).toBe(false);
+    expect(document.activeElement).toBe(next);
+    expect(previous.hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('a right answer is counted against its outcome, kept when another question is opened, and withdrawn when the answer is changed', () => {
@@ -192,7 +225,9 @@ describe('Assessment', () => {
     fireEvent.click(box().getByTestId('fb-check'));
     expect(box().getByTestId('fb-result').textContent).toContain('Not yet.');
     expect(count()).toBe('0 of 8 questions right');
-    // The wrong choice is marked on its group: named by its question, described by the mark, and flagged invalid. Each radio fills its row.
+    // The wrong choice is marked on its group: named by its question, described by the mark, and flagged invalid.
+    // Each radio sits in a label of class fb-option: that is only the structure the stylesheet relies on to stretch the radio over its row.
+    // It is not a size check (jsdom has no layout); the 44 px rule is checked in a browser by tests/scaffold/e2e/accessibility-sweep.spec.ts.
     const group = box().getByRole('radiogroup', { name: 'Can the four links close into a loop?' });
     expect(group.getAttribute('aria-invalid')).toBe('true');
     expect(document.getElementById(group.getAttribute('aria-describedby')!)!.textContent).toBe('check this one');
@@ -210,9 +245,30 @@ describe('Assessment', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Previous question' }));
     expect((box().getByRole('textbox') as HTMLInputElement).value).toBe('130');
     expect(box().getByTestId('fb-result').textContent).toContain('Right.');
+    // A space after the answer keeps the credit; a different number withdraws it.
+    type(box().getByRole('textbox'), '130 ');
+    expect(count()).toBe('1 of 8 questions right');
+    expect(screen.getByRole('button', { name: 'Question 3, right' })).toBeTruthy();
     type(box().getByRole('textbox'), '131');
     expect(count()).toBe('0 of 8 questions right');
     expect(screen.getByRole('button', { name: 'Question 3' })).toBeTruthy();
+  });
+
+  it('after a visit to another section the Assessment is on the same question, with its draft (master U8)', () => {
+    const first = open('assessment');
+    fireEvent.click(screen.getByRole('button', { name: 'Question 5' }));
+    const q = questions[4]!;
+    fireEvent.click(card(q.id).getAllByRole('radio')[1]!);
+    first.unmount();
+    open('experiment'); cleanup(); // the learner goes to try it in the Experiment and comes back
+    open('assessment');
+    expect(screen.getByRole('heading', { name: 'Question 5 of 8' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Question 5' }).getAttribute('aria-current')).toBe('step');
+    expect((card(q.id).getAllByRole('radio')[1] as HTMLInputElement).checked).toBe(true);
+    cleanup();
+    resetWrittenSession(); // a fresh page session starts at the first question
+    open('assessment');
+    expect(screen.getByRole('heading', { name: 'Question 1 of 8' })).toBeTruthy();
   });
 
   it('every question can be answered right from its own printed answers', () => {

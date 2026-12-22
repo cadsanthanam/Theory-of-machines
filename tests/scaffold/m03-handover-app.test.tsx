@@ -5,7 +5,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/app/App';
-import { STATION_SUB } from '../../topics/M03-four-bar/experimentCase';
+import { stationExperimentPath } from '../../topics/M03-four-bar/experimentCase';
 import { FRAME_MM } from '../../topics/M03-four-bar/station';
 
 const preview = process.env.TOMM_BUILD_MODE === 'preview';
@@ -17,7 +17,8 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); window.location.hash = ''; });
 
-const EXPERIMENT = '/lab/M03/experiment', FROM_STATION = `${EXPERIMENT}?sub=${STATION_SUB}`;
+// The hand-over address is whatever the station links to (master U1 case envelope); this test needs no knowledge of its format.
+const EXPERIMENT = '/lab/M03/experiment', FROM_STATION = stationExperimentPath();
 const ON_60 = 'Fixed link: 60 mm', ON_FRAME = `Fixed link: ${FRAME_MM} mm`;
 
 // The lesson registry is empty in a production-mode run: there the same addresses must show the placeholder and no bench, and nothing is skipped
