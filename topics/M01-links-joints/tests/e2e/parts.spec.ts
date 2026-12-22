@@ -59,10 +59,21 @@ test('M01 a bolted joint does not move: the button says so, Play stays off, and 
  await expect(page.getByLabel('Joint type')).toHaveValue('F');
  await expect(page.locator('.try-instruction')).toHaveText('Press the button and try to move the upper plate.');
  await expect(page.getByRole('slider')).toHaveCount(0);
- const drawn=()=>page.locator('.joint-stage g').first().innerHTML(),before=await drawn();
- await page.getByRole('button',{name:'Try to move it'}).click();
- await expect(page.getByTestId('observation')).toHaveText('No motion is free here: the bolts hold the two plates together as one link.');
- expect(await drawn()).toBe(before);
+ const stage=page.locator('.joint-stage');
+ // The stage is first drawn at a starting size and drawn again once the browser has measured it. The picture is settled when its own size is the size on screen (inside the 1 px border).
+ const unsettled=()=>stage.evaluate(e=>{const r=e.getBoundingClientRect(),[,,w,h]=e.getAttribute('viewBox')!.split(' ').map(Number);return Math.max(Math.abs(r.width-2-w!),Math.abs(r.height-2-h!));});
+ // The drawn plates, and the place and size of the stage on the page: neither may change.
+ const drawn=()=>stage.evaluate(e=>{const r=e.getBoundingClientRect();return {plates:e.querySelector('g')!.innerHTML,box:[r.x+scrollX,r.y+scrollY,r.width,r.height].map(n=>Math.round(n*10)/10)};});
+ for(const size of [page.viewportSize()!,{width:320,height:640}]){
+  await page.setViewportSize(size);await page.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(page.getByTestId('observation')).toHaveText('');
+  await expect(stage.locator('g').first().locator('path')).not.toHaveCount(0);
+  await expect.poll(unsettled).toBeLessThan(.5);
+  const before=await drawn();
+  await page.getByRole('button',{name:'Try to move it'}).click();
+  await expect(page.getByTestId('observation')).toHaveText('No motion is free here: the bolts hold the two plates together as one link.');
+  expect(await drawn(),size.width+' px wide').toEqual(before);
+ }
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeDisabled();
  await page.getByText('More',{exact:true}).click();
  await expect(page.locator('.try-more-body .position-table').first()).toContainText('Freedoms0');await expect(page.locator('.try-more-body .position-table').first()).toContainText('Restraints6');
