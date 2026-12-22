@@ -1,29 +1,464 @@
 # D06 — Intermittent machines
 
-Revision 0.1-authoring | Status: draft (substantive T1 starter, incomplete) | Master v0.9 approval commit 9d1650b89e953338ab0683c961940ea8b42be85e | Reviewer pending
+Revision 0.2 | 22 December 2026 | Status: **draft (Phase A of `docs/PARALLEL_AUTHORING.md`: the topic specification, written to the topic template from the chapter plan draft 0.1; not reviewed, not approved, authorises no code)** | Master: root `SSOT.md` revision 0.11 (16 December 2026) at baseline commit `8a9f556`; no chapter SSOT exists for this family, the chapter plan `chapters/CH06-dynamics/MASTER_PLAN.md` (draft 0.1, D01 to D06, non-normative) is the companion; the upstream drafts are D02 (`topics/D02-turning-moment-energy/SSOT.md`, revision 0.2, commit `f9bfdb7`) and D03 (`topics/D03-flywheel-sizing-speed/SSOT.md`, revision 0.2, commit `3b31f0e`) | Reviewer: pending
 
-Sole topic SSOT candidate. These scope, equations and check cases are proposals, not verified/approved authority. Expand in place following [template](../TOPIC_TEMPLATE.md) and [protocol](../../docs/PARALLEL_AUTHORING.md).
+Sole topic SSOT for D06. It replaces the starter (revision 0.1-authoring). Master clauses are referred to by ID and not copied. Chapter plan rules (DR1 to DR12) and decisions (DD-1 to DD-12, FD-1 to FD-14) are proposals of a non-normative plan; this file applies them as working decisions (section 7), not as approved rules. Every number in this file is `[Derived]`: it was computed by `chapters/CH06-dynamics/reference/ch06_reference.py` (output cited as **ch:L*n***, line *n* of `ch06_reference_output.txt`) or by the topic-local script `reference/d06_reference.py` (output cited as **d06:L*n***, line *n* of `reference/d06_reference_output.txt`). The two scripts share no code; the second recomputes every chapter value it uses and checks that it prints the same digits: 86 of 86 (d06:L304). Tags: `[Memory]` a teaching statement recalled by the author, needing faculty review; `[New]` wording or a value proposed here; `[Derived]` computed; `[Repo]` taken from a repository file. Plan sections are cited as "plan 6.6" and so on; the upstream drafts as "D02 2.2", "D03 2.4.8" and so on.
 
-## 1. Scope and source intake
-Catalogue source/priority N/R2 is provisional. Proposed prerequisites: D02,D03; exact API edges require review. Driving task: Size flywheel from specified duty cycle. Proposed interaction: Punch/rivet/press torque or work pulses, recharge and inertia. Derive 2–4 observable objectives, application, prerequisite refresher, misconception and transfer. Stable IDs D06-A001… and D06-P001…. Source intake BLOCKED: inspect exact original notes and figures/answers, record independent answer disposition and rights; no originals in public Git. Syllabus pending.
+## 1. Learning scope and sources
 
-## 2. Scientific model
-Proposed ownership: Own work pulse/load schedule, consume energy/flywheel. Candidate core: Integrate drive minus load; require cycle balance. Critical boundaries: Time versus angle, negative stored energy, boundaries. Derive in named SI frames with sign conventions. Complete per-mode input/output tables, default/step/ranges, valid domains and cross-field constraints, branches, invalid/singular/event recovery, bounded method, sampling and tolerances. Exact vs approximate explicitly distinguished. No duplicate upstream solver or renderer science.
+### 1.1 Identity, prerequisites and dependencies
 
-## 3. Six-section learning design
-Introduction: authentic application and driving task above.
-Concepts: definitions, annotated figures, signed derivation, misconceptions including Time versus angle, negative stored energy, boundaries.
-Experiment: Punch/rivet/press torque or work pulses, recharge and inertia; prediction, exact preset and action, observed relation, explanation and transfer.
-Solve: worked example and independently verified unseen practice per distinct method, complete signed stepwise solutions.
-Assessment: Size flywheel from specified duty cycle; unseen questions for every objective, exact answer rules and feedback.
-Summary: conditions, formulas, limitations and next topic.
-Complete actual content and objective→activity→assessment→fixture mapping during T1; not a finished lesson. Reference versioned draft/content.md after authoring.
+| Item | Content |
+|---|---|
+| Topic | D06 Intermittent machines; family Dynamics and vibrations, engine-dynamics part (master A3). Chapter number and name wait on DD-1; no display number is used here |
+| Prerequisites | D02 (turning moment and energy) and D03 (flywheel sizing and speed), as in the starter and plan 6.6 heading 4. Both are **model** prerequisites: D06 builds the load schedule of the machine on the flywheel shaft and passes it to D02 for the energy accounting, and to D03 for the flywheel's size, speeds and stall (2.3). It re-derives neither. No other edge is proposed; D06 needs nothing from D01, D04 or D05 |
+| Required prior skills (not edges) | Force times distance as work; power as energy per second; shear strength times sheared area as a force `[Memory]` (plan 6.6 heading 4); rev/min to rad/s. The Overview carries a three-line refresher (270 rev/min = 28.274334 rad/s, d06:L345) |
+| Model ownership | D06 owns model `d06-intermittent-machine`: equation set E17 of plan 4.2 (punch force, energy per hole, share of the cycle, motor power, the flywheel's share) and the **load schedule** of an intermittent machine: the pulse on the flywheel shaft, the motor's torque or power, the recharge after each operation, the idle time and the fastest steady rate (2.7). Candidate consumers: none in D01 to D06 (plan 4.2) |
+| Duration | 45 minutes estimated `[New]`, to be replaced by a measured figure from the five-student test (DD-12) |
+| Difficulty | intermediate |
+| Status in the syllabus | Catalogue N/R2 (`TOPICS.md` line 47: "Punch/rivet/press torque or work pulses, recharge and inertia"; "Size flywheel from specified duty cycle"), provisional; the syllabus is not approved. No prototype stands behind this topic (plan H-03, plan 10) |
+| Subsection IDs | Six canonical sections. Concepts blocks `c1` to `c6` (D06-C1 to D06-C6); Experiment activities D06-A001 to D06-A003; worked and practice problems D06-P001 to D06-P012; assessment items D06-P101 to D06-P108; figures D06-FIG1 to D06-FIG5; fixtures D06-F0 to D06-F5, D06-F6a, D06-F6b, D06-F6c and D06-F7 to D06-F24 |
 
-## 4. GUI and evidence
-Propose 2d-only; justify any additional 3D benefit. Use established shell, stage and display-only controls, exact model query, accessible diagram/plot/table and mobile ordering. Define valid controls, graph units/scale, invalid recovery, cursor/pause, evidence and export. Graphical construction when required must be learner-built with geometric scoring. No new shared implementation or dependencies now.
+### 1.2 Objectives
 
-## 5. Verification
-Candidate hand-check (not executed or approved): 120 J pulse/3 s, average40 W; motor supplies40 J during pulse, flywheel80 J. Independently recompute; expand to complete nominal cases, boundary/zero, invalid, singular/event and applicable invariants/refinement. Specify complete inputs and expected outputs/status with dimensional atol/rtol. Never derive fixtures from eventual production model. Record actual reference execution. 
+The four objectives are the plan's D06-O1 to D06-O4 (plan 6.6 heading 3), worded for the learner.
 
-## 6. Readiness
-Complete T0/T1 via draft/PROMPT.md. Later approved T2 files: topic.ts, lesson.ts, model/ or approved owner import, Lab.tsx, assets and topic-local tests. All gates BLOCKED: source/rights, complete scientific SSOT and faculty approval, sequential implementation, runtime/browser/device/evidence qualification and release. No manifest, production code or test execution in this bootstrap.
+| ID | The learner can | Learning content | Activity | Solved problems | Assessment | Fixtures |
+|---|---|---|---|---|---|---|
+| O1 | Find the energy of one operation from the force and the distance, or take it as given | C1, C2 | D06-A001, D06-A002 | P001 (worked), P002 (practice) | P101, P105 | F1, F8, F9, F17, F21 |
+| O2 | Find the motor power from the energy per operation and the cycle time, and the motor's share of the energy during the operation | C3 | D06-A001 | P003 (worked), P004 (practice) | P102, P103 | F0, F1, F10, F11, F18, F19 |
+| O3 | Find the energy the flywheel gives during the operation, and the inertia for an allowed fall of speed | C4 | D06-A002, D06-A003 | P005, P007 (worked), P006, P008 (practice) | P104, P108 | F1, F2, F7, F12, F13, F14, F20, F24 |
+| O4 | Find the speed after the operation and the time to recharge, and recognise a flywheel or a motor too small for the duty | C5, C6 | D06-A003 | P009, P011 (worked), P010, P012 (practice) | P106, P107 | F3, F4, F5, F6a to F6c, F15, F16, F22, F23 |
+
+Excluded content, and why: the torque curve's work, stored energy and fluctuation (D02 owns them; D06 consumes them); the flywheel's size from a fluctuation, its speeds and the stall condition (D03); the press linkage's forces and kinematics (D01, K02; the crank is a drawing only, DR12, and assumption (b) of 2.1 stands in for its kinematics, its size measured by F8); the shear of real materials beyond one shear strength (machine design); the motor's own characteristic, slip and starting (an electrical machines course); a clutch, a brake and the press's frame; friction (DR11); a shaft that twists (rigid, DR11); clockwise rotation (DD-5).
+
+### 1.3 Application, question, misconceptions, scaffolds, transfer
+
+**Application `[New]`.** A workshop press punches a hole in steel plate once every two seconds. The punching takes a large force for a small part of each second, then nothing happens until the next hole. A motor big enough to punch the hole by itself would sit idle most of the time. A smaller motor and a flywheel do the job: the motor turns all the time and the flywheel stores its work for the next hole.
+
+**Driving question `[New]`.** "This press must punch 30 holes a minute. How large a motor does it need, and how heavy must its flywheel be so that it does not slow down by more than 10 %?"
+
+**One idea (plan 6.6 heading 1, `[Repo]`).** "In a press, the motor works all the time at a small steady power and stores its work in the flywheel. The flywheel does the punching."
+
+**Misconceptions addressed `[Memory]`.** (a) "The motor must be strong enough to punch the hole." One hole takes 1357.168 J in 0.12 s; the motor of 678.584 W gives only 81.430 J in that time, and the flywheel gives the other 1275.738 J (d06:L24, L27 to L30; ch:L389, L390). (b) "Twice the plate, twice the energy." The force and the distance both grow with the thickness, so twice the plate takes four times the energy: 603.186 J at 8 mm, 2412.743 J at 16 mm (d06:L39, L41; ch:L394, L396). (c) "A bigger flywheel lets the press punch more holes a minute." The rate is set by the motor's energy; the flywheel only stores it: a 500 W motor can keep up with at most 22.105 holes a minute whatever the flywheel (d06:L90; ch:L417). (d) "The share of the time and the share of the angle are the same thing." They are equal under this topic's assumptions (2.4.6), but only if both are measured on the same shaft: the punch takes 36° of a crank's 360° and 324° of the flywheel's 3240° (d06:L212); dividing one shaft's angle by the other's gives a motor energy of 22.222 J instead of 200 J (d06:L211, L213). (e) "If the flywheel is spinning, it can always finish the hole." A flywheel of 2.394 kg·m² entering the punch at 270 rev/min holds 956.803 J, less than the 1275.738 J the punch takes from it, and stops three-quarters of the way through (d06:L76 to L79; ch:L414, L415).
+
+**Scaffolds `[New]`.** A three-bar picture of the energy of one hole (motor during the punch, flywheel, total) on every result; the duty cycle drawn as a time line with the operation shaded; speeds in rev/min and rad/s side by side; the flywheel shaft and the crank shaft named every time an angle is used; hints one at a time (master L2).
+
+**Transfer `[New]`.** The same bookkeeping sizes the flywheel of a shearing machine, a riveter, a forging hammer or a stone crusher: any machine whose load comes in short pulses. A governor is a different device: it changes the mean speed when the load changes for good (D11; one contrasting sentence in the Recap).
+
+### 1.4 Source map and rights
+
+**BLOCKED.** No lecture notes, textbook or faculty problem set was opened (plan X-3, FD-1). Every teaching statement tagged `[Memory]` needs faculty review; every number is newly authored and computed by the two scripts named in the header. Nothing is copied from a textbook. No figure exists yet; D06-FIG1 to D06-FIG5 are to be drawn in code from the model (4), with no third-party asset. When sources are supplied, each solved-problem type of 3.4 is matched to the notes problem by problem (FD-1), in particular the energy per hole (FD-11), and any disagreement goes to 5.4.
+
+## 2. Complete scientific model
+
+### 2.1 Model specification
+
+| Item | Specification |
+|---|---|
+| Identity | Model `d06-intermittent-machine`, version 0.1.0 (draft), owner D06. Convention `D-xy-ccw-v1` (plan section 3), applied to the **flywheel shaft**: its angle counter-clockwise, the motor's torque positive, the operation's torque negative. Consumes D02 and D03 (2.3). **Exact for this model**: the bookkeeping of 2.4.1 to 2.4.5 (given the assumptions below), the angle schedule with a steady-torque motor and the time schedule with a steady-power motor (2.4.6, 2.4.7). The uniform-punch-speed share t/(2s) is an **idealisation** whose size is shown once (F8); the speed curve is D03's |
+| Quantities | One operation (a hole, a rivet, a cut) per cycle. Energy per operation E (J); cycle time t_c (s), or operations per minute n = 60/t_c; share of the cycle taken by the operation f (0 < f < 1); motor power P (W); flywheel turns per cycle G (the gear ratio between the flywheel and the crank, plan 6.6 heading 8); flywheel inertia I (kg·m²); flywheel speed ω (rad/s). For a punch: hole diameter d, plate thickness t, shear strength τ, ram stroke s (m, Pa) |
+| Two kinds of schedule `[New]` | **Angle schedule** (a press): the operation is a torque pulse on the flywheel shaft over an angle f Θ of the cycle angle Θ = 2π G, against a **steady-torque** motor; D06 builds it as a D02 `'polyline'` curve and passes it on. **Time schedule** (a riveter): the operation takes E in a time t_op against a **steady-power** motor; D06 works in time and uses D03's flywheel energy relation. A steady-power motor with an angle pulse, or a steady-torque motor with a timed operation, is `unsupported` in version 0.1 (WD-4; its size is shown once by F7) |
+| Assumptions (plan 6.6 heading 8, each a faculty item FD-11) | (a) The punch force falls in a straight line from its largest value to zero as the punch goes through the plate, so the energy is half the largest force times the thickness. (b) The punch moves at a uniform speed over the ram's travel of 2s a cycle, so punching takes the share f = t/(2s) of the cycle. (c) The motor gives a steady torque (press) or a steady power (riveter) while it works. Further, `[New]`: (d) a motor with more power than the duty needs works at its rating until the flywheel is back to its speed before the operation, then idles until the next one (WD-3); (e) rigid parts, no friction other than the operation's (DR11), one direction of turning (DD-5) |
+| Mapping to the master frame (S1) | The identity map on the flywheel shaft, as D02 and D03 |
+| Method | Closed-form bookkeeping (2.4.1 to 2.4.5). The angle schedule is a straight-line curve with jumps, integrated exactly by D02 (D02 2.4.10). Speeds, inertia, stall and cycle time from D03 (D03 2.4.2 to 2.4.10). The time schedule in closed form (2.4.7). No time stepping in the model |
+| Outputs | 2.5 |
+| Status | Run status `valid`, `event-limited` (stall inside the operation), `infeasible` (motor too small; no running speed), `invalid-input`, `unsupported` (master S2, S3) |
+| Verification | Independent reference `reference/d06_reference.py` (two routes per quantity, 5.2) and the chapter script (ch); model tests at rtol 1e-9 on energies and inertias and 1e-9 rad on stall angles (plan 6.6 heading 8; master S4) |
+
+### 2.2 Inputs of the model
+
+| Key | Symbol | Meaning | SI unit | Allowed `[New]` unless stated | Default |
+|---|---|---|---|---|---|
+| `operation` | — | `{ kind: 'punch'; holeDiameterM; plateThicknessM; shearStrengthPa; strokeM }` or `{ kind: 'energy'; energyPerOperationJ; share }` (angle schedule) or `{ kind: 'timed'; energyPerOperationJ; operationTimeS }` (time schedule) (plan, with `share` and `'timed'` added, 5.5-F3) | m, Pa, J, —, s | d 1 to 100 mm; t 0.5 to 50 mm with t < d and t < 2s; τ 10 to 2000 MPa; s 10 to 500 mm; E 1 J to 10 MJ; 0 < share < 1; t_op > 0 | punch 20 mm, 12 mm, 300 MPa, 100 mm |
+| `pulseShape` | — | `'rectangle'` or `'triangle'` (apex at mid-operation) of the same energy and angle | — | Angle schedule only | `'rectangle'` |
+| `cycleTimeS` | t_c | Time per operation (60 / operations per minute) | s | 0.1 to 3600 s; with `'timed'`, t_c > t_op, or "as fast as the motor allows" | 2 (30 a minute) |
+| `flywheelTurnsPerCycle` | G | Flywheel turns per operation | — | 1 to 50 (the cycle angle 2π G); angle schedule only | 9 |
+| `inertiaKgM2` | I | Flywheel inertia | kg·m² | As D03 2.2 | 16 |
+| `speed` | ω | `{ kind: 'from-rate' }` (the midpoint speed 2π G / t_c, default), or `{ kind: 'before-operation'; speedRadS }` (5.5-F4) | rad/s | As D03 2.2 | `{ kind: 'from-rate' }`: 270 rev/min |
+| `motor` | P | `{ kind: 'balanced' }` (just enough: P = E/t_c), `{ kind: 'steady-torque'; powerW }` (rated at the midpoint speed, T = P/ω_mid) or `{ kind: 'steady-power'; powerW }` (plan) | W | 1 W to 1 MW | `{ kind: 'balanced' }` |
+
+Cross-field constraints: the angle schedule takes the motor kinds `'balanced'` and `'steady-torque'`; the time schedule takes `'balanced'` and `'steady-power'` (WD-4). With `'from-rate'`, the midpoint speed is 2π G / t_c; this is exact for a rectangular pulse against a steady torque (2.4.6) and an approximation for a triangular pulse, labelled as such (5.5-F4).
+
+**Experiment controls** (plan 6.6 heading 6, `[Repo]`):
+
+| Control | Unit shown | Range | Step | Preset | Mode |
+|---|---|---|---|---|---|
+| Time in the cycle (cursor) | s | 0 to 2 | 0.01 | 0 | Guided |
+| Plate thickness | mm | 4 to 20 | 1 | 12 | Guided |
+| Flywheel inertia | kg·m² | 1 to 40 | 1 | 16 | Guided |
+| Hole diameter | mm | 10 to 30 | 1 | 20 | Explore |
+| Shear strength | MPa | 100 to 400 | 10 | 300 | Explore |
+| Holes per minute | per minute | 10 to 60 | 5 | 30 | Explore |
+| Motor | choice, W | "just enough", or 100 to 3000 | 50 | just enough | Explore |
+
+Fixed in the preset (plan): ram stroke 100 mm; flywheel at a mean of 270 rev/min, nine turns for each hole. Guided and Explore follow the plan (WD-1, kept open). The holes-per-minute control changes the cycle time and, with the turns fixed, the mean speed (5.5-F4).
+
+### 2.3 What is consumed, and from whom
+
+| From | What | API today | Gap and handling |
+|---|---|---|---|
+| D02 (E7, E8) | For the angle schedule: the work per cycle, the stored energy at any angle, its highest and lowest values with their angles, and the fluctuation of energy, for the curve D06 builds: a steady motor torque against a pulse (2.4.4) | None: D02 is a draft; its candidate `d02Run(params)` with a `'polyline'` curve (D02 2.2) | D06 passes the motor torque as the curve, `[(0, T_m), (Θ, T_m)]`, and the pulse as a load curve, `[(0, 0), (0, T_p), (fΘ, T_p), (fΘ, 0), (Θ, 0)]` for the rectangle (a jump is two vertices at one angle, and the end torque equals the start torque, as D02 requires). D02's polyline kind states no upper bound on Θ, so the press's 3240° (18π, d06:L347) is accepted; see 5.5-F1 |
+| D03 (E11, E12) | The inertia for an allowed fluctuation, `inertiaFor(ΔE, ω_mid, C_s)` (D03 2.7) | D03's candidate helper | The allowed-drop statement ("not below ω₂") becomes ω_mid = (ω₁ + ω₂)/2 and C_s = (ω₁ − ω₂)/ω_mid, which the exact midpoint identity turns into I = 2ΔE/(ω₁² − ω₂²) with no approximation (d06:L170, L171) |
+| D03 (E13) | For the angle schedule: `d03Run` with D06's D02 parameters, I, and the speed as `'midpoint'` or `'at-angle'` at θ_ref = 0 (the start of the operation); highest and lowest speeds, the coefficient, the stall angle, the smallest inertia, the cycle time (D03 2.5) | D03's candidate `d03Run`, `d03Query` | D03's `D03.stall` and `D03.no-running-speed` are passed on (2.6) |
+| D03 (E11 at a point) | For the time schedule: the speed after the flywheel gives an energy, ω₂ = √(ω₁² − 2ΔE/I), or "no running speed" | **Not declared**: D03Run needs D02 parameters | **Candidate edge, proposed here without editing D03:** a pure helper `speedAfter(speedBeforeRadS, energyGivenJ, inertiaKgM2)` beside `inertiaFor` (5.5-F2) |
+| D03 (time at an angle) | The time from the start of the cycle at each angle, for the Experiment's time axis and cursor | **Not declared**: D03 gives the cycle time only (D03 2.5) | **Candidate edge:** `D03Query` gains `timeFromRefS` (the same integral as D03's cycle time, to the queried angle). The plan's `D03Query & { timeS }` would make D06 integrate D03's speed itself, a second owner (5.5-F2) |
+
+Nothing else is consumed. D03's sampling holds at the press's cycle angle: its stall scan of 36000 cells gives 0.09° cells and its 1° plot gives 3241 samples (d06:L349, L350).
+
+### 2.4 Derivation `[Memory]` (signed, SI)
+
+**2.4.1 The punch.** The punch shears a cylinder of the plate of diameter d and height t; the sheared area is π d t, and the largest force is F_max = τ π d t (plan E17): 226194.67 N for the preset (d06:L23; ch:L389).
+
+**2.4.2 Energy per operation.** With assumption (a) the force falls in a straight line from F_max to zero over the thickness, so the work is the area of a triangle, E = ½ F_max t = ½ τ π d t²: 1357.168 J (d06:L24; Simpson's rule of the force over the travel agrees, d06:L18). Since F_max grows with t and the distance is t, E grows with t²: 1.5 times the plate, 2.25 times the energy (d06:L203). For an operation given by its energy alone, E is an input.
+
+**2.4.3 Share of the cycle and motor power.** With assumption (b) the ram travels 2s each cycle at a uniform speed and punches over t of it, so f = t/(2s) = 0.06 (d06:L25). The motor must supply E every cycle, so its power is P = E / t_c = 678.584 W (d06:L28; ch:L390), the average power of the duty, far less than the power during the punch.
+
+**2.4.4 Who supplies the energy during the operation.** During the operation the motor gives E_m = P f t_c = f E (81.430 J), and the flywheel gives the rest, ΔE = E (1 − f) (1275.738 J) (d06:L29, L30; ch:L390). Between operations the motor puts that ΔE back: the **recharge**. On the flywheel shaft (angle schedule) the motor's steady torque is T_m = E/Θ = 24 N·m and the punch's torque T_p = E/(fΘ) = 400 N·m, over 194.40° of a 3240° cycle (d06:L31 to L34; ch:L391). The stored energy of D02 is highest at the start of the punch (0 J) and lowest at its end (−1275.738 J), so D02's fluctuation of energy is exactly the flywheel's share (d06:L19, L35). A triangular pulse of the same energy and angle crosses the motor torque inside the pulse, and the flywheel's share is E (1 − T_m/T_peak)² = 1276.959 J, 0.0957 % more (d06:L63, L65 to L67; ch:L411).
+
+**2.4.5 Flywheel size.** D03's sizing applies to ΔE: I = ΔE / (ω_mid² C_s) (D03 2.4.4), 15.957936 kg·m² for 10 % in total at 270 rev/min, the speed falling from 283.500 to 256.500 rev/min (d06:L36, L37; ch:L392). For an allowed drop from ω₁ to no lower than ω₂, I = 2ΔE / (ω₁² − ω₂²), the same relation (2.3).
+
+**2.4.6 The angle schedule, steady torque: time and angle.** On each part of the cycle the net torque is constant, so ω² changes linearly with the angle, and the time for an angle Δθ between speeds ω_a and ω_b is 2 Δθ / (ω_a + ω_b) `[Derived]`. The punch and the recharge run between the same two speeds, so **the share of the time equals the share of the angle exactly**, and the cycle time is exactly Θ / ω_mid, for any flywheel: punch 0.120000 s, recharge 1.880000 s, cycle 2.000000 s (d06:L53 to L57; ch:L406). This is the plan's statement (plan 6.6 heading 8) with a proof. Hence the `'from-rate'` speed, 2π G / t_c, is exact here. With a triangular pulse the net torque is not constant and the equality is an approximation.
+
+**2.4.7 The time schedule, steady power.** With a steady-power motor and an operation that takes its energy at a steady rate, I ω dω/dt is constant on each part, so ½ I ω² changes linearly in time `[Derived]`. The flywheel gives ΔE = E − P t_op; ω₂ = √(ω₁² − 2ΔE/I); the recharge takes t_r = ΔE / P; the shortest cycle is t_op + t_r = E / P and the fastest steady rate is P / E operations a second (riveter: 6240 J, 320.00 to 253.90 rev/min, 2.8364 s, 990 an hour; d06:L102 to L106; ch:L420). The angle turned is I (ω₁³ − ω₂³) / (3 ΔP) on each part, ΔP the net power, so here too the share of the angle equals the share of the time, 0.22 each (d06:L107, L108); the plan's statement that they differ for the riveter does not hold (5.5-F5).
+
+**2.4.8 A motor too small.** If P t_c < E, the motor cannot put back what each operation takes: the flywheel is short by E − P t_c every cycle and slows down at every operation until it stalls. No steady duty exists: `infeasible`. The fastest steady rate with this motor is P/E. A 500 W motor gives 1000 J per 2 s cycle against 1357.168 J: short by 357.168 J; at most 22.105 holes a minute (d06:L87 to L90; ch:L417). Started from the F1 speed with the F1 flywheel and a steady-torque motor of that power, it punches 17 holes and stops in the 18th (d06:L93 to L95; time stepping hole by hole agrees, d06:L92).
+
+**2.4.9 A motor with power to spare `[New]`.** If P t_c > E, assumption (d): the motor works at its rating for the operation and the recharge, then idles. The idle time is t_c − E/P (time schedule), or the idle angle Θ − E/T (angle schedule, steady torque T). The cycle balances by construction; the flywheel's share is E − P t_op, no longer E (1 − f) (WD-3).
+
+**2.4.10 A flywheel too light.** With the speed stated before the operation, D03's stall eligibility (D03 2.4.8) applies at θ_ref = 0, where the stored energy is highest: the operation is completed only if ½ I ω₁² > ΔE, that is I > 2ΔE/ω₁². Otherwise the flywheel stops inside the operation where its energy runs out: for a rectangular pulse at θ = ½ I ω₁² / (T_p − T_m), after t = I ω₁ / (T_p − T_m). F3: 0.15 of the F1 flywheel, 2.393690 kg·m² at 270 rev/min, holds 956.803 J and stops at 145.800° of flywheel angle, 75.00 % of the punch, after 0.18 s; 3.191587 kg·m² would get through (d06:L76 to L82; ch:L414, L415). With the `'from-rate'` statement, D03's no-running-speed limit applies: below ΔE/(2ω_mid²) = 0.797897 kg·m² (d06:L50; ch:L403).
+
+**2.4.11 The size of assumption (b) `[New]`.** A real press drives the ram by a crank; the ram moves fastest at mid-stroke and stops at the dead centres, so the share of crank angle spent punching depends on where in the stroke the punch cuts. For a crank of radius s/2 with a very long rod: 0.1126 if the punch ends at the dead centre, 0.0383 if it is centred on mid-stroke, against 0.06 (d06:L136 to L144). The motor's share during the punch changes greatly (152.816 J or 51.965 J against 81.430 J), but the flywheel's share only by −5.5957 % or +2.3096 % (d06:L140, L143). The lesson states assumption (b) and this size once (DR10, DR11). The model does not compute it (reference-only).
+
+### 2.5 Equations and outputs
+
+| Output | Key | Equation | Unit | Sign |
+|---|---|---|---|---|
+| Largest punch force | `largestForceN` (Numeric; no value for `'energy'` and `'timed'`) | 2.4.1 | N | > 0 |
+| Energy per operation | `energyPerOperationJ` | 2.4.2 or given | J | > 0 |
+| Share of the cycle | `dutyFraction` | t/(2s), given, or t_op/t_c | — | 0 < f < 1 |
+| Cycle time and rate | `cycleTimeS`, `operationsPerMinute` | Given, or E/P for "as fast as the motor allows" | s, per minute | > 0 |
+| Motor power | `motorPowerW` | E/t_c, or given | W | > 0 |
+| Motor energy during the operation | `motorEnergyDuringOperationJ` | f E, or P t_op | J | ≥ 0 |
+| Flywheel's share | `flywheelEnergyJ` | E − motor energy during the operation (2.4.4); equals D02's fluctuation for the angle schedule | J | ≥ 0 |
+| Net energy per cycle | `netEnergyPerCycleJ` | P t_c − E | J | negative means the motor is too small |
+| Recharge and idle time | `rechargeTimeS` (Numeric), `idleTimeS` (Numeric) `[New]` | 2.4.6, 2.4.7, 2.4.9 | s | ≥ 0 |
+| Fastest steady rate | `fastestSteadyRatePerS` (Numeric) | P/E | 1/s | > 0 |
+| Torques on the flywheel shaft | `motorTorqueNm`, `pulseTorqueNm` `[New]` | E/Θ (or P/ω_mid); E/(fΘ); triangle peak 2E/(fΘ) | N·m | motor +, pulse − |
+| The pulse as a curve | `torqueCurve: TorqueCurve` | 2.3 | — | — |
+| Flywheel | `flywheel: D03Run` (angle schedule) or `{ speedBeforeRadS, speedAfterRadS }` (time schedule) | D03 2.5; 2.4.7 | rad/s | > 0 |
+| Query at θ (or t) | `D03Query & { timeFromRefS }` | D03; 5.5-F2 | — | — |
+| Diagnostics | `diagnostics[]` | `D06.stall`, `D06.motor-too-small`, `D06.duty-fraction-out-of-range` (plan), `D06.motor-idles` and the input codes of 2.6 `[New]`, and D03's codes passed on | — | — |
+
+### 2.6 Invalid, singular and event states (exact sentences, draft `[New]` unless from the plan)
+
+| State | Condition | Status and code | Learner sentence |
+|---|---|---|---|
+| Just enough motor | P t_c = E (the `'balanced'` motor) | `valid` | Nothing special |
+| Large flywheel | C_s small | `valid`; coefficient tends to 0 (plan) | Nothing special |
+| Motor with power to spare | P t_c > E (2.4.9) | `valid`; note `D06.motor-idles` with the idle time | "The motor has power to spare. It refills the flywheel in [recharge time] and then idles until the next hole." (the time read from the model) |
+| **Motor too small to recharge in time** | P t_c < E (F4) | `infeasible`, `D06.motor-too-small`, with the shortfall per cycle and the fastest steady rate | "The motor gives less energy per cycle than one hole takes. The flywheel slows down at every hole." (plan) |
+| **Flywheel stalls inside the operation** | Speed stated before the operation and I ≤ 2ΔE/ω₁² (F3) | `event-limited`, `D06.stall` with D03's `D03.stall` as its cause; valid from the start of the operation to the stall angle; the smallest inertia that gets through | "The flywheel stops before the hole is through." (plan) |
+| Cannot hold the mean speed | `'from-rate'` speed and C_s ≥ 2 (I below 0.797897 kg·m² at the preset) | `infeasible`, `D03.no-running-speed` passed on (plan) | As in D03: "Not defined: no flywheel this light can run at this mean speed with this torque curve." |
+| Share out of range | f ≤ 0 or f ≥ 1, or t_op ≥ t_c (F6a 0, F6b 1.2, F6c 1) | `invalid-input`, `D06.duty-fraction-out-of-range` (plan) | "The operation must take part of the cycle, not none of it and not all of it." (plan) |
+| Plate not thinner than the hole | t ≥ d | `invalid-input`, `D06.plate-too-thick` | "This model punches a hole wider than the plate is thick. Use a thinner plate or a larger hole." |
+| Punch longer than the ram's travel | t ≥ 2s | `invalid-input`, `D06.duty-fraction-out-of-range` | As above |
+| Mixed schedule | Steady-power motor with an angle pulse, or steady-torque motor with a timed operation | `unsupported`, `D06.mixed-schedule` (WD-4) | "This model pairs a steady-torque motor with a press stroke, and a steady-power motor with a timed operation." |
+| Inputs out of range | Any field outside 2.2 | `invalid-input`, `D06.<field>-out-of-range` (for example `D06.inertia-out-of-range`) | "This value is outside the range the model accepts: " followed by the range |
+| Not finite | Any input | `invalid-input`, `D06.not-finite` | "This value is not a number the model can use." |
+
+The last valid result stays on screen, marked as the previous one (master U5, 4).
+
+### 2.7 What D06 owns (candidate, not frozen)
+
+D06 owns equation set E17 of plan 4.2 and the load schedule of an intermittent machine, and nothing else:
+
+| Item | Content | Consumers |
+|---|---|---|
+| E17 | Punch force τ π d t; energy per hole ½ F_max t; share t/(2s); motor power E/t_c; motor energy f E; flywheel's share E (1 − f) | None in D01 to D06 (plan 4.2) |
+| Load schedule | The pulse on the flywheel shaft (rectangle or triangle) against a steady motor torque, built as a D02 curve; the time schedule against a steady power; recharge time, idle time, fastest steady rate; the motor-too-small and motor-idles checks | None |
+
+**Not owned by D06:** the work, stored energy and fluctuation of the curve it builds (D02); the flywheel's inertia, speeds, coefficient, stall angle and cycle time (D03); the slider-crank's forces and kinematics (D01, K02); a governor (D11). Candidate API sketch (plan 6.6 heading 8, with this file's changes of 5.5-F3 and 5.5-F4, not frozen): `d06Run(params)` returning `D06Run` (2.5) as an Outcome; `Model<D06Params, D06Run, D03Query & { timeFromRefS }>`, kind `'swept'`, coordinate the flywheel angle over one cycle (time for the time schedule).
+
+### 2.8 Sampling, integration and refinement policy (master S4)
+
+**Which values may be fixtures.** The bookkeeping (closed form); the angle schedule's speeds, inertia, stall angle and times (closed form on straight segments, 2.4.6); the time schedule (closed form, 2.4.7). Triangular-pulse speeds through D03's closed form at D02's crossings. Time-stepped values are checks, never fixtures (plan 6.6 heading 8).
+
+**Independent check (tests only).** Fourth-order Runge-Kutta time stepping through the punch and the recharge at a step of 1e-4 s: the speed after the punch agrees with the energy balance to 5.3e-14, and the speed returns to its start to 1.0e-12 (d06:L51, L52, L329, L331; the chapter's 5.57e-14 and 9.57e-13 by its own stepping, ch:L404, L405). The stall angle agrees to 3.5e-14 (d06:L73; ch:L413).
+
+**Plot and export sampling.** The pulse and the stored energy on the flywheel-angle axis at 1° (3241 samples over 3240°, d06:L349), plus the pulse's corners; the speed against time at the same samples, through `timeFromRefS` (5.5-F2). Play runs the press drawing at a display rate, with the badge "Slowed" (master U4); section change, a hidden tab or unmounting pauses (master U3).
+
+## 3. Teaching content and experiment design
+
+### 3.1 Overview (route `intro`)
+
+Application and driving question of 1.3; the three-line refresher (work = force × distance; power = energy per second; 270 rev/min = 28.274 rad/s); the one idea; the four objectives in plain words; the preset, paused, with the three energy bars hidden until the first prediction.
+
+### 3.2 Concepts (route `concepts`), in dependency order
+
+| Block | Idea `[Memory]` | Figure | Numbers |
+|---|---|---|---|
+| C1 | The punch: the sheared area π d t; the largest force τ π d t | FIG1 a punch through a plate, with the sheared ring | 226.19 kN (d06:L23) |
+| C2 | The energy of one hole: the force falls to zero as the punch goes through, so the energy is half the largest force times the thickness; twice the plate, four times the energy | FIG2 force against punch travel, a triangle | 1357.168 J; 603.186 J at 8 mm and 2412.743 J at 16 mm (d06:L24, L39, L41) |
+| C3 | The duty cycle: one hole every t_c; the motor supplies the energy of a hole over the whole cycle, P = E/t_c; during the punch it gives only f E | FIG3 a time line of one cycle, punch shaded, with the three energy bars | 678.584 W; 81.430 J (d06:L28, L29) |
+| C4 | The flywheel gives the rest, E (1 − f), and the motor puts it back between holes; size the flywheel for this energy with the previous topic's formula | FIG4 the pulse on the flywheel shaft above its stored energy (the shared plot pair), and the speed against time below | 1275.738 J; 15.958 kg·m²; 283.5 to 256.5 rev/min (d06:L30, L36, L37) |
+| C5 | Time and angle: with a steady-torque motor and a rectangular pulse, the share of the time equals the share of the angle on the same shaft; a riveter counts in seconds | FIG3, FIG4 | 0.120 s of 2.000 s; 194.40° of 3240° (d06:L32, L55) |
+| C6 | When it fails: a motor too small slows the press at every hole; a flywheel too light stops inside the hole | FIG5 the speed falling hole by hole; the speed ending inside a punch | F4: short by 357.168 J (d06:L89); F3: 145.800° (d06:L79) |
+
+### 3.3 Experiment (route `experiment`)
+
+Plot-first (plan 6.6 heading 6, master U2): the torque asked of the flywheel shaft over one cycle (a pulse of 400 N·m for 194.40° against a steady 24 N·m, over 3240°) above its stored energy; the flywheel speed against time over the 2 s cycle; a small drawing of the press as a crank, ram and flywheel with its motor (display only, DR12, master U4). Three bars: energy per hole, from the motor during the punch, from the flywheel. Four readouts: energy per hole, motor power, flywheel's share, speed before and after. Initial state: paused, 12 mm plate, I = 16 kg·m²: coefficient 0.099737, speed 283.4645 falling to 256.5355 rev/min (d06:L58; ch:L398; plan 6.6 heading 6). Three activities (DR7), each with an unmarked prediction first (master L1).
+
+| ID | Activity | Mode | Instruction | Prediction (unmarked) | Handle and action | Observation sentence | More |
+|---|---|---|---|---|---|---|---|
+| D06-A001 | Who does the work? | Guided | "Move the cursor through one cycle and watch where the energy of the hole comes from." | "During the punch, how much of the work comes from the motor: nearly all, about half, or very little?" (plan) | The time cursor | "One hole takes 1357.168 J in 0.12 s. The motor gives only 81.430 J of it; the flywheel gives 1275.738 J and gets it back over the next 1.88 s." (d06:L24, L27, L29, L30, L55) | The motor's rating against the power during the punch: 678.584 W against 11309.733 W (d06:L28, L353) |
+| D06-A002 | A thicker plate | Guided | "Try plates of 8, 12, 16 and 20 mm with the same flywheel." | "The plate is twice as thick. Twice the energy, or more?" (plan) | The thickness control | "Twice the plate takes four times the energy: 603.186 J at 8 mm, 2412.743 J at 16 mm. With the same flywheel the speed swings more: coefficients 0.045390, 0.100000, 0.173995 and 0.265957." (d06:L39 to L42) | The force: 150.80 to 376.99 kN (d06:L39, L42) |
+| D06-A003 | A lighter flywheel | Guided | "Make the flywheel lighter: 16, 8, 4, 2, then 1 kg·m²." | "How light can the flywheel be before the press cannot punch at this speed?" `[New]` | The inertia control | "The lighter the flywheel, the larger the swing of speed: with 1 kg·m² it goes from 485.432 to 54.568 rev/min. Below 0.797897 kg·m² it cannot give the energy at this mean speed." (d06:L44 to L50) | Speed stated before the punch: 2.393690 kg·m² at 270 rev/min stops 75 % of the way through the hole (d06:L76, L79) |
+
+Task contract (each activity): starts from its own valid paused preset; one handle changes one thing; the observation sentence appears after the first action and reads its numbers from the model; Reset this restores the activity's start; the learner may save a written observation with the run (E1). Explore exposes every control of 2.2's control table.
+
+### 3.4 Solved problems (route `solve`)
+
+One worked and one practice case per objective and per method (master L1; O3 and O4 have two methods each). Practice cases use new numbers. Hints on request in practice, one at a time (master L2).
+
+| ID | Kind | Objective | Case | Fixture |
+|---|---|---|---|---|
+| D06-P001 | worked | O1 | Energy of one hole | F1 |
+| D06-P002 | practice | O1 | The same, new numbers | F9 |
+| D06-P003 | worked | O2 | Motor power of a shearing machine | F10 |
+| D06-P004 | practice | O2 | Motor power of P002's press | F11 |
+| D06-P005 | worked | O3 | Flywheel of a press for an allowed fluctuation (midpoint) | F1 |
+| D06-P006 | practice | O3 | The same, P002's press | F12 |
+| D06-P007 | worked | O3 | Flywheel for an allowed drop of speed (not below) | F13 |
+| D06-P008 | practice | O3 | The same, new numbers | F14 |
+| D06-P009 | worked | O4 | Riveter: speed after one rivet, recharge, fastest rate | F5 |
+| D06-P010 | practice | O4 | The same, new numbers | F15 |
+| D06-P011 | worked | O4 | A flywheel too light; a motor too small | F3, F4 |
+| D06-P012 | practice | O4 | A flywheel too light, P006's press | F16 |
+
+**D06-P001 (worked, O1).** A press punches a 20 mm hole in 12 mm plate of shear strength 300 MPa. Find the energy of one hole.
+1. Sheared area π d t = π × 0.020 × 0.012 m²; largest force F_max = τ π d t = 226194.67 N (d06:L23).
+2. The force falls to zero as the punch goes through 12 mm, so the energy is the area of a triangle: E = ½ × 226194.67 × 0.012 = 1357.168 J (d06:L24).
+Check: adding up force × small distance over the travel gives the same 1357.168 J (d06:L18).
+
+**D06-P002 (practice, O1).** A 25 mm hole in 10 mm plate, shear strength 350 MPa. Answer: 274.889 kN; 1374.447 J (d06:L150, L151). Hints: (1) convert mm to m; (2) area π d t; (3) half the force times the thickness.
+
+**D06-P003 (worked, O2).** A shearing machine makes 24 cuts a minute, each taking 2.5 kJ. Find the motor power.
+1. Cycle time t_c = 60 / 24 = 2.5 s (d06:L355).
+2. P = E / t_c = 2500 / 2.5 = 1000 W (d06:L155).
+3. The motor works all through the cycle; it does not need the power of the cut itself.
+
+**D06-P004 (practice, O2).** P002's press at 20 holes a minute. Answer: 458.149 W (d06:L157). Hints: (1) t_c = 3 s; (2) energy per hole from P002; (3) divide.
+
+**D06-P005 (worked, O3).** The press of P001 has a stroke of 100 mm and makes 30 holes a minute; its flywheel turns nine times per hole, at a mean of 270 rev/min. Size the flywheel so that the speed changes by no more than 10 % in total.
+1. Share of the cycle spent punching: f = t / (2s) = 12 / 200 = 0.06 (d06:L25).
+2. Motor power P = 1357.168 / 2 = 678.584 W; during the punch it gives f E = 81.430 J (d06:L28, L29).
+3. The flywheel gives ΔE = E (1 − f) = 1275.738 J (d06:L30).
+4. ω_mid = 28.274334 rad/s, ω_mid² = 799.437956 (d06:L345, L346); I = ΔE / (ω_mid² C_s) = 1275.738 / (799.437956 × 0.10) = 15.958 kg·m² (d06:L36).
+5. The speed falls from 29.688051 to 26.860617 rad/s, 283.500 to 256.500 rev/min (d06:L37).
+Check: time stepping through the punch gives the same speed after it to 5.3e-14 (d06:L51).
+
+**D06-P006 (practice, O3).** P002's press, stroke 80 mm, 20 holes a minute, flywheel eight turns a hole at a mean of 300 rev/min, 8 % in total. Answer: f = 0.0625; motor gives 85.903 J, flywheel 1288.544 J; I = 16.320 kg·m²; 312.000 to 288.000 rev/min (d06:L162 to L165). Hints: (1) f = t/(2s); (2) flywheel's share E (1 − f); (3) the formula of the previous topic.
+
+**D06-P007 (worked, O3).** The shearing machine of P003 takes 0.6 s for each cut. Its flywheel runs at 240 rev/min before a cut and must not fall below 216 rev/min. Find the inertia.
+1. Motor during the cut: 1000 W × 0.6 s = 600 J; flywheel gives 2500 − 600 = 1900 J (d06:L169).
+2. ½ I (ω₁² − ω₂²) = 1900 J with ω₁ = 25.132741 and ω₂ = 22.619467 rad/s (d06:L354).
+3. I = 2 × 1900 / (ω₁² − ω₂²) = 31.663 kg·m² (d06:L170).
+4. The same as the previous topic's formula with the midpoint 228 rev/min and 10 % in total (d06:L171).
+
+**D06-P008 (practice, O3).** 3 kJ a cut, 30 cuts a minute, 0.4 s a cut, 300 rev/min before a cut and not below 285 rev/min. Answer: motor 1500 W; flywheel 2400 J; I = 49.881 kg·m² (d06:L176 to L178). Hints: (1) the motor's energy during the cut is P × 0.4 s; (2) speeds in rad/s; (3) I = 2ΔE / (ω₁² − ω₂²).
+
+**D06-P009 (worked, O4).** A riveting machine has a 2.2 kW motor; each rivet takes 8 kJ in 0.8 s. Its flywheel of 30 kg·m² runs at 320 rev/min before a rivet. Find the speed after the rivet, the time to recharge and the most rivets an hour.
+1. Motor during the rivet: 2200 × 0.8 = 1760 J (d06:L356); flywheel gives 8000 − 1760 = 6240 J (d06:L102).
+2. ω₁ = 33.510322 rad/s; ω₂ = √(ω₁² − 2 × 6240 / 30) = 26.588374 rad/s, 253.900 rev/min (d06:L103).
+3. The motor puts the 6240 J back in 6240 / 2200 = 2.8364 s (d06:L104).
+4. The shortest cycle is 0.8 + 2.8364 = 3.6364 s = 8000 / 2200 s, so at most 990 rivets an hour (d06:L105, L106).
+Check: time stepping at steady power gives the same speed after the rivet to 5.9e-15 (d06:L100, L332).
+
+**D06-P010 (practice, O4).** A 1.5 kW motor; 5 kJ a rivet in 0.5 s; 20 kg·m² at 300 rev/min before a rivet. Answer: flywheel gives 4250 J; 23.705705 rad/s (226.373 rev/min) after; recharge 2.8333 s; at most 1080 rivets an hour (d06:L182 to L185). Hints: (1) motor during the rivet is P × t; (2) the energy of the flywheel gives the new speed; (3) recharge = flywheel's share / P.
+
+**D06-P011 (worked, O4).** (a) The press of P005 gets a flywheel of 2.393690 kg·m², entering the punch at 270 rev/min. Will it finish the hole? (b) The press of P005 gets a 500 W motor. Can it keep up with 30 holes a minute?
+1. (a) The flywheel holds ½ I ω² = 956.803 J; the punch takes 1275.738 J from it (d06:L77, L78): it cannot.
+2. During the punch the net torque is 24 − 400 = −376 N·m (d06:L351); the flywheel's energy runs out after 956.803 / 376 rad = 145.800° of flywheel angle, 75 % of the punch's 194.40° (d06:L79).
+3. It would need ½ I ω² ≥ 1275.738 J: I ≥ 3.191587 kg·m² (d06:L82).
+4. (b) The motor gives 500 × 2 = 1000 J a cycle; a hole takes 1357.168 J: short by 357.168 J every hole (d06:L87 to L89). It cannot; it could keep up with at most 22.105 holes a minute (d06:L90).
+
+**D06-P012 (practice, O4).** P006's press with a flywheel of 1.632 kg·m², entering the punch at 300 rev/min. Answer: it holds 805.340 J of the 1288.544 J needed; it stops after 112.500° of flywheel angle, 62.50 % of the punch's 180°; 2.611 kg·m² would get through (d06:L189 to L193). Hints: (1) ½ I ω²; (2) the punch's torque less the motor's; (3) angle = energy / net torque.
+
+### 3.5 Assessment (route `assessment`)
+
+Eight items, two per objective (plan 6.6 heading 7 kinds: numeric with unit 4, "who supplies the energy during the punch?" as shares 1, thickness scaling 1, "will it get through?" with a reason 1, spot the error 1). Numbers are new; wording `[New]`.
+
+| ID | Objective | Kind | Wording | Answer | Slip feedback |
+|---|---|---|---|---|---|
+| D06-P101 | O1 | numeric | "A 16 mm hole in 8 mm plate of shear strength 400 MPa. Find the energy to punch one hole." | 643.398 J (d06:L196) | 1286.796 J (d06:L197): "The force falls to zero as the punch goes through. Use half the largest force." |
+| D06-P102 | O2 | numeric | "Each hole takes 1.2 kJ; the press makes 45 holes a minute. Find the motor power." | 900 W (d06:L198) | 54000 W (d06:L199): "45 holes a minute is one hole every 60/45 s." |
+| D06-P103 | O2 | shares | "A hole takes 1800 J, and the punching takes 8 % of the cycle. How much comes from the motor during the punch, and how much from the flywheel?" | 144 J and 1656 J (d06:L200) | 0 J and 1800 J: "The motor keeps working during the punch." |
+| D06-P104 | O3 | numeric | "For the press of P103, size the flywheel for 5 % in total about 250 rev/min." | 48.323 kg·m² (d06:L201) | 52.525 kg·m² (d06:L202): "The motor gives some of the energy during the punch. Use the flywheel's share." |
+| D06-P105 | O1 | scaling | "The plate goes from 10 mm to 15 mm, the hole stays the same. By what factor does the energy of a hole change?" | 2.25 (d06:L203) | 1.5: "Both the force and the distance grow with the thickness." |
+| D06-P106 | O4 | numeric | "A 1.8 kW motor; 6 kJ an operation in 0.6 s; a flywheel of 25 kg·m² at 280 rev/min before it. Find the speed after the operation." | 206.175 rev/min (21.590558 rad/s) (d06:L204, L205) | 186.089 rev/min (d06:L206): "The motor keeps working during the operation: the flywheel gives 6000 − 1800 × 0.6 J." |
+| D06-P107 | O4 | will it get through? | "The press of P005 gets a flywheel of 3 kg·m², entering the punch at 270 rev/min. Will it finish the hole? Why?" | No: it holds 1199.157 J but the punch takes 1275.738 J from it; it stops after 182.730° of the 194.40°; 3.192 kg·m² would get through (d06:L207 to L209, L30) | "Yes, it is spinning": "Compare the energy it holds with the energy the punch takes from it." |
+| D06-P108 | O3 | spot the error | "A press punches every 2.5 s, 0.25 s of punching, 2 kJ a hole; the flywheel turns 9 times a cycle. A solution says: 'The punch covers 36° of the crank, the cycle is 3240° of the flywheel, so the motor gives 2000 × 36/3240 = 22.2 J during the punch.' Find the error and the right value." | The two angles are on different shafts; the share is 36/360 = 324/3240 = 0.1 (d06:L212), so the motor (800 W, d06:L210) gives 200 J (d06:L211) | Accepting 22.222 J (d06:L213): "Measure both angles on the same shaft, or use the times." |
+
+### 3.6 Answer rule and tolerances (Solved problems and Assessment)
+
+A numeric answer is right when |answer − expected| ≤ atol + rtol |expected| (master S4) with rtol = 0.005 (plan proposal, FD-5) and atol 0.5 J for energies, 0.5 W for powers, 0.005 kg·m² for inertias, 0.05 rev/min or 0.005 rad/s for speeds, 0.05° for angles, 0.005 s for times, 0.0005 for shares and factors, 0.05 kN for forces `[New]`. Every slip of 3.5 lies far outside 0.5 % of its expected answer.
+
+### 3.7 Recap (route `summary`)
+
+Take-away (draft `[New]`): "The motor of a press supplies the energy of one hole over the whole cycle; the flywheel stores it and gives it out during the hole. Size the motor from the energy per cycle and the flywheel from its share of the energy."
+
+| Formula | Meaning |
+|---|---|
+| F_max = τ π d t; E = ½ F_max t | Punch force; energy of one hole (straight-line fall of the force) |
+| f = t / (2s) | Share of the cycle spent punching (uniform ram speed) |
+| P = E / t_c | Motor power |
+| Motor during the operation f E (or P t_op); flywheel ΔE = E − that | Who supplies the energy |
+| I = ΔE / (ω_mid² C_s) = 2ΔE / (ω₁² − ω₂²) | Flywheel size (previous topic) |
+| t_r = ΔE / P; fastest rate P / E | Recharge; most operations per second |
+| ½ I ω₁² > ΔE | The flywheel gets through the operation |
+
+Common mistakes: the motor sized for the punch; twice the plate taken as twice the energy; the flywheel sized for the whole energy of a hole; angles from two shafts in one ratio. Limits of the model: the force falls in a straight line, the ram's speed is uniform (F8 measures the size), the motor gives a steady torque or power, no friction, a rigid machine. A flywheel evens the speed within each cycle; a governor changes the mean speed when the load changes for good (D11, plan 9). Two recall questions `[New]`: "Why can a press use a motor far smaller than the power of the punch?" "What sets the most holes a minute a press can make?" Next: the chapter ends here; D07 onward are outside this plan (plan 9).
+
+## 4. Topic-specific GUI and interaction contract
+
+The common shell and tokens apply (master U1 to U7); only differences and content-specific details follow.
+
+| Item | Specification |
+|---|---|
+| Layout and priority | Workspace pattern plot-first (U2): stage = the pulse and stored energy on the flywheel-angle axis (the shared plot pair) above the speed against time; the press drawing and the three energy bars beside them; instruction above, observation below; essential controls under the plots. Desktop: plots left, bars, readouts and drawing right. Mobile: plots, bars, readouts, instruction, observation, controls, drawing, More. Guided shows only the activity's handle; Explore adds the controls of 2.2 (WD-1) |
+| Visualization policy (U7) | `2d-only`: every quantity is a function of one angle or one time; the press drawing is a display of the angle only, with no claim about the press's kinematics (DR12, 2.4.11). No 3D dependency or asset. The plan's press-shop station (plan 7.3) is not proposed now (DD-6) |
+| Plot 1 (torque and energy) | The plot pair of D02 on a 3240° axis, with ticks every 360° (one flywheel turn) and the pulse shaded; markers at the start and end of the pulse (5.5-F11 on the long axis) |
+| Plot 2 (speed against time) | Flywheel speed in rev/min against time in s over one cycle, the punch shaded, with the band from the lowest to the highest speed; the cursor in time. In a stall the curve ends at the stall time with a marker "stops here". For F4's motor too small, More shows the speed at the start of each hole falling hole by hole until the press stops (d06:L95) |
+| Energy bars | Energy per operation, motor during the operation, flywheel's share, to one scale, labelled in J |
+| Accessible alternative | The table of t, θ, pulse torque, stored energy and speed in More; readouts announced on change; all values reachable by keyboard |
+| Playback | 2.8 |
+| Compare | A002 and A003 compare immutable runs with the changed input named (U5) |
+| Invalid and recovery | The sentences of 2.6; gaps at invalid quantities (U5); the last valid result stays, marked as the previous one; Reset this restores the activity's start |
+
+### 4.1 Evidence and export contract (master E1, E2)
+
+**JSON run backup** (one record per saved run): `topicId` "D06"; `modelId` `d06-intermittent-machine`; `modelVersion`; `schemaVersion`; `contentVersion`; `conventionId` `D-xy-ccw-v1`; `parametersSI` (2.2); `solverConfig` `{ plotStepDeg: 1 }` and the consumed D03 configuration; `assumptions` (2.1 rows Assumptions); `consumed` (D02's and D03's modelId, modelVersion and runId); `runId` (SHA-256 of the canonical snapshot of all of the above, as D01 to D03 propose); the results of 2.5 with each Numeric's status and reason; the learner's prediction and observation text, marked as learner text.
+
+**CSV numerical export** (one row per sample of 2.8, plus the operation's start and end, the stall and the cursor rows marked in a `row` column): headers `row,theta_flywheel_deg,time_s,pulse_torque_Nm,motor_torque_Nm,E_J,omega_rad_per_s,omega_rev_per_min,status,reason`. Full numeric precision (shortest round-trip form); UTF-8; RFC 4180 quoting; text cells beginning with =, +, − or @ are prefixed with an apostrophe (spreadsheet-injection protection); a metadata block of `# key,value` lines first repeats `runId`, `modelVersion`, `conventionId`, the inputs, E, f, P, the motor and flywheel energies, I, the speeds before and after, the recharge and idle times with their statuses. A quantity with no value is an empty cell with its status and reason, never 0.
+
+**Print record:** objective, inputs, the two plots at the cursor, the bars and readouts, the learner's observation, results, assumptions, conclusion.
+
+**Import:** re-validate and re-solve under the current models (D06, D03, D02); reject unsupported versions, out-of-domain values and imported results or scores (E1).
+
+## 5. Verification cases and source approval
+
+### 5.1 Fixtures
+
+Every fixture is independent of the eventual model: its numbers come from the two scripts.
+
+| ID | Inputs | Expected | Source lines | Purpose |
+|---|---|---|---|---|
+| D06-F0 | 120 J every 3 s, taking 1 s, balanced motor | Power 40 W; motor during the operation 40 J; flywheel 80 J; recharge 80 J | d06:L8 to L13; ch:L384, L385 | The starter's hand-check (kept) |
+| D06-F1 | Punch 20 mm, 12 mm, 300 MPa, stroke 100 mm, 30 a minute, G = 9, 270 rev/min, 10 % in total | F_max 226194.67 N; E 1357.168026 J; f 0.06; P 678.584013 W; motor 81.430082 J; flywheel 1275.737945 J; Θ 3240°, pulse 194.40°, 24 and 400 N·m; I 15.957936 kg·m²; 29.688051 to 26.860617 rad/s; punch 0.12 s, cycle 2 s; what-if tables; limit 0.797897 kg·m² | d06:L18 to L58; ch:L387 to L407 | O1 to O3; A001 to A003; P001, P005 |
+| D06-F2 | F1 with a triangular pulse | Peak 800 N·m; flywheel 1276.959396 J (+0.0957 %); 29.689404 to 26.859264 rad/s | d06:L63 to L68; ch:L409 to L411 | Shape matters a little |
+| D06-F3 | F1 with I = 2.393690 kg·m², 270 rev/min before the punch | Holds 956.803459 J; `event-limited`, `D06.stall` at 145.800° (75 %), after 0.18 s; smallest 3.191587 kg·m² | d06:L73 to L82; ch:L413 to L415 | Flywheel too light; P011 |
+| D06-F4 | F1 with a 500 W motor | 1000 J in, 1357.168 J out; short 357.168 J; `infeasible`, `D06.motor-too-small`; fastest 22.105 a minute; 17 holes before stopping (display) | d06:L87 to L95; ch:L417 | Motor too small; P011 |
+| D06-F5 | Riveter 2.2 kW steady power, 8 kJ in 0.8 s, 30 kg·m², 320 rev/min before | Flywheel 6240 J; 33.510322 to 26.588374 rad/s; recharge 2.836364 s; 990 an hour; time and angle shares 0.22 each | d06:L100 to L109; ch:L419, L420 | P009 |
+| D06-F6a, F6b, F6c | Share 0, 1.2 and 1 | `invalid-input`, `D06.duty-fraction-out-of-range` | d06:L114 to L116; ch:L422, L423 | Invalid share (F6c new) |
+| D06-F7 | F1 punch with a steady-power motor of 678.584 W (reference-only) | Punch 0.12000637 s; motor 81.434406 J; flywheel 1275.733621 J (−0.0003 %); 26.860627 rad/s after | d06:L121 to L129 | Size of the mixed schedule (WD-4) |
+| D06-F8 | Assumption (b) against a crank of radius s/2 (reference-only) | Shares 0.06, 0.112599, 0.038289; flywheel's share 1275.738, 1204.352, 1305.203 J | d06:L134 to L144 | Size of assumption (b) |
+| D06-F9 | 25 mm hole, 10 mm plate, 350 MPa | 274889.36 N; 1374.446786 J | d06:L150, L151 | P002 |
+| D06-F10 | 2.5 kJ a cut, 24 a minute | 1000 W | d06:L155 | P003 |
+| D06-F11 | F9 at 20 a minute | 458.148929 W | d06:L157, L158 | P004 |
+| D06-F12 | F9, stroke 80 mm, 20 a minute, G = 8, 300 rev/min, 8 % | f 0.0625; 85.9029 / 1288.5439 J; I 16.319599 kg·m²; 312 to 288 rev/min | d06:L161 to L165 | P006 |
+| D06-F13 | F10 with 0.6 s a cut, 240 rev/min, not below 216 | 600 / 1900 J; I 31.662870 kg·m² | d06:L168 to L173 | P007 |
+| D06-F14 | 3 kJ, 30 a minute, 0.4 s, 300 to 285 rev/min | 1500 W; 2400 J; I 49.881198 kg·m² | d06:L176 to L178 | P008 |
+| D06-F15 | 1.5 kW, 5 kJ in 0.5 s, 20 kg·m², 300 rev/min | 4250 J; 23.705705 rad/s; 2.833333 s; 1080 an hour | d06:L181 to L185 | P010 |
+| D06-F16 | F12 with I = 1.631960 kg·m², 300 rev/min before | 805.340 / 1288.544 J; stall at 112.5° (62.5 %); smallest 2.611136 kg·m² | d06:L188 to L193 | P012 |
+| D06-F17 to F24 | The assessment items P101 to P108 | As 3.5 | d06:L196 to L213 | P101 to P108 |
+
+Model tests compare at rtol 1e-9 for energies, powers, inertias and speeds, and 1e-9 rad for stall angles (plan 6.6 heading 8).
+
+### 5.2 Reference execution, properties and browser scenarios
+
+**Executed (22 December 2026, Python 3.11, `py -3.11 -B`):** `reference/d06_reference.py --write` then `--check`: "output file identical", exit 0; two `--write` runs give byte-identical files. Every quantity by two routes written separately in the script: the bookkeeping in closed form against Simpson's rule of the punch force over its travel, exact segment integration of the net torque on the flywheel shaft with a direct search for its extremes, bisection of the speed band and of the limits, and fourth-order Runge-Kutta time stepping through the punch, the recharge, the stall and the rivet (and in angle for F7); the holes before a too-small motor stops, counted from the energy against stepping hole by hole. No route pair differs beyond its tolerance (d06:L340); the largest disagreement for each quantity is listed (d06:L312 to L338); the largest, 1.6e-10 for the triangular pulse's speed after the pulse, is within its 1e-9 (d06:L328). 86 of 86 chapter values cited print the same digits (d06:L304); one note is not a discrepancy (d06:L307; 5.4).
+
+**Not executed:** any application model, unit, content, browser, accessibility or export test (none exists); `npm ci`, `npm test` and builds (not run, by instruction). No independent review of the script (FD-14).
+
+**Property tests (for T2):** motor energy + flywheel's share = E; P t_c = E for the balanced motor; E ∝ t² at fixed d and τ; D02's fluctuation = flywheel's share for the rectangle; time share = angle share for the pure schedules; cycle time Θ/ω_mid for the rectangle; the speed returns to its start after a balanced cycle; stall iff ½ I ω₁² ≤ ΔE; fastest rate × E = P.
+
+**Browser scenarios (for T2):** the initial paused preset of 3.3; A001 to A003 with their observations; a 500 W motor shows the 2.6 sentence; a light flywheel with the speed before the punch ends the speed curve inside the punch; export JSON and CSV and re-import; hidden tab pauses Play; mobile order; reduced motion; keyboard reach of every readout and bar.
+
+### 5.3 Objective → activity → assessment → fixture traceability
+
+| Objective | Concepts | Activity | Solved | Assessment | Fixtures |
+|---|---|---|---|---|---|
+| O1 | C1, C2 | A001, A002 | P001, P002 | P101, P105 | F1, F8, F9, F17, F21 |
+| O2 | C3 | A001 | P003, P004 | P102, P103 | F0, F1, F10, F11, F18, F19 |
+| O3 | C4, C5 | A002, A003 | P005 to P008 | P104, P108 | F1, F2, F7, F12, F13, F14, F20, F24 |
+| O4 | C6 | A003 | P009 to P012 | P106, P107 | F3, F4, F5, F6a to F6c, F15, F16, F22, F23 |
+
+### 5.4 Source answer discrepancies and rights
+
+No source answers exist (1.4). Repository values: every chapter value cited agrees to its printed digits (d06:L304). One note (d06:L307): the chapter's "990.0 rivets an hour" (ch:L420) is the fastest steady rate E/P, the flywheel back at 320 rev/min just as the next rivet starts; the plan's "at most 990 rivets an hour" (plan 6.6 heading 7) says the same. Rights: all numbers newly authored; no figure or text from outside the repository.
+
+### 5.5 Findings
+
+Recorded, not fixed: each needs the owner or the plan's author.
+
+| ID | Finding | Affects |
+|---|---|---|
+| 5.5-F1 | D03 finding 5.5-F12 taken up: the press's cycle on the flywheel shaft is 3240° = 18π (d06:L347), beyond D02's harmonic limit of 8π = 1440° (d06:L348; D02 2.2). D06 builds its pulse as a `'polyline'`, for which D02 states no upper bound on the cycle angle, so version 0.1 needs no change to D02. **Candidate edge, proposed without editing D02:** D02 states one bound on the cycle angle for every curve kind, and lifts the harmonic bound if a smooth (harmonic) pulse is ever wanted. D03's sampling is adequate at this length (0.09° stall cells, 3241 plot samples, d06:L349, L350) | 2.3; D02 2.2 |
+| 5.5-F2 | Two gaps in D03's declared API: (i) the time schedule needs the speed after a given energy, ω₂ = √(ω₁² − 2ΔE/I), which `d03Run` offers only through D02 parameters: proposed pure helper `speedAfter(...)` beside `inertiaFor`; (ii) the Experiment's time axis needs the time at each angle, which D03 gives only for the whole cycle: proposed `D03Query.timeFromRefS`. The plan's `D03Query & { timeS }` (plan 6.6 heading 8) would make D06 integrate D03's speed itself. D03 not edited | 2.3, 2.5, 2.8, 4 |
+| 5.5-F3 | The plan's `D06Params.operation` has a `'punch'` kind (share from t/(2s)) and an `'energy'` kind with `operationTimeS`; an operation given by its energy and its share of the angle is missing, and the time kind needs a steady-power motor to stay exact. This file has three kinds: `'punch'`, `'energy'` (with a share) and `'timed'` | 2.2 |
+| 5.5-F4 | The plan's API takes the cycle time, the flywheel turns per cycle and the midpoint speed as three inputs, but they are tied: t_c = 2π G / ω_mid exactly for a rectangular pulse against a steady torque (2.4.6), approximately otherwise. This file derives the midpoint speed from the rate (`'from-rate'`) and offers `'before-operation'` as the other statement; the holes-per-minute control then changes the mean speed | WD-2; 2.2 |
+| 5.5-F5 | Plan 6.6 heading 8 says that with a constant-power motor (the riveter) the share of the time and the share of the angle differ. With a steady-power motor and an operation at a steady power they are equal, 0.22 each for the riveter (d06:L107, L108; 2.4.7); they differ only for a mixed schedule, and there by little: 0.0003 % in the flywheel's share for F7 (d06:L129) | 2.4.7; WD-4 |
+| 5.5-F6 | The plan's assessment item "spot the error in a solution that uses the angle share where the time share is wanted" has no case under this topic's assumptions, because the two shares are equal (2.4.6, 2.4.7). P108 uses the slip that does occur: angles from two different shafts in one ratio | 3.5 |
+| 5.5-F7 | The plan's motor control offers 100 to 3000 W, but states no outcome for a motor with more power than the duty needs; a steady-torque or steady-power motor would then speed the flywheel up every cycle. This file adds assumption (d) (WD-3) and the note `D06.motor-idles` | 2.1, 2.4.9, 2.6 |
+| 5.5-F8 | The plan gives D06 its own `D06.stall` while D03 owns the stall condition (D03 2.4.8); two codes for one event. This file keeps `D06.stall` with D03's `D03.stall` as its cause, as the plan's states table does | 2.6 |
+| 5.5-F9 | Assumption (b), f = t/(2s), is the plan's; with a crank the share is 0.1126 or 0.0383 depending on where the punch cuts in the stroke (d06:L139, L142), and the flywheel's share changes by −5.5957 % or +2.3096 % (d06:L140, L143). FD-11 should say whether the course keeps (b) | 2.1, 2.4.11 |
+| 5.5-F10 | The plan's group C prediction asks nothing; its states table lists the stall for a speed stated before the operation, but its controls have no speed statement. This file puts the stall in A003's More, with the preset speed stated before the punch | 3.3 |
+| 5.5-F11 | The plot pair is designed for 360° and 720° axes (plan 7.2, risk "720° and 3240° axes, many thin curves, a time axis", plan 11); D06 needs 3240° with a narrow pulse and a time axis. The shared plot contract (D02 5.5-F12) must cover it | 4 |
+| 5.5-F12 | The plan lists 8 fixtures; the objectives, solved problems and assessment need 18 more cases (F6c, F7 to F24). Their numbers are new and unreviewed | 5.1; FD-14 |
+
+## 6. Implementation and readiness
+
+Later T2 files, only after scope approval, the master Q3/Q4 queue and DD-8: `topic.ts` (2d-only, one surface, no Plant visit), `lesson.ts` (the content of section 3, referencing `draft/content.md` blocks once Phase B is accepted), `model.ts` (section 2, consuming D02 and D03 through their declared APIs only), `Lab.tsx`, original figures D06-FIG1 to D06-FIG5 in `assets/`, `tests/reference.json` cut from the two reference outputs, `tests/model.test.ts`, content, sentence and browser tests.
+
+| Gate | Status | Evidence / blocker |
+|---|---|---|
+| Topic SSOT and independent science review | BLOCKED | This file is a draft, unreviewed. Numbers computed by two independent scripts with several routes each (5.2); no independent reviewer has read the derivation or the scripts (FD-14) |
+| Source/rights and faculty content review | BLOCKED | No source opened (1.4, X-3, FD-1); FD-5, FD-11, FD-13; every `[Memory]` statement |
+| Scientific and content tests | BLOCKED | Not executed: no model or test exists. Only the reference script ran (5.2), which is not a test of the application |
+| Integrated browser/UX/accessibility | BLOCKED | Not executed: nothing built |
+| Performance/security/export | BLOCKED | Not executed: nothing built; the export contract (4.1) is unreviewed |
+| Candidate approval and release smoke | BLOCKED | Not deployed; no approval of this file, of the chapter plan or of its decisions; T2 also waits on DD-8, on the D02 and D03 drafts and on 5.5-F2 |
+
+Record of this revision: baseline `8a9f556`, branch `claude/content-d06` cut from the D03 draft head `3b31f0e`, master revision 0.11. No reviewer, lock, CI run, artifact or URL exists for D06.
+
+## 7. Working decisions awaiting the owner
+
+The chapter plan's owner decisions DD-1 to DD-12 are undecided. On the owner's direction of 22 December 2026 this file proceeds on the plan's recommendation for each one it relies on, to be ratified afterwards. Each line says where the decision is used, so that reversing it is a local edit.
+
+| Decision | Recommendation relied on | Where used here | To reverse |
+|---|---|---|---|
+| DD-1 Chapter placement | Keep `chapters/CH06-dynamics/`; decide the split later | Header, 1.1 | Change the path in the header and 1.1 |
+| DD-2 Queue and teaching order | Follow the master queue (D06 after D04); teaching order D01, D02, D03, D05, D04, D06 | 3.7 Next | Change the next-topic link |
+| DD-3 Speed-free exports; rest | Not used by D06 | — | — |
+| DD-4 Limits | Not used by D06 | — | — |
+| DD-5 Clockwise | Refuse | 1.2, 2.1 | Add a mirrored convention |
+| DD-6 Plant visit | None now; the press-shop station is not proposed | 4, 6 | Add a station section |
+| DD-7 Failure value | A failed quantity inside a run, never zero; `infeasible` for a motor too small or no running speed, `event-limited` for a stall, as the plan proposes | 2.5, 2.6, F3, F4 | Rename the statuses in 2.6 and the fixtures |
+| DD-8 Build waits for the K run contract | Yes for T2; T1 need not wait | 6 | — |
+| DD-9 Private prototype | No prototype stands behind D06 (plan H-03) | 1.1 | — |
+| DD-10 Force arrow kind | Not used by D06 (the press is a drawing without arrows) | 4 | Add the punch force arrow |
+| DD-11 Chapter SSOT | After faculty have seen the plan's sections 3 and 4 | Header | Move shared rules to a chapter SSOT |
+| DD-12 Five-student test | Applies | 1.1 Duration | Remove the measured-duration line |
+| WD-1 Modes `[New]`, **open** | Guided and Explore (master default; plan 6.6) rather than the D07 to D12 part's one mode. Kept open: to be settled for the whole family | 2.2 Controls, 3.3, 4 | Rewrite 3.3 for one mode with an optional unmarked guess |
+| WD-2 Speed from the rate `[New]` | The midpoint speed is 2π G / t_c (`'from-rate'`); `'before-operation'` for a stated speed (5.5-F4) | 2.2, 2.3, 3.3 | Take the midpoint speed as an input and derive the turns per cycle |
+| WD-3 Spare motor power `[New]` | Assumption (d): work at the rating until recharged, then idle (5.5-F7) | 2.1, 2.4.9, 2.6 | Refuse a motor larger than balanced, or model a motor characteristic |
+| WD-4 Mixed schedules `[New]` | `unsupported` in version 0.1; F7 shows the size (−0.0003 %) | 2.1, 2.6 | Support them with a time-stepped D03 path, which D03 does not now own |
+| WD-5 Operation kinds `[New]` | `'punch'`, `'energy'` with a share, `'timed'` (5.5-F3) | 2.2 | Return to the plan's two kinds |
+| WD-6 Assessment item P108 `[New]` | The two-shaft slip in place of the plan's angle-against-time error (5.5-F6) | 3.5 | Restore the plan's item with a mixed schedule, if WD-4 is reversed |
+
+Faculty items the file relies on with the plan's proposal: FD-5 (0.5 %), FD-9 (C_s as the total spread; midpoint mean speed, through D03), FD-11 (the three assumptions of the press, the motor's kind, the gear ratio), FD-13 (symbols), FD-14 (independent review). Proposals of this file that are not plan decisions and await faculty or the owner: the new codes, limits and sentences (2.2, 2.6); the extra outputs (2.5); the plot and playback rules (2.8, 4); the CSV columns (4.1); fixtures F6c and F7 to F24 (5.1); the assessment items and wording (3.5); the atol values (3.6).
+
+## Change log
+
+**Revision 0.1-authoring:** starter. **Revision 0.2 (22 December 2026):** rewritten to the topic template against master revision 0.11, from the chapter plan draft 0.1 section 6.6, on the owner's direction of 22 December 2026 ("Documents only", Phase A). Replaced: sections 1 to 6 of the starter. Kept: the starter's scope (own the work pulse and load schedule, consume energy and flywheel; prerequisites D02 and D03; "integrate drive minus load; require cycle balance", now 2.3 and 2.4.4; "time versus angle, negative stored energy, boundaries", now 2.4.6, 2.4.7, 2.4.10 and 2.6) and its hand-check as fixture D06-F0. Added: `reference/d06_reference.py` and its output.

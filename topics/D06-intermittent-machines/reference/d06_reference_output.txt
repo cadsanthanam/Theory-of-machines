@@ -350,4 +350,8 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1 on the flywheel shaft
   D03 stall-scan cell over the press cycle (36000 cells)     +0.09 deg
   F1: net torque during the punch                            -376 N m
   F1: punch angle in rad                                     +3.39292006587698 rad
+  F1: power during the punch, E / punch time                 +11309.7335529233 W
+  P007: 240 / 216 rev/min in rad/s                           25.132741 / 22.619467 rad/s
+  P003: cycle time 60 / 24                                   +2.5 s
+  P009: motor energy during the rivet, 2200 x 0.8            +1760 J
 END

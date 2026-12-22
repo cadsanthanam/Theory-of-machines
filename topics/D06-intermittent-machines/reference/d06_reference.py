@@ -667,6 +667,10 @@ def main():
     line("D03 stall-scan cell over the press cycle (36000 cells)", pr["span"] / DEG / 36000, "deg")
     line("F1: net torque during the punch", pr["Tm"] - pr["Tp"], "N m")
     line("F1: punch angle in rad", pr["thp"], "rad")
+    line("F1: power during the punch, E / punch time", Eh / (f * tc), "W")
+    line("P007: 240 / 216 rev/min in rad/s", f"{240 * RPM:.6f} / {216 * RPM:.6f} rad/s")
+    line("P003: cycle time 60 / 24", 60.0 / 24.0, "s")
+    line("P009: motor energy during the rivet, 2200 x 0.8", 2200.0 * 0.8, "J")
     emit("END")
 
 
