@@ -45,9 +45,9 @@ node topics/M02-mobility-mechanisms/tests/reference.mjs --motion   # read mechan
 
 ## Browser tests (Playwright, `e2e/`)
 
-`mobility.spec.ts`, `plant.spec.ts` and `plant-drag.spec.ts` cover the Experiment and the Plant station. There is no browser spec for the written sections yet.
+`mobility.spec.ts`, `plant.spec.ts` and `plant-drag.spec.ts` cover the Experiment and the Plant station. `written.spec.ts` covers a small part of the written sections: the name of the count, the feedback on a wrong option, and the size of the options.
 
-Browser tests need a preview build and installed Playwright browsers. On 22 December 2026 they were not run for this change because no Playwright browsers were installed on the authoring machine: BLOCKED, not passed. The shared spec `tests/scaffold/e2e/plant-visit-entry.spec.ts` was edited (the M02 station now ends at "Next: Solved problems") and is likewise not run.
+Browser tests need a preview build and installed Playwright browsers. On 22 December 2026, for revision 0.3.2-sections, a preview build passed on Chromium only: the M02 specs (22 tests), the shared accessibility sweep (six width and theme passes over every section, and the pass over stations M01 to M04), the M02 tests of `plant-parts.spec.ts` and the Next-link test of `plant-visit-entry.spec.ts`. Firefox, WebKit, real devices and screen readers: not run. For the revisions before it no browser test was run (no browsers were installed on that machine).
 
 ### Manual look at the accessibility rules (not a test run, not a PASS)
 
