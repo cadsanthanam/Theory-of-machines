@@ -240,20 +240,22 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
     W dm/2 tan(lambda) = 7.63943726841098 N.m; best efficiency: unsupported (every lead angle is 100 % efficient)
   Singular raise: lead angle + friction angle >= 90 deg
     lead angle 60 deg, mu = tan 30 deg: lam + phi = 90 deg -> raise singular
-  [singular, 5 mm outside, 4.5 mm pitch, 4 starts, mu 1.0] W=1000 N, outside dia 5 mm, pitch 4.5 mm, 4 start(s), mu=1
-      mean dia 2.75 mm; core dia 0.5 mm; lead 18 mm; one turn unwrapped: rise 18 mm on a base of 8.63937979737193 mm (19.9659430852449 mm along the slope)
-      lead angle 64.3605986887113 deg (1.12330435567276 rad); friction angle 45 deg (0.785398163397448 rad)
-      thread on its own, no torque: overhauling (both routes); friction needed 901.535175330749 N of a possible 432.705821131813 N (N=432.705821131813 N)
+  [singular, 7 mm outside, 5 mm pitch, 4 starts, mu 1.0] W=1000 N, outside dia 7 mm, pitch 5 mm, 4 start(s), mu=1
+      mean dia 4.5 mm; core dia 2 mm; lead 20 mm; one turn unwrapped: rise 20 mm on a base of 14.1371669411541 mm (24.4920290936063 mm along the slope)
+      lead angle 54.7451009133436 deg (0.955482260274402 rad); friction angle 45 deg (0.785398163397448 rad)
+      thread on its own, no torque: overhauling (both routes); friction needed 816.592203265878 N of a possible 577.215015020727 N (N=577.215015020727 N)
       thread torque to raise: singular (lead angle + friction angle >= 90 deg)
-      thread torque to lower (lowering sense) -0.483151367506061 N.m (force balance -0.483151367506061, work balance -0.483151367506062); hold it back with 0.483151367506061 N.m
-  [near singular: 5 mm outside, 4.5 mm pitch, 4 starts, mu 0.5] W=1000 N, outside dia 5 mm, pitch 4.5 mm, 4 start(s), mu=0.5
-      mean dia 2.75 mm; core dia 0.5 mm; lead 18 mm; one turn unwrapped: rise 18 mm on a base of 8.63937979737193 mm (19.9659430852449 mm along the slope)
-      lead angle 64.3605986887113 deg (1.12330435567276 rad); friction angle 26.565051177078 deg (0.463647609000806 rad)
-      thread on its own, no torque: overhauling (both routes); friction needed 901.535175330749 N of a possible 216.352910565906 N (N=432.705821131813 N)
-      thread torque to raise: singular (lead angle + friction angle >= 90 deg)
-      thread torque to lower (lowering sense) -1.06638819535533 N.m (force balance -1.06638819535533, work balance -1.06638819535533); hold it back with 1.06638819535533 N.m
-  Lead-angle domain: lead angle of 5 mm outside, 4.5 mm pitch, 4 starts = 64.3605986887113 deg (<= 60 deg)
-    5 mm outside, 4.9 mm pitch, 4 starts: 67.7688096704608 deg (> 60 deg -> invalid)
+      thread torque to lower (lowering sense) -0.386422646177486 N.m (force balance -0.386422646177486, work balance -0.386422646177485); hold it back with 0.386422646177486 N.m
+  [valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6] W=1000 N, outside dia 7 mm, pitch 5 mm, 4 start(s), mu=0.6
+      mean dia 4.5 mm; core dia 2 mm; lead 20 mm; one turn unwrapped: rise 20 mm on a base of 14.1371669411541 mm (24.4920290936063 mm along the slope)
+      lead angle 54.7451009133436 deg (0.955482260274402 rad); friction angle 30.9637565320735 deg (0.540419500270584 rad)
+      thread on its own, no torque: overhauling (both routes); friction needed 816.592203265878 N of a possible 346.329009012436 N (N=577.215015020727 N)
+      thread torque to raise 29.9860409294708 N.m (force balance 29.9860409294708, work balance 29.9860409294708); thread force at the mean radius 13327.129301987 N; N=11460.0448949396 N
+      thread efficiency 0.106152688490113 (work ratio 0.106152688490113)
+      one turn raising: work in 188.407851788537 J; load gains 20 J; friction 168.407851788537 J (walk 168.407851788537 J)
+      thread torque to lower (lowering sense) -0.991493251268867 N.m (force balance -0.991493251268867, work balance -0.991493251268868); hold it back with 0.991493251268867 N.m
+  Lead-angle domain (at most 60 deg): 7 mm outside, 5 mm pitch, 4 starts = 54.7451009133436 deg (valid)
+    5 mm outside, 4.5 mm pitch, 4 starts: 64.3605986887113 deg (> 60 deg -> invalid)
   Collar exactly on the holding edge of the jack: preset 3 starts, collar radius set so M_c = -M_lower
     friction radius 6.78235247921265 mm
   [jack edge] W=8000 N, outside dia 30 mm, pitch 6 mm, 3 start(s), mu=0.15, collar mu_c=0.12 on friction radius 6.78235247921265 mm, handle 400 mm
@@ -295,13 +297,13 @@ Signs: raising torque in the raising sense; lowering torque in the lowering sens
   query outside 0 to 2 pi (e.g. psi = 2 pi + 0.001) -> unsupported; let-go runs have no handle motion
 ====================================================================================================
 7. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the larger value unless stated)
-    2.70e-16  thread torque to raise: closed form (A) / force balance (B)  [worst at: P005 as 50 mm, 20 mm pitch, 1 start]
-    2.31e-16  thread torque to raise: closed form (A) / work over one turn (C)  [worst at: edge - 1e-6]
+    1.42e-15  thread torque to raise: closed form (A) / force balance (B)  [worst at: valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6]
+    1.30e-15  thread torque to raise: closed form (A) / work over one turn (C)  [worst at: valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6]
     0.00e+00  normal force raising: force balance (B) / axial balance (C)  [worst at: preset 1 start(s), thread only]
-    4.20e-16  thread efficiency: tan(lam)/tan(lam+phi) (A) / work ratio W L / (2 pi M) (C)  [worst at: P105]
+    1.31e-15  thread efficiency: tan(lam)/tan(lam+phi) (A) / work ratio W L / (2 pi M) (C)  [worst at: valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6]
     6.55e-15  friction work over one turn raising: 2 pi M - W L (A) / summed walk (C)  [worst at: edge + 1e-6]
-    8.07e-17  thread torque to lower: closed form (A) / force balance (B)  [worst at: singular, 5 mm outside, 4.5 mm pitch, 4 starts, mu 1.0]
-    1.61e-16  thread torque to lower: closed form (A) / work over one turn (C)  [worst at: singular, 5 mm outside, 4.5 mm pitch, 4 starts, mu 1.0]
+    4.93e-17  thread torque to lower: closed form (A) / force balance (B)  [worst at: valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6]
+    1.48e-16  thread torque to lower: closed form (A) / work over one turn (C)  [worst at: valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6]
     1.85e-16  collar torque: mu_c W R_c (A) / collar friction work per turn over 2 pi (C)  [worst at: preset 1 start(s), with collar]
     1.44e-16  overall efficiency: W L/(2 pi M_total) / eta M_thread / M_total  [worst at: preset 3 start(s), with collar]
     2.71e-16  best efficiency: (1 - sin phi)/(1 + sin phi) (A) / golden search (C)  [worst at: P006]

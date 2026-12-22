@@ -432,11 +432,11 @@ if __name__ == "__main__":
     mr60 = a_torques(1000.0, 0.02, lam60, math.tan(30 * DEG))[0]
     P("    lead angle 60 deg, mu = tan 30 deg: lam + phi = %s deg -> raise %s" %
       (F((lam60 + math.atan(math.tan(30 * DEG))) / DEG), "singular" if mr60 is None else F(mr60)))
-    s1 = jack("singular, 5 mm outside, 4.5 mm pitch, 4 starts, mu 1.0", 1000.0, 0.005, 0.0045, 4, 1.0)
-    s2 = jack("near singular: 5 mm outside, 4.5 mm pitch, 4 starts, mu 0.5", 1000.0, 0.005, 0.0045, 4, 0.5)
-    P("  Lead-angle domain: lead angle of 5 mm outside, 4.5 mm pitch, 4 starts = %s deg (<= 60 deg)"
-      % F(geometry(0.005, 0.0045, 4)[3] / DEG))
-    P("    5 mm outside, 4.9 mm pitch, 4 starts: %s deg (> 60 deg -> invalid)" % F(geometry(0.005, 0.0049, 4)[3] / DEG))
+    s1 = jack("singular, 7 mm outside, 5 mm pitch, 4 starts, mu 1.0", 1000.0, 0.007, 0.005, 4, 1.0)
+    s2 = jack("valid, 7 mm outside, 5 mm pitch, 4 starts, mu 0.6", 1000.0, 0.007, 0.005, 4, 0.6)
+    P("  Lead-angle domain (at most 60 deg): 7 mm outside, 5 mm pitch, 4 starts = %s deg (valid)"
+      % F(geometry(0.007, 0.005, 4)[3] / DEG))
+    P("    5 mm outside, 4.5 mm pitch, 4 starts: %s deg (> 60 deg -> invalid)" % F(geometry(0.005, 0.0045, 4)[3] / DEG))
     P("  Collar exactly on the holding edge of the jack: preset 3 starts, collar radius set so M_c = -M_lower")
     Rc_edge = -pre[(3, "thread")]["Ml"] / (muc0 * W0)
     P("    friction radius %s mm" % F(Rc_edge * 1e3))
