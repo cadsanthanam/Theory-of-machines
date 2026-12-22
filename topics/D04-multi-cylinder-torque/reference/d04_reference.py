@@ -724,6 +724,7 @@ def main():
     line("F1: one cylinder x 3 (equal basis)", 3 * R1["e1"]["dE"], "J")
     line("4 pi", FOUR)
     line("2 pi", TURN)
+    line("P106: one cylinder of P101 alone, fluctuation", R14["one"]["dE"], "J")
     emit("END")
 
 

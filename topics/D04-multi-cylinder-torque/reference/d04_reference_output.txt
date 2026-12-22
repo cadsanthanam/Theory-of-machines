@@ -516,4 +516,5 @@ Python 3.11, standard library only. Convention D-xy-ccw-v1. Cycle declared: 360 
   F1: one cylinder x 3 (equal basis)                                    +1651.84558738721 J
   4 pi                                                                  +12.5663706143592
   2 pi                                                                  +6.28318530717959
+  P106: one cylinder of P101 alone, fluctuation                         +906.819602272727 J
 END
