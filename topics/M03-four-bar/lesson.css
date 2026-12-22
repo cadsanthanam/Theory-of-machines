@@ -6,7 +6,7 @@
 .try-fourbar .try-handle input[type=range]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent);cursor:grab}
 .try-fourbar .try-cue{display:block;min-height:20px;font-size:13px;font-weight:600;color:var(--accent);text-align:center}
 .try-fourbar .try-observation{min-height:28px;margin:4px 0 8px;font-size:15px;line-height:22px}
-.fourbar-lesson .try-case-note{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;font-size:15px;line-height:22px}
+.fourbar-lesson .try-case-note{margin:0 0 12px;padding:8px 12px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;font-size:15px;line-height:22px}
 .try-fourbar .try-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.try-fourbar .try-controls select{min-height:44px;max-width:100%}
 .try-fourbar .try-controls .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto}
 .try-fourbar .try-more{margin-top:12px;border-top:1px solid var(--border)}.try-fourbar .try-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
@@ -36,7 +36,7 @@
 .try-beam .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-beam .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-beam .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -46,7 +46,7 @@
   .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-beam .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-beam .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-beam .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-beam .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-beam .plant-panel-bar,.try-beam .plant-reopen{display:none}
 .beam-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:beam/inline-size}
@@ -116,7 +116,8 @@
 .fb-check{border-top:1px solid var(--border)}
 .fb-table-wrap{overflow-x:auto;max-width:100%}.fb-table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}
 .fb-table th,.fb-table td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--border)}.fb-table thead th{font-weight:600}.fb-table tbody th{font-weight:600}
-.fb-lead{margin:0 0 12px}
+.fb-lead{margin:0 0 12px;max-width:72ch}
+.fb-names{margin:0 0 10px}.fb-names div{padding:4px 0;border-top:1px solid var(--border)}.fb-names dt{font-size:15px;line-height:22px}.fb-names dd{margin:0;font-size:15px;line-height:22px;font-weight:600}
 .fb-pairs{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .fb-pair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.fb-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}

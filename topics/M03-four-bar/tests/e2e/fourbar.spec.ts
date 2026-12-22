@@ -42,7 +42,7 @@ test('M03 a limited input stops at its limit and says so; More shows the length 
   await expect(page.getByTestId('fb-pq')).toHaveText('60 + 70 = 130 mm');
   await expect(page.getByTestId('fb-class')).toHaveText('double-rocker');
   await page.getByLabel('Change the lengths').selectOption('rocking');
-  await expect(page.getByTestId('fb-class')).toHaveText('not Grashof: all links rock');
+  await expect(page.getByTestId('fb-class')).toHaveText('all links rock (triple-rocker)');
   await expect(page.getByTestId('fb-sl')).toHaveText('40 + 80 = 120 mm');
 });
 test('M03 Play turns the crank, and a hidden tab is not needed to pause it',async({page})=>{

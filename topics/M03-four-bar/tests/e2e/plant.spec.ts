@@ -90,7 +90,7 @@ test('M03 Plant station: the 60 mm crank stops at its limits, cannot be dragged 
  await seeBothStops(page);
  await expect(outcome(page)).toContainText('The 60 mm crank could only swing 272° and stopped where the rod and beam line up. Neither it nor the beam turns all the way round.');
  await page.getByRole('button',{name:'Show the rule'}).click();
- await expect(page.getByTestId('rule-class')).toHaveText('non-Grashof');
+ await expect(page.getByTestId('rule-class')).toHaveText('all links rock (triple-rocker)');
  await expect(page.getByTestId('rule-swing')).toHaveText('272°');
  await expect(page.getByTestId('rule-ghosts')).toContainText('The faint engine stands at the two stops. At both, the rod and the beam are in one line');
  await expect(page.getByTestId('rule-ghosts')).toContainText('125° of swing');

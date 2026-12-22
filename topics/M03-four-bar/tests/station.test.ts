@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, endPoses, endsLine, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, limitBeamDeg, outcome, progressText, question, reachableDeg, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, ROD_MM, allTested, arcOf, chainName, beamDeg, beamRange, chooseCrank, classificationOf, compareLine, crankSwingDeg, domainDeg, endPoses, endsLine, equation, foundText, guessLine, headline, inputOf, isTested, learned, limitAt, limitBeamDeg, outcome, progressText, question, reachableDeg, ruleName, setGuess, startSnapshot, swingDeg, testedCount, toggleRule, turnTo, turnsAll } from '../station';
 import type { CrankMm, StationSnapshot } from '../station';
 import { queryAt } from '../model';
-import { BEAM, ghostPoses, poseMm, swingArc } from '../beamView';
+import { BEAM, PARTS, ghostPoses, poseMm, swingArc } from '../beamView';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
 /** Turn the handle the way a learner does: steps of 10 degrees (or toward a limit) many times. */
@@ -31,6 +31,13 @@ describe('the numbers come from the topic model', () => {
     expect(CRANKS.map(classificationOf)).toEqual(['crank-rocker', 'crank-rocker', 'non-Grashof']);
     expect(CRANKS.map(turnsAll)).toEqual([true, true, false]);
     expect(BORDERLINE_MM).toBe(50);
+    expect(CRANKS.map(c => chainName(classificationOf(c)))).toEqual(['crank-rocker', 'crank-rocker', 'all links rock (triple-rocker)']);
+  });
+  it('says the engineering name of the rule once, after the everyday words, and gives each part the name the lesson uses for that link', () => {
+    expect(ruleName).toBe('The check of the lengths is the shortest-plus-longest rule. Its engineering name is Grashof’s rule.');
+    for (const c of CRANKS) for (const s of [question(c), headline(c), endsLine(c), equation(c), chainName(classificationOf(c))]) expect(s).not.toMatch(/Grashof/);
+    const role = (id: string) => PARTS.find(p => p.id === id)!.role;
+    expect(role('crank')).toContain('the input'); expect(role('rod')).toContain('The rod is the coupler'); expect(role('beam')).toContain('the output'); expect(role('frame')).toContain('the fixed link');
   });
   it('the beam swing of a turning crank equals the law-of-cosines closed form, not a copy of the model', () => {
     for (const a of [30, 40]) {

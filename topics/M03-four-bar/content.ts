@@ -8,8 +8,8 @@
 // DRAFT: wording and numbers have had no faculty review. No inversion is tied to a named machine (chapter SSOT OI-02).
 import { queryAt, roles, runOf } from './model';
 import type { Classification, FourBarInput } from './model';
-import type { Field } from '../../src/shared/learning/grade';
-import { choice, f, num } from '../../src/shared/learning/authoring';
+import type { ChoiceField, Field } from '../../src/shared/learning/grade';
+import { f, num } from '../../src/shared/learning/authoring';
 
 const DEG = Math.PI / 180, TAU = 2 * Math.PI;
 /** Four link lengths in mm, in their order round the loop. */
@@ -30,12 +30,12 @@ export function lengthTests(mm: Loop) {
   return { longest: (T - C) / 2, shorterThree: (T + C) / 2, closes, flat: C === 0, shortLong: (T - G) / 2, middleTwo: (T + G) / 2, turns: closes && G > 0, borderline: closes && G === 0 };
 }
 
-/** The three names this lesson uses. They are used only for loops in which a link can turn fully: books do not agree on a name for a loop in which
- * no link can (some call every such case a double-rocker, some a triple-rocker), so no problem here asks for one (topic SSOT section 2C, question for faculty). */
+/** The three names a problem may ask for. They are used only for loops in which a link can turn fully. The lesson calls a loop in which no link can
+ * a triple-rocker, once, after the plain words (working convention C1-17, for faculty review); books do not agree on it, so no problem asks for that name. */
 export const KINDS = ['A double-crank', 'A crank-rocker', 'A double-rocker'] as const;
 const kindOf = (c: Classification): number => {
   const i = (['double-crank', 'crank-rocker', 'double-rocker'] as Classification[]).indexOf(c);
-  if (i < 0) throw new Error(`M03 content: ${c} has no name in this lesson`);
+  if (i < 0) throw new Error(`M03 content: ${c} is not one of the three kinds a problem asks for`);
   return i;
 };
 /** What the two links pinned to the fixed link do, in plain words. This holds for every loop that closes, whatever a book calls it. */
@@ -118,7 +118,14 @@ export interface Task {
   readonly figure?: FigureSpec;
 }
 
-const MM = { abs: 0.5 } as const, ANGLE = { abs: 0.5 } as const; // accepted rounding of a learner's answer: half a millimetre, half a degree
+// How close a typed answer must be (working convention C1-34 of 22 December 2026, for faculty review): a length within 0.5 percent or half of the last
+// digit asked for, whichever is wider (grade.ts takes the wider one), an angle within half a degree. The learner reads the same rule in `accuracy`.
+const MM = { tol: 0.005 } as const, ANGLE = { abs: 0.5 } as const;
+export const accuracy = 'Give sums of lengths in whole millimetres. Give other lengths, and angles, to one decimal place. A length is accepted within 0.5 percent, or within half of the last digit asked for if that is wider. An angle is accepted within half a degree.';
+/** A choice whose every wrong option carries the slip that leads to it, so the reply names that slip (grade.ts shows it first). */
+function pick(id: string, label: string, options: readonly string[], answer: number, slip: (option: number) => string): ChoiceField {
+  return { kind: 'choice', id, label, options, answer, slips: options.map((_, i) => (i === answer ? '' : slip(i))) };
+}
 const YESNO = ['Yes', 'No'] as const;
 const list = (v: readonly number[]) => v.slice(0, -1).join(', ') + ' and ' + v[v.length - 1];
 const lengthsOf = (k: Linkage) => [`Fixed link OD = ${k.OD} mm`, `Input OA = ${k.OA} mm`, `Coupler AB = ${k.AB} mm`, `Output DB = ${k.DB} mm`];
@@ -140,27 +147,36 @@ function poseSteps(k: Linkage, deg: number): string[] {
     `So AD = √${f(ad2, 0)} = ${ad} mm.`,
     `Triangle A, B, D now has three known sides: ${k.AB}, ${k.DB} and ${ad} mm.`,
     `Cosine rule at B: cos(angle) = (${sq(k.AB)} + ${sq(k.DB)} − ${f(ad2, 0)}) / (2 × ${k.AB} × ${k.DB}) = ${signed(cosMu, 4)}.`,
-    `The angle between the coupler and the output is ${f(p.mu, 1)}°.`,
+    `The inverse cosine gives the angle between the coupler and the output: ${f(p.mu, 1)}°.`,
   ];
 }
 function poseFields(k: Linkage, deg: number): Field[] {
   const p = poseAt(k, deg);
-  return [num('AD', 'Distance from pin A to pivot D', 'mm', p.AD, 1, MM), num('mu', 'Angle between the coupler and the output at B', '°', p.mu, 1, ANGLE)];
+  return [num('AD', 'Distance from pin A to pivot D', 'mm', p.AD, 1, { ...MM, slip: deg > 90 ? `Check the sign of cos ${deg}°. It decides whether the last term of the cosine rule makes AD longer or shorter.` : 'Use triangle O, A, D: two sides and the angle between them. Take the square root at the end.' }), num('mu', 'Angle between the coupler and the output at B', '°', p.mu, 1, { ...ANGLE, slip: 'Use the angle at B in triangle A, B, D. It lies between the two sides AB and DB, not at A and not at D.' })];
 }
+/** The angle datum with its sense, and the assembly drawn: everything a learner needs to draw the pose without the figure. */
+const poseGivens = (k: Linkage, deg: number) => [...lengthsOf(k), `Input angle ${deg}°, measured anticlockwise at O from the line OD`, 'Pin B is on the upper side of the line AD, as drawn'];
 const POSE_PROMPT = 'The input is turned to the angle given. How far is pin A from pivot D? What is the angle between the coupler and the output at pin B?';
 
 // ---- outcome 2: can the links close, can a link turn fully ----
+type Tests = ReturnType<typeof lengthTests>;
+const threeField = (t: Tests) => num('three', 'The three shorter links added together', 'mm', t.shorterThree, 0, { ...MM, slip: 'Leave the longest link out and add the other three.' });
+const closesField = (t: Tests) => pick('closes', 'Can the four links close into a loop?', YESNO, t.closes ? 0 : 1, i => i === 1
+  ? 'The closing test uses all three shorter links together. Comparing the longest link with only two of them is too strict.' : 'Four bars do not always close. Lay the three shorter ones end to end and compare them with the longest one.');
+const sumFields = (t: Tests) => [num('sl', 'Shortest link + longest link', 'mm', t.shortLong, 0, { ...MM, slip: 'Sort the four lengths first. Add the smallest of them to the largest, wherever they stand in the list.' }),
+  num('pq', 'The other two links added together', 'mm', t.middleTwo, 0, { ...MM, slip: 'Add the two links that are neither the shortest nor the longest.' })];
+const turnsField = (t: Tests) => pick('turns', 'Can a link turn all the way round?', YESNO, t.turns ? 0 : 1, i => i === 0
+  ? 'Closing into a loop is not enough for a full turn. Compare the two sums.' : 'You may have read the rule the wrong way round. Which of the two sums has to be the smaller one?');
 function testFields(mm: Loop): Field[] {
   const t = lengthTests(mm);
-  return [num('three', 'The three shorter links added together', 'mm', t.shorterThree, 0, MM), choice('closes', 'Can the four links close into a loop?', YESNO, t.closes ? 0 : 1),
-    num('sl', 'Shortest link + longest link', 'mm', t.shortLong, 0, MM), num('pq', 'The other two links added together', 'mm', t.middleTwo, 0, MM), choice('turns', 'Can a link turn all the way round?', YESNO, t.turns ? 0 : 1)];
+  return [threeField(t), closesField(t), ...sumFields(t), turnsField(t)];
 }
 function testSteps(mm: Loop): string[] {
   const t = lengthTests(mm), [s, p, q, l] = sorted(mm);
   return [
-    `Closing first. The longest link is ${l} mm. The other three add up to ${s} + ${p} + ${q} = ${f(t.shorterThree, 0)} mm.`,
+    `Closing first: the other three links must reach further than the longest one. The longest link is ${l} mm. The other three add up to ${s} + ${p} + ${q} = ${f(t.shorterThree, 0)} mm.`,
     t.closes ? `${l} is less than ${f(t.shorterThree, 0)}, so the four links can close into a loop.` : `${l} is not less than ${f(t.shorterThree, 0)}, so the four links cannot close into a loop.`,
-    `Now the turning rule. Shortest + longest = ${s} + ${l} = ${f(t.shortLong, 0)} mm.`,
+    `Now the turning rule: shortest + longest must be less than the other two. Shortest + longest = ${s} + ${l} = ${f(t.shortLong, 0)} mm.`,
     `The other two add up to ${p} + ${q} = ${f(t.middleTwo, 0)} mm.`,
     t.turns ? `${f(t.shortLong, 0)} is less than ${f(t.middleTwo, 0)}, so the shortest link can turn all the way round relative to the links pinned to it.`
       : `${f(t.shortLong, 0)} is more than ${f(t.middleTwo, 0)}, so no link can turn all the way round. Every link only rocks.`,
@@ -178,7 +194,16 @@ function firstPose(mm: Loop): number {
 }
 
 // ---- outcome 3: fix a different link ----
+const whichLink = (mm: Loop) => mm.map(l => `The ${l} mm link`);
 const fixedLabel = (mm: Loop, g: number) => `With the ${mm[g - 1]} mm link fixed, what is the linkage?`;
+const ROUND = 'Read the order round the loop, not a sorted list.';
+/** Why a learner might choose each kind: the place of the fixed link that would give it. */
+const KIND_SLIPS = [`That name needs the shortest link itself to be fixed. ${ROUND}`, `That name needs a link next to the shortest one to be fixed. ${ROUND}`, `That name needs the link opposite the shortest one to be fixed. ${ROUND}`] as const;
+const kindField = (mm: Loop, g: number) => pick('fix' + g, fixedLabel(mm, g), KINDS, kindWithFixed(mm, g), i => KIND_SLIPS[i]!);
+const bothField = (mm: Loop) => pick('both', 'Which link must be fixed so that both links pinned to it turn all the way round?', whichLink(mm), fixedFor(mm, 0) - 1,
+  i => turningWithFixed(mm, i + 1) === 1 ? 'With that link fixed, one of the two links pinned to it turns fully and the other rocks.' : 'With that link fixed, neither of the two links pinned to it turns fully.');
+/** States that the turning rule holds without printing the sums: the sums would show which link is the shortest. */
+const PASSES = 'Its lengths pass the shortest-plus-longest rule, so a link can turn fully.';
 function inversionSteps(mm: Loop): string[] {
   const t = lengthTests(mm), [s, p, q, l] = sorted(mm), at = mm.indexOf(s) + 1, before = mm[(at + 2) % 4]!, after = mm[at % 4]!, opposite = mm[(at + 1) % 4]!;
   // The sentences below name the cases in words: each is checked against the model's own classification before it is printed.
@@ -193,23 +218,26 @@ function inversionSteps(mm: Loop): string[] {
     `Fix the ${opposite} mm link: both links pinned to it only rock. This is a double-rocker.`,
   ];
 }
-const whichLink = (mm: Loop) => mm.map(l => `The ${l} mm link`);
 
 // ---- outcome 4: how far the output swings ----
+type Swing = ReturnType<typeof swingOf>;
+const endFields = (s: Swing) => [num('far', 'Longest distance from O to B', 'mm', s.far, 0, { ...MM, slip: 'At this end the two links are stretched out in one line, so their lengths add.' }),
+  num('near', 'Shortest distance from O to B', 'mm', s.near, 0, { ...MM, slip: 'At this end the two links are folded over each other, so one length is taken from the other.' })];
+const swingField = (s: Swing) => num('swing', 'Swing of the output', '°', s.swing, 1, { ...ANGLE, slip: 'Find the angle at D in both triangles, one for each end, and subtract. One of the angles alone is not the swing.' });
 function swingFields(k: Linkage): Field[] {
   const s = swingOf(k);
-  return [num('far', 'Longest distance from O to B', 'mm', s.far, 0, MM), num('near', 'Shortest distance from O to B', 'mm', s.near, 0, MM), num('swing', 'Swing of the output', '°', s.swing, 1, ANGLE)];
+  return [...endFields(s), swingField(s)];
 }
 function swingSteps(k: Linkage): string[] {
-  const s = swingOf(k), cosAt = (deg: number) => signed(Math.cos(deg * DEG), 4);
+  const s = swingOf(k), cosAt = (deg: number) => signed(Math.cos(deg * DEG), 5); // five decimals: with four the printed cosine does not give back the printed angle
   swingDifference(s); // the last step prints the same subtraction: refuse a set whose rounded angles would not agree
   return [
-    'The output is at an end of its swing when the input and the coupler lie in one straight line.',
+    'The output turns back where pin B is furthest from O or nearest to O. There the input and the coupler lie in one straight line.',
     `Stretched out, the distance from O to B is ${k.AB} + ${k.OA} = ${f(s.far, 0)} mm.`,
     `Folded over each other, it is ${k.AB} − ${k.OA} = ${f(s.near, 0)} mm.`,
     `At the first end, triangle O, D, B has sides ${k.OD}, ${k.DB} and ${f(s.far, 0)} mm.`,
     `Cosine rule at D: (${sq(k.OD)} + ${sq(k.DB)} − ${sq(s.far)}) / (2 × ${k.OD} × ${k.DB}) = ${cosAt(s.angleFar)}, so the angle at D is ${f(s.angleFar, 2)}°.`,
-    `At the other end the sides are ${k.OD}, ${k.DB} and ${f(s.near, 0)} mm. The same rule gives ${cosAt(s.angleNear)}, so the angle at D is ${f(s.angleNear, 2)}°.`,
+    `At the other end the sides are ${k.OD}, ${k.DB} and ${f(s.near, 0)} mm: (${sq(k.OD)} + ${sq(k.DB)} − ${sq(s.near)}) / (2 × ${k.OD} × ${k.DB}) = ${cosAt(s.angleNear)}, so the angle at D is ${f(s.angleNear, 2)}°.`,
     `The swing is ${f(s.angleFar, 2)}° − ${f(s.angleNear, 2)}° = ${f(s.swing, 2)}°, about ${f(s.swing, 1)}°.`,
   ];
 }
@@ -229,29 +257,31 @@ function swingFigure(k: Linkage, ends: boolean): FigureSpec {
 
 // ---- the problems ----
 const W1: Linkage = { OD: 100, OA: 40, AB: 90, DB: 70 }, P1: Linkage = { OD: 120, OA: 50, AB: 100, DB: 80 };
-const W2: Loop = [35, 95, 75, 90], P2: Loop = [50, 120, 65, 90];
+// The practice and question sets are ordered so that a named wrong method (adding links that stand side by side, leaving out the last one, reading the
+// neighbours from a sorted list) does not reach the right answer by luck; tests/content.test.ts works each of those methods through.
+const W2: Loop = [35, 95, 75, 90], P2: Loop = [50, 90, 120, 65];
 const W3: Loop = [40, 100, 80, 90], P3: Loop = [70, 110, 45, 95];
 
 export const worked: readonly Task[] = [
-  { id: 'M03-P007', kind: 'worked', outcome: 1, title: 'Where are the links at one input angle?', prompt: POSE_PROMPT, given: [...lengthsOf(W1), 'Input angle 60°, measured at O from the line OD'],
+  { id: 'M03-P007', kind: 'worked', outcome: 1, title: 'Where are the links at one input angle?', prompt: POSE_PROMPT, given: poseGivens(W1, 60),
     fields: poseFields(W1, 60), steps: poseSteps(W1, 60), hint: '', slip: '', explanation: '', figure: poseFigure(W1, 60, false) },
   { id: 'M03-P008', kind: 'worked', outcome: 2, title: 'Can the links close, and can one turn fully?', prompt: `Four links measure ${list(W2)} mm. Can they close into a loop? Can any link turn all the way round?`, given: [`Link lengths ${list(W2)} mm`],
     fields: testFields(W2), steps: testSteps(W2), hint: '', slip: '', explanation: '' },
   { id: 'M03-P009', kind: 'worked', outcome: 3, title: 'Fix each link in turn', prompt: `Four links are pinned in a loop in this order: ${list(W3)} mm. What does the linkage become when each link is fixed in turn?`, given: [`Order round the loop: ${list(W3)} mm`],
-    fields: [1, 2, 3, 4].map(g => choice('fix' + g, fixedLabel(W3, g), KINDS, kindWithFixed(W3, g))), steps: inversionSteps(W3), hint: '', slip: '', explanation: '', figure: loopFigure(W3) },
+    fields: [1, 2, 3, 4].map(g => kindField(W3, g)), steps: inversionSteps(W3), hint: '', slip: '', explanation: '', figure: loopFigure(W3) },
   { id: 'M03-P010', kind: 'worked', outcome: 4, title: 'How far does the output swing?', prompt: 'The input of this linkage turns all the way round. Through what angle does the output swing?', given: lengthsOf(W1),
     fields: swingFields(W1), steps: swingSteps(W1), hint: '', slip: '', explanation: '', figure: swingFigure(W1, true) },
 ];
 
 export const practice: readonly Task[] = [
-  { id: 'M03-P011', kind: 'practice', outcome: 1, title: 'Where are the links at one input angle?', prompt: POSE_PROMPT, given: [...lengthsOf(P1), 'Input angle 90°, measured at O from the line OD'],
+  { id: 'M03-P011', kind: 'practice', outcome: 1, title: 'Where are the links at one input angle?', prompt: POSE_PROMPT, given: poseGivens(P1, 90),
     fields: poseFields(P1, 90), steps: poseSteps(P1, 90), hint: 'Start with triangle O, A, D. At 90° the cosine is zero, so the last term of the cosine rule drops out.',
     slip: 'Use the angle at B, between the coupler and the output. It is not the angle at A or at D.', explanation: 'A right angle at O gives AD from two squares. The three sides of triangle A, B, D then give the angle at B.', figure: poseFigure(P1, 90, true) },
   { id: 'M03-P012', kind: 'practice', outcome: 2, title: 'Can the links close, and can one turn fully?', prompt: `Four links measure ${list(P2)} mm. Can they close into a loop? Can any link turn all the way round?`, given: [`Link lengths ${list(P2)} mm`],
     fields: testFields(P2), steps: testSteps(P2), hint: 'Do the closing test first. For the turning rule, add the shortest link to the longest link.',
-    slip: 'Add the shortest link to the longest link, not to its neighbour. Then compare with the other two.', explanation: 'The links close, but shortest + longest is more than the other two. Every link only rocks, whichever link is fixed.' },
-  { id: 'M03-P013', kind: 'practice', outcome: 3, title: 'Fix a different link', prompt: `Four links are pinned in a loop in this order: ${list(P3)} mm. A link can turn fully, because ${sorted(P3)[0]} + ${sorted(P3)[3]} is less than ${sorted(P3)[1]} + ${sorted(P3)[2]}.`, given: [`Order round the loop: ${list(P3)} mm`],
-    fields: [choice('fix1', fixedLabel(P3, 1), KINDS, kindWithFixed(P3, 1)), choice('fix2', fixedLabel(P3, 2), KINDS, kindWithFixed(P3, 2)), choice('both', 'Which link must be fixed so that both links pinned to it turn all the way round?', whichLink(P3), fixedFor(P3, 0) - 1)],
+    slip: 'Add the shortest link to the longest link, wherever they stand in the list. Then compare with the other two.', explanation: 'The links close, but shortest + longest is more than the other two. Every link only rocks, whichever link is fixed.' },
+  { id: 'M03-P013', kind: 'practice', outcome: 3, title: 'Fix a different link', prompt: `Four links are pinned in a loop in this order: ${list(P3)} mm. ${PASSES}`, given: [`Order round the loop: ${list(P3)} mm`],
+    fields: [kindField(P3, 1), kindField(P3, 2), bothField(P3)],
     steps: inversionSteps(P3), hint: 'Find the shortest link in the loop. Then ask where the fixed link sits: on it, next to it or opposite it.',
     slip: 'Read "next to" and "opposite" from the order round the loop, not from a sorted list.', explanation: 'The fixed link is named by where it sits relative to the shortest link in the loop.', figure: loopFigure(P3) },
   { id: 'M03-P014', kind: 'practice', outcome: 4, title: 'How far does the output swing?', prompt: 'The input of this linkage turns all the way round. Through what angle does the output swing?', given: lengthsOf(P1),
@@ -259,45 +289,50 @@ export const practice: readonly Task[] = [
     slip: 'Use coupler + input and coupler − input as the side OB of triangle O, D, B. Take the angle at D each time.', explanation: 'Two triangles with the same two sides at D give the two end angles. Their difference is the swing.', figure: swingFigure(P1, false) },
 ];
 
-const Q1: Loop = [115, 45, 105, 80], Q2: Linkage = { OD: 110, OA: 45, AB: 95, DB: 75 }, Q3: Loop = [25, 60, 45, 140], Q4: Loop = [55, 130, 85, 105];
-const Q5: Loop = [60, 35, 80, 70], Q6: Loop = [65, 40, 100, 50], Q7: Linkage = { OD: 90, OA: 30, AB: 85, DB: 60 }, Q8: Linkage = { OD: 105, OA: 35, AB: 100, DB: 75 };
+const Q1: Loop = [115, 45, 105, 80], Q2: Linkage = { OD: 110, OA: 45, AB: 95, DB: 75 }, Q3: Loop = [25, 60, 140, 45], Q4: Loop = [85, 55, 105, 130];
+const Q5: Loop = [70, 35, 80, 60], Q6: Loop = [65, 40, 100, 50], Q7: Linkage = { OD: 90, OA: 30, AB: 85, DB: 60 }, Q8: Linkage = { OD: 105, OA: 35, AB: 100, DB: 75 };
+const HELD = 'That link is held still. Look for a link that moves.', TURNED = 'That link is the input: it is the one turned by hand.';
 const q1 = roles(bar(Q1, 1, 2)), t3 = lengthTests(Q3), t4 = lengthTests(Q4), t6 = lengthTests(Q6), s7 = swingOf(Q7), s8 = swingOf(Q8);
 
 export const questions: readonly Task[] = [
   { id: 'M03-P015', kind: 'question', outcome: 1, title: 'Name the links', prompt: `Four links are pinned in a loop in this order: ${list(Q1)} mm. The ${Q1[0]} mm link is fixed and the ${Q1[1]} mm link is turned by hand.`, given: [],
-    fields: [choice('coupler', 'Which link is the coupler?', whichLink(Q1), Q1.indexOf(q1.b)), choice('output', 'Which link is the output?', whichLink(Q1), Q1.indexOf(q1.c))],
+    fields: [pick('coupler', 'Which link is the coupler?', whichLink(Q1), Q1.indexOf(q1.b), i => [HELD, TURNED, '', 'That link is pinned to the fixed link. The coupler touches no fixed pin.'][i]!),
+      pick('output', 'Which link is the output?', whichLink(Q1), Q1.indexOf(q1.c), i => [HELD, TURNED, 'That link is not pinned to the fixed link. The output swings or turns about a fixed pin.', ''][i]!)],
     hint: 'The coupler is the only link that is not pinned to the fixed link.', slip: 'Look for the link that does not touch the fixed link. The output is the other link that does.',
     explanation: `The ${q1.b} mm link is opposite the fixed link, so it is the coupler. The ${q1.c} mm link is the other link on the fixed link, so it is the output.`,
     figure: { mm: Q1, ground: 1, input: 2, degs: [firstPose(Q1)], look: 'plain', alt: `Four links of ${list(Q1)} mm pinned end to end in a closed loop, in that order.`, caption: 'The four links in their order round the loop. No link is marked.' } },
-  { id: 'M03-P016', kind: 'question', outcome: 1, title: 'A pose at 120°', prompt: POSE_PROMPT, given: [...lengthsOf(Q2), 'Input angle 120°, measured at O from the line OD'],
+  { id: 'M03-P016', kind: 'question', outcome: 1, title: 'A pose at 120°', prompt: POSE_PROMPT, given: poseGivens(Q2, 120),
     fields: poseFields(Q2, 120), hint: 'cos 120° = −0.5, so the last term of the cosine rule is added.', slip: 'Check the sign of cos 120°. Then use the angle at B, between the coupler and the output.',
     explanation: 'With the input past 90°, pin A is far from D. The coupler and the output open out to more than a right angle.', figure: poseFigure(Q2, 120, true) },
   { id: 'M03-P017', kind: 'question', outcome: 2, title: 'Will they close?', prompt: `Four links measure ${list(Q3)} mm.`, given: [],
-    fields: [num('three', 'The three shorter links added together', 'mm', t3.shorterThree, 0, MM), choice('closes', 'Can the four links close into a loop?', YESNO, t3.closes ? 0 : 1)],
+    fields: [threeField(t3), closesField(t3)],
     hint: 'Lay the three shorter links end to end in a straight line. Is that longer than the longest link?', slip: 'Add the three shorter links and compare the total with the longest link.',
     explanation: `The three shorter links reach only ${f(t3.shorterThree, 0)} mm. That is less than the ${f(t3.longest, 0)} mm link, so the ends can never meet.` },
   { id: 'M03-P018', kind: 'question', outcome: 2, title: 'Will a link turn fully?', prompt: `Four links measure ${list(Q4)} mm. They can close into a loop.`, given: [],
-    fields: [num('sl', 'Shortest link + longest link', 'mm', t4.shortLong, 0, MM), num('pq', 'The other two links added together', 'mm', t4.middleTwo, 0, MM), choice('turns', 'Can a link turn all the way round?', YESNO, t4.turns ? 0 : 1)],
-    hint: 'Sort the four lengths first. The turning rule uses the two ends of the sorted list against the two in the middle.', slip: 'Add the shortest link to the longest link, not to its neighbour. Then compare with the other two.',
+    fields: [...sumFields(t4), turnsField(t4)],
+    hint: 'Sort the four lengths first. The turning rule uses the two ends of the sorted list against the two in the middle.', slip: 'Add the shortest link to the longest link, wherever they stand in the list. Then compare with the other two.',
     explanation: `${f(t4.shortLong, 0)} mm is less than ${f(t4.middleTwo, 0)} mm, but only just. The shortest link can still turn all the way round.` },
-  { id: 'M03-P019', kind: 'question', outcome: 3, title: 'Which case is it?', prompt: `Four links are pinned in a loop in this order: ${list(Q5)} mm. A link can turn fully, because ${sorted(Q5)[0]} + ${sorted(Q5)[3]} is less than ${sorted(Q5)[1]} + ${sorted(Q5)[2]}.`, given: [],
-    fields: [choice('fix4', fixedLabel(Q5, 4), KINDS, kindWithFixed(Q5, 4)), choice('both', 'Which link must be fixed so that both links pinned to it turn all the way round?', whichLink(Q5), fixedFor(Q5, 0) - 1)],
+  { id: 'M03-P019', kind: 'question', outcome: 3, title: 'Which case is it?', prompt: `Four links are pinned in a loop in this order: ${list(Q5)} mm. ${PASSES}`, given: [],
+    fields: [kindField(Q5, 4), bothField(Q5)],
     hint: 'Find the shortest link in the loop. Then ask where the fixed link sits: on it, next to it or opposite it.', slip: 'Read "next to" and "opposite" from the order round the loop, not from a sorted list.',
     explanation: `The ${Q5[3]} mm link is opposite the shortest link, so both links pinned to it rock. Fixing the shortest link itself lets both its neighbours turn.`, figure: loopFigure(Q5) },
   { id: 'M03-P020', kind: 'question', outcome: 3, title: 'Fix a link and say what moves', prompt: `Four links are pinned in a loop in this order: ${list(Q6)} mm. They can close into a loop. The ${Q6[0]} mm link is fixed.`, given: [],
-    fields: [num('sl', 'Shortest link + longest link', 'mm', t6.shortLong, 0, MM), num('pq', 'The other two links added together', 'mm', t6.middleTwo, 0, MM),
-      choice('does', `With the ${Q6[0]} mm link fixed, what do the two links pinned to it do?`, BEHAVIOURS, behaviourWithFixed(Q6, 1)),
-      choice('other', 'Is there a different link you could fix so that a link turns all the way round?', YESNO, [2, 3, 4].some(g => turningWithFixed(Q6, g) > 0) ? 0 : 1)],
+    fields: [...sumFields(t6),
+      pick('does', `With the ${Q6[0]} mm link fixed, what do the two links pinned to it do?`, BEHAVIOURS, behaviourWithFixed(Q6, 1), i => i === 0 ? 'That happens when the shortest link is fixed and the lengths pass the turning rule. Check both points here.'
+        : 'You may have looked only at where the fixed link sits, next to the shortest one. Compare the two sums first.'),
+      pick('other', 'Is there a different link you could fix so that a link turns all the way round?', YESNO, [2, 3, 4].some(g => turningWithFixed(Q6, g) > 0) ? 0 : 1,
+        () => 'Fixing another link does not change the four lengths, so it does not change the two sums.')],
     hint: 'Apply the turning rule to the four lengths before you look at the fixed link.', slip: 'Test the lengths before you look at where the fixed link sits.',
     explanation: `${f(t6.shortLong, 0)} mm is more than ${f(t6.middleTwo, 0)} mm, so no link can turn all the way round. Both links on the fixed link only rock, whichever link is fixed.`, figure: loopFigure(Q6) },
   { id: 'M03-P021', kind: 'question', outcome: 4, title: 'Swing of the output', prompt: 'The input of this linkage turns all the way round. Through what angle does the output swing?', given: lengthsOf(Q7),
-    fields: [num('swing', 'Swing of the output', '°', s7.swing, 1, ANGLE)],
+    fields: [swingField(s7)],
     hint: `At the ends of the swing, pin B is at its furthest from O and at its nearest. Those two distances are ${f(s7.far, 0)} mm and ${f(s7.near, 0)} mm.`,
     slip: 'Each end of the swing gives a triangle O, D, B with three known sides. Take the angle at D each time, then subtract.',
     explanation: `The angle at D is ${f(s7.angleFar, 2)}° at one end and ${f(s7.angleNear, 2)}° at the other. ${swingDifference(s7)}`, figure: swingFigure(Q7, false) },
   { id: 'M03-P022', kind: 'question', outcome: 4, title: 'The ends of the swing', prompt: 'The input of this linkage turns all the way round and the output rocks.', given: lengthsOf(Q8),
-    fields: [choice('line', 'At each end of the swing, which two links lie in one straight line?', ['The input and the coupler', 'The coupler and the output', 'The input and the fixed link'], s8.crankAndCouplerInLine ? 0 : 1),
-      num('far', 'Longest distance from O to B', 'mm', s8.far, 0, MM), num('near', 'Shortest distance from O to B', 'mm', s8.near, 0, MM)],
+    fields: [pick('line', 'At each end of the swing, which two links lie in one straight line?', ['The input and the coupler', 'The coupler and the output', 'The input and the fixed link'], s8.crankAndCouplerInLine ? 0 : 1,
+        i => i === 1 ? 'Those two line up where a driven link that cannot turn fully has to stop. In this linkage the driven link turns fully.' : 'Those two line up twice in each turn, but the output is still moving there. It does not turn back.'),
+      ...endFields(s8)],
     hint: 'Pin B is furthest from O at one end of the swing and nearest to O at the other. Sketch both ends before you choose.',
     slip: 'Sketch the linkage where the output stops and turns back. See which two links have fallen into one line, then use their lengths.',
     explanation: 'The input and the coupler are stretched out at one end of the swing and folded over each other at the other.', figure: swingFigure(Q8, false) },

@@ -86,7 +86,7 @@ export interface PartLabel {
   readonly anchor: (pose: BeamPose) => Vec3;
   /** Where the label chip stands, in the engine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section teaches the four-bar chain and does not define the engine parts. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: each part is also given the name the lesson uses for that link (input, coupler, output, fixed link; working decision C1-21 of 22 December 2026). */
   readonly role: string;
   /** Where the part can be tapped besides its anchor: line pieces along it in the engine frame, for the pose on show (plan item P2-4). */
   readonly reach: (pose: BeamPose) => readonly (readonly [Vec3, Vec3])[];
@@ -95,15 +95,15 @@ const mid = (a: readonly [number, number], b: readonly [number, number]) => [(a[
 // Short names, four chips: the three moving links and the frame. Chips stand where the floating panel (right 38% of the stage) does not: above the engine and beside its foot.
 export const LABELS: readonly PartLabel[] = [
   { id: 'crank', text: 'Crank OA', chip: [10.8, 17.2, 2.6], anchor: p => { const m = mid([0, 0], p.a); return toScene(m[0], m[1], BEAM.armZ + BEAM.thick / 2); },
-    role: 'The crank turns about the crank shaft O. It is the link you turn.', reach: p => [[toScene(0, 0, BEAM.armZ), toScene(p.a[0], p.a[1], BEAM.armZ)]] },
+    role: 'The crank turns about the crank shaft O. It is the input, the link you turn.', reach: p => [[toScene(0, 0, BEAM.armZ), toScene(p.a[0], p.a[1], BEAM.armZ)]] },
   { id: 'rod', text: 'Rod AB', chip: [3.4, 20.8, 2.6], anchor: p => { const m = mid(p.a, p.b); return toScene(m[0], m[1], BEAM.rodZ + BEAM.thick / 2); },
-    role: 'The rod joins the crank pin A to the beam pin B. It carries the crank\u2019s motion to the beam.', reach: p => [[toScene(p.a[0], p.a[1], BEAM.rodZ), toScene(p.b[0], p.b[1], BEAM.rodZ)]] },
+    role: 'The rod is the coupler. It joins the crank pin A to the beam pin B and carries the motion from the crank to the beam.', reach: p => [[toScene(p.a[0], p.a[1], BEAM.rodZ), toScene(p.b[0], p.b[1], BEAM.rodZ)]] },
   { id: 'beam', text: 'Beam DB', chip: [-4.2, 20.8, 2.6], anchor: p => { const m = mid([FRAME_MM, 0], p.b); return toScene(m[0], m[1], BEAM.beamZ + BEAM.thick / 2); },
-    role: 'The beam rocks about its fixed pivot D. It is the link that is driven.',
+    role: 'The beam rocks about its fixed pivot D. It is the output, the link that is driven.',
     // from the counterweight end, through the pivot D, to the pin B
     reach: p => { const t = BEAM.tail; return [[toScene(FRAME_MM - (p.b[0] - FRAME_MM) * t, -p.b[1] * t, BEAM.beamZ), toScene(p.b[0], p.b[1], BEAM.beamZ)]]; } },
   { id: 'frame', text: 'Frame (fixed)', chip: [-3.4, 3.2, 2.6], anchor: () => [0, 6.2, -0.9],
-    role: 'The frame does not move. It carries the crank shaft O and the beam pivot D.', reach: () => [] },
+    role: 'The frame is the fixed link. It carries the crank shaft O and the beam pivot D.', reach: () => [] },
 ];
 /** The same parts as the page names them: for the line under the stage and the "Name a part" list (src/shared/plant/pickStore.ts). */
 export const PARTS: readonly PartInfo[] = LABELS.map(l => ({ id: l.id, name: l.text, role: l.role }));

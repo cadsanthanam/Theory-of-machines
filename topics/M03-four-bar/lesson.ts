@@ -1,7 +1,9 @@
 // M03 written sections: the words of the Overview, the Concepts and the Recap. Numbers inside the text come from content.ts (the model).
 // DRAFT wording, newly written for this lesson: no faculty review, no text taken from the lecture notes. Everyday words first, the engineering
 // term second, one idea per sentence (chapter SSOT X10). No internal identifier appears in any string here. No inversion is tied to a
-// named machine (chapter SSOT OI-02), and the borderline case where the two sums are equal is named but not taught (OI-06).
+// named machine (chapter SSOT OI-02). The borderline case where the two sums are equal is named and shown in the Experiment; no problem asks about it (OI-06).
+// Names (working conventions C1-01 and C1-17 of 22 December 2026, for faculty review): the everyday words come first, then the engineering name, once in
+// Concepts and once in the Recap list of names.
 import { examples, practice, questions, worked } from './content';
 import type { FigureSpec } from './content';
 
@@ -27,7 +29,7 @@ export const overview = {
     { to: '/lab/M01/concepts', label: 'Links, joints and constrained motion', text: 'A link is a body treated as rigid. A pin joint lets two links turn relative to each other.' },
     { to: '/lab/M02/concepts', label: 'Mobility and mechanisms', text: 'A mechanism with one freedom needs one input to set every position.' },
   ],
-  maths: 'You need addition, square roots and the cosine rule. No calculus is used.',
+  maths: 'You need addition, square roots, the cosine rule and the inverse cosine on a calculator. No calculus is used.',
 } as const;
 
 export interface Concept {
@@ -63,9 +65,9 @@ export const concepts: readonly Concept[] = [
     gist: 'Set the angle of the input, and every other link has to follow.',
     body: [
       'Turn the input to an angle. Pin A is now in a known place, because OA has a fixed length.',
-      'Pin B must be one coupler length from A and one output length from D. Only two points fit, one on each side of the line AD.',
+      'Pin B must be one coupler length from A and one output length from D. In general two points fit, one on each side of the line AD.',
       'So one input angle leaves two possible shapes. The experiment draws one of them and keeps to it.',
-      'One number, the input angle, sets every position. That is why a four-bar has one freedom. The count from the topic on mobility agrees.',
+      'Once you know which shape the linkage is in, one number, the input angle, sets every position. That is why a four-bar has one freedom. The count from the topic on mobility agrees.',
     ],
     rules: ['Freedoms = 3 × (links − 1) − 2 × (pin joints) = 3 × 3 − 2 × 4 = 1'],
     figure: examples.twoShapes,
@@ -91,7 +93,7 @@ export const concepts: readonly Concept[] = [
       'This is the shortest-plus-longest rule. Its engineering name is Grashof’s rule.',
       'If shortest + longest is less than the other two, the shortest link can turn all the way round relative to the links pinned to it.',
       'If shortest + longest is more than the other two, no link can turn all the way round. Every link only rocks, whichever link is fixed.',
-      'If the two sums are exactly equal, all four links can fall into one line. That borderline case is not covered in this lesson.',
+      'If the two sums are exactly equal, all four links can fall into one line. That borderline is called a change point. The experiment has one to try, and no problem here asks about it.',
       'The order of the links does not matter for this test. It matters in the next idea.',
     ],
     rules: ['Shortest + longest < the other two added together'],
@@ -106,7 +108,7 @@ export const concepts: readonly Concept[] = [
       'Holding a different link still is called an inversion. The links and their order round the loop stay the same. Only the fixed link changes.',
       'Now the order matters. Read “next to” and “opposite” from the order of the links round the loop.',
       'The table gives the three cases and their names. The names are used here only when a link can turn fully.',
-      'If the rule says no link can turn fully, both links on the fixed link only rock, whichever link is fixed. Books do not agree on a name for that case, so this lesson does not name it.',
+      'If the rule says no link can turn fully, all links rock, whichever link is fixed. This lesson calls that loop a triple-rocker. Books do not agree on the name, so no problem asks for it.',
       'With the link opposite the shortest fixed, the shortest link is the coupler. It still turns fully relative to its two neighbours. The experiment stops at each limit and does not show that full turn.',
     ],
     table: {
@@ -126,7 +128,7 @@ export const concepts: readonly Concept[] = [
     body: [
       'In a crank-rocker the output rocks between two end positions. At each end the input and the coupler lie in one straight line.',
       'At one end they are stretched out. The distance from O to B is then coupler + input.',
-      'At the other end they are folded over each other. The distance from O to B is then coupler − input.',
+      'At the other end they are folded over each other. The input is the shortest link here, so the distance from O to B is then coupler − input.',
       'Each end gives a triangle O, D, B with three known sides. The cosine rule gives the angle at D. The difference between the two angles is the swing.',
       'An input that cannot turn fully stops in the same way. It stops where the coupler and the output fall into one line. The experiment tells you when the handle reaches that place.',
       'The angle between the coupler and the output at pin B is called the transmission angle. Near 90° the coupler turns the output well. Near 0° or 180° the two links are almost in one line, and the coupler hardly turns the output.',
@@ -160,12 +162,24 @@ export const recap = {
       ['A link can turn fully, and the shortest link is fixed', 'Double-crank: both links on the fixed link turn fully'],
       ['A link can turn fully, and a neighbour of the shortest is fixed', 'Crank-rocker: the shortest turns fully, the other link rocks'],
       ['A link can turn fully, and the link opposite the shortest is fixed', 'Double-rocker: both links on the fixed link rock'],
-      ['No link can turn fully', 'Both links on the fixed link only rock, whichever link is fixed'],
+      ['No link can turn fully', 'All links rock, whichever link is fixed'],
       ['Distance from A to D', 'AD² = OD² + OA² − 2 × OD × OA × cos(input angle)'],
       ['Angle between coupler and output', 'cos(angle at B) = (AB² + DB² − AD²) / (2 × AB × DB)'],
-      ['Ends of a rocker’s swing', 'OB = coupler + input, and OB = coupler − input'],
+      ['Ends of the output’s swing in a crank-rocker', 'OB = coupler + input, and OB = coupler − input'],
     ],
   },
+  namesHeading: 'Names to know',
+  /** Everyday words first, then the engineering name (working conventions C1-01 and C1-17, for faculty review). */
+  names: [
+    { plain: 'The link held still', meaning: 'The fixed link, also called the frame.' },
+    { plain: 'A link that turns all the way round', meaning: 'A crank.' },
+    { plain: 'A link that only swings to and fro', meaning: 'A rocker.' },
+    { plain: 'Holding a different link still', meaning: 'An inversion of the same four links.' },
+    { plain: 'The shortest-plus-longest rule', meaning: 'Grashof’s rule.' },
+    { plain: 'A loop in which all links rock', meaning: 'A triple-rocker. Some books use another name.' },
+    { plain: 'Lengths for which the two sums are equal', meaning: 'A change point: all four links can fall into one line.' },
+    { plain: 'The angle between the coupler and the output', meaning: 'The transmission angle.' },
+  ],
   slipsHeading: 'Two slips to avoid',
   slips: [
     'Looking at the fixed link before testing the lengths. If no link can turn fully, both links on the fixed link only rock, whichever link is fixed.',
@@ -174,7 +188,7 @@ export const recap = {
   limitsHeading: 'What this lesson leaves out',
   limits: [
     'The links are ideal: perfectly rigid, with frictionless pins. Only positions are worked out. There are no forces, speeds or wear.',
-    'The borderline case, where shortest + longest equals the other two, is not covered.',
+    'The borderline case, where shortest + longest equals the other two, can be tried in the experiment. No problem here asks about it.',
     'A drawing of the links does not show whether real parts would collide.',
     'This is a draft. The wording and the numbers have not yet been reviewed by faculty.',
   ],

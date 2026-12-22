@@ -8,10 +8,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CircleCheck, Clock } from 'lucide-react';
 import { Button } from '../../src/shared/ui/Button';
-import { markAll, printAnswer } from '../../src/shared/learning/grade';
+import { feedback, markAll, printAnswer } from '../../src/shared/learning/grade';
 import type { Field, Mark, Marks } from '../../src/shared/learning/grade';
 import { LinkageFigure } from './Figure';
-import { practice, questions, worked } from './content';
+import { accuracy, practice, questions, worked } from './content';
 import type { Task } from './content';
 import { concepts, outcomes, overview, recap } from './lesson';
 import { metadata } from './topic';
@@ -77,7 +77,7 @@ function Answerable({ task, onResult }: { task: Task; onResult?: () => void }) {
   const message = !result ? '' : result.allRight ? 'Right. ' + task.explanation
     : result.anyEmpty ? 'Fill in every answer, then check.'
       : result.marks.includes('not-a-number') ? 'Enter each number without its unit, then check.'
-        : 'Not yet. ' + task.slip + ' You can change an answer and check again.';
+        : 'Not yet. ' + feedback(task.fields, values, result, task.slip) + ' You can change an answer and check again.';
   return <>
     <div className="fb-fields">{task.fields.map((field, i) => <FieldInput key={field.id} field={field} id={`${task.id}-${field.id}`} value={values[i]!} mark={result ? result.marks[i]! : null} onChange={v => set(i, v)} />)}</div>
     <div className="fb-actions">
@@ -165,6 +165,7 @@ export function SolvePage() {
   return <div className="fb-page" data-testid="fb-solve">
     <h2>Worked examples and practice</h2>
     <p className="fb-lead">Study each worked example a step at a time. Then try the practice problem beside it without looking.</p>
+    <p className="fb-lead" data-testid="fb-accuracy">{accuracy}</p>
     <div className="fb-pairs">{worked.map((w, i) => <div key={w.id} className="fb-pair"><TaskCard task={w} label={`Worked example ${i + 1}`} /><TaskCard task={practice[i]!} label={`Practice ${i + 1}`} /></div>)}</div>
     <div className="actions"><Link className="primary-link" to="/lab/M03/assessment">Next: Assessment<ArrowRight size={16} aria-hidden="true" /></Link></div>
   </div>;
@@ -177,6 +178,7 @@ export function AssessmentPage() {
   return <div className="fb-page" data-testid="fb-assessment">
     <h2>Check your understanding</h2>
     <p className="fb-lead">Eight questions, in any order. You can change an answer and check again as often as you like. Nothing is saved and nothing is scored against you.</p>
+    <p className="fb-lead" data-testid="fb-accuracy">{accuracy}</p>
     <div className="fb-assess">
       <div className="panel fb-navigator">
         <h3>Question {current + 1} of {questions.length}</h3>
@@ -200,6 +202,8 @@ export function RecapPage() {
       <h2>{recap.heading}</h2>
       <ul>{recap.ideas.map(x => <li key={x}>{x}</li>)}</ul>
       <div className="fb-table-wrap"><table className="fb-table"><thead><tr>{recap.table.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{recap.table.rows.map(row => <tr key={row[0]}><th scope="row">{row[0]}</th><td>{row[1]}</td></tr>)}</tbody></table></div>
+      <h3>{recap.namesHeading}</h3>
+      <dl className="fb-names" data-testid="fb-names">{recap.names.map(n => <div key={n.plain}><dt>{n.plain}</dt><dd>{n.meaning}</dd></div>)}</dl>
       <h3>{recap.slipsHeading}</h3>
       <ul>{recap.slips.map(x => <li key={x}>{x}</li>)}</ul>
       <h3>{recap.limitsHeading}</h3>

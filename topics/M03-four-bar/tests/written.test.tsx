@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { resetWrittenSession } from '../Written';
-import { practice, questions, worked } from '../content';
+import { accuracy, practice, questions, worked } from '../content';
 import { concepts, outcomes, overview, recap } from '../lesson';
 import { printAnswer } from '../../../src/shared/learning/grade';
 import type { SectionId } from '../../../src/shared/catalogue';
@@ -68,6 +68,8 @@ describe('every section of the topic shows authored content', () => {
     for (const idea of recap.ideas) expect(screen.getByText(idea)).toBeTruthy();
     for (const r of recap.recall) { expect(screen.getByText(r.prompt)).toBeTruthy(); expect(screen.getByText(r.answer)).toBeTruthy(); }
     expect(screen.getAllByRole('row')).toHaveLength(recap.table.rows.length + 1);
+    const names = screen.getByTestId('fb-names').textContent!;
+    for (const n of recap.names) expect(names).toContain(n.plain + n.meaning);
     expect(screen.getByRole('link', { name: new RegExp(recap.next.label) }).getAttribute('href')).toBe(recap.next.to);
     expect(screen.getByRole('button', { name: 'Print this page' })).toBeTruthy();
   });
@@ -82,6 +84,7 @@ describe('Solved problems', () => {
     });
     expect(screen.getAllByTestId('fb-step')).toHaveLength(4);
     expect(screen.getAllByTestId('fb-check')).toHaveLength(4);
+    expect(screen.getByTestId('fb-accuracy').textContent).toBe(accuracy);
   });
 
   it('a worked example opens one step at a time and shows its answers only when asked', () => {
@@ -137,7 +140,7 @@ describe('Solved problems', () => {
     expect(result()).toBe('Enter each number without its unit, then check.');
     type(AD, '120'); type(mu, '91.8');
     fireEvent.click(box.getByTestId('fb-check'));
-    expect(result()).toBe(`Not yet. ${p.slip} You can change an answer and check again.`);
+    expect(result()).toBe(`Not yet. ${p.fields[0]!.label} · ${p.fields[0]!.slip} You can change an answer and check again.`);
     expect(box.getAllByTestId('fb-mark').map(m => m.textContent)).toEqual(['check this one', 'right']);
     expect(AD.getAttribute('aria-invalid')).toBe('true');
     expect(box.getByTestId('fb-solution').textContent).toContain(p.steps![0]!);
@@ -196,6 +199,7 @@ describe('Assessment', () => {
     expect(within(screen.getByRole('navigation', { name: 'Assessment questions' })).getAllByRole('button')).toHaveLength(8);
     expect(screen.getByRole('heading', { name: 'Question 1 of 8' })).toBeTruthy();
     expect(count()).toBe('0 of 8 questions right');
+    expect(screen.getByTestId('fb-accuracy').textContent).toBe(accuracy);
     expect(screen.queryByTestId('fb-step')).toBeNull();
     expect(screen.queryByTestId('fb-answers')).toBeNull();
     expect(screen.queryByTestId('fb-solution')).toBeNull();
@@ -223,7 +227,9 @@ describe('Assessment', () => {
     type(box().getByRole('textbox'), '130');
     fireEvent.click(box().getByRole('radio', { name: 'Yes' }));
     fireEvent.click(box().getByTestId('fb-check'));
-    expect(box().getByTestId('fb-result').textContent).toContain('Not yet.');
+    const closes = q.fields[1]!;
+    if (closes.kind !== 'choice') throw new Error('expected a choice');
+    expect(box().getByTestId('fb-result').textContent).toContain(`Not yet. ${closes.label} · ${closes.slips![0]}`); // the slip of the option chosen
     expect(count()).toBe('0 of 8 questions right');
     // The wrong choice is marked on its group: named by its question, described by the mark, and flagged invalid.
     // Each radio sits in a label of class fb-option: that is only the structure the stylesheet relies on to stretch the radio over its row.

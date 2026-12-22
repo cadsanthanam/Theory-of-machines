@@ -10,6 +10,7 @@ import { nearestReachable, queryAt, runOf } from './model';
 import type { Classification, FourBarInput, Pt, Query, Run } from './model';
 import { CASE_PARAM, inputOf, lengthSets, openingFor } from './experimentCase';
 import type { ExperimentCase, LengthSetId } from './experimentCase';
+import { chainName } from './station';
 
 // The length sets and the opening case live in experimentCase.ts. The address names the opening case, so the Plant station can open this screen on its own frame (audit A-19).
 export { inputOf, lengthSets };
@@ -39,7 +40,6 @@ export function observationFor(c: Classification, touched: boolean, atLimit: boo
   }
 }
 
-const label = (c: Classification) => c === 'crank-rocker' ? 'crank-rocker' : c === 'double-crank' ? 'double-crank' : c === 'double-rocker' ? 'double-rocker' : c === 'non-Grashof' ? 'not Grashof: all links rock' : c;
 
 /** Fixed drawing frame for one choice of lengths, fixed link and input: bounds of every reachable pose, so the stage does not jump. */
 export function bounds(x: FourBarInput, run: Run) {
@@ -79,7 +79,7 @@ export function Stage({ run, q, view }: { run: Run; q: Query; view: { x: number;
   const sup = (p: Pt) => <path d={`M${p[0] - thick * 1.6} ${Y(p[1]) + thick * 2.6}L${p[0]} ${Y(p[1])}L${p[0] + thick * 1.6} ${Y(p[1]) + thick * 2.6}Z`} fill="var(--surface)" stroke="var(--ground)" strokeWidth={thick / 3} />;
   const names = ['Fixed', 'Input', 'Coupler', 'Output'];
   return <svg ref={svg} className="fb-stage" viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`} role="img"
-    aria-label={`Four-bar linkage: fixed link ${roles.g} mm, input ${roles.a} mm, coupler ${roles.b} mm, output ${roles.c} mm. ${label(run.classification)}.`}>
+    aria-label={`Four-bar linkage: fixed link ${roles.g} mm, input ${roles.a} mm, coupler ${roles.b} mm, output ${roles.c} mm. ${chainName(run.classification)}.`}>
     <rect x={view.x} y={-(view.y + view.h)} width={view.w} height={view.h} fill="var(--stage)" />
     {/* the circle the input end can reach, with the reachable arc in the success colour */}
     <circle cx={0} cy={0} r={roles.a} fill="none" stroke="var(--grid)" strokeWidth={thick / 3} strokeDasharray={`${thick} ${thick}`} />
@@ -174,7 +174,7 @@ function Bench({ start }: { start: ExperimentCase }) {
         <div><dt>Links in order</dt><dd>{mm.join(', ')} mm</dd></div>
         <div><dt>Shortest plus longest</dt><dd data-testid="fb-sl">{sorted[0]} + {sorted[3]} = {sorted[0] + sorted[3]} mm</dd></div>
         <div><dt>The other two</dt><dd data-testid="fb-pq">{sorted[1]} + {sorted[2]} = {sorted[1] + sorted[2]} mm</dd></div>
-        <div><dt>This chain</dt><dd data-testid="fb-class">{label(run.classification)}</dd></div>
+        <div><dt>This chain</dt><dd data-testid="fb-class">{chainName(run.classification)}</dd></div>
         {shown.mu !== undefined && <div><dt>Angle between coupler and output</dt><dd>{(shown.mu / DEG).toFixed(1)}°</dd></div>}
       </dl>
       <p data-testid="fb-rule">If the shortest and longest links add up to less than the other two, the shortest link can turn all the way round relative to the two links joined to it. Which links you see turning depends on which link is fixed: fix the shortest link itself and the two links joined to it turn instead.</p>

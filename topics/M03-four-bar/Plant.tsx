@@ -18,7 +18,7 @@ import { BeamOverlay } from './PlantOverlay';
 import { LIGHT, PARTS } from './beamView';
 import { beamSession, resetStation } from './plantStore';
 import { stationExperimentPath } from './experimentCase';
-import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chooseCrank, classificationOf, crankSwingDeg, endsLine, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
+import { BEAM_MM, BORDERLINE_MM, CRANKS, DEG, FRAME_MM, GUESSES, ROD_MM, START_CRANK, arrive, beamRange, caveat, chainName, chooseCrank, classificationOf, crankSwingDeg, endsLine, equation, foundText, guessLabel, inputOf, isTested, learned, limitAt, outcome, question, ruleName, runFor, setGuess, toggleRule, turnTo, turnsAll } from './station';
 import { Stage, bounds } from './TryFourBar';
 import { queryAt } from './model';
 import './lesson.css';
@@ -62,12 +62,12 @@ const Plant: PlantVisitComponent = () => {
     <dl className="beam-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{crank} mm</dd></div><div><dt>Rod</dt><dd>{ROD_MM} mm</dd></div><div><dt>Beam</dt><dd>{BEAM_MM} mm</dd></div><div><dt>Frame</dt><dd>{FRAME_MM} mm</dd></div><div><dt>Beam swing</dt><dd data-testid="plant-swing">{Math.round(range.swing)}°</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="beam-status-list" data-testid="plant-status-list">
-      <li>The positions and the beam swing are the M03 model&rsquo;s, checked against an independent calculation in the project&rsquo;s tests.</li>
-      <li>Only the 30, 60, 70 and 80 mm lengths are in the chapter. The 40 and 60 mm cranks and the order of the links on this engine are proposals (chapter SSOT M03, OI-02, OI-06). The beam engine as a setting has no source (OI-11). The question and sentences are draft wording, faculty review pending.</li>
+      <li>The positions and the beam swing come from the same calculation as the 2D experiment, checked against an independent calculation in the project&rsquo;s tests.</li>
+      <li>Only the 30, 60, 70 and 80 mm lengths are in the chapter plan. The 40 and 60 mm cranks and the order of the links on this engine are proposals. The beam engine as a setting has no source. The question and sentences are draft wording, faculty review pending.</li>
       <li>The engine is a teaching model drawn larger than life, not a particular engine. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless pins. No steam, speed, load, friction or wear is modelled or implied.</li>
-      <li>The borderline crank, {BORDERLINE_MM} mm ({BORDERLINE_MM} + {FRAME_MM} = {ROD_MM} + {BEAM_MM}), is not shown: the linkage can pause there and that is not taught in this station. Fix a different link and the locomotive coupling rods are not built (OI-02).</li>
-      <li>The 2D experiment opens from here with the same link fixed, the {FRAME_MM} mm frame, and the {START_CRANK} mm crank. It does not have the other cranks, and its diagram is a mirror image of this engine.</li>
+      <li>The borderline crank, {BORDERLINE_MM} mm ({BORDERLINE_MM} + {FRAME_MM} = {ROD_MM} + {BEAM_MM}), is not shown on this engine: with it all four links can fall into one line. The 2D experiment has another set of lengths of that kind.</li>
+      <li>The 2D experiment opens from here with the same link fixed, the {FRAME_MM} mm frame, and the {START_CRANK} mm crank. It does not have this engine with the other cranks, and its diagram is a mirror image of this engine.</li>
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
@@ -99,8 +99,9 @@ const Plant: PlantVisitComponent = () => {
     {snap.rule && <div className="beam-count panel" data-testid="rule-panel">
       <h2>Show the rule</h2>
       <p>The amber ring on the engine is the path of the crank pin about the crank shaft. {turnsAll(crank) ? <>It is a full ring: the {crank} mm crank can reach every angle.</> : <>It is an arc with a stop at each end: the {crank} mm crank can only swing <strong data-testid="rule-swing">{crankSwingDeg(crank)}°</strong>.</>}</p>
-      <p>Classified by the model as <strong data-testid="rule-class">{classificationOf(crank)}</strong>. Beam swing {Math.round(range.swing)}°.</p>
+      <p>This linkage: <strong data-testid="rule-class">{chainName(classificationOf(crank))}</strong>. Beam swing {Math.round(range.swing)}°.</p>
       <p data-testid="rule-ghosts">{endsLine(crank)} <small>Draft wording, faculty review pending.</small></p>
+      <p data-testid="rule-name">{ruleName}</p>
       <details><summary>Show the equation</summary><p data-testid="rule-equation">{equation(crank)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}

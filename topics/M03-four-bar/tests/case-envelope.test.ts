@@ -210,9 +210,9 @@ describe('M03 case envelope: what is refused', () => {
   });
 });
 
-describe('M03 case envelope and the shared problem board, which puts a plain problem id in the same parameter', () => {
-  // src/shared/learning/Board.tsx links to "/lab/<topic>/experiment?case=<problem id>" and looks the value up among problem ids, exactly.
-  // M03 does not use that board today. Neither reader can take the other's value for its own.
+describe('M03 case envelope and problem ids, which the shared problem board carries in a parameter of its own', () => {
+  // The board writes and reads `problem=<problem id>` (src/shared/learning/Board.tsx); `case` carries only the share-case envelope of master U1.
+  // Links made before 22 December 2026 could carry a problem id in `case`. Such a value is refused here, and no envelope can be read as a problem id.
   const problemIds = [...worked, ...practice, ...questions].map(p => p.id);
   it('a problem id is refused here', () => {
     expect(problemIds.length).toBeGreaterThan(0);
@@ -222,7 +222,7 @@ describe('M03 case envelope and the shared problem board, which puts a plain pro
       expect(openingFor(id).start).toEqual(startCase);
     }
   });
-  it('an envelope is never a problem id there', () => {
+  it('an envelope is never a problem id', () => {
     for (const c of all) {
       const payload = encodeCase(c);
       expect(payload.startsWith('eyJ')).toBe(true); // base64url of a JSON object always starts this way
