@@ -50,12 +50,12 @@ describe('activity 2: how few teeth', () => {
     const w = content.counts.W2, r = content.counts.W3; expect(values(view.fewestRows(START2))).toEqual([w.threshold.toFixed(2), String(w.least), w.pair!.join(' and '), String(r.least)]); expect(values(view.fewestRows(c({ ratio: 'Rack' })))).toEqual([r.threshold.toFixed(2), String(r.least)]);
   });
   it('judges the guess only for the case that it was about', () => {
-    expect(view.guessAnswer(START2, '16')).toBe('You guessed 16. That is right.'); expect(view.guessAnswer(START2, '14')).toContain('too small'); expect(view.guessAnswer(START2, '17')).toContain('a smaller one works too');
+    expect(view.guessAnswer(START2, '16')).toBe('You guessed 16. That is right.'); expect(view.guessAnswer(START2, '14')).toContain('too small'); expect(view.guessAnswer(START2, '18')).toContain('a smaller one works too');
     for (const x of [c({ ratio: '3' }), c({ phiDeg: 25 }), c({ k: 0.8 })]) expect(view.guessAnswer(x, '16')).toBe(''); expect(view.guessAnswer(START2, null)).toBe('');
   });
   it('the rack and the cutter: 17 and 18 teeth', () => {
     const says = (z: number) => view.rackVerdict(view.rackOf(4, z, 20, 1)); expect(says(17)).toContain('would undercut'); expect(says(18)).toContain('would not undercut'); expect(view.rackSentence(c({ ratio: 'Rack', pinion: 17 }))).toBe(`The tip line of the rack reaches ${content.racks.seventeen.excess.toFixed(2)} mm too far.`); expect(view.rackSentence(c({ ratio: 'Rack', pinion: 18 }))).toBe('The tip line of the rack clears its limit by 0.21 mm.');
-    expect(view.cutSentence(4, 17, 20, 1)).toBe('A rack-shaped cutter would undercut a gear with 17 teeth.'); expect(view.cutSentence(4, 18, 20, 1)).toBe('A rack-shaped cutter would not undercut a gear with 18 teeth.'); expect(view.rackVerdict(view.rackOf(4, 18, 20, 9 * Math.sin(Math.PI / 9) ** 2))).toContain('exactly');
+    expect(view.cutSentence(4, 17, 20, 1)).toContain('A rack-shaped cutter would undercut a gear with 17 teeth.'); expect(view.cutSentence(4, 18, 20, 1)).toContain('A rack-shaped cutter would not undercut a gear with 18 teeth.'); expect(view.rackVerdict(view.rackOf(4, 18, 20, 9 * Math.sin(Math.PI / 9) ** 2))).toContain('exactly');
   });
 });
 

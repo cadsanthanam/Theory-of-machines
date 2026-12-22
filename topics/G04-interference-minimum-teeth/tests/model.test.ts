@@ -89,7 +89,8 @@ describe('any pair', () => {
   it('another module changes every length by the same factor and never the class', () => { for (const i of grid) { const d = data(i), e = data({ ...i, module_m: 0.009 }); expect(e.classification).toBe(d.classification); expect(e.wheelTipExcess_m).toBeCloseTo(3 * d.wheelTipExcess_m, 13); } });
   it('the limit is one narrow band, and all three classes are reached across it', () => {
     const i = find('G04-L1').inputs as unknown as PairCheckInput, at = (dk: number) => data({ ...i, addendumCoefficient2: i.addendumCoefficient2 + dk }).classification;
-    expect([at(-1e-8), at(-5e-10), at(0), at(5e-10), at(1e-8)]).toEqual(['clear', 'limit', 'limit', 'limit', 'interference']); expect(model.checkPair(i).diagnostics[0]!.fields).toEqual(['addendumCoefficient2']);
+    expect([at(-1e-8), at(-2e-10), at(0), at(2e-10), at(1e-8)]).toEqual(['clear', 'limit', 'limit', 'limit', 'interference']); // the band is measured along the line of action, as in G03
+    expect(model.checkPair(i).diagnostics[0]!.fields).toEqual(['addendumCoefficient2']);
   });
 });
 

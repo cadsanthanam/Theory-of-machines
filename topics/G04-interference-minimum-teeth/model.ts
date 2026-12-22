@@ -62,10 +62,10 @@ export interface RackCheckData {
 
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });
 const positive = (x: number) => Number.isFinite(x) && x > 0;
-/** Width of the band in which a tip counts as exactly at its limit, in modules (chapter plan, section 4.5). */
+/** Width of the band in which a tip counts as exactly at its limit, in modules (chapter plan, section 4.5). For a pair it is measured along the line of action, as in G03. */
 const BAND = 1e-9;
 const AT_LIMIT = 'interference-at-limit';
-const classify = (largestExcess: number, module_m: number): InterferenceClassification => (largestExcess > BAND * module_m ? 'interference' : largestExcess >= -BAND * module_m ? 'limit' : 'clear');
+const classify = (furthest: number, module_m: number): InterferenceClassification => (furthest > BAND * module_m ? 'interference' : furthest >= -BAND * module_m ? 'limit' : 'clear');
 const atLimit = (...fields: string[]) => note(AT_LIMIT, 'The tip passes exactly through the interference point. This is the largest addendum allowed here.', ...fields);
 
 /** Whether the tips of an external pair reach past the interference points, by how much, and how large the addenda could be. */
@@ -77,8 +77,9 @@ export function checkPair(input: PairCheckInput): Outcome<PairCheckData> {
   // O1 N1 N2 and O2 N2 N1 have a right angle at the gear's own base circle, so the other interference point is at √(rb² + N1N2²) from the shaft.
   const line = mesh.data.interferencePoint1Distance_m + mesh.data.interferencePoint2Distance_m;
   const gear = (z: number, k: number) => { const largest = Math.hypot(baseRadius(m, z, phi), line); return { excess: tipRadius(m, z, k, false) - largest, largest, addendum: largest - pitchRadius(m, z) }; };
-  const one = { ...gear(z1, k1), field: 'addendumCoefficient1' }, two = { ...gear(z2, k2), field: 'addendumCoefficient2' }, pinionIsGear = z1 <= z2 ? 1 : 2;
-  const [pinion, wheel] = pinionIsGear === 1 ? [one, two] : [two, one], classification = classify(Math.max(wheel.excess, pinion.excess), m), past = BAND * m;
+  // The class asks G03's question, on the same lengths: does the tip crossing lie past the interference point along the line? So the two topics cannot disagree at the limit.
+  const one = { ...gear(z1, k1), field: 'addendumCoefficient1', beyond: mesh.data.driverTipCrossing_m - mesh.data.interferencePoint2Distance_m }, two = { ...gear(z2, k2), field: 'addendumCoefficient2', beyond: -mesh.data.drivenTipCrossing_m - mesh.data.interferencePoint1Distance_m }, pinionIsGear = z1 <= z2 ? 1 : 2;
+  const [pinion, wheel] = pinionIsGear === 1 ? [one, two] : [two, one], classification = classify(Math.max(wheel.beyond, pinion.beyond), m), past = BAND * m;
   return {
     status: 'valid',
     data: {
@@ -86,9 +87,9 @@ export function checkPair(input: PairCheckInput): Outcome<PairCheckData> {
       largestWheelAddendum_m: wheel.addendum, largestPinionAddendum_m: pinion.addendum, largestContactRatio: line / mesh.data.basePitch_m,
       contactRatio: contact.data.contactRatio, contactClassification: contact.data.classification,
     },
-    diagnostics: classification === 'limit' ? [atLimit(...[wheel, pinion].filter((g) => g.excess >= -past).map((g) => g.field))] : [
-      ...(wheel.excess > past ? [note('wheel-tip-interference', 'The tips of the wheel reach too far. They would dig into the teeth of the pinion.', 'z1', 'z2', 'pressureAngle_rad', wheel.field)] : []),
-      ...(pinion.excess > past ? [note('pinion-tip-interference', 'The tips of the pinion reach too far. They would dig into the teeth of the wheel.', 'z1', 'z2', 'pressureAngle_rad', pinion.field)] : []),
+    diagnostics: classification === 'limit' ? [atLimit(...[wheel, pinion].filter((g) => g.beyond >= -past).map((g) => g.field))] : [
+      ...(wheel.beyond > past ? [note('wheel-tip-interference', 'The tips of the wheel reach too far. They would dig into the teeth of the pinion.', 'z1', 'z2', 'pressureAngle_rad', wheel.field)] : []),
+      ...(pinion.beyond > past ? [note('pinion-tip-interference', 'The tips of the pinion reach too far. They would dig into the teeth of the wheel.', 'z1', 'z2', 'pressureAngle_rad', pinion.field)] : []),
     ],
   };
 }
