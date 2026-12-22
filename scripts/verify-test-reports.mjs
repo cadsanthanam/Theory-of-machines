@@ -24,8 +24,10 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 // - MIN_BROWSER_TESTS_PER_PROJECT: 361 is the count "playwright test --list" enumerated per project in each mode
 //   on development 339fb2b. It is a listing, not an execution: no browser has run these tests on that machine.
 //   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
-export const MIN_UNIT_TESTS=1215;
-export const MIN_BROWSER_TESTS_PER_PROJECT=361;
+// Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 1,688 tests in each mode and
+// "playwright test --list" enumerated 373 tests per project on the integrated suite.
+export const MIN_UNIT_TESTS=1688;
+export const MIN_BROWSER_TESTS_PER_PROJECT=373;
 
 // Mandatory browser suites: every test whose title starts with the prefix must have run and passed, with
 // exactly perProject tests in each required project. A mandatory suite may never be skipped.
@@ -63,8 +65,8 @@ const plant=(id,file)=>'topics/'+id+'/tests/e2e/'+file;
 const M={M01:'M01-links-joints',M02:'M02-mobility-mechanisms',M03:'M03-four-bar',M04:'M04-single-slider-crank-inversions',M05:'M05-quick-return-mechanisms',M06:'M06-double-slider-inversions',M07:'M07-special-linkages',M08:'M08-mechanism-synthesis'};
 // Tests per project in each topic's Plant specs: [plant.spec.ts, plant-drag.spec.ts or 0 when absent], as listed on
 // development 339fb2b. Each must equal the listed count of the integrated suite; M03's plant.spec.ts is still changing,
-// so its value is set at integration.
-const topicPlant={M01:[13,1],M02:[12,5],M03:[13,5],M04:[12,4],M05:[17,0],M06:[14,0],M07:[15,5],M08:[16,5]};
+// so its value is set at integration (17 on the integrated suite, 22 December 2026).
+const topicPlant={M01:[13,1],M02:[12,5],M03:[17,5],M04:[12,4],M05:[17,0],M06:[14,0],M07:[15,5],M08:[16,5]};
 const topicFiles=id=>Object.fromEntries([[plant(M[id],'plant.spec.ts'),topicPlant[id][0]],...(topicPlant[id][1]?[[plant(M[id],'plant-drag.spec.ts'),topicPlant[id][1]]]:[])]);
 const sharedPlant={'tests/scaffold/e2e/plant-frames.spec.ts':1,'tests/scaffold/e2e/plant-gz.spec.ts':3,'tests/scaffold/e2e/plant-look-around.spec.ts':24,'tests/scaffold/e2e/plant-parts.spec.ts':10};
 export const ALLOWED_SKIPS=[
