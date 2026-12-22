@@ -2,9 +2,14 @@
 #
 # Read by scripts/generate-catalogue.mjs on every `npm run generate`, and so on every check, test and build.
 #
-# The rule. A file under topics/<A>/ may not import src/app. It may import another topic B only through
-# B's model (topics/<B>/model), and only when A's manifest names B in modelDependencies. A test file
-# (topics/<A>/tests/) may import another topic's model without that declaration, and nothing else of it.
+# The rule, for every code file and stylesheet under topics/. A path that leaves the topic's own folder may
+# lead only to src/shared, or to another topic's model (topics/<B>/model) when the importer's manifest names
+# B in modelDependencies. So src/app, any other file of another topic, and anything else outside the topic
+# are violations. A test file (topics/<A>/tests/) may import another topic's model without that declaration,
+# and nothing else of it; a file outside tests/ may not import from its own tests/ folder. A wildcard pattern
+# must stay inside the topic's own folder or src/shared. A path written in the wrong letter case, and a module
+# that is not named by a plain string (shown as "(computed)"), are violations too. The full wording is in the
+# comment above the check in scripts/generate-catalogue.mjs.
 #
 # This file lists the imports that broke the rule on 22 December 2026, when the check was added.
 # It is a record of exceptions awaiting the owner. It is NOT an approval of any of them.
@@ -14,6 +19,9 @@
 #   - a line here that no longer matches an import also fails the build, so delete the line in the
 #     same change that removes the import.
 # Do not add a line without the owner's recorded word.
+#
+# Known limit: a line names an importing file and a module, not the names imported. A listed import can
+# therefore start using more of that module without failing. Do not treat a listed line as room to grow.
 #
 # Format: one exception per line, "importing file -> imported module", both from the repository root,
 # the module without its .ts or .tsx ending. Blank lines and lines starting with # are ignored.
