@@ -30,6 +30,18 @@ for (const [id, fewest] of Object.entries(scales)) {
           words = (t: Element) => t.textContent!.trim(),
           box = (e: Element) => e.getBoundingClientRect(),
           frame = box(svg);
+        // Two texts are compared by the boxes of their letters. getBoundingClientRect cannot be used for that: in Firefox it adds the dark outline
+        // of the text, in Chromium and WebKit it does not. getBBox leaves the outline out in every browser.
+        const letters = (t: SVGTextElement) => {
+          const b = t.getBBox(),
+            m = t.getScreenCTM()!;
+          const corners = [0, 1, 2, 3].map((i) =>
+            new DOMPoint(b.x + (i % 2) * b.width, b.y + (i > 1 ? b.height : 0)).matrixTransform(m),
+          );
+          const xs = corners.map((p) => p.x),
+            ys = corners.map((p) => p.y);
+          return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+        };
         const isScale = (t: Element) => !t.closest('[data-small-vector]') && /^[\d.]+ m\/s²?$/.test(words(t));
         const hits: string[] = [];
         const scaleTexts = texts.filter(isScale);
@@ -37,12 +49,14 @@ for (const [id, fewest] of Object.entries(scales)) {
           const a = box(scale);
           if (a.left < frame.left || a.right > frame.right || a.top < frame.top || a.bottom > frame.bottom)
             hits.push(words(scale) + ' leaves the plate');
+          const own = letters(scale);
           for (const label of texts) {
-            const b = box(label);
-            if (label !== scale && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+            const b = letters(label);
+            if (label !== scale && own.left < b.right && b.left < own.right && own.top < b.bottom && b.top < own.bottom)
               hits.push(words(scale) + ' over the label ' + words(label));
           }
-          // A turned link has a bounding box far larger than itself, so parts are tested by their painted area.
+          // A turned link has a bounding box far larger than itself, so parts are tested by their painted area,
+          // at points spread over the whole box of the scale as the browser reports it (with the outline in Firefox, the stricter case).
           for (const part of svg.querySelectorAll<SVGGeometryElement>('rect,circle,path,polyline')) {
             if (part.closest('defs') || part.parentElement === scale.parentElement) continue;
             const inverse = part.getScreenCTM()!.inverse(),
