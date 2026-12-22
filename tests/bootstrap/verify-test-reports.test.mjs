@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {verifyTestReports,formatSummary,collectBrowserTests,REQUIRED_PROJECTS,REQUIRED_SUITES,ALLOWED_SKIPS,MIN_UNIT_TESTS,MIN_BROWSER_TESTS_PER_PROJECT} from '../../scripts/verify-test-reports.mjs';
 
 // Synthetic reports only: shaped like Vitest and Playwright JSON output, never copied from a real run.
@@ -26,9 +26,9 @@ function browserReport(mode,{extraSpecs=[],mutate=()=>{}}={}){
   report.stats={expected:count('expected'),skipped:count('skipped'),unexpected:count('unexpected'),flaky:count('flaky')};
   return report;
 }
-const run=(mode,options={},over={})=>verifyTestReports({unit:unitReport(over.unit),browser:over.browser??browserReport(mode,options),buildInfo:{mode:over.buildMode??mode,buildId:'synthetic-build'},envMode:'envMode' in over?over.envMode:mode});
+const run=(mode,options={},over={})=>verifyTestReports({unit:unitReport(over.unit),browser:over.browser??browserReport(mode,options),buildInfo:{mode:over.buildMode??mode,buildId:'buildId' in over?over.buildId:'synthetic-build'},envMode:'envMode' in over?over.envMode:mode});
 const chromiumOnly={title:'station drag',file:'topics/M01-links-joints/tests/e2e/plant.spec.ts',tests:[passed('chromium'),skipped('firefox','WebGL runs on Chromium only'),skipped('webkit','WebGL runs on Chromium only')]};
-const previewOnly={title:'station loads',file:'tests/scaffold/e2e/plant-visit-entry.spec.ts',tests:REQUIRED_PROJECTS.map(p=>skipped(p,'Stations exist only in the preview build'))};
+const previewOnly={title:'the plant visit is easy to find and reach',file:'tests/scaffold/e2e/plant-visit-entry.spec.ts',tests:REQUIRED_PROJECTS.map(p=>skipped(p,'Stations exist only in the preview build'))};
 
 describe('verifyTestReports',()=>{
   it('accepts complete reports in both modes and returns computed totals',()=>{
@@ -54,7 +54,7 @@ describe('verifyTestReports',()=>{
   });
   it('allows a skip only for its listed project and mode',()=>{
     expect(run('production',{extraSpecs:[previewOnly]}).skipsByReason).toEqual({'Stations exist only in the preview build':3});
-    expect(()=>run('preview',{extraSpecs:[previewOnly]})).toThrow(/skip not allowed in chromium preview \("Stations exist only in the preview build" in tests\/scaffold\/e2e\/plant-visit-entry.spec.ts\)/);
+    expect(()=>run('preview',{extraSpecs:[previewOnly]})).toThrow(/skip not allowed in chromium preview \("Stations exist only in the preview build" in tests\/scaffold\/e2e\/plant-visit-entry.spec.ts › the plant visit is easy to find and reach\)/);
     const chromiumSkipped={...chromiumOnly,tests:[skipped('chromium','WebGL runs on Chromium only'),...chromiumOnly.tests.slice(1)]};
     expect(()=>run('preview',{extraSpecs:[chromiumSkipped]})).toThrow(/skip not allowed in chromium preview/);
   });
@@ -66,13 +66,13 @@ describe('verifyTestReports',()=>{
   });
   it('rejects a skip with no reason, an unknown reason and a skipped mandatory suite',()=>{
     expect(()=>run('preview',{extraSpecs:[{title:'quiet',file:'a.spec.ts',tests:REQUIRED_PROJECTS.map(p=>skipped(p))}]})).toThrow(/skipped without a reason/);
-    expect(()=>run('production',{extraSpecs:[{title:'odd',file:'a.spec.ts',tests:REQUIRED_PROJECTS.map(p=>skipped(p,'Not today'))}]})).toThrow(/skip not allowed in chromium production \("Not today" in a.spec.ts\)/);
+    expect(()=>run('production',{extraSpecs:[{title:'odd',file:'a.spec.ts',tests:REQUIRED_PROJECTS.map(p=>skipped(p,'Not today'))}]})).toThrow(/skip not allowed in chromium production \("Not today" in a.spec.ts › odd\)/);
     const report=browserReport('production',{mutate:r=>{const spec=r.suites[0].suites[0].specs.find(s=>s.title.startsWith('M01 admitted session'));spec.tests[0]=skipped('chromium','Production build only');}});
     expect(()=>run('production',{},{browser:report})).toThrow(/mandatory suite did not pass \(skipped\): chromium › synthetic.spec.ts › M01 admitted session/);
   });
   it('reads skip annotations recorded on the result as well as on the test',()=>{
     const onResult=p=>({...skipped(p),results:[{status:'skipped',annotations:[{type:'skip',description:'Production build only'}],attachments:[]}]});
-    expect(run('preview',{extraSpecs:[{title:'production only',file:'tests/scaffold/e2e/plant-visit-entry.spec.ts',tests:REQUIRED_PROJECTS.map(onResult)}]}).skipsByReason).toEqual({'Production build only':3});
+    expect(run('preview',{extraSpecs:[{title:'production offers no plant visit anywhere',file:'tests/scaffold/e2e/plant-visit-entry.spec.ts',tests:REQUIRED_PROJECTS.map(onResult)}]}).skipsByReason).toEqual({'Production build only':3});
   });
   it('requires expected plus skipped to equal the tests in the report',()=>{
     const report=browserReport('preview',{extraSpecs:[chromiumOnly]});report.stats.expected+=2;report.stats.skipped-=2;
@@ -113,10 +113,10 @@ describe('verifyTestReports',()=>{
   it('rejects mass skipping under an allowed reason outside its files or above its count',()=>{
     // Every ordinary test in firefox and webkit skipped as chromium-only.
     const webgl=browserReport('preview',{mutate:r=>{for(const s of r.suites[0].suites[0].specs)if(s.title.startsWith('ordinary'))s.tests=s.tests.map(t=>t.projectName==='chromium'?t:skipped(t.projectName,'WebGL runs on Chromium only'));}});
-    expect(()=>run('preview',{},{browser:webgl})).toThrow(/skip not allowed in firefox preview \("WebGL runs on Chromium only" in synthetic.spec.ts\)/);
+    expect(()=>run('preview',{},{browser:webgl})).toThrow(/skip not allowed in firefox preview \("WebGL runs on Chromium only" in synthetic.spec.ts › ordinary test \d+\)/);
     // Every ordinary test skipped as production-only, and as Chapter 2 in production.
     const prodOnly=browserReport('preview',{mutate:r=>{for(const s of r.suites[0].suites[0].specs)if(s.title.startsWith('ordinary'))s.tests=s.tests.map(t=>skipped(t.projectName,'Production build only'));}});
-    expect(()=>run('preview',{},{browser:prodOnly})).toThrow(/skip not allowed in chromium preview \("Production build only" in synthetic.spec.ts\)/);
+    expect(()=>run('preview',{},{browser:prodOnly})).toThrow(/skip not allowed in chromium preview \("Production build only" in synthetic.spec.ts › ordinary test \d+\)/);
     const chapter=browserReport('production',{mutate:r=>{for(const s of r.suites[0].suites[0].specs)if(s.title.startsWith('ordinary'))s.tests=s.tests.map(t=>skipped(t.projectName,'Chapter 2 is excluded in production'));}});
     expect(()=>run('production',{},{browser:chapter})).toThrow(/skip not allowed/);
     // The right file, but more skipped tests than it holds.
@@ -130,6 +130,28 @@ describe('verifyTestReports',()=>{
     const otherBuild=browserReport('preview',{mutate:r=>{const spec=r.suites[0].suites[0].specs.find(s=>s.title==='responsive shell check');spec.tests[2]=passed('webkit',[attach('reflow-coverage',{checked:60,mode:'preview',buildId:'another-build'})]);}});
     expect(()=>run('preview',{},{browser:otherBuild})).toThrow(/reflow-coverage attachment belongs to build "another-build", not synthetic-build: webkit/);
   });
+  it('rejects an errors field that is absent or not a list',()=>{
+    const absent=browserReport('preview');delete absent.errors;
+    expect(()=>run('preview',{},{browser:absent})).toThrow(/browser report has no errors list/);
+    const object=browserReport('preview');object.errors={message:'boom'};
+    expect(()=>run('preview',{},{browser:object})).toThrow(/browser report has no errors list/);
+  });
+  it('rejects a build without an ID even when the attachments have none either',()=>{
+    const report=browserReport('preview',{mutate:r=>{for(const s of r.suites[0].suites[0].specs)for(const t of s.tests)for(const res of t.results)for(const a of res.attachments){const body=JSON.parse(Buffer.from(a.body,'base64').toString());delete body.buildId;a.body=Buffer.from(JSON.stringify(body)).toString('base64');}}});
+    expect(()=>run('preview',{},{browser:report,buildId:undefined})).toThrow(/dist\/build-info.json has no build ID/);
+  });
+  it('rejects a fixme annotation, also beside an allowed skip',()=>{
+    const file='tests/scaffold/e2e/kinematics-walk.spec.ts';
+    const both=p=>({...skipped(p,'Chapter 2 is excluded in production'),annotations:[{type:'skip',description:'Chapter 2 is excluded in production'},{type:'fixme',description:'broken'}]});
+    expect(()=>run('production',{extraSpecs:[{title:'Follow the seven benches',file,tests:REQUIRED_PROJECTS.map(both)}]})).toThrow(/fixme annotation: chromium › tests\/scaffold\/e2e\/kinematics-walk.spec.ts/);
+  });
+  it('binds an in-test skip to the titles that carry it, so a same-count swap fails',()=>{
+    const file='tests/scaffold/e2e/plant-visit-entry.spec.ts';
+    const real={title:'production offers no plant visit anywhere',file,tests:REQUIRED_PROJECTS.map(p=>skipped(p,'Production build only'))};
+    expect(run('preview',{extraSpecs:[real]}).skipsByReason).toEqual({'Production build only':3});
+    const swapped={...real,title:'the plant visit is easy to find and reach'};
+    expect(()=>run('preview',{extraSpecs:[swapped]})).toThrow(/skip not allowed in chromium preview \("Production build only" in tests\/scaffold\/e2e\/plant-visit-entry.spec.ts › the plant visit is easy to find and reach\)/);
+  });
   it('no longer requires the removed M01 comparison suite',()=>{
     expect(REQUIRED_SUITES.map(s=>s.prefix)).not.toContain('M01 comparison requires');
   });
@@ -140,7 +162,11 @@ describe('verifyTestReports',()=>{
       for(const p of row.projects)expect(REQUIRED_PROJECTS).toContain(p);
       for(const m of row.modes)expect(['production','preview']).toContain(m);
       expect(Object.keys(row.files).length).toBeGreaterThan(0);
-      for(const [file,max] of Object.entries(row.files)){expect(existsSync(file)).toBe(true);expect(Number.isInteger(max)&&max>0).toBe(true);}
+      for(const [file,allowed] of Object.entries(row.files)){
+        expect(existsSync(file)).toBe(true);
+        if(typeof allowed==='number')expect(Number.isInteger(allowed)&&allowed>0).toBe(true);
+        else{expect(allowed.titles.length).toBeGreaterThan(0);for(const title of allowed.titles)expect(readFileSync(file,'utf8')).toContain(title.replace(/ (desktop|mobile|narrow) (light|dark)$/,'').replace(/ stations .*$/,''));}
+      }
     }
   });
 });

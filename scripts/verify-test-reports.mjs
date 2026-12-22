@@ -2,6 +2,13 @@
 // CI must fail on skipped mandatory suites or missing results). The command-line entry at the bottom reads
 // w1-evidence/unit-results.json, w1-evidence/browser-results.json and dist/build-info.json;
 // verifyTestReports() is exported so tests/bootstrap/verify-test-reports.test.mjs can check it on synthetic reports.
+//
+// LIMIT, AN OWNER QUESTION (22 December 2026): the gate sees only what the report records. About 126 browser tests
+// (23 spec files) start with an early return such as "if(mode!=='preview')return;", so in a production run they
+// pass without asserting anything, and neither the skip table nor the floors can count or bound them. A review of the
+// integrated tree estimated that only about 27 tests assert anything in production Chromium (not re-counted here). The owner decides whether those guards become
+// annotated skips (test.skip with a reason, which this gate then counts against ALLOWED_SKIPS) or are accepted as
+// they are. This file does not rewrite the specs.
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -16,6 +23,7 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 //   branch added its own verifier tests (the branch itself has more).
 // - MIN_BROWSER_TESTS_PER_PROJECT: 361 is the count "playwright test --list" enumerated per project in each mode
 //   on development 339fb2b. It is a listing, not an execution: no browser has run these tests on that machine.
+//   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
 export const MIN_UNIT_TESTS=1215;
 export const MIN_BROWSER_TESTS_PER_PROJECT=361;
 
@@ -43,15 +51,19 @@ export const COVERAGE_ATTACHMENTS=[
 // which suites are mandatory in which browser and build mode is the owner's decision and is not yet recorded.
 // Until it is, this table covers the 47 test.skip calls in the specs today: each row names a skip reason, the
 // projects and build modes where it may apply, and the spec files that may use it, each with the most tests
-// it may skip per project in one run (the tests that file holds, or for a skip inside one test, the tests
-// that carry it, as read from the specs and counted with "playwright test --list" on 22 December 2026).
+// it may skip per project in one run: a number for a skip that covers the whole file (the tests the file holds,
+// counted with "playwright test --list" on 22 December 2026), or {titles:[...]} for a skip inside individual
+// tests, naming exactly the tests that carry it, so another test of that file cannot take its place.
 // A skipped test passes the gate only if it carries at least one skip annotation and every annotation it
-// carries matches a row for its file, project and build mode, within that row's count. Any other skip fails.
+// carries matches a row for its file (and title), project and build mode, within that row's count; a fixme
+// annotation always fails. Any other skip fails.
 // To change the policy, edit this table in a reviewed commit; never widen it to make a failing run pass.
 const ALL=REQUIRED_PROJECTS,NON_CHROMIUM=['firefox','webkit'];
 const plant=(id,file)=>'topics/'+id+'/tests/e2e/'+file;
 const M={M01:'M01-links-joints',M02:'M02-mobility-mechanisms',M03:'M03-four-bar',M04:'M04-single-slider-crank-inversions',M05:'M05-quick-return-mechanisms',M06:'M06-double-slider-inversions',M07:'M07-special-linkages',M08:'M08-mechanism-synthesis'};
-// Tests per project in each topic's Plant specs: [plant.spec.ts, plant-drag.spec.ts or 0 when absent].
+// Tests per project in each topic's Plant specs: [plant.spec.ts, plant-drag.spec.ts or 0 when absent], as listed on
+// development 339fb2b. Each must equal the listed count of the integrated suite; M03's plant.spec.ts is still changing,
+// so its value is set at integration.
 const topicPlant={M01:[13,1],M02:[12,5],M03:[13,5],M04:[12,4],M05:[17,0],M06:[14,0],M07:[15,5],M08:[16,5]};
 const topicFiles=id=>Object.fromEntries([[plant(M[id],'plant.spec.ts'),topicPlant[id][0]],...(topicPlant[id][1]?[[plant(M[id],'plant-drag.spec.ts'),topicPlant[id][1]]]:[])]);
 const sharedPlant={'tests/scaffold/e2e/plant-frames.spec.ts':1,'tests/scaffold/e2e/plant-gz.spec.ts':3,'tests/scaffold/e2e/plant-look-around.spec.ts':24,'tests/scaffold/e2e/plant-parts.spec.ts':10};
@@ -62,14 +74,14 @@ export const ALLOWED_SKIPS=[
   {reason:'3D preview on Chromium',projects:NON_CHROMIUM,modes:MODES,files:{'tests/plant/e2e/inspection.spec.ts':3}},
   {reason:'3D preview on Chromium',projects:['chromium'],modes:['production'],files:{'tests/plant/e2e/inspection.spec.ts':3}},
   // Draft lessons, stations and Chapter 2 are compiled into the preview build only.
-  {reason:'Preview lesson sections exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/accessibility-sweep.spec.ts':6}},
-  {reason:'Stations exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/accessibility-sweep.spec.ts':3,'tests/scaffold/e2e/plant-visit-entry.spec.ts':3}},
+  {reason:'Preview lesson sections exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/accessibility-sweep.spec.ts':{titles:['desktop','mobile','narrow'].flatMap(w=>['light','dark'].map(t=>'accessibility sweep '+w+' '+t))}}},
+  {reason:'Stations exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/accessibility-sweep.spec.ts':{titles:['M01 to M04','M05 to M08','K01 to K07'].map(t=>'accessibility sweep stations '+t)},'tests/scaffold/e2e/plant-visit-entry.spec.ts':{titles:['the plant visit is easy to find and reach','the sidebar and the station link back to the map','the Next link of every station leads to a page that exists']}}},
   {reason:'The Plant stations exist only in the preview build',projects:ALL,modes:['production'],files:sharedPlant},
   ...Object.keys(M).map(id=>({reason:'The '+id+' Plant station exists only in the preview build',projects:ALL,modes:['production'],files:topicFiles(id)})),
   {reason:'Chapter 2 is excluded in production',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/kinematics-walk.spec.ts':2}},
   {reason:'M05 is a draft',projects:ALL,modes:['production'],files:{[plant(M.M05,'direction.spec.ts')]:1}},
   // Checks of what the production build must not contain.
-  {reason:'Production build only',projects:ALL,modes:['preview'],files:{'tests/scaffold/e2e/plant-visit-entry.spec.ts':1}}
+  {reason:'Production build only',projects:ALL,modes:['preview'],files:{'tests/scaffold/e2e/plant-visit-entry.spec.ts':{titles:['production offers no plant visit anywhere']}}}
 ];
 
 // Tests marked test.fail() (expected failures) must be listed here with the defect they record, so a known
@@ -88,7 +100,9 @@ export function collectBrowserTests(report){
 }
 
 const skipReasons=test=>[...new Set(test.annotations.filter(a=>a.type==='skip').map(a=>a.description??''))];
-const skipRow=(reason,file,project,mode)=>ALLOWED_SKIPS.find(row=>row.reason===reason&&Object.hasOwn(row.files,file)&&row.projects.includes(project)&&row.modes.includes(mode));
+const fileAllows=(row,file,title)=>Object.hasOwn(row.files,file)&&(typeof row.files[file]==='number'||row.files[file].titles.includes(title));
+const skipRow=(reason,file,title,project,mode)=>ALLOWED_SKIPS.find(row=>row.reason===reason&&fileAllows(row,file,title)&&row.projects.includes(project)&&row.modes.includes(mode));
+const skipMax=(row,file)=>typeof row.files[file]==='number'?row.files[file]:row.files[file].titles.length;
 const name=t=>`${t.project} › ${t.file??'?'} › ${t.title}`;
 const attachmentJson=(test,attachmentName)=>{
   for(const result of test.results)for(const a of result.attachments??[])if(a.name===attachmentName&&a.body){
@@ -106,6 +120,7 @@ export function verifyTestReports({unit,browser,buildInfo,envMode}){
   const fail=message=>problems.push(message);
   const mode=envMode??'production';
   if(!MODES.includes(mode))fail(`TOMM_BUILD_MODE is ${JSON.stringify(envMode)}; expected production or preview`);
+  if(typeof buildInfo?.buildId!=='string'||!buildInfo.buildId)fail('dist/build-info.json has no build ID');
   if(buildInfo?.mode!==mode)fail(`dist/build-info.json reports mode ${JSON.stringify(buildInfo?.mode)} but TOMM_BUILD_MODE is ${mode}`);
 
   // Unit and property tests (Vitest JSON).
@@ -132,23 +147,27 @@ export function verifyTestReports({unit,browser,buildInfo,envMode}){
   for(const p of projects)if(!REQUIRED_PROJECTS.includes(p))fail(`unexpected browser project ${JSON.stringify(p)}`);
 
   // A spec file that fails to load drops its tests and is listed only here.
-  const reportErrors=browser?.errors??[];
+  const reportErrors=Array.isArray(browser?.errors)?browser.errors:[];
+  if(!Array.isArray(browser?.errors))fail('browser report has no errors list (Playwright always writes one)');
   if(reportErrors.length)fail(`browser report lists ${reportErrors.length} error${reportErrors.length===1?'':'s'}: ${reportErrors.map(e=>String(e?.message??JSON.stringify(e)).split('\n')[0]).join(' | ')}`);
 
   // Skips: only reasons the policy table allows for this file, project and mode, within the row's count.
   const skipsByReason={},skipCounts=new Map();
-  for(const t of tests.filter(t=>t.status==='skipped')){
+  // test.fixme marks a known-broken test as skipped; it is never an allowed skip, with or without a skip reason beside it.
+  const fixme=new Set(tests.filter(t=>t.annotations.some(a=>a.type==='fixme')));
+  for(const t of fixme)fail(`fixme annotation: ${name(t)}`);
+  for(const t of tests.filter(t=>t.status==='skipped'&&!fixme.has(t))){
     const reasons=skipReasons(t);
     if(!reasons.length){fail(`skipped without a reason: ${name(t)}`);continue;}
-    const refused=reasons.filter(r=>!skipRow(r,t.file,t.project,mode));
-    if(refused.length){fail(`skip not allowed in ${t.project} ${mode} (${refused.map(r=>JSON.stringify(r)+' in '+t.file).join(', ')}): ${name(t)}`);continue;}
+    const refused=reasons.filter(r=>!skipRow(r,t.file,t.title,t.project,mode));
+    if(refused.length){fail(`skip not allowed in ${t.project} ${mode} (${refused.map(r=>JSON.stringify(r)+' in '+t.file+' › '+t.title).join(', ')}): ${name(t)}`);continue;}
     for(const r of reasons){
       skipsByReason[r]=(skipsByReason[r]??0)+1;
       const key=JSON.stringify([r,t.file,t.project]);skipCounts.set(key,(skipCounts.get(key)??0)+1);
     }
   }
   for(const [key,count] of skipCounts){
-    const [reason,file,project]=JSON.parse(key),max=skipRow(reason,file,project,mode).files[file];
+    const [reason,file,project]=JSON.parse(key),row=ALLOWED_SKIPS.find(r=>r.reason===reason&&Object.hasOwn(r.files,file)&&r.projects.includes(project)&&r.modes.includes(mode)),max=skipMax(row,file);
     if(count>max)fail(`${count} tests in ${project} skipped as ${JSON.stringify(reason)} in ${file}; at most ${max} allowed`);
   }
 
