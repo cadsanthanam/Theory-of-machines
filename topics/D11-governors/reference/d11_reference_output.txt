@@ -1,0 +1,253 @@
+D11 Governors: topic-local reference (D11 SSOT revision 0.2)
+g = 9.80665 m/s^2 unless a case states 9.81; 1 rev/min = pi/30 rad/s = 0.10471975511966 rad/s
+====================================================================================================
+1. PORTER PRESET (Experiment A001, A002): balls 1.5 kg, sleeve 12 kg, arms 0.250 m, travel r 0.150 to 0.200 m
+  r = 150 mm: r 0.15 m; h 0.2 m; speed 21.0071237917046 rad/s = 200.603255495588 rev/min
+      upper arm tension 91.93734375 N, lower arm 73.549875 N; controlling force m w^2 r 99.29233125 N
+      Watt with the same arms: 7.00237459723486 rad/s = 66.8677518318628 rev/min; Porter/Watt 3
+  r = 175 mm: r 0.175 m; h 0.178535710713571 m; speed 22.234073866415 rad/s = 212.319765654617 rev/min
+      upper arm tension 102.99042514525 N, lower arm 82.3923401161997 N; controlling force m w^2 r 129.767935683014 N
+      Watt with the same arms: 7.41135795547166 rad/s = 70.7732552182055 rev/min; Porter/Watt 3
+  r = 200 mm: r 0.2 m; h 0.15 m; speed 24.2569371520808 rad/s = 231.636687121387 rev/min
+      upper arm tension 122.583125 N, lower arm 98.0665 N; controlling force m w^2 r 176.5197 N
+      Watt with the same arms: 8.08564571736028 rad/s = 77.2122290404622 rev/min; Porter/Watt 3
+  sleeve lift over the travel 0.1 m; range 31.0334316257981 rev/min; mean 216.119971308487 rev/min; sensitiveness range/mean 0.143593539448982
+  Porter/Watt ratio sqrt((m + ms)/m) = 3
+  slope d(w)/dr rad/s per m at 150, 175, 200 mm: 39.388357109446, 61.0347125744725, 107.808609564804; class stable
+  A001 load change (illustrative throttle: full open with the sleeve at the bottom, shut at the top)
+    load 100 %: lift 0 m; r 0.15 m; speed 21.0071237917046 rad/s = 200.603255495588 rev/min
+    load 50 %: lift 0.05 m; r 0.178535710713571 m; speed 22.457559974316 rad/s = 214.453900781705 rev/min
+    load 0 %: lift 0.1 m; r 0.2 m; speed 24.2569371520808 rad/s = 231.636687121387 rev/min
+====================================================================================================
+2. SLEEVE FRICTION ON THE PRESET (A002): 20 N at the sleeve
+  chapter plan case, r = 150 mm (bottom stop): r 0.15 m, h 0.2 m, friction 20 N
+      no friction 21.0071237917046 rad/s = 200.603255495588 rev/min
+      starts to rise at 22.5380992247941 rad/s = 215.222993971296 rev/min
+      starts to fall at 19.3554277486532 rad/s = 184.830720111371 rev/min
+      dead band 3.18267147614097 rad/s = 30.3922738599249 rev/min; band / mean 0.151940965875621
+      above no-friction speed 14.6197384757078 rev/min; below it 15.7725353842172 rev/min; w_u^2 - w0^2 66.6666666666666, w0^2 - w_d^2 66.6666666666667
+  A002 start, r = 175 mm (mid-travel): r 0.175 m, h 0.178535710713571 m, friction 20 N
+      no friction 22.234073866415 rad/s = 212.319765654617 rev/min
+      starts to rise at 23.8544680338651 rad/s = 227.793390145034 rev/min
+      starts to fall at 20.4859082350699 rad/s = 195.6260135603 rev/min
+      dead band 3.36855979879521 rad/s = 32.1673765847339 rev/min; band / mean 0.151940965875621
+      above no-friction speed 15.4736244904177 rev/min; below it 16.6937520943162 rev/min; w_u^2 - w0^2 74.6816044814939, w0^2 - w_d^2 74.6816044814939
+  r = 200 mm (top stop): r 0.2 m, h 0.15 m, friction 20 N
+      no friction 24.2569371520808 rad/s = 231.636687121387 rev/min
+      starts to rise at 26.0247553089148 rad/s = 248.51810701025 rev/min
+      starts to fall at 22.3497228419305 rad/s = 213.424132021625 rev/min
+      dead band 3.67503246698427 rad/s = 35.093974988625 rev/min; band / mean 0.151940965875621
+      above no-friction speed 16.8814198888636 rev/min; below it 18.2125550997614 rev/min; w_u^2 - w0^2 88.8888888888889, w0^2 - w_d^2 88.888888888889
+  A002 path: friction 20 N, start r = 0.175 m, speeds in rev/min set one after another
+    212 rev/min from r 0.175: held-by-friction, r 0.175 m (lift 0.0429285785728575 m); now rises above 227.793390145034, falls below 195.6260135603 rev/min
+    227 rev/min from r 0.175: held-by-friction, r 0.175 m (lift 0.0429285785728575 m); now rises above 227.793390145034, falls below 195.6260135603 rev/min
+    228 rev/min from r 0.175: rose, r 0.17532935137074 m (lift 0.0435754298709711 m); now rises above 228, falls below 195.803447428173 rev/min
+    240 rev/min from r 0.17532935137074: rose, r 0.191393814411821 m (lift 0.0783268254585514 m); now rises above 240, falls below 206.108892029656 rev/min
+    249 rev/min from r 0.191393814411821: at-upper-stop, r 0.2 m (lift 0.1 m); now rises above 248.51810701025, falls below 213.424132021625 rev/min
+    220 rev/min from r 0.2: held-by-friction, r 0.2 m (lift 0.1 m); now rises above 248.51810701025, falls below 213.424132021625 rev/min
+    197 rev/min from r 0.2: fell, r 0.177496465125818 m (lift 0.04789203435401 m); now rises above 229.393305327153, falls below 197 rev/min
+    196 rev/min from r 0.177496465125818: fell, r 0.175691737350209 m (lift 0.0442899302698035 m); now rises above 228.228872305188, falls below 196 rev/min
+    190 rev/min from r 0.175691737350209: fell, r 0.163335937569628 m (lift 0.0214693064056724 m); now rises above 221.242274173396, falls below 190 rev/min
+    184 rev/min from r 0.163335937569628: at-lower-stop, r 0.15 m (lift 0 m); now rises above 215.222993971296, falls below 184.830720111371 rev/min
+    212 rev/min from r 0.15: held-by-friction, r 0.15 m (lift 0 m); now rises above 215.222993971296, falls below 184.830720111371 rev/min
+  A002 with friction off at 212 rev/min from r = 0.175 m:
+    fell, r 0.174448423801134 m
+  friction larger than the weights: F = 140 N > (m + ms) g
+  r = 175 mm, F = 140 N: r 0.175 m, h 0.178535710713571 m, friction 140 N
+      no friction 22.234073866415 rad/s = 212.319765654617 rev/min
+      starts to rise at 31.8924014785286 rad/s = 304.550000542746 rev/min
+      starts to fall: never (the friction can hold the sleeve up even at rest)
+    (m + ms) g = 132.389775 N
+====================================================================================================
+3. HARTNELL PRESET (A003): balls 2.0 kg, ball arm 0.120 m, sleeve arm 0.080 m, fulcrum radius 0.120 m, travel r 0.100 to 0.140 m, sleeve 5 kg, spring 20 000 N/m, preload S1 at r = 0.100 m
+  isochronous preload S1* = k (b/a) r1 - ms g = 1284.30008333333 N
+  sleeve lift over the travel (b/a)(r2 - r1) = 0.0266666666666667 m; spring force rises by 533.333333333333 N
+  preload 1000 N: speeds at 100, 120, 140 mm 399.291792872396, 408.209922825854, 414.462545928996 rev/min
+      rad/s 41.8137387708873, 42.7476431557387, 43.4024163159552; C = ms g + S1 - k(b/a) r1 = -284.300083333334 N; slope at 120 mm 38.487621548835 rad/s per m; by slope stable, by preload stable
+      spring force at 140 mm 1533.33333333333 N; controlling force m w^2 r at 100, 140 mm 349.67775, 527.455527777778 N; range 15.1707530565994 rev/min; range/mean 0.0372858302149146
+  preload 1284.30008333333 N: speeds at 100, 120, 140 mm 450.158158078553, 450.158158078553, 450.158158078553 rev/min
+      rad/s 47.1404520791032, 47.1404520791032, 47.1404520791032; C = ms g + S1 - k(b/a) r1 = 0 N; slope at 120 mm 3.30289215530124e-14 rad/s per m; by slope isochronous, by preload isochronous
+      spring force at 140 mm 1817.63341666667 N; controlling force m w^2 r at 100, 140 mm 444.444444444444, 622.222222222222 N; range 0 rev/min; range/mean 0
+  preload 1500 N: speeds at 100, 120, 140 mm 485.205959966493, 479.542574616635, 475.455999542151 rev/min
+      rad/s 50.8106493102906, 50.2175809833052, 49.7896358422271; C = ms g + S1 - k(b/a) r1 = 215.699916666666 N; slope at 120 mm -24.8570994897342 rad/s per m; by slope unstable, by preload unstable
+      spring force at 140 mm 2033.33333333333 N; controlling force m w^2 r at 100, 140 mm 516.344416666667, 694.122194444444 N; range -9.74996042434202 rev/min; range/mean -0.0202984209540865
+  idealisation check: ball weight included, balls above the fulcrum (preload 1000 N)
+    r 0.1 m: psi -9.59406822686046 deg; speed without ball weight 399.291792872396, with 401.180146405743 rev/min; change 0.472925706727523 %
+    r 0.12 m: psi 0 deg; speed without ball weight 408.209922825854, with 408.209922825854 rev/min; change 0 %
+    r 0.14 m: psi 9.59406822686047 deg; speed without ball weight 414.462545928996, with 413.157967674629 rev/min; change -0.314763847102828 %
+  isochronous setting: speed at every radius
+    47.1404520791032 rad/s = 450.158158078553 rev/min; closed form sqrt(k b^2 /(2 a^2 m)) = 47.1404520791032 rad/s
+====================================================================================================
+4. STATES OF THE SPRING SETTINGS (d11-sleeve-response, preset Hartnell, no friction)
+  isochronous, from r 0.120 m, at its balance speed (450.158158078553 rev/min): neutral-balance (any radius balances at this speed), r 0.12 m
+  isochronous, from r 0.120 m, 1 rev/min above (451.158158078553 rev/min): at-upper-stop, r 0.14 m
+  isochronous, from r 0.120 m, 1 rev/min below (449.158158078553 rev/min): at-lower-stop, r 0.1 m
+  unstable, from r 0.120 m, at its balance speed (479.542574616635 rev/min): unstable-balance, r 0.12 m
+  unstable, from r 0.120 m, 1 rev/min above (480.542574616635 rev/min): at-upper-stop, r 0.14 m
+  unstable, from r 0.120 m, 1 rev/min below (478.542574616635 rev/min): at-lower-stop, r 0.1 m
+  stable, from r 0.120 m, at its balance speed (408.209922825854 rev/min): in-balance, r 0.12 m
+  stable, from r 0.120 m, 1 rev/min above (409.209922825854 rev/min): rose, r 0.12278748163634 m
+  stable, from r 0.120 m, 1 rev/min below (407.209922825854 rev/min): fell, r 0.117342643088395 m
+  stable 1000 N, 380 rev/min from r 0.120 m: at-lower-stop, r 0.1 m
+  stable 1000 N, 405 rev/min from r 0.120 m: fell, r 0.11188859952804 m
+  stable 1000 N, 430 rev/min from r 0.120 m: at-upper-stop, r 0.14 m
+  friction can change the class near the isochronous setting: preload S1* with 10 N of sleeve friction
+    C 0 N; rising threshold C + F = 10 (falls with r); falling threshold C - F = -10 (rises with r)
+====================================================================================================
+5. D11-P001 (plan W1): Porter, balls 2.5 kg, sleeve 20 kg, arms 0.300 m, travel r 0.180 to 0.220 m
+  r = 180 mm: r 0.18 m; h 0.24 m; speed 19.1767926150334 rad/s = 183.124880239843 rev/min
+      upper arm tension 153.22890625 N, lower arm 122.583125 N; controlling force m w^2 r 165.48721875 N
+      Watt with the same arms: 6.39226420501114 rad/s = 61.0416267466144 rev/min; Porter/Watt 3
+  r = 220 mm: r 0.22 m; h 0.203960780543711 m; speed 20.8021517335803 rad/s = 198.645916520816 rev/min
+      upper arm tension 180.303965311207 N, lower arm 144.243172248965 N; controlling force m w^2 r 238.001234210793 N
+      Watt with the same arms: 6.93405057786009 rad/s = 66.2153055069388 rev/min; Porter/Watt 3
+  lift 0.0720784389125772 m; range 15.521036280973 rev/min; mean 190.88539838033; sensitiveness 0.0813107572012822
+  slip: Watt formula (sleeve left out) at 180 mm 61.0416267466144 rev/min; range over the lower speed 0.0847565675436605
+====================================================================================================
+6. D11-P002 (plan W2): the P001 governor with 30 N of sleeve friction
+  r = 180 mm: r 0.18 m, h 0.24 m, friction 30 N
+      no friction 19.1767926150334 rad/s = 183.124880239843 rev/min
+      starts to rise at 20.4389181465165 rad/s = 195.177291268124 rev/min
+      starts to fall at 17.825525938945 rad/s = 170.221233983753 rev/min
+      dead band 2.61339220757149 rad/s = 24.9560572843706 rev/min; band / mean 0.136596376611908
+      above no-friction speed 12.0524110282808 rev/min; below it 12.9036462560898 rev/min; w_u^2 - w0^2 50.0000000000001, w0^2 - w_d^2 49.9999999999999
+  r = 220 mm: r 0.22 m, h 0.203960780543711 m, friction 30 N
+      no friction 20.8021517335803 rad/s = 198.645916520816 rev/min
+      starts to rise at 22.171250692921 rad/s = 211.71984853848 rev/min
+      starts to fall at 19.3363563321904 rad/s = 184.648601499263 rev/min
+      dead band 2.8348943607306 rad/s = 27.0712470392168 rev/min; band / mean 0.136596376611908
+      above no-friction speed 13.0739320176633 rev/min; below it 13.9973150215536 rev/min; w_u^2 - w0^2 58.8348405414553, w0^2 - w_d^2 58.8348405414552
+====================================================================================================
+7. D11-P003 (worked, new): Hartnell design, balls 2.5 kg, ball arm 0.150 m, sleeve arm 0.100 m, sleeve 6 kg; 280 rev/min at r 0.120 m and 300 rev/min at r 0.150 m; fulcrum radius 0.135 m
+  ball-arm load at 120 mm: m w^2 r 257.925661681802 N; at 150 mm 370.110165040851 N
+  spring forces 714.937085045406 N and 1051.49059512255 N; lift 0.02 m; stiffness 16827.6755038574 N/m
+  speed at r 0.135 m 291.28069699938 rev/min; isochronous preload for this spring 1287.37414030859 N; class stable
+  slip: sleeve weight left out: forces 773.776985045406 and 1110.33049512255 N (stiffness unchanged); lift taken as r2 - r1: stiffness 11218.4503359049 N/m
+====================================================================================================
+8. D11-P004 (plan P1): Watt governor at 75 and 80 rev/min, arms 0.300 m
+  75 rev/min: h 0.158979421690581 m; ball radius 0.254412152773661 m
+  80 rev/min: h 0.139728007345237 m; ball radius 0.26547332062437 m
+  the balls rise by 0.0192514143453438 m (the height falls); slip with 9.81: h 0.159033729845013 m; slip using rev/min as rad/s: h 0.00174340444444444 m
+====================================================================================================
+9. D11-P005 (practice, new): Porter, balls 4 kg, sleeve 30 kg, arms 0.350 m, r 0.200 m, sleeve friction 40 N
+  no friction: r 0.2 m; h 0.287228132326901 m; speed 17.0355560405949 rad/s = 162.677577130781 rev/min
+      upper arm tension 227.046779755467 N, lower arm 179.247457701684 N; controlling force m w^2 r 232.1681356898 N
+  r = 200 mm: r 0.2 m, h 0.287228132326901 m, friction 40 N
+      no friction 17.0355560405949 rad/s = 162.677577130781 rev/min
+      starts to rise at 18.0284691752625 rad/s = 172.159199137374 rev/min
+      starts to fall at 15.981071253865 rad/s = 152.607989157385 rev/min
+      dead band 2.04739792139748 rad/s = 19.5512099799888 rev/min; band / mean 0.120401387114539
+      above no-friction speed 9.48162200659273 rev/min; below it 10.0695879733961 rev/min; w_u^2 - w0^2 34.8155311911397, w0^2 - w_d^2 34.8155311911395
+  band / mean from the closed ratio sqrt(1 + F/((m + ms) g)) - sqrt(1 - F/((m + ms) g)) over their half-sum: 0.120401387114539
+  slip: band taken as twice the rise above the no-friction speed: 18.9632440131855 rev/min; slip: the friction force left out of the fall (only the rise found): band 9.48162200659273 rev/min
+====================================================================================================
+10. D11-P006 (plan P2): Hartnell design, balls 1.8 kg, ball arm 0.100 m, sleeve arm 0.060 m, sleeve 4 kg; 300 rev/min at 0.090 m and 315 rev/min at 0.120 m; fulcrum radius 0.105 m
+  spring forces 493.732037658825 N and 744.222597358473 N; stiffness 13916.142205536 N/m; lift 0.018 m; isochronous preload 712.245079098944 N; class stable
+  slip: b/a inverted (a/b) in the force: 152.638509557177 N
+====================================================================================================
+11. ASSESSMENT ANSWERS
+  P101 Watt arms 0.200 m, r 0.120 m: h 0.16 m; 7.82889280166742 rad/s = 74.7604192993157 rev/min; slip h = L: 66.8677518318628; slip h = r: 86.3258964143784
+  P102 r = 150 mm: r 0.15 m; h 0.2 m; speed 21.3926077575098 rad/s = 204.284356214022 rev/min
+      upper arm tension 190.00384375 N, lower arm 153.22890625 N; controlling force m w^2 r 205.93965 N
+  P102 r = 180 mm: r 0.18 m; h 0.173493515728975 m; speed 22.9687363252617 rad/s = 219.335275364386 rev/min
+      upper arm tension 219.032789728945 N, lower arm 176.639346555601 N; controlling force m w^2 r 284.883938124873 N
+  P102 range 15.0509191503641 rev/min; mean 211.809815789204; sensitiveness 0.0710586480342484; slip over the lower speed 0.0736763178018178; slip Watt speeds 66.8677518318628, 71.7943215665202
+  P103 Porter balls 2 kg, sleeve 18 kg, arms 0.300 m: r 0.2 m, h 0.223606797749979 m, friction 25 N
+      no friction 20.9419846392592 rad/s = 199.981222409558 rev/min
+      starts to rise at 22.2366458817075 rad/s = 212.344326591468 rev/min
+      starts to fall at 19.561825609934 rad/s = 186.801674503358 rev/min
+      dead band 2.6748202717735 rad/s = 25.5426520881096 rev/min; band / mean 0.127986511291849
+      above no-friction speed 12.3631041819094 rev/min; below it 13.1795479062002 rev/min; w_u^2 - w0^2 55.9016994374948, w0^2 - w_d^2 55.9016994374948
+  P104 Hartnell balls 1.5 kg, a 0.100, b 0.070 m, sleeve 3 kg, spring force 600 N at r 0.100 m, friction 15 N:
+      no friction 365.956973042477; rises at 370.291943475882; falls at 361.57003309688 rev/min; band 8.72191037900257 rev/min
+      slip a/b inverted: rises at 528.988490679832 rev/min; slip sleeve load not halved: 523.671888501084 rev/min
+  P105 Hartnell design balls 2 kg, a 0.120, b 0.090 m, sleeve 8 kg, 360 rev/min at 0.100 m, 380 at 0.130 m:
+      forces 679.532418003663 and 1019.45621521333 N; stiffness 15107.7243204297 N/m; lift 0.0225 m; slip lift r2 - r1: 11330.7932403222 N/m; slip sleeve weight left out: 757.985618003663, 1097.90941521333 N
+  P106 Hartnell balls 1.6 kg, a 0.100, b 0.080 m, sleeve 4 kg, spring 15 000 N/m, lowest r 0.090 m: isochronous preload 1040.7734 N
+      preload 900 N: 487.759035847539 rev/min at 0.090 m, 494.360402680889 at 0.110 m: stable
+      preload 1040.7734 N: 523.036514819292 rev/min at 0.090 m, 523.036514819292 at 0.110 m: isochronous
+      preload 1200 N: 560.267583198131 rev/min at 0.090 m, 553.684540535878 at 0.110 m: unstable
+====================================================================================================
+12. INFEASIBLE AND INVALID GEOMETRY (closed checks)
+  Porter preset with travel to r = 0.250 m: h = 0 m: infeasible (r not less than L)
+  Hartnell preset with travel to r = 0.250 m: (r - rf)/a = 1.08333333333333 > 1: infeasible (the crank cannot reach)
+  design 300 rev/min at 0.090 m, 250 at 0.120 m: forces 493.732037658825, 454.253620054468 N; stiffness -2193.24542246431 N/m: infeasible (not positive)
+  design 300 rev/min at 0.090 m, 260 at 0.120 m: forces 493.732037658825, 494.521606010912 N; stiffness 43.8649084492795 N/m; isochronous preload -36.8578949437389 N: unstable (a valid design that cannot hold a speed)
+  design 300 rev/min at both radii: forces 493.732037658825, 671.384916878434 N; stiffness 9869.60440108937 N/m; S1 - S1* = -3.41060513164848e-13 N: isochronous
+====================================================================================================
+13. SAMPLING: straight segments between exact points on the speed-against-radius curve
+  Porter preset: largest gap between chord and curve, rev/min, at 25, 50, 100 intervals: 0.0134065397154295, 0.00342597411292413, 0.00086604922421264; grid step at 50 intervals 0.001 m
+  Watt, arms 0.250 m: largest gap between chord and curve, rev/min, at 25, 50, 100 intervals: 0.00446884657180983, 0.00114199137098036, 0.000288683074720584; grid step at 50 intervals 0.001 m
+  Hartnell 1000 N: largest gap between chord and curve, rev/min, at 25, 50, 100 intervals: 0.00360416563870916, 0.00091258203479928, 0.000229609779978663; grid step at 50 intervals 0.0008 m
+  Hartnell 1500 N: largest gap between chord and curve, rev/min, at 25, 50, 100 intervals: 0.00203924059189324, 0.000515699616580448, 0.000129671041273241; grid step at 50 intervals 0.0008 m
+====================================================================================================
+14. STARTER HAND-CHECK (D11-F0): Watt, h = 0.25 m, g = 9.81 as the starter's given
+  g 9.81: 6.26418390534633 rad/s = 59.8185499783537 rev/min; rounded 6.26418 rad/s, 59.819 rev/min; starter 6.26418 rad/s, 59.819 rev/min: CORRECT
+  g 9.80665: 6.26311424133394 rad/s = 59.8083354394525 rev/min (rounded 6.263114 rad/s, 59.8083 rev/min)
+  route S check with arms 0.5 m: radius 0.433012701892219 m against sqrt(0.5^2 - 0.25^2) = 0.433012701892219 m
+====================================================================================================
+15. CHAPTER VALUES CITED BY THE SSOT, at the chapter output's printed digits (ch06_d07_d12_reference_output.txt)
+  ch:L357 agrees: 200
+  ch:L357 agrees: 200.603
+  ch:L357 agrees: 66.8678
+  ch:L358 agrees: 178.536
+  ch:L358 agrees: 212.32
+  ch:L358 agrees: 70.7733
+  ch:L359 agrees: 150
+  ch:L359 agrees: 231.637
+  ch:L359 agrees: 77.2122
+  ch:L360 agrees: 100
+  ch:L361 agrees: 31.0334
+  ch:L361 agrees: 0.143594
+  ch:L362 agrees: 3
+  ch:L366 agrees: 214.454
+  ch:L370 agrees: 215.223
+  ch:L370 agrees: 184.831
+  ch:L371 agrees: 30.3923
+  ch:L371 agrees: 0.151941
+  ch:L375 agrees: 1284.3
+  ch:L376 agrees: 399.292, 408.21, 414.463
+  ch:L377 agrees: 450.158, 450.158, 450.158
+  ch:L378 agrees: 485.206, 479.543, 475.456
+  ch:L379 agrees: 26.6667
+  ch:L382 agrees: 240
+  ch:L382 agrees: 19.1768
+  ch:L382 agrees: 183.125
+  ch:L383 agrees: 203.961
+  ch:L383 agrees: 20.8022
+  ch:L383 agrees: 198.646
+  ch:L384 agrees: 72.0784
+  ch:L384 agrees: 15.521
+  ch:L387 agrees: 195.177
+  ch:L387 agrees: 170.221
+  ch:L388 agrees: 24.9561
+  ch:L388 agrees: 0.136596
+  ch:L391 agrees: 158.979
+  ch:L392 agrees: 139.728
+  ch:L393 agrees: 19.2514
+  ch:L397 agrees: 493.732
+  ch:L398 agrees: 744.223
+  ch:L399 agrees: 13916.1
+  ch:L399 agrees: 18
+  ch:L479 agrees: 6.264183905
+  ch:L479 agrees: 59.818550
+  ch:L481 agrees: 6.263114
+  ch:L481 agrees: 59.8083
+  46 of 46 cited chapter values agree
+====================================================================================================
+16. LARGEST RELATIVE DISAGREEMENT BETWEEN ROUTES, per quantity
+  Hartnell design speeds recovered                                         1.13e-16
+  Hartnell design spring force, A against B (Cramer)                       7.64e-17
+  Hartnell design stiffness, A against B (Cramer)                          0
+  Hartnell speed squared, A against B (moments about the fulcrum)          3.03e-16
+  Hartnell speed squared, A against V (virtual work)                       5.23e-16
+  Porter speed squared with friction, A against B                          4.06e-16
+  Porter speed squared with friction, A against V                          3.5e-16
+  Porter speed squared, A against B (force balance)                        2.63e-16
+  Porter speed squared, A against V (virtual work)                         3.73e-16
+  Watt radius at its speed, bisection                                      1.85e-16
+  Watt speed squared, A against B                                          1.48e-16
+  ball weight term g tan(psi)/r                                            2.15e-16
+  friction band symmetric in w^2                                           4.37e-16
+  isochronous speed, two forms                                             0
+  sleeve response radius, closed inverse against bisection                 5.95e-16
