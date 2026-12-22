@@ -20,14 +20,18 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); window
 const EXPERIMENT = '/lab/M03/experiment', FROM_STATION = `${EXPERIMENT}?sub=${STATION_SUB}`;
 const ON_60 = 'Fixed link: 60 mm', ON_FRAME = `Fixed link: ${FRAME_MM} mm`;
 
-// The lesson registry is empty in a production-mode run.
-describe.runIf(preview)('M03 hand-over in the application (preview registry)', () => {
+// The lesson registry is empty in a production-mode run: there the same addresses must show the placeholder and no bench, and nothing is skipped
+// (the report gate, scripts/verify-test-reports.mjs, allows no skipped unit test).
+describe('M03 hand-over in the application', () => {
   const load = (hash: string) => { window.location.hash = hash; return render(<App build={build} />); };
   // The lesson is a lazily loaded part of the application: allow it time on a busy machine rather than the default second.
   const link = async () => (await screen.findByLabelText('Fixed link', {}, { timeout: 20000 })) as HTMLSelectElement;
 
+  const noBench = async () => { expect(await screen.findByTestId('topic-placeholder')).toBeTruthy(); expect(screen.queryByLabelText('Fixed link')).toBeNull(); };
+
   it('the hand-over address opens on the 80 mm frame, again after a reload, and the plain address on the 60 mm link', async () => {
     const first = load(`#${FROM_STATION}`);
+    if (!preview) { await noBench(); return; }
     expect((await link()).selectedOptions[0]!.textContent).toBe(ON_FRAME);
     expect(screen.getByTestId('current-section').textContent).toBe('Experiment');
     first.unmount();
@@ -40,6 +44,7 @@ describe.runIf(preview)('M03 hand-over in the application (preview registry)', (
 
   it('after the hand-over, the section bar\'s Experiment link opens the plain case', async () => {
     load(`#${FROM_STATION}`);
+    if (!preview) { await noBench(); return; }
     expect((await link()).selectedOptions[0]!.textContent).toBe(ON_FRAME);
     const tab = within(screen.getByRole('navigation', { name: 'Learning sections' })).getByRole('link', { name: 'Experiment' });
     expect(tab.getAttribute('href')).toBe(`#${EXPERIMENT}`);
