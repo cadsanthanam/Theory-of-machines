@@ -344,3 +344,13 @@ Ideal linear model m x'' + c x' + k x = F0 sin(w t), switched on at t = 0. Not m
     undamped beating: steady + free / product form                                         5.27e-16  (t=2)
     undamped beating: steady + free / 4-state matrix exponential                           4.81e-13  (t=2)
     resonance test: measured swing / phasor algebra with the found c                       0.00e+00  (P008)
+====================================================================================================
+12. WHEN THE START HAS DIED AWAY: last time the start part is 5 % of X or more (V02's band time, b = 0.05 X)
+    preset r=1: start part within 5 % of X=100 mm for good after 1.44839269677605 s (time run 1.44839269679919 s); short form ln(20)/(z wn)=1.497866136777 s (3.4157476843864 %); |x| first reaches 95 % of X at 1.56395753269942 s
+    preset r=0.5: start part within 5 % of X=26.4327440182036 mm for good after 1.06812159662953 s (time run 1.06812159663209 s); short form ln(20)/(z wn)=1.497866136777 s (40.2336720372972 %); |x| first reaches 95 % of X at 0.16451198154043 s
+    preset r=2: start part within 5 % of X=6.6081860045509 mm for good after 1.82648891929111 s (time run 1.8264889192597 s); short form ln(20)/(z wn)=1.497866136777 s (-17.9920490643688 %); |x| first reaches 95 % of X at 0.0555818781974787 s
+    P004: start part within 5 % of X=33.3333333333333 mm for good after 0.97942673625102 s (time run 0.979426736245285 s); short form ln(20)/(z wn)=0.998577424517997 s (1.9552956395984 %); |x| first reaches 95 % of X at 1.09005509116503 s
+    P009: start part within 5 % of X=62.5 mm for good after 1.44839269677605 s (time run 1.44839269679918 s); short form ln(20)/(z wn)=1.497866136777 s (3.4157476843864 %); |x| first reaches 95 % of X at 1.56395753269942 s
+    P107: start part within 5 % of X=12.5 mm for good after 0.724196348388023 s (time run 0.724196348384286 s); short form ln(20)/(z wn)=0.748933068388498 s (3.4157476843864 %); |x| first reaches 95 % of X at 0.781978766349711 s
+    the V02 preset (m=2.5, k=1000, c=10) released at rest from 20 mm reaches its 1 mm band (5 %) at the same time by linearity: compare V02 fixture F1
+    largest disagreement, start died away (band 5 % of X): closed form + bisection / Runge-Kutta: 1.00e-10 of Tn (preset r=2)

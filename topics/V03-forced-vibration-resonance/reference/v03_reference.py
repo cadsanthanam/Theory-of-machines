@@ -754,3 +754,79 @@ header("11. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the n
 for q in ORDER:
     d, where = WORST[q]
     out("    %-86s %.2e  (%s)" % (q, d, where))
+
+# ---------------------------------------------------------------- 12. the start dies away (appended)
+header("12. WHEN THE START HAS DIED AWAY: last time the start part is 5 % of X or more (V02's band time, b = 0.05 X)")
+
+
+def start_band_a(m, k, c, f0, w, x0, v0, frac):
+    """Closed form: free part from the cancelling start, scanned at Td/400 up to its bound, then bisection."""
+    wn, cc, z = sys_basics(m, k, c)
+    mf, X, phi = steady_a(m, k, c, f0, w)
+    xs, vs = x0 + X * math.sin(phi), v0 - X * w * math.cos(phi)
+    b = frac * X
+    wd = wn * math.sqrt(1 - z * z)
+    amp = math.sqrt(xs * xs + ((vs + z * wn * xs) / wd) ** 2)
+    if amp < b:
+        return 0.0
+    tend = math.log(amp / b) / (z * wn)
+    dt = TWO_PI / wd / 400.0
+    last = None
+    t = 0.0
+    while t <= tend + dt:
+        if abs(free_motion(m, k, c, xs, vs, t)[0]) >= b:
+            last = t
+        t += dt
+    lo, hi = last, last + dt
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if abs(free_motion(m, k, c, xs, vs, mid)[0]) >= b:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def start_band_c(m, k, c, f0, w, x0, v0, frac, tmax, h=2e-5):
+    """Runge-Kutta on the whole motion; the start part is x minus the steady part; last crossing by bisection."""
+    mf, X, phi = steady_a(m, k, c, f0, w)
+    b = frac * X
+    t, x, v = 0.0, x0, v0
+    last = 0.0
+    while t < tmax:
+        x1, v1 = rk4(m, k, c, f0, w, t, x, v, h)
+        d0 = abs(x - X * math.sin(w * t - phi))
+        d1 = abs(x1 - X * math.sin(w * (t + h) - phi))
+        if d0 >= b > d1:
+            lo, hi = 0.0, h
+            for _ in range(80):
+                mid = 0.5 * (lo + hi)
+                xm, _ = rk4(m, k, c, f0, w, t, x, v, mid)
+                if abs(xm - X * math.sin(w * (t + mid) - phi)) >= b:
+                    lo = mid
+                else:
+                    hi = mid
+            last = t + 0.5 * (lo + hi)
+        t += h
+        x, v = x1, v1
+    return last
+
+
+for tag, m, k, c, f0, w, x0, v0 in (("preset r=1", 2.5, 1000.0, 10.0, 20.0, 20.0, 0.0, 0.0),
+                                    ("preset r=0.5", 2.5, 1000.0, 10.0, 20.0, 10.0, 0.0, 0.0),
+                                    ("preset r=2", 2.5, 1000.0, 10.0, 20.0, 40.0, 0.0, 0.0),
+                                    ("P004", 4.0, 1600.0, 24.0, 16.0, 20.0, 0.0, 0.0),
+                                    ("P009", 10.0, 4000.0, 40.0, 50.0, 20.0, 0.0, 0.0),
+                                    ("P107", 3.0, 4800.0, 24.0, 12.0, 40.0, 0.0, 0.0)):
+    wn, cc, z = sys_basics(m, k, c)
+    ta = start_band_a(m, k, c, f0, w, x0, v0, 0.05)
+    tc = start_band_c(m, k, c, f0, w, x0, v0, 0.05, ta + 1.0)
+    note("start died away (band 5 % of X): closed form + bisection / Runge-Kutta", ta, tc, TWO_PI / wn, tag)
+    X = steady_a(m, k, c, f0, w)[1]
+    fr = a_first_reach(m, k, c, f0, w, x0, v0, 0.95 * X, 5.0)
+    sf = math.log(20.0) / (z * wn)
+    out("    %s: start part within 5 %% of X=%s mm for good after %s s (time run %s s); short form ln(20)/(z wn)=%s s (%s %%); |x| first reaches 95 %% of X at %s s" %
+        (tag, g(X * MM), g(ta), g(tc), g(sf), g((sf - ta) / ta * 100), g(fr)))
+out("    the V02 preset (m=2.5, k=1000, c=10) released at rest from 20 mm reaches its 1 mm band (5 %) at the same time by linearity: compare V02 fixture F1")
+q = "start died away (band 5 % of X): closed form + bisection / Runge-Kutta"
+out("    largest disagreement, %s: %.2e of Tn (%s)" % (q, WORST[q][0], WORST[q][1]))
