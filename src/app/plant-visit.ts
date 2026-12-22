@@ -21,7 +21,7 @@ export const availableStations=()=>plantStations.filter(isAvailable);
 export const firstStationPath=()=>{const s=availableStations()[0];return s?stationPath(s):undefined;};
 
 /** Topics whose Solved problems section is written. Every other topic's section still says "Draft: not written yet". Kept truthful by tests/scaffold/plant-visit.test.ts, which reads each topic's Lab.tsx. */
-export const writtenSolve:readonly string[]=['M01','M02','M03','M04','M05','M06','M07'];
+export const writtenSolve:readonly string[]=['M01','M02','M03','M04','M05','M06','M07','M08'];
 export interface StationExit { readonly label:string; readonly path:string }
 /** Where a station's primary Next goes (audit A-17): the topic's Solved problems where they are written, else the next available station, else the station map.
  * Never a page that says "not written yet". Interim until the written sections exist (phase 5 of docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md). */

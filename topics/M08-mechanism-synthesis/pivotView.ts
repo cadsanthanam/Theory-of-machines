@@ -51,7 +51,7 @@ export interface PartLabel {
   readonly anchor: (s: StationSnapshot) => Vec3;
   /** Where the label chip stands, in the machine frame. */
   readonly chip: Vec3;
-  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`: this topic's Concepts section is not written yet. */
+  /** One plain sentence on what the part does, shown when the learner taps it (chapter SSOT PV6). Draft wording `[New]`, written before this topic's Concepts section and not yet aligned with it. */
   readonly role: string;
   /** Where the part can be tapped besides its anchor: line pieces along it in the machine frame, for the state on show (plan item P2-4). */
   readonly reach: (s: StationSnapshot) => readonly (readonly [Vec3, Vec3])[];

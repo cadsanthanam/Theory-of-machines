@@ -27,7 +27,7 @@ describe('plant visit stations',()=>{
     expect(stationExit('M05')).toEqual({label:'Next: Solved problems',path:'/lab/M05/solve'});
     expect(stationExit('M06')).toEqual({label:'Next: Solved problems',path:'/lab/M06/solve'});
     expect(stationExit('M07')).toEqual({label:'Next: Solved problems',path:'/lab/M07/solve'});
-    expect(stationExit('M08')).toEqual({label:'Back to all stations',path:plantMapPath});
+    expect(stationExit('M08')).toEqual({label:'Next: Solved problems',path:'/lab/M08/solve'});
     // Every exit is one of three kinds: a written Solved problems page, a station, or the station map.
     for(const s of plantStations){
       const id=s.topicId!,path=stationExit(id).path;
