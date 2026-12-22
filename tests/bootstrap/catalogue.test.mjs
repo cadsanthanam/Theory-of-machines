@@ -57,10 +57,10 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  // The 16 topics the owner has authorised for the preview review build, typed by hand on purpose. This list is the independent tripwire for the
+  // The 17 topics the owner has authorised for the preview review build, typed by hand on purpose. This list is the independent tripwire for the
   // allowlist in the generator: adding a topic there without changing this line fails the test, so the preview topic set never changes in one place only.
-  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01'];
-  it('admits only the listed draft topics to the preview review build (M01 to M08 and K01 to K07 by the owner\'s word; G01 by a provisional working decision under the standing delegation of 22 December 2026)',()=>{
+  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02'];
+  it('admits only the listed draft topics to the preview review build (M01 to M08 and K01 to K07 by the owner\'s word; G01 and G02 by a provisional working decision under the standing delegation of 22 December 2026)',()=>{
     expect(REVIEW_AUTHORIZED).toEqual(AUTHORISED);
     const ids=cat.map(x=>x.id);
     expect(AUTHORISED).toEqual(ids.filter(id=>AUTHORISED.includes(id)));

@@ -3,7 +3,7 @@ import type {Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
 
-// Sweep: the entry pages (home, catalogue, plant map, Kinematics chapter map) and every section of the preview topics M01 to M08, K01 to K07 and G01,
+// Sweep: the entry pages (home, catalogue, plant map, Kinematics chapter map) and every section of the preview topics M01 to M08, K01 to K07, G01 and G02,
 // then all fifteen Plant stations (audit C-03), x light/dark x 1366/390/320 px.
 // Checks axe (WCAG 2.x A/AA rules), target size (chapter SSOT X9: 44x44 CSS px) and horizontal overflow.
 // The app reads prefers-color-scheme once, when it mounts, and styles dark mode by :root[data-theme=dark]; every measurement first asserts that attribute,
@@ -14,7 +14,7 @@ import {readFileSync} from 'node:fs';
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
 const mechanisms=['M01','M02','M03','M04','M05','M06','M07','M08'];
 const kinematics=['K01','K02','K03','K04','K05','K06','K07'];
-const gears=['G01'];
+const gears=['G01','G02'];
 const topics=[...mechanisms,...kinematics,...gears];
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const station='experiment?sub=plant';
